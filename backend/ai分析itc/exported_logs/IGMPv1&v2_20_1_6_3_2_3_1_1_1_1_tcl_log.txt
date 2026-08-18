@@ -1,0 +1,241 @@
+[2026-05-21 03:34:21] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:34:21] [TestCase] [info] Index: 20.1.6.3.2.3.1,2.3.2,2.3.3,2.3.4,2.3.5,2.3.6,2.3.7,2.3.8
+Title: 定时器功能测试
+Level: 3
+Weight: 3
+Module: IGMPv1&v2
+Type: FUN
+Design: 验证接口及全局视图下普遍查询间隔配置可以生效，且接口和全局配置同时存在时，接口配置优先
+Author: liangyujie 07805, 2014-08-12
+Limitation: simwarev9集中式脚本-2023-2-6备注 z12997
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/dcfeb10c/IGMPv1&v2_20.1.6.3_1.topo/231684/30.1.6.3_IGMPv1&v2/IGMPv1&v2_20.1.6.3.2.3.1_1_1_1.tcl
+[2026-05-21 03:34:21] [Topology] [info] Name: IGMPv1&v2_20.1.6.3_1
+Description: DUTA CmwV9Device
+DUTB CmwV9Device
+DUTC CmwV9Device  
+SMB TestInstrument    
+
+link1, DUTA PORT0, SMB PORT0
+link2, DUTA PORT1, DUTB PORT0, DUTC PORT0, SMB PORT2        
+link3, DUTC PORT1, SMB PORT1 
+	link4, DUTA PORT2, DUTB PORT1 
+	link5, DUTC PORT2, DUTB PORT2
+Picture: ./topos/IGMPv1&v2_20.1.6_20260521032806.png
+Map: DUTA <===> DUTA [10.144.42.167:20800]
+  PORT0 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/0)
+  PORT1 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/1)*
+  PORT2 <----> Vlan-Interface2007(Ten-GigabitEthernet2/0/2)
+DUTB <===> DUTB [10.144.42.167:20816]
+  PORT2 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)
+  PORT0 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/1)*
+  PORT1 <----> Vlan-Interface2008(Ten-GigabitEthernet2/0/2)
+DUTC <===> DUTC [10.144.42.167:20784]
+  PORT2 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+  PORT0 <----> Vlan-Interface2005(Ten-GigabitEthernet2/0/1)*
+  PORT1 <----> Vlan-Interface2006(Ten-GigabitEthernet2/0/2)
+SMB <===> TestMaster_42_177 [10.144.42.177]
+  PORT0 <----> GigabitEthernet0/0/1/C
+  PORT2 <----> GigabitEthernet0/0/2/C*
+  PORT1 <----> GigabitEthernet0/0/3/C
+
+Alias: 
+[2026-05-21 03:34:25] [Device] [info] DUTC ( DUTC ) : 登录设备 DUTC_231684_42045161 成功！
+[2026-05-21 03:34:26] [Device] [info] DUTC ( DUTC ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:34:30] [Device] [info] DUTA ( DUTA ) : 登录设备 DUTA_231684_42045161 成功！
+[2026-05-21 03:34:31] [Device] [info] DUTA ( DUTA ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:34:35] [Device] [info] DUTB ( DUTB ) : 登录设备 DUTB_231684_42045161 成功！
+[2026-05-21 03:34:36] [Device] [info] DUTB ( DUTB ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 03:34:36] [Device] [info] 设备版本信息:
+[2026-05-21 03:34:36] [Device] [info] DUTC: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUTA: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUTB: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:34:36] [TestCase] [info] Execute: <a href="IGMPv1&v2_20.1.6.3_setup_1_20260521032806.xml" target="_blank"> IGMPv1&v2_20.1.6.3_setup_1.tcl</a>
+Result: --
+[2026-05-21 03:34:43] [Step] [info] Index: 1
+Description: STEP1：测试查询器的周期
+[2026-05-21 03:34:46] [GENERAL] [info] Custom check arguments DUTA getIgmpIntfInfo -intf $intf(DUTA,PORT1) -querier querier1
+	        expr ![string equal -nocase $querier1 $addr(DUTA,PORT1)] passed!
+[2026-05-21 03:34:46] [Check] [info] Index: 1.1
+Description: 检查DUTA的PORT1接口为查询器
+Result: passed
+[2026-05-21 03:34:46] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:34:46] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:34:51] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:34:51] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:34:57] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:34:57] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 03:35:02] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:02] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 03:35:07] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:07] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 03:35:12] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:12] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 03:35:18] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:18] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-21 03:35:23] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:23] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-21 03:35:28] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:28] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-21 03:35:34] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:34] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-21 03:35:39] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:39] [GENERAL] [info] 等待5 秒后,进行第11 次重复检查
+[2026-05-21 03:35:44] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:44] [GENERAL] [info] 等待5 秒后,进行第12 次重复检查
+[2026-05-21 03:35:50] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:50] [GENERAL] [info] 等待5 秒后,进行第13 次重复检查
+[2026-05-21 03:35:55] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:35:55] [GENERAL] [info] 等待5 秒后,进行第14 次重复检查
+[2026-05-21 03:36:00] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:00] [GENERAL] [info] 等待5 秒后,进行第15 次重复检查
+[2026-05-21 03:36:05] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:05] [GENERAL] [info] 等待5 秒后,进行第16 次重复检查
+[2026-05-21 03:36:11] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:11] [GENERAL] [info] 等待5 秒后,进行第17 次重复检查
+[2026-05-21 03:36:16] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:16] [GENERAL] [info] 等待5 秒后,进行第18 次重复检查
+[2026-05-21 03:36:21] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:21] [GENERAL] [info] 等待5 秒后,进行第19 次重复检查
+[2026-05-21 03:36:27] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:27] [GENERAL] [info] 等待5 秒后,进行第20 次重复检查
+[2026-05-21 03:36:32] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:32] [GENERAL] [info] 等待5 秒后,进行第21 次重复检查
+[2026-05-21 03:36:37] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:37] [GENERAL] [info] 等待5 秒后,进行第22 次重复检查
+[2026-05-21 03:36:43] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:43] [GENERAL] [info] 等待5 秒后,进行第23 次重复检查
+[2026-05-21 03:36:48] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:48] [GENERAL] [info] 等待5 秒后,进行第24 次重复检查
+[2026-05-21 03:36:53] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:53] [GENERAL] [info] 等待5 秒后,进行第25 次重复检查
+[2026-05-21 03:36:58] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:36:58] [GENERAL] [info] 等待5 秒后,进行第26 次重复检查
+[2026-05-21 03:37:04] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:37:04] [GENERAL] [info] 等待5 秒后,进行第27 次重复检查
+[2026-05-21 03:37:09] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:37:09] [GENERAL] [info] 等待5 秒后,进行第28 次重复检查
+[2026-05-21 03:37:14] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:37:14] [GENERAL] [info] 等待5 秒后,进行第29 次重复检查
+[2026-05-21 03:37:20] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:37:20] [GENERAL] [info] 等待5 秒后,进行第30 次重复检查
+[2026-05-21 03:37:25] [GENERAL] [info] Custom check arguments DUTC getIgmpIntfInfo -intf $intf(DUTC,PORT0) -querier querier2
+		expr [string equal -nocase $querier2 $addr(DUTC,PORT0)] failed!
+[2026-05-21 03:37:25] [Check] [info] Index: 1.2
+Description: 检查DUTC的PORT0接口为非查询器
+Result: failed
+[2026-05-21 03:37:25] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "查询器选举错误，在DUTC上查看查询器地址为$querier2为自己"
+[2026-05-21 03:37:25] [GENERAL] [info] 测试调试信息：  查询器选举错误，在DUTC上查看查询器地址为149.8.163.1为自己
+[2026-05-21 03:37:25] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUTC,PORT0): Vlan-Interface2005
+addr(DUTC,PORT0): 149.8.163.2
+querier2: 149.8.163.1
+[2026-05-21 03:37:25] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUTC cmd: display igmp interface Vlan-Interface2005, screen: display igmp interface Vlan-Interface2005 Vlan-interface2005(149.8.163.3):   IGMP is enabled.   IGMP version: 2   Query interval for IGMP: 125s   Other querier present time for IGMP: 255s   Maximum query response time for IGMP: 10s   Querier for IGMP: 149.8.163.1 <H3C>}
+[2026-05-21 03:37:28] [Check] [info] Index: 1.3
+Description: 检查DUTA的PORT1接口查询周期为75，即接口下的优先级高于全局的
+Result: skip
+[2026-05-21 03:37:32] [Step] [info] Index: 2
+Description: STEP2：测试其他查询器老化时间测试
+[2026-05-21 03:37:37] [GENERAL] [info] 03:37:37 : WAIT等待 130s...
+[2026-05-21 03:37:37] [Check] [info] Index: 2.1
+Description: 检查DUTC的PORT0接口变为查询器
+Result: skip
+[2026-05-21 03:37:39] [Step] [info] Index: 3
+Description: STEP3：测试健壮性系数
+[2026-05-21 03:37:41] [Check] [info] Index: 3.1
+Description: 检查DUTA的PORT1接口详细信息，健壮性系数、启动查询次数和最后组成员查询次数均为5
+Result: skip
+[2026-05-21 03:37:42] [Step] [info] Index: 4
+Description: STEP4：测试最大响应时间测试
+[2026-05-21 03:37:44] [Check] [info] Index: 4.1
+Description: 检查DUTA上IGMP接口信息，最大响应时间为39
+Result: skip
+[2026-05-21 03:37:45] [Step] [info] Index: 5
+Description: STEP5：测试最后组成员查询间隔
+[2026-05-21 03:37:49] [Check] [info] Index: 5.1
+Description: 检查DUTA上IGMP接口信息，最后组成员查询间隔为5，即接口下配置的优先级高于全局配置
+Result: skip
+[2026-05-21 03:37:53] [Step] [info] Index: 6
+Description: STEP6：测试最后组成员查询次数
+[2026-05-21 03:37:57] [Check] [info] Index: 6.1
+Description: 检查DUTA上IGMP接口信息，最后组成员查询次数为5，即接口下配置的优先级高于全局配置的
+Result: skip
+[2026-05-21 03:38:00] [Step] [info] Index: 7
+Description: STEP7：测试启动组成员查询间隔
+[2026-05-21 03:38:05] [Check] [info] Index: 7.1
+Description: 检查DUTA的PORT2接口启动查询间隔为20，接口下的配置优先级高于全局的
+Result: skip
+[2026-05-21 03:38:08] [Step] [info] Index: 8
+Description: STEP8：测试启动组成员查询次数
+[2026-05-21 03:38:12] [Check] [info] Index: 8.1
+Description: 检查DUTA的PORT2接口启动查询次数为4，接口下的配置优先级高于全局的
+Result: skip
+[2026-05-21 03:38:39] [GENERAL] [info] 逻辑设备 DUTC slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:38:39] [GENERAL] [info] 逻辑设备 DUTC slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:38:39] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:38:40] [GENERAL] [info] 逻辑设备 DUTC kernel信息无变化，通过检查。
+[2026-05-21 03:38:40] [GENERAL] [info] 逻辑设备 DUTC kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:38:40] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:38:44] [GENERAL] [info] 逻辑设备 DUTA slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:38:44] [GENERAL] [info] 逻辑设备 DUTA slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:38:44] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:38:46] [GENERAL] [info] 逻辑设备 DUTA kernel信息无变化，通过检查。
+[2026-05-21 03:38:46] [GENERAL] [info] 逻辑设备 DUTA kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:38:46] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:38:49] [GENERAL] [info] 逻辑设备 DUTB slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:38:49] [GENERAL] [info] 逻辑设备 DUTB slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:38:49] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:38:51] [GENERAL] [info] 逻辑设备 DUTB kernel信息无变化，通过检查。
+[2026-05-21 03:38:51] [GENERAL] [info] 逻辑设备 DUTB kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:38:51] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:39:00] [TestCase] [info] Execute: <a href="IGMPv1&v2_20.1.6.3_clear_1_20260521032957.xml" target="_blank"> IGMPv1&v2_20.1.6.3_clear_1.tcl</a>
+Result: --
+[2026-05-21 03:39:00] [GENERAL] [info] 
+[2026-05-21 03:39:00] [TestCase] [info] CHECK项执行时间: 159.62s
+[2026-05-21 03:39:00] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:39:00] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 03:39:00] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:39:00] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:39:00] [Device] [info] 设备窗口日志:
+[2026-05-21 03:39:00] [Device] [info] DUTC: <a href="DUTC_231684_42045161_20260521033421.log" target="_blank">DUTC_231684_42045161_20260521033421</a><div>&nbsp;</div>
+DUTA: <a href="DUTA_231684_42045161_20260521033426.log" target="_blank">DUTA_231684_42045161_20260521033426</a><div>&nbsp;</div>
+DUTB: <a href="DUTB_231684_42045161_20260521033431.log" target="_blank">DUTB_231684_42045161_20260521033431</a><div>&nbsp;</div>
+[2026-05-21 03:39:00] [TestInstrument] [info] TestMaster: <a href="TestMaster_IGMPv1&v2_20.1.6.3.2.3.1_1_1_1_20260521033421.xml" target="_blank">TestMaster_IGMPv1&v2_20.1.6.3.2.3.1_1_1_1_20260521033421</a><div>&nbsp;</div>
+[2026-05-21 03:39:00] [GENERAL] [info] TestCase End

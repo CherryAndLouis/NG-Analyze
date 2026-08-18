@@ -1,0 +1,417 @@
+[2026-05-21 00:13:31] [GENERAL] [info] TestCase Begin
+[2026-05-21 00:13:31] [TestCase] [info] Index: 20.1.11.19.2.1.1.6，20.1.11.19.2.2.4
+Title: 2.1.1.6autolearn模式下的trap特性/2.2.4secure状态下的trap特性
+Level: 2
+Weight: 5
+Module: Port-Security
+Type: FUN
+Design: autolearn模式下的trap特性
+Author: weiwei kf9811 2023/6/16 V9补齐V7
+Limitation: SimwareV9Device V9
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/2600f493/Port-Security_20.1.11.19_3.topo/231681/30.1.11.19_Port-Security/Port-Security_20.1.11.19.2.2.4_new_1_1_3.tcl
+[2026-05-21 00:13:31] [Topology] [info] Name: Port-Security_20.1.11.19_3.topo
+Description: DUT1 CmwV9Device
+	DUT2 CmwV9Device
+	DUT3 CmwV9Device
+	HOST LocalHost
+	Radius  SpecialServer
+	
+	Link1, DUT1 PORT1, DUT2 PORT1
+	Link2, DUT1 PORT2, Radius PORT1
+	link3, DUT1 PORT3, DUT3 PORT1
+	link4, DUT1 PORT4, HOST PORT0
+Picture: ./topos/Port-Security_20.1.11.19_3_20260521000823.png
+Map: HOST <===> LocalHost_42_229_2
+  PORT0 <----> 0002
+DUT1 <===> DUT1 [10.144.41.31:20160,10.144.41.31:20161]
+  PORT1 <----> GigabitEthernet2/0/2
+  PORT2 <----> GigabitEthernet2/0/1
+  PORT3 <----> GigabitEthernet2/0/0
+  PORT4 <----> GigabitEthernet2/0/3
+DUT2 <===> DUT3 [10.144.41.31:20144]
+  PORT1 <----> GigabitEthernet2/0/0
+DUT3 <===> DUT2 [10.144.41.31:20176]
+  PORT1 <----> GigabitEthernet2/0/0
+Radius <===> SpecialServer_1
+  PORT1 <----> 0000
+
+Alias: 
+[2026-05-21 00:13:35] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231681_42041745 成功！
+[2026-05-21 00:13:36] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 00:13:40] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041745_2 成功！
+[2026-05-21 00:13:45] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041745 成功！
+[2026-05-21 00:13:46] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 00:13:49] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231681_42041745 成功！
+[2026-05-21 00:13:51] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 00:13:51] [Device] [info] 设备版本信息:
+[2026-05-21 00:13:51] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 00:13:54] [Step] [info] Index: 1
+Description:  autolearn模式下的trap特性 
+[2026-05-21 00:14:09] [GENERAL] [info] 00:14:09 : WAIT等待 5s...
+[2026-05-21 00:14:14] [GENERAL] [info] Custom check arguments expr [string first $mac1 $InFo1]!= -1 && [string first $Mage1 $InFo1]!= -1 passed!
+[2026-05-21 00:14:14] [Check] [info] Index: 1.1
+Description: 设备端口学习到mac地址，并发送一个trap给用户
+Result: passed
+[2026-05-21 00:14:14] [Step] [info] Index: 2
+Description: 2.2.4secure模式下trap特性
+[2026-05-21 00:14:19] [GENERAL] [info] 00:14:19 : WAIT等待 5s...
+[2026-05-21 00:14:24] [GENERAL] [info] Custom check arguments expr [string first $mac2 $InFo2]!= -1 && [string first $Mage2 $InFo2]!= -1 failed!
+[2026-05-21 00:14:24] [Check] [info] Index: 2.1
+Description: 端口收到源mac未知报文触发入侵检测，发出trap
+Result: failed
+[2026-05-21 00:14:24] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "$InFo2"
+[2026-05-21 00:14:24] [GENERAL] [info] 测试调试信息：  [H3C-GigabitEthernet2/0/2]*May 20 15:41:09:091 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Send trap message to trap queue
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Parse trap message
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get generic trap type
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get enterprise OID
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Prepare to generate and send trap coldStart
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Create coldStart packet
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv2c trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv1 trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv2c trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv1 trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Search entries in snmpTargetParamsTable to match snmpTargetAddrParams traphost.public.10.1.1.1
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Process trap message in trap queue
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Parse trap message
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get generic trap type
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get enterprise OID
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Build hh3cSecureAddressLearned's variable-bindings
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get index-list of ifIndex's binding node ifIndex
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get index-list of hh3cSecureAddrMAC's binding node ifIndex
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get index-list of hh3cSecureAddrMAC's binding node hh3cSecureAddrMAC
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get index-list of hh3cSecureAddrMAC's binding node hh3cSecureAddrVlanID
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Prepare to generate and send trap hh3cSecureAddressLearned
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Create hh3cSecureAddressLearned packet
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv2c trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv1 trap
+
+*May 20 15:41:09:094 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv2c trap
+
+*May 20 15:41:09:094 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv1 trap
+
+*May 20 15:41:09:094 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Search entries in snmpTargetParamsTable to match snmpTargetAddrParams traphost.public.10.1.1.1
+
+*May 20 15:41:09:094 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get source IPv4 address for sending trap
+
+*May 20 15:41:09:101 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Check trap hh3cSecureAddressLearned's VACM
+
+*May 20 15:41:09:101 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get source IPv4 address for sending trap
+
+*May 20 15:41:09:101 2026 H3C SNMP/7/TRAP_PACKET: 
+
+   hh3cSecureAddressLearned trap<v1> send to: 10.1.1.1
+
+   time-stamp: 76279
+
+   UDP port: 162
+
+   Trap successfully sent
+
+*May 20 15:41:09:102 2026 H3C SNMP/7/VBLIST: 
+
+   ifIndex.4: 4
+
+*May 20 15:41:09:102 2026 H3C SNMP/7/VBLIST: 
+
+   hh3cSecureAddrMAC.4.0.2.0.2.0.2.3: 00.02.00.02.00.02
+
+*May 20 15:41:09:102 2026 H3C SNMP/7/TRAP_INFO: 
+
+   hh3cSecureAddressLearned successfully sent
+[2026-05-21 00:14:24] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+mac2: 00.02.00.02.00.02
+InFo2: [H3C-GigabitEthernet2/0/2]*May 20 15:41:09:091 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Send trap message to trap queue
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Parse trap message
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get generic trap type
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get enterprise OID
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Prepare to generate and send trap coldStart
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Create coldStart packet
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv2c trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv1 trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv2c trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv1 trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Search entries in snmpTargetParamsTable to match snmpTargetAddrParams traphost.public.10.1.1.1
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Process trap message in trap queue
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Parse trap message
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get generic trap type
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get enterprise OID
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Build hh3cSecureAddressLearned's variable-bindings
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get index-list of ifIndex's binding node ifIndex
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get index-list of hh3cSecureAddrMAC's binding node ifIndex
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get index-list of hh3cSecureAddrMAC's binding node hh3cSecureAddrMAC
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get index-list of hh3cSecureAddrMAC's binding node hh3cSecureAddrVlanID
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Prepare to generate and send trap hh3cSecureAddressLearned
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Create hh3cSecureAddressLearned packet
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv2c trap
+
+*May 20 15:41:09:093 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv1 trap
+
+*May 20 15:41:09:094 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv2c trap
+
+*May 20 15:41:09:094 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Encode SNMPv1 trap
+
+*May 20 15:41:09:094 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Search entries in snmpTargetParamsTable to match snmpTargetAddrParams traphost.public.10.1.1.1
+
+*May 20 15:41:09:094 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get source IPv4 address for sending trap
+
+*May 20 15:41:09:101 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Check trap hh3cSecureAddressLearned's VACM
+
+*May 20 15:41:09:101 2026 H3C SNMP/7/TRAP_INFO: 
+
+   Get source IPv4 address for sending trap
+
+*May 20 15:41:09:101 2026 H3C SNMP/7/TRAP_PACKET: 
+
+   hh3cSecureAddressLearned trap<v1> send to: 10.1.1.1
+
+   time-stamp: 76279
+
+   UDP port: 162
+
+   Trap successfully sent
+
+*May 20 15:41:09:102 2026 H3C SNMP/7/VBLIST: 
+
+   ifIndex.4: 4
+
+*May 20 15:41:09:102 2026 H3C SNMP/7/VBLIST: 
+
+   hh3cSecureAddrMAC.4.0.2.0.2.0.2.3: 00.02.00.02.00.02
+
+*May 20 15:41:09:102 2026 H3C SNMP/7/TRAP_INFO: 
+
+   hh3cSecureAddressLearned successfully sent
+
+Mage2: hh3cSecureViolation successfully sent
+[2026-05-21 00:15:02] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:15:02] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:15:02] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:15:03] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 00:15:03] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:15:03] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:15:09] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:15:09] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:15:09] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:15:09] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:15:10] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-21 00:15:12] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-21 00:15:13] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-21 00:15:13] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 00:15:13] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-21 00:15:13] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:15:16] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:15:16] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:15:16] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:15:18] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 00:15:18] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:15:18] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:15:20] [GENERAL] [warning] 逻辑设备DUT3没有清除配置!
+[2026-05-21 00:15:20] [GENERAL] [info] Logic device "DUT3":Added Configuration is "{interface GigabitEthernet2/0/0?port link-mode bridge} {interface GigabitEthernet2/0/0?shutdown}".
+[2026-05-21 00:15:20] [GENERAL] [info] Logic device "DUT3":Deleted Configuration is "{interface GigabitEthernet2/0/0?port link-mode route} {interface GigabitEthernet2/0/0?ip address 10.1.1.3 255.255.0.0}".
+[2026-05-21 00:15:23] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 00:15:23] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{interface GigabitEthernet2/0/1?port link-mode bridge} {interface GigabitEthernet2/0/1?shutdown} {interface GigabitEthernet2/0/2?shutdown}".
+[2026-05-21 00:15:23] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{interface GigabitEthernet2/0/1?port link-mode route}".
+[2026-05-21 00:15:26] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-21 00:15:26] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{interface GigabitEthernet2/0/0?port link-mode bridge} {interface GigabitEthernet2/0/0?shutdown}".
+[2026-05-21 00:15:26] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "{interface GigabitEthernet2/0/0?port link-mode route} {interface GigabitEthernet2/0/0?ip address 10.1.1.2 255.255.0.0}".
+[2026-05-21 00:15:27] [GENERAL] [info] 
+[2026-05-21 00:15:27] [TestCase] [info] CHECK项执行时间: 0.017s
+[2026-05-21 00:15:27] [TestCase] [info] 测试结论: NG
+[2026-05-21 00:15:27] [TestCase] [info] ERROR: 0
+WARNING: 6
+NOTICE: 0
+[2026-05-21 00:15:27] [TestCase] [info] 配置清除: No
+[2026-05-21 00:15:27] [TestCase] [info] 资源检查: Yes
+[2026-05-21 00:15:27] [Device] [info] 设备窗口日志:
+[2026-05-21 00:15:27] [Device] [info] DUT3: <a href="DUT2_231681_42041745_20260521001331.log" target="_blank">DUT2_231681_42041745_20260521001331</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42041745_2_20260521001336.log" target="_blank">DUT1_231681_42041745_2_20260521001336</a><div>&nbsp;</div><a href="DUT1_231681_42041745_20260521001336.log" target="_blank">DUT1_231681_42041745_20260521001336</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231681_42041745_20260521001346.log" target="_blank">DUT3_231681_42041745_20260521001346</a><div>&nbsp;</div>
+[2026-05-21 00:15:27] [TestInstrument] [info] TestMaster: <a href="TestMaster_Port-Security_20.1.11.19.2.2.4_new_1_1_3_20260521001331.xml" target="_blank">TestMaster_Port-Security_20.1.11.19.2.2.4_new_1_1_3_20260521001331</a><div>&nbsp;</div>
+[2026-05-21 00:15:27] [GENERAL] [info] TestCase End

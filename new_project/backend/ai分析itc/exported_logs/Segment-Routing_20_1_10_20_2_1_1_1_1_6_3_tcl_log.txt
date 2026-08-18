@@ -1,0 +1,748 @@
+[2026-05-21 01:56:49] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:56:49] [TestCase] [info] Index: 20.1.10.20.2.1.1_1,20.1.10.20.2.1.2_1,20.1.10.20.2.1.3_1,20.1.10.20.2.2.1_1,20.1.10.20.2.2.3_1,20.1.10.20.2.2.6_1
+Title: SR-LSP的建立,Adjacency SR-LSP节点的建立,TE隧道口引用SRLSP功能,SR-LSP转发功能,MTU测试,SR支持make-before-break功能
+Level: 3
+Weight: 5
+Module: Segment-Routing
+Type: FUN
+Design: 1、	配置SR-LSP，命令行指定LSP的名字，出接口或下一跳的方式，再指定出标签，出标签可以指定多个，能正确生成Buildrun。
+2、	将出接口使能MPLS能力，并建立TE隧道口，信令使用静态，引入该静态SR-LSP。SR-LSP能正确UP，隧道口也能正确UP。
+3、	undo掉静态SR-LSP的配置，能正确undo掉，隧道口DOWN。
+4、	恢复配置，去使能出接口的MPLS能力，隧道和表项DOWN
+5、	重新使能出接口MPLS能力，隧道和表项重新UP
+Author: guowei
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/a08d76ed/Segment-Routing_20.1.10.20_3.topo/231684/30.1.10.20_Segment-Routing/Segment-Routing_20.1.10.20.2.1.1_1_1_6_3.tcl
+[2026-05-21 01:56:49] [Topology] [info] Name: Segment-Routing_20.1.10.20_3.topo
+Description: DUT1 CmwV9Device
+RT2 CmwV9Device
+RT3 CmwV9Device
+
+link1, DUT1 E1, RT2 E1,P2P
+link2, RT2 E2, RT3 E2,P2P
+link5, DUT1 E3, RT3 E3,P2P
+Picture: ./topos/Segment-Routing_20.1.10.20_3_20260521015315.png
+Map: DUT1 <===> DUT1 [10.144.42.169:20816]
+  E1 <----> Ten-GigabitEthernet2/0/0*
+  E3 <----> Ten-GigabitEthernet2/0/1*
+  lo0 <----> loopback0
+RT2 <===> DUT2 [10.144.42.169:20832]
+  E1 <----> Ten-GigabitEthernet2/0/0*
+  E2 <----> Ten-GigabitEthernet2/0/4*
+  lo0 <----> loopback0
+RT3 <===> DUT3 [10.144.42.169:20784]
+  E2 <----> Ten-GigabitEthernet2/0/4*
+  E3 <----> Ten-GigabitEthernet2/0/0*
+  lo0 <----> loopback0
+
+Alias: 
+[2026-05-21 01:56:53] [Device] [info] RT2 ( DUT2 ) : 登录设备 DUT2_231684_42043535 成功！
+[2026-05-21 01:56:54] [Device] [info] RT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 01:56:58] [Device] [info] RT3 ( DUT3 ) : 登录设备 DUT3_231684_42043535 成功！
+[2026-05-21 01:57:00] [Device] [info] RT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:57:04] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043535 成功！
+[2026-05-21 01:57:05] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 01:57:06] [Device] [info] 设备版本信息:
+[2026-05-21 01:57:06] [Device] [info] RT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+RT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:57:06] [Device] [info] 接口状态信息:
+[2026-05-21 01:57:06] [Device] [info] RT2: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    2.2.2.2           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/0                          UP   UP       219.177.0.1       
+
+XGE2/0/4                          UP   UP       220.176.196.210   
+
+Vlan2001                          DOWN DOWN     --                
+
+Vlan2005                          ADM  DOWN     208.229.0.1       
+
+Vlan2009                          ADM  DOWN     197.236.0.1       
+
+Vlan2011                          ADM  DOWN     219.156.0.1       
+
+Vlan2022                          DOWN DOWN     --                
+
+Vlan2024                          ADM  DOWN     199.235.79.87     
+
+Vlan2026                          ADM  DOWN     202.72.61.62      
+
+Vlan2028                          ADM  DOWN     210.248.116.127   
+
+Vlan2030                          ADM  DOWN     195.3.69.25       
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+XGE2/0/1                          ADM  10G       A      A    2005 
+
+XGE2/0/2                          ADM  10G       A      A    2009 
+
+XGE2/0/3                          ADM  10G       A      A    2011 
+
+XGE2/0/5                          ADM  10G       A      A    2024 
+
+XGE2/0/6                          ADM  10G       A      A    2026 
+
+XGE2/0/7                          ADM  10G       A      A    2028 
+
+XGE2/0/8                          ADM  10G       A      A    2030 
+
+
+RT3: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    3.3.3.3           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/0                          UP   UP       215.72.0.1        
+
+XGE2/0/4                          UP   UP       220.176.0.1       
+
+Vlan2003                          DOWN DOWN     --                
+
+Vlan2007                          ADM  DOWN     221.45.0.1        
+
+Vlan2013                          ADM  DOWN     216.161.0.1       
+
+Vlan2015                          ADM  DOWN     223.95.0.1        
+
+Vlan2023                          DOWN DOWN     --                
+
+Vlan2025                          ADM  DOWN     199.235.0.1       
+
+Vlan2027                          ADM  DOWN     202.72.0.1        
+
+Vlan2032                          ADM  DOWN     220.58.33.162     
+
+Vlan2034                          ADM  DOWN     215.161.238.224   
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+XGE2/0/1                          ADM  10G       A      A    2007 
+
+XGE2/0/2                          ADM  10G       A      A    2013 
+
+XGE2/0/3                          ADM  10G       A      A    2015 
+
+XGE2/0/5                          ADM  10G       A      A    2025 
+
+XGE2/0/6                          ADM  10G       A      A    2027 
+
+XGE2/0/7                          ADM  10G       A      A    2032 
+
+XGE2/0/8                          ADM  10G       A      A    2034 
+
+
+DUT1: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    1.1.1.1           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/0                          UP   UP       219.177.220.156   
+
+XGE2/0/1                          UP   UP       215.72.151.176    
+
+Vlan2000                          DOWN DOWN     --                
+
+Vlan2002                          DOWN DOWN     --                
+
+Vlan2008                          ADM  DOWN     197.236.230.48    
+
+Vlan2010                          ADM  DOWN     219.156.176.165   
+
+Vlan2012                          ADM  DOWN     216.161.13.232    
+
+Vlan2014                          ADM  DOWN     223.95.244.172    
+
+Vlan2016                          ADM  DOWN     193.220.254.6     
+
+Vlan2018                          ADM  DOWN     193.243.178.215   
+
+Vlan2020                          ADM  DOWN     204.177.115.62    
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+XGE2/0/2                          ADM  10G       A      A    2008 
+
+XGE2/0/3                          ADM  10G       A      A    2010 
+
+XGE2/0/4                          ADM  10G       A      A    2012 
+
+XGE2/0/5                          ADM  10G       A      A    2014 
+
+XGE2/0/6                          ADM  10G       A      A    2016 
+
+XGE2/0/7                          ADM  10G       A      A    2018 
+
+XGE2/0/8                          ADM  10G       A      A    2020 
+
+
+[2026-05-21 01:57:06] [TestCase] [info] Execute: <a href="Segment-Routing_20.1.10.20_setup_3_20260521015315.xml" target="_blank"> Segment-Routing_20.1.10.20_setup_3.tcl</a>
+Result: --
+[2026-05-21 01:57:08] [Step] [info] Index: 1
+Description: (对应测试步骤1)1、	DUT1与RT2直连接口上均配置IPv4地址，并使能MPLS能力。DUT1上配置静态SR-LSP，下一跳地址为E1所连RT2的接口地址。配置MPLS TE隧道，使用信令为静态并引入配置的静态SR-LSP，隧道口配置目的地址为SMB PORT1接口地址,DUT1隧道正确UP，查看静态SR-LSP表项，能看到静态SR-LSP表项UP
+[2026-05-21 01:57:21] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:57:21] [Check] [info] Index: 1.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:57:22] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:57:22] [Check] [info] Index: 1.2
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:57:22] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type adjacency -name $adjname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:57:22] [Check] [info] Index: 1.3
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:57:22] [Step] [info] Index: 2
+Description: (对应测试步骤2)2、	DUT1删除全局配置的静态SR-LSP,DUT1隧道口DOWN，查看SR-LSP表项消失，对应的静态SR-LSP配置删除
+[2026-05-21 01:57:24] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase DOWN $curState] failed!
+[2026-05-21 01:57:24] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:57:29] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase DOWN $curState] passed!
+[2026-05-21 01:57:29] [Check] [info] Index: 2.1
+Description: DUT1上Tunnel1接口down
+Result: passed
+[2026-05-21 01:57:30] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase "" $lspState] passed!
+[2026-05-21 01:57:30] [Check] [info] Index: 2.2
+Description: DUT1上静态SR-LSP表项消失
+Result: passed
+[2026-05-21 01:57:30] [Step] [info] Index: 3
+Description: (对应测试步骤3)3、	DUT1恢复步骤1的配置，DUT1隧道正确UP，查看静态SR-LSP表项，能看到静态SR-LSP表项UP
+[2026-05-21 01:57:33] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:57:33] [Check] [info] Index: 3.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:57:33] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:57:33] [Check] [info] Index: 3.2
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:57:33] [Step] [info] Index: 4
+Description: (对应测试步骤4)4、	DUT1将静态SR-LSP的出接口去使能MPLS能力，DUT1隧道口DOWN，查看SR-LSP表项为DOWN状态
+[2026-05-21 01:57:35] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase DOWN $curState] passed!
+[2026-05-21 01:57:35] [Check] [info] Index: 4.1
+Description: DUT1上Tunnel1接口DOWN
+Result: passed
+[2026-05-21 01:57:36] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] passed!
+[2026-05-21 01:57:36] [Check] [info] Index: 4.2
+Description: DUT1上静态SR-LSP表项DOWN
+Result: passed
+[2026-05-21 01:57:36] [Step] [info] Index: 5
+Description: (对应测试步骤5)5、	DUT1将出接口重新使能MPLS能力，DUT1隧道正确UP，查看静态SR-LSP表项，能看到静态SR-LSP表项UP
+[2026-05-21 01:57:38] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] failed!
+[2026-05-21 01:57:38] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:57:43] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:57:43] [Check] [info] Index: 5.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:57:43] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:57:43] [Check] [info] Index: 5.2
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:57:43] [Step] [info] Index: 6
+Description: Prefix测试
+[2026-05-21 01:57:47] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type "prefix path" -name prefix1 -lspState lspState
+        expr [string equal -nocase {UP UP} $lspState] passed!
+[2026-05-21 01:57:47] [Check] [info] Index: 6.1
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:57:50] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 01:57:52] [Step] [info] Index: 7
+Description: (对应测试步骤1)1、	RT2和RT3直连接口上均配置IPv4地址。RT2配置Adjacency SR-LSP，指定入标签，下一跳为RT3的E2的地址，RT2出接口使能MPLS能力。RT2上查看静态SR-LSP表项，DUT2上静态Adjacency SR-LSP表项UP，对应的入标签被CRLSP占用
+[2026-05-21 01:57:55] [GENERAL] [info] Custom check arguments RT2 getMplsStaticSrLspInfo -type adjacency -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] failed!
+[2026-05-21 01:57:55] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:58:00] [GENERAL] [info] Custom check arguments RT2 getMplsStaticSrLspInfo -type adjacency -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:58:00] [Check] [info] Index: 7.1
+Description: RT2上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:58:01] [GENERAL] [info] Custom check arguments RT2 getMplsForwardingIlmInfo -inLabel $label1 -nextHop nextHop
+        expr [string equal -nocase $addr(RT3,E2) $nextHop] passed!
+[2026-05-21 01:58:01] [Check] [info] Index: 7.2
+Description: RT2上对应的入标签被CRLSP占用
+Result: passed
+[2026-05-21 01:58:01] [Step] [info] Index: 8
+Description: (对应测试步骤2)2、	RT2删除静态SR-LSP的配置，DUT2查看Adjacency SR-LSP表项消失
+[2026-05-21 01:58:03] [GENERAL] [info] Custom check arguments RT2 getMplsStaticSrLspInfo -type adjacency -name $srname -lspState lspState
+        expr [string equal -nocase "" $lspState] passed!
+[2026-05-21 01:58:03] [Check] [info] Index: 8.1
+Description: RT2上静态SR-LSP表项消失
+Result: passed
+[2026-05-21 01:58:03] [Step] [info] Index: 9
+Description: (对应测试步骤3)3、	RT2恢复步骤1的配置，DUT2上静态Adjacency SR-LSP表项UP，对应的入标签被CRLSP占用
+[2026-05-21 01:58:05] [GENERAL] [info] Custom check arguments RT2 getMplsStaticSrLspInfo -type adjacency -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:58:05] [Check] [info] Index: 9.1
+Description: RT2上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:58:05] [GENERAL] [info] Custom check arguments RT2 getMplsForwardingIlmInfo -inLabel $label1 -nextHop nextHop
+        expr [string equal -nocase $addr(RT3,E2) $nextHop] passed!
+[2026-05-21 01:58:05] [Check] [info] Index: 9.2
+Description: RT2上对应的入标签被CRLSP占用
+Result: passed
+[2026-05-21 01:58:05] [Step] [info] Index: 10
+Description: (对应测试步骤4)4、	RT2将静态SR-LSP的出接口去使能MPLS能力，DUT2查看Adjacency SR-LSP表项为DOWN状态
+[2026-05-21 01:58:08] [GENERAL] [info] Custom check arguments RT2 getMplsStaticSrLspInfo -type adjacency -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] passed!
+[2026-05-21 01:58:08] [Check] [info] Index: 10.1
+Description: RT2上静态SR-LSP表项DOWN
+Result: passed
+[2026-05-21 01:58:08] [Step] [info] Index: 11
+Description: (对应测试步骤5)5、	RT2将出接口重新使能MPLS能力，DUT2上静态Adjacency SR-LSP表项UP，对应的入标签被CRLSP占用
+[2026-05-21 01:58:09] [GENERAL] [info] Custom check arguments RT2 getMplsStaticSrLspInfo -type adjacency -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:58:09] [Check] [info] Index: 11.1
+Description: RT2上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:58:10] [GENERAL] [info] Custom check arguments RT2 getMplsForwardingIlmInfo -inLabel $label1 -nextHop nextHop
+        expr [string equal -nocase $addr(RT3,E2) $nextHop] passed!
+[2026-05-21 01:58:10] [Check] [info] Index: 11.2
+Description: RT2上对应的入标签被CRLSP占用
+Result: passed
+[2026-05-21 01:58:11] [Step] [info] Index: 12
+Description: (对应测试步骤1)1、	DUT1与RT2直连接口上均配置IPv4地址，并使能MPLS能力。DUT1上配置静态SR-LSP，下一跳地址为E1所连RT2的接口地址。配置MPLS TE隧道，使用信令为静态并引入配置的静态SR-LSP，隧道口配置目的地址为SMB PORT1接口地址，隧道正确UP，查看静态SR-LSP表项，能看到静态SR-LSP表项UP
+[2026-05-21 01:58:15] [Device] [notice] DUT1 ( DUT1 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-21 01:58:24] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:58:24] [Check] [info] Index: 12.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:58:24] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:58:24] [Check] [info] Index: 12.2
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:58:24] [Step] [info] Index: 13
+Description: (对应测试步骤2)2、	DUT1上隧道口去引用静态SR-LSP，查看SR-LSP表项DOWN
+[2026-05-21 01:58:26] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] passed!
+[2026-05-21 01:58:26] [Check] [info] Index: 13.1
+Description: DUT1上静态SR-LSP表项DOWN
+Result: passed
+[2026-05-21 01:58:26] [Step] [info] Index: 14
+Description: (对应测试步骤3)3、	DUT1恢复步骤1的配置，隧道正确UP，查看静态SR-LSP表项，能看到静态SR-LSP表项UP
+[2026-05-21 01:58:28] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:58:28] [Check] [info] Index: 14.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:58:28] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:58:28] [Check] [info] Index: 14.2
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:58:28] [Step] [info] Index: 15
+Description: (对应测试步骤4)4、	DUT1将信令协议更改为其他类型（如RSVP），查看SR-LSP表项DOWN
+[2026-05-21 01:58:30] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] passed!
+[2026-05-21 01:58:30] [Check] [info] Index: 15.1
+Description: DUT1上静态SR-LSP表项DOWN
+Result: passed
+[2026-05-21 01:58:30] [Step] [info] Index: 16
+Description: (对应测试步骤5)5、	将信令协议重新更改回静态，隧道正确UP，查看静态SR-LSP表项，能看到静态SR-LSP表项UP
+[2026-05-21 01:58:31] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:58:31] [Check] [info] Index: 16.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:58:32] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:58:32] [Check] [info] Index: 16.2
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:58:32] [Step] [info] Index: 17
+Description: (对应测试步骤6)6、	DUT1上配置一条新的静态SR-LSP并生效，将TE隧道口下引用的静态SR-LSP直接修改为新配置的静态SR-LSP，新配置的SR-LSP表项UP，旧的SR-LSP表项DOWN，期间隧道不会DOWN
+[2026-05-21 01:58:36] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:58:36] [Check] [info] Index: 17.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:58:37] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname2 -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:58:37] [Check] [info] Index: 17.2
+Description: DUT1上新静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:58:37] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] failed!
+[2026-05-21 01:58:37] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:58:42] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] failed!
+[2026-05-21 01:58:42] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:58:48] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] failed!
+[2026-05-21 01:58:48] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:58:53] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] failed!
+[2026-05-21 01:58:53] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 01:58:58] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] passed!
+[2026-05-21 01:58:58] [Check] [info] Index: 17.3
+Description: DUT1上旧静态SR-LSP表项down
+Result: passed
+[2026-05-21 01:58:58] [Step] [info] Index: 18
+Description: (对应测试步骤7)7、	DUT1上配置一条隧道引用后可以UP的CR-LSP，将隧道内引用的静态SR-LSP直接修改为该CR-LSP，可以直接修改，新配置的CR-LSP表项UP，旧的SR-LSP表项DOWN，期间隧道不会DOWN
+[2026-05-21 01:59:02] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:59:02] [Check] [info] Index: 18.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:59:02] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticCrLspInfo -name $crname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:59:02] [Check] [info] Index: 18.2
+Description: DUT1上新静态CR-LSP表项up
+Result: passed
+[2026-05-21 01:59:03] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname2 -lspState lspState
+        expr [string equal -nocase DOWN $lspState] passed!
+[2026-05-21 01:59:03] [Check] [info] Index: 18.3
+Description: DUT1上旧静态SR-LSP表项down
+Result: passed
+[2026-05-21 01:59:03] [Step] [info] Index: 19
+Description: (对应测试步骤8)8、	DUT1上将引用的CR-LSP，直接修改回静态SR-LSP，也可以直接修改，新配置的SR-LSP表项UP，旧的CR-LSP表项DOWN，期间隧道不会DOWN
+[2026-05-21 01:59:05] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:59:05] [Check] [info] Index: 19.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:59:05] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticCrLspInfo -name $crname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] passed!
+[2026-05-21 01:59:05] [Check] [info] Index: 19.2
+Description: DUT1上静态CR-LSP表项DOWN
+Result: passed
+[2026-05-21 01:59:06] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:59:06] [Check] [info] Index: 19.3
+Description: DUT1上新静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:59:06] [Step] [info] Index: 20
+Description: (对应测试步骤9)9、	将DUT1全局的静态SR-LSP配置删除，无删除的SR-LSP表项，隧道DOWN。
+[2026-05-21 01:59:09] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase DOWN $curState] passed!
+[2026-05-21 01:59:09] [Check] [info] Index: 20.1
+Description: DUT1上Tunnel1接口DOWN
+Result: passed
+[2026-05-21 01:59:09] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase "" $lspState] passed!
+[2026-05-21 01:59:09] [Check] [info] Index: 20.2
+Description: DUT1上静态SR-LSP表项1消失
+Result: passed
+[2026-05-21 01:59:09] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname2 -lspState lspState
+        expr [string equal -nocase "" $lspState] passed!
+[2026-05-21 01:59:09] [Check] [info] Index: 20.3
+Description: DUT1上静态SR-LSP表项2消失
+Result: passed
+[2026-05-21 01:59:09] [Step] [info] Index: 21
+Description: (对应测试步骤10)10、	配置恢复到步骤8，隧道正确UP，查看静态SR-LSP表项，能看到静态SR-LSP表项UP
+[2026-05-21 01:59:13] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:59:13] [Check] [info] Index: 21.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:59:13] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:59:13] [Check] [info] Index: 21.2
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:59:17] [Step] [info] Index: 22
+Description: (对应测试步骤1)1、	DUT1、RT3直连接口E3上均配置IPv4地址，并使能MPLS能力，DUT1是头结点配置LSP，RT3是Adjacency节点，入方向匹配DUT1栈顶标签。DUT1上配置静态SR-LSP，下一跳地址为E3所连RT3的接口地址，配置MPLS TE隧道，使用信令为静态并引入配置的静态SR-LSP，隧道口配置目的地址为SMB PORT1接口地址，DUT1隧道正确UP，查看静态SR-LSP表项，能看到静态SR-LSP表项UP。查看MPLS LSP转发表项、NHLFE表项、FIB表项等，均和配置相符，FIB表项携带的TOKEN值能迭代到配置的SR出标签
+[2026-05-21 01:59:22] [Device] [notice] DUT1 ( DUT1 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-21 01:59:31] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 01:59:31] [Check] [info] Index: 22.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 01:59:32] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 01:59:32] [Check] [info] Index: 22.2
+Description: DUT1上静态SR-LSP表项up
+Result: passed
+[2026-05-21 01:59:32] [GENERAL] [info] Custom check arguments DUT1 getMplsLsp -protocol static-cr -outLabel ol
+        expr [string equal -nocase $label1 $ol] passed!
+[2026-05-21 01:59:32] [Check] [info] Index: 22.3
+Description: DUT1上MPLS LSP转发表项正常
+Result: passed
+[2026-05-21 01:59:33] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,E2) -mask 24 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf -outLabel outLabel
+        expr [string equal -nocase $label1 $outLabel] passed!
+[2026-05-21 01:59:33] [Check] [info] Index: 22.4
+Description: FIB表项携带的TOKEN值能迭代到配置的SR出标签
+Result: passed
+[2026-05-21 01:59:33] [Step] [info] Index: 23
+Description: (对应测试步骤2)2、	DUT1配置目的地址为测试仪PORT1的静态路由，下一跳为隧道口，优先级设置为最高，从SMB PORT2打入流量，使得流量按配置的静态SR-LSP转发，RT3配置的Adjacency节点入标签能匹配DUT1发来的数据报文的栈顶标签，并将栈顶标签弹出，数据报文转至测试仪接口PORT1，SMB PORT1收到SMB PORT2打入的流量
+[2026-05-21 01:59:34] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-Tunnel1]sys
+[2026-05-21 01:59:39] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -timeout 100 -milliseconds 100 -target $addr(RT3,E2) -passRate 100]==1 passed!
+[2026-05-21 01:59:39] [Check] [info] Index: 23.1
+Description: 目的地址为激活的ingress LSP时，可以ping通
+Result: passed
+[2026-05-21 01:59:39] [Step] [info] Index: 24
+Description: (对应测试步骤3)3、	删除DUT1上出接口的MPLS能力，SMB PORT2未收到流量，DUT1静态SR-LSP表项DOWN
+[2026-05-21 01:59:41] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname -lspState lspState
+        expr [string equal -nocase DOWN $lspState] passed!
+[2026-05-21 01:59:41] [Check] [info] Index: 24.1
+Description: DUT1上静态SR-LSP表项down
+Result: passed
+[2026-05-21 01:59:41] [Step] [info] Index: 25
+Description: (对应测试步骤4)4、	恢复DUT1上出接口的MPLS能力，SMB PORT1收到SMB PORT2打入的流量
+[2026-05-21 01:59:45] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -timeout 100 -milliseconds 100 -target $addr(RT3,E2) -passRate 100 -size 8000]==1 passed!
+[2026-05-21 01:59:45] [Check] [info] Index: 25.1
+Description: 目的地址为激活的ingress LSP时，可以ping通
+Result: passed
+[2026-05-21 01:59:52] [Step] [info] Index: 26
+Description: (对应测试步骤1)1、	DUT1、RT2、RT3所有连接接口均配置IPV4地址，并使能MPLS能力，DUT1作为头节点配置LSP，RT2和RT3作为Adjacency节点，DUT1配置两条SR-LSP，一条名字为S3的沿着链路E3进行转发的，一条名字为S1的沿着链路E1进行转发，创建隧道口引用S1方向的SR-LSP并生效。RT2配置Adjacency表项，匹配DUT1发来的栈顶标签，RT3配置Adjacency表项，匹配DUT1的E3出方向的栈顶标签与RT2的E2出方向的栈顶标签（通过配置，使得RT3接受到的栈顶标签不同，因而RT3配置两条Adjacency，分别匹配不同入方向的标签），DUT1隧道正确UP，查看静态SR-LSP表项，能看到静态SR-LSP表项UP，同时DUT2和RT3作为Adjacency节点的表项也能正确UP
+[2026-05-21 02:00:02] [Device] [notice] DUT1 ( DUT1 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-21 02:00:09] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-Tunnel1]sys
+[2026-05-21 02:00:11] [GENERAL] [info] Custom check arguments DUT1 getTunIntfInfo -intf $intf(DUT1,TE1) -curState curState
+        expr [string equal -nocase UP $curState] passed!
+[2026-05-21 02:00:11] [Check] [info] Index: 26.1
+Description: DUT1上Tunnel1接口UP
+Result: passed
+[2026-05-21 02:00:12] [GENERAL] [info] Custom check arguments DUT1 getMplsStaticSrLspInfo -type lsp -name $srname2 -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 02:00:12] [Check] [info] Index: 26.2
+Description: DUT1上静态SR-LSP表项2up
+Result: passed
+[2026-05-21 02:00:12] [GENERAL] [info] Custom check arguments RT2 getMplsStaticSrLspInfo -type adjacency -name $srname2 -lspState lspState
+        expr [string equal -nocase UP $lspState] passed!
+[2026-05-21 02:00:12] [Check] [info] Index: 26.3
+Description: RT2上静态SR-LSP adj表项2up
+Result: passed
+[2026-05-21 02:00:12] [Step] [info] Index: 27
+Description: (对应测试步骤2)2、	DUT1配置TE隧道口，引用沿着E1转发的S1，并配置到SMB PORT1的静态路由，使用TE隧道口转发，DUT1查看FIB表项，迭代标签沿着E1路径转发，SMB PORT1收到流量，无丢包，查看隧道，使用的SR-LSP为S1
+[2026-05-21 02:00:14] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 02:00:16] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase "$addr(RT2,E1) {}" $nexthop] passed!
+[2026-05-21 02:00:16] [Check] [info] Index: 27.1
+Description: DUT1查看FIB表项，迭代标签沿着E1路径转发
+Result: passed
+[2026-05-21 02:00:18] [Step] [info] Index: 28
+Description: (对应测试步骤3)3、	DUT1将隧道内引用的SR-LSP切换为指向E3方向的S3，DUT1查看FIB表项，迭代标签变为沿着E3路径转发，切换完成前后SMB PORT1无丢包，并且查看隧道，使用的SR-LSP为S3
+[2026-05-21 02:00:21] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase $addr(RT3,E3) $nexthop] failed!
+[2026-05-21 02:00:21] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:00:27] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase $addr(RT3,E3) $nexthop] failed!
+[2026-05-21 02:00:27] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:00:32] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase $addr(RT3,E3) $nexthop] passed!
+[2026-05-21 02:00:32] [Check] [info] Index: 28.1
+Description: DUT1查看FIB表项，迭代标签沿着E3路径转发
+Result: passed
+[2026-05-21 02:00:32] [Step] [info] Index: 29
+Description: (对应测试步骤4)4、	DUT1将隧道内引用的SR-LSP切换回E1方向的S1，DUT1查看FIB表项，迭代标签沿着E1路径转发，SMB PORT1收到流量，无丢包，查看隧道，使用的SR-LSP为S1
+[2026-05-21 02:00:33] [GENERAL] [info] 02:00:33 : WAIT等待 5s...
+[2026-05-21 02:00:40] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase "$addr(RT2,E1) {}" $nexthop] failed!
+[2026-05-21 02:00:40] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:00:46] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase "$addr(RT2,E1) {}" $nexthop] failed!
+[2026-05-21 02:00:46] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:00:52] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase "$addr(RT2,E1) {}" $nexthop] failed!
+[2026-05-21 02:00:52] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:00:58] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase "$addr(RT2,E1) {}" $nexthop] failed!
+[2026-05-21 02:00:58] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:01:03] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase "$addr(RT2,E1) {}" $nexthop] failed!
+[2026-05-21 02:01:03] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:01:09] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase "$addr(RT2,E1) {}" $nexthop] failed!
+[2026-05-21 02:01:09] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 02:01:15] [GENERAL] [info] Custom check arguments DUT1 getFIBInfo -dstIP $addr(RT3,lo0) -mask 32 -token token
+        DUT1 getMplsForwardingNhlfeInfo -nid $token -outIntf outIntf1
+        DUT1 getMplsForwardingNhlfeInfo -nid $outIntf1 -nextHop nexthop
+        expr [string equal -nocase "$addr(RT2,E1) {}" $nexthop] failed!
+[2026-05-21 02:01:15] [Check] [info] Index: 29.1
+Description: DUT1查看FIB表项，迭代标签沿着E1路径转发
+Result: failed
+[2026-05-21 02:01:15] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUT1查看FIB表项，$nexthop应为$addr(RT2,E1) {}"
+[2026-05-21 02:01:15] [GENERAL] [info] 测试调试信息：  DUT1查看FIB表项，215.72.0.1应为219.177.0.1 {}
+[2026-05-21 02:01:15] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(RT3,lo0): 3.3.3.3
+addr(RT2,E1): 219.177.0.1
+token: 268435457
+outIntf1: 30
+nexthop: 215.72.0.1
+[2026-05-21 02:01:15] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display fib 3.3.3.3 32, screen: display fib 3.3.3.3 32FIB entry count: 1Entries issued to hardware: 1Flag:  U:Usable   G:Gateway   H:Host   B:Blackhole   D:Dynamic   S:Static  R:Relay    F:FRR Destination/Mask   Nexthop         Flag     OutInterface/Token       Label3.3.3.3/32         0.0.0.0         USGH     268435457                Null       [H3C-Tunnel1]} {::DUT1 cmd: display mpls forwarding nhlfe 268435457 , screen: display mpls forwarding nhlfe 268435457Flags: T  - Forwarded through a tunnel       N  - Forwarded through the outgoing interface to the nexthop IP address       B  - Backup forwarding information       HB - Hot-Backup forwarding information       A  - Active forwarding information       M  - P2MP forwarding information       S  - Secondary backup pathNID        Tnl-Type   Flag    OutLabel Forwarding Info           Attri-Val--------------------------------------------------------------------------------268435457  TE         TA      -        30[H3C-Tunnel1]} {::DUT1 cmd: display mpls forwarding nhlfe 30 , screen: display mpls forwarding nhlfe 30Flags: T  - Forwarded through a tunnel       N  - Forwarded through the outgoing interface to the nexthop IP address       B  - Backup forwarding information       HB - Hot-Backup forwarding information       A  - Active forwarding information       M  - P2MP forwarding information       S  - Secondary backup pathNID        Tnl-Type   Flag    OutLabel Forwarding Info           Attri-Val--------------------------------------------------------------------------------30         SRLSP      NA      16       XGE2/0/1                  215.72.0.1[H3C-Tunnel1]}
+[2026-05-21 02:01:16] [Check] [info] Index: 29.2
+Description: RT3和DUT1之间ping IPv4/IPv6报文期间不断流。
+Result: skip
+[2026-05-21 02:01:16] [Step] [info] Index: 30
+Description: (对应测试步骤5)5、	DUT1配置一条无法生效的SR-LSP S2，并且这条不生效的SR-LSP在隧道中直接替换掉S1进行引用，DUT1查看隧道配置，已经配置为不生效的SR-LSP，但是查看隧道口信息，正在使用的仍然是S1的SR-LSP，查看流量，仍然按E1路径转发成功，SMB PORT1无丢包
+[2026-05-21 02:01:21] [Check] [info] Index: 30.1
+Description: DUT1查看FIB表项，迭代标签沿着E1路径转发
+Result: skip
+[2026-05-21 02:01:23] [Check] [info] Index: 30.2
+Description: RT3和DUT1之间ping IPv4/IPv6报文期间不断流。
+Result: skip
+[2026-05-21 02:01:23] [Step] [info] Index: 31
+Description: (对应测试步骤6)6、	DUT1配置新的隧道口，使用该隧道口引用S1，DUT1提示S1隧道口正在被使用，无法配置，查看隧道口配置，没有配置上，查看隧道使用的LSP，没有使用S1
+[2026-05-21 02:01:33] [Check] [info] Index: 31.1
+Description: DUT1上Tunnel2接口UP
+Result: skip
+[2026-05-21 02:01:33] [Step] [info] Index: 32
+Description: (对应测试步骤7)7、	DUT1将S2变为一条可以生效的SR-LSP，并且流量转向SMB PORT1。DUT1查看引用S2的隧道口，发现正在使用的隧道口切换为了S2，SMB PORT流量不曾中断。
+[2026-05-21 02:01:37] [Check] [info] Index: 32.1
+Description: DUT1查看FIB表项，迭代标签沿着S2路径转发
+Result: skip
+[2026-05-21 02:01:37] [Check] [info] Index: 32.2
+Description: 目的地址为激活的ingress LSP时，可以ping通
+Result: skip
+[2026-05-21 02:01:57] [GENERAL] [info] 逻辑设备 RT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:01:57] [GENERAL] [info] 逻辑设备 RT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:01:57] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:01:58] [GENERAL] [info] 逻辑设备 RT2 kernel信息无变化，通过检查。
+[2026-05-21 02:01:58] [GENERAL] [info] 逻辑设备 RT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:01:58] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:02:03] [GENERAL] [info] 逻辑设备 RT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:02:03] [GENERAL] [info] 逻辑设备 RT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:02:03] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:02:05] [GENERAL] [info] 逻辑设备 RT3 kernel信息无变化，通过检查。
+[2026-05-21 02:02:05] [GENERAL] [info] 逻辑设备 RT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:02:05] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:02:11] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:02:11] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:02:11] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:02:12] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:02:12] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:02:12] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:02:22] [TestCase] [info] Execute: <a href="Segment-Routing_20.1.10.20_clear_3_20260521015638.xml" target="_blank"> Segment-Routing_20.1.10.20_clear_3.tcl</a>
+Result: --
+[2026-05-21 02:02:22] [GENERAL] [info] 
+[2026-05-21 02:02:22] [TestCase] [info] CHECK项执行时间: 106.127s
+[2026-05-21 02:02:22] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:02:22] [TestCase] [info] ERROR: 0
+WARNING: 4
+NOTICE: 3
+[2026-05-21 02:02:22] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:02:22] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:02:22] [Device] [info] 设备窗口日志:
+[2026-05-21 02:02:22] [Device] [info] RT2: <a href="DUT2_231684_42043535_20260521015649.log" target="_blank">DUT2_231684_42043535_20260521015649</a><div>&nbsp;</div>
+RT3: <a href="DUT3_231684_42043535_20260521015655.log" target="_blank">DUT3_231684_42043535_20260521015655</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42043535_20260521015700.log" target="_blank">DUT1_231684_42043535_20260521015700</a><div>&nbsp;</div>
+[2026-05-21 02:02:22] [TestInstrument] [info] TestMaster: <a href="TestMaster_Segment-Routing_20.1.10.20.2.1.1_1_1_6_3_20260521015649.xml" target="_blank">TestMaster_Segment-Routing_20.1.10.20.2.1.1_1_1_6_3_20260521015649</a><div>&nbsp;</div>
+[2026-05-21 02:02:22] [GENERAL] [info] TestCase End

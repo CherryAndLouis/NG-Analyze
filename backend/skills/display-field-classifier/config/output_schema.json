@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "classify_display_fields_output",
+  "title": "Display Table Fields 分类输出",
+  "description": "classify_display_fields.py 的 JSON 输出格式。脚本只做分类，不生成代码，输出供 agent 消费。",
+
+  "type": "object",
+  "required": ["raw_cmd", "segments", "warnings"],
+  "properties": {
+    "raw_cmd": {
+      "type": "string",
+      "description": "命令原文。优先使用输入 JSON 的 query 字段（用户的原始查询），fallback 到 cmd 字段"
+    },
+    "segments": {
+      "type": "array",
+      "description": "分段分类结果。通常为 1 段；多段解析时（如 display ospf routing）包含多个 segment，每段对应一个命令变体的输出",
+      "items": {
+        "type": "object",
+        "required": ["cmd", "format_type", "classification", "must_fields", "recommend_fields", "optional_fields", "table_header", "syntax_demo"],
+        "properties": {
+          "cmd": {
+            "type": "string",
+            "description": "该段对应的完整命令（含参数），如 'display segment-routing ipv6 te policy'"
+          },
+          "format_type": {
+            "type": "string",
+            "enum": ["table", "key_value"],
+            "description": "输出格式类型：table=表格输出，key_value=键值对输出"
+          },
+          "classification": {
+            "type": "array",
+            "description": "字段级分类明细，每个字段独立一条",
+            "items": {
+              "type": "object",
+              "required": ["field", "description", "category", "source"],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "字段名，如 'IP Address'、'Type'"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "字段说明，来自 cmd_ke 的 desc 字段"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": ["must", "recommend", "optional", "exclude"],
+                  "description": "四级分类：must=必须检查，recommend=推荐检查，optional=可选检查，exclude=排除不检查"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": ["auto", "override"],
+                  "description": "分类来源：auto=自动分类，override=覆写配置覆盖"
+                }
+              }
+            }
+          },
+          "must_fields": {
+            "type": "array",
+            "description": "必须检查的字段名列表（category=must 的字段聚合）",
+            "items": { "type": "string" }
+          },
+          "recommend_fields": {
+            "type": "array",
+            "description": "推荐检查的字段名列表（category=recommend 的字段聚合）",
+            "items": { "type": "string" }
+          },
+          "optional_fields": {
+            "type": "array",
+            "description": "可选检查的字段名列表（category=optional 的字段聚合）",
+            "items": { "type": "string" }
+          },
+          "exclude_fields": {
+            "type": "array",
+            "description": "排除的字段名列表（category=exclude 的字段聚合）。仅当存在 exclude 字段时出现，无 exclude 字段时此键不存在",
+            "items": { "type": "string" }
+          },
+          "table_header": {
+            "type": "array",
+            "description": "完整表头列名列表。format_type=table 时有实际值；format_type=key_value 时为空数组 []",
+            "items": { "type": "string" }
+          },
+          "syntax_demo": {
+            "type": "object",
+            "description": "expect 模板字符串，供 agent 参考格式。模板中使用 <占位符> 表示变量，不绑定具体变量名",
+            "required": ["minimal", "standard"],
+            "properties": {
+              "minimal": {
+                "type": "string",
+                "description": "仅 must 字段的 expect 模板字符串。key_value 格式示例：\"expect=['Type: <Type>']\"；table 格式示例：\"expect=['_table(IP Address, MAC Address, <IP>, <MAC>)']\""
+              },
+              "standard": {
+                "type": "string",
+                "description": "must + recommend 字段的 expect 模板字符串"
+              }
+            }
+          }
+        }
+      }
+    },
+    "not_found_display_info": {
+      "type": "boolean",
+      "description": "是否未找到 display_info_table。仅异常时存在：true 表示输入 JSON 不是 display 类命令或 cmd_ke 未提取字段信息。此时 segments 为空数组"
+    },
+    "warnings": {
+      "type": "array",
+      "description": "警告信息列表，每个元素为一条警告文本。可能类型：未找到 display_info_table、覆写项忽略等",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,258 @@
+[2026-05-21 02:41:52] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:41:52] [TestCase] [info] Index: 2.15.1,2.15.2,2.15.3
+Title: 穿越全圆锥NAT; 穿越对称NAT; 穿越端口限制NAT
+Level: 3
+Weight: 5
+Module: STUN
+Type: FUN
+Design: 穿越全圆锥NAT; 穿越对称NAT; 穿越端口限制NAT
+Author: lisisi 11267
+Limitation: 
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/307d3e14/STUN_20.1.11.80_7.topo.MIRROR_1/231684/30.1.11.80_STUN/STUN_20.1.11.80.2.15.1_1_1_7.tcl
+[2026-05-21 02:41:52] [Topology] [info] Name: SDWAN_20.1.11.79_7.topo
+Description: DUT1	CmwV9Device
+DUT4	CmwV9Device
+DUT5	CmwV9Device
+DUT6	CmwV9Device
+DUT7	CmwV9Device
+DUT9	CmwV9Device
+
+link1, DUT1 PORT1, DUT9 PORT1, DUT4 PORT1
+link4, DUT9 PORT2, DUT5 PORT1, p2p
+link6, DUT4 PORT2, DUT6 PORT1, p2p
+link7, DUT5 PORT2, DUT7 PORT1, p2p
+Picture: ./topos/SDWAN_20.1.11.79_7_20260521021516.png
+Map: DUT1 <===> DUT9 [10.144.42.168:20336]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT4 <===> DUT4 [10.144.42.168:20272]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> Ten-GigabitEthernet2/0/10*
+DUT5 <===> DUT6 [10.144.42.168:20304]
+  PORT1 <----> Ten-GigabitEthernet2/0/1*
+  PORT2 <----> Ten-GigabitEthernet2/0/6*
+DUT6 <===> DUT7 [10.144.42.168:20320]
+  PORT1 <----> Ten-GigabitEthernet2/0/3*
+DUT7 <===> DUT5 [10.144.42.168:20288]
+  PORT1 <----> Ten-GigabitEthernet2/0/8*
+DUT9 <===> DUT1 [10.144.42.168:20352]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> Ten-GigabitEthernet2/0/7*
+
+Alias: 
+[2026-05-21 02:41:55] [Device] [info] DUT7 ( DUT5 ) : 登录设备 DUT5_231684_42044347 成功！
+[2026-05-21 02:41:57] [Device] [info] DUT7 ( DUT5 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:42:00] [Device] [info] DUT4 ( DUT4 ) : 登录设备 DUT4_231684_42044347 成功！
+[2026-05-21 02:42:01] [Device] [info] DUT4 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:42:05] [Device] [info] DUT5 ( DUT6 ) : 登录设备 DUT6_231684_42044347 成功！
+[2026-05-21 02:42:06] [Device] [info] DUT5 ( DUT6 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:42:10] [Device] [info] DUT9 ( DUT1 ) : 登录设备 DUT1_231684_42044347 成功！
+[2026-05-21 02:42:11] [Device] [info] DUT9 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal5 初始化！
+[2026-05-21 02:42:15] [Device] [info] DUT1 ( DUT9 ) : 登录设备 DUT9_231684_42044347 成功！
+[2026-05-21 02:42:16] [Device] [info] DUT1 ( DUT9 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-21 02:42:19] [Device] [info] DUT6 ( DUT7 ) : 登录设备 DUT7_231684_42044347 成功！
+[2026-05-21 02:42:21] [Device] [info] DUT6 ( DUT7 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:42:21] [Device] [info] 设备版本信息:
+[2026-05-21 02:42:21] [Device] [info] DUT7: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT5: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT9: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT6: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:42:21] [TestCase] [info] Execute: <a href="STUN_20.1.11.80_setup_7_20260521021516.xml" target="_blank"> STUN_20.1.11.80_setup_7.tcl</a>
+Result: --
+[2026-05-21 02:42:24] [Step] [info] Index: 1
+Description: 穿越全圆锥NAT组网，流量转发成功
+[2026-05-21 02:42:26] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display stun client info"]
+            expr [ regexp "Full Cone NAT" $info1 ]==1 && [ regexp "91.1.1.2/4000" $info1 ]==1 && [ regexp "41.1.1.1/4000" $info1 ]==1 failed!
+[2026-05-21 02:42:26] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:42:36] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display stun client info"]
+            expr [ regexp "Full Cone NAT" $info1 ]==1 && [ regexp "91.1.1.2/4000" $info1 ]==1 && [ regexp "41.1.1.1/4000" $info1 ]==1 failed!
+[2026-05-21 02:42:36] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:42:46] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display stun client info"]
+            expr [ regexp "Full Cone NAT" $info1 ]==1 && [ regexp "91.1.1.2/4000" $info1 ]==1 && [ regexp "41.1.1.1/4000" $info1 ]==1 passed!
+[2026-05-21 02:42:46] [Check] [info] Index: 1.1
+Description: CPE2上查看nat类型
+Result: passed
+[2026-05-21 02:42:47] [GENERAL] [info] Custom check arguments set info2 [DUT5 Send "display sdwan peer-connection status system-ip 211.0.0.10"]
+            expr [ regexp "Connected" $info2 ]==1 passed!
+[2026-05-21 02:42:47] [Check] [info] Index: 1.2
+Description: CPE2与RR1建立ssl连接
+Result: passed
+[2026-05-21 02:42:47] [GENERAL] [info] Custom check arguments set info3 [DUT5 Send "display sdwan site-tte site-id 10"]
+            expr [ regexp {110 &#92;s+ 211.0.0.10 &#92;s+ 1 &#92;s+ UP} $info3 ]!=-1 passed!
+[2026-05-21 02:42:47] [Check] [info] Index: 1.3
+Description: CPE2上获取RR1站点信息
+Result: passed
+[2026-05-21 02:42:47] [GENERAL] [info] Custom check arguments set info4 [DUT4 Send "display sdwan tte connection site-id 30"]
+            expr [ regexp -nocase "Number of connections: 1" $info4 ]==1 && [ regexp -nocase "Destination IP/port: 41.1.1.1/4000" $info4 ]==1 && [ regexp -nocase "Status: Reachable" $info4 ]==1 failed!
+[2026-05-21 02:42:47] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:42:58] [GENERAL] [info] Custom check arguments set info4 [DUT4 Send "display sdwan tte connection site-id 30"]
+            expr [ regexp -nocase "Number of connections: 1" $info4 ]==1 && [ regexp -nocase "Destination IP/port: 41.1.1.1/4000" $info4 ]==1 && [ regexp -nocase "Status: Reachable" $info4 ]==1 passed!
+[2026-05-21 02:42:58] [Check] [info] Index: 1.4
+Description: CPE1上与CPE2建立tte连接
+Result: passed
+[2026-05-21 02:42:58] [GENERAL] [info] Custom check arguments set info5 [DUT5 Send "display sdwan tte connection site-id 20"]
+            expr [ regexp -nocase "Number of connections: 1" $info5 ]==1 && [ regexp -nocase "Source IP/port: 91.1.1.2/4000" $info5 ]==1 && [ regexp -nocase "Status: Reachable" $info5 ]==1 passed!
+[2026-05-21 02:42:58] [Check] [info] Index: 1.5
+Description: CPE2上与CPE1建立tte连接
+Result: passed
+[2026-05-21 02:42:59] [Device] [info] DUT6 ( DUT7 ) : packet loss :0.0%
+[2026-05-21 02:42:59] [Check] [info] Index: 1.6
+Description: DUT6与DUT7可以ping通
+Result: passed
+[2026-05-21 02:43:00] [Device] [info] DUT6 ( DUT7 ) : packet loss :0.0%
+[2026-05-21 02:43:00] [Check] [info] Index: 1.7
+Description: DUT6与DUT7可以ipv6-ping通
+Result: passed
+[2026-05-21 02:43:04] [Step] [info] Index: 2
+Description: 穿越对称NAT组网，流量转发成功
+[2026-05-21 02:43:06] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display stun client info"]
+            expr [ regexp "Symmetric NAT" $info1 ]==1 && [ regexp "91.1.1.2/4000" $info1 ]==1 && [ regexp "41.1.1.1" $info1 ]==1 failed!
+[2026-05-21 02:43:06] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:43:16] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display stun client info"]
+            expr [ regexp "Symmetric NAT" $info1 ]==1 && [ regexp "91.1.1.2/4000" $info1 ]==1 && [ regexp "41.1.1.1" $info1 ]==1 failed!
+[2026-05-21 02:43:16] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:43:27] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display stun client info"]
+            expr [ regexp "Symmetric NAT" $info1 ]==1 && [ regexp "91.1.1.2/4000" $info1 ]==1 && [ regexp "41.1.1.1" $info1 ]==1 failed!
+[2026-05-21 02:43:27] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:43:37] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display stun client info"]
+            expr [ regexp "Symmetric NAT" $info1 ]==1 && [ regexp "91.1.1.2/4000" $info1 ]==1 && [ regexp "41.1.1.1" $info1 ]==1 passed!
+[2026-05-21 02:43:37] [Check] [info] Index: 2.1
+Description: CPE2上查看nat类型
+Result: passed
+[2026-05-21 02:43:37] [GENERAL] [info] Custom check arguments set info2 [DUT5 Send "display sdwan peer-connection status system-ip 211.0.0.10"]
+            expr [ regexp "Connected" $info2 ]==1 passed!
+[2026-05-21 02:43:37] [Check] [info] Index: 2.2
+Description: CPE2与RR1建立ssl连接
+Result: passed
+[2026-05-21 02:43:37] [GENERAL] [info] Custom check arguments set info3 [DUT5 Send "display sdwan site-tte site-id 10"]
+            expr [ regexp {110 &#92;s+ 211.0.0.10 &#92;s+ 1 &#92;s+ UP} $info3 ]!=-1 passed!
+[2026-05-21 02:43:37] [Check] [info] Index: 2.3
+Description: CPE2上获取RR1站点信息
+Result: passed
+[2026-05-21 02:43:38] [GENERAL] [info] Custom check arguments set info4 [DUT4 Send "display sdwan tte connection site-id 30"]
+            expr [ regexp -nocase "Number of connections: 1" $info4 ]==1 && [ regexp -nocase "Destination IP/port: 41.1.1.1" $info4 ]==1 && [ regexp -nocase "Status: Reachable" $info4 ]==1 failed!
+[2026-05-21 02:43:38] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:43:48] [GENERAL] [info] Custom check arguments set info4 [DUT4 Send "display sdwan tte connection site-id 30"]
+            expr [ regexp -nocase "Number of connections: 1" $info4 ]==1 && [ regexp -nocase "Destination IP/port: 41.1.1.1" $info4 ]==1 && [ regexp -nocase "Status: Reachable" $info4 ]==1 failed!
+[2026-05-21 02:43:48] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:43:58] [GENERAL] [info] Custom check arguments set info4 [DUT4 Send "display sdwan tte connection site-id 30"]
+            expr [ regexp -nocase "Number of connections: 1" $info4 ]==1 && [ regexp -nocase "Destination IP/port: 41.1.1.1" $info4 ]==1 && [ regexp -nocase "Status: Reachable" $info4 ]==1 failed!
+[2026-05-21 02:43:58] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:44:09] [GENERAL] [info] Custom check arguments set info4 [DUT4 Send "display sdwan tte connection site-id 30"]
+            expr [ regexp -nocase "Number of connections: 1" $info4 ]==1 && [ regexp -nocase "Destination IP/port: 41.1.1.1" $info4 ]==1 && [ regexp -nocase "Status: Reachable" $info4 ]==1 failed!
+[2026-05-21 02:44:09] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-21 02:44:19] [GENERAL] [info] Custom check arguments set info4 [DUT4 Send "display sdwan tte connection site-id 30"]
+            expr [ regexp -nocase "Number of connections: 1" $info4 ]==1 && [ regexp -nocase "Destination IP/port: 41.1.1.1" $info4 ]==1 && [ regexp -nocase "Status: Reachable" $info4 ]==1 failed!
+[2026-05-21 02:44:19] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-21 02:44:29] [GENERAL] [info] Custom check arguments set info4 [DUT4 Send "display sdwan tte connection site-id 30"]
+            expr [ regexp -nocase "Number of connections: 1" $info4 ]==1 && [ regexp -nocase "Destination IP/port: 41.1.1.1" $info4 ]==1 && [ regexp -nocase "Status: Reachable" $info4 ]==1 failed!
+[2026-05-21 02:44:29] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-21 02:44:39] [GENERAL] [info] Custom check arguments set info4 [DUT4 Send "display sdwan tte connection site-id 30"]
+            expr [ regexp -nocase "Number of connections: 1" $info4 ]==1 && [ regexp -nocase "Destination IP/port: 41.1.1.1" $info4 ]==1 && [ regexp -nocase "Status: Reachable" $info4 ]==1 failed!
+[2026-05-21 02:44:39] [Check] [info] Index: 2.4
+Description: CPE1上与CPE2建立tte连接
+Result: failed
+[2026-05-21 02:44:39] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "tte信息:$info4"
+[2026-05-21 02:44:39] [GENERAL] [info] 测试调试信息：  tte信息:Number of connections: 0
+[2026-05-21 02:44:39] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+info4: Number of connections: 0
+
+
+[2026-05-21 02:44:39] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT4 cmd: display sdwan tte connection site-id 30, screen: display sdwan tte connection site-id 30Number of connections: 0<H3C>}
+[2026-05-21 02:44:39] [Check] [info] Index: 2.5
+Description: CPE2上与CPE1建立tte连接
+Result: skip
+[2026-05-21 02:44:39] [Check] [info] Index: 2.6
+Description: DUT6与DUT7可以ping通
+Result: skip
+[2026-05-21 02:44:40] [Check] [info] Index: 2.7
+Description: DUT6与DUT7可以ipv6-ping通
+Result: skip
+[2026-05-21 02:44:44] [Step] [info] Index: 3
+Description: 穿越端口限制组网，流量转发成功
+[2026-05-21 02:44:45] [Check] [info] Index: 3.1
+Description: CPE2上查看nat类型
+Result: skip
+[2026-05-21 02:44:45] [Check] [info] Index: 3.2
+Description: CPE2与RR1建立ssl连接
+Result: skip
+[2026-05-21 02:44:45] [Check] [info] Index: 3.3
+Description: CPE2上获取RR1站点信息
+Result: skip
+[2026-05-21 02:44:45] [Check] [info] Index: 3.4
+Description: CPE1上与CPE2建立tte连接
+Result: skip
+[2026-05-21 02:44:45] [Check] [info] Index: 3.5
+Description: CPE2上与CPE1建立tte连接
+Result: skip
+[2026-05-21 02:44:45] [Check] [info] Index: 3.6
+Description: DUT6与DUT7可以ping通
+Result: skip
+[2026-05-21 02:44:45] [Check] [info] Index: 3.7
+Description: DUT6与DUT7可以ipv6-ping通
+Result: skip
+[2026-05-21 02:44:51] [GENERAL] [info] 逻辑设备 DUT7 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:44:51] [GENERAL] [info] 逻辑设备 DUT7 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:44:51] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:44:52] [GENERAL] [info] 逻辑设备 DUT7 kernel信息无变化，通过检查。
+[2026-05-21 02:44:52] [GENERAL] [info] 逻辑设备 DUT7 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:44:52] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:44:56] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:44:56] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:44:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:44:57] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 02:44:57] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:44:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:45:01] [GENERAL] [info] 逻辑设备 DUT5 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:01] [GENERAL] [info] 逻辑设备 DUT5 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:01] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:45:02] [GENERAL] [info] 逻辑设备 DUT5 kernel信息无变化，通过检查。
+[2026-05-21 02:45:02] [GENERAL] [info] 逻辑设备 DUT5 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:45:02] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:45:08] [GENERAL] [info] 逻辑设备 DUT9 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:08] [GENERAL] [info] 逻辑设备 DUT9 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:08] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:45:09] [GENERAL] [info] 逻辑设备 DUT9 kernel信息无变化，通过检查。
+[2026-05-21 02:45:09] [GENERAL] [info] 逻辑设备 DUT9 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:45:09] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:45:13] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:13] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:13] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:45:14] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:45:14] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:45:14] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:45:18] [GENERAL] [info] 逻辑设备 DUT6 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:18] [GENERAL] [info] 逻辑设备 DUT6 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:18] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:45:19] [GENERAL] [info] 逻辑设备 DUT6 kernel信息无变化，通过检查。
+[2026-05-21 02:45:19] [GENERAL] [info] 逻辑设备 DUT6 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:45:19] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:45:37] [TestCase] [info] Execute: <a href="STUN_20.1.11.80_clear_7_20260521022058.xml" target="_blank"> STUN_20.1.11.80_clear_7.tcl</a>
+Result: --
+[2026-05-21 02:45:37] [GENERAL] [info] 
+[2026-05-21 02:45:37] [TestCase] [info] CHECK项执行时间: 128.241s
+[2026-05-21 02:45:37] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:45:37] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 02:45:37] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:45:37] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:45:37] [Device] [info] 设备窗口日志:
+[2026-05-21 02:45:37] [Device] [info] DUT7: <a href="DUT5_231684_42044347_20260521024152.log" target="_blank">DUT5_231684_42044347_20260521024152</a><div>&nbsp;</div>
+DUT4: <a href="DUT4_231684_42044347_20260521024157.log" target="_blank">DUT4_231684_42044347_20260521024157</a><div>&nbsp;</div>
+DUT5: <a href="DUT6_231684_42044347_20260521024201.log" target="_blank">DUT6_231684_42044347_20260521024201</a><div>&nbsp;</div>
+DUT9: <a href="DUT1_231684_42044347_20260521024206.log" target="_blank">DUT1_231684_42044347_20260521024206</a><div>&nbsp;</div>
+DUT1: <a href="DUT9_231684_42044347_20260521024211.log" target="_blank">DUT9_231684_42044347_20260521024211</a><div>&nbsp;</div>
+DUT6: <a href="DUT7_231684_42044347_20260521024216.log" target="_blank">DUT7_231684_42044347_20260521024216</a><div>&nbsp;</div>
+[2026-05-21 02:45:37] [TestInstrument] [info] TestMaster: <a href="TestMaster_STUN_20.1.11.80.2.15.1_1_1_7_20260521024152.xml" target="_blank">TestMaster_STUN_20.1.11.80.2.15.1_1_1_7_20260521024152</a><div>&nbsp;</div>
+[2026-05-21 02:45:37] [GENERAL] [info] TestCase End

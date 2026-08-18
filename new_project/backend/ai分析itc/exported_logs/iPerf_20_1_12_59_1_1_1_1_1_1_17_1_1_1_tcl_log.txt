@@ -1,0 +1,140 @@
+[2026-05-21 01:58:20] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:58:21] [TestCase] [info] Index: 20.1.12.59.1.1.1.1.1.1.17
+Title: iperf ipv4指定服务端口号测试
+Level: 3
+Weight: 
+Module: iPerf
+Type: Function
+Design: 测试要点：指定host是ipv4
+                           1.不指定端口号，iperf默认端口号5201和iperf的服务器进行交互
+                           2.指定对应端口号，iperf客户端使用指定的端口号和iperf的服务器进行交互
+                           3.去指定对应端口号，iperf默认端口号5201和iperf的服务器进行交互
+                           4.指定server未开启的端口号，iperf客户端和iperf的服务器不会建立成功
+                           
+Author: cairukun 16349
+Limitation: 
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/354b0462/iperf_20.1.12.59_1.topo/231684/30.1.12.59_iPerf/iPerf_20.1.12.59.1.1.1.1.1.1.17_1_1_1.tcl
+[2026-05-21 01:58:21] [Topology] [info] Name: iperf_20.1.12.59_1.topo
+Description: DUT1  CmwV9Device
+PC  LocalHost
+link1 ,DUT1 PORT1 ,PC PORT1
+Picture: ./topos/iperf_20.1.12.59_1_20260521015617.png
+Map: PC <===> LocalHost_42_202_1
+  PORT1 <----> 0003*
+DUT1 <===> DUT1 [10.144.42.185:20272]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 01:58:24] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044526 成功！
+[2026-05-21 01:58:26] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:58:26] [Device] [info] 设备版本信息:
+[2026-05-21 01:58:26] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:58:26] [Step] [info] Index: 1
+Description: 启动iperf3服务器成功
+[2026-05-21 01:58:28] [GENERAL] [info] Custom check arguments set buffer [ exec cmd /c "tasklist" ]
+            #puts "buffer:$buffer"
+            expr [ regexp {iperf3.exe} $buffer ] == 1 passed!
+[2026-05-21 01:58:28] [Check] [info] Index: 1.1
+Description: iperf3服务启动成功
+Result: passed
+[2026-05-21 01:58:28] [Step] [info] Index: 2
+Description: 不指定端口号，iperf默认端口号5201和iperf的服务器进行交互
+[2026-05-21 01:58:31] [GENERAL] [info] Custom check arguments set buffer [ DUT1 Send "ping -c 1 $host"]
+            expr [ regexp { 0.0% packet loss} $buffer ] == 1 failed!
+[2026-05-21 01:58:31] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:58:38] [GENERAL] [info] Custom check arguments set buffer [ DUT1 Send "ping -c 1 $host"]
+            expr [ regexp { 0.0% packet loss} $buffer ] == 1 failed!
+[2026-05-21 01:58:38] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:58:46] [GENERAL] [info] Custom check arguments set buffer [ DUT1 Send "ping -c 1 $host"]
+            expr [ regexp { 0.0% packet loss} $buffer ] == 1 failed!
+[2026-05-21 01:58:46] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:58:54] [GENERAL] [info] Custom check arguments set buffer [ DUT1 Send "ping -c 1 $host"]
+            expr [ regexp { 0.0% packet loss} $buffer ] == 1 failed!
+[2026-05-21 01:58:54] [Check] [info] Index: 2.1
+Description: 私有服务器可达
+Result: failed
+[2026-05-21 01:58:54] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "$buffer" ; tpause
+[2026-05-21 01:58:54] [GENERAL] [info] 测试调试信息：  Ping 144.169.179.2 (144.169.179.2): 56 data bytes, press CTRL_C to break
+
+Request time out
+
+
+
+--- Ping statistics for 144.169.179.2 ---
+
+1 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+[2026-05-21 01:59:04] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+host: 144.169.179.2
+buffer: Ping 144.169.179.2 (144.169.179.2): 56 data bytes, press CTRL_C to break
+
+Request time out
+
+
+
+--- Ping statistics for 144.169.179.2 ---
+
+1 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+[2026-05-21 01:59:04] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: ping -c 1 144.169.179.2, screen: ping -c 1 144.169.179.2Ping 144.169.179.2 (144.169.179.2): 56 data bytes, press CTRL_C to breakRequest time out--- Ping statistics for 144.169.179.2 ---1 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss<H3C>}
+[2026-05-21 01:59:04] [Check] [info] Index: 2.2
+Description: 不指定端口号，iperf默认端口号5201和iperf的服务器进行交互
+Result: skip
+[2026-05-21 01:59:04] [Step] [info] Index: 3
+Description: 指定默认端口号，iperf默认端口号5201和iperf的服务器进行交互
+[2026-05-21 01:59:04] [Check] [info] Index: 3.1
+Description: 私有服务器可达
+Result: skip
+[2026-05-21 01:59:04] [Check] [info] Index: 3.2
+Description: 指定默认端口号，iperf默认端口号5201和iperf的服务器进行交互
+Result: skip
+[2026-05-21 01:59:04] [Step] [info] Index: 4
+Description: 指定非默认端口号，iperf指定端口号和iperf的服务器进行交互
+[2026-05-21 01:59:05] [Check] [info] Index: 4.1
+Description: 私有服务器可达
+Result: skip
+[2026-05-21 01:59:06] [Check] [info] Index: 4.2
+Description: iperf3服务启动成功
+Result: skip
+[2026-05-21 01:59:06] [Check] [info] Index: 4.3
+Description: 指定非默认端口号，iperf指定端口号和iperf的服务器进行交互
+Result: skip
+[2026-05-21 01:59:06] [Step] [info] Index: 5
+Description: 去指定对应端口号，iperf默认端口号5201和iperf的服务器进行交互
+[2026-05-21 01:59:07] [Check] [info] Index: 5.1
+Description: 私有服务器可达
+Result: skip
+[2026-05-21 01:59:07] [Check] [info] Index: 5.2
+Description: 去指定对应端口号，iperf默认端口号5201和iperf的服务器进行交互
+Result: skip
+[2026-05-21 01:59:07] [Step] [info] Index: 6
+Description: 指定server未开启的端口号，iperf客户端和iperf的服务器不会建立成功
+[2026-05-21 01:59:07] [Check] [info] Index: 6.1
+Description: 私有服务器可达
+Result: skip
+[2026-05-21 01:59:07] [Check] [info] Index: 6.2
+Description: 指定server未开启的端口号，iperf客户端和iperf的服务器不会建立成功
+Result: skip
+[2026-05-21 01:59:08] [Check] [info] Index: 6.3
+Description: iperf3服务关闭成功
+Result: skip
+[2026-05-21 01:59:16] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:59:16] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:59:16] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:59:18] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 01:59:18] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:59:18] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:59:21] [GENERAL] [info] 
+[2026-05-21 01:59:21] [TestCase] [info] CHECK项执行时间: 35.822s
+[2026-05-21 01:59:21] [TestCase] [info] 测试结论: NG
+[2026-05-21 01:59:21] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 01:59:21] [TestCase] [info] 配置清除: Yes
+[2026-05-21 01:59:21] [TestCase] [info] 资源检查: Yes
+[2026-05-21 01:59:21] [Device] [info] 设备窗口日志:
+[2026-05-21 01:59:21] [Device] [info] DUT1: <a href="DUT1_231684_42044526_20260521015821.log" target="_blank">DUT1_231684_42044526_20260521015821</a><div>&nbsp;</div>
+[2026-05-21 01:59:21] [TestInstrument] [info] TestMaster: <a href="TestMaster_iPerf_20.1.12.59.1.1.1.1.1.1.17_1_1_1_20260521015820.xml" target="_blank">TestMaster_iPerf_20.1.12.59.1.1.1.1.1.1.17_1_1_1_20260521015820</a><div>&nbsp;</div>
+[2026-05-21 01:59:21] [GENERAL] [info] TestCase End

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}测试脚本看板{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=20260814007">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>测试看板</h2>
+                <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+            </div>
+            <ul class="sidebar-menu">
+                <!-- 首页 -->
+                <li class="menu-item">
+                    <a href="/" class="{% if request.path == '/' %}active{% endif %}">
+                        <span class="menu-icon">🏠</span>
+                        <span class="menu-text">首页</span>
+                    </a>
+                </li>
+                <!-- 规格点管理已隐藏 -->
+                <li class="menu-item">
+                    <a href="/dashboard" class="{% if request.path == '/dashboard' %}active{% endif %}">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-text">测试看板</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/ng_analysis" class="{% if request.path == '/ng_analysis' %}active{% endif %}">
+                        <span class="menu-icon">⚠️</span>
+                        <span class="menu-text">NG分析</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/bug-management" class="{% if request.path == '/bug-management' or request.path == '/bug_management' %}active{% endif %}">
+                        <span class="menu-icon">🐛</span>
+                        <span class="menu-text">BUG管理</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/task-list" class="{% if request.path == '/task-list' or request.path.startswith('/task/') %}active{% endif %}">
+                        <span class="menu-icon">📋</span>
+                        <span class="menu-text">任务统计</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/task_management" class="{% if request.path == '/task_management' or request.path == '/task-management' %}active{% endif %}">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-text">任务管理</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/deleted-scripts" class="{% if request.path == '/deleted-scripts' or request.path == '/deleted_scripts' %}active{% endif %}">
+                        <span class="menu-icon">🗑️</span>
+                        <span class="menu-text">已删除脚本</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/rerun_tasks" class="{% if request.path == '/rerun_tasks' or request.path == '/rerun-tasks' %}active{% endif %}">
+                        <span class="menu-icon">🔄</span>
+                        <span class="menu-text">重跑任务</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/ai_analysis" class="{% if request.path == '/ai_analysis' or request.path == '/ai-analysis' %}active{% endif %}">
+                        <span class="menu-icon">🤖</span>
+                        <span class="menu-text">AI分析</span>
+                    </a>
+                </li>
+                <li class="menu-item admin-only" style="display: none;">
+                    <a href="/admin/users" class="{% if request.path.startswith('/admin/') %}active{% endif %}">
+                        <span class="menu-icon">👥</span>
+                        <span class="menu-text">用户管理</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- 用户信息区域 -->
+            <div class="user-section" style="padding: 15px; border-top: 1px solid #444; margin-top: auto;">
+                <div id="user-info" style="display: none;">
+                    <div style="color: #fff; font-size: 14px; margin-bottom: 8px;">
+                        <span id="user-name"></span>
+                    </div>
+                    <button onclick="logout()" style="background: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; width: 100%;">退出登录</button>
+                </div>
+                <div id="login-prompt">
+                    <a href="/login" style="color: #fff; text-decoration: none; display: block; padding: 8px; text-align: center; background: #667eea; border-radius: 4px;">登录</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部通知栏 -->
+            <div class="top-header" style="background: #fff; padding: 10px 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: flex-end; align-items: center;">
+                <div id="notification-bell" style="position: relative; cursor: pointer; display: none;" onclick="toggleNotificationPanel()">
+                    <span style="font-size: 20px;">🔔</span>
+                    <span id="notification-count" style="position: absolute; top: -5px; right: -5px; background: #dc3545; color: white; font-size: 11px; padding: 2px 5px; border-radius: 10px; display: none;">0</span>
+                </div>
+            </div>
+            
+            <!-- 通知面板 -->
+            <div id="notification-panel" style="display: none; position: fixed; top: 50px; right: 20px; width: 350px; max-height: 400px; background: white; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000;">
+                <div style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="margin: 0; font-size: 16px;">通知提醒</h3>
+                    <button onclick="markAllNotificationsRead()" style="background: none; border: none; color: #667eea; cursor: pointer; font-size: 12px;">全部已读</button>
+                </div>
+                <div id="notification-list" style="max-height: 300px; overflow-y: auto;">
+                    <div style="padding: 20px; text-align: center; color: #999;">暂无通知</div>
+                </div>
+            </div>
+            
+            <div class="container">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏收缩功能
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+            
+            // 保存状态到localStorage
+            const isCollapsed = sidebar.classList.contains('collapsed');
+            localStorage.setItem('sidebarCollapsed', isCollapsed);
+        }
+
+        // 页面加载时恢复侧边栏状态
+        document.addEventListener('DOMContentLoaded', function() {
+            const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+            if (isCollapsed) {
+                document.getElementById('sidebar').classList.add('collapsed');
+            }
+        });
+    </script>
+    
+    <!-- 调试辅助函数 -->
+    <script src="/static/js/debug_helper.js"></script>
+    
+    <script>
+        // ========== 用户状态管理 ==========
+        let currentUser = null;
+        let notificationCheckInterval = null;
+        
+        // 不需要登录验证的页面
+        const publicPages = ['/login', '/register', '/api/auth/login', '/api/auth/register'];
+        
+        // 检查当前页面是否需要登录
+        function requiresAuth() {
+            const currentPath = window.location.pathname;
+            // 公开页面不需要登录
+            if (publicPages.some(page => currentPath === page || currentPath.startsWith(page))) {
+                return false;
+            }
+            // 静态资源不需要登录
+            if (currentPath.startsWith('/static/')) {
+                return false;
+            }
+            return true;
+        }
+        
+        // 初始化用户状态
+        function initUserState() {
+            const token = localStorage.getItem('token');
+            const userData = localStorage.getItem('user');
+            
+            // 检查是否需要登录验证
+            if (requiresAuth()) {
+                if (!token || !userData) {
+                    // 未登录，跳转到登录页面
+                    console.log('未登录，跳转到登录页面');
+                    window.location.href = '/login';
+                    return;
+                }
+                
+                // 验证token是否有效
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    const expTime = payload.exp * 1000; // 转换为毫秒
+                    if (Date.now() > expTime) {
+                        console.log('Token已过期，请重新登录');
+                        clearAuthData();
+                        window.location.href = '/login';
+                        return;
+                    }
+                } catch (e) {
+                    console.error('Token验证失败:', e);
+                    clearAuthData();
+                    window.location.href = '/login';
+                    return;
+                }
+            }
+            
+            if (token && userData) {
+                try {
+                    currentUser = JSON.parse(userData);
+                    updateUserUI();
+                    loadNotifications();
+                    startNotificationCheck();
+                    
+                    // 检查是否有任务指派提醒
+                    checkTaskAssignmentReminder();
+                } catch (e) {
+                    console.error('解析用户数据失败:', e);
+                    clearAuthData();
+                    if (requiresAuth()) {
+                        window.location.href = '/login';
+                    }
+                }
+            } else {
+                updateUserUI();
+            }
+        }
+        
+        // 更新用户UI
+        function updateUserUI() {
+            const userInfo = document.getElementById('user-info');
+            const loginPrompt = document.getElementById('login-prompt');
+            const notificationBell = document.getElementById('notification-bell');
+            const adminMenus = document.querySelectorAll('.admin-only');
+            
+            if (currentUser) {
+                userInfo.style.display = 'block';
+                loginPrompt.style.display = 'none';
+                notificationBell.style.display = 'block';
+                document.getElementById('user-name').textContent = currentUser.username;
+                
+                // 显示管理员菜单
+                if (currentUser.role === 'admin') {
+                    adminMenus.forEach(menu => menu.style.display = 'block');
+                }
+            } else {
+                userInfo.style.display = 'none';
+                loginPrompt.style.display = 'block';
+                notificationBell.style.display = 'none';
+                adminMenus.forEach(menu => menu.style.display = 'none');
+            }
+        }
+        
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                clearAuthData();
+                window.location.href = '/login';
+            }
+        }
+        
+        // 清除认证数据
+        function clearAuthData() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            currentUser = null;
+            stopNotificationCheck();
+            updateUserUI();
+        }
+        
+        // 获取Token
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+        
+        // 认证请求封装
+        async function authFetch(url, options = {}) {
+            const token = getToken();
+            if (!token) {
+                throw new Error('未登录');
+            }
+            
+            options.headers = options.headers || {};
+            options.headers['Authorization'] = `Bearer ${token}`;
+            
+            const response = await fetch(url, options);
+            
+            if (response.status === 401) {
+                clearAuthData();
+                alert('登录已过期，请重新登录');
+                window.location.href = '/login';
+                return;
+            }
+            
+            return response;
+        }
+        
+        // ========== 通知系统 ==========
+        let notificationPanelOpen = false;
+        
+        // 切换通知面板
+        function toggleNotificationPanel() {
+            const panel = document.getElementById('notification-panel');
+            notificationPanelOpen = !notificationPanelOpen;
+            panel.style.display = notificationPanelOpen ? 'block' : 'none';
+            
+            if (notificationPanelOpen) {
+                loadNotifications();
+            }
+        }
+        
+        // 加载通知列表
+        async function loadNotifications() {
+            if (!currentUser) return;
+            
+            try {
+                const response = await authFetch('/api/notifications');
+                if (!response) return;
+                
+                const data = await response.json();
+                if (data.success) {
+                    renderNotifications(data.notifications);
+                    updateNotificationCount(data.unread_count);
+                }
+            } catch (error) {
+                console.error('加载通知失败:', error);
+            }
+        }
+        
+        // 渲染通知列表
+        function renderNotifications(notifications) {
+            const list = document.getElementById('notification-list');
+            
+            if (!notifications || notifications.length === 0) {
+                list.innerHTML = '<div style="padding: 20px; text-align: center; color: #999;">暂无待处理任务</div>';
+                return;
+            }
+            
+            list.innerHTML = notifications.map(n => `
+                <div class="notification-item"
+                     onclick="viewNotification(${n.script_id}, 'script', ${n.script_id})"
+                     style="padding: 12px 15px; border-bottom: 1px solid #eee; cursor: pointer; background: #f0f7ff;">
+                    <div style="font-weight: bold; font-size: 13px; margin-bottom: 4px;">
+                        📋 ${n.script_name || '未知脚本'}
+                    </div>
+                    <div style="font-size: 12px; color: #666; margin-bottom: 4px;">分类: ${n.category_name || '未分类'} | 小组: ${n.team_name || '-'}</div>
+                    <div style="font-size: 11px; color: #999;">分析时间: ${formatTime(n.analyzed_at)}</div>
+                </div>
+            `).join('');
+        }
+        
+        // 获取通知图标
+        function getNotificationIcon(type) {
+            const icons = {
+                'assignment': '📋',
+                'deadline': '⏰',
+                'system': '🔔',
+                'reminder': '💡'
+            };
+            return icons[type] || '🔔';
+        }
+        
+        // 格式化时间
+        function formatTime(timeStr) {
+            if (!timeStr) return '';
+            const date = new Date(timeStr);
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000);
+            
+            if (diff < 60) return '刚刚';
+            if (diff < 3600) return Math.floor(diff / 60) + '分钟前';
+            if (diff < 86400) return Math.floor(diff / 3600) + '小时前';
+            return date.toLocaleDateString();
+        }
+        
+        // 更新通知数量
+        function updateNotificationCount(count) {
+            const badge = document.getElementById('notification-count');
+            if (count > 0) {
+                badge.textContent = count > 99 ? '99+' : count;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        
+        // 标记所有通知已读
+        async function markAllNotificationsRead() {
+            try {
+                const response = await authFetch('/api/notifications/read-all', {
+                    method: 'PUT'
+                });
+                if (response) {
+                    loadNotifications();
+                }
+            } catch (error) {
+                console.error('标记已读失败:', error);
+            }
+        }
+        
+        // 查看通知详情 - 直接跳转到NG分析页面查看脚本
+        async function viewNotification(scriptId, relatedType, relatedId) {
+            try {
+                // 直接跳转到NG分析页面查看脚本详情
+                window.location.href = '/ng_analysis?script_id=' + scriptId;
+                toggleNotificationPanel();
+            } catch (error) {
+                console.error('查看通知失败:', error);
+            }
+        }
+        
+        // 启动通知检查
+        function startNotificationCheck() {
+            if (notificationCheckInterval) return;
+            
+            // 立即检查一次
+            loadNotifications();
+            
+            // 每30秒检查一次
+            notificationCheckInterval = setInterval(() => {
+                loadNotifications();
+            }, 30000);
+        }
+        
+        // 停止通知检查
+        function stopNotificationCheck() {
+            if (notificationCheckInterval) {
+                clearInterval(notificationCheckInterval);
+                notificationCheckInterval = null;
+            }
+        }
+        
+        // 记录用户已查看的提醒（使用sessionStorage持久化）
+        
+        // 检查任务指派提醒（强提醒）
+        async function checkTaskAssignmentReminder() {
+            try {
+                // 检查sessionStorage中是否已标记关闭
+                const dismissedUntil = sessionStorage.getItem('reminderDismissedUntil');
+                if (dismissedUntil && new Date().getTime() < parseInt(dismissedUntil)) {
+                    console.log('用户已关闭提醒，暂不弹出');
+                    return;
+                }
+                
+                const response = await authFetch('/api/notifications/check-reminder');
+                if (!response) return;
+                
+                const data = await response.json();
+                if (data.has_reminder && data.assignments) {
+                    showStrongReminder(data.assignments);
+                }
+            } catch (error) {
+                console.error('检查提醒失败:', error);
+            }
+        }
+        
+        // 显示强提醒弹窗
+        function showStrongReminder(tasks) {
+            playNotificationSound();
+            
+            const userData = localStorage.getItem('user');
+            let currentUsername = '';
+            if (userData) {
+                try {
+                    const user = JSON.parse(userData);
+                    currentUsername = user.username || '';                } catch (e) {}
+            }
+            
+            const modal = document.createElement('div');
+            modal.id = 'task-reminder-modal';
+            modal.innerHTML = `
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; justify-content: center;">
+                    <div style="background: white; border-radius: 12px; padding: 30px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div style="font-size: 48px; margin-bottom: 10px;">📋</div>
+                            <h2 style="color: #667eea; margin: 0;">您有待处理的NG分析任务</h2>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            ${tasks.map(t => `
+                                <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #667eea;">
+                                    <div style="font-weight: bold; margin-bottom: 5px;">脚本: ${t.script_name}</div>
+                                    <div style="font-size: 13px; color: #666; margin-bottom: 5px;">分类: ${t.category_name}</div>
+                                    <div style="font-size: 13px; color: #666; margin-bottom: 5px;">小组: ${t.team_name}</div>
+                                    <div style="font-size: 13px; color: #999;">分析时间: ${formatTime(t.analyzed_at)}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="closeReminderModal(); window.location.href='/ng_analysis?ng_status=analyzed&assignee=' + currentUsername" style="flex: 1; padding: 12px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">查看任务</button>
+                            <button onclick="closeReminderModal()" style="flex: 1; padding: 12px; background: #6c757d; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">稍后处理</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        // 关闭提醒弹窗
+        function closeReminderModal() {
+            const modal = document.getElementById('task-reminder-modal');
+            if (modal) {
+                modal.remove();
+            }
+            // 使用sessionStorage标记用户已关闭，30分钟内不再弹出
+            const dismissTime = new Date().getTime() + 30 * 60 * 1000;
+            sessionStorage.setItem('reminderDismissedUntil', dismissTime.toString());
+        }
+        
+        // 播放提醒音效
+        function playNotificationSound() {
+            // 音效文件不存在时静默处理
+            // 如需启用音效，请将notification.mp3放入static/sounds目录
+            console.log('提醒音效已触发');
+        }
+        
+        // 点击页面其他地方关闭通知面板
+        document.addEventListener('click', function(e) {
+            const panel = document.getElementById('notification-panel');
+            const bell = document.getElementById('notification-bell');
+            
+            if (notificationPanelOpen && panel && bell && 
+                !panel.contains(e.target) && !bell.contains(e.target)) {
+                toggleNotificationPanel();
+            }
+        });
+        
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', initUserState);
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_004",
+  "mappings": {
+    "DUT1": "DUT1",
+    "DUT2": "DUT2",
+    "DUT3": "DUT3"
+  },
+  "port_mappings": {},
+  "notes": "设备名称无需映射，testCase.json中已经使用DUT1/DUT2/DUT3"
+}

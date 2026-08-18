@@ -1,0 +1,1549 @@
+{% extends "base.html" %}
+
+{% block title %}脚本执行详情 - 测试脚本看板{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 id="page-title">脚本执行详情</h1>
+</div>
+
+<!-- 单个脚本详情视图 -->
+<div id="single-script-view" style="display: none;">
+    <div class="card">
+        <div id="script-detail-content"></div>
+    </div>
+</div>
+
+<!-- 脚本详情模态框（用于查看日志） -->
+<div id="detail-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title"></h2>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<!-- 任务指派模态框 -->
+<div id="assignment-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAssignmentModal()">&times;</span>
+        <h2>任务指派</h2>
+        <form onsubmit="submitAssignment(event)">
+            <input type="hidden" id="assign-script-id">
+            <div style="margin-bottom: 15px;">
+                <label><strong>脚本名称:</strong></label>
+                <input type="text" id="assign-script-name" readonly style="background: #f5f5f5; width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 15px; position: relative;">
+                <label style="display: block; margin-bottom: 5px;"><strong>处理人:</strong> <span style="color: red;">*</span></label>
+                <input type="text" id="assign-assignee" required placeholder="输入处理人姓名或工号，至少2个字符" 
+                       style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"
+                       oninput="searchAssignee(this.value)" onblur="setTimeout(validateAssignee, 200)">
+                <div id="assignee-suggestions" style="display: none; position: absolute; top: calc(100% + 5px); left: 0; right: 0; background: white; border: 1px solid #ddd; border-radius: 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 8px rgba(0,0,0,0.15);"></div>
+                <div id="assignee-validation" style="margin-top: 5px; font-size: 12px; min-height: 16px;"></div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label><strong>优先级:</strong></label>
+                <select id="assign-priority" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    <option value="low">低</option>
+                    <option value="medium" selected>中</option>
+                    <option value="high">高</option>
+                    <option value="urgent">紧急</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label><strong>问题描述:</strong> <span style="color: red;">*</span></label>
+                <textarea id="assign-problem" required placeholder="请详细描述问题原因和现象" rows="4" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn" onclick="closeAssignmentModal()" style="background: #999;">取消</button>
+                <button type="submit" class="btn" style="background: #ff9800;">提交指派</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- AI分析模态框 -->
+<div id="ai-analysis-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAIAnalysisModal()">&times;</span>
+        <h2>AI分析</h2>
+        <div id="ai-analysis-content">
+            <p>正在分析脚本失败原因，请稍候...</p>
+            <div style="text-align: center; padding: 20px;">
+                <div style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NG分析弹窗 -->
+<div id="ng-analysis-modal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <span class="close" onclick="closeNGAnalysisModal()">&times;</span>
+        <h2>NG分析</h2>
+        <form id="ng-analysis-form" onsubmit="submitNGAnalysis(event)">
+            <input type="hidden" id="ng-script-id">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">脚本名称:</label>
+                <input type="text" id="ng-script-name" readonly style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5;">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">原因分类: <span style="color: red;">*</span></label>
+                    <select id="ng-category" required onchange="toggleBugTicketInput()" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="">请选择分类</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">责任小组:</label>
+                    <input type="text" id="ng-team" placeholder="输入责任小组" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+            </div>
+            <div id="bug-ticket-container" style="margin-bottom: 15px; display: none;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">BUG问题单号: <span style="color: red;">*</span></label>
+                <input type="text" id="ng-bug-ticket" placeholder="请输入BUG问题单号" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <p style="font-size: 0.85em; color: #666; margin-top: 4px;">选择BUG原因分类时必须填写BUG问题单号</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修改人:</label>
+                    <div style="position: relative;" class="user-select-container">
+                        <input type="text" id="ng-assignee-search" placeholder="搜索并选择修改人" 
+                               autocomplete="off"
+                               oninput="filterUserList('ng-assignee')" 
+                               onfocus="showUserDropdown('ng-assignee')"
+                               style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <input type="hidden" id="ng-assignee" value="">
+                        <div id="ng-assignee-dropdown" class="user-dropdown" 
+                             style="display: none; position: absolute; top: 100%; left: 0; right: 0; 
+                                    background: white; border: 1px solid #ddd; border-top: none; 
+                                    max-height: 200px; overflow-y: auto; z-index: 1000;"></div>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">分析人:</label>
+                    <input type="text" id="ng-analyst" placeholder="输入分析人" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">详细原因说明:</label>
+                <textarea id="ng-reason" rows="3" placeholder="请描述NG的详细原因..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">修改建议:</label>
+                <textarea id="ng-suggestion" rows="3" placeholder="请输入修改建议..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn" onclick="closeNGAnalysisModal()" style="background: #999;">取消</button>
+                <button type="submit" class="btn" style="background: #17a2b8;">保存分析</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 修复完成弹窗 -->
+<div id="ng-fixed-modal" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="close" onclick="closeNGFixedModal()">&times;</span>
+        <h2>标记修复完成</h2>
+        <form id="ng-fixed-form" onsubmit="submitNGFixed(event)">
+            <input type="hidden" id="fix-script-id">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">脚本名称:</label>
+                <input type="text" id="fix-script-name" readonly style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复类型:</label>
+                <select id="fix-type" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onchange="toggleGerritInput()">
+                    <option value="script_fix">脚本修复</option>
+                    <option value="env_fix">环境修复</option>
+                    <option value="case_fix">用例修复</option>
+                    <option value="bug_fix">BUG修复</option>
+                    <option value="version_bug">版本BUG</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            <div id="bug-ticket-fix-container" style="margin-bottom: 15px; display: none;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">BUG问题单号: <span style="color: #dc3545;">*</span></label>
+                <input type="text" id="fix-bug-ticket" placeholder="请输入BUG问题单号" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <p style="font-size: 0.85em; color: #666; margin-top: 4px;">选择BUG修复时必须填写BUG问题单号</p>
+            </div>
+            <div id="gerrit-url-container" style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Gerrit评审链接: <span style="color: #dc3545;">*</span></label>
+                <input type="text" id="fix-gerrit-url" placeholder="http://10.99.72.149/c/Pre-archiving-cmwtest/+/xxxx" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <p style="font-size: 0.85em; color: #666; margin-top: 4px;">非环境问题必须填写Gerrit评审链接</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复人:</label>
+                    <div class="searchable-select" style="position: relative;">
+                        <input type="text" id="fix-fixer" placeholder="输入修复人..." oninput="onFixFixerSearch(this.value)" onfocus="showFixFixerDropdown()" onblur="hideFixFixerDropdownDelayed()" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <div id="fix-fixer-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: white; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 1000;"></div>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复小组:</label>
+                    <div class="searchable-select" style="position: relative;">
+                        <input type="text" id="fix-team" placeholder="输入修复小组..." oninput="onFixTeamSearch(this.value)" onfocus="showFixTeamDropdown()" onblur="hideFixTeamDropdownDelayed()" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <div id="fix-team-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: white; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 1000;"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复说明:</label>
+                <textarea id="fix-description" rows="4" placeholder="请描述修复内容..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn" onclick="closeNGFixedModal()" style="background: #999;">取消</button>
+                <button type="submit" class="btn" style="background: #28a745;">确认修复</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 从URL获取script_id
+    const scriptId = {{ script_id }};
+    
+    const categoryNames = {
+        'assertion_error': '断言失败',
+        'timeout': '超时',
+        'connection_error': '连接错误',
+        'environment_error': '环境问题',
+        'data_error': '数据问题',
+        'script_error': '脚本错误',
+        'configuration_error': '配置错误',
+        'resource_error': '资源不足',
+        'unknown': '未知错误'
+    };
+    
+    // 页面加载时显示脚本详情
+    document.addEventListener('DOMContentLoaded', () => {
+        if (scriptId) {
+            loadScriptDetail(scriptId);
+        }
+    });
+    
+    function loadScriptDetail(scriptId) {
+        document.getElementById('single-script-view').style.display = 'block';
+        
+        fetch(`/api/scripts/${scriptId}`)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('page-title').textContent = `脚本详情: ${data.name}`;
+                document.getElementById('script-detail-content').innerHTML = `
+                    <div class="script-info">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h2 style="margin: 0;">${data.name}</h2>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn-small" onclick='openNGAnalysisModal(${data.id}, ${JSON.stringify(data.name)}, ${JSON.stringify((data.error_message || '').substring(0, 200))})' style="background: #17a2b8;">📊 NG分析</button>
+                                <button class="btn-small" onclick='openNGFixedModal(${data.id}, ${JSON.stringify(data.name)})' style="background: #28a745;">✅ 修复完成</button>
+                                <button class="btn-small" onclick='assignTask(${data.id}, ${JSON.stringify(data.name)})' style="background: #ff9800;">📋 指派任务</button>
+                                <button class="btn-small" onclick='triggerAIAnalysis(${data.id}, ${JSON.stringify(data.name)})' style="background: #9c27b0;">🤖 AI分析</button>
+                            </div>
+                        </div>
+                        <p><strong>状态:</strong> <span class="badge badge-${data.status}">${data.status}</span></p>
+                        <p><strong>维护人:</strong> <span id="script-assignee-display" style="color: #1976d2;">${data.assignee || '未指派'}</span> <button class="btn-small" onclick="editScriptAssigneeInline(${data.id})" style="margin-left: 5px; padding: 2px 8px; font-size: 0.8em;">编辑</button></p>
+                        
+                        ${data.ai_analysis ? `
+                            <div style="background: #e3f2fd; padding: 15px; border-radius: 4px; margin: 15px 0; border-left: 4px solid #2196F3;">
+                                <strong>🤖 AI分析结果:</strong>
+                                <p style="margin: 8px 0;"><strong>失败类别:</strong> 
+                                    <span class="category-badge category-${data.ai_analysis.category}">
+                                        ${getCategoryName(data.ai_analysis.category)}
+                                    </span>
+                                </p>
+                                <p style="margin: 8px 0;"><strong>失败原因:</strong> ${data.ai_analysis.reason}</p>
+                                <p style="margin: 8px 0;"><strong>修复建议:</strong> ${data.ai_analysis.suggestion}</p>
+                                ${data.ai_analysis.is_script_related === false ? `
+                                    <p style="margin: 8px 0; color: #ff9800;"><strong>⚠ 注意:</strong> 此错误与脚本代码无关，可能是环境、配置或网络问题</p>
+                                ` : ''}
+                                ${data.ai_analysis.error_code_location ? `
+                                    <p style="margin: 8px 0;"><strong>错误代码位置:</strong></p>
+                                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; margin: 8px 0; white-space: pre-wrap; word-wrap: break-word;">${data.ai_analysis.error_code_location}</pre>
+                                ` : ''}
+                                <p style="margin: 8px 0;"><strong>置信度:</strong> ${(data.ai_analysis.confidence * 100).toFixed(0)}%</p>
+                                <p style="margin: 8px 0; font-size: 0.85em; color: #666;"><strong>分析时间:</strong> ${new Date(data.ai_analysis.analyzed_at).toLocaleString('zh-CN')}</p>
+                            </div>
+                        ` : (data.failure_category ? `
+                            <p><strong>失败原因:</strong> 
+                                <span class="category-badge category-${data.failure_category}">
+                                    ${categoryNames[data.failure_category] || '未知'}
+                                </span>
+                            </p>
+                        ` : '')}
+                        
+                        <p><strong>脚本路径:</strong> <code style="background: #f5f5f5; padding: 4px 8px; border-radius: 3px; font-size: 0.9em;">${data.path || 'N/A'}</code></p>
+                        <p><strong>执行时间:</strong> ${data.execution_time || 'N/A'} 秒</p>
+                        <p><strong>最后运行:</strong> ${data.last_run ? new Date(data.last_run).toLocaleString('zh-CN') : 'N/A'}</p>
+                        <p><strong>执行次数:</strong> ${data.execution_count || 0} 次</p>
+                        ${data.last_rerun_result ? (() => {
+                            const rerunLabels = { 'pass': '通过 ✓', 'ng': 'NG ✗', 'error': 'ERROR ✗', 'timeout': '超时' };
+                            const rerunColor = data.last_rerun_result === 'pass' ? '#28a745' : data.last_rerun_result === 'timeout' ? '#ffc107' : '#dc3545';
+                            return `
+                            <div style="margin-top: 12px; padding: 10px 15px; background: #f8f9fa; border-radius: 6px; border-left: 4px solid ${rerunColor};">
+                                <strong>最近重跑结果：</strong>
+                                <span style="display: inline-block; background: ${rerunColor}; color: white; padding: 2px 10px; border-radius: 10px; font-size: 0.9em; margin-left: 6px;">
+                                    ${rerunLabels[data.last_rerun_result] || data.last_rerun_result}
+                                </span>
+                                ${data.last_rerun_at ? `<span style="color: #999; font-size: 0.85em; margin-left: 10px;">${new Date(data.last_rerun_at).toLocaleString('zh-CN')}</span>` : ''}
+                                ${data.last_rerun_task_id ? `<a href="/rerun_tasks" target="_blank" style="font-size: 0.85em; margin-left: 10px; color: #17a2b8;">查看任务详情 →</a>` : ''}
+                            </div>
+                            `;
+                        })() : ''}
+                        ${data.error_message ? `
+                            <div class="error-box" style="margin-top: 15px;">
+                                <strong>错误信息:</strong>
+                                <pre style="white-space: pre-wrap; word-wrap: break-word; margin-top: 10px;">${data.error_message}</pre>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <!-- Gerrit评审状态 -->
+                    <div id="gerrit-status-container" style="margin-top: 20px;">
+                        <h3 style="margin-bottom: 15px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px;">Gerrit评审状态</h3>
+                        <div id="gerrit-status-content" style="padding: 15px; background: #f8f9fa; border-radius: 6px;">
+                            <p style="color: #666;">正在查询...</p>
+                        </div>
+                    </div>
+                    
+                    ${data.assignments && data.assignments.length > 0 ? `
+                        <h3 style="margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px;">任务指派记录</h3>
+                        <div class="table-responsive">
+                            <table class="detail-table">
+                                <thead>
+                                    <tr>
+                                        <th>处理人</th>
+                                        <th>指派人</th>
+                                        <th>优先级</th>
+                                        <th>状态</th>
+                                        <th>问题描述</th>
+                                        <th>指派时间</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.assignments.map(a => `
+                                        <tr>
+                                            <td>${a.assignee}</td>
+                                            <td>${a.assigner}</td>
+                                            <td>
+                                                <span class="badge" style="background: ${
+                                                    a.priority === 'urgent' ? '#dc3545' :
+                                                    a.priority === 'high' ? '#ff9800' :
+                                                    a.priority === 'medium' ? '#ffc107' : '#28a745'
+                                                }">${
+                                                    a.priority === 'urgent' ? '紧急' :
+                                                    a.priority === 'high' ? '高' :
+                                                    a.priority === 'medium' ? '中' : '低'
+                                                }</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge" style="background: ${
+                                                    a.status === 'completed' ? '#28a745' :
+                                                    a.status === 'in_progress' ? '#17a2b8' :
+                                                    a.status === 'closed' ? '#6c757d' : '#ffc107'
+                                                }">${
+                                                    a.status === 'completed' ? '已完成' :
+                                                    a.status === 'in_progress' ? '处理中' :
+                                                    a.status === 'closed' ? '已关闭' : '待处理'
+                                                }</span>
+                                            </td>
+                                            <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${a.problem_description}">${a.problem_description}</td>
+                                            <td>${new Date(a.assigned_at).toLocaleString('zh-CN')}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : ''}
+                    
+                    <h3 style="margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px;">执行历史记录</h3>
+                    <div class="table-responsive">
+                        <table class="detail-table">
+                            <thead>
+                                <tr>
+                                    <th>执行时间</th>
+                                    <th>状态</th>
+                                    <th>失败原因</th>
+                                    <th>耗时(秒)</th>
+                                    <th>任务ID</th>
+                                    <th>测试环境IP</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.executions && data.executions.length > 0 ? data.executions.map(e => `
+                                    <tr>
+                                        <td>${new Date(e.executed_at).toLocaleString('zh-CN')}</td>
+                                        <td>
+                                            <span class="badge badge-${e.status}">${e.status}</span>
+                                            ${e.is_rerun ? '<span class="badge" style="background: #9c27b0; margin-left: 5px;">重跑</span>' : ''}
+                                        </td>
+                                        <td>
+                                            ${e.failure_category ? 
+                                                `<span class="category-badge category-${e.failure_category}">${categoryNames[e.failure_category] || '未知'}</span>` 
+                                                : '<span style="color: #999;">-</span>'}
+                                            ${e.error_message ? 
+                                                `<div style="font-size: 0.85em; color: #666; margin-top: 5px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${e.error_message}">${e.error_message}</div>` 
+                                                : ''}
+                                        </td>
+                                        <td>${e.execution_time || 'N/A'}</td>
+                                        <td><code style="font-size: 0.85em;">${e.task_id || 'N/A'}</code></td>
+                                        <td>${e.test_env_ip || 'N/A'}</td>
+                                        <td>
+                                            ${e.has_log ? 
+                                                `<button class="btn-small" onclick="viewExecutionLog(${data.id}, ${e.id})">查看日志</button>
+                                                 <button class="btn-small" style="background: #17a2b8; margin-left: 5px;" onclick="openLogViewer('${encodeURIComponent(e.itc_feature_name || '')}', '${encodeURIComponent(e.task_id || '')}', '${encodeURIComponent(e.itc_script_id || '')}', '${encodeURIComponent(e.itc_log_file || '')}', ${e.itc_log_file && e.itc_log_file.endsWith('.xml') ? true : false})" title="跳转到日志查看器">跳转</button>
+                                                 <button class="btn-small" style="background: #007bff; margin-left: 5px;" onclick="openScriptPage('${e.itc_script_id || ''}')" title="跳转脚本">脚本</button>
+                                                 <button class="btn-small" style="background: #ff9800; margin-left: 5px;" onclick="debugScript(${data.id}, ${e.id})">调试</button>` 
+                                                : '<span style="color: #999;">无日志</span>'}
+                                        </td>
+                                    </tr>
+                                `).join('') : '<tr><td colspan="7" style="text-align: center; padding: 40px; color: #999;">暂无执行记录</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                
+                // 加载Gerrit评审状态
+                loadGerritStatus(scriptId);
+            })
+            .catch(error => {
+                console.error('加载脚本详情失败:', error);
+                document.getElementById('script-detail-content').innerHTML = `
+                    <div class="error-box">
+                        <strong>加载失败</strong>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            });
+    }
+    
+    // 加载Gerrit评审状态
+    async function loadGerritStatus(scriptId) {
+        const container = document.getElementById('gerrit-status-content');
+        if (!container) return;
+        
+        try {
+            // 先查询修复记录
+            const response = await fetch(`/api/ng-fixed/script/${scriptId}`);
+            const data = await response.json();
+            
+            if (!data.exists) {
+                container.innerHTML = '<p style="color: #999;">暂无修复记录</p>';
+                return;
+            }
+            
+            if (!data.gerrit_url) {
+                container.innerHTML = '<p style="color: #999;">该修复记录未关联Gerrit评审</p>';
+                return;
+            }
+            
+            // 显示Gerrit链接和状态（使用显示状态）
+            const statusColors = {
+                'itc执行成功': '#28a745',
+                'itc执行失败': '#dc3545',
+                '评审中': '#ffc107',
+                'merged': '#17a2b8',
+                'abandon': '#6c757d',
+                '已通过': '#28a745'
+            };
+            const statusLabels = {
+                'itc执行成功': 'itc执行成功 ✓',
+                'itc执行失败': 'itc执行失败 ✗',
+                '评审中': '评审中',
+                'merged': 'merged',
+                'abandon': 'abandon',
+                '已通过': '已通过 ✓'
+            };
+            
+            const displayStatus = data.display_gerrit_status || '评审中';
+            const color = statusColors[displayStatus] || '#6c757d';
+            const label = statusLabels[displayStatus] || displayStatus;
+            
+            container.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                    <div>
+                        <strong>Gerrit链接:</strong>
+                        <a href="${data.gerrit_url}" target="_blank" style="color: #17a2b8; margin-left: 8px;">${data.gerrit_url}</a>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="background: ${color}; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.9em;">${label}</span>
+                        ${data.gerrit_checked_at ? `<span style="color: #999; font-size: 0.85em;">检查时间: ${new Date(data.gerrit_checked_at).toLocaleString('zh-CN')}</span>` : ''}
+                    </div>
+                    <button class="btn-small" onclick="checkGerritStatusNow(${data.id})" style="background: #17a2b8;">刷新状态</button>
+                </div>
+            `;
+        } catch (error) {
+            console.error('加载Gerrit状态失败:', error);
+            container.innerHTML = '<p style="color: #dc3545;">加载Gerrit状态失败</p>';
+        }
+    }
+    
+    // 立即检查Gerrit状态
+    async function checkGerritStatusNow(fixedId) {
+        const container = document.getElementById('gerrit-status-content');
+        container.innerHTML = '<p style="color: #666;">正在查询...</p>';
+        
+        try {
+            const response = await fetch(`/api/ng-fixed/${fixedId}/check-gerrit`, {
+                method: 'POST'
+            });
+            const result = await response.json();
+            
+            if (result.success) {
+                // 重新加载显示
+                loadGerritStatus(scriptId);
+            } else {
+                container.innerHTML = `<p style="color: #dc3545;">查询失败: ${result.message}</p>`;
+            }
+        } catch (error) {
+            console.error('检查Gerrit状态失败:', error);
+            container.innerHTML = '<p style="color: #dc3545;">检查失败</p>';
+        }
+    }
+    
+    function getCategoryName(category) {
+        const names = {
+            'assertion_error': '断言失败',
+            'timeout': '超时',
+            'connection_error': '连接错误',
+            'environment_error': '环境问题',
+            'data_error': '数据问题',
+            'script_error': '脚本错误',
+            'configuration_error': '配置错误',
+            'resource_error': '资源不足',
+            'unknown': '未知错误'
+        };
+        return names[category] || category;
+    }
+    
+    function closeModal() {
+        document.getElementById('detail-modal').style.display = 'none';
+    }
+    
+    function viewExecutionLog(scriptId, executionId) {
+        // 显示加载提示
+        const loadingHtml = `
+            <div style="text-align: center; padding: 40px;">
+                <p>正在加载日志...</p>
+            </div>
+        `;
+        document.getElementById('modal-title').textContent = '执行日志';
+        document.getElementById('modal-body').innerHTML = loadingHtml;
+        document.getElementById('detail-modal').style.display = 'block';
+        
+        // 获取日志
+        fetch(`/api/scripts/${scriptId}/executions/${executionId}/log`)
+            .then(res => res.json())
+            .then(data => {
+                console.log('收到日志数据:', data);
+                
+                if (data.success) {
+                    let logHtml = '';
+                    const execInfo = data.execution_info || {};
+                    
+                    // 检查是否是TCL结构化日志
+                    if (data.log_type === 'tcl_structured' && data.log_entries && Array.isArray(data.log_entries)) {
+                        logHtml = generateTCLLogTable(data.log_entries);
+                    } else {
+                        // 普通文本日志
+                        let formattedLog = '';
+                        if (data.log_content !== null && data.log_content !== undefined) {
+                            formattedLog = String(data.log_content);
+                            
+                            // 如果是JSON格式，尝试美化
+                            if (data.log_type === 'json') {
+                                try {
+                                    const jsonObj = JSON.parse(formattedLog);
+                                    formattedLog = JSON.stringify(jsonObj, null, 2);
+                                } catch (e) {
+                                    // 保持原样
+                                }
+                            }
+                            
+                            formattedLog = highlightLog(formattedLog);
+                        }
+                        
+                        logHtml = `
+                            <div class="log-container log-text">
+                                <pre id="log-content" style="margin: 0; white-space: pre-wrap; word-wrap: break-word; font-size: 0.85em; line-height: 1.5;">${formattedLog}</pre>
+                            </div>
+                        `;
+                    }
+                    
+                    document.getElementById('modal-body').innerHTML = `
+                        <div class="script-info">
+                            <p><strong>脚本名称:</strong> ${execInfo.script_name || 'N/A'}</p>
+                            <p><strong>执行状态:</strong> <span class="badge badge-${execInfo.status || 'unknown'}">${execInfo.status || 'unknown'}</span></p>
+                            <p><strong>执行时间:</strong> ${execInfo.executed_at ? new Date(execInfo.executed_at).toLocaleString('zh-CN') : 'N/A'}</p>
+                            <p><strong>耗时:</strong> ${execInfo.execution_time || 'N/A'} 秒</p>
+                            <p><strong>执行器:</strong> ${execInfo.executor || 'N/A'} (${execInfo.executor_ip || 'N/A'})</p>
+                            ${data.log_file ? `<p><strong>日志文件:</strong> <code>${data.log_file}</code></p>` : ''}
+                            ${data.script_type ? `<p><strong>脚本类型:</strong> ${data.script_type.toUpperCase()}</p>` : ''}
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px 0;">
+                            <h3 style="margin: 0;">日志内容</h3>
+                            <button class="btn-small" onclick="copyLog()">复制日志</button>
+                        </div>
+                        ${logHtml}
+                    `;
+                } else {
+                    document.getElementById('modal-body').innerHTML = `
+                        <div class="error-box">
+                            <strong>获取日志失败</strong>
+                            <p>${data.error || '未知错误'}</p>
+                            ${data.log_file ? `<p>日志文件: <code>${data.log_file}</code></p>` : ''}
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('获取日志失败:', error);
+                document.getElementById('modal-body').innerHTML = `
+                    <div class="error-box">
+                        <strong>获取日志失败</strong>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            });
+    }
+    
+    function generateTCLLogTable(logEntries) {
+        let html = `
+            <div style="overflow-x: auto;">
+                <table class="log-table" style="width: 100%; border-collapse: collapse; font-size: 0.85em;">
+                    <thead>
+                        <tr style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                            <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6; width: 150px;">时间</th>
+                            <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6; width: 100px;">对象</th>
+                            <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6; width: 80px;">级别</th>
+                            <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">信息</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        
+        logEntries.forEach((entry, index) => {
+            let levelColor = '#6c757d';
+            const level = entry.level || '';
+            if (level === 'warning') levelColor = '#ffc107';
+            else if (level === 'error') levelColor = '#dc3545';
+            else if (level === 'info') levelColor = '#17a2b8';
+            
+            let content = '';
+            if (entry.content !== null && entry.content !== undefined) {
+                content = String(entry.content);
+                content = highlightLog(content);
+            }
+            
+            html += `
+                <tr style="border-bottom: 1px solid #dee2e6; ${index % 2 === 0 ? 'background-color: #ffffff;' : 'background-color: #f8f9fa;'}">
+                    <td style="padding: 8px; border: 1px solid #dee2e6; vertical-align: top; font-size: 0.8em;">${entry.time || ''}</td>
+                    <td style="padding: 8px; border: 1px solid #dee2e6; vertical-align: top;">${entry.origin || ''}</td>
+                    <td style="padding: 8px; border: 1px solid #dee2e6; vertical-align: top;">
+                        <span style="color: ${levelColor}; font-weight: bold;">${level}</span>
+                    </td>
+                    <td style="padding: 8px; border: 1px solid #dee2e6; white-space: pre-wrap; word-wrap: break-word;">${content}</td>
+                </tr>
+            `;
+        });
+        
+        html += `
+                    </tbody>
+                </table>
+            </div>
+        `;
+        
+        return html;
+    }
+    
+    function highlightLog(logText) {
+        if (logText === null || logText === undefined) {
+            return '';
+        }
+        
+        logText = String(logText);
+        
+        try {
+            return logText
+                // 错误相关 - 更亮的红色加粗
+                .replace(/(ERROR|FAIL|FAILED|Exception|Traceback|failed|Error|AssertionError)/gi, '<span style="color: #ff6b6b; font-weight: bold;">$1</span>')
+                // 成功相关 - 更亮的绿色加粗
+                .replace(/(PASS|PASSED|SUCCESS|OK|Succeeded|success)/gi, '<span style="color: #51cf66; font-weight: bold;">$1</span>')
+                // 警告相关 - 更亮的黄色加粗
+                .replace(/(WARNING|WARN|Timeout|timeout)/gi, '<span style="color: #ffd43b; font-weight: bold;">$1</span>')
+                // 信息相关 - 更亮的蓝色
+                .replace(/(INFO|DEBUG|info|debug)/gi, '<span style="color: #74c0fc;">$1</span>')
+                // 高亮特殊标记（已解码的base64内容）
+                .replace(/\[(HTML|CMD|JSON|LINK)\]/gi, '<span style="color: #a78bfa; font-weight: bold;">[$1]</span>');
+        } catch (e) {
+            console.error('高亮日志失败:', e);
+            return logText;
+        }
+    }
+    
+    function copyLog() {
+        const logContent = document.getElementById('log-content');
+        if (logContent) {
+            const text = logContent.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('日志已复制到剪贴板');
+            }).catch(err => {
+                console.error('复制失败:', err);
+                alert('复制失败，请手动选择复制');
+            });
+        }
+    }
+    
+    // 点击模态框外部关闭
+    window.onclick = function(event) {
+        const modal = document.getElementById('detail-modal');
+        if (event.target === modal) {
+            closeModal();
+        }
+        
+        const assignmentModal = document.getElementById('assignment-modal');
+        if (event.target === assignmentModal) {
+            closeAssignmentModal();
+        }
+        
+        const aiModal = document.getElementById('ai-analysis-modal');
+        if (event.target === aiModal) {
+            closeAIAnalysisModal();
+        }
+        
+        const ngAnalysisModal = document.getElementById('ng-analysis-modal');
+        if (event.target === ngAnalysisModal) {
+            closeNGAnalysisModal();
+        }
+        
+        const ngFixedModal = document.getElementById('ng-fixed-modal');
+        if (event.target === ngFixedModal) {
+            closeNGFixedModal();
+        }
+    };
+    
+    // ==================== NG分析功能 ====================
+    
+    // 用户列表缓存
+    let ngUsers = [];
+    
+    // 加载用户列表（返回Promise）
+    function loadUsers() {
+        return fetch('/api/users/select-list')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    ngUsers = data.users || [];
+                    console.log('加载用户列表成功:', ngUsers.length, '个用户');
+                    renderUserDropdown('ng-assignee', ngUsers);
+                    return ngUsers;
+                } else {
+                    console.error('加载用户列表失败:', data.message);
+                    return [];
+                }
+            })
+            .catch(error => {
+                console.error('加载用户列表失败:', error);
+                return [];
+            });
+    }
+    
+    // 渲染用户下拉列表
+    function renderUserDropdown(fieldId, users) {
+        const dropdown = document.getElementById(fieldId + '-dropdown');
+        if (!dropdown) return;
+        
+        if (users.length === 0) {
+            dropdown.innerHTML = '<div style="padding: 10px; color: #999; text-align: center;">无匹配用户</div>';
+            return;
+        }
+        
+        dropdown.innerHTML = users.map(u => 
+            `<div class="user-option" onclick="selectUser('${fieldId}', '${u.username}', '${u.display}')" 
+                  style="padding: 8px 12px; cursor: pointer; border-bottom: 1px solid #eee;"
+                  onmouseover="this.style.background='#f5f5f5'" 
+                  onmouseout="this.style.background='white'">
+                ${u.display}
+            </div>`
+        ).join('');
+    }
+    
+    // 显示用户下拉列表
+    function showUserDropdown(fieldId) {
+        const dropdown = document.getElementById(fieldId + '-dropdown');
+        if (dropdown) {
+            dropdown.style.display = 'block';
+            renderUserDropdown(fieldId, ngUsers);
+        }
+    }
+    
+    // 隐藏用户下拉列表
+    function hideUserDropdown(fieldId) {
+        const dropdown = document.getElementById(fieldId + '-dropdown');
+        if (dropdown) {
+            dropdown.style.display = 'none';
+        }
+    }
+    
+    // 过滤用户列表
+    function filterUserList(fieldId) {
+        const searchInput = document.getElementById(fieldId + '-search');
+        const dropdown = document.getElementById(fieldId + '-dropdown');
+        
+        if (!searchInput || !dropdown) return;
+        
+        const keyword = searchInput.value.toLowerCase().trim();
+        dropdown.style.display = 'block';
+        
+        if (!keyword) {
+            renderUserDropdown(fieldId, ngUsers);
+            return;
+        }
+        
+        const filtered = ngUsers.filter(u => 
+            u.username.toLowerCase().includes(keyword) || 
+            u.real_name.toLowerCase().includes(keyword) ||
+            u.display.toLowerCase().includes(keyword)
+        );
+        
+        renderUserDropdown(fieldId, filtered);
+    }
+    
+    // 选择用户
+    function selectUser(fieldId, username, display) {
+        const searchInput = document.getElementById(fieldId + '-search');
+        const hiddenInput = document.getElementById(fieldId);
+        
+        if (searchInput) searchInput.value = display;
+        if (hiddenInput) hiddenInput.value = username;
+        
+        hideUserDropdown(fieldId);
+    }
+    
+    // 点击其他地方关闭下拉列表
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.user-select-container')) {
+            document.querySelectorAll('.user-dropdown').forEach(d => d.style.display = 'none');
+        }
+    });
+    
+    // 切换BUG问题单号显示
+    function toggleBugTicketInput() {
+        const categorySelect = document.getElementById('ng-category');
+        const bugTicketContainer = document.getElementById('bug-ticket-container');
+        const bugTicketInput = document.getElementById('ng-bug-ticket');
+        if (!categorySelect || !bugTicketContainer || !bugTicketInput) return;
+        const selectedOption = categorySelect.options[categorySelect.selectedIndex];
+        const categoryName = selectedOption ? (selectedOption.dataset.name || selectedOption.text) : '';
+        const isBug = categoryName.toLowerCase().includes('bug');
+        bugTicketContainer.style.display = isBug ? 'block' : 'none';
+        bugTicketInput.required = isBug;
+        if (!isBug) bugTicketInput.value = '';
+    }
+
+    // 打开NG分析弹窗
+    function openNGAnalysisModal(scriptId, scriptName, errorMessage) {
+        console.log('openNGAnalysisModal called:', scriptId, scriptName);
+        
+        const modal = document.getElementById('ng-analysis-modal');
+        if (!modal) {
+            console.error('ng-analysis-modal 元素不存在');
+            alert('弹窗元素不存在，请刷新页面');
+            return;
+        }
+        
+        document.getElementById('ng-script-id').value = scriptId;
+        document.getElementById('ng-script-name').value = scriptName;
+        document.getElementById('ng-team').value = '';
+        document.getElementById('ng-assignee').value = '';
+        const assigneeSearch = document.getElementById('ng-assignee-search');
+        if (assigneeSearch) assigneeSearch.value = '';
+        document.getElementById('ng-analyst').value = '';
+        document.getElementById('ng-reason').value = '';
+        document.getElementById('ng-suggestion').value = '';
+        // 重置BUG问题单号
+        const bugTicketEl = document.getElementById('ng-bug-ticket');
+        if (bugTicketEl) { bugTicketEl.value = ''; bugTicketEl.required = false; }
+        const bugTicketContainer = document.getElementById('bug-ticket-container');
+        if (bugTicketContainer) bugTicketContainer.style.display = 'none';
+
+        // 从 API 加载原因分类
+        fetch('/api/ng-analysis/categories')
+            .then(res => res.json())
+            .then(categories => {
+                const select = document.getElementById('ng-category');
+                if (select) {
+                    select.innerHTML = '<option value="">请选择分类</option>' +
+                        categories.map(c => `<option value="${c.id}" data-name="${c.name}">${c.name}</option>`).join('');
+                }
+            })
+            .catch(() => {
+                // 如果 API 失败，回退为默认列表
+                const select = document.getElementById('ng-category');
+                if (select) {
+                    select.innerHTML = `
+                        <option value="">请选择分类</option>
+                        <option value="1" data-name="脚本代码问题">脚本代码问题</option>
+                        <option value="2" data-name="环境问题">环境问题</option>
+                        <option value="3" data-name="用例设计问题">用例设计问题</option>
+                        <option value="4" data-name="被测功能问题">被测功能问题</option>
+                        <option value="9" data-name="BUG问题">BUG问题</option>
+                        <option value="8" data-name="其他">其他</option>
+                    `;
+                }
+            });
+
+        // 加载用户列表
+        loadUsers();
+        modal.style.display = 'block';
+        console.log('NG分析弹窗已打开');
+    }
+    
+    // 关闭NG分析弹窗
+    function closeNGAnalysisModal() {
+        document.getElementById('ng-analysis-modal').style.display = 'none';
+    }
+    
+    // 提交NG分析
+    async function submitNGAnalysis(event) {
+        event.preventDefault();
+        
+        const categorySelect = document.getElementById('ng-category');
+        const selectedOption = categorySelect.options[categorySelect.selectedIndex];
+        const categoryName = selectedOption ? (selectedOption.dataset.name || selectedOption.text) : '';
+
+        // BUG分类必填问题单号
+        const isBug = categoryName.toLowerCase().includes('bug');
+        const bugTicketInput = document.getElementById('ng-bug-ticket');
+        const bugTicket = bugTicketInput ? bugTicketInput.value.trim() : '';
+        if (isBug && !bugTicket) {
+            alert('选择BUG原因分类时必须填写BUG问题单号');
+            return;
+        }
+        
+        const data = {
+            script_id: parseInt(document.getElementById('ng-script-id').value),
+            category_id: categorySelect.value ? parseInt(categorySelect.value) : null,
+            category_name: categoryName,
+            team_name: document.getElementById('ng-team').value,
+            assignee: document.getElementById('ng-assignee').value,
+            analyst: document.getElementById('ng-analyst').value,
+            analysis_reason: document.getElementById('ng-reason').value,
+            suggestion: document.getElementById('ng-suggestion').value,
+            bug_ticket: bugTicket || null
+        };
+        
+        try {
+            const response = await fetch('/api/ng-analysis/submit', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            
+            // 检查响应内容类型
+            const contentType = response.headers.get('content-type');
+            if (!contentType || !contentType.includes('application/json')) {
+                const text = await response.text();
+                console.error('服务器返回非JSON响应:', text.substring(0, 500));
+                alert('服务器错误，请查看控制台');
+                return;
+            }
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                alert('NG分析保存成功！');
+                closeNGAnalysisModal();
+                loadScriptDetail(scriptId);
+            } else {
+                alert('保存失败: ' + result.message);
+            }
+        } catch (error) {
+            console.error('提交NG分析失败:', error);
+            alert('提交失败: ' + error.message);
+        }
+    }
+    
+    // ==================== 修复完成功能 ====================
+    
+    // 打开修复完成弹窗
+    function openNGFixedModal(scriptId, scriptName) {
+        document.getElementById('fix-script-id').value = scriptId;
+        document.getElementById('fix-script-name').value = scriptName;
+        document.getElementById('fix-type').value = 'script_fix';
+        
+        // 默认填充当前用户的修复人和小组
+        if (currentUser) {
+            document.getElementById('fix-fixer').value = currentUser.username || currentUser.real_name || '';            document.getElementById('fix-team').value = currentUser.team || '';        } else {
+            document.getElementById('fix-fixer').value = '';            document.getElementById('fix-team').value = '';        }
+        
+        document.getElementById('fix-description').value = '';
+        // 重置BUG问题单号
+        const bugTicketEl = document.getElementById('fix-bug-ticket');
+        if (bugTicketEl) { bugTicketEl.value = ''; bugTicketEl.required = false; }
+        const bugTicketContainer = document.getElementById('bug-ticket-fix-container');
+        if (bugTicketContainer) bugTicketContainer.style.display = 'none';
+        // 重置Gerrit显示
+        toggleGerritInput();
+        document.getElementById('ng-fixed-modal').style.display = 'block';
+    }
+    
+    // 关闭修复完成弹窗
+    function closeNGFixedModal() {
+        document.getElementById('ng-fixed-modal').style.display = 'none';
+    }
+    
+    // 切换Gerrit链接输入框显示/必填
+    function toggleGerritInput() {
+        const fixType = document.getElementById('fix-type').value;
+        const gerritContainer = document.getElementById('gerrit-url-container');
+        const gerritInput = document.getElementById('fix-gerrit-url');
+        const bugTicketContainer = document.getElementById('bug-ticket-fix-container');
+        const bugTicketInput = document.getElementById('fix-bug-ticket');
+        
+        // BUG修复：显示BUG单号，隐藏Gerrit
+        if (fixType === 'bug_fix') {
+            if (bugTicketContainer) bugTicketContainer.style.display = 'block';
+            if (bugTicketInput) bugTicketInput.required = true;
+            if (gerritContainer) gerritContainer.style.display = 'none';
+            if (gerritInput) { gerritInput.required = false; gerritInput.value = ''; }
+        } else if (fixType === 'env_fix') {
+            // 环境修复：隐藏Gerrit和BUG单号
+            if (gerritContainer) gerritContainer.style.display = 'none';
+            if (gerritInput) gerritInput.required = false;
+            if (bugTicketContainer) bugTicketContainer.style.display = 'none';
+            if (bugTicketInput) { bugTicketInput.required = false; bugTicketInput.value = ''; }
+        } else {
+            // 其他修复类型：显示Gerrit，隐藏BUG单号
+            if (gerritContainer) gerritContainer.style.display = 'block';
+            if (gerritInput) gerritInput.required = true;
+            if (bugTicketContainer) bugTicketContainer.style.display = 'none';
+            if (bugTicketInput) { bugTicketInput.required = false; bugTicketInput.value = ''; }
+        }
+    }
+    
+    // 提交修复完成
+    async function submitNGFixed(event) {
+        event.preventDefault();
+            
+        const fixType = document.getElementById('fix-type').value;
+        const gerritUrl = document.getElementById('fix-gerrit-url') ? document.getElementById('fix-gerrit-url').value.trim() : '';
+        const bugTicket = document.getElementById('fix-bug-ticket') ? document.getElementById('fix-bug-ticket').value.trim() : '';
+    
+        // BUG修复必填问题单号
+        if (fixType === 'bug_fix' && !bugTicket) {
+            alert('BUG修复必须填写BUG问题单号！');
+            return;
+        }
+            
+        // 非环境问题且非BUG修复必须填写Gerrit链接
+        if (fixType !== 'env_fix' && fixType !== 'bug_fix' && !gerritUrl) {
+            alert('非环境问题必须填写Gerrit评审链接！');
+            return;
+        }
+            
+        // 验Gerrit链接格式
+        if (gerritUrl && !gerritUrl.match(/^http:\/\/10\.99\.72\.149\/c\/[^\/]+\/\+\/\d+$/)) {
+            alert('Gerrit链接格式不正确，应为: http://10.99.72.149/c/项目名/+/数字');
+            return;
+        }
+            
+        const data = {
+            script_id: parseInt(document.getElementById('fix-script-id').value),
+            fix_type: fixType,
+            fixer: document.getElementById('fix-fixer').value,
+            team: document.getElementById('fix-team').value,
+            description: document.getElementById('fix-description').value,
+            gerrit_url: gerritUrl || null,
+            bug_ticket: bugTicket || null
+        };
+        
+        try {
+            const response = await fetch('/api/ng-fixed/submit', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                alert('修复完成标记成功！');
+                closeNGFixedModal();
+                loadScriptDetail(scriptId);
+            } else {
+                alert('标记失败: ' + (result.message || result.error || '未知错误'));
+            }
+        } catch (error) {
+            console.error('提交修复完成失败:', error);
+            alert('提交失败: ' + error.message);
+        }
+    }
+    
+    // ==================== 修复人/小组模糊搜索 ====================
+    
+    let fixFilterOptions = { fixers: [], teams: [] };
+    let fixFixerDropdownTimer = null;
+    let fixTeamDropdownTimer = null;
+    
+    // 加载修复人和小组列表
+    async function loadFixFilterOptions() {
+        try {
+            const response = await fetch('/api/ng-fixed/filter-options?version=V9');
+            const data = await response.json();
+            fixFilterOptions.fixers = data.fixers || [];            fixFilterOptions.teams = data.teams || [];        } catch (e) {            console.error('加载过滤选项失败:', e);
+        }
+    }
+    
+    // 页面加载时获取过滤选项
+    loadFixFilterOptions();
+    
+    // 修复人搜索
+    function onFixFixerSearch(keyword) {
+        const dropdown = document.getElementById('fix-fixer-dropdown');
+        if (!dropdown || !fixFilterOptions.fixers) return;
+        const filtered = fixFilterOptions.fixers.filter(f => f.toLowerCase().includes(keyword.toLowerCase()));
+        if (filtered.length === 0) { dropdown.style.display = 'none'; return; }
+        dropdown.innerHTML = filtered.map(f => '<div style="padding: 8px 12px; cursor: pointer; border-bottom: 1px solid #eee;" onmousedown="selectFixFixer(\'' + f.replace(/'/g, "\\'") + '\')">' + f + '</div>').join('');
+        dropdown.style.display = 'block';
+    }
+    
+    function showFixFixerDropdown() {
+        const dropdown = document.getElementById('fix-fixer-dropdown');
+        if (!dropdown || !fixFilterOptions.fixers) return;
+        dropdown.innerHTML = fixFilterOptions.fixers.slice(0, 20).map(f => '<div style="padding: 8px 12px; cursor: pointer;" onmousedown="selectFixFixer(\'' + f.replace(/'/g, "\\'") + '\')">' + f + '</div>').join('');
+        dropdown.style.display = 'block';
+    }
+    
+    function hideFixFixerDropdownDelayed() {
+        fixFixerDropdownTimer = setTimeout(() => { const d = document.getElementById('fix-fixer-dropdown'); if (d) d.style.display = 'none'; }, 200);
+    }
+    
+    function selectFixFixer(fixer) {
+        const input = document.getElementById('fix-fixer');
+        const dropdown = document.getElementById('fix-fixer-dropdown');
+        if (input) input.value = fixer;
+        if (dropdown) dropdown.style.display = 'none';
+    }
+    
+    // 小组搜索
+    function onFixTeamSearch(keyword) {
+        const dropdown = document.getElementById('fix-team-dropdown');
+        if (!dropdown || !fixFilterOptions.teams) return;
+        const filtered = fixFilterOptions.teams.filter(t => t.toLowerCase().includes(keyword.toLowerCase()));
+        if (filtered.length === 0) { dropdown.style.display = 'none'; return; }
+        dropdown.innerHTML = filtered.map(t => '<div style="padding: 8px 12px; cursor: pointer; border-bottom: 1px solid #eee;" onmousedown="selectFixTeam(\'' + t.replace(/'/g, "\\'") + '\')">' + t + '</div>').join('');
+        dropdown.style.display = 'block';
+    }
+    
+    function showFixTeamDropdown() {
+        const dropdown = document.getElementById('fix-team-dropdown');
+        if (!dropdown || !fixFilterOptions.teams) return;
+        dropdown.innerHTML = fixFilterOptions.teams.slice(0, 20).map(t => '<div style="padding: 8px 12px; cursor: pointer;" onmousedown="selectFixTeam(\'' + t.replace(/'/g, "\\'") + '\')">' + t + '</div>').join('');
+        dropdown.style.display = 'block';
+    }
+    
+    function hideFixTeamDropdownDelayed() {
+        fixTeamDropdownTimer = setTimeout(() => { const d = document.getElementById('fix-team-dropdown'); if (d) d.style.display = 'none'; }, 200);
+    }
+    
+    function selectFixTeam(team) {
+        const input = document.getElementById('fix-team');
+        const dropdown = document.getElementById('fix-team-dropdown');
+        if (input) input.value = team;
+        if (dropdown) dropdown.style.display = 'none';
+    }
+    
+    // ==================== 任务指派功能 ====================
+    
+    let assigneeSearchTimeout = null;
+    let selectedAssignee = null;
+    
+    // 搜索处理人（模糊搜索）
+    async function searchAssignee(keyword) {
+        const suggestionsDiv = document.getElementById('assignee-suggestions');
+        
+        if (!keyword || keyword.length < 2) {
+            suggestionsDiv.style.display = 'none';
+            return;
+        }
+        
+        // 清除之前的定时器
+        if (assigneeSearchTimeout) {
+            clearTimeout(assigneeSearchTimeout);
+        }
+        
+        // 延迟搜索，避免频繁请求
+        assigneeSearchTimeout = setTimeout(async () => {
+            try {
+                const response = await fetch(`/api/assignments/users/search?keyword=${encodeURIComponent(keyword)}&limit=10`);
+                const result = await response.json();
+                
+                if (result.success && result.users && result.users.length > 0) {
+                    suggestionsDiv.innerHTML = result.users.map((user, index) => `
+                        <div class="assignee-option" onclick="selectAssignee('${user.username}', '${user.name}')" 
+                             style="padding: 10px; cursor: pointer; border-bottom: 1px solid #eee; ${index === result.users.length - 1 ? '' : ''}">
+                            <div style="font-weight: bold; color: #333;">${user.name || user.username} (${user.username})</div>
+                            ${user.department ? `<div style="font-size: 12px; color: #666; margin-top: 2px;">${user.department}</div>` : ''}
+                        </div>
+                    `).join('') + `
+                    <style>
+                        .assignee-option:hover { background-color: #f0f0f0 !important; }
+                        .assignee-option:active { background-color: #e0e0e0 !important; }
+                    </style>`;
+                    suggestionsDiv.style.display = 'block';
+                } else {
+                    suggestionsDiv.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('搜索用户失败:', error);
+                suggestionsDiv.style.display = 'none';
+            }
+        }, 300);
+    }
+    
+    // 选择处理人
+    function selectAssignee(username, name) {
+        document.getElementById('assign-assignee').value = username;
+        selectedAssignee = username;
+        document.getElementById('assignee-suggestions').style.display = 'none';
+        validateAssignee();
+    }
+    
+    // 验证处理人是否存在
+    async function validateAssignee() {
+        const input = document.getElementById('assign-assignee');
+        const validationDiv = document.getElementById('assignee-validation');
+        const username = input.value.trim();
+        
+        if (!username) {
+            validationDiv.innerHTML = '';
+            return false;
+        }
+        
+        try {
+            const response = await fetch(`/api/assignments/users/validate?username=${encodeURIComponent(username)}`);
+            const result = await response.json();
+            
+            if (result.success && result.exists) {
+                validationDiv.innerHTML = `<span style="color: green;">✓ ${result.user.name} (${result.user.username})</span>`;
+                selectedAssignee = username;
+                return true;
+            } else {
+                validationDiv.innerHTML = `<span style="color: red;">✗ ${result.message || '用户不存在'}</span>`;
+                selectedAssignee = null;
+                return false;
+            }
+        } catch (error) {
+            console.error('验证用户失败:', error);
+            validationDiv.innerHTML = '<span style="color: orange;">⚠ 验证失败，请检查网络</span>';
+            return false;
+        }
+    }
+    
+    // 点击其他地方关闭建议框
+    document.addEventListener('click', function(e) {
+        const suggestionsDiv = document.getElementById('assignee-suggestions');
+        const input = document.getElementById('assign-assignee');
+        if (e.target !== input && !suggestionsDiv.contains(e.target)) {
+            suggestionsDiv.style.display = 'none';
+        }
+    });
+    
+    // 打开任务指派对话框
+    function assignTask(scriptId, scriptName) {
+        document.getElementById('assign-script-id').value = scriptId;
+        document.getElementById('assign-script-name').value = scriptName;
+        document.getElementById('assign-assignee').value = '';
+        document.getElementById('assignee-validation').innerHTML = '';
+        selectedAssignee = null;
+        document.getElementById('assign-priority').value = 'medium';
+        document.getElementById('assign-problem').value = '';
+        document.getElementById('assignment-modal').style.display = 'block';
+    }
+    
+    // 关闭任务指派对话框
+    function closeAssignmentModal() {
+        document.getElementById('assignment-modal').style.display = 'none';
+    }
+    
+    // 提交任务指派
+    async function submitAssignment(event) {
+        event.preventDefault();
+        
+        // 先验证处理人
+        const isValid = await validateAssignee();
+        if (!isValid) {
+            alert('请选择一个有效的处理人');
+            return;
+        }
+        
+        const data = {
+            script_id: parseInt(document.getElementById('assign-script-id').value),
+            assignee: document.getElementById('assign-assignee').value,
+            assigner: 'web_user',  // 可以从登录信息获取
+            priority: document.getElementById('assign-priority').value,
+            problem_description: document.getElementById('assign-problem').value
+        };
+        
+        try {
+            const response = await fetch('/api/assignments/', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                alert('任务指派成功！');
+                closeAssignmentModal();
+                // 重新加载脚本详情以显示任务信息
+                loadScriptDetail(scriptId);
+            } else {
+                alert('指派失败: ' + result.error);
+            }
+        } catch (error) {
+            console.error('提交任务指派失败:', error);
+            alert('提交失败: ' + error.message);
+        }
+    }
+    
+    // ==================== AI分析功能 ====================
+    
+    // 触发AI分析
+    async function triggerAIAnalysis(scriptId, scriptName) {
+        document.getElementById('ai-analysis-modal').style.display = 'block';
+        document.getElementById('ai-analysis-content').innerHTML = `
+            <p>正在分析脚本 <strong>${scriptName}</strong> 的失败原因，请稍候...</p>
+            <div style="text-align: center; padding: 20px;">
+                <div style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+            </div>
+        `;
+        
+        try {
+            const response = await fetch('/api/task-management/ai-analysis/trigger', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ script_id: scriptId })
+            });
+            
+            const result = await response.json();
+            
+            if (result.error) {
+                document.getElementById('ai-analysis-content').innerHTML = `
+                    <div class="error-box">
+                        <strong>分析失败</strong>
+                        <p>${result.error}</p>
+                    </div>
+                    <div style="text-align: right; margin-top: 15px;">
+                        <button class="btn" onclick="closeAIAnalysisModal()">关闭</button>
+                    </div>
+                `;
+            } else {
+                // 等待分析完成
+                setTimeout(() => checkAnalysisStatus(scriptId, scriptName), 2000);
+            }
+        } catch (error) {
+            console.error('触发AI分析失败:', error);
+            document.getElementById('ai-analysis-content').innerHTML = `
+                <div class="error-box">
+                    <strong>触发分析失败</strong>
+                    <p>${error.message}</p>
+                </div>
+                <div style="text-align: right; margin-top: 15px;">
+                    <button class="btn" onclick="closeAIAnalysisModal()">关闭</button>
+                </div>
+            `;
+        }
+    }
+    
+    // 检查分析状态
+    async function checkAnalysisStatus(scriptId, scriptName, attempts = 0) {
+        if (attempts > 30) {  // 最多等待60秒
+            document.getElementById('ai-analysis-content').innerHTML = `
+                <div class="error-box">
+                    <strong>分析超时</strong>
+                    <p>AI分析时间过长，请稍后刷新页面查看结果</p>
+                </div>
+                <div style="text-align: right; margin-top: 15px;">
+                    <button class="btn" onclick="closeAIAnalysisModal()">关闭</button>
+                </div>
+            `;
+            return;
+        }
+        
+        try {
+            const response = await fetch(`/api/scripts/${scriptId}`);
+            const data = await response.json();
+            
+            if (data.ai_analysis) {
+                // 分析完成，显示结果
+                const categoryNames = {
+                    'assertion_error': '断言失败',
+                    'timeout': '超时',
+                    'connection_error': '连接错误',
+                    'environment_error': '环境问题',
+                    'data_error': '数据问题',
+                    'script_error': '脚本错误',
+                    'configuration_error': '配置错误',
+                    'resource_error': '资源不足',
+                    'unknown': '未知错误'
+                };
+                
+                document.getElementById('ai-analysis-content').innerHTML = `
+                    <div style="background: #e3f2fd; padding: 15px; border-radius: 4px; border-left: 4px solid #2196F3;">
+                        <h3 style="margin-top: 0;">🤖 AI分析结果</h3>
+                        <p><strong>脚本名称:</strong> ${scriptName}</p>
+                        <p><strong>失败类别:</strong> 
+                            <span class="category-badge category-${data.ai_analysis.category}">
+                                ${categoryNames[data.ai_analysis.category] || data.ai_analysis.category}
+                            </span>
+                        </p>
+                        <p><strong>失败原因:</strong> ${data.ai_analysis.reason}</p>
+                        <p><strong>修复建议:</strong> ${data.ai_analysis.suggestion}</p>
+                        ${data.ai_analysis.is_script_related === false ? `
+                            <p style="color: #ff9800;"><strong>⚠ 注意:</strong> 此错误与脚本代码无关，可能是环境、配置或网络问题</p>
+                        ` : ''}
+                        ${data.ai_analysis.error_code_location ? `
+                            <p><strong>错误代码位置:</strong></p>
+                            <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; white-space: pre-wrap; word-wrap: break-word;">${data.ai_analysis.error_code_location}</pre>
+                        ` : ''}
+                        <p><strong>置信度:</strong> ${(data.ai_analysis.confidence * 100).toFixed(0)}%</p>
+                        <p style="font-size: 0.85em; color: #666;"><strong>分析时间:</strong> ${new Date(data.ai_analysis.analyzed_at).toLocaleString('zh-CN')}</p>
+                    </div>
+                    <div style="text-align: right; margin-top: 15px;">
+                        <button class="btn" onclick="closeAIAnalysisModal(); loadScriptDetail(${scriptId});">关闭并刷新</button>
+                    </div>
+                `;
+            } else {
+                // 继续等待
+                setTimeout(() => checkAnalysisStatus(scriptId, scriptName, attempts + 1), 2000);
+            }
+        } catch (error) {
+            console.error('检查分析状态失败:', error);
+            setTimeout(() => checkAnalysisStatus(scriptId, scriptName, attempts + 1), 2000);
+        }
+    }
+    
+    // 关闭AI分析对话框
+    function closeAIAnalysisModal() {
+        document.getElementById('ai-analysis-modal').style.display = 'none';
+    }
+    
+    // 调试脚本功能已移至 debug_helper.js
+    // 使用统一的 debugScript() 函数
+    
+    // 打开外部日志查看器
+    function openLogViewer(moduleNameEncoded, taskIdEncoded, scriptIdEncoded, logFileEncoded, isTcl) {
+        // 解码参数
+        const moduleName = decodeURIComponent(moduleNameEncoded);
+        const taskId = decodeURIComponent(taskIdEncoded);
+        const scriptId = decodeURIComponent(scriptIdEncoded);
+        const logFile = decodeURIComponent(logFileEncoded);
+        
+        let viewerUrl;
+        
+        if (isTcl && logFile) {
+            // TCL脚本：直接使用日志文件地址
+            viewerUrl = logFile;
+            // 确保有 http:// 前缀
+            if (!viewerUrl.startsWith('http://') && !viewerUrl.startsWith('https://')) {
+                viewerUrl = 'http://' + viewerUrl;
+            }
+        } else {
+            // Python脚本：使用API地址
+            if (!moduleName || !taskId || !scriptId) {
+                alert('缺少必要的日志参数（模块名称、任务ID或脚本ID）');
+                return;
+            }
+            
+            const origin = 'https://rdtest.h3c.com';
+            const dataRequestUrl = `${origin}/kong/RdTestiTCExecutorService/task/log?module=${moduleName}&taskId=${taskId}&scriptIds=${scriptId}`;
+            viewerUrl = `${origin}/pytest-log-view/#/log-view?appType=RESTAPI&url=${encodeURIComponent(dataRequestUrl)}`;
+        }
+        
+        window.open(viewerUrl, '_blank');
+    }
+    
+    // 打开脚本页面
+    function openScriptPage(itcScriptId) {
+        if (!itcScriptId) {
+            alert('缺少ITC脚本ID');
+            return;
+        }
+        const scriptUrl = `https://rdtest.h3c.com/wrapperview/script/index?scriptId=${itcScriptId}`;
+        window.open(scriptUrl, '_blank');
+    }
+    
+    // 编辑脚本维护人
+    function editScriptAssigneeInline(scriptId) {
+        const displayEl = document.getElementById('script-assignee-display');
+        const currentAssignee = displayEl.textContent.trim();
+        
+        // 创建输入框
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = currentAssignee === '未指派' ? '' : currentAssignee;
+        input.style.cssText = 'padding: 4px 8px; border: 1px solid #ddd; border-radius: 4px; width: 120px;';
+        input.placeholder = '输入维护人';
+        
+        // 替换显示元素
+        displayEl.style.display = 'none';
+        displayEl.parentNode.insertBefore(input, displayEl);
+        input.focus();
+        input.select();
+        
+        // 保存函数
+        const saveAssignee = () => {
+            const newAssignee = input.value.trim();
+            
+            fetch(`/api/scripts/${scriptId}/assignee`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ assignee: newAssignee })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    displayEl.textContent = newAssignee || '未指派';
+                } else {
+                    alert('保存失败: ' + (data.message || '未知错误'));
+                }
+            })
+            .catch(err => {
+                console.error('保存维护人失败:', err);
+                alert('保存失败: ' + err.message);
+            })
+            .finally(() => {
+                input.remove();
+                displayEl.style.display = '';
+            });
+        };
+        
+        // 事件监听
+        input.addEventListener('blur', saveAssignee);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                input.blur();
+            } else if (e.key === 'Escape') {
+                input.remove();
+                displayEl.style.display = '';
+            }
+        });
+    }
+</script>
+{% endblock %}

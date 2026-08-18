@@ -1,0 +1,89 @@
+{
+  "domain": "链路聚合",
+  "source_module": "以太网链路聚合配置/配置二层静态链路聚合",
+  "example_name": "二层静态链路聚合",
+  "description": "验证二层静态链路聚合组配置、成员端口选中状态和负载均衡（2-3步结构）",
+  "reference": "test_json_all/LAN/LAN_2/以太网链路聚合配置.json",
+  "test_case_template": {
+    "id": "TC_LINK_AGG_001",
+    "L6_name": [
+      "二层静态链路聚合基本功能验证"
+    ],
+    "description": "验证二层链路聚合组配置、成员端口选中状态和流量转发",
+    "from_input": "配置二层链路聚合组，添加成员端口",
+    "test_background": {
+      "topology": {
+        "type": "双归组网",
+        "topo_file": "link_agg.topo",
+        "devices": [
+          "DUT1",
+          "DUT2"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "DUT1",
+          "interface": "G1/0/1",
+          "ip": "N/A",
+          "peer_device": "DUT2",
+          "peer_interface": "G1/0/1",
+          "peer_ip": "N/A"
+        },
+        {
+          "device": "DUT1",
+          "interface": "G1/0/2",
+          "ip": "N/A",
+          "peer_device": "DUT2",
+          "peer_interface": "G1/0/2",
+          "peer_ip": "N/A"
+        }
+      ],
+      "base_config": {
+        "interface_status": "DUT1和DUT2的G1/0/1、G1/0/2接口状态为UP",
+        "link_mode": "接口工作模式一致（速率、双工）"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】:\n在DUT1和DUT2上创建二层聚合组并添加成员端口\nDUT1命令：\n  system-view\n  interface bridge-aggregation 1\n  quit\n  interface range gigabitethernet 1/0/1 to gigabitethernet 1/0/2\n  port link-aggregation group 1\n  quit\n\nDUT2命令：同DUT1",
+        "expected": "【步骤1验证】配置已生效验证：\n【表项验证】（1-3个display命令）：\n  1. display link-aggregation verbose\n     期望：Bridge-Aggregation1已创建\n     期望：成员端口G1/0/1状态为Selected\n     期望：成员端口G1/0/2状态为Selected\n     期望：聚合组状态为UP\n\n  2. display interface bridge-aggregation 1\n     期望：接口状态为UP\n     期望：线路状态为UP\n\n  3. display link-aggregation summary\n     期望：显示聚合组数量和成员端口信息"
+      },
+      {
+        "action": "步骤2【功能验证】:\n在DUT1和DUT2之间发送流量，验证链路聚合的负载均衡\n流量配置：\n  源MAC: 0011-0011-0011\n  目的MAC: 0022-0022-0022\n  协议: Ethernet II\n  持续发送（FrameRate=10000）\n\n验证聚合组的流量分布和成员端口负载均衡",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：聚合组状态验证\n  1. display link-aggregation verbose Bridge-Aggregation 1\n     期望：成员端口G1/0/1和G1/0/2状态均为Selected\n     期望：负载均衡模式为默认（src-dst-mac）\n     期望：成员端口数量为2\n     期望：聚合组状态为Up\n\n  # 第3层：成员端口验证\n  2. display interface gigabitethernet 1/0/1\n     期望：接口状态为UP\n     期望：Input rate: > 0 bits/sec（有流量）\n     期望：Output rate: > 0 bits/sec\n\n  3. display interface gigabitethernet 1/0/2\n     期望：接口状态为UP\n     期望：Input rate: > 0 bits/sec（有流量）\n     期望：Output rate: > 0 bits/sec\n\n  4. display link-aggregation summary\n     期望：显示聚合组数量和成员端口信息\n【流量验证】：\n  5. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  6. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试链路聚合的成员端口故障恢复\n配置：\n  在DUT1上shutdown成员端口G1/0/1\n  system-view\n  interface gigabitethernet 1/0/1\n  shutdown\n  等待10秒\n  undo shutdown\n\n验证聚合组在成员端口故障时的状态和流量恢复",
+        "expected": "【步骤3验证】端口故障恢复验证：\n【表项验证】：\n  1. display link-aggregation verbose Bridge-Aggregation 1\n     期望：shutdown期间，G1/0/1状态为Unselected\n     期望：G1/0/2状态仍为Selected\n     期望：聚合组状态仍为UP（冗余）\n     期望：undo shutdown后，G1/0/1状态恢复为Selected\n\n  2. display interface bridge-aggregation 1\n     期望：聚合组始终保持UP状态\n     期望：shutdown期间流量减少，undo shutdown后流量恢复\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display link-aggregation verbose",
+        "display link-aggregation summary",
+        "display interface bridge-aggregation",
+        "display link-aggregation member-port"
+      ],
+      "data_plane": [
+        "以太网流量测试",
+        "负载均衡验证",
+        "冗余性验证",
+        "成员端口故障恢复测试"
+      ],
+      "key_points": [
+        "聚合组创建成功",
+        "成员端口状态为Selected",
+        "负载均衡生效",
+        "流量正常转发",
+        "成员端口故障恢复",
+        "聚合组冗余性"
+      ]
+    },
+    "base_config_principles": [
+      "只包含接口物理连接配置",
+      "只包含链路聚合组配置",
+      "不包含VLAN、IP地址等三层配置(除非测试)",
+      "最小化配置：物理连接 + bridge-aggregation + 成员端口"
+    ]
+  }
+}

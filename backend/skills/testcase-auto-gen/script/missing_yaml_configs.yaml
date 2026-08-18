@@ -1,0 +1,633 @@
+# 缺失的模块配置
+# 数据来源: module_lookup_table.json + module_categories
+# 生成日期: 2025-04-16
+# yaml_key命名规则: 英文小写 + 下划线
+
+# ===== forwarding_plane =====
+
+adjacencytable:
+  category: forwarding_plane
+  module_name: "邻接表配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "FIB验证"
+    - layer: 3
+      name: "快速转发表验证"
+    - layer: 4
+      name: "流量验证"
+
+fastforwarding:
+  category: forwarding_plane
+  module_name: "快速转发配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "FIB验证"
+    - layer: 3
+      name: "快速转发表验证"
+    - layer: 4
+      name: "流量验证"
+
+ipv6fastforwarding:
+  category: forwarding_plane
+  module_name: "IPv6快速转发配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "FIB验证"
+    - layer: 3
+      name: "快速转发表验证"
+    - layer: 4
+      name: "流量验证"
+
+ipforwardingbasic:
+  category: forwarding_plane
+  module_name: "IP转发基础配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "FIB验证"
+    - layer: 3
+      name: "快速转发表验证"
+    - layer: 4
+      name: "流量验证"
+
+# ===== interface =====
+
+flexeinterface:
+  category: interface
+  module_name: "FlexE接口配置"
+  tester_required: False
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "接口状态验证"
+
+interfacebatchcommand:
+  category: interface
+  module_name: "接口批量配置命令"
+  tester_required: False
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "接口状态验证"
+
+# ===== layer2_protocol =====
+
+macaddresstable:
+  category: layer2_protocol
+  module_name: "MAC地址表配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "流量验证（可选）"
+
+dot1x_client:
+  category: layer2_protocol
+  module_name: "802.1X Client配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "流量验证（可选）"
+
+macaddressauth:
+  category: layer2_protocol
+  module_name: "MAC地址认证配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "流量验证（可选）"
+
+webauth:
+  category: layer2_protocol
+  module_name: "Web认证配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "流量验证（可选）"
+
+mlag:
+  category: layer2_protocol
+  module_name: "M-LAG配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "流量验证（可选）"
+
+portsecurity:
+  category: layer2_protocol
+  module_name: "端口安全配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "流量验证（可选）"
+
+# ===== management_protocol =====
+
+ssl_vpn:
+  category: management_protocol
+  module_name: "SSL VPN配置"
+  tester_required: False
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "连接状态验证"
+
+grpc:
+  category: management_protocol
+  module_name: "gRPC配置"
+  tester_required: False
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "连接状态验证"
+
+netconf:
+  category: management_protocol
+  module_name: "NETCONF配置"
+  tester_required: False
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "连接状态验证"
+
+# ===== reliability_other =====
+
+portal:
+  category: reliability_other
+  module_name: "Portal配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "状态验证"
+    - layer: 3
+      name: "流量验证"
+
+netanalysis:
+  category: reliability_other
+  module_name: "NetAnalysis配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "状态验证"
+    - layer: 3
+      name: "流量验证"
+
+evpnoverview:
+  category: reliability_other
+  module_name: "EVPN概述"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "状态验证"
+    - layer: 3
+      name: "流量验证"
+
+组播vxlan:
+  category: reliability_other
+  module_name: "组播VXLAN配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "状态验证"
+    - layer: 3
+      name: "流量验证"
+
+arpattackdefense:
+  category: reliability_other
+  module_name: "ARP攻击防御配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "状态验证"
+    - layer: 3
+      name: "流量验证"
+
+# ===== route_protocol =====
+
+bgpadvanced:
+  category: route_protocol
+  module_name: "BGP高级配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "路由验证"
+    - layer: 4
+      name: "FIB验证"
+    - layer: 5
+      name: "流量验证"
+
+routingpolicy:
+  category: route_protocol
+  module_name: "路由策略配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "路由验证"
+    - layer: 4
+      name: "FIB验证"
+    - layer: 5
+      name: "流量验证"
+
+ospfv3:
+  category: route_protocol
+  module_name: "OSPFv3配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "路由验证"
+    - layer: 4
+      name: "FIB验证"
+    - layer: 5
+      name: "流量验证"
+
+iproutingbasic:
+  category: route_protocol
+  module_name: "IP路由基础配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "协议状态验证"
+    - layer: 3
+      name: "路由验证"
+    - layer: 4
+      name: "FIB验证"
+    - layer: 5
+      name: "流量验证"
+
+# ===== security_policy =====
+
+sessionmanagement:
+  category: security_policy
+  module_name: "会话管理配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "策略命中验证"
+    - layer: 3
+      name: "流量验证（推荐）"
+
+apr:
+  category: security_policy
+  module_name: "APR配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "策略命中验证"
+    - layer: 3
+      name: "流量验证（推荐）"
+
+securityzone:
+  category: security_policy
+  module_name: "安全域配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "策略命中验证"
+    - layer: 3
+      name: "流量验证（推荐）"
+
+cluster_rbm:
+  category: security_policy
+  module_name: "集群（RBM）配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "策略命中验证"
+    - layer: 3
+      name: "流量验证（推荐）"
+
+securitypolicy:
+  category: security_policy
+  module_name: "安全策略配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "策略命中验证"
+    - layer: 3
+      name: "流量验证（推荐）"
+
+flowspec:
+  category: security_policy
+  module_name: "Flowspec配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "策略命中验证"
+    - layer: 3
+      name: "流量验证（推荐）"
+
+# ===== tunnel_protocol =====
+
+ipsec:
+  category: tunnel_protocol
+  module_name: "IPsec配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+evpn_vpws_over_srv6:
+  category: tunnel_protocol
+  module_name: "EVPN VPWS over SRv6配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+evpn_l3vpn_over_srv6:
+  category: tunnel_protocol
+  module_name: "EVPN L3VPN over SRv6配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+ip_l3vpn_over_srv6:
+  category: tunnel_protocol
+  module_name: "IP L3VPN over SRv6配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+evpn_vpls_over_srv6:
+  category: tunnel_protocol
+  module_name: "EVPN VPLS over SRv6配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+公networkip_over_srv6:
+  category: tunnel_protocol
+  module_name: "公网IP over SRv6配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+srv6_oam:
+  category: tunnel_protocol
+  module_name: "SRv6 OAM配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+srv6_sfc:
+  category: tunnel_protocol
+  module_name: "SRv6 SFC配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+srv6network络切片:
+  category: tunnel_protocol
+  module_name: "SRv6网络切片配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+mpls_l3vpn:
+  category: tunnel_protocol
+  module_name: "MPLS L3VPN配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+ipv6_mpls_l3vpn:
+  category: tunnel_protocol
+  module_name: "IPv6 MPLS L3VPN配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+vxlan数据centerinterconnect:
+  category: tunnel_protocol
+  module_name: "VXLAN数据中心互联配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+evpn_vxlan:
+  category: tunnel_protocol
+  module_name: "EVPN VXLAN配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+sr_mpls_te_policy:
+  category: tunnel_protocol
+  module_name: "SR-MPLS TE Policy配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+sr_mpls:
+  category: tunnel_protocol
+  module_name: "SR-MPLS配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+srv6_te_policy:
+  category: tunnel_protocol
+  module_name: "SRv6 TE Policy配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+
+srv6:
+  category: tunnel_protocol
+  module_name: "SRv6配置"
+  tester_required: True
+  verification_layers:
+    - layer: 1
+      name: "配置验证"
+    - layer: 2
+      name: "隧道状态验证"
+    - layer: 3
+      name: "FIB验证"
+    - layer: 4
+      name: "流量验证"
+

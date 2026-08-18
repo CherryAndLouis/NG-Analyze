@@ -1,0 +1,191 @@
+{
+  "domain": "路由协议",
+  "source_module": "BGP基础配置",
+  "test_case_template": {
+    "id": "TC_BGP_BASIC_001",
+    "description": "验证BGP邻居建立和路由学习(直连路由验证版)",
+    "from_input": "#### 功能简介\nBGP是一种基于TCP协议的动态路由协议,主要用于自治系统(AS)之间的路由信息交换。\n\n#### 配置步骤\n(1) 配置BGP进程\n(2) 配置BGP邻居\n(3) 验证邻居状态为Established\n(4) 验证路由学习\n\n#### 验证方法\n使用display bgp peer命令验证邻居状态。\n使用display bgp routing-table命令验证路由学习。\n**使用测试仪收发包验证BGP路由可达性(直连路由验证方法)**。",
+    "test_background": {
+      "topology": {
+        "type": "2设备BGP基础拓扑",
+        "description": "DUT1和DUT2建立IBGP邻居,DUT1引入静态路由",
+        "devices": ["DUT1", "DUT2", "TestMaster1"],
+        "connections": [
+          {"device": "DUT1", "port": "PORT1", "peer_device": "DUT2", "peer_port": "PORT1"},
+          {"device": "DUT2", "port": "PORT2", "peer_device": "TestMaster1", "peer_port": "PORT1"},
+          {"device": "DUT1", "port": "PORT2", "peer_device": "TestMaster1", "peer_port": "PORT2"}
+        ]
+      },
+      "interface_connectivity": [
+        {"device": "DUT1", "interface": "PORT1", "ip": "10.1.1.1/24", "peer_device": "DUT2", "peer_interface": "PORT1", "peer_ip": "10.1.1.2/24"},
+        {"device": "DUT1", "interface": "PORT2", "ip": "192.168.1.1/24", "peer_device": "TestMaster1", "peer_interface": "PORT2", "peer_ip": "192.168.1.2/24"},
+        {"device": "DUT2", "interface": "PORT2", "ip": "192.168.2.1/24", "peer_device": "TestMaster1", "peer_interface": "PORT1", "peer_ip": "192.168.2.2/24"}
+      ],
+      "base_config": {
+        "bgp_process": "DUT1/DUT2: BGP 进程 100",
+        "as_number": "DUT1: AS 100, DUT2: AS 100(IBGP)",
+        "neighbor_config": "DUT1与DUT2建立IBGP邻居(10.1.1.2)",
+        "route_advertisement": "DUT1引入静态路由192.168.100.0/24",
+        "direct_route_config": "DUT2配置静态路由指向测试仪PORT1 IP"
+      },
+      "preconditions": [
+        "BGP邻居状态为Established",
+        "DUT1已配置静态路由192.168.100.0/24指向Null0",
+        "DUT1已通过BGP发布192.168.100.0/24路由",
+        "DUT2已学习到192.168.100.0/24路由(Protocol: BGP)",
+        "测试仪PORT1已配置IPv4地址: 192.168.100.1/24",
+        "DUT2已配置静态路由: ip route-static 192.168.100.0 24 192.168.2.2"
+      ]
+    },
+    "steps": [
+      {
+        "sequence": 1,
+        "description": "配置BGP进程和邻居",
+        "action": "在DUT1和DUT2上配置BGP进程100,建立IBGP邻居",
+        "expected_result": "BGP邻居状态为Established",
+        "verification_dimension": "协议状态验证",
+        "verification_commands": [
+          {
+            "device": "DUT1",
+            "command": "display bgp peer",
+            "expected_output": ["State: Established"]
+          },
+          {
+            "device": "DUT2",
+            "command": "display bgp peer",
+            "expected_output": ["State: Established"]
+          }
+        ]
+      },
+      {
+        "sequence": 2,
+        "description": "DUT1引入静态路由",
+        "action": "DUT1配置静态路由192.168.100.0/24指向Null0,并通过BGP发布",
+        "expected_result": "DUT1 BGP路由表包含192.168.100.0/24",
+        "verification_dimension": "路由验证",
+        "verification_commands": [
+          {
+            "device": "DUT1",
+            "command": "display bgp routing-table",
+            "expected_output": ["192.168.100.0"]
+          }
+        ]
+      },
+      {
+        "sequence": 3,
+        "description": "验证DUT2路由学习(路由验证)",
+        "action": "检查DUT2路由表",
+        "expected_result": "DUT2路由表存在192.168.100.0/24路由,协议类型为BGP",
+        "verification_dimension": "路由验证",
+        "verification_commands": [
+          {
+            "device": "DUT2",
+            "command": "display ip routing-table 192.168.100.0 24",
+            "expected_output": ["Protocol: BGP", "192.168.100.0/24"]
+          }
+        ]
+      },
+      {
+        "sequence": 4,
+        "description": "验证FIB表(FIB验证)",
+        "action": "检查DUT2 FIB表",
+        "expected_result": "DUT2 FIB表存在192.168.100.0/24的FIB条目",
+        "verification_dimension": "FIB验证",
+        "verification_commands": [
+          {
+            "device": "DUT2",
+            "command": "display ip fib 192.168.100.0",
+            "expected_output": ["192.168.100.0/24"]
+          }
+        ]
+      },
+      {
+        "sequence": 5,
+        "description": "直连路由验证(流量验证)",
+        "action": "测试仪PORT1发送IPv4流量,PORT1接收,验证BGP路由可达性",
+        "expected_result": "流量无丢包,txframes == rxframes",
+        "verification_dimension": "流量验证",
+        "verification_method": "直连路由验证",
+        "verification_details": {
+          "principle": "流量目的地址为测试仪PORT1自身IP(192.168.100.1),流量会穿越DUT2->DUT1并返回测试仪PORT1",
+          "traffic_path": "TestMaster1.PORT1 -> DUT2.PORT2 -> DUT2.PORT1 -> DUT1.PORT1 -> DUT1.PORT2 -> TestMaster1.PORT2 -> TestMaster1.PORT1",
+          "verification_point": "DUT2侧(学习者侧)",
+          "reason": "验证DUT2学习到BGP路由后,流量可以正常转发"
+        },
+        "traffic_config": {
+          "tx_port": "TestMaster1.PORT1",
+          "rx_port": "TestMaster1.PORT1",
+          "stream_name": "stream1",
+          "frame_length": 128,
+          "traffic_load": 1000,
+          "traffic_load_unit": "fps",
+          "l3_protocol": "IPv4",
+          "ipv4_src_address": "192.168.100.2",
+          "ipv4_gateway": "192.168.2.1",
+          "ipv4_dst_address": "192.168.100.1",
+          "profile_name": "profile1"
+        },
+        "verification_criteria": {
+          "drop_pkt": 0,
+          "stop_max_attempt": 3,
+          "wait_fixed": 2
+        }
+      }
+    ],
+    "verification_dimensions": [
+      {
+        "dimension": "配置验证",
+        "description": "验证BGP进程和邻居配置",
+        "commands": ["display bgp peer"],
+        "key_fields": ["State: Established"]
+      },
+      {
+        "dimension": "协议状态验证",
+        "description": "验证BGP邻居状态为Established",
+        "commands": ["display bgp peer verbose"],
+        "key_fields": ["State", "UpTime"]
+      },
+      {
+        "dimension": "路由验证",
+        "description": "验证DUT2路由表学习到BGP路由",
+        "commands": ["display ip routing-table 192.168.100.0 24", "display bgp routing-table"],
+        "key_fields": ["Protocol", "Prefix", "NextHop"]
+      },
+      {
+        "dimension": "FIB验证",
+        "description": "验证DUT2 FIB表存在BGP路由条目",
+        "commands": ["display ip fib 192.168.100.0"],
+        "key_fields": ["Prefix", "OutInterface"]
+      },
+      {
+        "dimension": "流量验证",
+        "description": "使用直连路由验证方法验证BGP路由可达性",
+        "method": "直连路由验证(测试仪PORT1发收)",
+        "key_fields": ["TxFrames", "RxFrames", "DropPackets"],
+        "success_criteria": "txframes == rxframes, drop_pkt == 0"
+      }
+    ],
+    "notes": [
+      "**关键**: 使用直连路由验证方法,流量目的地址为测试仪PORT1自身IP",
+      "**关键**: 测试仪PORT1配置IP地址192.168.100.1/24",
+      "**关键**: DUT2配置静态路由ip route-static 192.168.100.0 24 192.168.2.2",
+      "**关键**: 流量从DUT2侧(学习者侧)发送和接收",
+      "如果流量验证失败,检查DUT2的静态路由配置是否正确",
+      "如果流量验证失败,检查测试仪PORT1的IPv4地址配置是否正确",
+      "如果流量验证失败,检查DUT2是否学习到192.168.100.0/24的BGP路由"
+    ]
+  },
+  "metadata": {
+    "version": "1.0",
+    "created_date": "2026-04-27",
+    "author": "AIGC Generated V4 (Direct Route Verification)",
+    "tags": ["BGP", "基础协议", "直连路由验证", "2设备拓扑"],
+    "category": "路由协议",
+    "complexity": "简单",
+    "estimated_duration": "10分钟",
+    "dependencies": [
+      "BGP基础功能",
+      "直连路由验证原理"
+    ]
+  }
+}

@@ -1,0 +1,998 @@
+[2026-05-21 02:31:12] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:31:12] [TestCase] [info] Index: 80.1.9.6.2.2_1
+Title: IPv6无状态地址自动配置
+Level: 3
+Weight: 4
+Module: IPv6-AddressManagement
+Type: Function
+Design: 配置生成IPv6无状态自动地址、临时地址
+Author: tongjiasheng 07379 2011.8.3
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/b6b91319/IPv6-AddressManagement_20.1.9.6_3.topo/231684/30.1.9.06_IPv6-AddressManagement/IPv6-AddressManagement_80.1.9.6.2.2_1_1_3.tcl
+[2026-05-21 02:31:12] [Topology] [info] Name: IPv6-AddressManagement_20.1.9.6_3.topo
+Description: DUT1   CmwV9Device
+	DUT2   CmwV9Device
+	
+
+
+
+	link1, DUT1 Port1, DUT2 Port1, P2P
+	link2, DUT1 Port2, DUT2 Port2, P2P
+Picture: ./topos/IPv6-AddressManagement_20.1.9.6_3_20260521021231.png
+Map: DUT1 <===> DUT1 [10.141.187.207:20272]
+  Port1 <----> GigabitEthernet2/0/0*
+  Port2 <----> GigabitEthernet2/0/1*
+DUT2 <===> DUT2 [10.141.187.207:20288]
+  Port1 <----> GigabitEthernet2/0/0*
+  Port2 <----> GigabitEthernet2/0/1*
+
+Alias: 
+[2026-05-21 02:31:16] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044769 成功！
+[2026-05-21 02:31:17] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:31:21] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42044769 成功！
+[2026-05-21 02:31:22] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:31:22] [Device] [info] 设备版本信息:
+[2026-05-21 02:31:22] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:31:22] [Step] [info] Index: 1
+Description: 配置IPv6无状态自动地址生成使能
+[2026-05-21 02:32:03] [GENERAL] [info] Custom check arguments DUT1 getIPv6IntfInfo -intf $l3intf(DUT1,Port1) -linkLocalAddr linklocaladdr2 
+                       expr [string equal -nocase $linklocaladdr1 $linklocaladdr2] ==1 passed!
+[2026-05-21 02:32:03] [Check] [info] Index: 1.1
+Description: 在DUT1的Port1端口上配置配置IPv6无状态生成地址使能,配置成功
+Result: passed
+[2026-05-21 02:32:03] [Step] [info] Index: 2
+Description: 向接口发送携带有长度为64位,前缀为IPv6全球单播地址前缀的RA报文
+[2026-05-21 02:32:05] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]ipv6 address 4001::1 64
+[2026-05-21 02:32:05] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfIpv6Address >> Command has been executed failed !
+[2026-05-21 02:32:07] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo ipv6 nd ra halt
+[2026-05-21 02:32:07] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfIPv6RouterAdverSupressState >> Command has been executed failed !
+[2026-05-21 02:32:08] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]ipv6 nd ra interval 4 3
+[2026-05-21 02:32:08] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfIPv6RouterAdverInterval >> Command has been executed failed !
+[2026-05-21 02:32:24] [GENERAL] [info] Custom check arguments DUT1 getIPv6IntfInfo -intf $l3intf(DUT1,Port1) -linkLocalAddr linklocaladdr1
+                       set logInfo1 [DUT1 GetBuffer]
+                       expr [::check::check_text -search $logInfo1 -expect "subnet is 4001::/64 &#92;[AUTOCFG]" -match newline] == 1 failed!
+[2026-05-21 02:32:24] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:32:46] [GENERAL] [info] Custom check arguments DUT1 getIPv6IntfInfo -intf $l3intf(DUT1,Port1) -linkLocalAddr linklocaladdr1
+                       set logInfo1 [DUT1 GetBuffer]
+                       expr [::check::check_text -search $logInfo1 -expect "subnet is 4001::/64 &#92;[AUTOCFG]" -match newline] == 1 failed!
+[2026-05-21 02:32:46] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:33:07] [GENERAL] [info] Custom check arguments DUT1 getIPv6IntfInfo -intf $l3intf(DUT1,Port1) -linkLocalAddr linklocaladdr1
+                       set logInfo1 [DUT1 GetBuffer]
+                       expr [::check::check_text -search $logInfo1 -expect "subnet is 4001::/64 &#92;[AUTOCFG]" -match newline] == 1 failed!
+[2026-05-21 02:33:07] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:33:28] [GENERAL] [info] Custom check arguments DUT1 getIPv6IntfInfo -intf $l3intf(DUT1,Port1) -linkLocalAddr linklocaladdr1
+                       set logInfo1 [DUT1 GetBuffer]
+                       expr [::check::check_text -search $logInfo1 -expect "subnet is 4001::/64 &#92;[AUTOCFG]" -match newline] == 1 failed!
+[2026-05-21 02:33:28] [Check] [info] Index: 2.1
+Description: 在DUT1的Port1端口上发送携带前缀4001：：/64前缀的RA，端口下有自动地址生成
+Result: failed
+[2026-05-21 02:33:28] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "配置IPv6无状态生成地址使能失败，logInfo1:$logInfo1"
+[2026-05-21 02:33:28] [GENERAL] [info] 测试调试信息：  配置IPv6无状态生成地址使能失败，logInfo1:[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0 ?
+
+  >       Redirect it to a file
+
+  >>      Redirect it to a file in append mode
+
+  brief   Brief IPv6 interface information
+
+  prefix  Prefix information
+
+  |       Matching output
+
+  <cr>    
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0
+
+GigabitEthernet2/0/0 current state: UP
+
+Line protocol current state: UP
+
+IPv6 is enabled, link-local address is FE80::7C57:57FF:FED3:B333
+
+  Global unicast address(es):
+
+    2368:805C:5BED:95D1:FF6C:CDE7:DCE1:CE33, subnet is 2368:805C:5BED:95D1::/64
+
+  Joined group address(es):
+
+    FF02::1                                                         
+
+    FF02::2                                                         
+
+    FF02::18C                                                       
+
+    FF02::1:FFD3:B333                                               
+
+    FF02::1:FFE1:CE33                                               
+
+    FF0E::18C                                                       
+
+  MTU is 1500 bytes 
+
+  ND DAD is enabled, number of DAD attempts: 1
+
+  ND reachable time is 1200000 milliseconds
+
+  ND retransmit interval is 1000 milliseconds
+
+  Hosts use stateless autoconfig for addresses
+
+IPv6 Packet statistics:
+
+  InReceives:                    0                   
+
+  InTooShorts:                   0                   
+
+  InTruncatedPkts:               0                   
+
+  InHopLimitExceeds:             0                   
+
+  InBadHeaders:                  0                   
+
+  InBadOptions:                  0                   
+
+  ReasmReqds:                    0                   
+
+  ReasmOKs:                      0                   
+
+  InFragDrops:                   0                   
+
+  InFragTimeouts:                0                   
+
+  OutFragFails:                  0                   
+
+  InUnknownProtos:               0                   
+
+  InDelivers:                    0                   
+
+  OutRequests:                   0                   
+
+  OutForwDatagrams:              0                   
+
+  InNoRoutes:                    0                   
+
+  InTooBigErrors:                0                   
+
+  OutFragOKs:                    0                   
+
+  OutFragCreates:                0                   
+
+  InMcastPkts:                   0                   
+
+  InMcastBytes:                  0                   
+
+  InMcastNotMembers:             0                   
+
+  OutMcastPkts:                  0                   
+
+  OutMcastBytes:                 0                   
+
+  InAddrErrors:                  0                   
+
+  InDiscards:                    0                   
+
+  OutDiscards:                   0                   
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0 ?
+
+  >       Redirect it to a file
+
+  >>      Redirect it to a file in append mode
+
+  brief   Brief IPv6 interface information
+
+  prefix  Prefix information
+
+  |       Matching output
+
+  <cr>    
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0
+
+GigabitEthernet2/0/0 current state: UP
+
+Line protocol current state: UP
+
+IPv6 is enabled, link-local address is FE80::7C57:57FF:FED3:B333
+
+  Global unicast address(es):
+
+    2368:805C:5BED:95D1:FF6C:CDE7:DCE1:CE33, subnet is 2368:805C:5BED:95D1::/64
+
+  Joined group address(es):
+
+    FF02::1                                                         
+
+    FF02::2                                                         
+
+    FF02::18C                                                       
+
+    FF02::1:FFD3:B333                                               
+
+    FF02::1:FFE1:CE33                                               
+
+    FF0E::18C                                                       
+
+  MTU is 1500 bytes 
+
+  ND DAD is enabled, number of DAD attempts: 1
+
+  ND reachable time is 1200000 milliseconds
+
+  ND retransmit interval is 1000 milliseconds
+
+  Hosts use stateless autoconfig for addresses
+
+IPv6 Packet statistics:
+
+  InReceives:                    0                   
+
+  InTooShorts:                   0                   
+
+  InTruncatedPkts:               0                   
+
+  InHopLimitExceeds:             0                   
+
+  InBadHeaders:                  0                   
+
+  InBadOptions:                  0                   
+
+  ReasmReqds:                    0                   
+
+  ReasmOKs:                      0                   
+
+  InFragDrops:                   0                   
+
+  InFragTimeouts:                0                   
+
+  OutFragFails:                  0                   
+
+  InUnknownProtos:               0                   
+
+  InDelivers:                    0                   
+
+  OutRequests:                   0                   
+
+  OutForwDatagrams:              0                   
+
+  InNoRoutes:                    0                   
+
+  InTooBigErrors:                0                   
+
+  OutFragOKs:                    0                   
+
+  OutFragCreates:                0                   
+
+  InMcastPkts:                   0                   
+
+  InMcastBytes:                  0                   
+
+  InMcastNotMembers:             0                   
+
+  OutMcastPkts:                  0                   
+
+  OutMcastBytes:                 0                   
+
+  InAddrErrors:                  0                   
+
+  InDiscards:                    0                   
+
+  OutDiscards:                   0                   
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0 ?
+
+  >       Redirect it to a file
+
+  >>      Redirect it to a file in append mode
+
+  brief   Brief IPv6 interface information
+
+  prefix  Prefix information
+
+  |       Matching output
+
+  <cr>    
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0
+
+GigabitEthernet2/0/0 current state: UP
+
+Line protocol current state: UP
+
+IPv6 is enabled, link-local address is FE80::7C57:57FF:FED3:B333
+
+  Global unicast address(es):
+
+    2368:805C:5BED:95D1:FF6C:CDE7:DCE1:CE33, subnet is 2368:805C:5BED:95D1::/64
+
+  Joined group address(es):
+
+    FF02::1                                                         
+
+    FF02::2                                                         
+
+    FF02::18C                                                       
+
+    FF02::1:FFD3:B333                                               
+
+    FF02::1:FFE1:CE33                                               
+
+    FF0E::18C                                                       
+
+  MTU is 1500 bytes 
+
+  ND DAD is enabled, number of DAD attempts: 1
+
+  ND reachable time is 1200000 milliseconds
+
+  ND retransmit interval is 1000 milliseconds
+
+  Hosts use stateless autoconfig for addresses
+
+IPv6 Packet statistics:
+
+  InReceives:                    0                   
+
+  InTooShorts:                   0                   
+
+  InTruncatedPkts:               0                   
+
+  InHopLimitExceeds:             0                   
+
+  InBadHeaders:                  0                   
+
+  InBadOptions:                  0                   
+
+  ReasmReqds:                    0                   
+
+  ReasmOKs:                      0                   
+
+  InFragDrops:                   0                   
+
+  InFragTimeouts:                0                   
+
+  OutFragFails:                  0                   
+
+  InUnknownProtos:               0                   
+
+  InDelivers:                    0                   
+
+  OutRequests:                   0                   
+
+  OutForwDatagrams:              0                   
+
+  InNoRoutes:                    0                   
+
+  InTooBigErrors:                0                   
+
+  OutFragOKs:                    0                   
+
+  OutFragCreates:                0                   
+
+  InMcastPkts:                   0                   
+
+  InMcastBytes:                  0                   
+
+  InMcastNotMembers:             0                   
+
+  OutMcastPkts:                  0                   
+
+  OutMcastBytes:                 0                   
+
+  InAddrErrors:                  0                   
+
+  InDiscards:                    0                   
+
+  OutDiscards:                   0                   
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0 ?
+
+  >       Redirect it to a file
+
+  >>      Redirect it to a file in append mode
+
+  brief   Brief IPv6 interface information
+
+  prefix  Prefix information
+
+  |       Matching output
+
+  <cr>    
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0
+
+GigabitEthernet2/0/0 current state: UP
+
+Line protocol current state: UP
+
+IPv6 is enabled, link-local address is FE80::7C57:57FF:FED3:B333
+
+  Global unicast address(es):
+
+    2368:805C:5BED:95D1:FF6C:CDE7:DCE1:CE33, subnet is 2368:805C:5BED:95D1::/64
+
+  Joined group address(es):
+
+    FF02::1                                                         
+
+    FF02::2                                                         
+
+    FF02::18C                                                       
+
+    FF02::1:FFD3:B333                                               
+
+    FF02::1:FFE1:CE33                                               
+
+    FF0E::18C                                                       
+
+  MTU is 1500 bytes 
+
+  ND DAD is enabled, number of DAD attempts: 1
+
+  ND reachable time is 1200000 milliseconds
+
+  ND retransmit interval is 1000 milliseconds
+
+  Hosts use stateless autoconfig for addresses
+
+IPv6 Packet statistics:
+
+  InReceives:                    0                   
+
+  InTooShorts:                   0                   
+
+  InTruncatedPkts:               0                   
+
+  InHopLimitExceeds:             0                   
+
+  InBadHeaders:                  0                   
+
+  InBadOptions:                  0                   
+
+  ReasmReqds:                    0                   
+
+  ReasmOKs:                      0                   
+
+  InFragDrops:                   0                   
+
+  InFragTimeouts:                0                   
+
+  OutFragFails:                  0                   
+
+  InUnknownProtos:               0                   
+
+  InDelivers:                    0                   
+
+  OutRequests:                   0                   
+
+  OutForwDatagrams:              0                   
+
+  InNoRoutes:                    0                   
+
+  InTooBigErrors:                0                   
+
+  OutFragOKs:                    0                   
+
+  OutFragCreates:                0                   
+
+  InMcastPkts:                   0                   
+
+  InMcastBytes:                  0                   
+
+  InMcastNotMembers:             0                   
+
+  OutMcastPkts:                  0                   
+
+  OutMcastBytes:                 0                   
+
+  InAddrErrors:                  0                   
+
+  InDiscards:                    0                   
+
+  OutDiscards:                   0                   
+
+
+
+[H3C-GigabitEthernet2/0/0]
+[2026-05-21 02:33:28] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+l3intf(DUT1,Port1): GigabitEthernet2/0/0
+logInfo1: [H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0 ?
+
+  >       Redirect it to a file
+
+  >>      Redirect it to a file in append mode
+
+  brief   Brief IPv6 interface information
+
+  prefix  Prefix information
+
+  |       Matching output
+
+  <cr>    
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0
+
+GigabitEthernet2/0/0 current state: UP
+
+Line protocol current state: UP
+
+IPv6 is enabled, link-local address is FE80::7C57:57FF:FED3:B333
+
+  Global unicast address(es):
+
+    2368:805C:5BED:95D1:FF6C:CDE7:DCE1:CE33, subnet is 2368:805C:5BED:95D1::/64
+
+  Joined group address(es):
+
+    FF02::1                                                         
+
+    FF02::2                                                         
+
+    FF02::18C                                                       
+
+    FF02::1:FFD3:B333                                               
+
+    FF02::1:FFE1:CE33                                               
+
+    FF0E::18C                                                       
+
+  MTU is 1500 bytes 
+
+  ND DAD is enabled, number of DAD attempts: 1
+
+  ND reachable time is 1200000 milliseconds
+
+  ND retransmit interval is 1000 milliseconds
+
+  Hosts use stateless autoconfig for addresses
+
+IPv6 Packet statistics:
+
+  InReceives:                    0                   
+
+  InTooShorts:                   0                   
+
+  InTruncatedPkts:               0                   
+
+  InHopLimitExceeds:             0                   
+
+  InBadHeaders:                  0                   
+
+  InBadOptions:                  0                   
+
+  ReasmReqds:                    0                   
+
+  ReasmOKs:                      0                   
+
+  InFragDrops:                   0                   
+
+  InFragTimeouts:                0                   
+
+  OutFragFails:                  0                   
+
+  InUnknownProtos:               0                   
+
+  InDelivers:                    0                   
+
+  OutRequests:                   0                   
+
+  OutForwDatagrams:              0                   
+
+  InNoRoutes:                    0                   
+
+  InTooBigErrors:                0                   
+
+  OutFragOKs:                    0                   
+
+  OutFragCreates:                0                   
+
+  InMcastPkts:                   0                   
+
+  InMcastBytes:                  0                   
+
+  InMcastNotMembers:             0                   
+
+  OutMcastPkts:                  0                   
+
+  OutMcastBytes:                 0                   
+
+  InAddrErrors:                  0                   
+
+  InDiscards:                    0                   
+
+  OutDiscards:                   0                   
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0 ?
+
+  >       Redirect it to a file
+
+  >>      Redirect it to a file in append mode
+
+  brief   Brief IPv6 interface information
+
+  prefix  Prefix information
+
+  |       Matching output
+
+  <cr>    
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0
+
+GigabitEthernet2/0/0 current state: UP
+
+Line protocol current state: UP
+
+IPv6 is enabled, link-local address is FE80::7C57:57FF:FED3:B333
+
+  Global unicast address(es):
+
+    2368:805C:5BED:95D1:FF6C:CDE7:DCE1:CE33, subnet is 2368:805C:5BED:95D1::/64
+
+  Joined group address(es):
+
+    FF02::1                                                         
+
+    FF02::2                                                         
+
+    FF02::18C                                                       
+
+    FF02::1:FFD3:B333                                               
+
+    FF02::1:FFE1:CE33                                               
+
+    FF0E::18C                                                       
+
+  MTU is 1500 bytes 
+
+  ND DAD is enabled, number of DAD attempts: 1
+
+  ND reachable time is 1200000 milliseconds
+
+  ND retransmit interval is 1000 milliseconds
+
+  Hosts use stateless autoconfig for addresses
+
+IPv6 Packet statistics:
+
+  InReceives:                    0                   
+
+  InTooShorts:                   0                   
+
+  InTruncatedPkts:               0                   
+
+  InHopLimitExceeds:             0                   
+
+  InBadHeaders:                  0                   
+
+  InBadOptions:                  0                   
+
+  ReasmReqds:                    0                   
+
+  ReasmOKs:                      0                   
+
+  InFragDrops:                   0                   
+
+  InFragTimeouts:                0                   
+
+  OutFragFails:                  0                   
+
+  InUnknownProtos:               0                   
+
+  InDelivers:                    0                   
+
+  OutRequests:                   0                   
+
+  OutForwDatagrams:              0                   
+
+  InNoRoutes:                    0                   
+
+  InTooBigErrors:                0                   
+
+  OutFragOKs:                    0                   
+
+  OutFragCreates:                0                   
+
+  InMcastPkts:                   0                   
+
+  InMcastBytes:                  0                   
+
+  InMcastNotMembers:             0                   
+
+  OutMcastPkts:                  0                   
+
+  OutMcastBytes:                 0                   
+
+  InAddrErrors:                  0                   
+
+  InDiscards:                    0                   
+
+  OutDiscards:                   0                   
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0 ?
+
+  >       Redirect it to a file
+
+  >>      Redirect it to a file in append mode
+
+  brief   Brief IPv6 interface information
+
+  prefix  Prefix information
+
+  |       Matching output
+
+  <cr>    
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0
+
+GigabitEthernet2/0/0 current state: UP
+
+Line protocol current state: UP
+
+IPv6 is enabled, link-local address is FE80::7C57:57FF:FED3:B333
+
+  Global unicast address(es):
+
+    2368:805C:5BED:95D1:FF6C:CDE7:DCE1:CE33, subnet is 2368:805C:5BED:95D1::/64
+
+  Joined group address(es):
+
+    FF02::1                                                         
+
+    FF02::2                                                         
+
+    FF02::18C                                                       
+
+    FF02::1:FFD3:B333                                               
+
+    FF02::1:FFE1:CE33                                               
+
+    FF0E::18C                                                       
+
+  MTU is 1500 bytes 
+
+  ND DAD is enabled, number of DAD attempts: 1
+
+  ND reachable time is 1200000 milliseconds
+
+  ND retransmit interval is 1000 milliseconds
+
+  Hosts use stateless autoconfig for addresses
+
+IPv6 Packet statistics:
+
+  InReceives:                    0                   
+
+  InTooShorts:                   0                   
+
+  InTruncatedPkts:               0                   
+
+  InHopLimitExceeds:             0                   
+
+  InBadHeaders:                  0                   
+
+  InBadOptions:                  0                   
+
+  ReasmReqds:                    0                   
+
+  ReasmOKs:                      0                   
+
+  InFragDrops:                   0                   
+
+  InFragTimeouts:                0                   
+
+  OutFragFails:                  0                   
+
+  InUnknownProtos:               0                   
+
+  InDelivers:                    0                   
+
+  OutRequests:                   0                   
+
+  OutForwDatagrams:              0                   
+
+  InNoRoutes:                    0                   
+
+  InTooBigErrors:                0                   
+
+  OutFragOKs:                    0                   
+
+  OutFragCreates:                0                   
+
+  InMcastPkts:                   0                   
+
+  InMcastBytes:                  0                   
+
+  InMcastNotMembers:             0                   
+
+  OutMcastPkts:                  0                   
+
+  OutMcastBytes:                 0                   
+
+  InAddrErrors:                  0                   
+
+  InDiscards:                    0                   
+
+  OutDiscards:                   0                   
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0 ?
+
+  >       Redirect it to a file
+
+  >>      Redirect it to a file in append mode
+
+  brief   Brief IPv6 interface information
+
+  prefix  Prefix information
+
+  |       Matching output
+
+  <cr>    
+
+
+
+[H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0
+
+GigabitEthernet2/0/0 current state: UP
+
+Line protocol current state: UP
+
+IPv6 is enabled, link-local address is FE80::7C57:57FF:FED3:B333
+
+  Global unicast address(es):
+
+    2368:805C:5BED:95D1:FF6C:CDE7:DCE1:CE33, subnet is 2368:805C:5BED:95D1::/64
+
+  Joined group address(es):
+
+    FF02::1                                                         
+
+    FF02::2                                                         
+
+    FF02::18C                                                       
+
+    FF02::1:FFD3:B333                                               
+
+    FF02::1:FFE1:CE33                                               
+
+    FF0E::18C                                                       
+
+  MTU is 1500 bytes 
+
+  ND DAD is enabled, number of DAD attempts: 1
+
+  ND reachable time is 1200000 milliseconds
+
+  ND retransmit interval is 1000 milliseconds
+
+  Hosts use stateless autoconfig for addresses
+
+IPv6 Packet statistics:
+
+  InReceives:                    0                   
+
+  InTooShorts:                   0                   
+
+  InTruncatedPkts:               0                   
+
+  InHopLimitExceeds:             0                   
+
+  InBadHeaders:                  0                   
+
+  InBadOptions:                  0                   
+
+  ReasmReqds:                    0                   
+
+  ReasmOKs:                      0                   
+
+  InFragDrops:                   0                   
+
+  InFragTimeouts:                0                   
+
+  OutFragFails:                  0                   
+
+  InUnknownProtos:               0                   
+
+  InDelivers:                    0                   
+
+  OutRequests:                   0                   
+
+  OutForwDatagrams:              0                   
+
+  InNoRoutes:                    0                   
+
+  InTooBigErrors:                0                   
+
+  OutFragOKs:                    0                   
+
+  OutFragCreates:                0                   
+
+  InMcastPkts:                   0                   
+
+  InMcastBytes:                  0                   
+
+  InMcastNotMembers:             0                   
+
+  OutMcastPkts:                  0                   
+
+  OutMcastBytes:                 0                   
+
+  InAddrErrors:                  0                   
+
+  InDiscards:                    0                   
+
+  OutDiscards:                   0                   
+
+
+
+[H3C-GigabitEthernet2/0/0]
+[2026-05-21 02:33:28] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ipv6 interface GigabitEthernet2/0/0 ?, screen: display ipv6 interface GigabitEthernet2/0/0 ?  >       Redirect it to a file  >>      Redirect it to a file in append mode  brief   Brief IPv6 interface information  prefix  Prefix information  |       Matching output  <cr>    [H3C-GigabitEthernet2/0/0]display ipv6 interface GigabitEthernet2/0/0} {::DUT1 cmd: display ipv6 interface GigabitEthernet2/0/0 , screen: display ipv6 interface GigabitEthernet2/0/0GigabitEthernet2/0/0 current state: UPLine protocol current state: UPIPv6 is enabled, link-local address is FE80::7C57:57FF:FED3:B333  Global unicast address(es):    2368:805C:5BED:95D1:FF6C:CDE7:DCE1:CE33, subnet is 2368:805C:5BED:95D1::/64  Joined group address(es):    FF02::1                                                             FF02::2                                                             FF02::18C                                                           FF02::1:FFD3:B333                                                   FF02::1:FFE1:CE33                                                   FF0E::18C                                                         MTU is 1500 bytes   ND DAD is enabled, number of DAD attempts: 1  ND reachable time is 1200000 milliseconds  ND retransmit interval is 1000 milliseconds  Hosts use stateless autoconfig for addressesIPv6 Packet statistics:  InReceives:                    0                     InTooShorts:                   0                     InTruncatedPkts:               0                     InHopLimitExceeds:             0                     InBadHeaders:                  0                     InBadOptions:                  0                     ReasmReqds:                    0                     ReasmOKs:                      0                     InFragDrops:                   0                     InFragTimeouts:                0                     OutFragFails:                  0                     InUnknownProtos:               0                     InDelivers:                    0                     OutRequests:                   0                     OutForwDatagrams:              0                     InNoRoutes:                    0                     InTooBigErrors:                0                     OutFragOKs:                    0                     OutFragCreates:                0                     InMcastPkts:                   0                     InMcastBytes:                  0                     InMcastNotMembers:             0                     OutMcastPkts:                  0                     OutMcastBytes:                 0                     InAddrErrors:                  0                     InDiscards:                    0                     OutDiscards:                   0                   [H3C-GigabitEthernet2/0/0]}
+[2026-05-21 02:33:29] [Step] [info] Index: 3
+Description: 配置临时地址生成
+[2026-05-21 02:33:31] [Check] [info] Index: 3.1
+Description: 检查在接口下生成对应临时地址
+Result: skip
+[2026-05-21 02:33:38] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]ipv6 nd ra halt
+[2026-05-21 02:33:38] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfIPv6RouterAdverSupressState >> Command has been executed failed !
+[2026-05-21 02:33:39] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo ipv6 nd ra interval
+[2026-05-21 02:33:39] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::removeIntfIPv6RouterAdverInterval >> Command has been executed failed !
+[2026-05-21 02:33:40] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo ipv6 address 4001::1 64
+[2026-05-21 02:33:40] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::removeIntfIpv6Address >> Command has been executed failed !
+[2026-05-21 02:33:41] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]ipv6 address 2368:805C:5BED:95D1::1 64
+[2026-05-21 02:33:41] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfIpv6Address >> Command has been executed failed !
+[2026-05-21 02:33:48] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:48] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:48] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:33:50] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:33:50] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:33:50] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:33:56] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:56] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:33:57] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:33:57] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:33:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:34:04] [GENERAL] [info] 
+[2026-05-21 02:34:04] [TestCase] [info] CHECK项执行时间: 96.591s
+[2026-05-21 02:34:04] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:34:04] [TestCase] [info] ERROR: 0
+WARNING: 14
+NOTICE: 0
+[2026-05-21 02:34:04] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:34:04] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:34:04] [Device] [info] 设备窗口日志:
+[2026-05-21 02:34:04] [Device] [info] DUT1: <a href="DUT1_231684_42044769_20260521023112.log" target="_blank">DUT1_231684_42044769_20260521023112</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42044769_20260521023117.log" target="_blank">DUT2_231684_42044769_20260521023117</a><div>&nbsp;</div>
+[2026-05-21 02:34:04] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-AddressManagement_80.1.9.6.2.2_1_1_3_20260521023112.xml" target="_blank">TestMaster_IPv6-AddressManagement_80.1.9.6.2.2_1_1_3_20260521023112</a><div>&nbsp;</div>
+[2026-05-21 02:34:04] [GENERAL] [info] TestCase End

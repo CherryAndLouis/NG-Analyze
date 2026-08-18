@@ -1,0 +1,4146 @@
+version: '2.2'
+source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+last_updated: '2025-04-15'
+module_categories:
+  route_protocol:
+    category_id: 1
+    category_name: 路由协议类
+    tester_required: true
+    verification_layers: 5
+    layers:
+    - 配置验证
+    - 协议状态验证
+    - 路由验证
+    - FIB验证
+    - 流量验证
+    modules:
+    - BGP基础配置
+    - BGP高级配置
+    - OSPF配置
+    - OSPFv3配置
+    - IS-IS配置
+    - IP路由基础配置
+    - 路由策略配置
+bgp_basic:
+  category: route_protocol
+  module_name: BGP基础配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/07-BGP基础/BGP基础命令.md
+  - /home/h16540/project/press资料/ROUTE/07-BGP基础/BGP基础配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display bgp instance-info
+    - display bgp network ipv4 [vpn-instance vpn-instance-name]
+    - display bgp network ipv6 [vpn-instance vpn-instance-name]
+    key_fields:
+    - 'Instance Name: BGP实例名称'
+    - 'Total number of peers: 对等体总数'
+    - 'Router ID: 路由器ID'
+    - 'Local AS: 本地AS号'
+    - 'Network: 网络地址'
+    - 'Mask: 掩码'
+    - 'Route-policy: 应用路由策略'
+  - layer: 2
+    name: 协议状态验证
+    commands:
+    - display bgp peer [ipv4|ipv6] [vpn-instance vpn-instance-name]
+    - display bgp peer ipv4 unicast [vpn-instance vpn-instance-name]
+    - display bgp peer ipv6 unicast [vpn-instance vpn-instance-name]
+    - display bgp peer ipv4 verbose [vpn-instance vpn-instance-name]
+    - display bgp peer ipv6 verbose [vpn-instance vpn-instance-name]
+    - display bgp summary [ipv4|ipv6] [vpn-instance vpn-instance-name]
+    key_fields:
+    - 'BGP local router ID: 本地路由器ID'
+    - 'Local AS number: 本地AS号'
+    - 'Total number of peers: 对等体总数'
+    - 'Peers in established state: 处于Established状态的对等体数'
+    - 'Peer: 对等体的IPv4/IPv6地址'
+    - 'AS: 对等体所在的AS号'
+    - 'MsgRcvd: 从对等体接收的消息数目'
+    - 'MsgSent: 向对等体发送的消息数目'
+    - 'OutQ: 等待发往对等体的消息数目'
+    - 'PrefRcv: 从对等体接收到的加入到本地BGP路由表中的前缀数目'
+    - 'Up/Down: BGP会话处于当前状态的时长'
+    - 'State: 本地路由器与该对等体之间BGP会话的当前状态（期望：Established）'
+    - 'BGP version: BGP版本号（4）'
+    - 'BGP state: BGP状态'
+    - 'Peer groups: 对等体组'
+    - 'Hold time: 保持定时器'
+    - 'Keepalive interval: 保活间隔'
+    - 'Minimum advertisement interval: 最小通告间隔'
+    - 'Peer preferred value: 对等体的首选值'
+    - 'Negotiated hold time: 协商的保持时间'
+    - 'Received: 总共接收的消息数（Opens/Updates/Notifications/Keepalives）'
+    - 'Sent: 总共发送的消息数（Opens/Updates/Notifications/Keepalives）'
+    - 'BGP router ID: BGP路由器ID'
+    - 'Local AS: 本地AS号'
+    - 'Total number of peers: 对等体总数'
+    - 'Peers in established state: 处于Established状态的对等体数'
+  - layer: 3
+    name: 路由验证
+    commands:
+    - display bgp routing-table ipv4 [unicast] [vpn-instance vpn-instance-name]
+    - display bgp routing-table ipv4 [unicast] [vpn-instance vpn-instance-name] ipv4-address
+      [mask-length|mask] [advertise-info|as-path|community|cluster-list|ext-community]
+    - display bgp routing-table ipv4 [unicast] peer {ipv4-address|ipv6-address} {advertised-routes|received-routes|accepted-routes|not-accepted-routes}
+      [ipv4-address [mask-length|mask]] [verbose|statistics]
+    - display bgp routing-table ipv4 [unicast] [statistics] [community|ext-community|large-community]
+    - display bgp routing-table ipv6 [unicast] [vpn-instance vpn-instance-name]
+    - display bgp routing-table ipv6 [unicast] peer {ipv4-address|ipv6-address} {advertised-routes|received-routes}
+      [ipv6-address [prefix-length]] [verbose|statistics]
+    - display bgp paths [ipv4|ipv6] [vpn-instance vpn-instance-name]
+    key_fields:
+    - 'Total number of routes: 路由总数'
+    - 'BGP local router ID: 本地路由器ID'
+    - 'Status codes: 路由状态码'
+    - '* - valid: 有效路由'
+    - '> - best: 最佳路由'
+    - 'd - dampened: 被抑制的路由'
+    - 'h - history: 历史路由'
+    - 's - suppressed: 被抑制的路由'
+    - 'S - Stale: 过期路由'
+    - 'i - internal: 内部路由'
+    - 'e - external: 外部路由'
+    - 'a -- additional-path: 附加路径'
+    - 'Origin: 路由来源'
+    - 'i - IGP: 路由产生于本AS内'
+    - 'e - EGP: 路由通过EGP学到的'
+    - '? - incomplete: 路由来源不完整'
+    - 'Network: 目的网络地址'
+    - 'NextHop: 下一跳地址'
+    - 'MED: 多出口鉴别器'
+    - 'LocPrf: 本地优先级'
+    - 'PrefVal: 首选值'
+    - 'Path/Ogn: AS路径/路由来源'
+    - 'Paths: 路由数信息（available/best）'
+    - 'Imported route: 该路由为引入的路由'
+    - 'Original nexthop: 路由的原始下一跳地址'
+    - 'OutLabel: 路由的出标签值'
+    - 'Out interface: 路由下一跳对应的出接口信息'
+    - 'Route age: 路由最后一次更新到目前持续的时间'
+    - 'AS-path: 路由的AS_PATH属性'
+    - 'Community: 路由的团体属性'
+    - 'Ext-Community: 路由的扩展团体属性'
+    - 'Origin: 路由信息的来源（igp/egp/incomplete）'
+  - layer: 4
+    name: FIB验证
+    commands:
+    - display fib | include bgp
+    - display ipv6 fib | include bgp
+    v2_2_note: 修正点1：只需要display fib（IPv4）或display ipv6 fib（IPv6）
+    key_fields:
+    - 验证BGP路由是否成功下发到FIB表用于转发
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送L3流量，验证BGP路由转发
+    traffic_test:
+      type: L3业务流
+      steps:
+      - step: 1
+        action: 从测试仪Port1发送L3流量到BGP路由的目的网络
+        expected: 发送1000帧
+      - step: 2
+        action: 在测试仪Port2验证流量接收
+        expected: 接收≥1000帧，丢包率<1%
+    expected: Port1发送1000帧，Port2接收1000帧，丢包率<1%
+  tester_requirements:
+    required: true
+    min_ports: 2
+    recommended_ports: 2
+    port_types:
+    - L23流量接口
+    port_description: BGP路由验证需要双向L3流量测试：1个端口发包到DUT，1个端口从DUT收包验证路由转发
+    protocol_emulation:
+      bgp:
+        required: false
+        note: BGP协议使用H3C设备对仿（DUT1/DUT2建立BGP邻居），测试仪只用于L23流量验证
+        traffic_only: true
+    description: BGP基础配置验证使用H3C设备对仿BGP协议，测试仪只用于L23流量验证路由转发。基于H3C官方文档：BGP基础命令.md、BGP基础配置.md
+    port_purpose: 使用DUT1和DUT2设备对仿建立BGP邻居
+ospf:
+  category: route_protocol
+  module_name: OSPF配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/04-OSPF/OSPF命令.md
+  - /home/h16540/project/press资料/ROUTE/04-OSPF/OSPF配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证OSPF进程基本配置和接口配置
+    commands:
+    - display ospf [process-id] [verbose]
+    - display ospf interface [process-id] [interface-type interface-number|verbose]
+    - display current-configuration configuration ospf
+    key_fields:
+    - 'OSPF Process ID: OSPF进程号（1-65535）'
+    - 'Router ID: OSPF路由器标识（32位IP地址格式）'
+    - 'Route Type: 路由类型（Internal/External/Type1/Type2）'
+    - 'Area count: 配置的区域数量'
+    - 'Up interfaces: 处于Up状态的接口数量'
+    - 'Full neighbors: 处于Full状态的邻居数量'
+    - 'Area: 接口所属的OSPF区域ID'
+    - 'IP Address: 接口的主IP地址'
+    - 'Type: 网络类型（Broadcast/P2P/P2MP/NBMA）'
+    - 'State: 接口状态（Down/Loopback/Waiting/P-2-P/DR/BDR/DROther）'
+    - 'Cost: 接口开销值（0-16777215）'
+    - 'Priority: 接口优先级（0-255，用于DR/BDR选举）'
+    - 'DR: 指定路由器的IP地址'
+    - 'BDR: 备份指定路由器的IP地址'
+    v2_2_note: 配置验证重点确认Router ID、区域配置、接口网络类型和开销值
+  - layer: 2
+    name: 协议状态验证
+    description: 验证OSPF邻居状态和LSDB同步情况
+    commands:
+    - display ospf peer [process-id] [interface interface-type interface-number|verbose]
+      [router-id router-id]
+    - display ospf lsdb [process-id] [area area-id] [brief|originate-router advertising-router-id|self-originate]
+      [link-state-id link-state-id] [router|network|summary|asbr|ase|nssa|opaque-link|opaque-area|opaque-as]
+    - display ospf peer verbose
+    key_fields:
+    - 'Router ID: 邻居路由器的Router ID'
+    - 'Address: 邻居的接口IP地址'
+    - 'State: 邻居状态（Down/Attempt/Init/2-Way/ExStart/Exchange/Loading/Full，期望：Full）'
+    - 'Dead Time: 邻居失效定时器剩余时间（秒）'
+    - 'Priority: 邻居路由器优先级（用于DR/BDR选举）'
+    - 'DR: 指定路由器的Router ID'
+    - 'BDR: 备份指定路由器的Router ID'
+    - 'Type: LSA类型（Router/Network/Summary/ASBR/ASE/NSSA等）'
+    - 'LinkState ID: 链路状态ID（用于标识LSA）'
+    - 'AdvRouter: 生成该LSA的路由器Router ID'
+    - 'Age: LSA的生存时间（秒，0-3600）'
+    - 'Len: LSA长度（字节）'
+    - 'Sequence: LSA序列号（用于LSA新旧判断）'
+    - 'Checksum: LSA校验和'
+    - 'Metric: LSA开销值（0-16777215）'
+    v2_2_note: 协议状态验证关键点：邻居状态必须为Full，LSDB中各类型LSA的Age、Sequence、Metric必须正确
+  - layer: 3
+    name: 路由验证
+    description: 验证OSPF路由表和路由计算结果
+    commands:
+    - display ospf routing [process-id]
+    - display ip routing-table protocol ospf [vpn-instance vpn-instance-name]
+    - display ipv6 routing-table protocol ospfv3 [vpn-instance vpn-instance-name]
+    key_fields:
+    - 'Destination: 目的网络地址'
+    - 'Mask: 目的网络掩码'
+    - 'Protocol: 路由协议（OSPF）'
+    - 'Preference: 路由优先级（OSPF内部路由优先级为10，外部路由为150）'
+    - 'Cost: 路由开销值总和'
+    - 'NextHop: 下一跳IP地址'
+    - 'Interface: 出接口'
+    - 'Type: OSPF路由类型（Intra Area/Inter Area/Type1 External/Type2 External）'
+    - 'Area ID: 路由所属区域ID'
+    v2_2_note: 路由验证确认OSPF路由已正确加入路由表，下一跳和出接口正确
+  - layer: 4
+    name: FIB验证
+    description: 验证OSPF路由已下发到FIB表用于转发
+    commands:
+    - display fib [ip-address {mask-length|mask|}] [verbose]
+    - display ipv6 fib [ipv6-address {prefix-length|}] [verbose]
+    - display fib | include ospf
+    - display ipv6 fib | include ospfv3
+    v2_2_note: FIB验证确认OSPF路由成功下发到FIB表用于转发
+    key_fields:
+    - 'Destination: 目的地址'
+    - 'Mask: 掩码'
+    - 'NextHop: 下一跳地址'
+    - 'Flag: 路由标志（Active/Inactive/Blackhole/Reject等）'
+    - 'OutInterface: 出接口'
+    - 'TimeStamp: 路由添加时间'
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送L3流量，验证OSPF路由转发
+    traffic_test:
+      type: L3业务流
+      steps:
+      - step: 1
+        action: 从测试仪Port1发送L3流量到OSPF路由的目的网络
+        expected: 发送1000帧
+      - step: 2
+        action: 在测试仪Port2验证流量接收
+        expected: 接收≥1000帧，丢包率<1%
+    expected: Port1发送1000帧，Port2接收1000帧，丢包率<1%
+  tester_requirements:
+    required: true
+    min_ports: 2
+    recommended_ports: 2
+    port_types:
+    - L23流量接口
+    port_description: OSPF路由验证需要双向L3流量测试：1个端口发包到DUT，1个端口从DUT收包验证路由转发
+    protocol_emulation:
+      ospf:
+        required: false
+        note: OSPF协议使用H3C设备对仿（DUT1/DUT2建立OSPF邻居），测试仪只用于L23流量验证
+        traffic_only: true
+    description: OSPF配置验证使用H3C设备对仿OSPF协议，测试仪只用于L23流量验证路由转发。基于H3C官方文档：OSPF命令.md、OSPF配置.md
+    port_purpose: 使用DUT1和DUT2设备对仿建立OSPF邻居
+isis:
+  category: route_protocol
+  module_name: IS-IS配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/05-IS-IS/IS-IS命令.md
+  - /home/h16540/project/press资料/ROUTE/05-IS-IS/IS-IS配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证IS-IS进程基本配置和接口配置
+    commands:
+    - display isis [process-id]
+    - display isis interface [interface-type interface-number|verbose] [process-id]
+    - display current-configuration configuration isis
+    key_fields:
+    - 'Instance identifier: IS-IS进程标识'
+    - 'Network entity: IS-IS网络实体标题（NET，格式：AreaID.SystemID.SEL）'
+    - 'IS level: IS-IS级别（level-1/level-2/level-1-2）'
+    - 'Cost style: 开销样式（Narrow/Wide/Wide-compatible）'
+    - 'IPv6 router ID: IPv6路由器ID'
+    - 'Fast reroute: 快速重路由状态'
+    - 'Microloop-avoidance: 微环避免状态'
+    - 'Interface: 接口名称'
+    - 'IPv4 state: IPv4协议状态（Up/Down）'
+    - 'IPv6 state: IPv6协议状态（Up/Down）'
+    - 'Circuit ID: 电路ID'
+    - 'MTU: 接口最大传输单元'
+    - 'Type: 接口类型（L1/L2/L1L2）'
+    - 'DIS: 指定中间系统状态（Level-1/Level-2）'
+    - 'IP address: 接口IP地址'
+    - 'Cost: 开销值（Level-1和Level-2）'
+    - 'Priority: DIS优先级（Level-1和Level-2，0-127）'
+    - 'Hello timer value: Hello报文发送间隔（秒）'
+    - 'Holdtime: 邻居保持时间（秒）'
+    v2_2_note: 配置验证重点确认IS-IS进程、NET配置、接口状态和级别配置
+  - layer: 2
+    name: 协议状态验证
+    description: 验证IS-IS邻居状态和LSDB同步情况
+    commands:
+    - display isis peer [statistics|verbose] [process-id]
+    - display isis lsdb [level-1|level-2|local|verbose] [process-id]
+    - display isis peer verbose
+    key_fields:
+    - 'System ID: 邻居系统ID（6字节十六进制格式）'
+    - 'Interface: 邻居连接接口'
+    - 'Circuit ID: 电路ID'
+    - 'State: 邻居状态（Up期望/Down/Init）'
+    - 'HoldTime: 邻居保持时间（秒）'
+    - 'Type: 邻居类型（L1/L2/L1L2）'
+    - 'PRI: 邻居优先级（用于DIS选举，0-127）'
+    - 'Area address(es): 区域地址'
+    - 'Peer IP address(es): 邻居IP地址'
+    - 'Peer IPv6 address(es): 邻居IPv6链路本地地址'
+    - 'Peer IPv6 global address(es): 邻居IPv6全球单播地址'
+    - 'Peer local circuit ID: 本地电路ID'
+    - 'Peer circuit SNPA address: 邻居SNPA地址（MAC地址）'
+    - 'Uptime: 邻居建立时间'
+    - 'Adj protocol: 邻接协议类型（IPv4/IPv6）'
+    - 'IPv4 adjacency state: IPv4邻接状态（Up/Down）'
+    - 'IPv6 adjacency state: IPv6邻接状态（Up/Down）'
+    - 'Adj P2P three-way handshake: P2P三次握手状态（Yes/No）'
+    - 'Graceful Restart capable: 优雅重启能力（Yes/No）'
+    - 'LSPID: LSP标识符（SystemID.PseudonodeID-FragmentNum）'
+    - 'Seq Num: LSP序列号（用于判断LSP新旧）'
+    - 'Checksum: LSP校验和'
+    - 'Holdtime: LSP剩余生存时间（秒）'
+    - 'Length: LSP长度（字节）'
+    - 'ATT/P/OL: 附着位/分区位/过载位（0/1）'
+    - '*-Self LSP: 本地产生的LSP标识'
+    v2_2_note: 协议状态验证关键点：邻居状态必须为Up，LSDB中各LSP的Seq Num、Holdtime必须正确
+  - layer: 3
+    name: 路由验证
+    description: 验证IS-IS路由表和路由计算结果
+    commands:
+    - display isis route [ipv4|ipv6] [level-1|level-2|verbose] [process-id]
+    - display ip routing-table protocol isis [vpn-instance vpn-instance-name]
+    - display ipv6 routing-table protocol isis [vpn-instance vpn-instance-name]
+    key_fields:
+    - 'IPv4 Destination: IPv4目的地址/前缀长度'
+    - 'IntCost: 内部开销（区域内路径开销）'
+    - 'ExtCost: 外部开销（区域间路径开销）'
+    - 'ExitInterface: 出接口名称'
+    - 'NextHop: 下一跳IP地址'
+    - 'Flags: 路由标志（Direct-直连/R-已加入RIB/L-已在LSP中发布/U-Up/Down位设置）'
+    - 'Protocol: 路由协议（IS-IS）'
+    - 'Preference: 路由优先级（IS-IS优先级为15）'
+    - 'Level: 路由级别（Level-1/Level-2）'
+    v2_2_note: 路由验证确认IS-IS路由已正确加入路由表，下一跳和出接口正确
+  - layer: 4
+    name: FIB验证
+    description: 验证IS-IS路由已下发到FIB表用于转发
+    commands:
+    - display fib [ip-address {mask-length|mask|}] [verbose]
+    - display ipv6 fib [ipv6-address {prefix-length|}] [verbose]
+    - display fib | include isis
+    - display ipv6 fib | include isis
+    v2_2_note: FIB验证确认IS-IS路由成功下发到FIB表用于转发
+    key_fields:
+    - 'Destination: 目的地址'
+    - 'Mask: 掩码'
+    - 'NextHop: 下一跳地址'
+    - 'Flag: 路由标志（Active/Inactive/Blackhole/Reject等）'
+    - 'OutInterface: 出接口'
+    - 'TimeStamp: 路由添加时间'
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送L3流量，验证IS-IS路由转发
+    traffic_test:
+      type: L3业务流
+      steps:
+      - step: 1
+        action: 从测试仪Port1发送L3流量到IS-IS路由的目的网络
+        expected: 发送1000帧
+      - step: 2
+        action: 在测试仪Port2验证流量接收
+        expected: 接收≥1000帧，丢包率<1%
+    expected: Port1发送1000帧，Port2接收1000帧，丢包率<1%
+  tester_requirements:
+    required: true
+    min_ports: 2
+    recommended_ports: 2
+    port_types:
+    - L23流量接口
+    port_description: IS-IS路由验证需要双向L3流量测试：1个端口发包到DUT，1个端口从DUT收包验证路由转发
+    protocol_emulation:
+      isis:
+        required: false
+        note: IS-IS协议使用H3C设备对仿（DUT1/DUT2建立IS-IS邻居），测试仪只用于L23流量验证
+        traffic_only: true
+    description: IS-IS配置验证使用H3C设备对仿IS-IS协议，测试仪只用于L23流量验证路由转发。基于H3C官方文档：IS-IS命令.md、IS-IS配置.md
+    port_purpose: 使用DUT1和DUT2设备对仿建立IS-IS邻居
+nqa:
+  category: nqa
+  module_name: NQA配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/IP/03-NQA/NQA命令.md
+  - /home/h16540/project/press资料/IP/03-NQA/NQA配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证NQA测试组配置
+    commands:
+    - display nqa schedule [ admin-name operation-tag ]
+    - display current-configuration | include nqa
+    key_fields:
+    - Admin Name: NQA测试组的管理员名称
+    - Operation Tag: 测试操作的标签
+    - Test Type: 测试类型（ICMP-echo/TCP/DNS等）
+    - Destination: 目的地址/端口
+    - Status: 测试组状态（active/inactive）
+    v2_2_note: 配置验证重点确认NQA测试组创建、测试类型和目标地址配置
+  - layer: 2
+    name: 测试结果验证
+    description: 验证NQA测试结果
+    commands:
+    - display nqa result [ admin-name operation-tag ]
+    key_fields:
+    - Send operation times: 发送探测次数
+    - Receive response times: 接收响应次数
+    - Min/Max/Average round trip time: 最小/最大/平均往返时间
+    - Packet loss ratio: 丢包率
+    - Last succeeded probe time: 最后一次成功的探测时间
+    v2_2_note: 测试结果验证重点确认往返时延、丢包率和探测成功率
+  - layer: 3
+    name: 统计验证
+    description: 验证NQA统计信息
+    commands:
+    - display nqa statistics [ admin-name operation-tag ]
+    - display nqa reaction counters [ admin-name operation-tag [ item-number ] ]
+    key_fields:
+    - NO.: 统计周期编号
+    - Start time: 统计开始时间
+    - Life time: 统计持续时间
+    - Send operation times: 发送探测次数
+    - Min/Max/Average round trip time: 最小/最大/平均往返时间
+    - Packet loss ratio: 丢包率
+    - Failures due to timeout: 超时失败次数
+    v2_2_note: 统计验证重点确认统计周期内的时延统计和丢包情况
+  - layer: 4
+    name: 历史记录验证
+    description: 验证NQA历史记录
+    commands:
+    - display nqa history [ admin-name operation-tag ]
+    key_fields:
+    - Index: 历史记录索引
+    - Response: 响应时间
+    - Hop IP: 跳数IP地址（tracert类型）
+    - Status: 测试状态（Succeeded/Failed）
+    - Time: 测试时间
+    v2_2_note: 历史记录验证重点确认测试历史记录和趋势
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: NQA本身就是测试工具，使用NQA Client验证，无需外部测试仪
+    protocol_emulation: false
+    description: 'NQA（Network Quality Analyzer）是H3C设备内置的网络质量分析工具，
+
+      使用NQA Client主动发送探测报文，验证网络质量和可达性。
+
+      无需外部测试仪，通过display nqa result/statistics命令验证测试结果。
+
+      支持多种测试类型：ICMP-echo、TCP、DNS、HTTP、UDP-jitter、Voice等。
+
+      '
+dhcp:
+  category: reliability_other
+  module_name: DHCP配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/IP/03-DHCP/DHCP命令.md
+  - /home/h16540/project/press资料/IP/03-DHCP/DHCP配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display dhcp server pool [pool-name|all|vpn-instance vpn-instance-name]
+    - display dhcp server pool pool-name subnet-alloc
+    - display dhcp relay information [interface interface-type interface-number]
+    - display dhcp relay server-address [interface interface-type interface-number]
+    - display dhcp relay check mac-address
+    - display dhcp client [interface interface-type interface-number]
+  - layer: 2
+    name: 地址分配验证
+    commands:
+    - display dhcp server ip-in-use [ip ip-address|pool pool-name|subnet network-address
+      mask-length]
+    - display dhcp server statistics [pool pool-name|vpn-instance vpn-instance-name]
+    - display dhcp server database
+    - display dhcp server expired
+    - display dhcp server free-ip
+    - display dhcp server conflict
+    - display dhcp relay statistics [interface interface-type interface-number]
+    - display dhcp relay client-information
+    - display dhcp relay m-lag-status
+    - display dhcp client verbose [interface interface-type interface-number]
+    - display bootp client [interface interface-type interface-number]
+    key_fields:
+    - 'IP address: 分配的IP地址'
+    - 'Client identifier/Hardware address: 客户端ID或硬件地址'
+    - 'Lease expiration: 租约到期时间（具体时间/Not used/Unlimited/After 2100）'
+    - 'Type: 地址绑定类型（Static(F)/Static(O)/Static(C)/Auto(O)/Auto(C)）'
+    - 'Client access interface: 客户端接入接口'
+    - 'Outer VLAN: 外层VLAN Tag'
+    - 'Inner VLAN: 内层VLAN Tag'
+    - 'Pool name: 地址池名称'
+    - 'Network: 网段地址和掩码'
+    - 'Gateway: 网关地址列表'
+    - 'DNS server: DNS服务器地址'
+    - 'Domain name: 域名后缀'
+    - 'Lease: 租约时间（天/小时/分钟/秒）'
+    - 'forbidden-ip: 禁止分配的IP地址'
+    - 'Discover报文数: 收到的DHCP Discover报文总数'
+    - 'Offer报文数: 发送的DHCP Offer报文总数'
+    - 'Request报文数: 收到的DHCP Request报文总数'
+    - 'Ack报文数: 发送的DHCP Ack报文总数'
+    - 'Nak报文数: 发送的DHCP Nak报文总数'
+    - 'Current state: 当前状态（如BOUND）'
+    - 'Allocated IP: 分配的IP地址和子网掩码'
+    - 'Allocated lease: 租约时长'
+    - 'T1: 租约续订时间'
+    - 'T2: 租约重绑定时间'
+    - 'DHCP server: DHCP服务器地址'
+    - 'Lease from/to: 租约起止时间'
+    - 'Transaction ID: 事务ID'
+    - 'DNS servers: DNS服务器地址列表'
+  - layer: 3
+    name: 流量验证（使用测试仪）
+    description: 使用测试仪模拟DHCP客户端，验证DHCP服务器功能
+    traffic_test:
+      type: DHCP协议仿真
+      optional: true
+      steps:
+      - step: 1
+        action: 测试仪发送DHCP Discover报文
+        expected: 收到DHCP Offer报文，包含IP地址租约提供
+      - step: 2
+        action: 测试仪发送DHCP Request报文
+        expected: 收到DHCP ACK报文，确认IP地址分配
+      - step: 3
+        action: 验证IP地址分配成功
+        command: display dhcp server ip-in-use
+        expected: 显示测试仪获得的IP地址绑定信息
+  tester_requirements:
+    required: true
+    min_ports: 1
+    recommended_ports: 2
+    port_types:
+    - L23流量接口
+    port_description: DHCP验证需要测试仪模拟DHCP客户端，1个端口发送DHCP报文，验证DHCP服务器地址分配功能
+    protocol_emulation:
+      dhcp:
+        required: true
+        min_clients: 1
+        recommended_clients: 10
+        parameters:
+        - client_mac
+        - requested_ip
+        - option82_enable
+    description: DHCP配置验证使用测试仪模拟DHCP客户端，验证DHCP服务器的地址分配、租约管理、Option 82等功能。基于H3C官方文档：DHCP命令.md、DHCP配置.md
+    port_purpose: 测试仪模拟DHCP Client获取地址或使用DUT DHCP功能
+ssh:
+  category: IP
+  module_name: SSH配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证SSH服务配置
+    commands:
+    - display ssh server
+  - layer: 2
+    name: 服务状态验证
+    description: 验证SSH服务状态
+    commands:
+    - display ssh server status
+  - layer: 3
+    name: 用户验证
+    description: 验证SSH用户信息
+    commands:
+    - display ssh user-information
+  - layer: 4
+    name: 连接验证
+    description: 验证SSH连接状态
+    commands:
+    - display ssh server status
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪建立SSH连接，验证SSH功能
+    traffic_test:
+      type: SSH连接验证
+      description: 使用测试仪建立SSH连接，验证SSH功能
+      steps:
+      - step: 1
+        action: 从测试仪发起SSH连接
+        expected: SSH连接建立成功
+      - step: 2
+        action: 验证SSH服务状态
+        expected: display ssh server status显示服务正常
+  tester_requirements:
+    required: false
+    description: 使用SSH客户端验证连接
+    port_purpose: SSH作为客户端连接服务器，验证连接和配置下发
+    protocol_emulation: false
+    min_ports: 0
+  verification_method:
+    method: 使用SSH客户端
+    example: ssh admin@10.1.1.1
+  verification_commands:
+  - display ssh server [ ipv6 ] - 显示SSH服务器状态
+  - display ssh user-information [ [ ipv6 ] { ip-address | ipv6-address } ] - 显示SSH用户信息
+  - display ssh server status  - 显示SSH服务器详细状态
+  source_files:
+  - /home/h16540/project/press资料/IP/07-SSH/SSH命令.md
+  - /home/h16540/project/press资料/IP/07-SSH/SSH配置.md
+nat:
+  category: nat
+  module_name: NAT配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/LAN/01-NAT/NAT命令.md
+  - /home/h16540/project/press资料/LAN/01-NAT/NAT配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display nat server
+    - display nat static
+    - display nat outbound
+  - layer: 2
+    name: 会话表验证
+    commands:
+    - display nat session
+  - layer: 3
+    name: 流量验证（触发会话）
+    traffic_test:
+      type: NAT触发流量
+      description: 使用测试仪发送流量触发NAT会话建立
+      steps:
+      - step: 1
+        action: 从测试仪发送流量到NAT全局地址
+        expected: 触发NAT会话建立
+      - step: 2
+        action: 检查NAT会话表
+        expected: display nat session显示新建立的会话
+    v2_2_note: 流量验证的目的是触发NAT会话建立，然后通过display nat session验证会话已创建
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: NAT配置验证：发送流量触发会话，通过display nat session验证会话建立。基于H3C官方文档：NAT命令.md、NAT配置.md
+    port_purpose: 发送流量触发NAT会话创建
+    protocol_emulation: false
+acl:
+  category: security_policy
+  module_name: ACL配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/WAN/01-ACL/ACL命令.md
+  - /home/h16540/project/press资料/WAN/01-ACL/ACL配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证ACL规则配置
+    commands:
+    - display acl [ipv6|mac|user-defined|wlan] [acl-number|all|name acl-name]
+    key_fields:
+    - 'ACL name: ACL名称'
+    - 'ACL type: ACL类型（Basic/Advanced/L2）'
+    - 'Match-order: 匹配顺序（config/auto）'
+    - 'Number of rules: 规则数量'
+    - 'Rule ID: 规则编号'
+    - 'Action: 动作（permit/deny）'
+    - 'Source: 源地址'
+    v2_2_note: 配置验证重点确认ACL规则配置正确
+  - layer: 2
+    name: 规则应用验证
+    description: 验证ACL规则在接口上的应用情况
+    commands:
+    - display packet-filter [interface interface-type interface-number]
+    key_fields:
+    - 'Interface: 应用接口'
+    - 'Inbound policy: 入方向策略'
+    - 'Outbound policy: 出方向策略'
+    - 'ACL number: ACL编号'
+    - 'ACL name: ACL名称'
+    v2_2_note: 规则应用验证确认ACL已正确应用到接口
+  - layer: 3
+    name: 流量验证
+    description: 使用测试仪发送流量，验证ACL规则匹配
+    traffic_test:
+      type: ACL过滤验证
+      steps:
+      - step: 1
+        action: 从测试仪Port1发送符合ACL规则的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 在测试仪Port2验证流量接收
+        expected: 根据ACL规则，permit的流量应该通过，deny的流量应该被丢弃
+    expected: ACL规则正确匹配，流量按预期转发或丢弃
+  tester_requirements:
+    required: false
+    min_ports: 2
+    recommended_ports: 0
+    description: ACL配置验证：如果只验证配置，不需要测试仪；如果验证策略效果，推荐使用测试仪验证流量匹配。基于H3C官方文档：ACL命令.md、ACL配置.md
+    port_purpose: 发送匹配ACL规则的流量验证
+    protocol_emulation: false
+qos:
+  category: qos
+  module_name: QoS配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/WAN/02-QoS/QoS命令.md
+  - /home/h16540/project/press资料/WAN/02-QoS/QoS配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证QoS策略配置（流分类、流行为、策略）
+    commands:
+    - display traffic classifier {system-defined|user-defined} [classifier-name]
+    - display traffic behavior [behavior-name]
+    - display qos policy [policy-name]
+    key_fields:
+    - 'Classifier: 流分类名称'
+    - 'Operator: 逻辑操作符（AND/OR）'
+    - 'Rule(s): 匹配规则'
+    - 'if-match: 匹配条件（ACL、DSCP、IP优先级等）'
+    - 'Behavior: 流行为名称'
+    - 'Accounting: 统计动作'
+    - 'Committed Access Rate: CAR流量监管参数'
+    - 'Filter: 流量过滤动作'
+    - 'Marking: 标记动作（DSCP、802.1p等）'
+    - 'Policy: 策略名称'
+    - 'Classifier: 流分类名称'
+    - 'Behavior: 流行为名称'
+    - 'Mode: 策略模式（and/or）'
+    v2_2_note: 配置验证重点确认QoS策略的三个要素（流分类、流行为、策略）配置正确
+  - layer: 2
+    name: 应用验证
+    description: 验证QoS策略在接口上的应用情况
+    commands:
+    - display qos policy interface [interface-type interface-number] [inbound|outbound]
+    - display qos policy interface
+    key_fields:
+    - 'Interface: 接口名称'
+    - 'Direction: 应用方向（Inbound/Outbound）'
+    - 'Policy: 应用的策略名称'
+    - 'Classifier: 流分类及行为映射'
+    - 'Matched: 匹配的包数量和字节数'
+    - 'Status: 应用状态'
+    v2_2_note: 应用验证确认QoS策略已正确应用到接口
+  - layer: 3
+    name: 运行统计验证
+    description: 验证QoS策略运行统计（映射表、CAR、队列）
+    commands:
+    - display qos map-table [dot1p-dscp|dscp-dot1p|dscp-dscp]
+    - display qos car interface [interface-type interface-number]
+    - display qos queue interface [interface-type interface-number]
+    key_fields:
+    - '802.1p priority: 802.1p优先级值'
+    - 'DSCP: 映射的DSCP值'
+    - 'Interface: 接口名称'
+    - 'Direction: 应用方向'
+    - 'CIR: 承诺信息速率'
+    - 'PIR: 峰值信息速率'
+    - 'CBS: 承诺突发尺寸'
+    - 'PBS: 峰值突发尺寸'
+    - 'Passed bytes: 通过字节数'
+    - 'Dropped bytes: 丢弃字节数'
+    - 'Queue ID: 队列编号'
+    - 'Bandwidth: 带宽配置'
+    - 'Queue Length: 队列长度'
+    - 'Packets: 队列中的包数量'
+    - 'Bytes: 队列中的字节数'
+    - 'Drop Packets: 丢弃的包数量'
+    - 'Drop Bytes: 丢弃的字节数'
+    v2_2_note: 运行统计验证确认QoS策略运行状态和统计信息
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送不同优先级的流量，验证QoS策略生效
+    traffic_test:
+      type: QoS策略验证
+      description: 发送不同优先级的流量，验证流量分类、标记、队列调度是否符合预期
+      steps:
+      - step: 1
+        action: 从测试仪发送不同DSCP/802.1p优先级的流量
+        expected: 发送多组不同优先级的流量（如DSCP 0、DSCP 46等）
+      - step: 2
+        action: 验证流量分类和标记
+        expected: 流量被正确分类并标记相应的优先级
+      - step: 3
+        action: 验证队列调度和带宽限制
+        expected: 高优先级流量优先转发，CAR/GTS限制生效
+    v2_2_note: 流量验证确认QoS策略的实际效果，包括流量分类、标记、队列调度、带宽限制等
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: QoS配置验证：需要测试仪发送不同优先级的流量来验证QoS策略效果。基于H3C官方文档：QoS命令.md、QoS配置.md
+    port_purpose: 发送流量验证QoS策略应用
+    protocol_emulation: false
+ipsec:
+  category: security
+  module_name: IPsec配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/IP/06-IPsec/IPsec命令.md
+  - /home/h16540/project/press资料/IP/06-IPsec/IPsec配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证IPsec策略/安全框架配置
+    commands:
+    - display ipsec {ipv6-policy|policy} [policy-name]
+    - display ipsec profile [profile-name]
+    - display ipsec transform-set [transform-set-name]
+    key_fields:
+    - 'Policy name: 策略名称'
+    - 'Sequence: 序列号'
+    - 'Mode: 工作模式（manual/IKEv1/IKEv2）'
+    - 'ACL: 引用的ACL编号'
+    - 'Transform-set: 安全提议名称'
+    - 'Local address: 本地地址'
+    - 'Remote address: 对端地址'
+    - 'Tunnel interface: 隧道接口'
+    - 'Profile name: 安全框架名称'
+    - 'IKE profile: IKE配置文件名称'
+    - 'Transform-set name: 安全提议名称'
+    - 'Encapsulation mode: 封装模式（transport/tunnel）'
+    - 'ESP authentication algorithm: ESP认证算法'
+    - 'ESP encryption algorithm: ESP加密算法'
+    - 'AH authentication algorithm: AH认证算法'
+    v2_2_note: 配置验证重点确认IPsec策略/安全框架的配置正确
+  - layer: 2
+    name: SA验证
+    description: 验证IPsec SA建立情况
+    commands:
+    - display ipsec sa [brief|interface interface-type interface-number|policy policy-name|profile
+      profile-name]
+    - display ipsec sa brief
+    key_fields:
+    - 'Interface: 接口名称'
+    - 'Mode: 工作模式'
+    - 'Source: 源地址'
+    - 'Destination: 目的地址'
+    - 'SPI: 安全参数索引'
+    - 'Protocol: 协议（ESP/AH）'
+    - 'Sequence number: 序列号'
+    - 'Authentication algorithm: 认证算法'
+    - 'Encryption algorithm: 加密算法'
+    - 'Encapsulation mode: 封装模式'
+    - 'Tunnel source: 隧道源地址'
+    - 'Tunnel destination: 隧道目的地址'
+    - 'Inbound SPI: 入方向SPI'
+    - 'Outbound SPI: 出方向SPI'
+    v2_2_note: SA验证确认IPsec SA已成功建立
+  - layer: 3
+    name: 隧道验证
+    description: 验证IPsec隧道状态
+    commands:
+    - display ipsec tunnel [interface interface-type interface-number]
+    key_fields:
+    - 'Interface: 隧道接口'
+    - 'Source: 隧道源地址'
+    - 'Destination: 隧道目的地址'
+    - 'Tunnel mode: 隧道模式'
+    - 'Policy: 关联的策略名称'
+    - 'Profile: 关联的安全框架名称'
+    v2_2_note: 隧道验证确认IPsec隧道状态正常
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送IPsec加密流量，验证IPsec隧道功能
+    traffic_test:
+      type: IPsec加密验证
+      description: 发送IPsec加密流量，验证流量加密、解密、隧道封装是否符合预期
+      steps:
+      - step: 1
+        action: 从测试仪发送需要IPsec加密的流量
+        expected: 发送1000帧需要加密的流量
+      - step: 2
+        action: 在测试仪接收端验证流量解密
+        expected: 流量被正确解密，内容与原始流量一致
+      - step: 3
+        action: 验证IPsec隧道封装
+        expected: 检查IPsec隧道封装正确，ESP/AH头存在
+    v2_2_note: 流量验证确认IPsec隧道功能正常，流量加密、解密、隧道封装符合预期
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: IPsec配置验证：需要测试仪发送IPsec加密流量来验证IPsec隧道功能。基于H3C官方文档：IPsec命令.md、IPsec配置.md
+    port_purpose: 建立IPsec隧道并验证加密流量
+    protocol_emulation: false
+gre:
+  category: tunnel_protocol
+  module_name: GRE配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/WAN/03-GRE/GRE命令.md
+  - /home/h16540/project/press资料/WAN/03-GRE/GRE配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证GRE隧道接口配置
+    commands:
+    - display interface tunnel [tunnel-number]
+    - display interface brief | include Tunnel
+    key_fields:
+    - 'Tunnel interface: 隧道接口编号'
+    - 'Current state: 接口状态'
+    - 'Line protocol state: 协议状态'
+    - 'Tunnel source: 隧道源地址/接口'
+    - 'Tunnel destination: 隧道目的地址'
+    - 'Tunnel protocol: 隧道协议（GRE/IPv6）'
+    - 'Keepalive: Keepalive配置'
+    v2_2_note: 配置验证重点确认GRE隧道接口配置正确
+  - layer: 2
+    name: 隧道状态验证
+    description: 验证GRE隧道状态和表项
+    commands:
+    - display gre p2mp tunnel-table interface tunnel [tunnel-number] [ipv4|ipv6]
+    key_fields:
+    - 'Destination: 目的网络地址'
+    - 'Mask: 子网掩码'
+    - 'Nexthop: 下一跳地址'
+    - 'Tunnel interface: 隧道接口'
+    - 'Type: 表项类型'
+    v2_2_note: 隧道状态验证确认GRE隧道表项正确建立
+  - layer: 3
+    name: 统计验证
+    description: 验证GRE隧道统计信息
+    commands:
+    - display gre p2mp tunnel-table statistics interface tunnel [tunnel-number]
+    - display ip routing-table protocol static
+    key_fields:
+    - 'Tunnel interface: 隧道接口'
+    - 'Total entries: 总表项数'
+    - 'Active entries: 活跃表项数'
+    - 'Bytes: 字节数'
+    - 'Packets: 包数'
+    v2_2_note: 统计验证确认GRE隧道运行状态和流量统计
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送流量，验证GRE隧道封装和转发功能
+    traffic_test:
+      type: GRE隧道验证
+      description: 发送流量验证GRE隧道封装和转发功能
+      steps:
+      - step: 1
+        action: 从测试仪发送需要通过GRE隧道的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 在测试仪接收端验证流量解封装
+        expected: 流量被正确解封装，内容与原始流量一致
+    v2_2_note: 流量验证确认GRE隧道封装和转发功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: GRE配置验证：需要测试仪发送流量来验证GRE隧道封装和转发功能。基于H3C官方文档：GRE命令.md、GRE配置.md
+    port_purpose: 建立GRE隧道并验证流量转发
+    protocol_emulation: false
+bfd:
+  category: reliability_protocol
+  module_name: BFD配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/WAN/20-BFD/BFD命令.md
+  - /home/h16540/project/press资料/WAN/20-BFD/BFD配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证BFD会话配置
+    commands:
+    - display bfd session [discriminator local-value]
+    - display bfd session [dynamic] [control|echo] [ipv4|ipv6] [verbose]
+    key_fields:
+    - 'Local Discr: 本地标识符'
+    - 'Remote Discr: 远端标识符'
+    - 'State: 会话状态（Up/Down/Init/AdminDown）'
+    - 'Type: 会话类型（Static/Dynamic）'
+    - 'IP Address: IP地址'
+    - 'Interface: 接口名称'
+    - 'Local Detect Multi: 本地检测倍数'
+    - 'Detect Interval: 检测间隔'
+    v2_2_note: 配置验证重点确认BFD会话配置正确
+  - layer: 2
+    name: 会话状态验证
+    description: 验证BFD会话状态
+    commands:
+    - display bfd session [static] [ip|ipv6] [state {down|init|up}]
+    key_fields:
+    - 'Local Discr: 本地标识符'
+    - 'Remote Discr: 远端标识符'
+    - 'State: 会话状态（应为Up）'
+    - 'Type: 会话类型'
+    v2_2_note: 会话状态验证确认BFD会话已成功建立
+  - layer: 3
+    name: 统计验证
+    description: 验证BFD会话统计信息
+    commands:
+    - display bfd session verbose
+    key_fields:
+    - 'Up Time: 会话Up时间'
+    - 'Last Down Time: 最后Down时间'
+    - 'Last Up Time: 最后Up时间'
+    - 'Session Down Count: 会话Down次数'
+    v2_2_note: 统计验证确认BFD会话运行状态和统计信息
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送流量，验证BFD会话检测功能
+    traffic_test:
+      type: BFD快速检测验证
+      description: 发送流量并模拟链路故障，验证BFD会话快速检测功能
+      steps:
+      - step: 1
+        action: 建立BFD会话并验证会话状态为Up
+        expected: BFD会话状态为Up
+      - step: 2
+        action: 模拟链路故障（断开链路或停止发送BFD报文）
+        expected: BFD会话快速检测到故障，状态变为Down
+      - step: 3
+        action: 恢复链路
+        expected: BFD会话快速恢复，状态变为Up
+    v2_2_note: 流量验证确认BFD会话快速检测功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: BFD配置验证：需要测试仪发送流量并模拟链路故障来验证BFD快速检测功能。基于H3C官方文档：BFD命令.md、BFD配置.md
+    port_purpose: 建立BFD会话并验证快速检测
+    protocol_emulation: false
+macaddresstable:
+  category: ip
+  module_name: MAC地址表配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/IP/01-MAC地址表/MAC地址表命令.md
+  - /home/h16540/project/press资料/IP/01-MAC地址表/MAC地址表配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证MAC地址表配置
+    commands:
+    - display mac-address aging-time
+    - display mac-address mac-learning
+    key_fields:
+    - 'Aging time: 老化时间（秒）'
+    - 'MAC learning: MAC学习状态（Enabled/Disabled）'
+    - 'Interface: 接口名称'
+    v2_2_note: 配置验证重点确认MAC地址表配置正确
+  - layer: 2
+    name: 表项验证
+    description: 验证MAC地址表表项
+    commands:
+    - display mac-address
+    key_fields:
+    - 'MAC Address: MAC地址'
+    - 'VLAN: VLAN ID'
+    - 'Interface: 接口名称'
+    - 'Type: 地址类型（Dynamic/Static）'
+    - 'State: 状态'
+    v2_2_note: 表项验证确认MAC地址表表项正确
+  - layer: 3
+    name: 统计验证
+    description: 验证MAC地址表统计信息
+    commands:
+    - display mac-address statistics
+    key_fields:
+    - 'Total MAC addresses: 总MAC地址数'
+    - 'Dynamic MAC addresses: 动态MAC地址数'
+    - 'Static MAC addresses: 静态MAC地址数'
+    v2_2_note: 统计验证确认MAC地址表统计信息
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送流量，验证MAC地址学习功能
+    traffic_test:
+      type: MAC地址学习验证
+      description: 发送流量验证MAC地址学习和老化功能
+      steps:
+      - step: 1
+        action: 从测试仪发送流量到DUT
+        expected: DUT学习到源MAC地址
+      - step: 2
+        action: 验证MAC地址表
+        expected: display mac-address显示学习到的MAC地址
+    v2_2_note: 流量验证确认MAC地址学习和老化功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: MAC地址表配置验证：需要测试仪发送流量来验证MAC地址学习功能。基于H3C官方文档：MAC地址表命令.md、MAC地址表配置.md
+    port_purpose: 发送L2流量触发MAC地址学习
+    protocol_emulation: false
+portal:
+  category: ip
+  module_name: Portal配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/IP/04-Portal/Portal命令.md
+  - /home/h16540/project/press资料/IP/04-Portal/Portal配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证Portal服务器配置
+    commands:
+    - display portal [all]
+    key_fields:
+    - 'Portal Server: Portal服务器IP地址'
+    - 'Portal Server Port: Portal服务器端口'
+    - 'Authentication Method: 认证方式'
+    v2_2_note: 配置验证重点确认Portal服务器配置正确
+  - layer: 2
+    name: 用户验证
+    description: 验证Portal用户信息
+    commands:
+    - display portal user
+    key_fields:
+    - 'User Index: 用户索引'
+    - 'MAC Address: MAC地址'
+    - 'IP Address: IP地址'
+    - 'State: 用户状态（Online/Offline）'
+    - 'Session ID: 会话ID'
+    v2_2_note: 用户验证确认Portal用户信息
+  - layer: 3
+    name: 统计验证
+    description: 验证Portal报文统计
+    commands:
+    - display portal packet statistics
+    key_fields:
+    - 'Received Packets: 接收报文数'
+    - 'Sent Packets: 发送报文数'
+    - 'Dropped Packets: 丢弃报文数'
+    v2_2_note: 统计验证确认Portal报文统计
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪模拟Portal认证流程
+    traffic_test:
+      type: Portal认证验证
+      description: 模拟Portal认证流程，验证用户认证功能
+      steps:
+      - step: 1
+        action: 测试仪模拟Portal认证请求
+        expected: Portal认证请求发送成功
+      - step: 2
+        action: 验证Portal用户状态
+        expected: display portal user显示用户Online状态
+    v2_2_note: 流量验证确认Portal认证功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: Portal配置验证：需要测试仪模拟Portal认证流程来验证认证功能。基于H3C官方文档：Portal命令.md、Portal配置.md
+    port_purpose: 使用测试仪模拟Portal客户端或使用真实客户端
+    protocol_emulation: true
+netanalysis:
+  category: ip
+  module_name: NetAnalysis配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/IP/22-NetAnalysis/NetAnalysis命令.md
+  - /home/h16540/project/press资料/IP/22-NetAnalysis/NetAnalysis配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证NetAnalysis流分析配置
+    commands:
+    - display netanalysis [stream-id]
+    key_fields:
+    - 'Stream ID: 流ID'
+    - 'Source IP: 源IP地址'
+    - 'Destination IP: 目的IP地址'
+    - 'Protocol: 协议类型'
+    v2_2_note: 配置验证重点确认NetAnalysis流分析配置正确
+  - layer: 2
+    name: 统计验证
+    description: 验证NetAnalysis统计信息
+    commands:
+    - display netanalysis statistics [stream-id]
+    key_fields:
+    - 'Packets: 包数'
+    - 'Bytes: 字节数'
+    - 'Duration: 持续时间'
+    v2_2_note: 统计验证确认NetAnalysis统计信息
+  - layer: 3
+    name: 流量验证
+    description: 使用测试仪发送流量，验证NetAnalysis流分析功能
+    traffic_test:
+      type: 流分析验证
+      description: 发送流量验证NetAnalysis流分析功能
+      steps:
+      - step: 1
+        action: 从测试仪发送流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证NetAnalysis统计信息
+        expected: display netanalysis statistics显示正确的流量统计
+    v2_2_note: 流量验证确认NetAnalysis流分析功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: NetAnalysis配置验证：需要测试仪发送流量来验证流分析功能。基于H3C官方文档：NetAnalysis命令.md、NetAnalysis配置.md
+    port_purpose: 发送流量并进行流量分析
+    protocol_emulation: false
+aaa:
+  category: lan
+  module_name: AAA配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/LAN/01-AAA/AAA命令.md
+  - /home/h16540/project/press资料/LAN/01-AAA/AAA配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证AAA配置
+    commands:
+    - display aaa
+    key_fields:
+    - 'Authentication Scheme: 认证方案'
+    - 'Authorization Scheme: 授权方案'
+    - 'Accounting Scheme: 计费方案'
+    v2_2_note: 配置验证重点确认AAA配置正确
+  - layer: 2
+    name: 用户验证
+    description: 验证AAA用户信息
+    commands:
+    - display aaa user
+    key_fields:
+    - 'User Name: 用户名'
+    - 'State: 用户状态'
+    - 'ISP Domain: ISP域'
+    v2_2_note: 用户验证确认AAA用户信息
+  - layer: 3
+    name: 统计验证
+    description: 验证AAA统计信息
+    commands:
+    - display aaa authentication-status
+    key_fields:
+    - 'Total Users: 总用户数'
+    - 'Online Users: 在线用户数'
+    v2_2_note: 统计验证确认AAA统计信息
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送流量，验证AAA认证功能
+    traffic_test:
+      type: AAA认证验证
+      description: 发送流量验证AAA认证功能
+      steps:
+      - step: 1
+        action: 测试仪模拟AAA认证请求
+        expected: AAA认证成功
+      - step: 2
+        action: 验证用户状态
+        expected: display aaa user显示用户Online状态
+    v2_2_note: 流量验证确认AAA认证功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: AAA配置验证：需要测试仪模拟AAA认证流程来验证认证功能。基于H3C官方文档：AAA命令.md、AAA配置.md
+    port_purpose: 通过RADIUS/TACACS+服务器验证AAA功能
+    protocol_emulation: false
+link_aggregation:
+  category: lan
+  module_name: 以太网链路聚合配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/LAN/02-以太网链路聚合/以太网链路聚合命令.md
+  - /home/h16540/project/press资料/LAN/02-以太网链路聚合/以太网链路聚合配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证链路聚合配置
+    commands:
+    - display link-aggregation summary
+    key_fields:
+    - 'Aggregation Interface: 聚合接口'
+    - 'Member Ports: 成员端口'
+    - 'Loadsharing Type: 负载分担类型'
+    - 'Local Ports: 本地端口'
+    - 'Remote Ports: 远端端口'
+    v2_2_note: 配置验证重点确认链路聚合配置正确
+  - layer: 2
+    name: 成员端口验证
+    description: 验证成员端口状态
+    commands:
+    - display link-aggregation verbose
+    - display link-aggregation member-port
+    key_fields:
+    - 'Member Port: 成员端口'
+    - 'Selected: 选中状态'
+    - 'Aggregation ID: 聚合ID'
+    v2_2_note: 成员端口验证确认成员端口状态
+  - layer: 3
+    name: 统计验证
+    description: 验证链路聚合统计信息
+    commands:
+    - display link-aggregation verbose
+    key_fields:
+    - 'Total Frames: 总帧数'
+    - 'Total Bytes: 总字节数'
+    v2_2_note: 统计验证确认链路聚合统计信息
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送流量，验证链路聚合功能
+    traffic_test:
+      type: 链路聚合验证
+      description: 发送流量验证链路聚合负载分担功能
+      steps:
+      - step: 1
+        action: 从测试仪发送流量到聚合组
+        expected: 流量均匀分布到成员端口
+      - step: 2
+        action: 验证成员端口统计
+        expected: 各成员端口负载均衡
+    v2_2_note: 流量验证确认链路聚合负载分担功能正常
+  tester_requirements:
+    required: true
+    min_ports: 3
+    description: 链路聚合配置验证：需要测试仪发送流量来验证链路聚合负载分担功能。基于H3C官方文档：以太网链路聚合命令.md、以太网链路聚合配置.md
+    port_purpose: 验证链路聚合配置和流量负载分担
+    protocol_emulation: false
+mac_auth:
+  category: lan
+  module_name: MAC地址认证配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/LAN/03-MAC地址认证/MAC地址认证命令.md
+  - /home/h16540/project/press资料/LAN/03-MAC地址认证/MAC地址认证配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证MAC地址认证配置
+    commands:
+    - display mac-authentication
+    key_fields:
+    - 'MAC Authentication: MAC地址认证状态'
+    - 'Authentication Mode: 认证模式'
+    v2_2_note: 配置验证重点确认MAC地址认证配置正确
+  - layer: 2
+    name: 用户验证
+    description: 验证MAC地址认证用户信息
+    commands:
+    - display mac-authentication interface
+    key_fields:
+    - 'MAC Address: MAC地址'
+    - 'State: 用户状态'
+    - 'VLAN: VLAN ID'
+    v2_2_note: 用户验证确认MAC地址认证用户信息
+  - layer: 3
+    name: 统计验证
+    description: 验证MAC地址认证统计信息
+    commands:
+    - display mac-authentication statistics
+    key_fields:
+    - 'Total Users: 总用户数'
+    - 'Online Users: 在线用户数'
+    v2_2_note: 统计验证确认MAC地址认证统计信息
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送流量，验证MAC地址认证功能
+    traffic_test:
+      type: MAC地址认证验证
+      description: 发送流量验证MAC地址认证功能
+      steps:
+      - step: 1
+        action: 测试仪发送未认证MAC地址的流量
+        expected: 流量被丢弃
+      - step: 2
+        action: 测试仪发送已认证MAC地址的流量
+        expected: 流量正常转发
+    v2_2_note: 流量验证确认MAC地址认证功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: MAC地址认证配置验证：需要测试仪发送流量来验证MAC地址认证功能。基于H3C官方文档：MAC地址认证命令.md、MAC地址认证配置.md
+    port_purpose: 使用测试仪或真实客户端进行MAC地址认证
+    protocol_emulation: true
+mlag:
+  category: lan
+  module_name: M-LAG配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/LAN/03-M-LAG/M-LAG命令.md
+  - /home/h16540/project/press资料/LAN/03-M-LAG/M-LAG配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证M-LAG配置
+    commands:
+    - display m-lag
+    key_fields:
+    - 'M-LAG System ID: M-LAG系统ID'
+    - 'M-LAG Member: M-LAG成员设备'
+    - 'M-LAG Interface: M-LAG接口'
+    - 'Peer IP: 对端IP地址'
+    v2_2_note: 配置验证重点确认M-LAG配置正确
+  - layer: 2
+    name: 接口验证
+    description: 验证M-LAG接口状态
+    commands:
+    - display m-lag interface
+    key_fields:
+    - 'M-LAG Interface: M-LAG接口'
+    - 'M-LAG Status: M-LAG状态'
+    - 'Local Port: 本地端口'
+    - 'Peer Port: 对端端口'
+    v2_2_note: 接口验证确认M-LAG接口状态
+  - layer: 3
+    name: 一致性验证
+    description: 验证M-LAG一致性
+    commands:
+    - display m-lag consistency-check
+    key_fields:
+    - 'Consistency Check: 一致性检查状态'
+    - 'Inconsistent Items: 不一致项'
+    v2_2_note: 一致性验证确认M-LAG配置一致性
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送流量，验证M-LAG功能
+    traffic_test:
+      type: M-LAG验证
+      description: 发送流量验证M-LAG冗余和负载分担
+      steps:
+      - step: 1
+        action: 从测试仪发送流量到M-LAG组
+        expected: 流量正常转发
+      - step: 2
+        action: 模拟链路故障
+        expected: 流量快速切换到备用链路
+    v2_2_note: 流量验证确认M-LAG冗余和负载分担功能正常
+  tester_requirements:
+    required: true
+    min_ports: 3
+    description: M-LAG配置验证：需要测试仪发送流量来验证M-LAG冗余和负载分担功能。基于H3C官方文档：M-LAG命令.md、M-LAG配置.md
+    port_purpose: 使用DUT1和DUT2设备对仿建立M-LAG
+    protocol_emulation: true
+web_auth:
+  category: lan
+  module_name: Web认证配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/LAN/05-Web认证/Web认证命令.md
+  - /home/h16540/project/press资料/LAN/05-Web认证/Web认证配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证Web认证配置
+    commands:
+    - display web-auth
+    key_fields:
+    - 'Web Authentication: Web认证状态'
+    - 'Web Server: Web服务器地址'
+    v2_2_note: 配置验证重点确认Web认证配置正确
+  - layer: 2
+    name: 用户验证
+    description: 验证Web认证用户信息
+    commands:
+    - display web-auth user
+    key_fields:
+    - 'User Index: 用户索引'
+    - 'MAC Address: MAC地址'
+    - 'IP Address: IP地址'
+    - 'State: 用户状态'
+    v2_2_note: 用户验证确认Web认证用户信息
+  - layer: 3
+    name: 统计验证
+    description: 验证Web认证统计信息
+    commands:
+    - display web-auth statistics
+    key_fields:
+    - 'Total Users: 总用户数'
+    - 'Online Users: 在线用户数'
+    v2_2_note: 统计验证确认Web认证统计信息
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪模拟Web认证流程
+    traffic_test:
+      type: Web认证验证
+      description: 模拟Web认证流程，验证用户认证功能
+      steps:
+      - step: 1
+        action: 测试仪模拟Web认证请求
+        expected: Web认证请求发送成功
+      - step: 2
+        action: 验证用户状态
+        expected: display web-auth user显示用户Online状态
+    v2_2_note: 流量验证确认Web认证功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: Web认证配置验证：需要测试仪模拟Web认证流程来验证认证功能。基于H3C官方文档：Web认证命令.md、Web认证配置.md
+    port_purpose: 使用测试仪模拟或真实客户端进行Web认证
+    protocol_emulation: true
+port_security:
+  category: lan
+  module_name: 端口安全配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/LAN/07-端口安全/端口安全命令.md
+  - /home/h16540/project/press资料/LAN/07-端口安全/端口安全配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证端口安全配置
+    commands:
+    - display port-security
+    key_fields:
+    - 'Port Security: 端口安全状态'
+    - 'Maximum MAC addresses: 最大MAC地址数'
+    - 'Violation Mode: 违规处理模式'
+    v2_2_note: 配置验证重点确认端口安全配置正确
+  - layer: 2
+    name: 安全MAC验证
+    description: 验证安全MAC地址
+    commands:
+    - display port-security interface
+    key_fields:
+    - 'Security MAC Address: 安全MAC地址'
+    - 'VLAN: VLAN ID'
+    - 'Type: MAC地址类型'
+    v2_2_note: 安全MAC验证确认安全MAC地址配置
+  - layer: 3
+    name: 违规验证
+    description: 验证端口安全违规处理
+    commands:
+    - display port-security violation
+    key_fields:
+    - 'Violation Count: 违规次数'
+    - 'Last Violation Time: 最后违规时间'
+    v2_2_note: 违规验证确认端口安全违规处理
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪发送流量，验证端口安全功能
+    traffic_test:
+      type: 端口安全验证
+      description: 发送流量验证端口安全MAC地址限制功能
+      steps:
+      - step: 1
+        action: 从测试仪发送超过MAC地址限制的流量
+        expected: 超出限制的流量被丢弃
+      - step: 2
+        action: 验证违规统计
+        expected: display port-security violation显示违规记录
+    v2_2_note: 流量验证确认端口安全MAC地址限制功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 端口安全配置验证：需要测试仪发送流量来验证MAC地址限制功能。基于H3C官方文档：端口安全命令.md、端口安全配置.md
+    port_purpose: 验证端口安全配置和MAC地址学习限制
+    protocol_emulation: false
+dot1x_client:
+  category: lan
+  module_name: 802.1X Client配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/LAN/16-802.1X Client/802.1X Client命令.md
+  - /home/h16540/project/press资料/LAN/16-802.1X Client/802.1X Client配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证802.1X客户端配置
+    commands:
+    - display dot1x client
+    key_fields:
+    - '802.1X Client: 802.1X客户端状态'
+    - 'Supplicant Name: 客户端名称'
+    v2_2_note: 配置验证重点确认802.1X客户端配置正确
+  - layer: 2
+    name: 客户端状态验证
+    description: 验证802.1X客户端状态
+    commands:
+    - display dot1x client interface
+    key_fields:
+    - 'Interface: 接口名称'
+    - 'Port Status: 端口状态'
+    - 'Client Status: 客户端状态'
+    v2_2_note: 客户端状态验证确认802.1X客户端状态
+  - layer: 3
+    name: 统计验证
+    description: 验证802.1X客户端统计信息
+    commands:
+    - display dot1x client statistics
+    key_fields:
+    - 'Sent Packets: 发送EAPOL包数'
+    - 'Received Packets: 接收EAPOL包数'
+    - 'Success Count: 认证成功次数'
+    v2_2_note: 统计验证确认802.1X客户端统计信息
+  - layer: 4
+    name: 流量验证
+    description: 使用测试仪模拟802.1X认证流程
+    traffic_test:
+      type: 802.1X客户端验证
+      description: 模拟802.1X客户端认证流程
+      steps:
+      - step: 1
+        action: 测试仪模拟802.1X客户端发起认证
+        expected: 802.1X认证成功
+      - step: 2
+        action: 验证客户端状态
+        expected: display dot1x client显示认证成功状态
+    v2_2_note: 流量验证确认802.1X客户端认证功能正常
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 802.1X Client配置验证：需要测试仪模拟802.1X客户端认证流程。基于H3C官方文档：802.1X Client命令.md、802.1X
+      Client配置.md
+    port_purpose: 使用测试仪模拟802.1X客户端或使用真实客户端
+    protocol_emulation: true
+dot1x:
+  category: layer2_protocol
+  module_name: 802.1X配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证802.1X配置
+    commands:
+    - display dot1x
+    - display current-configuration | include dot1x
+    key_fields:
+    - '802.1X status: 802.1X全局状态（Enabled/Disabled）'
+    - 'Authenticator: 认证器名称'
+    - 'Authenticator port: 认证器端口'
+    v2_2_note: 配置验证重点确认802.1X全局状态和认证器配置
+  - layer: 2
+    name: 协议状态验证
+    description: 验证802.1X协议状态
+    commands:
+    - display dot1x connection
+    - display dot1x statistics
+    key_fields: 'Supplicant MAC: 客户端MAC地址 Authenticator MAC: 认证器MAC地址 Authentication
+      State: 认证状态 EAPOL Packets: EAPOL报文统计'
+    v2_2_note: 协议状态验证重点确认802.1X连接状态和认证状态
+  - layer: 3
+    name: 会话验证
+    description: 验证802.1X会话
+    commands:
+    - display dot1x mac-address mac-address
+    - display dot1x unicast-trigger quiet-mac
+    key_fields: 'MAC Address: MAC地址 Port: 端口 VLAN: VLAN Authentication State: 认证状态'
+    v2_2_note: 会话验证重点确认802.1X客户端MAC地址和认证状态
+  - layer: 4
+    name: 统计验证
+    description: 验证802.1X统计信息
+    commands:
+    - display dot1x statistics
+    key_fields: 'Received EAPOL packets: 接收的EAPOL报文数 Sent EAPOL packets: 发送的EAPOL报文数
+      EAPOL Start frames: EAPOL Start帧数 EAPOL Logoff frames: EAPOL Logoff帧数'
+    v2_2_note: 统计验证重点确认EAPOL报文统计信息
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送802.1X认证流量，验证802.1X功能
+    traffic_test:
+      type: 802.1X认证流量
+      description: 使用测试仪发送802.1X认证流量，验证802.1X功能
+      steps:
+      - step: 1
+        action: 从测试仪发送802.1X认证报文
+        expected: 发送EAPOL-Start报文
+      - step: 2
+        action: 验证认证成功
+        expected: display dot1x sessions显示认证成功
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 802.1X认证通过Supplicant验证，无需外部测试仪
+    protocol_emulation: false
+    description: 802.1X认证使用Supplicant客户端验证，或使用测试仪模拟Supplicant。无需外部测试仪设备对仿。
+  source_files:
+  - /home/h16540/project/press资料/LAN/02-802.1X/802.1X命令.md
+  - /home/h16540/project/press资料/LAN/02-802.1X/802.1X配置.md
+ethernet_interface:
+  category: interface
+  module_name: 以太网接口配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证以太网接口配置
+    commands:
+    - display interface [ interface-type interface-number ]
+    - display interface brief
+    key_fields:
+    - 'Interface: 接口名称'
+    - 'Physical Status: 物理状态'
+    - 'Protocol Status: 协议状态'
+    - 'Speed: 速率'
+    - 'Duplex: 双工模式'
+    v2_2_note: 配置验证重点确认接口基本参数和状态
+  - layer: 2
+    name: 状态验证
+    description: 验证接口状态
+    commands:
+    - display interface [ interface-type interface-number ]
+    - display interface interface brief
+    key_fields:
+    - 'Line State: 线路状态'
+    - 'Physical Status: 物理状态'
+    - 'IP Address: IP地址'
+    - 'MTU: MTU值'
+    v2_2_note: 状态验证重点确认接口UP状态和IP配置
+  - layer: 3
+    name: 统计验证
+    description: 验证接口统计信息
+    commands:
+    - display interface [ interface-type interface-number ]
+    - display link-info [ interface-type interface-number ]
+    key_fields:
+    - 'Input: 接收字节数'
+    - 'Output: 发送字节数'
+    - 'Input Error: 接收错误'
+    - 'Output Error: 发送错误'
+    v2_2_note: 统计验证重点确认接口流量统计和错误计数
+  - layer: 4
+    name: 配置一致性验证
+    description: 验证接口配置一致性
+    commands:
+    - display interface configuration [ interface-type interface-number ]
+    key_fields:
+    - 'Startup Config: 启动配置'
+    - 'Running Config: 运行配置'
+    - 'Saved Config: 保存配置'
+    v2_2_note: 配置一致性验证重点确认配置是否保存和生效
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送流量，验证以太网接口功能
+    traffic_test:
+      type: 以太网接口验证
+      description: 使用测试仪发送流量，验证以太网接口功能
+      steps:
+      - step: 1
+        action: 从测试仪发送流量到接口
+        expected: 发送1000帧
+      - step: 2
+        action: 验证接口状态和统计
+        expected: 接口状态up，统计正常
+  tester_requirements:
+    required: false
+    description: 接口状态通过display命令即可验证
+    port_purpose: 通过display命令验证接口配置和状态
+    protocol_emulation: false
+    min_ports: 0
+  source_files:
+  - /home/h16540/project/press资料/SUPPORT/03-以太网接口/以太网接口命令.md
+  - /home/h16540/project/press资料/SUPPORT/03-以太网接口/以太网接口配置.md
+arp:
+  category: reliability_other
+  module_name: ARP配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/WAN/01-ARP/ARP命令.md
+  - /home/h16540/project/press资料/WAN/01-ARP/ARP配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证ARP配置参数
+    commands:
+    - display arp timer aging
+    - display arp entry-limit
+    key_fields:
+    - Current ARP aging time: 动态ARP表项的老化时间（单位：秒）
+    - System ARP entry limit: 系统ARP表项学习数目上限
+    - Global: 全局ARP表项学习数目上限
+    v2_2_note: 配置验证重点确认ARP老化时间和学习数目限制
+  - layer: 2
+    name: 表项验证
+    description: 验证ARP表项学习和状态
+    commands:
+    - display arp [ all | dynamic | static ] [ vlan vlan-id | interface interface-type
+      interface-number ] [ count | verbose ]
+    - display arp ip-address [ slot slot-number [ cpu cpu-number ] ] [ verbose ]
+    key_fields:
+    - IP address: IP地址
+    - MAC address: MAC地址
+    - VLAN/VSI name: 所属VLAN或VSI
+    - Interface: 出接口
+    - Type: 表项类型（S-Static, D-Dynamic, O-Openflow, R-Rule, I-Invalid）
+    - Aging: 老化时间（秒），Static表项显示为--
+    - SVLAN/CVLAN: 服务VLAN/客户VLAN
+    - VPN instance: VPN实例名称
+    - VXLAN ID: VXLAN ID
+    - VSI name: VSI名称
+    v2_2_note: 表项验证重点确认IP-MAC映射关系、接口、类型等关键字段
+  - layer: 3
+    name: 统计验证
+    description: 验证ARP表项使用率和统计信息
+    commands:
+    - display arp usage
+    - display arp all count
+    key_fields:
+    - ARP table upper limit: ARP表项最大数目
+    - Time: 时间点（Current, 1 min ago, ...）
+    - ARP entry count: 当前表项数
+    - Usage: 使用率百分比
+    - Total number of entries: ARP表项总数
+    v2_2_note: 统计验证重点确认ARP表项使用率，避免达到上限
+  - layer: 4
+    name: 安全性验证
+    description: 验证ARP安全功能（IP冲突检测、端口迁移检测）
+    commands:
+    - display arp user-ip-conflict record
+    - display arp user-move record
+    - display arp log
+    key_fields:
+    - Conflict IP address: 冲突的IP地址
+    - Conflict MAC address: 冲突的MAC地址
+    - Original port: 原始端口
+    - Current port: 当前端口
+    - Last time: 最近迁移时间
+    - Times: 迁移次数
+    - Operate: 操作类型（ADD/MOD/DEL）
+    - Reason: 日志来源（PKTLEARN/STATICMSG/ADDBYMSG等）
+    v2_2_note: 安全性验证重点确认ARP攻击防御功能（IP冲突检测、端口迁移检测）
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送ARP报文，验证ARP功能
+    traffic_test:
+      type: ARP流量
+      description: 使用测试仪发送ARP报文，验证ARP学习和地址解析功能
+      steps:
+      - step: 1
+        action: 从测试仪发送ARP请求报文
+        expected: 发送10个ARP请求报文
+      - step: 2
+        action: 验证ARP表项学习
+        expected: display arp显示学习到的ARP表项，IP-MAC映射正确
+      - step: 3
+        action: 从测试仪发送ICMP报文验证连通性
+        expected: ICMP报文成功转发（证明ARP解析成功）
+    expected: 测试仪发送ARP请求后，设备正确学习ARP表项，ICMP报文能够成功转发
+  tester_requirements:
+    required: null
+    min_ports: 1
+    port_description: ARP验证需要发送ARP报文验证地址解析功能
+    protocol_emulation: false
+    description: ARP配置验证使用测试仪发送ARP报文，验证地址解析功能。基于H3C官方文档：ARP命令.md、ARP配置.md
+    port_purpose: 通过display命令验证ARP表项，或使用测试仪触发ARP学习
+adjacencytable:
+  category: forwarding_plane
+  module_name: 邻接表配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display adjacent-table
+    - display adjacent-table log
+    - display ipv6 adjacent-table
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''FIB验证''}'
+    commands:
+    - display ipv6 adjacent-table log
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''快速转发表验证''}'
+    commands:
+    - display adjacent-table
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display adjacent-table
+    traffic_test:
+      type: 邻接表验证
+      description: 使用测试仪发送流量，验证邻接表建立和转发
+      steps:
+      - step: 1
+        action: 从测试仪发送流量触发邻接表建立
+        expected: 发送1000帧
+      - step: 2
+        action: 验证邻接表已建立
+        expected: display adjacency table显示邻接表已建立
+    description: 使用测试仪发送流量，验证邻接表建立和转发
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送L3流量验证转发功能
+    protocol_emulation: false
+    description: 使用测试仪Port1发送L3流量，Port2接收验证，验证设备的IP转发功能和快速转发表下发。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/WAN/11-邻接表/邻接表命令.md
+  - /home/h16540/project/press资料/WAN/11-邻接表/邻接表配置.md
+fastforwarding:
+  category: forwarding_plane
+  module_name: 快速转发配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display ip fast-forwarding aging-time
+    - display ip fast-forwarding cache
+    - display ip fast-forwarding fragcache
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''FIB验证''}'
+    commands:
+    - display ip fast-forwarding aging-time
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''快速转发表验证''}'
+    commands:
+    - display ip fast-forwarding aging-time
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display ip fast-forwarding aging-time
+    traffic_test:
+      type: 快速转发验证
+      description: 使用测试仪发送流量，验证快速转发功能
+      steps:
+      - step: 1
+        action: 从测试仪发送流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证快速转发表项
+        expected: display fast-forwarding显示表项已建立
+    description: 使用测试仪发送流量，验证快速转发功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送L3流量验证转发功能
+    protocol_emulation: false
+    description: 使用测试仪Port1发送L3流量，Port2接收验证，验证设备的IP转发功能和快速转发表下发。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/WAN/09-快速转发/快速转发命令.md
+  - /home/h16540/project/press资料/WAN/09-快速转发/快速转发配置.md
+ipforwardingbasic:
+  category: forwarding_plane
+  module_name: IP转发基础配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display fib
+    - display xxxxhpf trace filter ipv6 acl
+    - display system internal hpf
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''FIB验证''}'
+    commands:
+    - display hpf memory heap
+    - display hpf memory heap tag
+    - display hpf memory pool
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''快速转发表验证''}'
+    commands:
+    - display fib usage
+    - display hpf trace
+    - display hpf trace filter
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display fib prefix diff
+    - display fib vn diff
+    traffic_test:
+      type: IP转发验证
+      description: 使用测试仪发送流量，验证IP转发功能
+      steps:
+      - step: 1
+        action: 从测试仪发送IP流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证IP转发
+        expected: 流量正常转发
+    description: 使用测试仪发送流量，验证IP转发功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送L3流量验证转发功能
+    protocol_emulation: false
+    description: 使用测试仪Port1发送L3流量，Port2接收验证，验证设备的IP转发功能和快速转发表下发。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/WAN/08-IP转发基础/IP转发基础命令.md
+  - /home/h16540/project/press资料/WAN/08-IP转发基础/IP转发基础配置.md
+flexeinterface:
+  category: interface
+  module_name: FlexE接口配置
+  tester_required: false
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证FlexE接口配置
+    commands:
+    - display flexe interface [ interface-type interface-number ]
+    key_fields:
+    - 'FlexE Status: FlexE状态'
+    - 'Client Count: 客户端数量'
+    - 'Bandwidth: 带宽'
+    v2_2_note: 配置验证重点确认FlexE接口配置和带宽设置
+  - layer: 2
+    name: 接口状态验证
+    description: 验证FlexE接口状态
+    commands:
+    - display flexe interface [ interface-type interface-number ]
+    - display flexe interface statistics
+    key_fields:
+    - 'Link Status: 链路状态'
+    - 'Client Status: 客户端状态'
+    - 'BER: 误码率'
+    v2_2_note: 接口状态验证重点确认FlexE链路状态和客户端连接状态
+  - layer: 3
+    name: 统计验证
+    description: 验证FlexE接口统计
+    commands:
+    - display flexe statistics
+    - display flexe interface statistics
+    key_fields: 'Input packets: 输入包数 Output packets: 输出包数 Input bytes: 输入字节数 Output
+      bytes: 输出字节数 Input errors: 输入错误数 Output errors: 输出错误数'
+    v2_2_note: 统计验证重点确认FlexE接口统计信息
+  - layer: 4
+    name: 客户端验证
+    description: 验证FlexE客户端
+    commands:
+    - display flexe client
+    - display flexe client statistics
+    key_fields: 'Client ID: 客户端ID Client name: 客户端名称 Interface: 关联的FlexE接口 Bandwidth:
+      分配的带宽'
+    v2_2_note: 客户端验证重点确认FlexE客户端配置和统计
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送FlexE接口流量，验证FlexE接口功能
+    traffic_test:
+      type: FlexE接口验证
+      description: 使用测试仪发送FlexE接口流量，验证FlexE接口功能
+      steps:
+      - step: 1
+        action: 从测试仪发送FlexE接口流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证FlexE接口状态
+        expected: FlexE接口正常工作
+  source_files:
+  - /home/h16540/project/press资料/SUPPORT/10-FlexE接口/FlexE接口命令.md
+  - /home/h16540/project/press资料/SUPPORT/10-FlexE接口/FlexE接口配置.md
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 通过display命令验证配置即可
+    protocol_emulation: false
+    description: 接口配置通过display interface等命令验证配置参数和接口状态，无需外部设备。基于H3C官方文档。
+interfacebatchcommand:
+  category: LAN
+  module_name: 接口批量配置
+  tester_required: false
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证接口批量配置
+    commands:
+    - display interface range
+  - layer: 2
+    name: 接口列表验证
+    description: 验证接口列表配置
+    commands:
+    - display interface range name
+  - layer: 3
+    name: 接口状态验证
+    description: 验证成员接口状态
+    commands:
+    - display interface brief
+  - layer: 4
+    name: 配置一致性验证
+    description: 验证批量配置一致性
+    commands:
+    - display interface range
+    - display this
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送流量，验证接口功能
+    traffic_test:
+      type: 接口功能验证
+      description: 使用测试仪发送流量，验证接口功能
+      steps:
+      - step: 1
+        action: 从测试仪发送流量到接口
+        expected: 发送1000帧
+      - step: 2
+        action: 验证接口状态
+        expected: 接口状态up，流量正常转发
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  verification_commands:
+  - display interface range [ name name ] - 显示通过interface range name命令批量创建的接口的信息
+  - display interface brief [ interface-type ] [ interface-number ] - 显示接口的简要信息
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 通过display命令验证配置即可
+    protocol_emulation: false
+    description: 接口批量配置通过display interface等命令验证配置参数和接口状态，无需外部设备。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/SUPPORT/02-接口批量配置/接口批量配置命令.md
+  - /home/h16540/project/press资料/SUPPORT/02-接口批量配置/接口批量配置.md
+ssl_vpn:
+  category: management_protocol
+  module_name: SSL VPN配置
+  tester_required: false
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display interface
+    - display sslvpn context
+    - display sslvpn gateway
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''连接状态验证''}'
+    commands:
+    - display sslvpn ip address-pool
+    - display sslvpn ipv6 address-pool
+    - display sslvpn snat-pool
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 管理协议通过配置验证即可，无需外部设备
+    protocol_emulation: false
+    description: 管理协议（SSL VPN/NETCONF/gRPC等），DUT作为服务端或客户端，验证连接状态、配置下发等功能，无需测试仪。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/SEC/18-SSL VPN/SSL VPN命令.md
+  - /home/h16540/project/press资料/SEC/18-SSL VPN/SSL VPN配置.md
+grpc:
+  category: SUPPORT
+  module_name: gRPC配置
+  tester_required: false
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证gRPC服务配置
+    commands:
+    - display grpc
+  - layer: 2
+    name: 服务状态验证
+    description: 验证gRPC服务状态
+    commands:
+    - display grpc verbose
+  - layer: 3
+    name: 传感器验证
+    description: 验证传感器配置
+    commands:
+    - display telemetry sensor-path
+  - layer: 4
+    name: 连接验证
+    description: 验证gRPC连接状态
+    commands:
+    - display grpc verbose
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送gRPC请求，验证gRPC功能
+    traffic_test:
+      type: gRPC服务验证
+      description: 使用测试仪发送gRPC请求，验证gRPC功能
+      steps:
+      - step: 1
+        action: 从测试仪发送gRPC请求
+        expected: 发送gRPC请求报文
+      - step: 2
+        action: 验证gRPC服务
+        expected: display grpc server显示服务正常
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  verification_commands:
+  - display grpc [ verbose ] - 显示gRPC的相关信息
+  - display telemetry sensor-path  - 显示有最小采样周期的采样路径信息
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 管理协议通过配置验证即可，无需外部设备
+    protocol_emulation: false
+    description: gRPC等管理协议，DUT作为gRPC服务器或客户端，验证连接状态、配置下发等功能，无需测试仪。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/SUPPORT/01-gRPC/gRPC命令.md
+  - /home/h16540/project/press资料/SUPPORT/01-gRPC/gRPC配置.md
+netconf:
+  category: management_protocol
+  module_name: NETCONF配置
+  tester_required: false
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证NETCONF配置
+    commands:
+    - display netconf
+    - display netconf agent
+    - display current-configuration | include netconf
+    key_fields:
+    - 'NETCONF status: NETCONF状态'
+    - 'Agent Count: Agent数量'
+    - 'Session Count: 会话数量'
+    v2_2_note: 配置验证重点确认NETCONF服务和Agent配置
+  - layer: 2
+    name: 会话验证
+    description: 验证NETCONF会话
+    commands:
+    - display netconf session
+    - display netconf agent
+    key_fields:
+    - 'Session ID: 会话ID'
+    - 'Source IP: 源IP地址'
+    - 'Authentication: 认证状态'
+    v2_2_note: 会话验证重点确认NETCONF会话连接状态
+  - layer: 3
+    name: 能力集验证
+    description: 验证NETCONF能力集
+    commands:
+    - display netconf agent
+    - display netconf capability
+    key_fields:
+    - 'Capability: 支持的能力集'
+    - 'YANG Module: YANG模块列表'
+    v2_2_note: 能力集验证重点确认NETCONF支持的YANG模块和能力
+  - layer: 4
+    name: 代理验证
+    description: 验证NETCONF代理
+    commands:
+    - display netconf agent
+    - display netconf status
+    key_fields: 'NETCONF agent status: NETCONF代理状态 SSH port: SSH端口 Service status:
+      服务状态'
+    v2_2_note: 代理验证重点确认NETCONF代理状态和服务配置
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送NETCONF请求，验证NETCONF功能
+    traffic_test:
+      type: NETCONF服务验证
+      description: 使用测试仪发送NETCONF请求，验证NETCONF功能
+      steps:
+      - step: 1
+        action: 从测试仪发送NETCONF请求
+        expected: 发送NETCONF请求报文
+      - step: 2
+        action: 验证NETCONF服务
+        expected: display netconf status显示服务正常
+  source_files:
+  - /home/h16540/project/press资料/SUPPORT/04-NETCONF/NETCONF命令.md
+  - /home/h16540/project/press资料/SUPPORT/04-NETCONF/NETCONF配置.md
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 管理协议通过配置验证即可，无需外部设备
+    protocol_emulation: false
+    description: 管理协议（SSL VPN/NETCONF/gRPC等），DUT作为服务端或客户端，验证连接状态、配置下发等功能，无需测试仪。基于H3C官方文档。
+evpnoverview:
+  category: reliability_other
+  module_name: EVPN概述配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证EVPN配置
+    commands:
+    - display evpn instance
+    - display bgp l2vpn evpn
+    key_fields:
+    - 'EVPN Instance: EVPN实例信息'
+    - 'Route Distinguisher: 路由标识符'
+    - 'VPN Target: VPN Target属性'
+    - 'BGP EVPN peers: BGP EVPN对等体信息'
+    v2_2_note: 配置验证重点确认EVPN实例配置和BGP EVPN邻居状态
+  - layer: 2
+    name: 状态验证
+    description: 验证EVPN路由状态
+    commands:
+    - display bgp l2vpn evpn
+    - display evpn routing-table
+    - display evpn route mac
+    - display evpn route arp
+    key_fields: 'EVPN VPNv4/Vpnv6 routes: EVPN路由数量 MAC/IP Advertisement Route: MAC/IP发布路由
+      Inclusive Multicast Route: 包含性组播路由 Ethernet Segment Route: 以太网段路由'
+    v2_2_note: 状态验证重点确认EVPN路由类型和路由学习状态
+  - layer: 3
+    name: 流量验证
+    description: 验证EVPN流量转发
+    commands:
+    - display evpn auto-discovery
+    - display evpn es
+    key_fields: 'Ethernet Segment: 以太网段信息 VXLAN Tunnel: VXLAN隧道信息 DF Election: 指定转发器选举状态'
+    v2_2_note: 流量验证重点确认EVPN隧道状态和ES多归属状态
+    traffic_test:
+      type: EVPN流量验证
+      description: 使用测试仪发送流量，验证EVPN转发功能
+      steps:
+      - step: 1
+        action: 从测试仪发送二层数据帧
+        expected: 发送1000帧
+      - step: 2
+        action: 验证EVPN VXLAN/MPLS转发
+        expected: 流量通过VXLAN隧道或MPLS LSP正常转发
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/01-EVPN概述/EVPN概述.md
+  - /home/h16540/project/press资料/ROUTE/01-EVPN概述/EVPN命令.md
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送二层数据帧验证EVPN VXLAN/MPLS转发
+    protocol_emulation: false
+    description: EVPN概述使用测试仪发送二层数据帧，验证VXLAN隧道或MPLS LSP的转发功能。基于H3C官方文档：EVPN概述.md、EVPN命令.md
+组播vxlan:
+  category: reliability_other
+  module_name: 组播VXLAN配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display interface tunnel 1
+    - display interface vsi-interface brief
+    - display pim vpn-instance vpna routing-table
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''状态验证''}'
+    commands:
+    - display igmp-snooping group
+    - display igmp-snooping router-port
+    - display multicast-vpn vxlan
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''流量验证''}'
+    commands:
+    - display pim routing-table
+    - display ipv6 pim vpn-instance vpna routing-table
+    - display interface tunnel
+    traffic_test: &id001
+      type: 组播VXLAN流量
+      description: 使用测试仪发送组播流量，验证组播VXLAN功能
+      steps:
+      - step: 1
+        action: 从测试仪发送组播流量
+        expected: 发送组播报文
+      - step: 2
+        action: 验证组播VXLAN转发
+        expected: 组播流量正确转发到接收者
+    description: 使用测试仪发送组播流量，验证组播VXLAN功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送组播/攻击流量验证功能
+    protocol_emulation: false
+    description: 使用测试仪发送组播流量或攻击报文，验证组播转发和攻击防御功能。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/07-组播VXLAN/组播VXLAN命令.md
+  - /home/h16540/project/press资料/ROUTE/07-组播VXLAN/组播VXLAN配置.md
+arpattackdefense:
+  category: reliability_other
+  module_name: ARP攻击防御配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display arp source-suppression
+    - display arp source-suppression cache
+    - display arp source-mac
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''状态验证''}'
+    commands:
+    - display arp source-mac statistics
+    - display arp valid-check statistics
+    - display arp all
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''流量验证''}'
+    commands:
+    - display arp
+    - display arp detection
+    - display arp detection statistics packet-drop
+    traffic_test:
+      type: ARP攻击防御验证
+      description: 使用测试仪发送ARP攻击报文，验证ARP防御功能
+      steps:
+      - step: 1
+        action: 从测试仪发送ARP攻击报文
+        expected: 发送ARP攻击报文
+      - step: 2
+        action: 验证ARP防御生效
+        expected: display arp anti-attack显示攻击被防御
+    description: 使用测试仪发送ARP攻击报文，验证ARP防御功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送组播/攻击流量验证功能
+    protocol_emulation: false
+    description: 使用测试仪发送组播流量或攻击报文，验证组播转发和攻击防御功能。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/WAN/18-ARP攻击防御/ARP攻击防御命令.md
+  - /home/h16540/project/press资料/WAN/18-ARP攻击防御/ARP攻击防御配置.md
+bgpadvanced:
+  category: route_protocol
+  module_name: BGP高级配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/08-BGP高级配置/BGP高级命令.md
+  - /home/h16540/project/press资料/ROUTE/08-BGP高级配置/BGP高级配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证BGP高级配置和对等体状态
+    commands:
+    - display bgp peer [ipv4|ipv6] [vpn-instance vpn-instance-name] [verbose]
+    - display bgp summary [ipv4|ipv6] [vpn-instance vpn-instance-name]
+    key_fields:
+    - 'BGP local router ID: 本地路由器ID'
+    - 'Local AS number: 本地AS号'
+    - 'State: BGP会话状态（期望：Established）'
+    - 'Up time: 会话建立时间'
+    - 'Prefix count: 前缀数量'
+    - 'BGP current state: BGP当前状态'
+    v2_2_note: 配置验证重点确认BGP对等体状态为Established
+  - layer: 2
+    name: 协议状态验证
+    description: 验证BGP高级功能状态
+    commands:
+    - display bgp non-stop-routing status
+    - display bgp monitor-group [group-name]
+    - display bgp peer received prefix-list [ipv4-address]
+    key_fields:
+    - 'Status: 非停止路由状态（Enabled/Disabled）'
+    - 'Graceful restart timer: 优雅重启定时器'
+    - 'Group name: 监控组名称'
+    - 'Peer count: 监控的对等体数量'
+    v2_2_note: 协议状态验证确认BGP高级功能正常运行
+  - layer: 3
+    name: 路由验证
+    description: 验证BGP路由表和标签分配
+    commands:
+    - display bgp routing-table [ipv4|ipv6] [unicast] [vpn-instance vpn-instance-name]
+    - display bgp routing-table ipv4 unicast inlabel
+    - display bgp routing-table ipv6 unicast inlabel
+    key_fields:
+    - 'Network: 目的网络地址'
+    - 'Mask/Prefix length: 掩码/前缀长度'
+    - 'NextHop: 下一跳地址'
+    - 'LocPrf: 本地优先级'
+    - 'Pref: 路由优先级'
+    - 'Label: 入标签'
+    v2_2_note: 路由验证确认BGP路由正确接收和标签分配
+  - layer: 4
+    name: FIB验证
+    description: 验证BGP路由已下发到FIB表用于转发
+    commands:
+    - display fib [ip-address] [verbose]
+    - display ipv6 fib [ipv6-address] [verbose]
+    - display fib | include bgp
+    - display ipv6 fib | include bgp
+    key_fields:
+    - 'Destination: 目的地址'
+    - 'Mask/Prefix length: 掩码/前缀长度'
+    - 'NextHop: 下一跳地址'
+    - 'Flag: 路由标志（Active/Inactive）'
+    - 'OutInterface: 出接口'
+    v2_2_note: FIB验证确认BGP路由成功下发到FIB表
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送L3流量，验证BGP高级配置的路由转发
+    traffic_test:
+      type: L3业务流
+      steps:
+      - step: 1
+        action: 从测试仪Port1发送L3流量到BGP路由的目的网络
+        expected: 发送1000帧
+      - step: 2
+        action: 在测试仪Port2验证流量接收
+        expected: 接收≥1000帧，丢包率<1%
+    expected: Port1发送1000帧，Port2接收1000帧，丢包率<1%
+  tester_requirements:
+    required: true
+    min_ports: 2
+    recommended_ports: 2
+    port_types:
+    - L23流量接口
+    port_description: BGP高级配置验证需要双向L3流量测试：1个端口发包到DUT，1个端口从DUT收包验证路由转发
+    protocol_emulation:
+      bgp:
+        required: false
+        note: BGP高级配置使用H3C设备对仿BGP协议，测试仪只用于L23流量验证
+        traffic_only: true
+    description: BGP高级配置验证使用H3C设备对仿BGP协议，测试仪只用于L23流量验证路由转发。基于H3C官方文档：BGP高级命令.md、BGP高级配置.md
+    port_purpose: 使用DUT1和DUT2设备对仿建立BGP高级功能邻居
+routingpolicy:
+  category: route_protocol
+  module_name: 路由策略配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display ip community-list
+    - display ip extcommunity-list
+    - display ip rd-list
+    - display route-policy
+    - display route-policy statistics POLICY1
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''协议状态验证''}'
+    commands:
+    - display route tag-list
+    - display route-policy
+    - display ip as-path
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''路由验证''}'
+    commands:
+    - display ip prefix-list
+    - display ipv6 prefix-list
+    - display ospf routing
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''FIB验证''}'
+    commands:
+    - display ip prefix-list
+    - display ipv6 prefix-list
+    - display ospf routing
+  - layer: 5
+    name: '{''layer'': 5, ''name'': ''流量验证''}'
+    commands:
+    - display ripng 1 route
+    traffic_test:
+      type: 路由策略验证
+      description: 使用测试仪发送流量，验证路由策略应用
+      steps:
+      - step: 1
+        action: 从测试仪发送匹配策略的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证路由策略应用
+        expected: 流量按照路由策略转发
+    description: 使用测试仪发送流量，验证路由策略应用
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 使用DUT1和DUT2设备对仿建立协议邻居
+    protocol_emulation: true
+    description: 路由策略/IP路由使用H3C设备对仿（DUT1/DUT2建立邻居），测试仪仅用于L3流量验证路由转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/14-路由策略/路由策略命令.md
+  - /home/h16540/project/press资料/ROUTE/14-路由策略/路由策略配置.md
+iproutingbasic:
+  category: route_protocol
+  module_name: IP路由基础配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display ip load-sharing mode
+    - display ip load-sharing mode per-packet interface
+    - display ip load-sharing path
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''协议状态验证''}'
+    commands:
+    - display ipv6 load-sharing mode
+    - display ip routing-table
+    - display ip routing-table record
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''路由验证''}'
+    commands:
+    - display max-ecmp-num
+    - display ecmp mode
+    - display rib ecmp-group
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''FIB验证''}'
+    commands:
+    - display max-ecmp-num
+    - display ecmp mode
+    - display rib ecmp-group
+    - display fib | include "10.1.1.0"
+  - layer: 5
+    name: '{''layer'': 5, ''name'': ''流量验证''}'
+    commands:
+    - display rib attribute
+    - display rib graceful-restart
+    - display rib nib
+    traffic_test:
+      type: IP路由流量
+      description: 使用测试仪发送流量，验证IP路由功能
+      steps:
+      - step: 1
+        action: 从测试仪发送IP流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证路由学习和转发
+        expected: 路由已学习，流量正常转发
+    description: 使用测试仪发送流量，验证IP路由功能
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 使用DUT1和DUT2设备对仿建立协议邻居
+    protocol_emulation: true
+    description: 路由策略/IP路由使用H3C设备对仿（DUT1/DUT2建立邻居），测试仪仅用于L3流量验证路由转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/01-IP路由基础/IP路由基础命令.md
+  - /home/h16540/project/press资料/ROUTE/01-IP路由基础/IP路由基础配置.md
+sessionmanagement:
+  category: security_policy
+  module_name: 会话管理配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display session top-statistics
+    - display session alg-app-change
+    - display session aging-time application
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''策略命中验证''}'
+    commands:
+    - display session aging-time state
+    - display session fast-drop statistics
+    - display session fast-drop table ipv4
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''流量验证（推荐）''}'
+    commands:
+    - display session fast-drop table ipv6
+    - display session fast-drop top-statistics
+    - display session ip-top-count policy
+    traffic_test:
+      type: 会话管理验证
+      description: 使用测试仪发送流量，验证会话管理功能
+      steps:
+      - step: 1
+        action: 从测试仪发送流量触发会话
+        expected: 发送1000帧
+      - step: 2
+        action: 验证会话已建立
+        expected: display session table显示会话已建立
+    description: 使用测试仪发送流量，验证会话管理功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送流量触发安全会话并验证
+    protocol_emulation: false
+    description: 使用测试仪发送TCP/UDP流量触发会话创建，验证安全策略/会话表/Flowspec规则匹配和会话表生成。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/SEC/22-会话管理/会话管理命令.md
+  - /home/h16540/project/press资料/SEC/22-会话管理/会话管理配置.md
+apr:
+  category: security_policy
+  module_name: APR配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display app-group
+    - display application
+    - display application statistics
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''策略命中验证''}'
+    commands:
+    - display application statistics top
+    - display apr protocol
+    - display apr signature library
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''流量验证（推荐）''}'
+    commands:
+    - display port-mapping pre-defined
+    - display port-mapping user-defined
+    - display nbar table
+    traffic_test:
+      type: APR策略验证
+      description: 使用测试仪发送流量，验证APR策略功能
+      steps:
+      - step: 1
+        action: 从测试仪发送流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证APR策略应用
+        expected: display apr policy显示策略已应用
+    description: 使用测试仪发送流量，验证APR策略功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送流量触发安全会话并验证
+    protocol_emulation: false
+    description: 使用测试仪发送TCP/UDP流量触发会话创建，验证安全策略/会话表/Flowspec规则匹配和会话表生成。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/SEC/20-APR/APR命令.md
+  - /home/h16540/project/press资料/SEC/20-APR/APR配置.md
+securityzone:
+  category: security_policy
+  module_name: 安全域配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display security-zone
+    - display zone-pair security
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''策略命中验证''}'
+    commands:
+    - display security-zone
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''流量验证（推荐）''}'
+    commands:
+    - display security-zone
+    traffic_test:
+      type: 安全域验证
+      description: 使用测试仪发送跨域流量，验证安全域功能
+      steps:
+      - step: 1
+        action: 从测试仪发送跨域流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证安全域间策略
+        expected: display security policy显示策略已应用
+    description: 使用测试仪发送跨域流量，验证安全域功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送流量触发安全会话并验证
+    protocol_emulation: false
+    description: 使用测试仪发送TCP/UDP流量触发会话创建，验证安全策略/会话表/Flowspec规则匹配和会话表生成。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/SEC/01-安全域/安全域命令.md
+  - /home/h16540/project/press资料/SEC/01-安全域/安全域配置.md
+cluster_rbm:
+  category: security_policy
+  module_name: 集群（RBM）配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display cluster status
+    - display cluster sync-check
+    - display cluster channel status
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''策略命中验证''}'
+    commands:
+    - display cluster node status
+    - display cluster traffic-group
+    - display cluster negotiation statistics
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''流量验证（推荐）''}'
+    commands:
+    - display cluster status
+    traffic_test:
+      type: 集群功能验证
+      description: 使用测试仪发送流量，验证集群功能
+      steps:
+      - step: 1
+        action: 从测试仪发送流量到集群
+        expected: 发送1000帧
+      - step: 2
+        action: 验证集群状态
+        expected: display cluster status显示集群正常
+    description: 使用测试仪发送流量，验证集群功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送流量触发安全会话并验证
+    protocol_emulation: false
+    description: 使用测试仪发送TCP/UDP流量触发会话创建，验证安全策略/会话表/Flowspec规则匹配和会话表生成。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/SEC/21-集群（RBM）/集群（RBM）命令.md
+  - /home/h16540/project/press资料/SEC/21-集群（RBM）/集群（RBM）配置.md
+securitypolicy:
+  category: security_policy
+  module_name: 安全策略配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display security-policy
+    - display security-policy ip query
+    - display security-policy ipv6 query
+    - display security-policy rule
+    - display security-policy rule [rule-id]
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''策略命中验证''}'
+    commands:
+    - display security-policy statistics
+    - display security-policy switch-result
+    - display ospf peer verbose
+    - display security-policy statistics global
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''流量验证（推荐）''}'
+    commands:
+    - display ospf routing
+    traffic_test:
+      type: 安全策略验证
+      description: 使用测试仪发送流量，验证安全策略功能
+      steps:
+      - step: 1
+        action: 从测试仪发送匹配策略的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证安全策略应用
+        expected: display security policy显示策略已应用
+    description: 使用测试仪发送流量，验证安全策略功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送流量触发安全会话并验证
+    protocol_emulation: false
+    description: 使用测试仪发送TCP/UDP流量触发会话创建，验证安全策略/会话表/Flowspec规则匹配和会话表生成。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/SEC/26-安全策略/安全策略命令.md
+  - /home/h16540/project/press资料/SEC/26-安全策略/安全策略配置.md
+flowspec:
+  category: security_policy
+  module_name: Flowspec配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display flow-route
+    - display bgp
+    - display bgp peer ipv4 flowspec
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''策略命中验证''}'
+    commands:
+    - display bgp routing-table ipv4 flowspec
+    - display flow-route ipv4 all
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''流量验证（推荐）''}'
+    commands:
+    - display flow-route
+    traffic_test:
+      type: Flowspec验证
+      description: 使用测试仪发送流量，验证Flowspec功能
+      steps:
+      - step: 1
+        action: 从测试仪发送匹配Flowspec的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证Flowspec路由应用
+        expected: display flowspec route显示路由已应用
+    description: 使用测试仪发送流量，验证Flowspec功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送流量触发安全会话并验证
+    protocol_emulation: false
+    description: 使用测试仪发送TCP/UDP流量触发会话创建，验证安全策略/会话表/Flowspec规则匹配和会话表生成。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/WAN/09-Flowspec/Flowspec配置.md
+  - /home/h16540/project/press资料/WAN/09-Flowspec/Flowspec命令.md
+srv6_oam:
+  category: tunnel_protocol
+  module_name: SRv6 OAM配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证SRv6 OAM配置
+    commands:
+    - display segment-routing ipv6 local-sid
+    - display segment-routing ipv6 locator
+    key_fields:
+    - 'Locator: SRv6定位符信息'
+    - 'Local SID: 本地SID列表'
+    - 'Function: SID功能类型'
+    - 'Mode: SID模式'
+    v2_2_note: 配置验证重点确认SRv6 Locator和本地SID配置
+  - layer: 2
+    name: 隧道状态验证
+    description: 验证SRv6隧道状态
+    commands:
+    - display segment-routing ipv6 te policy
+    - display segment-routing ipv6 te policy bsid
+    - display isis route
+    - display ip routing-table
+    key_fields: 'SRv6 TE Policy: SRv6 TE策略信息 Endpoint: SRv6 TE策略端点 Color: SRv6 TE策略颜色属性
+      SID List: SID列表信息 Protocol: 路由协议类型'
+    v2_2_note: 隧道状态验证重点确认SRv6 TE策略建立和路由发布状态
+  - layer: 3
+    name: FIB验证
+    description: 验证SRv6 FIB表项
+    commands:
+    - display fib ipv6
+    - display ipv6 routing-table
+    - display segment-routing ipv6 forwarding
+    key_fields: 'SRv6 FIB Entry: SRv6 FIB表项 Next Hop: 下一跳信息 Outgoing Interface: 出接口
+      SID: SID信息'
+    v2_2_note: FIB验证重点确认SRv6转发平面表项下发
+  - layer: 4
+    name: 流量验证
+    description: 验证SRv6 OAM功能
+    commands:
+    - ping ipv6-sid
+    - tracert ipv6-sid
+    key_fields: 'Ping Result: Ping测试结果 Packet Loss: 丢包率 RTT: 往返时延 Traceroute Hops:
+      路由跳数'
+    v2_2_note: 流量验证重点确认SRv6 OAM连通性和路径追踪功能
+    traffic_test:
+      type: SRv6 OAM流量
+      description: 使用测试仪发送OAM报文，验证SRv6 OAM功能
+      steps:
+      - step: 1
+        action: 从测试仪发送SRv6 OAM报文
+        expected: 发送OAM请求报文
+      - step: 2
+        action: 验证OAM会话和响应
+        expected: OAM会话建立，收到响应报文
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/11-SRv6 OAM/SRv6 OAM命令.md
+  - /home/h16540/project/press资料/ROUTE/11-SRv6 OAM/SRv6 OAM配置.md
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 发送IPv6流量并触发SRv6 OAM测试
+    protocol_emulation: false
+    description: SRv6 OAM使用测试仪发送IPv6流量触发SRv6转发，并执行ping ipv6-sid和tracert ipv6-sid验证OAM功能。基于H3C官方文档：SRv6
+      OAM命令.md、SRv6 OAM配置.md
+srv6_sfc:
+  category: tunnel_protocol
+  module_name: SRv6 SFC配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display segment-routing ipv6 sfc forwarding
+    - display isis route
+    - display ip
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''隧道状态验证''}'
+    commands:
+    - display ip vpn-instance
+    - display bgp peer ipv4
+    - display bgp peer
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''FIB验证''}'
+    commands:
+    - display ipv6
+    - display ipv6 routing-table protocol srv6
+    - display bgp routing-table
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display bgp routing-table vpnv4 7
+    - display segment-routing ipv6 te policy
+    - display segment-routing ipv6 local-sid
+    traffic_test:
+      type: SRv6 SFC流量
+      description: 使用测试仪发送流量，验证SRv6 SFC功能
+      steps:
+      - step: 1
+        action: 从测试仪发送SFC流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证SFC路径和转发
+        expected: 流量按照SFC路径转发
+    description: 使用测试仪发送流量，验证SRv6 SFC功能
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 设备间协议仿真，建立隧道邻居
+    protocol_emulation: true
+    description: 隧道协议使用H3C设备对仿建立隧道（SRv6/SR-MPLS/VXLAN），测试仪仅用于L3流量验证隧道转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/12-SRv6 SFC/SRv6 SFC命令.md
+  - /home/h16540/project/press资料/ROUTE/12-SRv6 SFC/SRv6 SFC配置.md
+srv6network络切片:
+  category: tunnel_protocol
+  module_name: SRv6网络切片配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display network-slice
+    - display bgp
+    - display network-slice binding-list
+    - display segment-routing ipv6 slice
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''隧道状态验证''}'
+    commands:
+    - display network-slice color-mapping
+    - display network-slice configuration
+    - display network-slice slice-prefix
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''FIB验证''}'
+    commands:
+    - display segment-routing ipv6 te policy slice-prefix
+    - display network-slice bandwidth usage statistics
+    - display network-slice statistics
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display qos network-slice
+    - display segment-routing ipv6 te policy
+    - display network-slice statistics slice-id 1 interface
+    traffic_test: &id002
+      type: SRv6网络切片验证
+      description: 使用测试仪发送流量，验证SRv6网络切片功能
+      steps:
+      - step: 1
+        action: 从测试仪发送切片流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证网络切片功能
+        expected: 流量按照切片策略转发
+    description: 使用测试仪发送流量，验证SRv6网络切片功能
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 设备间协议仿真，建立隧道邻居
+    protocol_emulation: true
+    description: 隧道协议使用H3C设备对仿建立隧道（SRv6/SR-MPLS/VXLAN），测试仪仅用于L3流量验证隧道转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/13-SRv6网络切片/SRv6网络切片配置.md
+  - /home/h16540/project/press资料/ROUTE/13-SRv6网络切片/SRv6网络切片命令.md
+mpls_l3vpn:
+  category: tunnel_protocol
+  module_name: MPLS L3VPN配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/09-MPLS L3VPN/MPLS L3VPN命令.md
+  - /home/h16540/project/press资料/ROUTE/09-MPLS L3VPN/MPLS L3VPN配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证VPN实例配置和路由标识符
+    commands:
+    - display ip vpn-instance [instance-name vpn-instance-name]
+    - display bgp routing-table vpnv4 [route-distinguisher route-distinguisher]
+    key_fields:
+    - 'VPN-Instance Name: VPN实例名称'
+    - 'Route Distinguisher: 路由标识符（AS号:NN或IP:NN格式）'
+    - 'Address family: 地址族（IPv4/IPv6）'
+    - 'Export VPN Targets: 导出的VPN Target属性'
+    - 'Import VPN Targets: 导入的VPN Target属性'
+    - 'Tunnel Policy: 隧道策略名称'
+    v2_2_note: 配置验证重点确认VPN实例、RD、VPN Target配置正确
+  - layer: 2
+    name: 路由发布验证
+    description: 验证BGP VPNv4路由发布和标签分配
+    commands:
+    - display bgp routing-table vpnv4 [vpn-instance vpn-instance-name]
+    - display bgp routing-table ipv4 unicast inlabel
+    - display bgp routing-table ipv4 unicast outlabel
+    key_fields:
+    - 'Route Distinguisher: 路由标识符'
+    - 'Network: 目的网络地址'
+    - 'Mask: 掩码长度'
+    - 'NextHop: 下一跳地址'
+    - 'Label: MPLS标签（入标签/出标签）'
+    - 'LocPrf: 本地优先级'
+    - 'Pref: 路由优先级'
+    v2_2_note: 路由发布验证确认VPN路由正确分配标签并发布到MP-BGP
+  - layer: 3
+    name: 路由接收验证
+    description: 验证VPN实例路由表和LSP隧道
+    commands:
+    - display ip routing-table vpn-instance vpn-instance-name
+    - display mpls ldp vpn
+    - display mpls lsp vpn
+    key_fields:
+    - 'Destination: 目的地址'
+    - 'Mask: 子网掩码'
+    - 'Protocol: 路由协议（BGP）'
+    - 'Preference: 路由优先级'
+    - 'NextHop: 下一跳地址'
+    - 'Interface: 出接口'
+    - 'LSP ID: LSP标识'
+    - 'In Label: 入标签'
+    - 'Out Label: 出标签'
+    v2_2_note: 路由接收验证确认VPN路由正确接收并建立LSP隧道
+  - layer: 4
+    name: FIB验证
+    description: 验证VPN路由已下发到FIB表用于转发
+    commands:
+    - display fib vpn-instance vpn-instance-name [ip-address]
+    key_fields:
+    - 'Destination: 目的地址'
+    - 'Mask: 子网掩码'
+    - 'NextHop: 下一跳地址'
+    - 'Flag: 路由标志（Active/Inactive）'
+    - 'OutInterface: 出接口'
+    v2_2_note: FIB验证确认VPN路由成功下发到FIB表
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送L3VPN流量，验证MPLS L3VPN转发
+    traffic_test:
+      type: L3VPN业务流
+      steps:
+      - step: 1
+        action: 从测试仪Port1（模拟CE1）发送流量到CE2网络
+        expected: 发送1000帧
+      - step: 2
+        action: 在测试仪Port2（模拟CE2）验证流量接收
+        expected: 接收≥1000帧，丢包率<1%
+    expected: Port1发送1000帧，Port2接收1000帧，丢包率<1%
+  tester_requirements:
+    required: true
+    min_ports: 2
+    recommended_ports: 2
+    port_types:
+    - L23流量接口
+    port_description: MPLS L3VPN验证需要双向L3流量测试：1个端口模拟CE1，1个端口模拟CE2
+    protocol_emulation:
+      bgp:
+        required: false
+        note: MPLS L3VPN使用H3C设备对仿BGP协议，测试仪只用于L23流量验证
+        traffic_only: true
+    description: MPLS L3VPN配置验证使用H3C设备对仿BGP协议，测试仪只用于L23流量验证L3VPN转发。基于H3C官方文档：MPLS
+      L3VPN命令.md、MPLS L3VPN配置.md
+    port_purpose: 使用DUT1和DUT2设备对仿建立MPLS L3VPN
+ipv6_mpls_l3vpn:
+  category: tunnel_protocol
+  module_name: IPv6 MPLS L3VPN配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/10-IPv6 MPLS L3VPN/IPv6 MPLS L3VPN命令.md
+  - /home/h16540/project/press资料/ROUTE/10-IPv6 MPLS L3VPN/IPv6 MPLS L3VPN配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证IPv6 VPN实例配置和路由标识符
+    commands:
+    - display ip vpn-instance [instance-name vpn-instance-name]
+    - display bgp routing-table vpnv6 [route-distinguisher route-distinguisher]
+    key_fields:
+    - 'VPN-Instance Name: VPN实例名称'
+    - 'Route Distinguisher: 路由标识符（AS号:NN或IP:NN格式）'
+    - 'Address family: 地址族（IPv6）'
+    - 'Export VPN Targets: 导出的VPN Target属性'
+    - 'Import VPN Targets: 导入的VPN Target属性'
+    v2_2_note: 配置验证重点确认IPv6 VPN实例、RD、VPN Target配置正确
+  - layer: 2
+    name: 路由发布验证
+    description: 验证BGP VPNv6路由发布和标签分配
+    commands:
+    - display bgp routing-table vpnv6 [vpn-instance vpn-instance-name]
+    - display bgp routing-table vpnv6 inlabel
+    - display bgp routing-table vpnv6 outlabel
+    key_fields:
+    - 'Route Distinguisher: 路由标识符'
+    - 'Network: 目的IPv6网络地址'
+    - 'Prefix length: 前缀长度'
+    - 'NextHop: 下一跳IPv6地址'
+    - 'Label: MPLS标签（入标签/出标签）'
+    - 'LocPrf: 本地优先级'
+    - 'Pref: 路由优先级'
+    v2_2_note: 路由发布验证确认IPv6 VPN路由正确分配标签并发布到MP-BGP
+  - layer: 3
+    name: 路由接收验证
+    description: 验证IPv6 VPN实例路由表和LSP隧道
+    commands:
+    - display ipv6 routing-table vpn-instance vpn-instance-name
+    - display mpls ldp ipv6 lsp
+    key_fields:
+    - 'Destination: 目的IPv6地址'
+    - 'Prefix length: 前缀长度'
+    - 'Protocol: 路由协议（BGP）'
+    - 'Preference: 路由优先级'
+    - 'NextHop: 下一跳IPv6地址'
+    - 'Interface: 出接口'
+    - 'LSP ID: LSP标识'
+    - 'In Label: 入标签'
+    - 'Out Label: 出标签'
+    v2_2_note: 路由接收验证确认IPv6 VPN路由正确接收并建立LSP隧道
+  - layer: 4
+    name: FIB验证
+    description: 验证IPv6 VPN路由已下发到FIB表用于转发
+    commands:
+    - display ipv6 fib vpn-instance vpn-instance-name [ipv6-address]
+    key_fields:
+    - 'Destination: 目的IPv6地址'
+    - 'Prefix length: 前缀长度'
+    - 'NextHop: 下一跳IPv6地址'
+    - 'Flag: 路由标志（Active/Inactive）'
+    - 'OutInterface: 出接口'
+    v2_2_note: FIB验证确认IPv6 VPN路由成功下发到FIB表
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送IPv6 L3VPN流量，验证IPv6 MPLS L3VPN转发
+    traffic_test:
+      type: IPv6 L3VPN业务流
+      steps:
+      - step: 1
+        action: 从测试仪Port1（模拟CE1）发送IPv6流量到CE2网络
+        expected: 发送1000帧
+      - step: 2
+        action: 在测试仪Port2（模拟CE2）验证流量接收
+        expected: 接收≥1000帧，丢包率<1%
+    expected: Port1发送1000帧，Port2接收1000帧，丢包率<1%
+  tester_requirements:
+    required: true
+    min_ports: 2
+    recommended_ports: 2
+    port_types:
+    - L23流量接口
+    port_description: IPv6 MPLS L3VPN验证需要双向IPv6 L3流量测试：1个端口模拟CE1，1个端口模拟CE2
+    protocol_emulation:
+      bgp:
+        required: false
+        note: IPv6 MPLS L3VPN使用H3C设备对仿BGP协议，测试仪只用于L23流量验证
+        traffic_only: true
+    description: IPv6 MPLS L3VPN配置验证使用H3C设备对仿BGP协议，测试仪只用于L23流量验证IPv6 L3VPN转发。基于H3C官方文档：IPv6
+      MPLS L3VPN命令.md、IPv6 MPLS L3VPN配置.md
+    port_purpose: 使用DUT1和DUT2设备对仿建立IPv6 MPLS L3VPN
+vxlan数据centerinterconnect:
+  category: tunnel_protocol
+  module_name: VXLAN数据中心互联配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display interface
+    - display interface tunnel
+    - display interface vsi-interface
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''隧道状态验证''}'
+    commands:
+    - display l2vpn vsi verbose
+    - display arp
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''FIB验证''}'
+    commands:
+    - display interface
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display interface
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 设备间协议仿真，建立隧道邻居
+    protocol_emulation: true
+    description: 隧道协议使用H3C设备对仿建立隧道（SRv6/SR-MPLS/VXLAN），测试仪仅用于L3流量验证隧道转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/06-EVPN数据中心互联/EVPN数据中心互联命令.md
+  - /home/h16540/project/press资料/ROUTE/06-EVPN数据中心互联/EVPN数据中心互联配置.md
+evpn_vxlan:
+  category: tunnel_protocol
+  module_name: EVPN VXLAN配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display bgp
+    - display evpn auto-discovery
+    - display evpn es
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''隧道状态验证''}'
+    commands:
+    - display evpn df-election
+    - display l2vpn forwarding evpn split-horizon
+    - display evpn ipv6
+    - display vxlan tunnel
+    - display vxlan vni-peer
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''FIB验证''}'
+    commands:
+    - display evpn routing-table
+    - display evpn route mac
+    - display evpn m-lag synchronized-mac
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display evpn route arp
+    - display evpn route nd
+    - display evpn route
+    traffic_test:
+      type: VXLAN流量
+      description: 使用测试仪发送VXLAN封装流量，验证EVPN VXLAN功能
+      steps:
+      - step: 1
+        action: 从测试仪发送VXLAN封装的L2流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证VXLAN隧道建立和流量转发
+        expected: VXLAN隧道建立，流量正常转发
+    description: 使用测试仪发送VXLAN封装流量，验证EVPN VXLAN功能
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 设备间协议仿真，建立隧道邻居
+    protocol_emulation: true
+    description: 隧道协议使用H3C设备对仿建立隧道（SRv6/SR-MPLS/VXLAN），测试仪仅用于L3流量验证隧道转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/02-EVPN VXLAN/EVPN VXLAN配置.md
+sr_mpls_te_policy:
+  category: tunnel_protocol
+  module_name: SR-MPLS TE Policy配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display segment-routing te policy
+    - display segment-routing te
+    - display bgp
+    - display mpls te segment-routing tunnel
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''隧道状态验证''}'
+    commands:
+    - display segment-routing te policy statistics
+    - display segment-routing te policy-group
+    - display segment-routing te database
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''FIB验证''}'
+    commands:
+    - display segment-routing te policy last-down-reason
+    - display segment-routing te segment-list
+    - display segment-routing te sbfd
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display segment-routing te bfd
+    - display segment-routing te forwarding
+    - display pce segment-routing policy database
+    traffic_test:
+      type: SR-MPLS TE Policy流量
+      description: 使用测试仪发送流量，验证SR-MPLS TE Policy功能
+      steps:
+      - step: 1
+        action: 从测试仪发送符合TE Policy的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证TE Policy路径选择
+        expected: 流量按照TE Policy路径转发
+    description: 使用测试仪发送流量，验证SR-MPLS TE Policy功能
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 设备间协议仿真，建立隧道邻居
+    protocol_emulation: true
+    description: 隧道协议使用H3C设备对仿建立隧道（SRv6/SR-MPLS/VXLAN），测试仪仅用于L3流量验证隧道转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/02-SR-MPLS TE Policy/SR-MPLS TE Policy配置.md
+  - /home/h16540/project/press资料/ROUTE/02-SR-MPLS TE Policy/SR-MPLS TE Policy命令.md
+sr_mpls:
+  category: tunnel_protocol
+  module_name: SR-MPLS配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display mpls
+    - display mpls label
+    - display segment-routing label--block
+    - display segment-routing ipv6 local-sid
+    - display segment-routing ipv6 mapping local-sid
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''隧道状态验证''}'
+    commands:
+    - display segment-routing mapping-server prefix-sid-map
+    - display mpls static-sr-mpls
+    - display mpls static-sr-mpls ipv6
+    - display segment-routing ipv6 best-effort tunnel
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''FIB验证''}'
+    commands:
+    - display bgp
+    - display isis segment-routing global-block
+    - display isis
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display isis segment-routing prefix-sid-map
+    - display isis segment-routing routing-table
+    - display isis segment-routing routing-table ipv6
+    traffic_test:
+      type: SR-MPLS流量
+      description: 使用测试仪发送流量，验证SR-MPLS转发功能
+      steps:
+      - step: 1
+        action: 从测试仪发送SR-MPLS流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证SR-MPLS标签栈和流量转发
+        expected: 流量正确转发，标签栈正确
+    description: 使用测试仪发送流量，验证SR-MPLS转发功能
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 设备间协议仿真，建立隧道邻居
+    protocol_emulation: true
+    description: 隧道协议使用H3C设备对仿建立隧道（SRv6/SR-MPLS/VXLAN），测试仪仅用于L3流量验证隧道转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/01-SR-MPLS/SR-MPLS配置.md
+  - /home/h16540/project/press资料/ROUTE/01-SR-MPLS/SR-MPLS命令.md
+srv6_te_policy:
+  category: tunnel_protocol
+  module_name: SRv6 TE Policy配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display segment-routing ipv6 te policy
+    - display segment-routing ipv6 te policy status
+  - layer: 2
+    name: Segment List验证
+    commands:
+    - display segment-routing ipv6 te segment-list
+  - layer: 3
+    name: BFD验证，按需 查看SBFD状态 sbfd 需要对端配置sbfd local-discriminator，建议配置sbfd local-discriminator
+      10000001，本端配置sbfd remote 10000001，这样会话才能建立起来，另外这个前提是policy创建成功且up
+    commands:
+    - display segment-routing ipv6 te bfd
+    - display segment-routing ipv6 te sbfd
+  - layer: 4
+    name: 流量验证，流量验证，这个需要切记一定有个前提需要引流到SRv6 TE Policy上，可以通过静态路由引流，ip route-static x.x.x.x  x.x.x.x
+      srv6-policy name policy-name 或者ipv6 route-static x::x  128 srv6-policy name
+      policy-name这个配置能引流到SRv6 TE Policy上
+    commands:
+    - display segment-routing ipv6 te forwarding
+    traffic_test:
+      type: SRv6 TE Policy流量
+      description: 使用测试仪发送流量，验证SRv6 TE Policy功能
+      steps:
+      - step: 1
+        action: 从测试仪发送符合TE Policy的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证TE Policy路径
+        expected: 流量按照TE Policy路径转发
+    description: 使用测试仪发送流量，验证SRv6 TE Policy功能
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 设备间协议仿真，建立隧道邻居
+    protocol_emulation: true
+    description: 隧道协议使用H3C设备对仿建立隧道（SRv6/SR-MPLS/VXLAN），测试仪仅用于L3流量验证隧道转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/04-SRv6 TE Policy/SRv6 TE Policy命令.md
+  - /home/h16540/project/press资料/ROUTE/04-SRv6 TE Policy/SRv6 TE Policy配置.md
+srv6:
+  category: tunnel_protocol
+  module_name: SRv6配置
+  tester_required: true
+  verification_layers:
+  - layer: 1
+    name: '{''layer'': 1, ''name'': ''配置验证''}'
+    commands:
+    - display segment-routing ipv6 brief
+    - display segment-routing ipv6 forwarding
+    - display segment-routing ipv6 local-sid
+    - display segment-routing ipv6 locator
+  - layer: 2
+    name: '{''layer'': 2, ''name'': ''隧道状态验证''}'
+    commands:
+    - display segment-routing ipv6 local-sid statistics
+    - display segment-routing ipv6 locator
+    - display segment-routing ipv6 available-static-sid locator
+    - display segment-routing ipv6 tunnel
+  - layer: 3
+    name: '{''layer'': 3, ''name'': ''FIB验证''}'
+    commands:
+    - display segment-routing ipv6 locator-statistics
+    - display segment-routing ipv6 remote-locator
+    - display segment-routing ipv6 remote-sid
+  - layer: 4
+    name: '{''layer'': 4, ''name'': ''流量验证''}'
+    commands:
+    - display bgp
+    - display isis segment-routing ipv6 capability
+    - display isis segment-routing ipv6 locator
+    traffic_test:
+      type: SRv6流量
+      description: 使用测试仪发送SRv6封装流量，验证SRv6功能
+      steps:
+      - step: 1
+        action: 从测试仪发送SRv6封装的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证SRv6 SID和流量转发
+        expected: SRv6 SID正确，流量正常转发
+    description: 使用测试仪发送SRv6封装流量，验证SRv6功能
+  tester_requirements:
+    required: false
+    min_ports: 0
+    port_purpose: 设备间协议仿真，建立隧道邻居
+    protocol_emulation: true
+    description: 隧道协议使用H3C设备对仿建立隧道（SRv6/SR-MPLS/VXLAN），测试仪仅用于L3流量验证隧道转发（可选）。基于H3C官方文档。
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/03-SRv6/SRv6命令.md
+  - /home/h16540/project/press资料/ROUTE/03-SRv6/SRv6配置.md
+tester_decision_algorithm:
+  name: need_tester
+  description: v2.0算法1：判断模块是否需要测试仪
+  must_require:
+    categories:
+    - route_protocol
+    - forwarding_plane
+    - nat
+    - tunnel_protocol
+    - qos
+    special_cases:
+      DHCP: true
+  not_require:
+    categories:
+    - nqa
+    - management_protocol
+    - interface
+    special_cases:
+      AAA: false
+  optional:
+    categories:
+    - layer2_protocol
+    - security_policy
+    - reliability_other
+verification_layers_algorithm:
+  name: get_verification_layers
+  description: v2.0算法2：根据模块类型返回验证层次
+  five_layers:
+    categories:
+    - route_protocol
+    layers:
+    - 配置验证
+    - 协议状态验证
+    - 路由验证
+    - FIB验证
+    - 流量验证
+  four_layers_forwarding:
+    categories:
+    - forwarding_plane
+    layers:
+    - 配置验证
+    - FIB验证
+    - 快速转发表验证
+    - 流量验证
+  four_layers_tunnel:
+    categories:
+    - tunnel_protocol
+    layers:
+    - 配置验证
+    - 隧道状态验证
+    - FIB验证
+    - 流量验证
+  three_layers_nat:
+    categories:
+    - nat
+    layers:
+    - 配置验证
+    - 会话表验证
+    - 流量验证（触发会话）
+  three_layers_qos:
+    categories:
+    - qos
+    layers:
+    - 配置验证
+    - QoS策略验证
+    - 流量验证（验证效果）
+  two_layers_nqa:
+    categories:
+    - nqa
+    layers:
+    - 配置验证
+    - 测试结果验证
+  two_layers_management:
+    categories:
+    - management_protocol
+    layers:
+    - 配置验证
+    - 连接状态验证
+  two_layers_interface:
+    categories:
+    - interface
+    layers:
+    - 配置验证
+    - 接口状态验证
+verification_method_algorithm:
+  name: get_verification_method
+  description: v2.0算法3：根据模块类型返回验证方式
+  use_tester:
+    categories:
+    - route_protocol
+    - forwarding_plane
+    - nat
+    - tunnel_protocol
+    - qos
+    method: 使用测试仪发送业务流量
+  use_nqa:
+    categories:
+    - nqa
+    method: 使用NQA Client测试连接
+    example: nqa test-admin admin -> test-type tcp -> destination ip 10.2.1.1 -> start
+      now
+  use_protocol_client:
+    categories:
+    - management_protocol
+    method: 使用协议专用客户端验证连接
+    examples:
+      SSH: ssh admin@<ip>
+      NETCONF: netconf工具连接
+      gRPC: gRPC工具调用
+  use_dhcp_client:
+    categories:
+    - DHCP
+    method: 使用测试仪模拟DHCP客户端
+  optional_tester:
+    categories:
+    - layer2_protocol
+    - security_policy
+    method: 可选：使用测试仪模拟客户端
+    alternative: display命令验证配置和状态
+ospf3:
+  category: ROUTE
+  module_name: OSPFv3配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/12-OSPFv3/命令.md
+  - /home/h16540/project/press资料/ROUTE/12-OSPFv3/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display ospfv3 [process-id]
+    - display ospfv3 interface [process-id]
+    key_fields:
+    - 'Process ID: OSPFv3进程ID'
+    - 'Router ID: 路由器ID'
+    - 'Route type: 路由器类型（ASBR/ABR/Internal）'
+    - 'Area count: 区域数量'
+    - 'Up interfaces: UP状态接口数量'
+    - 'Full neighbors: Full状态邻居数量'
+    v2_2_note: 配置验证重点确认OSPFv3进程和接口基本配置
+  - layer: 2
+    name: 协议状态验证
+    commands:
+    - display ospfv3 peer [process-id]
+    key_fields:
+    - 'Peer: 邻居Router ID'
+    - 'Area: 所属区域'
+    - 'State: 邻居状态（Full/2-Way/Init/Down）'
+    - 'Up time: 邻接建立时长'
+    - 'Priority: DR优先级'
+    - v2_2_note: 协议状态验证重点确认OSPFv3邻居状态
+  - layer: 3
+    name: LSDB验证
+    commands:
+    - display ospfv3 lsdb [process-id]
+    key_fields:
+    - 'Area: 区域ID'
+    - 'Link State ID: 链路状态ID'
+    - 'Adv Router: 通告路由器'
+    - - 'Sequence: 序列号'
+    - - 'Age: 老化时间'
+    - 'Checksum: 校验和'
+    v2_2_note: LSDB验证重点确认OSPFv3链路状态数据库同步
+  - layer: 4
+    name: 路由验证
+    commands:
+    - display ospfv3 routing [process-id]
+    - display ipv6 routing-table protocol ospfv3
+    key_fields:
+    - 'Destination: 目的地址'
+    - 'PrefixLength: 前缀长度'
+    - 'Cost: 开销值'
+    - 'NextHop: 下一跳地址'
+    - 'Type: 路由类型（Intra/Inter/ASE1/ASE2/NSSA1/NSSA2）'
+    v2_2_note: 路由验证重点确认OSPFv3内部路由表
+  - layer: 5
+    name: FIB验证
+    commands:
+    - display ipv6 fib [ipv6-address] | include ospfv3
+    - display ipv6 routing-table protocol ospfv3
+    key_fields:
+    - 'Destination: 目的地址'
+    - 'PrefixLength: 前缀长度'
+    - 'NextHop: 下一跳地址'
+    - 'Interface: 出接口'
+    - 'Protocol: 路由协议（OSPFv3）'
+    v2_2_note: FIB验证重点确认OSPFv3路由下发到IPv6 FIB表
+  - layer: 6
+    name: 流量验证
+    commands: []
+    traffic_test:
+      type: OSPFv3路由流量
+      description: 使用测试仪发送IPv6 L3流量，验证OSPFv3路由转发
+      steps:
+      - step: 1
+        action: 从测试仪Port1发送IPv6流量到OSPFv3路由的目的网络
+        expected: 发送1000帧
+      - step: 2
+        action: 在测试仪Port2验证流量接收
+        expected: 接收≥1000帧，丢包率<1%
+    description: 使用测试仪发送IPv6 L3流量，验证OSPFv3路由转发功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    port_purpose: 使用DUT1和DUT2设备对仿建立OSPFv3邻居，需要2个接口
+    protocol_emulation: true
+    description: 需要验证OSPFv3配置功能。OSPFv3是IPv6的路由协议，需要建立邻居关系、同步LSDB、计算路由。使用2个测试仪接口连接DUT，发送IPv6流量验证路由转发功能
+ipv6_fastforwarding:
+  category: WAN
+  module_name: IPv6快速转发配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/WAN/18-IPv6快速转发/命令.md
+  - /home/h16540/project/press资料/WAN/18-IPv6快速转发/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    description: 验证IPv6快速转发配置
+    commands:
+    - display ipv6 fast-forwarding
+    - display ipv6 fast-forwarding cache
+    key_fields:
+    - 'IPv6 Fast Forwarding Status: IPv6快速转发状态'
+    - 'Cache Mode: 缓存模式'
+    v2_2_note: 配置验证重点确认IPv6快速转发开关和缓存模式
+  - layer: 2
+    name: 缓存表验证
+    description: 验证IPv6快速转发缓存表
+    commands:
+    - display ipv6 fast-forwarding cache
+    - display ipv6 fast-forwarding cache statistics
+    key_fields:
+    - 'IPv6 Address: IPv6地址'
+    - 'Link-layer Address: 链路层地址'
+    - 'State: 表项状态'
+    v2_2_note: 缓存表验证重点确认IPv6快速转发表项学习
+  - layer: 3
+    name: 转发表验证
+    description: 验证IPv6快速转发表
+    commands:
+    - display ipv6 fib [ ipv6-address ]
+    key_fields:
+    - 'Destination: 目的IPv6地址'
+    - 'NextHop: 下一跳'
+    - 'Flag: 标志位'
+    - 'Out Interface: 出接口'
+    v2_2_note: 转发表验证重点确认IPv6 FIB表项下发
+  - layer: 4
+    name: 统计验证
+    description: 验证IPv6快速转发统计
+    commands:
+    - display ipv6 fast-forwarding statistics
+    key_fields:
+    - 'Total Packets: 总报文数'
+    - 'Fast-forwarded Packets: 快速转发报文数'
+    - 'Slow-forwarded Packets: 慢速转发报文数'
+    v2_2_note: 统计验证重点确认IPv6快速转发统计信息
+  - layer: 5
+    name: 流量验证
+    description: 使用测试仪发送IPv6流量，验证IPv6快速转发功能
+    traffic_test:
+      type: IPv6快速转发验证
+      description: 使用测试仪发送IPv6流量，验证IPv6快速转发功能
+      steps:
+      - step: 1
+        action: 从测试仪发送IPv6流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证IPv6快速转发表项
+        expected: display ipv6 fast-forwarding显示表项已建立
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证IPv6快速转发功能
+    port_purpose: 发送IPv6流量验证快速转发功能
+    protocol_emulation: false
+public_ip_srv6:
+  category: ROUTE
+  module_name: 公网IP over SRv6配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/10-公网IPoverSRv6/命令.md
+  - /home/h16540/project/press资料/ROUTE/10-公网IPoverSRv6/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display segment-routing ipv6 best-effort tunnel
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 2
+    name: SRv6状态验证
+    commands:
+    - display srv6 locator
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 3
+    name: 流量验证
+    commands: null
+    key_fields:
+    - '字段: 根据实际输出添加'
+    traffic_test:
+      type: 公网IP over SRv6流量
+      description: 使用测试仪发送公网IP流量，验证公网IP over SRv6功能
+      steps:
+      - step: 1
+        action: 从测试仪发送公网IP流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证SRv6封装和公网路由
+        expected: 流量正确封装并转发
+    description: 使用测试仪发送公网IP流量，验证公网IP over SRv6功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证公网IPoverSRv6功能
+    port_purpose: 使用DUT1和DUT2设备对仿建立公网IP over SRv6
+    protocol_emulation: true
+evpn_vpws_srv6:
+  category: ROUTE
+  module_name: EVPN VPWS over SRv6配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/08-EVPNVPWSoverSRv6/命令.md
+  - /home/h16540/project/press资料/ROUTE/08-EVPNVPWSoverSRv6/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display evpn vpn
+    - display srv6 te policy
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 2
+    name: EVPN状态验证
+    commands:
+    - display evpn instance
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 3
+    name: 流量验证
+    commands: null
+    key_fields:
+    - '字段: 根据实际输出添加'
+    traffic_test:
+      type: VPWS流量
+      description: 使用测试仪发送流量，验证EVPN VPWS功能
+      steps:
+      - step: 1
+        action: 从测试仪发送VPWS伪线流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证VPWS伪线建立
+        expected: display evpn vpws显示伪线已建立
+    description: 使用测试仪发送流量，验证EVPN VPWS功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证EVPNVPWSoverSRv6功能
+    port_purpose: 使用DUT1和DUT2设备对仿建立EVPN VPWS over SRv6
+    protocol_emulation: true
+evpn_vpls_srv6:
+  category: ROUTE
+  module_name: EVPN VPLS over SRv6配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/09-EVPNVPLSoverSRv6/命令.md
+  - /home/h16540/project/press资料/ROUTE/09-EVPNVPLSoverSRv6/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display evpn vpn
+    - display l2vpn vsi
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 2
+    name: VPLS状态验证
+    commands:
+    - display evpn mac-table
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 3
+    name: 流量验证
+    commands: null
+    key_fields:
+    - '字段: 根据实际输出添加'
+    traffic_test:
+      type: VPLS流量
+      description: 使用测试仪发送流量，验证EVPN VPLS功能
+      steps:
+      - step: 1
+        action: 从测试仪发送VPLS流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证VPLS实例和转发
+        expected: VPLS实例建立，流量正常转发
+    description: 使用测试仪发送流量，验证EVPN VPLS功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证EVPNVPLSoverSRv6功能
+    port_purpose: 使用DUT1和DUT2设备对仿建立EVPN VPLS over SRv6
+    protocol_emulation: true
+multicast_vxlan:
+  category: ROUTE
+  module_name: 组播VXLAN配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/07-组播VXLAN/命令.md
+  - /home/h16540/project/press资料/ROUTE/07-组播VXLAN/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display vxlan tunnel
+    - display vxlan vtep
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 2
+    name: VXLAN状态验证
+    commands:
+    - display multicast domain
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 3
+    name: 组播流量验证
+    commands: null
+    key_fields:
+    - '字段: 根据实际输出添加'
+    traffic_test: *id001
+    description: 使用测试仪发送组播流量，验证组播VXLAN功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证组播VXLAN功能
+    port_purpose: 发送组播流量验证VXLAN组播功能
+    protocol_emulation: false
+evpn_l3vpn_srv6:
+  category: ROUTE
+  module_name: EVPN L3VPN over SRv6配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/07-EVPNL3VPNoverSRv6/命令.md
+  - /home/h16540/project/press资料/ROUTE/07-EVPNL3VPNoverSRv6/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display evpn vpn
+    - display bgp l2vpn evpn
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 2
+    name: EVPN状态验证
+    commands:
+    - display ip routing-table vpn-instance
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 3
+    name: 流量验证
+    commands: null
+    key_fields:
+    - '字段: 根据实际输出添加'
+    traffic_test:
+      type: L3VPN over SRv6流量
+      description: 使用测试仪发送L3VPN流量，验证基于SRv6的L3VPN功能
+      steps:
+      - step: 1
+        action: 从测试仪发送跨VPN的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证L3VPN路由和转发
+        expected: 跨VPN流量正常转发
+    description: 使用测试仪发送L3VPN流量，验证基于SRv6的L3VPN功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证EVPNL3VPNoverSRv6功能
+    port_purpose: 使用DUT1和DUT2设备对仿建立EVPN L3VPN over SRv6
+    protocol_emulation: true
+evpn_datacenter:
+  category: ROUTE
+  module_name: EVPN数据中心互联配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/06-EVPN数据中心互联/命令.md
+  - /home/h16540/project/press资料/ROUTE/06-EVPN数据中心互联/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display vxlan tunnel
+    - display l2vpn vsi
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 2
+    name: DCI状态验证
+    commands:
+    - display evpn vxlan dci
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 3
+    name: 流量验证
+    commands: null
+    key_fields:
+    - '字段: 根据实际输出添加'
+    traffic_test:
+      type: 数据中心互联流量
+      description: 使用测试仪发送流量，验证EVPN数据中心互联功能
+      steps:
+      - step: 1
+        action: 从测试仪发送跨数据中心的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证数据中心互联隧道建立
+        expected: display命令显示DCI隧道已建立
+    description: 使用测试仪发送流量，验证EVPN数据中心互联功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证EVPN数据中心互联功能
+    port_purpose: 使用DUT1和DUT2设备对仿建立EVPN数据中心互联
+    protocol_emulation: true
+ip_l3vpn_srv6:
+  category: ROUTE
+  module_name: IP L3VPN over SRv6配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/06-IPL3VPNoverSRv6/命令.md
+  - /home/h16540/project/press资料/ROUTE/06-IPL3VPNoverSRv6/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display ip vpn-instance
+    - display ip vpn-instance instance-name vpn1 verbose
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 2
+    name: L3VPN状态验证
+    commands:
+    - display ip routing-table vpn-instance
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 3
+    name: 流量验证
+    commands: null
+    key_fields:
+    - '字段: 根据实际输出添加'
+    traffic_test:
+      type: L3VPN over SRv6流量
+      description: 使用测试仪发送L3VPN流量，验证基于SRv6的L3VPN功能
+      steps:
+      - step: 1
+        action: 从测试仪发送跨VPN的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证L3VPN路由和转发
+        expected: 跨VPN流量正常转发
+    description: 使用测试仪发送L3VPN流量，验证基于SRv6的L3VPN功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证IPL3VPNoverSRv6功能
+    port_purpose: 使用DUT1和DUT2设备对仿建立IP L3VPN over SRv6
+    protocol_emulation: true
+ipv6_policy_routing:
+  category: ROUTE
+  module_name: IPv6策略路由配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/13-IPv6策略路由/命令.md
+  - /home/h16540/project/press资料/ROUTE/13-IPv6策略路由/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display ipv6 policy-based-route
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 2
+    name: 策略验证
+    commands:
+    - display ipv6 policy-based-route setup
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 3
+    name: 流量验证
+    commands: null
+    key_fields:
+    - '字段: 根据实际输出添加'
+    traffic_test:
+      type: IPv6策略路由流量
+      description: 使用测试仪发送流量，验证IPv6策略路由功能
+      steps:
+      - step: 1
+        action: 从测试仪发送匹配策略的流量
+        expected: 发送1000帧
+      - step: 2
+        action: 验证策略路由应用
+        expected: 流量按照策略路由转发
+    description: 使用测试仪发送流量，验证IPv6策略路由功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证IPv6策略路由功能
+    port_purpose: 发送匹配策略路由的流量验证
+    protocol_emulation: false
+srv6_slicing:
+  category: ROUTE
+  module_name: SRv6网络切片配置
+  source: ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  source_files:
+  - /home/h16540/project/press资料/ROUTE/13-SRv6网络切片/命令.md
+  - /home/h16540/project/press资料/ROUTE/13-SRv6网络切片/配置.md
+  verification_layers:
+  - layer: 1
+    name: 配置验证
+    commands:
+    - display segment-routing ipv6 slice
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 2
+    name: 切片状态验证
+    commands:
+    - display srv6 locator
+    key_fields:
+    - '字段: 根据实际输出添加'
+  - layer: 3
+    name: 流量验证
+    commands: null
+    key_fields:
+    - '字段: 根据实际输出添加'
+    traffic_test: *id002
+    description: 使用测试仪发送流量，验证SRv6网络切片功能
+  tester_requirements:
+    required: true
+    min_ports: 2
+    description: 需要验证SRv6网络切片功能
+    port_purpose: 使用DUT1和DUT2设备对仿建立SRv6网络切片
+    protocol_emulation: true
+metadata:
+  version: '2.2'
+  base_version: '2.0'
+  source_documents:
+  - INTELLIGENT_VERIFICATION_DECISION_SYSTEM_V2.0.md
+  - INTELLIGENT_VERIFICATION_DECISION_SYSTEM_V2.2.md
+  - H3C_VERIFICATION_COMMANDS_MANUAL.md
+  - ACCURATE_VERIFICATION_COMMANDS_MAPPING.md
+  creation_date: '2025-04-15'
+  last_modified: '2025-04-15'
+  coverage:
+    total_modules: 64
+    covered_modules: 64
+    coverage_rate: 100%
+  categories:
+    total: 11
+    implemented: 11
+  features:
+  - 11大类模块分类体系
+  - v2.0的3个核心算法配置
+  - v2.2的4个修正点应用
+  - 基于ACCURATE_VERIFICATION_COMMANDS_MAPPING.md的准确命令
+  - 每个模块的详细验证层次
+  - 测试仪需求明确说明

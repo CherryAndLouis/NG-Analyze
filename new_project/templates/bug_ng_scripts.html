@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}BUG导致NG - 测试脚本看板{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/bug_ng_scripts.js?v={{ range(1, 999999) | random }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>BUG导致NG脚本列表</h1>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <select id="version-select" class="version-select" onchange="changeVersion()">
+            <option value="V9">V9</option>
+            <option value="CR脚本">CR脚本</option>
+            <option value="VPP">VPP</option>
+        </select>
+        <button class="btn-secondary" onclick="exportBugNGScripts()" style="padding: 8px 16px;">
+            导出报告
+        </button>
+    </div>
+</div>
+
+<!-- 统计卡片 -->
+<div class="stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px;">
+    <div class="card stat-card" style="border-left: 3px solid #ff6b6b;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">BUG导致NG总数</h3>
+        <div class="stat-value" id="bug-ng-total" style="font-size: 2em; color: #ff6b6b; font-weight: bold;">0</div>
+        <div style="font-size: 0.8em; color: #999;">脚本数</div>
+    </div>
+    <div class="card stat-card" style="border-left: 3px solid #28a745;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">来自ng_analyses</h3>
+        <div class="stat-value" id="from-ng-analyses" style="font-size: 2em; color: #28a745; font-weight: bold;">0</div>
+        <div style="font-size: 0.8em; color: #999;">已分析BUG问题</div>
+    </div>
+    <div class="card stat-card" style="border-left: 3px solid #17a2b8;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">来自ng_fixed</h3>
+        <div class="stat-value" id="from-ng-fixed" style="font-size: 2em; color: #17a2b8; font-weight: bold;">0</div>
+        <div style="font-size: 0.8em; color: #999;">BUG修复记录</div>
+    </div>
+    <div class="card stat-card" style="border-left: 3px solid #ffc107;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">修复中</h3>
+        <div class="stat-value" id="fixing-count" style="font-size: 2em; color: #ffc107; font-weight: bold;">0</div>
+        <div style="font-size: 0.8em; color: #999;">正在修复的</div>
+    </div>
+</div>
+
+<!-- 数据来源说明 -->
+<div class="info-box" style="background: #f8f9fa; padding: 10px 15px; margin-bottom: 15px; border-radius: 4px;">
+    <strong>数据来源：</strong>
+    <span style="color: #666;">ng_analyses表（category_name='BUG问题'且有bug_ticket） + ng_fixed表（fix_type='bug_fix'且有bug_ticket）</span>
+    <span style="color: #ff6b6b;"> | 只显示脚本状态为NG或ERROR的脚本</span>
+</div>
+
+<!-- 数据表格 -->
+<div class="table-container" style="overflow-x: auto;">
+    <table class="data-table" id="bug-ng-table">
+        <thead>
+            <tr>
+                <th>序号</th>
+                <th>脚本名称</th>
+                <th>脚本状态</th>
+                <th>BUG单号</th>
+                <th>责任小组</th>
+                <th>修复人</th>
+                <th>数据来源</th>
+                <th>Gerrit状态</th>
+                <th>分析/修复时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody id="bug-ng-tbody">
+            <tr><td colspan="10" style="text-align: center; color: #999;">正在加载...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- 分页 -->
+<div id="pagination" style="display: flex; justify-content: center; gap: 5px; margin-top: 15px;"></div>
+
+<style>
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+    .data-table th, .data-table td {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        text-align: left;
+    }
+    .data-table th {
+        background: #f5f5f5;
+        font-weight: bold;
+    }
+    .data-table tr:hover {
+        background: #f8f9fa;
+    }
+    .btn-small {
+        padding: 4px 8px;
+        font-size: 12px;
+        border-radius: 3px;
+        border: none;
+        cursor: pointer;
+    }
+    .btn-info {
+        background: #17a2b8;
+        color: white;
+    }
+    .status-ng {
+        color: #dc3545;
+        font-weight: bold;
+    }
+    .status-error {
+        color: #c82333;
+        font-weight: bold;
+    }
+    .source-analyses {
+        color: #28a745;
+    }
+    .source-fixed {
+        color: #17a2b8;
+    }
+    .source-both {
+        color: #ff6b6b;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>覆盖率详情</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="btn" onclick="window.location.href='/'">返回看板</button>
+            <h1>测试点覆盖详情</h1>
+            <div class="version-selector">
+                <label for="version-select">版本:</label>
+                <select id="version-select" onchange="changeVersion()">
+                    <option value="V9">V9</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <label>
+                模块筛选:
+                <select id="module-filter" onchange="filterPoints()">
+                    <option value="">全部</option>
+                </select>
+            </label>
+            <label>
+                自动化状态:
+                <select id="automated-filter" onchange="filterPoints()">
+                    <option value="">全部</option>
+                    <option value="true">已自动化</option>
+                    <option value="false">未自动化</option>
+                </select>
+            </label>
+        </div>
+        
+        <div class="card">
+            <div class="table-responsive">
+                <table id="points-table">
+                    <thead>
+                        <tr>
+                            <th>测试点名称</th>
+                            <th>模块</th>
+                            <th>优先级</th>
+                            <th>自动化状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="points-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentVersion = new URLSearchParams(window.location.search).get('version') || 'V9';
+        
+        function loadVersions() {
+            fetch('/api/versions')
+                .then(res => res.json())
+                .then(versions => {
+                    const select = document.getElementById('version-select');
+                    select.innerHTML = versions.map(v => 
+                        `<option value="${v}" ${v === currentVersion ? 'selected' : ''}>${v}</option>`
+                    ).join('');
+                });
+        }
+        
+        function changeVersion() {
+            currentVersion = document.getElementById('version-select').value;
+            filterPoints();
+        }
+        
+        function filterPoints() {
+            const module = document.getElementById('module-filter').value;
+            const automated = document.getElementById('automated-filter').value;
+            let url = `/api/test-points?version=${currentVersion}`;
+            if (module) url += `&module=${module}`;
+            if (automated) url += `&automated=${automated}`;
+            loadPoints(url);
+        }
+        
+        function loadPoints(url = `/api/test-points?version=${currentVersion}`) {
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('points-tbody');
+                    tbody.innerHTML = data.map(point => `
+                        <tr>
+                            <td>${point.name}</td>
+                            <td>${point.module || 'N/A'}</td>
+                            <td><span class="badge badge-${point.priority}">${point.priority || 'N/A'}</span></td>
+                            <td>
+                                <span class="badge ${point.is_automated ? 'badge-pass' : 'badge-fail'}">
+                                    ${point.is_automated ? '已自动化' : '未自动化'}
+                                </span>
+                            </td>
+                        </tr>
+                    `).join('');
+                    
+                    // 更新模块筛选器
+                    const modules = [...new Set(data.map(p => p.module).filter(m => m))];
+                    const moduleFilter = document.getElementById('module-filter');
+                    const currentValue = moduleFilter.value;
+                    moduleFilter.innerHTML = '<option value="">全部</option>' + 
+                        modules.map(m => `<option value="${m}">${m}</option>`).join('');
+                    moduleFilter.value = currentValue;
+                });
+        }
+        
+        loadVersions();
+        loadPoints();
+    </script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+[2026-05-21 02:05:44] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:05:44] [TestCase] [info] Index: 20.1.13.36.7.2_1,20.1.13.36.7.3_1,20.1.13.36.7.3_2
+Title: NetStream和NAT、策略路由两两组合或三者同时使用/NetStream和与vpn组合测试/ipv6
+Level: 3
+Weight: 2
+Module: NetStream
+Type: CMB
+Design: 接口上使能NS，同时配置NAT或者PBR验证NetStream双向报文统计功能正确
+Author: yangyingjie07266 2015-09-01 modify by wangpanpan wkf8765 2021.7.1
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/9aba0f2b/NetStream_20.1.13.36_1.topo/231684/30.1.13.36_NetStream/NetStream_20.1.13.36.7.2_1_1_1.tcl
+[2026-05-21 02:05:44] [Topology] [info] Name: NetStream_20.1.13.36_1
+Description: DUT1     CmwV9Device
+
+DUT2     CmwV9Device
+
+DUT3     CmwV9Device
+
+SMB      TestInstrument
+
+	link1, DUT1 PORT1, SMB PORT1, P2P
+	link2, DUT1 PORT3, DUT2 PORT1, P2P
+	link3, DUT1 PORT4, DUT2 PORT2, P2P
+	link4, DUT2 PORT3, DUT3 PORT1, P2P
+	link5, DUT3 PORT2, SMB PORT3, P2P
+	link6, DUT3 PORT3, SMB PORT5, P2P
+Picture: ./topos/NetStream_20.1.13_20260521012706.png
+Map: DUT1 <===> DUT1 [10.144.42.55:20928]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT4 <----> GigabitEthernet2/0/2*
+DUT2 <===> DUT2 [10.144.42.55:20944]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> GigabitEthernet2/0/2*
+DUT3 <===> DUT3 [10.144.42.55:20912]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> GigabitEthernet2/0/2*
+SMB <===> TestMaster_42_65 [10.144.42.65]
+  PORT1 <----> GigabitEthernet0/0/7/C*
+  PORT3 <----> GigabitEthernet0/0/8/C*
+  PORT5 <----> GigabitEthernet0/0/9/C*
+
+Alias: 
+[2026-05-21 02:05:48] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231684_42043870 成功！
+[2026-05-21 02:05:49] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:05:53] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043870 成功！
+[2026-05-21 02:05:54] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:05:58] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42043870 成功！
+[2026-05-21 02:05:59] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:05:59] [Device] [info] 设备版本信息:
+[2026-05-21 02:05:59] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:06:32] [Step] [info] Index: 1
+Description: 用例步骤1-2：DUT1上Eth2接口配置双向Netstream统计功能，DUT1上配置静态NAT，将Eht2发送的报文源地址修改为DUT1上to_Eth3接口同网段地址；
+        从测试仪上构造流量，从SMB上to_Eth1和to_Eth7接口上打入目的为对方的流量
+[2026-05-21 02:06:49] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrig rcvPkts    
+                    expr $rcvPkts >=1 failed!
+[2026-05-21 02:06:49] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:06:54] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrig rcvPkts    
+                    expr $rcvPkts >=1 passed!
+[2026-05-21 02:06:54] [Check] [info] Index: 1.1
+Description: 在SMB,PORT3上抓取到源地址是经过nat转换后的地址的报文
+Result: passed
+[2026-05-21 02:06:55] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -RcvTrig rcvPkts    
+                    expr $rcvPkts >=1 failed!
+[2026-05-21 02:06:55] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:07:00] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -RcvTrig rcvPkts    
+                    expr $rcvPkts >=1 passed!
+[2026-05-21 02:07:00] [Check] [info] Index: 1.2
+Description: 在SMB,PORT1上抓取到源地址是经过nat转换前的地址的报文
+Result: passed
+[2026-05-21 02:07:01] [GENERAL] [info] Custom check arguments DUT1 getIPNetStreamCache -ipActive ns_ipactnum -sIP ns_sip -direction ns_direction
+                expr $ns_ipactnum==2 &&  [expr [string first $addr(SMB,PORT3) $ns_sip ]!=-1] &&  [expr [string first $natIP $ns_sip ]!=-1] &&  [expr [string first "I" $ns_direction ]!=-1] &&  [expr [string first "O" $ns_direction ]!=-1] passed!
+[2026-05-21 02:07:01] [Check] [info] Index: 1.3
+Description: 可以看到NetStream的cache中流记录egress方向NS表项为NAT转换后地址；ingress方向Netstream表项为NAT转换前地址；
+Result: passed
+[2026-05-21 02:07:09] [Step] [info] Index: 2
+Description: 用例步骤3-4：DUT1上配置acl匹配TCP报文，配置本地策略路由将DUT1上发出的TCP报文下一跳修改为DUT2,PORT2接口；并在DUT1,PORT4接口上使能双向报文统计功能；
+        从测试仪上构造流量，从SMB上to_Eth1和to_Eth7接口上打入目的为对方的TCP报文，DUT1上查看NS统计信息，egress方向的NS表项接口是DUT1,PORT4，
+        ingress方向NS表项接口是DUT1,PORT3；
+[2026-05-21 02:07:28] [GENERAL] [info] Custom check arguments DUT1 getIPNetStreamCache -ipActive ns_ipactnum -direction ns_direction -intf ns_intf_out
+                expr $ns_ipactnum>=1 &&  [string equal -nocase $ns_direction O] && [string equal -nocase $ns_intf_out $intf(DUT1,PORT4)] passed!
+[2026-05-21 02:07:28] [Check] [info] Index: 2.1
+Description: 可以看到NetStream的cache中流记录egress方向NS表项接口为DUT1,PORT4
+Result: passed
+[2026-05-21 02:07:33] [GENERAL] [info] Custom check arguments DUT1 getIPNetStreamCache -ipActive ns_ipactnum -direction ns_direction -intf ns_intf_in
+                expr $ns_ipactnum>=1 &&  [string equal -nocase $ns_direction I] && [string equal -nocase $ns_intf_in $intf(DUT1,PORT3)] passed!
+[2026-05-21 02:07:33] [Check] [info] Index: 2.2
+Description: 可以看到NetStream的cache中流记录ingress方向Netstream表项接口为DUT1,PORT3；
+Result: passed
+[2026-05-21 02:07:59] [Step] [info] Index: 3
+Description: 用例步骤1-2：DUT1上创建VPN，Eth1、Eth2、Eth3接口绑定该VPN；从测试仪上构造ipv4流量，
+        从SMB上to_Eth1和to_Eth7接口上打入目的为对方的流量，源地址不断跳变，
+        并指定PC1为输出统计报文目的地址，Eth3为源接口，DUT1上查看ipv4Netstream统计信息，双方向的流量均能被正确统计
+[2026-05-21 02:08:26] [GENERAL] [info] Custom check arguments DUT1 getIPNetStreamCache -ipActive ns_ipactnum -type ns_type -sIP ns_sip  -dIP ns_dip -direction ns_direction
+                expr $ns_ipactnum ==10 && [expr [string first "O" $ns_direction]!=-1] &&  [expr [string first "I" $ns_direction]!=-1] && [expr [string first $addr(SMB,PORT1) $ns_dip]!=-1] &&  [expr [string first $addr(SMB,PORT1) $ns_sip]!=-1] passed!
+[2026-05-21 02:08:26] [Check] [info] Index: 3.1
+Description: 可以看到NetStream的cache中流记录信息
+Result: passed
+[2026-05-21 02:08:26] [Step] [info] Index: 4
+Description: 用例步骤3：DUT1上开启AS聚合功能后，指定PC1为输出聚合统计报文目的地址，Eth3为源接口，重复step1-2，有结果1；
+[2026-05-21 02:08:29] [GENERAL] [info] Custom check arguments DUT1 getIPNetStreamCache -ipActive ns_ipactnum -type ns_type -sIP ns_sip  -dIP ns_dip -direction ns_direction
+                expr $ns_ipactnum ==10 && [expr [string first "O" $ns_direction]!=-1] &&  [expr [string first "I" $ns_direction]!=-1] && [expr [string first $addr(SMB,PORT1) $ns_dip]!=-1] &&  [expr [string first $addr(SMB,PORT1) $ns_sip]!=-1] passed!
+[2026-05-21 02:08:29] [Check] [info] Index: 4.1
+Description: 可以看到NetStream的cache中流记录信息
+Result: passed
+[2026-05-21 02:09:01] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addStaticARPEntry >> Command has been executed failed !
+[2026-05-21 02:09:34] [Step] [info] Index: 5
+Description: DUT1上创建VPN，Eth1、Eth2、Eth3接口绑定该VPN；从测试仪上构造ipv6流量，
+		从SMB上to_Eth1和to_Eth7接口上打入目的为对方的流量，源地址不断跳变，
+		并指定PC1为输出统计报文目的地址，Eth3为源接口，DUT1上查看ipv6 Netstream统计信息，流量均能被正确统计
+[2026-05-21 02:10:06] [GENERAL] [info] Custom check arguments DUT1 getIPv6NetStreamCache  -ipv6Active ns_ipv6actnum  
+                		expr $ns_ipv6actnum >= 10 passed!
+[2026-05-21 02:10:06] [Check] [info] Index: 5.1
+Description: 可以看到NetStream的cache中流记录信息
+Result: passed
+[2026-05-21 02:10:07] [GENERAL] [info] Custom check arguments DUT1 getIPv6NetStreamCache -ipv6Active ns_ipv6actnum -sIP ns_sip -dIP ns_dip -intf ns_intf -direction ns_direction  
+            		#获取第i条报文的源IP地址
+            		set src_ip_1 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT1) $i]
+            		set src_ip_2 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT3) $i]
+            		#获取第i条报文的源IP地址在源IP地址列表中位置
+            	    set loc_1 [lsearch $ns_sip $src_ip_1]
+            	    set loc_2 [lsearch $ns_sip $src_ip_2]
+            		set thesip_1   [lindex $ns_sip $loc_1]
+                    set thedip_1   [lindex $ns_dip $loc_1]
+                    set theintf_1  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_1]]
+                    set thedrct_1  [lindex $ns_direction $loc_1]
+                    set thesip_2   [lindex $ns_sip $loc_2]
+                    set thedip_2   [lindex $ns_dip $loc_2]
+                    set theintf_2  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_2]]
+                    set thedrct_2  [lindex $ns_direction $loc_2]
+                    expr [string equal -nocase $thesip_1 $src_ip_1] && [string equal -nocase $thedip_1 $addr6(SMB,PORT3)] &&  [string equal -nocase $theintf_1 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_1 "I"] &&  [string equal -nocase $thesip_2 $src_ip_2] && [string equal -nocase $thedip_2 $addr6(SMB,PORT1)] &&  [string equal -nocase $theintf_2 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_2 "O"] failed!
+[2026-05-21 02:10:07] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:10:11] [GENERAL] [info] Custom check arguments DUT1 getIPv6NetStreamCache -ipv6Active ns_ipv6actnum -sIP ns_sip -dIP ns_dip -intf ns_intf -direction ns_direction  
+            		#获取第i条报文的源IP地址
+            		set src_ip_1 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT1) $i]
+            		set src_ip_2 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT3) $i]
+            		#获取第i条报文的源IP地址在源IP地址列表中位置
+            	    set loc_1 [lsearch $ns_sip $src_ip_1]
+            	    set loc_2 [lsearch $ns_sip $src_ip_2]
+            		set thesip_1   [lindex $ns_sip $loc_1]
+                    set thedip_1   [lindex $ns_dip $loc_1]
+                    set theintf_1  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_1]]
+                    set thedrct_1  [lindex $ns_direction $loc_1]
+                    set thesip_2   [lindex $ns_sip $loc_2]
+                    set thedip_2   [lindex $ns_dip $loc_2]
+                    set theintf_2  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_2]]
+                    set thedrct_2  [lindex $ns_direction $loc_2]
+                    expr [string equal -nocase $thesip_1 $src_ip_1] && [string equal -nocase $thedip_1 $addr6(SMB,PORT3)] &&  [string equal -nocase $theintf_1 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_1 "I"] &&  [string equal -nocase $thesip_2 $src_ip_2] && [string equal -nocase $thedip_2 $addr6(SMB,PORT1)] &&  [string equal -nocase $theintf_2 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_2 "O"] failed!
+[2026-05-21 02:10:11] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:10:15] [GENERAL] [info] Custom check arguments DUT1 getIPv6NetStreamCache -ipv6Active ns_ipv6actnum -sIP ns_sip -dIP ns_dip -intf ns_intf -direction ns_direction  
+            		#获取第i条报文的源IP地址
+            		set src_ip_1 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT1) $i]
+            		set src_ip_2 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT3) $i]
+            		#获取第i条报文的源IP地址在源IP地址列表中位置
+            	    set loc_1 [lsearch $ns_sip $src_ip_1]
+            	    set loc_2 [lsearch $ns_sip $src_ip_2]
+            		set thesip_1   [lindex $ns_sip $loc_1]
+                    set thedip_1   [lindex $ns_dip $loc_1]
+                    set theintf_1  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_1]]
+                    set thedrct_1  [lindex $ns_direction $loc_1]
+                    set thesip_2   [lindex $ns_sip $loc_2]
+                    set thedip_2   [lindex $ns_dip $loc_2]
+                    set theintf_2  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_2]]
+                    set thedrct_2  [lindex $ns_direction $loc_2]
+                    expr [string equal -nocase $thesip_1 $src_ip_1] && [string equal -nocase $thedip_1 $addr6(SMB,PORT3)] &&  [string equal -nocase $theintf_1 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_1 "I"] &&  [string equal -nocase $thesip_2 $src_ip_2] && [string equal -nocase $thedip_2 $addr6(SMB,PORT1)] &&  [string equal -nocase $theintf_2 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_2 "O"] failed!
+[2026-05-21 02:10:15] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:10:18] [GENERAL] [info] Custom check arguments DUT1 getIPv6NetStreamCache -ipv6Active ns_ipv6actnum -sIP ns_sip -dIP ns_dip -intf ns_intf -direction ns_direction  
+            		#获取第i条报文的源IP地址
+            		set src_ip_1 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT1) $i]
+            		set src_ip_2 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT3) $i]
+            		#获取第i条报文的源IP地址在源IP地址列表中位置
+            	    set loc_1 [lsearch $ns_sip $src_ip_1]
+            	    set loc_2 [lsearch $ns_sip $src_ip_2]
+            		set thesip_1   [lindex $ns_sip $loc_1]
+                    set thedip_1   [lindex $ns_dip $loc_1]
+                    set theintf_1  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_1]]
+                    set thedrct_1  [lindex $ns_direction $loc_1]
+                    set thesip_2   [lindex $ns_sip $loc_2]
+                    set thedip_2   [lindex $ns_dip $loc_2]
+                    set theintf_2  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_2]]
+                    set thedrct_2  [lindex $ns_direction $loc_2]
+                    expr [string equal -nocase $thesip_1 $src_ip_1] && [string equal -nocase $thedip_1 $addr6(SMB,PORT3)] &&  [string equal -nocase $theintf_1 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_1 "I"] &&  [string equal -nocase $thesip_2 $src_ip_2] && [string equal -nocase $thedip_2 $addr6(SMB,PORT1)] &&  [string equal -nocase $theintf_2 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_2 "O"] failed!
+[2026-05-21 02:10:18] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:10:22] [GENERAL] [info] Custom check arguments DUT1 getIPv6NetStreamCache -ipv6Active ns_ipv6actnum -sIP ns_sip -dIP ns_dip -intf ns_intf -direction ns_direction  
+            		#获取第i条报文的源IP地址
+            		set src_ip_1 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT1) $i]
+            		set src_ip_2 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT3) $i]
+            		#获取第i条报文的源IP地址在源IP地址列表中位置
+            	    set loc_1 [lsearch $ns_sip $src_ip_1]
+            	    set loc_2 [lsearch $ns_sip $src_ip_2]
+            		set thesip_1   [lindex $ns_sip $loc_1]
+                    set thedip_1   [lindex $ns_dip $loc_1]
+                    set theintf_1  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_1]]
+                    set thedrct_1  [lindex $ns_direction $loc_1]
+                    set thesip_2   [lindex $ns_sip $loc_2]
+                    set thedip_2   [lindex $ns_dip $loc_2]
+                    set theintf_2  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_2]]
+                    set thedrct_2  [lindex $ns_direction $loc_2]
+                    expr [string equal -nocase $thesip_1 $src_ip_1] && [string equal -nocase $thedip_1 $addr6(SMB,PORT3)] &&  [string equal -nocase $theintf_1 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_1 "I"] &&  [string equal -nocase $thesip_2 $src_ip_2] && [string equal -nocase $thedip_2 $addr6(SMB,PORT1)] &&  [string equal -nocase $theintf_2 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_2 "O"] failed!
+[2026-05-21 02:10:22] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:10:25] [GENERAL] [info] Custom check arguments DUT1 getIPv6NetStreamCache -ipv6Active ns_ipv6actnum -sIP ns_sip -dIP ns_dip -intf ns_intf -direction ns_direction  
+            		#获取第i条报文的源IP地址
+            		set src_ip_1 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT1) $i]
+            		set src_ip_2 [::ipaddress::incr_ipv6_address $addr6(SMB,PORT3) $i]
+            		#获取第i条报文的源IP地址在源IP地址列表中位置
+            	    set loc_1 [lsearch $ns_sip $src_ip_1]
+            	    set loc_2 [lsearch $ns_sip $src_ip_2]
+            		set thesip_1   [lindex $ns_sip $loc_1]
+                    set thedip_1   [lindex $ns_dip $loc_1]
+                    set theintf_1  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_1]]
+                    set thedrct_1  [lindex $ns_direction $loc_1]
+                    set thesip_2   [lindex $ns_sip $loc_2]
+                    set thedip_2   [lindex $ns_dip $loc_2]
+                    set theintf_2  [CCmwDevice::IntfTypeComplete [lindex $ns_intf $loc_2]]
+                    set thedrct_2  [lindex $ns_direction $loc_2]
+                    expr [string equal -nocase $thesip_1 $src_ip_1] && [string equal -nocase $thedip_1 $addr6(SMB,PORT3)] &&  [string equal -nocase $theintf_1 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_1 "I"] &&  [string equal -nocase $thesip_2 $src_ip_2] && [string equal -nocase $thedip_2 $addr6(SMB,PORT1)] &&  [string equal -nocase $theintf_2 $l3intf(DUT1,PORT1)] && [string equal -nocase $thedrct_2 "O"] failed!
+[2026-05-21 02:10:25] [Check] [info] Index: 5.2
+Description: 第 1 条流记录的信息正确
+Result: failed
+[2026-05-21 02:10:25] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "thesip_1:$thesip_1
+                                           thedip_1:$thedip_1
+                                           theintf_1:$theintf_1
+                                           thedrct_1:$thedrct_1
+                                           thesip_2:$thesip_2
+                                           thedip_2:$thedip_2
+                                           theintf_2:$theintf_2
+                                           thedrct_2:$thedrct_2
+                                           "
+[2026-05-21 02:10:25] [GENERAL] [info] 测试调试信息：  thesip_1:
+                                           thedip_1:
+                                           theintf_1:
+                                           thedrct_1:
+                                           thesip_2:
+                                           thedip_2:
+                                           theintf_2:
+                                           thedrct_2:
+[2026-05-21 02:10:25] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr6(SMB,PORT1): 1000::2
+addr6(SMB,PORT3): 1100::2
+l3intf(DUT1,PORT1): GigabitEthernet2/0/0
+i: 1
+ns_sip: 
+src_ip_1: 1000::3
+src_ip_2: 1100::3
+loc_1: -1
+ns_dip: 
+ns_intf: 
+ns_direction: 
+loc_2: -1
+thesip_1: 
+thedip_1: 
+theintf_1: 
+thedrct_1: 
+thesip_2: 
+thedip_2: 
+theintf_2: 
+thedrct_2: 
+[2026-05-21 02:10:25] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ipv6 netstream cache, screen: display ipv6 netstream cacheIPv6 NetStream cache information:  Active flow timeout               : 60 min  Inactive flow timeout             : 600 sec  Max number of entries             : 2048  IPv6 active flow entries          : 14  MPLS active flow entries          : 0  IPL2 active flow entries          : 0  IPv6 flow entries counted         : 0  MPLS flow entries counted         : 0  IPL2 flow entries counted         : 0  Last statistics resetting time    : 05/21/2026 at 02:19:40IPv6 packet size distribution (10739 packets in total): 1-32   64   96  128  160  192  224  256  288  320  352  384  416  448  480 .000 .000 .000 .000 .000 .999 .000 .000 .000 .000 .000 .000 .000 .000 .000  512  544  576 1024 1536 2048 2560 3072 3584 4096 4608 >4608 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 Protocol          Total   Packets     Flows   Packets  Active(sec)  Idle(sec)                   Flows   /sec        /sec    /flow    /flow        /flow------------------------------------------------------------------------------Type DstIP(Port)        SrcIP(Port)        Pro TC  FlowLbl If(Direct)  Pkts     DstMAC(VLAN)       SrcMAC(VLAN)     TopLblType(IP/MASK)Lbl-Exp-S-List------------------------------------------------------------------------------[H3C]}
+[2026-05-21 02:10:25] [Check] [info] Index: 5.3
+Description: 第 2 条流记录的信息正确
+Result: skip
+[2026-05-21 02:10:25] [Check] [info] Index: 5.4
+Description: 第 3 条流记录的信息正确
+Result: skip
+[2026-05-21 02:10:25] [Check] [info] Index: 5.5
+Description: 第 4 条流记录的信息正确
+Result: skip
+[2026-05-21 02:10:25] [Check] [info] Index: 5.6
+Description: 第 5 条流记录的信息正确
+Result: skip
+[2026-05-21 02:10:25] [Step] [info] Index: 6
+Description: DUT1上开启AS聚合功能后，指定PC1为输出聚合统计报文目的地址，Eth3为源接口，重复step1-2，有结果1；
+[2026-05-21 02:10:29] [Check] [info] Index: 6.1
+Description: 可以看到NetStream的cache中流记录信息
+Result: skip
+[2026-05-21 02:10:29] [Check] [info] Index: 6.2
+Description: 第 1 条流记录的信息正确
+Result: skip
+[2026-05-21 02:10:29] [Check] [info] Index: 6.3
+Description: 第 2 条流记录的信息正确
+Result: skip
+[2026-05-21 02:10:29] [Check] [info] Index: 6.4
+Description: 第 3 条流记录的信息正确
+Result: skip
+[2026-05-21 02:10:29] [Check] [info] Index: 6.5
+Description: 第 4 条流记录的信息正确
+Result: skip
+[2026-05-21 02:10:29] [Check] [info] Index: 6.6
+Description: 第 5 条流记录的信息正确
+Result: skip
+[2026-05-21 02:11:40] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:11:40] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:11:40] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:11:41] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:11:41] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:11:41] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:11:45] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:11:45] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:11:45] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:11:47] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:11:47] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:11:47] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:11:51] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:11:51] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:11:51] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:11:52] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:11:52] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:11:52] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:12:01] [GENERAL] [info] 
+[2026-05-21 02:12:01] [TestCase] [info] CHECK项执行时间: 33.178s
+[2026-05-21 02:12:01] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:12:01] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-21 02:12:01] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:12:01] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:12:01] [Device] [info] 设备窗口日志:
+[2026-05-21 02:12:01] [Device] [info] DUT3: <a href="DUT3_231684_42043870_20260521020544.log" target="_blank">DUT3_231684_42043870_20260521020544</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42043870_20260521020549.log" target="_blank">DUT1_231684_42043870_20260521020549</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42043870_20260521020554.log" target="_blank">DUT2_231684_42043870_20260521020554</a><div>&nbsp;</div>
+[2026-05-21 02:12:01] [TestInstrument] [info] TestMaster: <a href="TestMaster_NetStream_20.1.13.36.7.2_1_1_1_20260521020544.xml" target="_blank">TestMaster_NetStream_20.1.13.36.7.2_1_1_1_20260521020544</a><div>&nbsp;</div>
+[2026-05-21 02:12:01] [GENERAL] [info] TestCase End

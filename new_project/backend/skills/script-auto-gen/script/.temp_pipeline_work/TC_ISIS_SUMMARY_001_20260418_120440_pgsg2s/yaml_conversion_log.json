@@ -1,0 +1,83 @@
+{
+  "test_case_id": "TC_ISIS_SUMMARY_001",
+  "description": "验证IPv4 IS-IS Level-2路由聚合基本功能（summary命令）",
+  "conversion_time": "2026-04-18T12:12:00",
+  "last_updated": "2026-04-18T12:20:00",
+  "iterations": [
+    {
+      "round": 1,
+      "quality_score": 0.97,
+      "file": "rounds/yaml_round_1.yaml",
+      "reflection": "rounds/reflection_1.md",
+      "issues": ["测试仪流量步骤格式需优化", "参数较多可精简"]
+    },
+    {
+      "round": 2,
+      "quality_score": 1.00,
+      "file": "rounds/yaml_round_2.yaml",
+      "reflection": "rounds/reflection_2.md",
+      "improvements": ["修复任务2 verify字段缺失", "修复任务5验证点1 expect_match缺失", "增加路由收敛wait步骤", "完善Schema参数描述", "优化Teardown顺序"],
+      "audit_feedback_addressed": {
+        "score_before": 0.70,
+        "issues_fixed": [
+          "任务2缺少verify字段 - 已添加完整verify（display isis peer + State\\s*:\\s*Up）",
+          "任务5验证点1缺少expect_match - 已增强为多模式匹配（10\\.2\\.0\\.0/16 + U）"
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "quality_score": 1.00,
+      "file": "rounds/yaml_round_3.yaml",
+      "reflection": "rounds/reflection_3.md",
+      "improvements": ["完善拓扑描述", "补充H3C命令参考技术细节", "参数描述精确化"]
+    }
+  ],
+  "final_output": "test_case.yaml",
+  "best_round": 2,
+  "final_quality_score": 1.00,
+  "keywords_extracted": ["IS-IS", "summary", "route aggregation", "Level-2", "IPv4", "display isis peer", "display isis route ipv4"],
+  "commands_verified": [
+    {
+      "command": "summary ip-address { mask-length | mask } [level-1 | level-1-2 | level-2]",
+      "source": "cmd_ke - IS-IS配置命令",
+      "status": "verified"
+    },
+    {
+      "command": "display isis peer",
+      "source": "cmd_ke - IS-IS配置命令",
+      "status": "verified"
+    },
+    {
+      "command": "display isis route [ipv4]",
+      "source": "cmd_ke - IS-IS配置命令",
+      "status": "verified"
+    },
+    {
+      "command": "display ip routing-table protocol isis",
+      "source": "cmd_ke",
+      "status": "verified"
+    },
+    {
+      "command": "display fib ip-address mask-length",
+      "source": "cmd_ke - IP转发基础配置命令",
+      "status": "verified"
+    },
+    {
+      "command": "display current-configuration configuration isis",
+      "source": "cmd_ke - 配置文件管理命令",
+      "status": "verified"
+    }
+  ],
+  "device_mapping": {
+    "DUT1": "DUT1",
+    "DUT2": "DUT2",
+    "Tester1": "TestMaster1"
+  },
+  "neighbor_status_format": "structured",
+  "verification_rules_applied": [
+    "not_expect_match用于验证路由不存在",
+    "expect_match使用正则表达式",
+    "H3C验证逻辑清理规范"
+  ]
+}

@@ -1,0 +1,177 @@
+[2026-05-20 23:52:54] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:52:54] [TestCase] [info] Index: 20.1.5.11.2.9.4_1
+Title: rib通知协议平滑时间
+Level: 3
+Weight: 1
+Module: Route-Management
+Type: FUN
+Design: 2.9.4 修改各个协议的存活时间，测试rib通知协议的平滑时间是否正确
+Author: liuyongkui 07806
+Limitation: 适用于支持主备倒换设备
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/dd07e5c4/Route-Management_20.1.5.11_12.topo/231681/30.1.5.11_Route-Management/Route-Management_20.1.5.11.2.9.4_1_1_12.tcl
+[2026-05-20 23:52:54] [Topology] [info] Name: Route-Management_20.1.5.11_12.topo
+Description: DUT1     CmwV9Device
+		DUT2     CmwV9Device	
+	        DUT3     CmwV9Device
+		
+		DUT1 PORT2, DUT2 PORT2 		
+		DUT2 PORT1, DUT3 PORT1
+Picture: ./topos/Route-Management_20.1.5.11_12_20260520234327.png
+Map: DUT1 <===> DUT2 [10.144.42.52:20816]
+  PORT2 <----> Vlan-Interface2005(GigabitEthernet2/0/0)
+  loop1 <----> loopback1
+DUT2 <===> DUT1 [10.144.42.52:20800,10.144.42.52:20801]
+  PORT2 <----> Vlan-Interface2004(GigabitEthernet2/0/2)
+  PORT1 <----> Vlan-Interface2000(GigabitEthernet2/0/0)
+DUT3 <===> DUT3 [10.144.42.52:20784]
+  PORT1 <----> Vlan-Interface2001(GigabitEthernet2/0/0)
+  loop1 <----> loopback1
+
+Alias: 
+[2026-05-20 23:52:57] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231681_42041391 成功！
+[2026-05-20 23:52:58] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:53:02] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231681_42041391 成功！
+[2026-05-20 23:53:03] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 23:53:07] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42041391_2 成功！
+[2026-05-20 23:53:12] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42041391 成功！
+[2026-05-20 23:53:13] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:53:13] [Device] [info] 设备版本信息:
+[2026-05-20 23:53:13] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:54:02] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-rib-ipv4]protocol unr lifetime 200
+[2026-05-20 23:54:02] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::setRibProtolLifeTime >> Command has been executed failed !
+[2026-05-20 23:54:02] [Step] [info] Index: 1
+Description: 未启动标签协议的情况下，单独倒换路由协议进程，rib通知各协议的平滑时间按路由协议的最大值计算
+[2026-05-20 23:54:41] [Device] [warning] DUT2 ( DUT1 ) : DIRECTSmoothTime:750 is not right!
+[2026-05-20 23:54:41] [Device] [warning] DUT2 ( DUT1 ) : STATICSmoothTime:750 is not right!
+[2026-05-20 23:54:41] [Device] [warning] DUT2 ( DUT1 ) : OSPFSmoothTime:750 is not right!
+[2026-05-20 23:54:41] [Device] [warning] DUT2 ( DUT1 ) : ISISSmoothTime:750 is not right!
+[2026-05-20 23:54:41] [Device] [warning] DUT2 ( DUT1 ) : RIPSmoothTime:750 is not right!
+[2026-05-20 23:54:41] [Device] [warning] DUT2 ( DUT1 ) : LDPSmoothTime:750 is not right!
+[2026-05-20 23:54:41] [Device] [warning] DUT2 ( DUT1 ) : SLSPSmoothTime:750 is not right!
+[2026-05-20 23:54:41] [GENERAL] [info] Custom check arguments DUT2 resetRibLog
+            DUT2 setPlacementReoptimize
+            expr [DUT2 chkRibLog -ribEnterGR "RibGR shift to GrStart" -time $ospftime] == 1 failed!
+[2026-05-20 23:54:41] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:54:58] [Device] [warning] DUT2 ( DUT1 ) : DIRECTSmoothTime:750 is not right!
+[2026-05-20 23:54:58] [Device] [warning] DUT2 ( DUT1 ) : STATICSmoothTime:750 is not right!
+[2026-05-20 23:54:58] [Device] [warning] DUT2 ( DUT1 ) : OSPFSmoothTime:750 is not right!
+[2026-05-20 23:54:58] [Device] [warning] DUT2 ( DUT1 ) : ISISSmoothTime:750 is not right!
+[2026-05-20 23:54:58] [Device] [warning] DUT2 ( DUT1 ) : RIPSmoothTime:750 is not right!
+[2026-05-20 23:54:58] [Device] [warning] DUT2 ( DUT1 ) : SLSPSmoothTime:750 is not right!
+[2026-05-20 23:54:58] [GENERAL] [info] Custom check arguments DUT2 resetRibLog
+            DUT2 setPlacementReoptimize
+            expr [DUT2 chkRibLog -ribEnterGR "RibGR shift to GrStart" -time $ospftime] == 1 failed!
+[2026-05-20 23:54:58] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:55:14] [Device] [warning] DUT2 ( DUT1 ) : DIRECTSmoothTime:750 is not right!
+[2026-05-20 23:55:14] [Device] [warning] DUT2 ( DUT1 ) : STATICSmoothTime:750 is not right!
+[2026-05-20 23:55:14] [Device] [warning] DUT2 ( DUT1 ) : OSPFSmoothTime:750 is not right!
+[2026-05-20 23:55:14] [Device] [warning] DUT2 ( DUT1 ) : ISISSmoothTime:750 is not right!
+[2026-05-20 23:55:14] [Device] [warning] DUT2 ( DUT1 ) : RIPSmoothTime:750 is not right!
+[2026-05-20 23:55:14] [Device] [warning] DUT2 ( DUT1 ) : SLSPSmoothTime:750 is not right!
+[2026-05-20 23:55:14] [GENERAL] [info] Custom check arguments DUT2 resetRibLog
+            DUT2 setPlacementReoptimize
+            expr [DUT2 chkRibLog -ribEnterGR "RibGR shift to GrStart" -time $ospftime] == 1 failed!
+[2026-05-20 23:55:14] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:55:31] [Device] [warning] DUT2 ( DUT1 ) : DIRECTSmoothTime:750 is not right!
+[2026-05-20 23:55:31] [Device] [warning] DUT2 ( DUT1 ) : STATICSmoothTime:750 is not right!
+[2026-05-20 23:55:31] [Device] [warning] DUT2 ( DUT1 ) : OSPFSmoothTime:750 is not right!
+[2026-05-20 23:55:31] [Device] [warning] DUT2 ( DUT1 ) : ISISSmoothTime:750 is not right!
+[2026-05-20 23:55:31] [Device] [warning] DUT2 ( DUT1 ) : RIPSmoothTime:750 is not right!
+[2026-05-20 23:55:31] [Device] [warning] DUT2 ( DUT1 ) : SLSPSmoothTime:750 is not right!
+[2026-05-20 23:55:31] [GENERAL] [info] Custom check arguments DUT2 resetRibLog
+            DUT2 setPlacementReoptimize
+            expr [DUT2 chkRibLog -ribEnterGR "RibGR shift to GrStart" -time $ospftime] == 1 failed!
+[2026-05-20 23:55:31] [Check] [info] Index: 1.1
+Description: 倒换rib进程的，获取rib通知协议的保活时间正确
+Result: failed
+[2026-05-20 23:55:31] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "rib通知协议平滑时间应该为：$ospftime"
+[2026-05-20 23:55:31] [GENERAL] [info] 测试调试信息：  rib通知协议平滑时间应该为：750
+[2026-05-20 23:55:31] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+ospftime: 750
+[2026-05-20 23:55:31] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: system-viewprobe, screen: <H3C>} {::DUT2 cmd: system-viewprobe, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT2 cmd: system-viewprobe, screen: probe[H3C-probe]} {::DUT2 cmd: reset system internal rib log, screen: reset system internal rib log[H3C-probe]} {::DUT2 cmd: system-view, screen: <H3C>} {::DUT2 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT2 cmd: system-viewprobe, screen: <H3C>} {::DUT2 cmd: system-viewprobe, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT2 cmd: system-viewprobe, screen: probe[H3C-probe]} {::DUT2 cmd: display system internal rib log, screen: display system internal rib log260520 16:01:04:794 Proc Stop event.260520 16:01:04:814 Close the listen for protocol.260520 16:01:04:814 FD:155 is set deleting by stop.260520 16:01:04:814 FD:156 is set deleting by stop.260520 16:01:04:814 FD:157 is set deleting by stop.260520 16:01:04:814 FD:158 is set deleting by stop.260520 16:01:04:814 FD:160 is set deleting by stop.260520 16:01:04:814 FD:161 is set deleting by stop.260520 16:01:04:814 FD:152 is set deleting by stop.260520 16:01:04:814 FD:165 is set deleting by stop.260520 16:01:04:814 FD:167 is set deleting by stop.260520 16:01:04:814 FD:169 is set deleting by stop.260520 16:01:04:814 FD:170 is set deleting by stop.260520 16:01:04:814 FD:146 is set deleting by stop.260520 16:01:04:814 FD:148 is set deleting by stop.260520 16:01:04:820 RIB set stable:255, ret:0260520 16:01:04:825 Proc DeGrade event.260520 16:01:04:825 RIB DeGrade set routing-table limit default value260520 16:01:04:865 Clean batch common id 11260520 16:01:04:866 Proc smooth proto:SLSP, Flag:1260520 16:01:04:874 Proc smooth proto:SLSP, Flag:2260520 16:01:04:874 Proc smooth proto:BGP-default(0), Flag:1260520 16:01:04:885 Proc smooth proto:DIRECT, Flag:1260520 16:01:05:315 Proc smooth proto:OSPF, Flag:1260520 16:01:05:832 Proc smooth proto:STATIC, Flag:1260520 16:01:05:832 Proc smooth proto:STATIC, Flag:2260520 16:01:05:833 Proc smooth proto:OpenR, Flag:1260520 16:01:05:833 Proc smooth proto:OpenR, Flag:2260520 16:01:05:833 Proc smooth proto:GUARD, Flag:1260520 16:01:05:833 Proc smooth proto:GUARD, Flag:2260520 16:01:05:837 Proc smooth proto:ISIS, Flag:1260520 16:01:05:837 Set UPA node stale, count:0.260520 16:01:05:991 Proc smooth proto:RIP, Flag:1260520 16:01:06:316 Proc smooth proto:OSPF, Flag:2260520 16:01:06:838 Proc smooth proto:ISIS, Flag:2260520 16:01:06:839 Del stale UPA node, count:0.260520 16:01:06:991 Proc smooth proto:RIP, Flag:2260520 16:01:07:202 Proc smooth proto:BGP-default(0), Flag:2260520 16:01:08:885 Proc smooth proto:DIRECT, Flag:2260520 16:01:21:412 RM listen fd:134, port:2170, lipaddr:32768260520 16:01:21:412 RM listen fd:134 set re-use opt ret:0 errno:11260520 16:01:21:412 RM listen fd:134 bind ret:0 errno:11260520 16:01:21:413 RM listen fd:134 listen ret:0 errno:11260520 16:01:21:413 Proc UpGrade event.260520 16:01:21:418 RIB Recover NBR seq 14, DBM Len 4.260520 16:01:21:423 RIB Recover inter-protocol fast-reroute count:0260520 16:01:21:424 RIB Recover flush route attribute,  ipv4 0, ipv6 0260520 16:01:21:426 RIB Recover routing-table limit 4294967295 simply-alert260520 16:01:21:426 RIB Recover ipv4 BGP rely policy 260520 16:01:21:426 RIB Recover primary-path-detect bfd count:0260520 16:01:21:427 RIB Recover inter-protocol ECMP count:0260520 16:01:21:441 RIB set stable:0, ret:0260520 16:01:21:441 RIB upgrade NSRState:All-Finished, GRState:Phase2-CalcEnd260520 16:01:21:441 Send VN smooth start msg to FIB, family:2, bytes:4.260520 16:01:21:441 Send ATTR smooth start message to FIB, family:2.260520 16:01:21:441 Send VN smooth end msg to FIB, family:2, bytes:4.260520 16:01:21:441 Send ATTR smooth end message to FIB, family:2.260520 16:01:21:441 Send SID smooth start msg to FIB, family:2, bytes:4.260520 16:01:21:441 Send SID smooth end msg to FIB, family:2, bytes:4.260520 16:01:21:442 RIB set HA stable:0, ret:0260520 16:01:21:445 DIRECT recv dbm-recover evt in Init state.260520 16:01:21:445 DIRECT shift from Init to Listen.260520 16:01:21:445 DIRECT waits until 480s 0ms later, fd:145.260520 16:01:21:445 STATIC recv dbm-recover evt in Init state.260520 16:01:21:445 STATIC shift from Init to Listen.260520 16:01:21:445 STATIC waits until 480s 0ms later, fd:146.260520 16:01:21:445 OpenR recv dbm-recover evt in Init state.260520 16:01:21:445 OpenR shift from Init to Listen.260520 16:01:21:445 OpenR waits until 900s 0ms later, fd:147.260520 16:01:21:445 GUARD recv dbm-recover evt in Init state.260520 16:01:21:445 GUARD shift from Init to Listen.260520 16:01:21:445 GUARD waits until 900s 0ms later, fd:148.260520 16:01:21:445 OSPF recv dbm-recover evt in Init state.260520 16:01:21:445 OSPF shift from Init to Listen.260520 16:01:21:445 OSPF waits until 750s 0ms later, fd:149.260520 16:01:21:445 BGP-default(0) recv dbm-recover evt in Init state.260520 16:01:21:445 BGP-default(0) shift from Init to Listen.260520 16:01:21:445 BGP-default(0) waits until 500s 0ms later, fd:150.260520 16:01:21:445 RIP recv dbm-recover evt in Init state.260520 16:01:21:445 RIP shift from Init to Listen.260520 16:01:21:445 RIP waits until 600s 0ms later, fd:151.260520 16:01:21:445 SLSP recv dbm-recover evt in Init state.260520 16:01:21:445 SLSP shift from Init to Listen.260520 16:01:21:445 SLSP waits until 480s 0ms later, fd:152.260520 16:01:21:446 ISIS recv dbm-recover evt in Init state.260520 16:01:21:446 ISIS shift from Init to Listen.260520 16:01:21:446 ISIS waits until 700s 0ms later, fd:153.260520 16:01:21:446 RM listen fd:154, port:2149, lipaddr:32768260520 16:01:21:446 RM listen fd:154 set re-use opt ret:0 errno:0260520 16:01:21:446 RM listen fd:154 bind ret:0 errno:0260520 16:01:21:446 RM listen fd:154 listen ret:0 errno:0260520 16:01:21:446 Open the listen for protocol 154260520 16:01:21:447 SLSP recv register evt in Listen state.260520 16:01:21:447 SLSP shift from Listen to Active.260520 16:01:21:447 SLSP waits until 480s 0ms later, fd:152.260520 16:01:21:447 Converge: SLSP start convergence-timer(159).260520 16:01:21:447 Send SMOOTHTIME to SLSP, time:1380, fd:157, family:2.260520 16:01:21:447 SLSP recv gr-start evt in Active state.260520 16:01:21:447 SLSP shift from Active to Start.260520 16:01:21:447 Inst:2(0) family(2) set attribute stale for proto(14).260520 16:01:21:447 Backup smooth proto:SLSP, usFlag:1260520 16:01:21:447 RibGR recv gr-start evt in Phase2-CalcEnd state for SLSP.260520 16:01:21:452 SLSP recv gr-end evt in Start state.260520 16:01:21:452 SLSP shift from Start to End.260520 16:01:21:452 SLSP finish proto GR job, close fd:152.260520 16:01:21:452 Inst:2(0) family(2) smooth attribute for proto(14).260520 16:01:21:452 Backup smooth proto:SLSP, usFlag:2260520 16:01:21:452 RibGR recv smooth-success msg for SLSP.260520 16:01:21:452 RibGR recv gr-end evt in Phase2-CalcEnd state for SLSP.260520 16:01:21:455 Proc Batch event.260520 16:01:21:455 Start batch backup nbr260520 16:01:21:455 End batch backup nbr260520 16:01:21:455 Start batch backup UPA260520 16:01:21:455 End batch backup UPA260520 16:01:21:455 Start batch backup SidList260520 16:01:21:455 End batch backup SidList260520 16:01:21:458 Clean batch common id 11260520 16:01:21:463 RIB set stable:1, ret:0260520 16:01:21:463 BGP-default(0) recv register evt in Listen state.260520 16:01:21:463 BGP-default(0) shift from Listen to Active.260520 16:01:21:463 BGP-default(0) waits until 500s 0ms later, fd:150.260520 16:01:21:463 Send SMOOTHTIME to BGP-default(0), time:1380, fd:152, family:2.260520 16:01:21:463 Send PULLRT to BGP-default(0), fd:152, family:2, Len:7.260520 16:01:21:463 set bgp instance default recvbuf 31457280 return 0260520 16:01:21:463 Converge: BGP-default(0) Recv convergeMsg.260520 16:01:21:463 Converge: All BGP have converged.260520 16:01:21:463 Converge: Notify SLSP Converged, return: 4.260520 16:01:21:466 DIRECT recv register evt in Listen state.260520 16:01:21:466 DIRECT shift from Listen to Active.260520 16:01:21:466 DIRECT waits until 480s 0ms later, fd:145.260520 16:01:21:466 Converge: DIRECT start convergence-timer(161).260520 16:01:21:466 Send SMOOTHTIME to DIRECT, time:1380, fd:160, family:2.260520 16:01:21:466 Send PULLRT to DIRECT, fd:160, family:2, Len:7.260520 16:01:21:466 DIRECT recv gr-start evt in Active state.260520 16:01:21:466 DIRECT shift from Active to Start.260520 16:01:21:466 Inst:2(0) family(2) set attribute stale for proto(1).260520 16:01:21:466 Backup smooth proto:DIRECT, usFlag:1260520 16:01:21:466 RibGR recv gr-start evt in Phase2-CalcEnd state for DIRECT.260520 16:01:21:468 BGP-default(0) recv gr-start evt in Active state.260520 16:01:21:468 BGP-default(0) shift from Active to Start.260520 16:01:21:468 Inst:2(0) family(2) set attribute stale for proto(10).260520 16:01:21:468 Inst:2(0) family(2) set attribute(0) stale flag for proto(10).260520 16:01:21:468 Inst:2(0) family(2) set attribute(2) stale flag for proto(10).260520 16:01:21:468 Backup smooth proto:BGP-default(0), usFlag:1260520 16:01:21:468 RibGR recv gr-start evt in Phase2-CalcEnd state for BGP-default(0).260520 16:01:21:582 RIB set HA stable:1, ret:0260520 16:01:22:310 OSPF recv register evt in Listen state.260520 16:01:22:310 OSPF shift from Listen to Active.260520 16:01:22:310 OSPF waits until 750s 0ms later, fd:149.260520 16:01:22:310 Converge: OSPF start convergence-timer(163).260520 16:01:22:310 Send SMOOTHTIME to OSPF, time:1380, fd:162, family:2.260520 16:01:22:310 Send PULLRT to OSPF, fd:162, family:2, Len:7.260520 16:01:22:311 OSPF recv gr-start evt in Active state.260520 16:01:22:311 OSPF shift from Active to Start.260520 16:01:22:311 Inst:2(0) family(2) set attribute stale for proto(5).260520 16:01:22:311 Backup smooth proto:OSPF, usFlag:1260520 16:01:22:311 OSPF recv gr-end evt in Start state.260520 16:01:22:311 OSPF shift from Start to End.260520 16:01:22:311 RibGR recv gr-start evt in Phase2-CalcEnd state for OSPF.260520 16:01:22:312 RIB set stable:2, ret:0260520 16:01:22:411 STATIC recv register evt in Listen state.260520 16:01:22:411 STATIC shift from Listen to Active.260520 16:01:22:411 STATIC waits until 480s 0ms later, fd:146.260520 16:01:22:411 Converge: STATIC start convergence-timer(166).260520 16:01:22:411 Send SMOOTHTIME to STATIC, time:1380, fd:165, family:2.260520 16:01:22:411 Send PULLRT to STATIC, fd:165, family:2, Len:7.260520 16:01:22:411 OpenR recv register evt in Listen state.260520 16:01:22:411 OpenR shift from Listen to Active.260520 16:01:22:411 OpenR waits until 900s 0ms later, fd:147.260520 16:01:22:411 Converge: OpenR start convergence-timer(168).260520 16:01:22:411 Send SMOOTHTIME to OpenR, time:1380, fd:167, family:2.260520 16:01:22:411 Send PULLRT to OpenR, fd:167, family:2, Len:7.260520 16:01:22:411 STATIC recv gr-start evt in Active state.260520 16:01:22:411 STATIC shift from Active to Start.260520 16:01:22:411 Inst:2(0) family(2) set attribute stale for proto(2).260520 16:01:22:411 Backup smooth proto:STATIC, usFlag:1260520 16:01:22:412 GUARD recv register evt in Listen state.260520 16:01:22:412 GUARD shift from Listen to Active.260520 16:01:22:412 GUARD waits until 900s 0ms later, fd:148.260520 16:01:22:412 Converge: GUARD start convergence-timer(170).260520 16:01:22:412 Send SMOOTHTIME to GUARD, time:1380, fd:169, family:2.260520 16:01:22:412 Send PULLRT to GUARD, fd:169, family:2, Len:7.260520 16:01:22:412 RibGR recv gr-start evt in Phase2-CalcEnd state for STATIC.260520 16:01:22:412 STATIC recv gr-end evt in Start state.260520 16:01:22:412 STATIC shift from Start to End.260520 16:01:22:412 STATIC finish proto GR job, close fd:146.260520 16:01:22:412 Inst:2(0) family(2) smooth attribute for proto(2).260520 16:01:22:413 Backup smooth proto:STATIC, usFlag:2260520 16:01:22:413 OpenR recv gr-start evt in Active state.260520 16:01:22:413 OpenR shift from Active to Start.260520 16:01:22:413 Inst:2(0) family(2) set attribute stale for proto(12).260520 16:01:22:413 Backup smooth proto:OpenR, usFlag:1260520 16:01:22:413 OpenR recv gr-end evt in Start state.260520 16:01:22:413 OpenR shift from Start to End.260520 16:01:22:413 OpenR finish proto GR job, close fd:147.260520 16:01:22:413 Inst:2(0) family(2) smooth attribute for proto(12).260520 16:01:22:413 Backup smooth proto:OpenR, usFlag:2260520 16:01:22:413 RibGR recv smooth-success msg for STATIC.260520 16:01:22:413 RibGR recv gr-end evt in Phase2-CalcEnd state for STATIC.260520 16:01:22:413 RibGR recv gr-start evt in Phase2-CalcEnd state for OpenR.260520 16:01:22:413 RibGR recv smooth-success msg for OpenR.260520 16:01:22:413 RibGR recv gr-end evt in Phase2-CalcEnd state for OpenR.260520 16:01:22:413 GUARD recv gr-start evt in Active state.260520 16:01:22:413 GUARD shift from Active to Start.260520 16:01:22:413 Inst:2(0) family(2) set attribute stale for proto(11).260520 16:01:22:413 Backup smooth proto:GUARD, usFlag:1260520 16:01:22:413 GUARD recv gr-end evt in Start state.260520 16:01:22:413 GUARD shift from Start to End.260520 16:01:22:413 GUARD finish proto GR job, close fd:148.260520 16:01:22:413 Inst:2(0) family(2) smooth attribute for proto(11).260520 16:01:22:414 Backup smooth proto:GUARD, usFlag:2260520 16:01:22:414 RibGR recv gr-start evt in Phase2-CalcEnd state for GUARD.260520 16:01:22:414 RibGR recv smooth-success msg for GUARD.260520 16:01:22:414 RibGR recv gr-end evt in Phase2-CalcEnd state for GUARD.260520 16:01:22:416 ISIS recv register evt in Listen state.260520 16:01:22:416 ISIS shift from Listen to Active.260520 16:01:22:416 ISIS waits until 700s 0ms later, fd:153.260520 16:01:22:416 Converge: ISIS start convergence-timer(147).260520 16:01:22:416 Send SMOOTHTIME to ISIS, time:1380, fd:146, family:2.260520 16:01:22:416 Send PULLRT to ISIS, fd:146, family:2, Len:7.260520 16:01:22:416 ISIS recv gr-start evt in Active state.260520 16:01:22:416 ISIS shift from Active to Start.260520 16:01:22:416 Set UPA node stale, count:0.260520 16:01:22:416 Inst:2(0) family(2) set attribute stale for proto(6).260520 16:01:22:416 Backup smooth proto:ISIS, usFlag:1260520 16:01:22:416 RibGR recv gr-start evt in Phase2-CalcEnd state for ISIS.260520 16:01:22:418 ISIS recv gr-end evt in Start state.260520 16:01:22:418 ISIS shift from Start to End.260520 16:01:22:418 ISIS finish proto GR job, close fd:153.260520 16:01:22:418 Inst:2(0) family(2) smooth attribute for proto(6).260520 16:01:22:419 Del stale UPA node, count:0.260520 16:01:22:419 Backup smooth proto:ISIS, usFlag:2260520 16:01:22:419 RibGR recv smooth-success msg for ISIS.260520 16:01:22:419 RibGR recv gr-end evt in Phase2-CalcEnd state for ISIS.260520 16:01:22:490 RIP recv register evt in Listen state.260520 16:01:22:490 RIP shift from Listen to Active.260520 16:01:22:490 RIP waits until 600s 0ms later, fd:151.260520 16:01:22:490 Converge: RIP start convergence-timer(153).260520 16:01:22:490 Send SMOOTHTIME to RIP, time:1380, fd:148, family:2.260520 16:01:22:490 Send PULLRT to RIP, fd:148, family:2, Len:7.260520 16:01:22:491 RIP recv gr-start evt in Active state.260520 16:01:22:491 RIP shift from Active to Start.260520 16:01:22:491 Inst:2(0) family(2) set attribute stale for proto(4).260520 16:01:22:491 Backup smooth proto:RIP, usFlag:1260520 16:01:22:491 RIP recv gr-end evt in Start state.260520 16:01:22:491 RIP shift from Start to End.260520 16:01:22:491 RibGR recv gr-start evt in Phase2-CalcEnd state for RIP.260520 16:01:23:202 BGP-default(0) recv gr-end evt in Start state.260520 16:01:23:202 BGP-default(0) shift from Start to End.260520 16:01:23:312 OSPF finish proto GR job, close fd:149.260520 16:01:23:312 Inst:2(0) family(2) smooth attribute for proto(5).260520 16:01:23:312 Backup smooth proto:OSPF, usFlag:2260520 16:01:23:312 RibGR recv smooth-success msg for OSPF.260520 16:01:23:312 RibGR recv gr-end evt in Phase2-CalcEnd state for OSPF.260520 16:01:23:491 RIP finish proto GR job, close fd:151.260520 16:01:23:491 Inst:2(0) family(2) smooth attribute for proto(4).260520 16:01:23:491 Backup smooth proto:RIP, usFlag:2260520 16:01:23:491 RibGR recv smooth-success msg for RIP.260520 16:01:23:491 RibGR recv gr-end evt in Phase2-CalcEnd state for RIP.260520 16:01:24:202 BGP-default(0) finish proto GR job, close fd:150.260520 16:01:24:202 Inst:2(0) family(2) smooth attribute for proto(10).260520 16:01:24:202 Inst:2(0) aged attr id:0x2.260520 16:01:24:202 Backup smooth proto:BGP-default(0), usFlag:2260520 16:01:24:202 RibGR recv smooth-success msg for BGP-default(0).260520 16:01:24:202 RibGR recv gr-end evt in Phase2-CalcEnd state for BGP-default(0).260520 16:01:24:406 Nun-GR Protocol SUBSCRIBER instance 0 recv gr-start evt.260520 16:01:24:467 DIRECT recv gr-end evt in Start state.260520 16:01:24:467 DIRECT shift from Start to End.260520 16:01:25:467 DIRECT finish proto GR job, close fd:145.260520 16:01:25:467 Inst:2(0) family(2) smooth attribute for proto(1).260520 16:01:25:467 Backup smooth proto:DIRECT, usFlag:2260520 16:01:25:467 RibGR recv smooth-success msg for DIRECT.260520 16:01:25:467 RibGR recv gr-end evt in Phase2-CalcEnd state for DIRECT.260520 16:01:26:447 Converge: Notify SLSP Converged, return(4).260520 16:01:26:466 Converge: Notify DIRECT Converged, return(4).[H3C-probe]}
+[2026-05-20 23:55:33] [Check] [info] Index: 1.2
+Description: BGP引入ospf路由，倒换rib进程的同时修改bgp协议的保活时间大于igp协议的保活时间，获取rib通知协议的保活时间正确
+Result: skip
+[2026-05-20 23:55:33] [Check] [info] Index: 1.3
+Description: bgp引入ospf路由，倒换rib进程的同时修改bgp协议的保活时间小于igp协议的保活时间，获取rib通知协议的保活时间正确
+Result: skip
+[2026-05-20 23:55:34] [Check] [info] Index: 1.4
+Description: 倒换rib进程的同时修改bgp协议的保活时间大于ldp协议的保活时间，获取rib通知协议的保活时间正确
+Result: skip
+[2026-05-20 23:55:35] [Check] [info] Index: 1.5
+Description: 倒换rib进程的同时修改bgp协议的保活时间小于ldp协议的保活时间，获取rib通知协议的保活时间正确
+Result: skip
+[2026-05-20 23:55:48] [Check] [info] Index: 1.6
+Description: 启动标签协议的情况下，rib通知各协议的平滑时间按路由协议的最大值加上标签协议的最大值计算,倒换rib进程的同时修改bgp协议的保活时间大于igp协议的保活时间，获取rib通知协议的保活时间正确
+Result: skip
+[2026-05-20 23:55:48] [Check] [info] Index: 1.7
+Description: 倒换rib进程的同时修改bgp协议的保活时间小于igp协议的保活时间，获取rib通知协议的保活时间正确
+Result: skip
+[2026-05-20 23:55:48] [Check] [info] Index: 1.8
+Description: 倒换rib进程的同时修改bgp协议的保活时间大于ldp协议的保活时间，获取rib通知协议的保活时间正确
+Result: skip
+[2026-05-20 23:55:48] [Check] [info] Index: 1.9
+Description: 倒换rib进程的同时修改bgp协议的保活时间小于ldp协议的保活时间，获取rib通知协议的保活时间正确
+Result: skip
+[2026-05-20 23:55:50] [Device] [info] DUT2 ( DUT1 ) : after del {Vlan-Interface2004 PORT2} {Vlan-Interface2000 PORT1}
+[2026-05-20 23:56:07] [Device] [info] DUT1 ( DUT2 ) : after del {Vlan-Interface2005 PORT2} {Loopback1 loop1}
+[2026-05-20 23:56:14] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:56:14] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:56:14] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:56:15] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 23:56:15] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:56:15] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:56:20] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:56:20] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:56:20] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:56:22] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:56:22] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:56:22] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:56:30] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:56:30] [GENERAL] [info] 逻辑设备 DUT2 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:56:30] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:56:30] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:56:30] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:56:33] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:56:33] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:56:34] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:56:34] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:56:34] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:56:42] [GENERAL] [info] 
+[2026-05-20 23:56:42] [TestCase] [info] CHECK项执行时间: 86.392s
+[2026-05-20 23:56:42] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:56:42] [TestCase] [info] ERROR: 0
+WARNING: 30
+NOTICE: 0
+[2026-05-20 23:56:42] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:56:42] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:56:42] [Device] [info] 设备窗口日志:
+[2026-05-20 23:56:42] [Device] [info] DUT3: <a href="DUT3_231681_42041391_20260520235254.log" target="_blank">DUT3_231681_42041391_20260520235254</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231681_42041391_20260520235258.log" target="_blank">DUT2_231681_42041391_20260520235258</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231681_42041391_2_20260520235303.log" target="_blank">DUT1_231681_42041391_2_20260520235303</a><div>&nbsp;</div><a href="DUT1_231681_42041391_20260520235303.log" target="_blank">DUT1_231681_42041391_20260520235303</a><div>&nbsp;</div>
+[2026-05-20 23:56:42] [TestInstrument] [info] TestMaster: <a href="TestMaster_Route-Management_20.1.5.11.2.9.4_1_1_12_20260520235254.xml" target="_blank">TestMaster_Route-Management_20.1.5.11.2.9.4_1_1_12_20260520235254</a><div>&nbsp;</div>
+[2026-05-20 23:56:42] [GENERAL] [info] TestCase End

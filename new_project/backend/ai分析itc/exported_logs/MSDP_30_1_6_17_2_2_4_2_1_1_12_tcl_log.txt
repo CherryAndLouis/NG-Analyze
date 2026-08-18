@@ -1,0 +1,615 @@
+[2026-05-20 23:24:29] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:24:29] [TestCase] [info] Index: 20.1.6.17.2.2.4.2,20.1.6.17.2.2.4.1
+Title: 对接收SA请求消息的过滤测试
+Level: 3
+Weight: 3
+Module: MSDP
+Type: FUN
+Design: MSDP设备上配置SA请求报文的过滤策略后，如果指定了ACL参数，则只处理符合该列表的组播组的SA请求报文，其它的被忽略；如果未指定ACL参数，则忽略所有SA请求。
+Author: dongqian kf4380 2014.10.30 & xuwei 05999 2015.4.8修改z12997 2022.9.5
+Limitation: 适用于Comware v9来自落地b70增量任务
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/73977632/MSDP_30.1.6.17_12.topo/231681/30.1.6.17_MSDP/MSDP_30.1.6.17.2.2.4.2_1_1_12.tcl
+[2026-05-20 23:24:29] [Topology] [info] Name: MSDP_30.1.6.17_12.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+SMB  TestInstrument   
+
+link2, DUT1 PORT2, DUT2 PORT2,P2P
+link3, DUT1 PORT3, SMB PORT1,P2P
+link4, DUT2 PORT1, SMB PORT3,P2P
+Picture: ./topos/MSDP_30.1.6.17_12_20260520232114.png
+Map: DUT1 <===> DUT2 [10.144.42.91:20672]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+DUT2 <===> DUT1 [10.144.42.91:20656,10.144.42.91:20657]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT1 <----> GigabitEthernet2/0/1*
+SMB <===> TestMaster_42_98 [10.144.42.98]
+  PORT1 <----> GigabitEthernet0/0/5/C*
+  PORT3 <----> GigabitEthernet0/0/3/C*
+
+Alias: 
+[2026-05-20 23:24:33] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231681_42041386 成功！
+[2026-05-20 23:24:34] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:24:39] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42041386_2 成功！
+[2026-05-20 23:24:44] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42041386 成功！
+[2026-05-20 23:24:45] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:24:46] [Device] [info] 设备版本信息:
+[2026-05-20 23:24:46] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:24:46] [Device] [info] 接口状态信息:
+[2026-05-20 23:24:46] [Device] [info] DUT1: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+GE2/0/0                           UP   UP       192.218.0.1       
+
+GE2/0/1                           UP   UP       149.82.210.5      
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    1.1.1.1           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+Vlan2001                          DOWN DOWN     --                
+
+Vlan2004                          DOWN DOWN     --                
+
+Vlan2005                          ADM  DOWN     199.223.106.7     
+
+Vlan2007                          ADM  DOWN     215.206.0.1       
+
+Vlan2009                          ADM  DOWN     213.95.0.1        
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/2                           ADM  auto      A      A    2005 
+
+XGE2/0/3                          ADM  10G       A      A    2007 
+
+XGE2/0/4                          ADM  10G       A      A    2009 
+
+
+DUT2: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+GE2/0/0                           UP   UP       192.218.136.200   
+
+GE2/0/1                           UP   UP       16.121.54.1       
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    1.1.1.2           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+Vlan2000                          DOWN DOWN     --                
+
+Vlan2002                          DOWN DOWN     --                
+
+Vlan2003                          ADM  DOWN     147.228.135.1     
+
+Vlan2006                          ADM  DOWN     215.206.210.199   
+
+Vlan2008                          ADM  DOWN     213.95.98.240     
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/2                           ADM  auto      A      A    2003 
+
+XGE2/0/3                          ADM  10G       A      A    2006 
+
+XGE2/0/4                          ADM  10G       A      A    2008 
+
+
+[2026-05-20 23:24:46] [TestCase] [info] Execute: <a href="MSDP_30.1.6.17_setup_12_20260520232114.xml" target="_blank"> MSDP_30.1.6.17_setup_12.tcl</a>
+Result: --
+[2026-05-20 23:25:03] [Step] [info] Index: 1
+Description: (测试用例步骤1-2)DUT1与测试仪PORT1相连接口使能IGMP，和DUT2相连测试仪接口PORT3持续发送三条组播数据流，源地址为测试仪地址，目的地址分别为225.100.1.1, 225.100.1.2, 225.100.1.3，检查DUT1上的SA缓存
+[2026-05-20 23:25:20] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:25:20] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:25:20] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:25:20] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:25:26] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:25:26] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:25:26] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:25:26] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:25:31] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:25:31] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:25:31] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:25:31] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:25:37] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:25:37] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:25:37] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:25:37] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 23:25:43] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:25:43] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:25:43] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:25:43] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 23:25:48] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:25:48] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:25:48] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:25:48] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-20 23:25:54] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:25:54] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:25:54] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:25:54] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-20 23:26:00] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:00] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:00] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:00] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-20 23:26:05] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:05] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:05] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:05] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-20 23:26:11] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:11] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:11] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:11] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-20 23:26:16] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:16] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:16] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:16] [GENERAL] [info] 等待5 秒后,进行第11 次重复检查
+[2026-05-20 23:26:22] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:22] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:22] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:22] [GENERAL] [info] 等待5 秒后,进行第12 次重复检查
+[2026-05-20 23:26:28] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:28] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:28] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:28] [GENERAL] [info] 等待5 秒后,进行第13 次重复检查
+[2026-05-20 23:26:34] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:34] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:34] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:34] [GENERAL] [info] 等待5 秒后,进行第14 次重复检查
+[2026-05-20 23:26:39] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:39] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:39] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:39] [GENERAL] [info] 等待5 秒后,进行第15 次重复检查
+[2026-05-20 23:26:45] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:45] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:45] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:45] [GENERAL] [info] 等待5 秒后,进行第16 次重复检查
+[2026-05-20 23:26:50] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:50] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:50] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:50] [GENERAL] [info] 等待5 秒后,进行第17 次重复检查
+[2026-05-20 23:26:56] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:26:56] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:26:56] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:26:56] [GENERAL] [info] 等待5 秒后,进行第18 次重复检查
+[2026-05-20 23:27:01] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:27:01] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:27:01] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:27:01] [GENERAL] [info] 等待5 秒后,进行第19 次重复检查
+[2026-05-20 23:27:07] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:27:07] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:27:07] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:27:07] [GENERAL] [info] 等待5 秒后,进行第20 次重复检查
+[2026-05-20 23:27:13] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> entry ' 225.100.1.3 16.121.54.2  ' is not found!
+[2026-05-20 23:27:13] [Device] [warning] DUT1 ( DUT2 ) : CIPMulticastFeature::chkMsdpSaCacheInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+Total Source-Active Cache - 0 entries
+
+Matched 0 entries
+
+
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+2 {Total Source-Active Cache -} {{entries 0}}
+2 Matched {{entries 0}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 23:27:13] [GENERAL] [info] Custom check arguments DUT1 getMsdpPeerInfo -peerAddr $addr(DUT2,PORT2) -saCount saCount
+                  expr [DUT1 chkMsdpSaCacheInfo "-groupAddr $groupAddr1 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr2 -sourceAddr $addr(SMB,PORT3) -groupAddr $groupAddr3 -sourceAddr $addr(SMB,PORT3)"] == 1 && $saCount == 3 failed!
+[2026-05-20 23:27:13] [Check] [info] Index: 1.1
+Description: DUT1的SA缓存中有三条表项(16.121.54.2, 225.100.1.1)、(16.121.54.2, 225.100.1.2)、(16.121.54.2, 225.100.1.3)
+Result: failed
+[2026-05-20 23:27:13] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUT1上SA缓存组个数为:$saCount"
+[2026-05-20 23:27:13] [GENERAL] [info] 测试调试信息：  DUT1上SA缓存组个数为:0
+[2026-05-20 23:27:13] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(DUT2,PORT2): 192.218.136.200
+addr(SMB,PORT3): 16.121.54.2
+groupAddr1: 225.100.1.1
+groupAddr2: 225.100.1.2
+groupAddr3: 225.100.1.3
+saCount: 0
+[2026-05-20 23:27:13] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display msdp brief, screen: display msdp briefConfigured   Established  Listen       Connect      Shutdown     Disabled1            0            0            1            0            0           Peer address    State       Up/Down time    AS         SA count   Reset count192.218.136.200 Connect     00:02:20        ?          0          0         [H3C-GigabitEthernet2/0/1]} {::DUT1 cmd: display msdp sa-cache, screen: display msdp sa-cacheTotal Source-Active Cache - 0 entriesMatched 0 entries[H3C-GigabitEthernet2/0/1]}
+[2026-05-20 23:27:13] [Step] [info] Index: 2
+Description: (测试用例步骤3-4)取消DUT1缓存SA的功能，在DUT1上配置往DUT2发送SA请求，DUT2配置对来自DUT1的SA请求消息进行过滤，但未引用ACL；测试仪PORT1模拟发送IGMPv2 report，加入组225.100.1.1，查看DUT1上225.100.1.1的组播路由表项
+[2026-05-20 23:27:26] [CTestInstrumentPort] [info] Set packet of igmp:
+	01 00 5e 64 01 01 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 01 02 70 10 95 52 d2 06 e1 64 01 01 16 00 07 9a e1 64 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:27:32] [Check] [info] Index: 2.1
+Description: 查看DUT2上Debug信息, 组225.100.1.1未通过过滤规则, 不发送SA应答
+Result: skip
+[2026-05-20 23:27:32] [Check] [info] Index: 2.2
+Description: DUT1收到IGMP report后，查看DUT1上225.100.1.1的pim路由表项，只有(*, 225.100.1.1)，无(16.121.54.2, 225.100.1.1)表项
+Result: skip
+[2026-05-20 23:27:35] [Step] [info] Index: 3
+Description: (测试用例步骤5-6)DUT2上配置SA请求过滤策略，允许响应对组225.100.1.2的SA请求,测试仪PORT1模拟发送IGMPv2 report，加入组225.100.1.2、225.100.1.3，观察DUT1上225.100.1.2和225.100.1.3的pim路由表项
+[2026-05-20 23:27:53] [CTestInstrumentPort] [info] Set packet of igmp:
+	01 00 5e 64 01 02 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 01 02 70 0f 95 52 d2 06 e1 64 01 02 16 00 07 99 e1 64 01 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:27:59] [CTestInstrumentPort] [info] Set packet of igmp:
+	01 00 5e 64 01 03 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 01 02 70 0e 95 52 d2 06 e1 64 01 03 16 00 07 98 e1 64 01 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:28:05] [Check] [info] Index: 3.1
+Description: 查看DUT1上Debug信息, 向DUT2发送了SA-Request报文
+Result: skip
+[2026-05-20 23:28:05] [Check] [info] Index: 3.2
+Description: 查看DUT2上Debug信息, 组225.100.1.3未通过过滤规则, 不发送SA应答
+Result: skip
+[2026-05-20 23:28:05] [Check] [info] Index: 3.3
+Description: DUT1收到IGMP report后，查看DUT1上225.100.1.3的pim路由表项，存在(*, 225.100.1.3)的表项，不存在(16.121.54.2, 225.100.1.3)的表项
+Result: skip
+[2026-05-20 23:28:07] [Check] [info] Index: 3.4
+Description: DUT1收到IGMP report后，查看DUT1上225.100.1.1的pim路由表项，存在(*, 225.100.1.1)和(16.121.54.2, 225.100.1.1)表项
+Result: skip
+[2026-05-20 23:28:20] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-mrib]undo msdp
+[2026-05-20 23:28:20] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setMsdpState >> Command has been executed failed !
+[2026-05-20 23:28:21] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-mrib]undo msdp
+[2026-05-20 23:28:21] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::setMsdpState >> Command has been executed failed !
+[2026-05-20 23:28:30] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:28:30] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:28:30] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:28:32] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:28:32] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:28:32] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:28:39] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:28:39] [GENERAL] [info] 逻辑设备 DUT2 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:28:39] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:28:39] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:28:40] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:28:42] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:28:43] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:28:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:28:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:28:43] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:28:45] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-20 23:28:45] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{interface GigabitEthernet2/0/0?ospf 1 area 0.0.0.0} {interface GigabitEthernet2/0/1?ospf 1 area 0.0.0.0} msdp {undo info-center enable}".
+[2026-05-20 23:28:45] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-20 23:28:48] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-20 23:28:48] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{interface GigabitEthernet2/0/0?ospf 1 area 0.0.0.0} {interface GigabitEthernet2/0/1?ospf 1 area 0.0.0.0} msdp {undo info-center enable} {acl basic 2000} {acl basic 2000?rule 1 permit source 225.100.1.2 0}".
+[2026-05-20 23:28:48] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "".
+[2026-05-20 23:28:49] [TestCase] [info] Execute: <a href="MSDP_30.1.6.17_clear_12_20260520232419.xml" target="_blank"> MSDP_30.1.6.17_clear_12.tcl</a>
+Result: --
+[2026-05-20 23:28:49] [GENERAL] [info] 
+[2026-05-20 23:28:49] [TestCase] [info] CHECK项执行时间: 113.274s
+[2026-05-20 23:28:49] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:28:49] [TestCase] [info] ERROR: 0
+WARNING: 51
+NOTICE: 0
+[2026-05-20 23:28:49] [TestCase] [info] 配置清除: No
+[2026-05-20 23:28:49] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:28:49] [Device] [info] 设备窗口日志:
+[2026-05-20 23:28:49] [Device] [info] DUT1: <a href="DUT2_231681_42041386_20260520232429.log" target="_blank">DUT2_231681_42041386_20260520232429</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231681_42041386_2_20260520232435.log" target="_blank">DUT1_231681_42041386_2_20260520232435</a><div>&nbsp;</div><a href="DUT1_231681_42041386_20260520232435.log" target="_blank">DUT1_231681_42041386_20260520232435</a><div>&nbsp;</div>
+[2026-05-20 23:28:49] [TestInstrument] [info] TestMaster: <a href="TestMaster_MSDP_30.1.6.17.2.2.4.2_1_1_12_20260520232429.xml" target="_blank">TestMaster_MSDP_30.1.6.17.2.2.4.2_1_1_12_20260520232429</a><div>&nbsp;</div>
+[2026-05-20 23:28:49] [GENERAL] [info] TestCase End

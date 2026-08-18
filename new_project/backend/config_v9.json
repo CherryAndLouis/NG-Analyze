@@ -1,0 +1,22 @@
+{
+  "rack_list": [
+      {
+        "lab": "Comware平台测试_合肥_V9LAB",
+        "rack": ["nm41163","nm18650","nm187204","nm187200","nm187201","nm4291","nm4294","nm18694","nm187114","nm4317"]
+        }
+  ],
+  "dut_list": [
+    {
+      "is_dut": "true",  
+      "type": "simware9",   
+      "version": "V9", 
+      "need_update": "true",  
+      "version_path": "file://10.153.3.125/cipack/v9idfortest/simware9/6.6simware9" 
+    }
+  ],
+  "script_type": "ACT",
+  "version": "V9",
+  "product_info": "simware9",
+  "email_list": "18630@h3c.com",
+  "username": "l18630"
+}

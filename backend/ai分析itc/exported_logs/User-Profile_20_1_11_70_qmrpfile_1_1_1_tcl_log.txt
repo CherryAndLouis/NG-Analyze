@@ -1,0 +1,250 @@
+[2026-05-21 02:47:23] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:47:23] [TestCase] [info] Index: 20.1.11.70_qmprofile
+Title: 下发qmprofile命令并查看
+Level: 3
+Weight: 3
+Module: User-Profile
+Type: FUN
+Design: 在simware上测试qmprofile配置下发显示
+Author: liangyujie 07805 2021.7.23
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/080f13ae/User-Profile_20.1.11.70_1.topo/231684/30.1.11.70_User-Profile/User-Profile_20.1.11.70_qmrpfile_1_1_1.tcl
+[2026-05-21 02:47:23] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:47:23] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:47:23] [GENERAL] [info] Cannot find diagnosis file for current module "User-Profile",
+which is "/user-profile.dwf"!
+[2026-05-21 02:47:23] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:47:23] [GENERAL] [info] 逻辑设备列表
+DUT1 DUT2
+[2026-05-21 02:47:23] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 02:47:23] [GENERAL] [info] 逻辑连接设备列表
+DUT1 DUT2
+[2026-05-21 02:47:23] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 PORT1 DUT2 PORT1
+[2026-05-21 02:47:23] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {}} DUT2 {PORT1 {}}
+[2026-05-21 02:47:23] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1}
+[2026-05-21 02:47:23] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-21 02:47:23] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-21 02:47:23] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 02:47:23] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 02:47:23] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 02:47:23] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)}"
+[2026-05-21 02:47:23] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 02:47:23] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 02:47:23] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:47:23] [GENERAL] [info] topo_find called!
+[2026-05-21 02:47:23] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:47:25] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:47:25] [Topology] [info] Name: User-Profile_20.1.11.70_1
+Description: DUT1  CmwV9Device
+DUT2  CmwV9Device
+link1, DUT1 PORT1, DUT2 PORT1
+Picture: ./topos/User-Profile_20.1.11_20260521024723.png
+Map: DUT1 <===> DUT1 [10.141.187.204:20144]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT2 [10.141.187.204:20160]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 02:47:25] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:47:29] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42045139 成功！
+[2026-05-21 02:47:30] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:47:30] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "197.108.23.55/16 3CB8:9255:555A:6C39:B6:B4A0:5455:8FCB/64"
+[2026-05-21 02:47:44] [GENERAL] [info] Config IP address 197.108.23.55/16 on interface Vlan-Interface2000.
+[2026-05-21 02:47:45] [GENERAL] [info] Config IP address 3CB8:9255:555A:6C39:B6:B4A0:5455:8FCB/64 on interface Vlan-Interface2000.
+[2026-05-21 02:48:08] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:48:08] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 02:48:11] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42045139 成功！
+[2026-05-21 02:48:12] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:48:12] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "197.108.0.1/16 3CB8:9255:555A:6C39::1/64"
+[2026-05-21 02:48:26] [GENERAL] [info] Config IP address 197.108.0.1/16 on interface Vlan-Interface2001.
+[2026-05-21 02:48:26] [GENERAL] [info] Config IP address 3CB8:9255:555A:6C39::1/64 on interface Vlan-Interface2001.
+[2026-05-21 02:48:34] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 02:48:34] [Device] [info] 设备版本信息:
+[2026-05-21 02:48:34] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:48:34] [Step] [info] Index: 1
+Description: 创建advance qmprofile，创建成功，查看buildrun正确，display显示缺省队列信息正确
+[2026-05-21 02:48:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 02:48:37] [GENERAL] [info] Custom check arguments set buildrun1 [DUT1 getCurrentCfgInfo -mode full -customPat qmprofile]
+			   expr [regexp -nocase {qos qmprofile a} $buildrun1] passed!
+[2026-05-21 02:48:37] [Check] [info] Index: 1.1
+Description: 通过查看设备当前配置可以观察到对应qmprofile的Buildrun正确
+Result: passed
+[2026-05-21 02:48:37] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration a" -checkreturn strunklog1
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   HSI"] passed!
+[2026-05-21 02:48:37] [Check] [info] Index: 1.2
+Description: DUT1上qmprofile a 缺省队列信息显示正确
+Result: passed
+[2026-05-21 02:48:37] [Step] [info] Index: 2
+Description: advance qmprofile视图中下发queue、group、bandwidth命令，查看buildrun正确，display显示正确
+[2026-05-21 02:48:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 02:48:45] [GENERAL] [info] Custom check arguments set buildrun1 [DUT1 getCurrentCfgInfo -mode full -customPat queue]
+		    set buildrun2 [DUT1 getCurrentCfgInfo -mode full -customPat group]
+		    set buildrun3 [DUT1 getCurrentCfgInfo -mode full -customPat qmprofile]
+			   expr [regexp -nocase {queue be sp max-bandwidth 1000} $buildrun1] && [regexp -nocase {queue af1 wfq group 1 weight 100} $buildrun1]  && [regexp -nocase {queue af3 wfq group 1 weight 1 max-bandwidth 1000 service-type voip} $buildrun1] && [regexp -nocase {group 1 max-bandwidth 100000} $buildrun2]  && [regexp -nocase {qos qmprofile a} $buildrun3] &&  [regexp -nocase {queue cs7 sp service-type stb} $buildrun1]  && [regexp -nocase {bandwidth queue af2 min 10000} $buildrun1] passed!
+[2026-05-21 02:48:45] [Check] [info] Index: 2.1
+Description: 通过查看设备当前配置可以观察到对应qmprofile的Buildrun正确
+Result: passed
+[2026-05-21 02:48:45] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration a" -checkreturn strunklog1
+			#expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3         a"] && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7         b"] 
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          1000        HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       WFQ   1       weight     100       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       10000       100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       WFQ   1       weight     1         64          1000        VoIP"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "Maximum bandwidth for group 1: 100000 kbps"] passed!
+[2026-05-21 02:48:45] [Check] [info] Index: 2.2
+Description: DUT1上qmprofile a信息显示正确
+Result: passed
+[2026-05-21 02:48:45] [Step] [info] Index: 3
+Description: 创建basic qmprofile，名称与advance qmprofile冲突，创建失败，不冲突，创建成功，查看buildrun正确，display显示缺省队列信息正确
+[2026-05-21 02:48:47] [GENERAL] [info] Custom check arguments DUT1 addQosQmprofile -policyName "a basic"
+		  set str1 [ DUT1 GetBuffer ]
+		  expr [regexp -nocase "The profile name has been used by another queue scheduling profile" $str1] passed!
+[2026-05-21 02:48:47] [Check] [info] Index: 3.1
+Description: 创建basic qmprofile名称与advance qmprofile冲突，创建失败
+Result: passed
+[2026-05-21 02:48:48] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 02:48:50] [GENERAL] [info] Custom check arguments set buildrun1 [DUT1 getCurrentCfgInfo -mode full -customPat qmprofile]
+			   expr [regexp -nocase {qos qmprofile b basic} $buildrun1] passed!
+[2026-05-21 02:48:50] [Check] [info] Index: 3.2
+Description: 创建basic qmprofile名称与advance qmprofile不冲突，创建成功，通过查看设备当前配置可以观察到对应qmprofile的Buildrun正确
+Result: passed
+[2026-05-21 02:48:50] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration b" -checkreturn strunklog1
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   HSI"] passed!
+[2026-05-21 02:48:50] [Check] [info] Index: 3.3
+Description: DUT1上qmprofile b 缺省队列信息显示正确
+Result: passed
+[2026-05-21 02:48:50] [Step] [info] Index: 4
+Description: basic qmprofile视图中下发queue、group、bandwidth命令，查看buildrun正确，display显示正确
+[2026-05-21 02:48:51] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 02:48:57] [GENERAL] [info] Custom check arguments set buildrun1 [DUT1 getCurrentCfgInfo -mode full -customPat queue]
+		    set buildrun2 [DUT1 getCurrentCfgInfo -mode full -customPat group]
+		    set buildrun3 [DUT1 getCurrentCfgInfo -mode full -customPat qmprofile]
+			   expr [regexp -nocase {qos qmprofile b basic} $buildrun3] && [regexp -nocase {group 2 max-bandwidth 100} $buildrun2]  && [regexp -nocase {queue be sp max-bandwidth 100} $buildrun1] && [regexp -nocase {bandwidth queue af2 min 10000} $buildrun1] && [regexp -nocase {queue ef wrr group 1 byte-count 100 max-bandwidth 200 service-type stb} $buildrun1] && [regexp -nocase {queue cs6 sp max-bandwidth 1000 service-type stb} $buildrun1] passed!
+[2026-05-21 02:48:57] [Check] [info] Index: 4.1
+Description: 通过查看设备当前配置可以观察到对应qmprofile的Buildrun正确
+Result: passed
+[2026-05-21 02:48:58] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration b" -checkreturn strunklog1
+			 #[::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef          c"] && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6         d"] 
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          100         HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        WRR   1       byte-count 100       64          200         STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          1000        STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "Maximum bandwidth for group 2: 100 kbps"] failed!
+[2026-05-21 02:48:58] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:49:03] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration b" -checkreturn strunklog1
+			 #[::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef          c"] && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6         d"] 
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          100         HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        WRR   1       byte-count 100       64          200         STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          1000        STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "Maximum bandwidth for group 2: 100 kbps"] failed!
+[2026-05-21 02:49:03] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:49:08] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration b" -checkreturn strunklog1
+			 #[::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef          c"] && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6         d"] 
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          100         HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        WRR   1       byte-count 100       64          200         STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          1000        STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "Maximum bandwidth for group 2: 100 kbps"] failed!
+[2026-05-21 02:49:08] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:49:14] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration b" -checkreturn strunklog1
+			 #[::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef          c"] && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6         d"] 
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          100         HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        WRR   1       byte-count 100       64          200         STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          1000        STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "Maximum bandwidth for group 2: 100 kbps"] failed!
+[2026-05-21 02:49:14] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:49:19] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration b" -checkreturn strunklog1
+			 #[::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef          c"] && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6         d"] 
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          100         HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        WRR   1       byte-count 100       64          200         STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          1000        STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "Maximum bandwidth for group 2: 100 kbps"] failed!
+[2026-05-21 02:49:19] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:49:24] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration b" -checkreturn strunklog1
+			 #[::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef          c"] && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6         d"] 
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          100         HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        WRR   1       byte-count 100       64          200         STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          1000        STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "Maximum bandwidth for group 2: 100 kbps"] failed!
+[2026-05-21 02:49:24] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 02:49:29] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display qos qmprofile  configuration b" -checkreturn strunklog1
+			 #[::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef          c"] && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6         d"] 
+			expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "be        SP    N/A     N/A        N/A       64          100         HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af1       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af2       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af3       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "af4       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "ef        WRR   1       byte-count 100       64          200         STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs6       SP    N/A     N/A        N/A       64          1000        STB"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "cs7       SP    N/A     N/A        N/A       64          100000000   HSI"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "Maximum bandwidth for group 2: 100 kbps"] failed!
+[2026-05-21 02:49:29] [Check] [info] Index: 4.2
+Description: DUT1上qmprofile b信息显示正确
+Result: failed
+[2026-05-21 02:49:29] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUT1的qmprofile b信息为$strunklog1"
+[2026-05-21 02:49:29] [GENERAL] [info] 测试调试信息：  DUT1的qmprofile b信息为Queue scheduling profile: b (ID 2)   basic
+
+ Queue ID  Type  Group   Schedule   Schedule  Min         Max         Service
+
+                         unit       value     bandwidth   bandwidth   type
+
+ ------------------------------------------------------------------------------
+
+ be        SP    N/A     N/A        N/A       64          100         HSI
+
+ af1       SP    N/A     N/A        N/A       64          100000000   HSI
+
+ af2       SP    N/A     N/A        N/A       64          100000000   HSI
+
+ af3       SP    N/A     N/A        N/A       200         100000000   HSI
+
+ af4       SP    N/A     N/A        N/A       64          100000000   HSI
+
+ ef        WRR   1       byte-count 100       64          200         STB
+
+ cs6       SP    N/A     N/A        N/A       64          1000        STB
+
+ cs7       SP    N/A     N/A        N/A       64          100000000   HSI
+
+Maximum bandwidth for group 2: 100 kbps
+[2026-05-21 02:49:29] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+strunklog1: Queue scheduling profile: b (ID 2)   basic
+
+ Queue ID  Type  Group   Schedule   Schedule  Min         Max         Service
+
+                         unit       value     bandwidth   bandwidth   type
+
+ ------------------------------------------------------------------------------
+
+ be        SP    N/A     N/A        N/A       64          100         HSI
+
+ af1       SP    N/A     N/A        N/A       64          100000000   HSI
+
+ af2       SP    N/A     N/A        N/A       64          100000000   HSI
+
+ af3       SP    N/A     N/A        N/A       200         100000000   HSI
+
+ af4       SP    N/A     N/A        N/A       64          100000000   HSI
+
+ ef        WRR   1       byte-count 100       64          200         STB
+
+ cs6       SP    N/A     N/A        N/A       64          1000        STB
+
+ cs7       SP    N/A     N/A        N/A       64          100000000   HSI
+
+Maximum bandwidth for group 2: 100 kbps
+
+
+[2026-05-21 02:49:29] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display qos qmprofile  configuration b, screen: display qos qmprofile  configuration bQueue scheduling profile: b (ID 2)   basic Queue ID  Type  Group   Schedule   Schedule  Min         Max         Service                         unit       value     bandwidth   bandwidth   type ------------------------------------------------------------------------------ be        SP    N/A     N/A        N/A       64          100         HSI af1       SP    N/A     N/A        N/A       64          100000000   HSI af2       SP    N/A     N/A        N/A       64          100000000   HSI af3       SP    N/A     N/A        N/A       200         100000000   HSI af4       SP    N/A     N/A        N/A       64          100000000   HSI ef        WRR   1       byte-count 100       64          200         STB cs6       SP    N/A     N/A        N/A       64          1000        STB cs7       SP    N/A     N/A        N/A       64          100000000   HSIMaximum bandwidth for group 2: 100 kbps[H3C]}
+[2026-05-21 02:49:30] [GENERAL] [warning] <STEP> WARNING::
+STEP:"qmprofile被引用后删除qmprofile，删除失败，取消应用后再删除，删除成功" 执行被注释.
+[2026-05-21 02:49:30] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 02:49:37] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:49:37] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:49:37] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:49:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:49:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:49:38] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:49:42] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:49:42] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:49:42] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:49:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:49:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:49:43] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:49:49] [GENERAL] [info] 
+[2026-05-21 02:49:49] [TestCase] [info] CHECK项执行时间: 43.602s
+[2026-05-21 02:49:49] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:49:49] [TestCase] [info] ERROR: 0
+WARNING: 6
+NOTICE: 0
+[2026-05-21 02:49:49] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:49:49] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:49:49] [Device] [info] 设备窗口日志:
+[2026-05-21 02:49:49] [Device] [info] DUT1: <a href="DUT1_231684_42045139_20260521024730.log" target="_blank">DUT1_231684_42045139_20260521024730</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42045139_20260521024812.log" target="_blank">DUT2_231684_42045139_20260521024812</a><div>&nbsp;</div>
+[2026-05-21 02:49:49] [TestInstrument] [info] TestMaster: <a href="TestMaster_User-Profile_20.1.11.70_qmrpfile_1_1_1_20260521024723.xml" target="_blank">TestMaster_User-Profile_20.1.11.70_qmrpfile_1_1_1_20260521024723</a><div>&nbsp;</div>
+[2026-05-21 02:49:49] [GENERAL] [info] TestCase End

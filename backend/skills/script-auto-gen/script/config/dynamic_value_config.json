@@ -1,0 +1,60 @@
+{
+  "dynamic_fields": {
+    "SRv6 TE Policy": [
+      {
+        "name": "forwarding_index",
+        "keywords": ["forwarding index", "fwd index"],
+        "pattern": "\\d{8,}",
+        "example": "Forwarding index: 2150629377"
+      },
+      {
+        "name": "seglist_index",
+        "keywords": ["seglist forwarding index"],
+        "pattern": "\\d{8,}",
+        "example": "Weight: 1 Forwarding index: 2149580801"
+      },
+      {
+        "name": "outgoing_index",
+        "keywords": ["outgoing forwarding index"],
+        "pattern": "\\d{8,}",
+        "example": "Outgoing forwarding index: 2148532225"
+      },
+      {
+        "name": "policy_index",
+        "keywords": ["policy forwarding index"],
+        "pattern": "\\d{8,}",
+        "example": "Policy forwarding index: 2150629377"
+      }
+    ],
+    "IS-IS": [
+      {
+        "name": "lsindex",
+        "keywords": ["lsindex", "ls index"],
+        "pattern": "0x[0-9a-fA-F]+",
+        "example": "LsIndex : 0x80000001"
+      },
+      {
+        "name": "nib_id",
+        "keywords": ["nib id", "nibid"],
+        "pattern": "0x[0-9a-fA-F]+",
+        "example": "Nib ID : 0x24000006"
+      }
+    ],
+    "OSPFv3": [
+      {
+        "name": "nibid",
+        "keywords": ["nibid", "nib id"],
+        "pattern": "0x[0-9a-fA-F]+",
+        "example": "NibID : 0x23000004"
+      }
+    ]
+  },
+  "global_patterns": {
+    "hex_id": "0x[0-9a-fA-F]{6,}",
+    "large_decimal": "\\d{8,}",
+    "ipv6_link_local": "FE80::[0-9a-fA-F:]+"
+  },
+  "unrecognized_log_path": "logs/unrecognized_dynamic_values.json",
+  "version": "2.0",
+  "generated_at": "2026-05-21T11:40:00"
+}

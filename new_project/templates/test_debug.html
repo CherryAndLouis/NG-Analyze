@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>调试功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <h1>调试功能测试</h1>
+    
+    <div class="test-section">
+        <h2>测试1: 获取调试文件API</h2>
+        <p>测试从后端获取脚本和topo文件</p>
+        <label>Script ID: <input type="number" id="scriptId" value="621"></label>
+        <label>Execution ID: <input type="number" id="executionId" value="627908"></label>
+        <button onclick="testGetDebugFiles()">测试获取文件</button>
+        <div id="result1" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试2: 上传文件到工作台</h2>
+        <p>测试上传文件到工作台的Write接口</p>
+        <label>工作台地址: <input type="text" id="workbenchUrl" value="https://topo-scriptgen--wyq0303--z11187.coder-open.h3c.com" style="width: 500px;"></label>
+        <button onclick="testUploadFile()">测试上传</button>
+        <div id="result2" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试3: 完整调试流程</h2>
+        <p>测试完整的调试流程（获取+上传）</p>
+        <button onclick="testFullDebug()">测试完整流程</button>
+        <div id="result3" class="result"></div>
+    </div>
+
+    <script>
+        async function testGetDebugFiles() {
+            const resultDiv = document.getElementById('result1');
+            resultDiv.className = 'result';
+            resultDiv.textContent = '正在测试...';
+            
+            try {
+                const scriptId = document.getElementById('scriptId').value;
+                const executionId = document.getElementById('executionId').value;
+                
+                const url = `/api/scripts/${scriptId}/executions/${executionId}/debug-files`;
+                console.log('测试URL:', url);
+                
+                const response = await fetch(url);
+                console.log('响应状态:', response.status);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+                
+                const data = await response.json();
+                console.log('响应数据:', data);
+                
+                resultDiv.className = 'result success';
+                resultDiv.textContent = `成功！\n\n` +
+                    `Success: ${data.success}\n` +
+                    `Script File: ${data.script_file}\n` +
+                    `Script Content Length: ${data.script_content ? data.script_content.length : 0}\n` +
+                    `Topo File: ${data.topo_file}\n` +
+                    `Topo Content Length: ${data.topo_content ? data.topo_content.length : 0}`;
+                
+            } catch (error) {
+                console.error('测试失败:', error);
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `失败: ${error.message}`;
+            }
+        }
+        
+        async function testUploadFile() {
+            const resultDiv = document.getElementById('result2');
+            resultDiv.className = 'result';
+            resultDiv.textContent = '正在测试...';
+            
+            try {
+                const workbenchUrl = document.getElementById('workbenchUrl').value;
+                
+                console.log('工作台地址:', workbenchUrl);
+                
+                const testContent = '# 测试文件\nprint("Hello World")';
+                const testPath = 'test_debug.py';
+                
+                // 使用后端代理接口
+                const proxyUrl = '/api/workbench/upload';
+                const payload = {
+                    workbench_url: workbenchUrl,
+                    files: [{
+                        content: testContent,
+                        path: testPath,
+                        encoding: 'utf8'
+                    }]
+                };
+                
+                console.log('上传请求（通过代理）:', payload);
+                
+                const response = await fetch(proxyUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                console.log('响应状态:', response.status);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+                
+                const result = await response.json();
+                console.log('响应数据:', result);
+                
+                resultDiv.className = 'result success';
+                resultDiv.textContent = `成功！\n\n响应: ${JSON.stringify(result, null, 2)}`;
+                
+            } catch (error) {
+                console.error('测试失败:', error);
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `失败: ${error.message}\n\n` +
+                    `错误类型: ${error.name}\n` +
+                    `详细信息: ${error.stack}`;
+            }
+        }
+        
+        async function testFullDebug() {
+            const resultDiv = document.getElementById('result3');
+            resultDiv.className = 'result';
+            resultDiv.textContent = '正在测试完整流程...';
+            
+            try {
+                // 步骤1: 获取文件
+                resultDiv.textContent += '\n\n步骤1: 获取调试文件...';
+                
+                const scriptId = document.getElementById('scriptId').value;
+                const executionId = document.getElementById('executionId').value;
+                const workbenchUrl = document.getElementById('workbenchUrl').value;
+                
+                const debugApiUrl = `/api/scripts/${scriptId}/executions/${executionId}/debug-files`;
+                const response1 = await fetch(debugApiUrl);
+                
+                if (!response1.ok) {
+                    throw new Error(`获取文件失败: HTTP ${response1.status}`);
+                }
+                
+                const data = await response1.json();
+                if (!data.success) {
+                    throw new Error(data.error || '获取文件失败');
+                }
+                
+                resultDiv.textContent += '\n✓ 文件获取成功';
+                
+                // 步骤2: 上传文件
+                resultDiv.textContent += '\n\n步骤2: 上传文件到工作台...';
+                
+                // 使用后端代理接口
+                const proxyUrl = '/api/workbench/upload';
+                const filesToUpload = [];
+                
+                if (data.topo_content) {
+                    filesToUpload.push({
+                        content: data.topo_content,
+                        path: data.topo_file,
+                        encoding: 'utf8'
+                    });
+                }
+                
+                if (data.script_content) {
+                    filesToUpload.push({
+                        content: data.script_content,
+                        path: data.script_file,
+                        encoding: 'utf8'
+                    });
+                }
+                
+                const uploadPayload = {
+                    workbench_url: workbenchUrl,
+                    files: filesToUpload
+                };
+                
+                const uploadResponse = await fetch(proxyUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(uploadPayload)
+                });
+                
+                if (!uploadResponse.ok) {
+                    throw new Error(`上传失败: HTTP ${uploadResponse.status}`);
+                }
+                
+                const uploadResult = await uploadResponse.json();
+                console.log('上传结果:', uploadResult);
+                
+                if (!uploadResult.success) {
+                    throw new Error(uploadResult.error || '上传失败');
+                }
+                
+                const uploadedFiles = uploadResult.results.filter(r => r.success).map(r => r.path);
+                
+                resultDiv.className = 'result success';
+                resultDiv.textContent += '\n\n✓ 测试完成！\n已上传文件:\n' + uploadedFiles.join('\n');
+                
+            } catch (error) {
+                console.error('测试失败:', error);
+                resultDiv.className = 'result error';
+                resultDiv.textContent += `\n\n✗ 测试失败: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

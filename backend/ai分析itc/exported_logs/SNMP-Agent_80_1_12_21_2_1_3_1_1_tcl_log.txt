@@ -1,0 +1,80 @@
+[2026-05-18 16:28:44] [GENERAL] [info] TestCase Begin
+[2026-05-18 16:28:45] [TestCase] [info] Index: 80.1.12.21.2.1_3
+Title: Agent正确响应Set报文(绑定单个/多个变量/创建行的Set报文)
+Level: 3
+Weight: 5
+Module: SNMP-Agent
+Type: FUN
+Design: 该测试项实现了SNMPv1协议的GetNext请求绑定单个/多个变量。它可以测试设备Agent响应SNMPv1的GetNext请求的正确性
+Author: Xu Hongxia 2011.08.15
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/30c753df/SNMP-Agent_20.1.12.21_1.topo.MIRROR_2/231609/30.1.12.21_SNMP-Agent/SNMP-Agent_80.1.12.21.2.1_3_1_1.tcl
+[2026-05-18 16:28:45] [Topology] [info] Name: SNMP-Agent_20.1.12.21_1.topo
+Description: DUT1 CmwV9Device  
+	HOST localhost
+link1, DUT1 PORT1,  HOST PORT1
+Picture: ./topos/SNMP-Agent_20.1.12.21_1_20260518162022.png
+Map: HOST <===> LocalHost_187_55_3
+  PORT1 <----> 0005
+DUT1 <===> DUT1 [10.141.187.21:20784]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet0/0/0)
+
+Alias: 
+[2026-05-18 16:28:48] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231609_41952855 成功！
+[2026-05-18 16:28:49] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 16:28:49] [Device] [info] 设备版本信息:
+[2026-05-18 16:28:49] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-18 16:28:51] [Step] [info] Index: 1
+Description: 步骤1,配置snmp版本1，团体的读写访问权限。使用HOST作为NMS。通过命令构造设备所支持的SNMPV1报文，向设备发送。执行绑定单个变量.
+[2026-05-18 16:29:28] [GENERAL] [info] Custom check arguments 1 passed!
+[2026-05-18 16:29:28] [Check] [info] Index: 1.1
+Description: SetRequest正确执行,即有返回的包，且包的状态为NO ERROR (0)
+Result: passed
+[2026-05-18 16:29:28] [Step] [info] Index: 2
+Description: 步骤2,再使用get方法取到设置后的值
+[2026-05-18 16:30:02] [GENERAL] [info] Custom check arguments expr [string first $sysnameval $Sysname]!=-1 failed!
+[2026-05-18 16:30:02] [Check] [info] Index: 2.1
+Description: 设置后的值能正确取出，取出的值与在设备上显示的值一致
+Result: failed
+[2026-05-18 16:30:02] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "sysname=$sysnameval"
+[2026-05-18 16:30:02] [GENERAL] [info] 测试调试信息：  sysname=
+[2026-05-18 16:30:02] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+sysnameval: 
+Sysname: [H3C]
+[2026-05-18 16:30:02] [Step] [info] Index: 3
+Description: 步骤3，执行绑定多个变量的如下脚本
+[2026-05-18 16:30:35] [Check] [info] Index: 3.1
+Description: SetRequest正确执行,即有返回的包且包的状态为NO ERROR (0)
+Result: skip
+[2026-05-18 16:30:35] [Check] [info] Index: 3.1
+Description: SetRequest正确执行,即有返回的包且包的状态为NO ERROR (0)
+Result: skip
+[2026-05-18 16:30:35] [Step] [info] Index: 4
+Description: 步骤4，再使用get方法取到设置后的值
+[2026-05-18 16:31:10] [Check] [info] Index: 4.1
+Description: 正确返回sysName,sysLocation值，与在设备上显示或通过display snmp-agent sys-info命仅查看的值一致。
+Result: skip
+[2026-05-18 16:31:10] [Check] [info] Index: 4.1
+Description: 正确返回sysName,sysLocation值，与在设备上显示或通过display snmp-agent sys-info命仅查看的值一致。
+Result: skip
+[2026-05-18 16:31:22] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:31:22] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:31:23] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 16:31:23] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:31:23] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:31:26] [GENERAL] [info] 
+[2026-05-18 16:31:26] [TestCase] [info] CHECK项执行时间: 0.03s
+[2026-05-18 16:31:26] [TestCase] [info] 测试结论: NG
+[2026-05-18 16:31:26] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-18 16:31:26] [TestCase] [info] 配置清除: Yes
+[2026-05-18 16:31:26] [TestCase] [info] 资源检查: Yes
+[2026-05-18 16:31:26] [Device] [info] 设备窗口日志:
+[2026-05-18 16:31:26] [Device] [info] DUT1: <a href="DUT1_231609_41952855_20260518162845.log" target="_blank">DUT1_231609_41952855_20260518162845</a><div>&nbsp;</div>
+[2026-05-18 16:31:26] [TestInstrument] [info] TestMaster: <a href="TestMaster_SNMP-Agent_80.1.12.21.2.1_3_1_1_20260518162844.xml" target="_blank">TestMaster_SNMP-Agent_80.1.12.21.2.1_3_1_1_20260518162844</a><div>&nbsp;</div>
+[2026-05-18 16:31:26] [GENERAL] [info] TestCase End

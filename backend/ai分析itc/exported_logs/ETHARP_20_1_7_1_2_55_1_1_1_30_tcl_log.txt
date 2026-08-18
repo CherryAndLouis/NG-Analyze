@@ -1,0 +1,611 @@
+[2026-05-21 03:16:40] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:16:40] [TestCase] [info] Index: 2.55.1
+Title: arp在mlag组网下的优化同步
+Level: 2
+Weight: 3
+Module: ETHARP
+Type: FUN
+Design: 验证： arp在mlag组网下的优化同步
+Author: x07767 2022-08-23
+Limitation: 使用于ComwareV7设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/652e796c/ETHARP_20.1.7.1_30.topo.MIRROR_1/231684/30.1.7.01_ETHARP/ETHARP_20.1.7.1.2.55.1_1_1_30.tcl
+[2026-05-21 03:16:40] [Topology] [info] Name: ETHARP_20.1.7.1_30.topo
+Description: DUT1  CmwV9Device
+	  DUT2  CmwV9Device
+	  DUT3  CmwV9Device
+	  DUT4  CmwV9Device
+	  DUT5  CmwV9Device
+	  
+	  link1 ,DUT1 PORT1 ,DUT4 PORT1, p2p
+	  link2 ,DUT4 PORT2 ,DUT5 PORT2, p2p
+	  link3 ,DUT4 PORT3 ,DUT5 PORT3, p2p
+	  link4 ,DUT4 PORT4 ,DUT3 PORT4
+	  link5 ,DUT5 PORT5 ,DUT3 PORT5
+	  link6 ,DUT3 PORT6 ,DUT2 PORT6, p2p
+Picture: ./topos/ETHARP_20.1.7.1_30_20260521031030.png
+Map: DUT1 <===> DUT2 [10.141.187.30:20336]
+  PORT1 <----> GigabitEthernet2/0/1
+DUT2 <===> DUT0 [10.141.187.30:20304]
+  PORT6 <----> Ten-GigabitEthernet2/0/9
+DUT3 <===> DUT4 [10.141.187.30:20288]
+  PORT4 <----> Ten-GigabitEthernet2/0/9
+  PORT5 <----> Ten-GigabitEthernet2/0/4
+  PORT6 <----> Ten-GigabitEthernet2/0/1
+DUT4 <===> DUT3 [10.141.187.30:20272]
+  PORT1 <----> GigabitEthernet2/0/0
+  PORT2 <----> Ten-GigabitEthernet2/0/5
+  PORT3 <----> Ten-GigabitEthernet2/0/6
+  PORT4 <----> Ten-GigabitEthernet2/0/10
+DUT5 <===> DUT1 [10.141.187.30:20320]
+  PORT2 <----> Ten-GigabitEthernet2/0/7
+  PORT3 <----> Ten-GigabitEthernet2/0/8
+  PORT5 <----> Ten-GigabitEthernet2/0/10
+
+Alias: 
+[2026-05-21 03:16:43] [Device] [info] DUT3 ( DUT4 ) : 登录设备 DUT4_231684_42043747 成功！
+[2026-05-21 03:16:45] [Device] [info] DUT3 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:16:49] [Device] [info] DUT4 ( DUT3 ) : 登录设备 DUT3_231684_42043747 成功！
+[2026-05-21 03:16:51] [Device] [info] DUT4 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:16:56] [Device] [info] DUT5 ( DUT1 ) : 登录设备 DUT1_231684_42043747 成功！
+[2026-05-21 03:16:57] [Device] [info] DUT5 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 03:17:02] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42043747 成功！
+[2026-05-21 03:17:03] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-21 03:17:08] [Device] [info] DUT2 ( DUT0 ) : 登录设备 DUT0_231684_42043747 成功！
+[2026-05-21 03:17:09] [Device] [info] DUT2 ( DUT0 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 03:17:09] [Device] [info] 设备版本信息:
+[2026-05-21 03:17:09] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT5: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:17:09] [Device] [info] 接口状态信息:
+[2026-05-21 03:17:09] [Device] [info] DUT3: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+BAGG2                             DOWN auto      A      A    2    
+
+GE2/0/0                           ADM  auto      A      A    1    
+
+XGE2/0/1                          DOWN 10G       A      A    2    
+
+XGE2/0/2                          ADM  10G       A      A    1    
+
+XGE2/0/3                          ADM  10G       A      A    1    
+
+XGE2/0/4                          UP   10G       F(a)   A    2    
+
+XGE2/0/5                          ADM  10G       A      A    1    
+
+XGE2/0/6                          ADM  10G       A      A    1    
+
+XGE2/0/7                          ADM  10G       A      A    1    
+
+XGE2/0/8                          ADM  10G       A      A    1    
+
+XGE2/0/9                          UP   10G       F(a)   A    2    
+
+XGE2/0/10                         ADM  10G       A      A    1    
+
+
+DUT4: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/5                          UP   UP       9.0.0.1           
+
+Vlan2                             DOWN DOWN     2.0.0.1           
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/0                           DOWN auto      A      A    2    
+
+GE2/0/1                           ADM  auto      A      A    1    
+
+XGE2/0/2                          ADM  10G       A      A    1    
+
+XGE2/0/3                          ADM  10G       A      A    1    
+
+XGE2/0/4                          ADM  10G       A      A    1    
+
+XGE2/0/6                          UP   10G       F(a)   A    1    
+
+XGE2/0/7                          ADM  10G       A      A    1    
+
+XGE2/0/8                          ADM  10G       A      A    1    
+
+XGE2/0/9                          ADM  10G       A      A    1    
+
+XGE2/0/10                         UP   10G       F(a)   A    1    
+
+XGE2/0/11                         ADM  10G       A      A    1    
+
+
+DUT5: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/7                          UP   UP       9.0.0.2           
+
+Vlan2                             DOWN DOWN     2.0.0.2           
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+BAGG1                             DOWN auto      A      T    1    
+
+BAGG2                             DOWN auto      A      A    2    
+
+GE2/0/0                           ADM  auto      A      A    1    
+
+GE2/0/1                           ADM  auto      A      A    1    
+
+GE2/0/2                           ADM  auto      A      A    1    
+
+XGE2/0/3                          ADM  10G       A      A    1    
+
+XGE2/0/4                          ADM  10G       A      A    1    
+
+XGE2/0/5                          ADM  10G       A      A    1    
+
+XGE2/0/6                          ADM  10G       A      A    1    
+
+XGE2/0/8                          UP   10G       F(a)   T    1    
+
+XGE2/0/9                          ADM  10G       A      A    1    
+
+XGE2/0/10                         UP   10G       F(a)   A    2    
+
+XGE2/0/11                         ADM  10G       A      A    1    
+
+
+DUT1: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+GE2/0/1                           ADM  DOWN     2.0.0.101         
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/0                           ADM  auto      A      A    1    
+
+XGE2/0/2                          ADM  10G       A      A    1    
+
+XGE2/0/3                          ADM  10G       A      A    1    
+
+XGE2/0/4                          ADM  10G       A      A    1    
+
+XGE2/0/5                          ADM  10G       A      A    1    
+
+XGE2/0/6                          ADM  10G       A      A    1    
+
+XGE2/0/7                          ADM  10G       A      A    1    
+
+XGE2/0/8                          ADM  10G       A      A    1    
+
+XGE2/0/9                          ADM  10G       A      A    1    
+
+XGE2/0/10                         ADM  10G       A      A    1    
+
+XGE2/0/11                         ADM  10G       A      A    1    
+
+
+DUT2: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/9                          ADM  DOWN     2.0.0.101         
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/0                           ADM  auto      A      A    1    
+
+XGE2/0/1                          ADM  10G       A      A    1    
+
+XGE2/0/2                          ADM  10G       A      A    1    
+
+XGE2/0/3                          ADM  10G       A      A    1    
+
+XGE2/0/4                          ADM  10G       A      A    1    
+
+XGE2/0/5                          ADM  10G       A      A    1    
+
+XGE2/0/6                          ADM  10G       A      A    1    
+
+XGE2/0/7                          ADM  10G       A      A    1    
+
+XGE2/0/8                          ADM  10G       A      A    1    
+
+XGE2/0/10                         ADM  10G       A      A    1    
+
+XGE2/0/11                         ADM  10G       A      A    1    
+
+
+[2026-05-21 03:17:09] [TestCase] [info] Execute: <a href="ETHARP_20.1.7.1_setup_30_20260521031030.xml" target="_blank"> ETHARP_20.1.7.1_setup_30.tcl</a>
+Result: --
+[2026-05-21 03:17:09] [Step] [info] Index: 1
+Description: 步骤1: 测试要点： 1、在porb视图，debugging system  internal rlink packet port 620，打开针对arp同步消息的debug开关。 2、在mlag一端设备的DR口打入ARP请求DR口所在VLAN的vlan虚接口地址，能在本端学到端口在DR口的ARP。 3、debug信息显示学到ARP后，本端设备发送port为620的rlink packet，该报文是arp同步给对端的消息。 4、在mlag对端设备生成同步的ARP表项，表项同步在DR口。 5、在mlag本端设备的单挂口打入步骤2相同的ARP请求报文，本端ARP表项从DR口迁移到单挂口。 6、debug信息显示学到ARP后，本端设备发送port为620的rlink packet，该报文是arp同步给对端的消息。 7、在mlag对端设备生成同步的ARP表项，表项同步在单挂口。
+[2026-05-21 03:17:12] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:17:12] [GENERAL] [info] 等待20 秒后,进行第1 次重复检查
+[2026-05-21 03:17:33] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:17:33] [GENERAL] [info] 等待20 秒后,进行第2 次重复检查
+[2026-05-21 03:17:54] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:17:54] [GENERAL] [info] 等待20 秒后,进行第3 次重复检查
+[2026-05-21 03:18:15] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:18:15] [GENERAL] [info] 等待20 秒后,进行第4 次重复检查
+[2026-05-21 03:18:36] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:18:36] [GENERAL] [info] 等待20 秒后,进行第5 次重复检查
+[2026-05-21 03:18:57] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:18:57] [GENERAL] [info] 等待20 秒后,进行第6 次重复检查
+[2026-05-21 03:19:18] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:19:18] [GENERAL] [info] 等待20 秒后,进行第7 次重复检查
+[2026-05-21 03:19:39] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:19:39] [GENERAL] [info] 等待20 秒后,进行第8 次重复检查
+[2026-05-21 03:20:01] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:20:01] [GENERAL] [info] 等待20 秒后,进行第9 次重复检查
+[2026-05-21 03:20:22] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:20:22] [GENERAL] [info] 等待20 秒后,进行第10 次重复检查
+[2026-05-21 03:20:43] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:20:43] [GENERAL] [info] 等待20 秒后,进行第11 次重复检查
+[2026-05-21 03:21:04] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:21:04] [GENERAL] [info] 等待20 秒后,进行第12 次重复检查
+[2026-05-21 03:21:25] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:21:25] [GENERAL] [info] 等待20 秒后,进行第13 次重复检查
+[2026-05-21 03:21:46] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:21:46] [GENERAL] [info] 等待20 秒后,进行第14 次重复检查
+[2026-05-21 03:22:07] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:22:07] [GENERAL] [info] 等待20 秒后,进行第15 次重复检查
+[2026-05-21 03:22:28] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:22:28] [GENERAL] [info] 等待20 秒后,进行第16 次重复检查
+[2026-05-21 03:22:49] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:22:49] [GENERAL] [info] 等待20 秒后,进行第17 次重复检查
+[2026-05-21 03:23:10] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:23:10] [GENERAL] [info] 等待20 秒后,进行第18 次重复检查
+[2026-05-21 03:23:31] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:23:31] [GENERAL] [info] 等待20 秒后,进行第19 次重复检查
+[2026-05-21 03:23:52] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:23:52] [GENERAL] [info] 等待20 秒后,进行第20 次重复检查
+[2026-05-21 03:24:13] [GENERAL] [info] Custom check arguments # 清除屏幕
+            DUT4 ClearBuffer
+            set exp_str "@key BAGG2 2 UP UP"
+            # 获取屏幕缓冲信息
+            set  buffer [DUT4 Send "display m-lag summary"]
+            expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:24:13] [Check] [info] Index: 1.1
+Description: display m-lag summary， 符合预期结果
+Result: failed
+[2026-05-21 03:24:13] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer"
+[2026-05-21 03:24:13] [GENERAL] [info] 测试调试信息：  screenInfo:
+Flags: A -- Aggregate interface down, B -- No peer M-LAG interface configured
+
+       C -- Configuration consistency check failed
+
+       D -- Standby status in active/standby mode
+
+
+
+Keepalive link state (cause): DOWN (M-LAG system init)
+[2026-05-21 03:24:13] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer: Flags: A -- Aggregate interface down, B -- No peer M-LAG interface configured
+
+       C -- Configuration consistency check failed
+
+       D -- Standby status in active/standby mode
+
+
+
+Keepalive link state (cause): DOWN (M-LAG system init)
+exp_str: @key BAGG2 2 UP UP
+[2026-05-21 03:24:13] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT4 cmd: # --------------- #, screen: <H3C>} {::DUT4 cmd: # --------------- #, screen: <H3C>} {::DUT4 cmd: # --------------- #, screen: # --------------- #<H3C>} {::DUT4 cmd: display m-lag summary, screen: display m-lag summaryFlags: A -- Aggregate interface down, B -- No peer M-LAG interface configured       C -- Configuration consistency check failed       D -- Standby status in active/standby modeKeepalive link state (cause): DOWN (M-LAG system init)<H3C>}
+[2026-05-21 03:24:18] [Check] [info] Index: 1.2
+Description: DUT4 上检查日志信息， 符合预期结果
+Result: skip
+[2026-05-21 03:24:18] [Check] [info] Index: 1.3
+Description: dis arp， 符合预期结果
+Result: skip
+[2026-05-21 03:24:19] [GENERAL] [info] 03:24:19 : WAIT等待 5s...
+[2026-05-21 03:24:19] [Check] [info] Index: 1.4
+Description: dis arp， 符合预期结果
+Result: skip
+[2026-05-21 03:24:22] [GENERAL] [info] 03:24:22 : WAIT等待 5s...
+[2026-05-21 03:24:22] [Check] [info] Index: 1.5
+Description: DUT4 上检查日志信息， 符合预期结果
+Result: skip
+[2026-05-21 03:24:22] [Check] [info] Index: 1.6
+Description: dis arp， 符合预期结果
+Result: skip
+[2026-05-21 03:24:23] [Check] [info] Index: 1.7
+Description: dis arp， 符合预期结果
+Result: skip
+[2026-05-21 03:24:43] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:24:43] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:24:43] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:24:44] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 03:24:44] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:24:44] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:24:49] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:24:49] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:24:49] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:24:51] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 03:24:51] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:24:51] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:24:56] [GENERAL] [info] 逻辑设备 DUT5 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:24:56] [GENERAL] [info] 逻辑设备 DUT5 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:24:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:24:57] [GENERAL] [info] 逻辑设备 DUT5 kernel信息无变化，通过检查。
+[2026-05-21 03:24:57] [GENERAL] [info] 逻辑设备 DUT5 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:24:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:25:02] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:25:02] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:25:02] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:25:03] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:25:03] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:25:03] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:25:09] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:25:09] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:25:09] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:25:10] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:25:10] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:25:10] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:25:24] [TestCase] [info] Execute: <a href="ETHARP_20.1.7.1_clear_30_20260521031625.xml" target="_blank"> ETHARP_20.1.7.1_clear_30.tcl</a>
+Result: --
+[2026-05-21 03:25:24] [GENERAL] [info] 
+[2026-05-21 03:25:24] [TestCase] [info] CHECK项执行时间: 422.549s
+[2026-05-21 03:25:24] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:25:24] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 03:25:24] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:25:24] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:25:24] [Device] [info] 设备窗口日志:
+[2026-05-21 03:25:24] [Device] [info] DUT3: <a href="DUT4_231684_42043747_20260521031640.log" target="_blank">DUT4_231684_42043747_20260521031640</a><div>&nbsp;</div>
+DUT4: <a href="DUT3_231684_42043747_20260521031646.log" target="_blank">DUT3_231684_42043747_20260521031646</a><div>&nbsp;</div>
+DUT5: <a href="DUT1_231684_42043747_20260521031652.log" target="_blank">DUT1_231684_42043747_20260521031652</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231684_42043747_20260521031658.log" target="_blank">DUT2_231684_42043747_20260521031658</a><div>&nbsp;</div>
+DUT2: <a href="DUT0_231684_42043747_20260521031704.log" target="_blank">DUT0_231684_42043747_20260521031704</a><div>&nbsp;</div>
+[2026-05-21 03:25:24] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.2.55.1_1_1_30_20260521031640.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.2.55.1_1_1_30_20260521031640</a><div>&nbsp;</div>
+[2026-05-21 03:25:24] [GENERAL] [info] TestCase End

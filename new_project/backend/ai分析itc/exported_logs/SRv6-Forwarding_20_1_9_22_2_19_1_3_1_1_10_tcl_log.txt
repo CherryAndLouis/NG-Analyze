@@ -1,0 +1,471 @@
+[2026-05-21 02:13:34] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:13:34] [TestCase] [info] Index: 2.19.1.3
+Title: SRv6 SFC静态代理双归属
+Level: 3
+Weight: 3
+Module: SRv6-Forwarding
+Type: Function
+Design: SRv6 SFC静态代理双归属
+Author: lisisi 11267
+Limitation: Comware v7
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/732d1f90/SRv6-Forwarding_20.1.9.22_10.topo.MIRROR_1/231684/30.1.9.22_SRv6-Forwarding/SRv6-Forwarding_20.1.9.22.2.19.1.3_1_1_10.tcl
+[2026-05-21 02:13:34] [Topology] [info] Name: SRv6-Forwarding_20.1.9.22_10.topo
+Description: DUT2	CmwV9Device  
+DUT3	CmwV9Device
+DUT4	CmwV9Device  
+DUT5	CmwV9Device
+DUT6	CmwV9Device 
+DUT7	CmwV9Device 
+DUT8	CmwV9Device 
+SMB         TestInstrument
+
+link2, DUT2 PORT2, DUT3 PORT1, P2P
+link3, DUT3 PORT2, DUT4 PORT1, P2P    
+link5, DUT3 PORT3, DUT6 PORT1, P2P
+link6, DUT4 PORT3, DUT6 PORT2, P2P 
+link7, DUT4 PORT2, DUT7 PORT1, P2P
+link8, DUT7 PORT2, DUT5 PORT1, P2P
+link9, DUT7 PORT3, DUT6 PORT3, P2P
+link10, DUT3 PORT4, SMB PORT1, P2P
+link11, DUT5 PORT2, DUT8 PORT1, P2P
+Picture: ./topos/SRv6-Forwarding_20.1.9.22_10_20260521020059.png
+Map: DUT2 <===> DUT2 [10.144.42.21:21008]
+  PORT2 <----> GigabitEthernet2/0/0*
+DUT3 <===> DUT3 [10.144.42.21:20912]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/2*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT4 <----> GigabitEthernet2/0/3*
+DUT4 <===> DUT6 [10.144.42.21:20960]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT2 <----> Ten-GigabitEthernet2/0/8*
+DUT5 <===> DUT7 [10.144.42.21:20976]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT2 <----> Ten-GigabitEthernet2/0/5*
+DUT6 <===> DUT4 [10.144.42.21:20928]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Ten-GigabitEthernet2/0/8*
+DUT7 <===> DUT5 [10.144.42.21:20944]
+  PORT1 <----> Ten-GigabitEthernet2/0/11*
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT3 <----> Ten-GigabitEthernet2/0/8*
+DUT8 <===> DUT8 [10.144.42.21:20992]
+  PORT1 <----> Ten-GigabitEthernet2/0/2*
+SMB <===> TestMaster_42_22 [10.144.42.22]
+  PORT1 <----> GigabitEthernet0/0/5/C*
+
+Alias: 
+[2026-05-21 02:13:38] [Device] [info] DUT7 ( DUT5 ) : 登录设备 DUT5_231684_42044657 成功！
+[2026-05-21 02:13:39] [Device] [info] DUT7 ( DUT5 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:13:43] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231684_42044657 成功！
+[2026-05-21 02:13:44] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:13:48] [Device] [info] DUT8 ( DUT8 ) : 登录设备 DUT8_231684_42044657 成功！
+[2026-05-21 02:13:49] [Device] [info] DUT8 ( DUT8 ) : 完成设备 VtpTerminal_cVtpTerminal5 初始化！
+[2026-05-21 02:13:52] [Device] [info] DUT4 ( DUT6 ) : 登录设备 DUT6_231684_42044657 成功！
+[2026-05-21 02:13:54] [Device] [info] DUT4 ( DUT6 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:13:57] [Device] [info] DUT5 ( DUT7 ) : 登录设备 DUT7_231684_42044657 成功！
+[2026-05-21 02:13:59] [Device] [info] DUT5 ( DUT7 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-21 02:14:02] [Device] [info] DUT6 ( DUT4 ) : 登录设备 DUT4_231684_42044657 成功！
+[2026-05-21 02:14:03] [Device] [info] DUT6 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:14:07] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42044657 成功！
+[2026-05-21 02:14:08] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal6 初始化！
+[2026-05-21 02:14:08] [Device] [info] 设备版本信息:
+[2026-05-21 02:14:08] [Device] [info] DUT7: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT8: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT5: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT6: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:14:08] [TestCase] [info] Execute: <a href="SRv6-Forwarding_20.1.9.22_setup_10_20260521020059.xml" target="_blank"> SRv6-Forwarding_20.1.9.22_setup_10.tcl</a>
+Result: --
+[2026-05-21 02:14:19] [Step] [info] Index: 1
+Description: 双归属组网三层封装，当SFF1与SF之间可达，报文通过SFF1引导到SF上处理
+[2026-05-21 02:14:21] [GENERAL] [info] 测试调试信息：  intf1:GE2/0/1
+[2026-05-21 02:14:21] [GENERAL] [info] 测试调试信息：  intf2:GE2/0/1
+[2026-05-21 02:14:22] [Device] [warning] DUT3 ( DUT3 ) : 设备无法识别的命令：[H3C-segment-routing-ipv6-locator-as1-endas-1]sy
+[2026-05-21 02:14:23] [GENERAL] [info] Custom check arguments set info1 [DUT3 Send "sy &#92;n probe &#92;n display system internal segment-routing ipv6 sfc local-sid 2002::1"]
+            expr [regexp "Function type    : End.AS" $info1] && [regexp "Inner type        : IPv4" $info1]  && [regexp "Forward type: L3" $info1] && [regexp "FwdPathFlag      : 0x1" $info1]  && [regexp "Out-interface   : $intf1 &#92;&#92;s+ Next hop        : 200.56.0.1" $info1]  && [regexp "In-interface    : $intf1" $info1]  && [regexp "Status          : Active" $info1] passed!
+[2026-05-21 02:14:23] [Check] [info] Index: 1.1
+Description: SFF1上查看SFC表项
+Result: passed
+[2026-05-21 02:14:23] [Device] [warning] DUT4 ( DUT6 ) : 设备无法识别的命令：[H3C-segment-routing-ipv6-locator-as1-endas-1]sy
+[2026-05-21 02:14:24] [GENERAL] [info] Custom check arguments set info1 [DUT4 Send "sy &#92;n probe &#92;n display system internal segment-routing ipv6 sfc local-sid 2002::1"]
+            expr [regexp "Function type    : End.AS" $info1] && [regexp "Inner type        : IPv4" $info1]  && [regexp "Forward type: L3" $info1] && [regexp "FwdPathFlag      : 0x1" $info1]  && [regexp "Out-interface   : $intf2 &#92;&#92;s+ Next hop        : 200.56.1.1" $info1]  && [regexp "In-interface    : $intf2" $info1]  && [regexp "Status          : Active" $info1] passed!
+[2026-05-21 02:14:24] [Check] [info] Index: 1.2
+Description: SFF2上查看SFC表项
+Result: passed
+[2026-05-21 02:14:25] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-21 02:14:25] [Check] [info] Index: 1.3
+Description: 检查DUT2能ping通DUT5
+Result: passed
+[2026-05-21 02:14:32] [GENERAL] [info] 02:14:32 : WAIT等待 5s...
+[2026-05-21 02:14:37] [GENERAL] [info] 测试调试信息：  0 0 1
+[2026-05-21 02:14:37] [GENERAL] [info] Custom check arguments set debuginfo [DUT3 GetBuffer]
+            set debuginfo2 [DUT4 GetBuffer]
+            #expr [regexp "SRv6 SFC Fast Send Pkt By L3 Nexthop, OutIfindexName : $intf(DUT3,PORT3), Nexthop : 200.56.0.1" $debuginfo]  #  && [regexp "sidNum:3, sidLen:3" $debuginfo]  #  && [regexp "1::1->5000::1" $debuginfo]  #  && [regexp "SRv6 SFC" $debuginfo2]==0 
+		
+		#简单适配vpp zhoutianyi 20230914
+		set rt1 [regexp "SRv6 SFC Send Pkt By L3 Nexthop" $debuginfo]
+		set rt2 [regexp "Src = 1::1, Dst = 5000::1" $debuginfo]
+		set rt3 [expr [regexp "SRv6 SFC" $debuginfo2]==0]
+		PUTSINFO "$rt1 $rt2 $rt3"
+		expr [regexp "SRv6 SFC Send Pkt By L3 Nexthop" $debuginfo]  && [regexp "Src = 1::1, Dst = 5000::1" $debuginfo]  && [expr [regexp "SRv6 SFC" $debuginfo2]==0] failed!
+[2026-05-21 02:14:37] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:14:42] [GENERAL] [info] 测试调试信息：  0 0 1
+[2026-05-21 02:14:42] [GENERAL] [info] Custom check arguments set debuginfo [DUT3 GetBuffer]
+            set debuginfo2 [DUT4 GetBuffer]
+            #expr [regexp "SRv6 SFC Fast Send Pkt By L3 Nexthop, OutIfindexName : $intf(DUT3,PORT3), Nexthop : 200.56.0.1" $debuginfo]  #  && [regexp "sidNum:3, sidLen:3" $debuginfo]  #  && [regexp "1::1->5000::1" $debuginfo]  #  && [regexp "SRv6 SFC" $debuginfo2]==0 
+		
+		#简单适配vpp zhoutianyi 20230914
+		set rt1 [regexp "SRv6 SFC Send Pkt By L3 Nexthop" $debuginfo]
+		set rt2 [regexp "Src = 1::1, Dst = 5000::1" $debuginfo]
+		set rt3 [expr [regexp "SRv6 SFC" $debuginfo2]==0]
+		PUTSINFO "$rt1 $rt2 $rt3"
+		expr [regexp "SRv6 SFC Send Pkt By L3 Nexthop" $debuginfo]  && [regexp "Src = 1::1, Dst = 5000::1" $debuginfo]  && [expr [regexp "SRv6 SFC" $debuginfo2]==0] failed!
+[2026-05-21 02:14:42] [Check] [info] Index: 1.4
+Description: v4流量通过SFF1引导到SF上处理后再返回到SFF,并重新封装
+Result: failed
+[2026-05-21 02:14:42] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "debuginfo:$debuginfo &#92;n debuginfo2:$debuginfo2"
+[2026-05-21 02:14:42] [GENERAL] [info] 测试调试信息：  debuginfo:<H3C>*May 20 18:14:32:857 2026 H3C SRV6/7/packet: -Slot=2; 
+
+ packet: Before de-encapsulation according to fast-forwarding table,
+
+   1::1->2002::1 (length = 180)
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+SRv6 SFC Fast Send Pkt By L3 Nexthop, OutIfindexName : GigabitEthernet2/0/1, Nexthop : 200.56.0.1.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+De-encapsulated IPv6 extension header after fast forwarding: Protocol = 43, preHeader = 41, nextHeader = 4, result = 23190001.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+NID protocol 6.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+Obtain SRv6 forwarding table information. NID = 2153775106, EcmpIndex = 3328986331, Encaps = 0, mode = 2, dscp = 0, bIsMplste = 1, teClass = 0, srvClass = 255, policy nid:4294967295, IfIndex = 0, FwdFlag = 0,  InnerNID = 4294967295, IfOutIndex = 4, SfcOff:1, TnlType:20.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+ Srv6 ip fwdinfo FwdFlag 0, adj forward type 0, TnlType 20, Policy Nid 2153775106, outif 4, ifMem 0.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+ Get the min mtu, Srv6BsidFlag:0, linkMtu:1500, pathMtu:1500, min Mtu is:1500.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/packet: -Slot=2; 
+
+ packet: Before encapsulation, 
+
+   16.0.0.1->57.0.0.2 (length = 84)
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+Encap Send Pkt, SID : 2002::1, SIDType : 16, VrfIndex : 0, SIDMasklen : 0, NID : 0x80600002.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+SRv6 encapsulation: Ttl mode:1, SrlClass:0, DiffMode:2, FsCache flag = 0,  EcmpIndex:3328986331.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+SRv6 encapsulation: Encap mode:0, Compression Type:0, SIDNum:0x3, SIDLen:3.LastSidFlavor = 0, FirstSidFlavor = 0, SliceMode:0, SliceId:0.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+ 60 0c 4c db 00 8c 2b fb 00 01 00 00 00 00 00 00
+
+ 00 00 00 00 00 00 00 01 50 00 00 00 00 00 00 00
+
+ 00 00 00 00 00 00 00 01 04 06 04 01 02 00 00 00
+
+ 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02
+
+ 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01
+
+ 20 02 00 00 00 00 00 00 00 00 00 00 00 00 00 01
+
+ 45 00 00 54 00 0f 00 00 fc 01 75 97 10 00 00 01
+
+ 39 00 00 02 08 00 f0 1e 06 ed 00 00 6a 0d fa 08
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/packet: -Slot=2; 
+
+ packet: After encapsulation,
+
+   1::1->5000::1 (length = 180)
+
+*May 20 18:14:32:859 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+SRv6 Encap: Forwarded the IPv6 encapsulated packet, outIndexface = 4.
+ 
+ debuginfo2:<H3C>
+[2026-05-21 02:14:42] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUT3,PORT3): GigabitEthernet2/0/1
+debuginfo: <H3C>*May 20 18:14:32:857 2026 H3C SRV6/7/packet: -Slot=2; 
+
+ packet: Before de-encapsulation according to fast-forwarding table,
+
+   1::1->2002::1 (length = 180)
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+SRv6 SFC Fast Send Pkt By L3 Nexthop, OutIfindexName : GigabitEthernet2/0/1, Nexthop : 200.56.0.1.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+De-encapsulated IPv6 extension header after fast forwarding: Protocol = 43, preHeader = 41, nextHeader = 4, result = 23190001.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+NID protocol 6.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+Obtain SRv6 forwarding table information. NID = 2153775106, EcmpIndex = 3328986331, Encaps = 0, mode = 2, dscp = 0, bIsMplste = 1, teClass = 0, srvClass = 255, policy nid:4294967295, IfIndex = 0, FwdFlag = 0,  InnerNID = 4294967295, IfOutIndex = 4, SfcOff:1, TnlType:20.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+ Srv6 ip fwdinfo FwdFlag 0, adj forward type 0, TnlType 20, Policy Nid 2153775106, outif 4, ifMem 0.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+ Get the min mtu, Srv6BsidFlag:0, linkMtu:1500, pathMtu:1500, min Mtu is:1500.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/packet: -Slot=2; 
+
+ packet: Before encapsulation, 
+
+   16.0.0.1->57.0.0.2 (length = 84)
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+Encap Send Pkt, SID : 2002::1, SIDType : 16, VrfIndex : 0, SIDMasklen : 0, NID : 0x80600002.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+SRv6 encapsulation: Ttl mode:1, SrlClass:0, DiffMode:2, FsCache flag = 0,  EcmpIndex:3328986331.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+SRv6 encapsulation: Encap mode:0, Compression Type:0, SIDNum:0x3, SIDLen:3.LastSidFlavor = 0, FirstSidFlavor = 0, SliceMode:0, SliceId:0.
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+ 60 0c 4c db 00 8c 2b fb 00 01 00 00 00 00 00 00
+
+ 00 00 00 00 00 00 00 01 50 00 00 00 00 00 00 00
+
+ 00 00 00 00 00 00 00 01 04 06 04 01 02 00 00 00
+
+ 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02
+
+ 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01
+
+ 20 02 00 00 00 00 00 00 00 00 00 00 00 00 00 01
+
+ 45 00 00 54 00 0f 00 00 fc 01 75 97 10 00 00 01
+
+ 39 00 00 02 08 00 f0 1e 06 ed 00 00 6a 0d fa 08
+
+*May 20 18:14:32:858 2026 H3C SRV6/7/packet: -Slot=2; 
+
+ packet: After encapsulation,
+
+   1::1->5000::1 (length = 180)
+
+*May 20 18:14:32:859 2026 H3C SRV6/7/Packet: -Slot=2; 
+
+SRv6 Encap: Forwarded the IPv6 encapsulated packet, outIndexface = 4.
+
+debuginfo2: <H3C>
+rt1: 0
+rt2: 0
+rt3: 1
+[2026-05-21 02:14:42] [Check] [info] Index: 1.5
+Description: 检查DUT2 ipv6能ping通DUT5
+Result: skip
+[2026-05-21 02:14:44] [GENERAL] [info] 02:14:44 : WAIT等待 5s...
+[2026-05-21 02:14:44] [Check] [info] Index: 1.6
+Description: v6流量不会引到SF上处理
+Result: skip
+[2026-05-21 02:14:44] [Step] [info] Index: 2
+Description: 当SFF1与SF之间不可达，报文通过SFF1引导到SF上处理
+[2026-05-21 02:14:48] [Check] [info] Index: 2.1
+Description: SFF1上查看SFC表项
+Result: skip
+[2026-05-21 02:14:48] [Check] [info] Index: 2.2
+Description: SFF2上查看SFC表项
+Result: skip
+[2026-05-21 02:14:48] [Check] [info] Index: 2.3
+Description: 检查DUT2能ping通DUT5
+Result: skip
+[2026-05-21 02:14:51] [GENERAL] [info] 02:14:51 : WAIT等待 5s...
+[2026-05-21 02:14:51] [Check] [info] Index: 2.4
+Description: v4流量通过SFF1引导到SF上处理后再返回到SFF,并重新封装
+Result: skip
+[2026-05-21 02:14:51] [Check] [info] Index: 2.5
+Description: 检查DUT2 ipv6能ping通DUT5
+Result: skip
+[2026-05-21 02:14:54] [GENERAL] [info] 02:14:54 : WAIT等待 5s...
+[2026-05-21 02:14:54] [Check] [info] Index: 2.6
+Description: v6流量不会引到SF上处理
+Result: skip
+[2026-05-21 02:14:54] [Step] [info] Index: 3
+Description: 当SFF1、SFF2与SF链路都不可达，报文被丢弃
+[2026-05-21 02:14:57] [Check] [info] Index: 3.1
+Description: SFF1上查看SFC表项
+Result: skip
+[2026-05-21 02:14:57] [Check] [info] Index: 3.2
+Description: SFF2上查看SFC表项
+Result: skip
+[2026-05-21 02:14:57] [Check] [info] Index: 3.3
+Description: 检查DUT2不能ping通DUT5
+Result: skip
+[2026-05-21 02:14:57] [Check] [info] Index: 3.4
+Description: 检查DUT2 ipv6能ping通DUT5
+Result: skip
+[2026-05-21 02:15:00] [GENERAL] [info] 02:15:00 : WAIT等待 5s...
+[2026-05-21 02:15:00] [Check] [info] Index: 3.5
+Description: v6流量不会引到SF上处理
+Result: skip
+[2026-05-21 02:15:12] [Step] [info] Index: 4
+Description: 双归属组网三层封装，当SFF1与SF之间可达，报文通过SFF1引导到SF上处理
+[2026-05-21 02:15:15] [Check] [info] Index: 4.1
+Description: SFF1上查看SFC表项
+Result: skip
+[2026-05-21 02:15:15] [Check] [info] Index: 4.2
+Description: SFF2上查看SFC表项
+Result: skip
+[2026-05-21 02:15:15] [Check] [info] Index: 4.3
+Description: 检查DUT2 不能ping通DUT5
+Result: skip
+[2026-05-21 02:15:24] [GENERAL] [info] 02:15:24 : WAIT等待 5s...
+[2026-05-21 02:15:24] [Check] [info] Index: 4.4
+Description: v4流量通过SFF1引导到SF上处理后再返回到SFF,并重新封装
+Result: skip
+[2026-05-21 02:15:24] [Check] [info] Index: 4.5
+Description: 检查DUT2 ipv6能ping通DUT5
+Result: skip
+[2026-05-21 02:15:26] [GENERAL] [info] 02:15:26 : WAIT等待 5s...
+[2026-05-21 02:15:27] [Check] [info] Index: 4.6
+Description: v6流量不会引到SF上处理
+Result: skip
+[2026-05-21 02:15:27] [Step] [info] Index: 5
+Description: 当SFF1与SF之间不可达，报文通过SFF1引导到SF上处理
+[2026-05-21 02:15:31] [Check] [info] Index: 5.1
+Description: SFF1上查看SFC表项
+Result: skip
+[2026-05-21 02:15:31] [Check] [info] Index: 5.2
+Description: SFF2上查看SFC表项
+Result: skip
+[2026-05-21 02:15:31] [Check] [info] Index: 5.3
+Description: 检查DUT2 不能ping通DUT5
+Result: skip
+[2026-05-21 02:15:36] [GENERAL] [info] 02:15:36 : WAIT等待 5s...
+[2026-05-21 02:15:36] [Check] [info] Index: 5.4
+Description: v4流量通过SFF1引导到SF上处理后再返回到SFF,并重新封装
+Result: skip
+[2026-05-21 02:15:36] [Check] [info] Index: 5.5
+Description: 检查DUT2 ipv6能ping通DUT5
+Result: skip
+[2026-05-21 02:15:38] [GENERAL] [info] 02:15:38 : WAIT等待 5s...
+[2026-05-21 02:15:38] [Check] [info] Index: 5.6
+Description: v6流量不会引到SF上处理
+Result: skip
+[2026-05-21 02:15:38] [Step] [info] Index: 6
+Description: 当SFF1、SFF2与SF链路都不可达，报文被丢弃
+[2026-05-21 02:15:42] [Check] [info] Index: 6.1
+Description: SFF1上查看SFC表项
+Result: skip
+[2026-05-21 02:15:42] [Check] [info] Index: 6.2
+Description: SFF2上查看SFC表项
+Result: skip
+[2026-05-21 02:15:42] [Check] [info] Index: 6.3
+Description: 检查DUT2不能ping通DUT5
+Result: skip
+[2026-05-21 02:15:42] [Check] [info] Index: 6.4
+Description: 检查DUT2 ipv6能ping通DUT5
+Result: skip
+[2026-05-21 02:15:44] [GENERAL] [info] 02:15:44 : WAIT等待 5s...
+[2026-05-21 02:15:44] [Check] [info] Index: 6.5
+Description: v6流量不会引到SF上处理
+Result: skip
+[2026-05-21 02:16:25] [GENERAL] [info] 逻辑设备 DUT7 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:25] [GENERAL] [info] 逻辑设备 DUT7 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:25] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:16:26] [GENERAL] [info] 逻辑设备 DUT7 kernel信息无变化，通过检查。
+[2026-05-21 02:16:26] [GENERAL] [info] 逻辑设备 DUT7 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:16:26] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:16:31] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:31] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:31] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:16:32] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:16:32] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:16:32] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:16:36] [GENERAL] [info] 逻辑设备 DUT8 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:36] [GENERAL] [info] 逻辑设备 DUT8 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:36] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:16:38] [GENERAL] [info] 逻辑设备 DUT8 kernel信息无变化，通过检查。
+[2026-05-21 02:16:38] [GENERAL] [info] 逻辑设备 DUT8 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:16:38] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:16:43] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:43] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:43] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:16:44] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 02:16:44] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:16:44] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:16:49] [GENERAL] [info] 逻辑设备 DUT5 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:49] [GENERAL] [info] 逻辑设备 DUT5 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:49] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:16:51] [GENERAL] [info] 逻辑设备 DUT5 kernel信息无变化，通过检查。
+[2026-05-21 02:16:51] [GENERAL] [info] 逻辑设备 DUT5 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:16:51] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:16:56] [GENERAL] [info] 逻辑设备 DUT6 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:56] [GENERAL] [info] 逻辑设备 DUT6 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:16:57] [GENERAL] [info] 逻辑设备 DUT6 kernel信息无变化，通过检查。
+[2026-05-21 02:16:57] [GENERAL] [info] 逻辑设备 DUT6 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:16:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:17:02] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:17:02] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:17:02] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:17:04] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:17:04] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:17:04] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:17:25] [TestCase] [info] Execute: <a href="SRv6-Forwarding_20.1.9.22_clear_10_20260521020859.xml" target="_blank"> SRv6-Forwarding_20.1.9.22_clear_10.tcl</a>
+Result: --
+[2026-05-21 02:17:25] [GENERAL] [info] 
+[2026-05-21 02:17:25] [TestCase] [info] CHECK项执行时间: 8.561s
+[2026-05-21 02:17:25] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:17:25] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 0
+[2026-05-21 02:17:25] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:17:25] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:17:25] [Device] [info] 设备窗口日志:
+[2026-05-21 02:17:25] [Device] [info] DUT7: <a href="DUT5_231684_42044657_20260521021334.log" target="_blank">DUT5_231684_42044657_20260521021334</a><div>&nbsp;</div>
+DUT3: <a href="DUT3_231684_42044657_20260521021339.log" target="_blank">DUT3_231684_42044657_20260521021339</a><div>&nbsp;</div>
+DUT8: <a href="DUT8_231684_42044657_20260521021344.log" target="_blank">DUT8_231684_42044657_20260521021344</a><div>&nbsp;</div>
+DUT4: <a href="DUT6_231684_42044657_20260521021349.log" target="_blank">DUT6_231684_42044657_20260521021349</a><div>&nbsp;</div>
+DUT5: <a href="DUT7_231684_42044657_20260521021354.log" target="_blank">DUT7_231684_42044657_20260521021354</a><div>&nbsp;</div>
+DUT6: <a href="DUT4_231684_42044657_20260521021359.log" target="_blank">DUT4_231684_42044657_20260521021359</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42044657_20260521021403.log" target="_blank">DUT2_231684_42044657_20260521021403</a><div>&nbsp;</div>
+[2026-05-21 02:17:25] [TestInstrument] [info] TestMaster: <a href="TestMaster_SRv6-Forwarding_20.1.9.22.2.19.1.3_1_1_10_20260521021334.xml" target="_blank">TestMaster_SRv6-Forwarding_20.1.9.22.2.19.1.3_1_1_10_20260521021334</a><div>&nbsp;</div>
+[2026-05-21 02:17:25] [GENERAL] [info] TestCase End

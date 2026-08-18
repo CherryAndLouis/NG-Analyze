@@ -1,0 +1,10 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_003",
+  "device_mappings": {
+    "DUT1": "DUT1",
+    "DUT2": "DUT2",
+    "DUT3": "DUT3"
+  },
+  "port_mappings": {},
+  "notes": "设备名称已是正确的DUT格式，无需映射。无TESTER/RTx需要映射。"
+}

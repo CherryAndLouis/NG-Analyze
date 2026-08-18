@@ -1,0 +1,848 @@
+[2026-05-21 01:51:22] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:51:22] [TestCase] [info] Index: 20.1.7.12.2.1.14,20.1.7.12.2.1.4,20.1.7.11.2.11,20.1.7.12.2.1.16,20.1.7.12.2.1.17,20.1.7.12.2.1.18,20.1.7.12.2.1.8,20.1.7.12.2.2.2,20.1.7.11.2.2_1,20.1.7.12.2.2.1,20.1.7.12.2.2.7,20.1.7.12.2.2.4,20.1.7.12.2.3.1,20.1.7.12.2.12,20.1.7.12.2.13,20.1.7.11.2.4
+Title: 支持地址池配置从网段
+Level: 3
+Weight: 3
+Module: DHCP-Server
+Type: FUNCTION
+Design: 一个地址池下可以且只能配置一个主网段可以配置多个从网段，当主网段没有可用的租约时可以分配从网段的地址,地址池中不能同时存在class range/address range配置和从网段配置
+Author: 朱尧贞 2012-12-05 modify by xiayin 19373 2021-05-08
+Limitation: CCmwV7
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/e3899ed4/DHCP-Server_20.1.7.12_1.topo.MIRROR_2/231684/30.1.7.12_DHCP-Server/DHCP-Server_20.1.7.12.2.1.14_1.tcl
+[2026-05-21 01:51:22] [Topology] [info] Name: DHCP-Server_20.1.7.12_1.topo
+Description: DUT1          CmwV9Device
+
+DUT2        CmwV9Device
+
+
+link1, DUT1 PORT3, DUT2 PORT1, p2p
+Picture: ./topos/DHCP-Server_20.1.7.12_1_20260521014730.png
+Map: DUT1 <===> DUT2 [10.144.41.156:20288]
+  PORT3 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT1 [10.144.41.156:20272]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 01:51:25] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42043900 成功！
+[2026-05-21 01:51:27] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:51:30] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42043900 成功！
+[2026-05-21 01:51:32] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:51:32] [Device] [info] 设备版本信息:
+[2026-05-21 01:51:32] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:51:34] [GENERAL] [info] 01:51:34 : WAIT等待 3s...
+[2026-05-21 01:51:42] [Step] [info] Index: 1
+Description: STEP1:在DUT1配置接口的IP，配置地址池，CLIENT动态申请地址
+[2026-05-21 01:51:54] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool1Network] && [string equal $client_p1_mask $pool1Mask] failed!
+[2026-05-21 01:51:54] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:52:00] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool1Network] && [string equal $client_p1_mask $pool1Mask] failed!
+[2026-05-21 01:52:00] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:52:06] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool1Network] && [string equal $client_p1_mask $pool1Mask] failed!
+[2026-05-21 01:52:06] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:52:12] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool1Network] && [string equal $client_p1_mask $pool1Mask] passed!
+[2026-05-21 01:52:12] [Check] [info] Index: 1.1
+Description: client的地址的网段和地址池test1主网段同网段，且client的地址掩码和地址池test1主网段地址掩码相同
+Result: passed
+[2026-05-21 01:52:12] [Step] [info] Index: 2
+Description: STEP2:置禁止分配的地址范围为120.1.1.2~120.1.1.255，Client释放地址后,再次申请地址
+[2026-05-21 01:52:17] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool2Network] && [string equal $client_p1_mask $pool2Mask] failed!
+[2026-05-21 01:52:17] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:52:23] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool2Network] && [string equal $client_p1_mask $pool2Mask] failed!
+[2026-05-21 01:52:23] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:52:29] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool2Network] && [string equal $client_p1_mask $pool2Mask] failed!
+[2026-05-21 01:52:29] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:52:35] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool2Network] && [string equal $client_p1_mask $pool2Mask] passed!
+[2026-05-21 01:52:35] [Check] [info] Index: 2.1
+Description: client的地址的网段和地址池test1从网段1同网段，且client的地址掩码和地址池test1从网段1地址掩码相同
+Result: passed
+[2026-05-21 01:52:35] [Step] [info] Index: 3
+Description: STEP3:在test1配置从网段为120.2.0.0 mask 255.255.0.0，禁止分配地址范围为120.1.0.0~120.1.255.255，CLIETN释放地址后重新获取
+[2026-05-21 01:52:43] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool3Network] && [string equal $client_p1_mask $pool2Mask] failed!
+[2026-05-21 01:52:43] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:52:49] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool3Network] && [string equal $client_p1_mask $pool2Mask] failed!
+[2026-05-21 01:52:49] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:52:55] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool3Network] && [string equal $client_p1_mask $pool2Mask] passed!
+[2026-05-21 01:52:55] [Check] [info] Index: 3.1
+Description: client的地址的网段和地址池test1从网段2同网段，且client的地址掩码和地址池test1从网段2地址掩码相同
+Result: passed
+[2026-05-21 01:52:55] [Step] [info] Index: 4
+Description: STEP4:配置class range/address rang
+[2026-05-21 01:52:59] [GENERAL] [info] Custom check arguments #取提示信息                                                                          
+             set szInfo1 [DUT1 GetBuffer]  
+             expr [ regexp $warn1 $szInfo1] ==1 passed!
+[2026-05-21 01:52:59] [Check] [info] Index: 4.1
+Description: 系统提示，当前有从网段存在，将不能进行class range地址范围的相关配置
+Result: passed
+[2026-05-21 01:53:24] [Step] [info] Index: 5
+Description: DUT1接口上不绑定VPN，地址池绑定vpn1，PC申请地址
+[2026-05-21 01:53:32] [GENERAL] [info] Custom check arguments #取CLIENT的接口地址
+            DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+            expr [string equal $mainIP "--"] passed!
+[2026-05-21 01:53:32] [Check] [info] Index: 5.1
+Description: PC申请不到地址
+Result: passed
+[2026-05-21 01:53:32] [Step] [info] Index: 6
+Description: DUT1接口上绑定vpn1，地址池不绑定VPN，PC申请地址
+[2026-05-21 01:53:39] [GENERAL] [info] Custom check arguments #取CLIENT的接口地址
+            DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+            expr [string equal $mainIP "--"] passed!
+[2026-05-21 01:53:39] [Check] [info] Index: 6.1
+Description: PC申请不到地址
+Result: passed
+[2026-05-21 01:53:39] [Step] [info] Index: 7
+Description: DUT1接口上绑定vpn1，地址池绑定vpn1，PC申请地址
+[2026-05-21 01:53:52] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask] && [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:53:52] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:53:59] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask] && [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:53:59] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:54:05] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask] && [regexp -nocase $priIP $ip_1] passed!
+[2026-05-21 01:54:05] [Check] [info] Index: 7.1
+Description: PC可以正常申请到地址
+Result: passed
+[2026-05-21 01:54:05] [Step] [info] Index: 8
+Description: DUT1接口上绑定vpn1，地址池绑定vpn1，PC申请地址成功后，接口去绑定VPN，查看DUT1地址租约情况
+[2026-05-21 01:54:16] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask] && [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:54:16] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:54:22] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask] && [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:54:22] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:54:28] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask] && [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:54:28] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:54:34] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask] && [regexp -nocase $priIP $ip_1] passed!
+[2026-05-21 01:54:34] [Check] [info] Index: 8.1
+Description: PC可以正常申请到地址
+Result: passed
+[2026-05-21 01:54:36] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip2
+            expr [string equal -nocase $ip1 $ip2] passed!
+[2026-05-21 01:54:36] [Check] [info] Index: 8.2
+Description: 地址池租约不变
+Result: passed
+[2026-05-21 01:54:36] [Step] [info] Index: 9
+Description: DUT1接口上绑定vpn1，地址池绑定vpn1，PC申请地址成功后，在vpn1实例中修改route-distinguisher为1:1，查看DUT1地址租约情况
+[2026-05-21 01:54:46] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask] && [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:54:46] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:54:52] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask] && [regexp -nocase $priIP $ip_1] passed!
+[2026-05-21 01:54:52] [Check] [info] Index: 9.1
+Description: PC可以正常申请到地址
+Result: passed
+[2026-05-21 01:54:56] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip2
+            expr [string equal -nocase $ip1 $ip2] passed!
+[2026-05-21 01:54:56] [Check] [info] Index: 9.2
+Description: 地址池租约不变
+Result: passed
+[2026-05-21 01:54:56] [Step] [info] Index: 10
+Description: DUT1接口上绑定vpn1，地址池绑定vpn1，PC申请地址成功后，修改地址池的vpn1为vpn2，查看DUT1租约情况
+[2026-05-21 01:55:07] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:55:07] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:55:13] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] passed!
+[2026-05-21 01:55:13] [Check] [info] Index: 10.1
+Description: PC可以正常申请到地址
+Result: passed
+[2026-05-21 01:55:16] [Step] [info] Index: 11
+Description: DUT1接口上绑定vpn1，地址池绑定vpn1，PC申请地址成功后，全局删除vpn1，查看DUT1租约情况
+[2026-05-21 01:55:26] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:55:26] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:55:32] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] passed!
+[2026-05-21 01:55:32] [Check] [info] Index: 11.1
+Description: PC可以正常申请到地址
+Result: passed
+[2026-05-21 01:55:33] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip2
+            expr ![regexp -nocase $ip1 $ip2] && [string equal -nocase $ip2 ""] passed!
+[2026-05-21 01:55:33] [Check] [info] Index: 11.2
+Description: 地址池租约释放
+Result: passed
+[2026-05-21 01:55:33] [Step] [info] Index: 12
+Description: DUT1接口上绑定vpn1，地址池绑定vpn1，PC申请地址成功后，全局删除私网地址池，查看DUT1租约情况
+[2026-05-21 01:55:44] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:55:44] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:55:51] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] passed!
+[2026-05-21 01:55:51] [Check] [info] Index: 12.1
+Description: PC可以正常申请到地址
+Result: passed
+[2026-05-21 01:55:54] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip2
+            expr ![regexp -nocase $ip1 $ip2] && [string equal -nocase $ip2 ""] passed!
+[2026-05-21 01:55:54] [Check] [info] Index: 12.2
+Description: 地址池租约释放
+Result: passed
+[2026-05-21 01:55:54] [Step] [info] Index: 13
+Description: DUT1接口上绑定vpn1，地址池绑定vpn1，PC申请地址成功后，地址池去绑定vpn1，接口去绑定vpn1，PC申请地址
+[2026-05-21 01:56:05] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:56:05] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:56:11] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] failed!
+[2026-05-21 01:56:11] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:56:17] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] passed!
+[2026-05-21 01:56:17] [Check] [info] Index: 13.1
+Description: PC可以正常申请到地址
+Result: passed
+[2026-05-21 01:56:22] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息
+            DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            DUT1 getDhcpServerIpInUse -poolName $poolName -ip ip_1
+            set ip_1 [join "$ip_1 / $poolMasklen" ""]
+            #取该地址条目的网段
+            set client_p1_network [::ipaddress::rtEntry_network $priIP]
+            #取该地址条目的掩码
+            set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+            expr [string equal -nocase $client_p1_network $poolNetwork] && [string equal -nocase $client_p1_mask $poolMask]&& [regexp -nocase $priIP $ip_1] passed!
+[2026-05-21 01:56:22] [Check] [info] Index: 13.2
+Description: PC可以正常申请到地址
+Result: passed
+[2026-05-21 01:56:30] [Step] [info] Index: 14
+Description: 匹配用户类的Client申请租约时，如果地址池下配置了该用户类和DHCP选项组的关联，那么会优先为Client分配选项组中的选项
+[2026-05-21 01:56:41] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            expr [string equal -nocase "" $priIP] passed!
+[2026-05-21 01:56:41] [Check] [info] Index: 14.1
+Description: 不配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址的情况下，查看其IP地址为空
+Result: passed
+[2026-05-21 01:56:43] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:56:43] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:56:49] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:56:49] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:56:55] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:56:55] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:57:01] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] passed!
+[2026-05-21 01:57:01] [Check] [info] Index: 14.2
+Description: 配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址后，获取到了131.1.1.0/24 网段的IP
+Result: passed
+[2026-05-21 01:57:01] [GENERAL] [info] Custom check arguments DUT2 getDhcpClientInfo -intf $l3intf(DUT2,PORT1) -dnsServer dnsServer
+            expr [string equal -nocase "$optionIpAddr1" $dnsServer] passed!
+[2026-05-21 01:57:01] [Check] [info] Index: 14.3
+Description: DUT2（DHCP-Client）的PORT1申请到信息中会包含DNS server 1.1.1.1
+Result: passed
+[2026-05-21 01:57:01] [Step] [info] Index: 15
+Description: （测试步骤5、6）步骤5：修改DHCP用户类class1 的匹配规则：hardware-address为Client接口的mac地址，掩码为ff00-ff00-ff00 ;
+    步骤6：Client申请地址，有结果2，即Client申请到信息中会包含DNS server 2.2.2.2
+[2026-05-21 01:57:03] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -mac mac_DUT2_PORT1
+            expr [string length $mac_DUT2_PORT1]>0 passed!
+[2026-05-21 01:57:03] [Check] [info] Index: 15.1
+Description: 获取DUT2（DHCP-Client）的PORT1的MAC地址，供配置Class的规则
+Result: passed
+[2026-05-21 01:57:08] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            expr [string equal -nocase "" $priIP] passed!
+[2026-05-21 01:57:08] [Check] [info] Index: 15.2
+Description: 不配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址的情况下，查看其IP地址为空
+Result: passed
+[2026-05-21 01:57:10] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:57:10] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:57:16] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:57:16] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:57:22] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] passed!
+[2026-05-21 01:57:22] [Check] [info] Index: 15.3
+Description: 配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址后，获取到了131.1.1.0/24 网段的IP
+Result: passed
+[2026-05-21 01:57:22] [GENERAL] [info] Custom check arguments DUT2 getDhcpClientInfo -intf $l3intf(DUT2,PORT1) -dnsServer dnsServer
+            expr [string equal -nocase "$optionIpAddr2" $dnsServer] passed!
+[2026-05-21 01:57:22] [Check] [info] Index: 15.4
+Description: DUT2（DHCP-Client）的PORT1申请到信息中会包含DNS server 2.2.2.2
+Result: passed
+[2026-05-21 01:57:22] [Step] [info] Index: 16
+Description: （测试步骤7~9）步骤7：全局下创建新的匹配hardware-address的DHCP用户类class2 ，
+    匹配规则：hardware-address为Client接口的mac地址，掩码为00ff-00ff-00ff ，同时在全局下创建新的DHCP选项组2 ，
+    并在该选项组中配置自定义选项6 （option 6 ip-address 3.3.3.3 ）和选项15 （option 15 ascii domain1 ） ;
+    步骤8：在地址池test2 中配置用户类class2 与DHCP选项组2 关联 ;步骤9：Client去使DHCP地址申请后，再使能地址申请，
+    有结果3，即Client申请到信息中会包含DNS server 2.2.2.2 和域名domain1
+[2026-05-21 01:57:30] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            expr [string equal -nocase "" $priIP] passed!
+[2026-05-21 01:57:30] [Check] [info] Index: 16.1
+Description: 不配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址的情况下，查看其IP地址为空
+Result: passed
+[2026-05-21 01:57:33] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:57:33] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:57:39] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:57:39] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:57:45] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT2的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] passed!
+[2026-05-21 01:57:45] [Check] [info] Index: 16.2
+Description: 配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址后，获取到了131.1.1.0/24 网段的IP
+Result: passed
+[2026-05-21 01:57:45] [GENERAL] [info] Custom check arguments DUT2 getDhcpClientInfo -intf $l3intf(DUT2,PORT1) -dnsServer dnsServer -domainName domainName
+            expr [string equal -nocase "$optionIpAddr2" $dnsServer] && [string equal -nocase "$optionAscii1" $domainName] passed!
+[2026-05-21 01:57:45] [Check] [info] Index: 16.3
+Description: DUT2（DHCP-Client）的PORT1申请到信息中会包含DNS server 2.2.2.2 和Domain name domain1
+Result: passed
+[2026-05-21 01:57:58] [Step] [info] Index: 17
+Description: （测试步骤1、2）步骤1：DUT1上使能DHCP，并创建DHCP地址池test2，配置network为131.1.1.0 /24 ，地址池下使能白名单功能，
+    步骤2：Client申请地址，有结果1，即Server不会为该Client分配地址
+[2026-05-21 01:58:04] [GENERAL] [info] 01:58:04 : WAIT等待 10s...
+[2026-05-21 01:58:15] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            expr [string equal -nocase "" $priIP] passed!
+[2026-05-21 01:58:15] [Check] [info] Index: 17.1
+Description: Server不会为该Client分配地址，配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址后，其IP地址仍为空
+Result: passed
+[2026-05-21 01:58:15] [Step] [info] Index: 18
+Description: （测试步骤3、4）步骤3：全局下创建匹配hardware-address的DHCP用户类class1 ，
+    匹配规则：hardware-address为2000-2000-2000 （非Client接口的mac地址），掩码为ffff-ffff-ffff ，并在地址池test2 中将该用户类加入白名单列表，
+    步骤4：Client重新申请地址，有结果1，即Server不会为该Client分配地址
+[2026-05-21 01:58:21] [GENERAL] [info] 01:58:21 : WAIT等待 10s...
+[2026-05-21 01:58:32] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            expr [string equal -nocase "" $priIP] passed!
+[2026-05-21 01:58:32] [Check] [info] Index: 18.1
+Description: Server不会为该Client分配地址，配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址后，其IP地址仍为空
+Result: passed
+[2026-05-21 01:58:32] [Step] [info] Index: 19
+Description: （测试步骤5）地址池test2 中去使能白名单功能，Client重新申请地址，有结果2，即Client可以成功获取到地址
+[2026-05-21 01:58:37] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT3的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:58:37] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:58:43] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT3的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] passed!
+[2026-05-21 01:58:43] [Check] [info] Index: 19.1
+Description: 配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址后，获取到了131.1.1.0/24 网段的IP
+Result: passed
+[2026-05-21 01:58:43] [Step] [info] Index: 20
+Description: （测试步骤6、7）步骤6：地址池test2 中为Client配置静态绑定IP地址131.1.1.100 ，
+    步骤7：地址池test2 中再次使能白名单功能，Client重新申请地址，有结果3，即Client获取到静态绑定地址131.1.1.100
+[2026-05-21 01:58:49] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            expr [string equal -nocase "$staticBindIpAddr/$staticBindMaskLen" $priIP] failed!
+[2026-05-21 01:58:49] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:58:55] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            expr [string equal -nocase "$staticBindIpAddr/$staticBindMaskLen" $priIP] failed!
+[2026-05-21 01:58:55] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:59:01] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            expr [string equal -nocase "$staticBindIpAddr/$staticBindMaskLen" $priIP] passed!
+[2026-05-21 01:59:01] [Check] [info] Index: 20.1
+Description: 配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址后，获取到了静态绑定地址131.1.1.100/24
+Result: passed
+[2026-05-21 01:59:01] [Step] [info] Index: 21
+Description: （测试步骤8、9）删除静态绑定IP地址131.1.1.100 的配置，修改DHCP用户类class1 的匹配规则：
+    hardware-address为Client接口的mac地址，掩码为ffff-ffff-ffff ，
+    步骤9：Client申请地址，有结果2，即Client可以成功获取到地址
+[2026-05-21 01:59:08] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT3的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:59:08] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:59:14] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT3的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] failed!
+[2026-05-21 01:59:14] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:59:20] [GENERAL] [info] Custom check arguments DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+            #获取DUT3的PORT1的网段
+            set network [ipaddress::rtEntry_network $priIP]
+            set maskLen [lindex [split $priIP /] end]
+
+            expr [string equal -nocase "$poolNetwork/$poolMaskLen" $network/$maskLen] passed!
+[2026-05-21 01:59:20] [Check] [info] Index: 21.1
+Description: 配置DUT2（DHCP-Client）的PORT1通过DHCP协议获取IP地址后，获取到了131.1.1.0/24 网段的IP
+Result: passed
+[2026-05-21 01:59:28] [Step] [info] Index: 22
+Description: STEP123:在DUT1建立全局地址池,配置相关参数后,Client通过Bootp方式申请地址,等待1分钟后,查看Client上的bootp client信息
+[2026-05-21 01:59:37] [GENERAL] [info] Custom check arguments #取client获取的地址信息
+	           DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+             #取地址的网段
+             set client_p1_network [::ipaddress::rtEntry_network $addrIP]
+             #取地址的掩码
+             set client_p1_mask [::ipaddress::rtEntry_mask $addrIP]  
+	           expr [string equal $client_p1_network $poolNetwork]&&[string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 01:59:37] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:59:42] [GENERAL] [info] Custom check arguments #取client获取的地址信息
+	           DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+             #取地址的网段
+             set client_p1_network [::ipaddress::rtEntry_network $addrIP]
+             #取地址的掩码
+             set client_p1_mask [::ipaddress::rtEntry_mask $addrIP]  
+	           expr [string equal $client_p1_network $poolNetwork]&&[string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 01:59:42] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:59:48] [GENERAL] [info] Custom check arguments #取client获取的地址信息
+	           DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+             #取地址的网段
+             set client_p1_network [::ipaddress::rtEntry_network $addrIP]
+             #取地址的掩码
+             set client_p1_mask [::ipaddress::rtEntry_mask $addrIP]  
+	           expr [string equal $client_p1_network $poolNetwork]&&[string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 01:59:48] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:59:54] [GENERAL] [info] Custom check arguments #取client获取的地址信息
+	           DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+             #取地址的网段
+             set client_p1_network [::ipaddress::rtEntry_network $addrIP]
+             #取地址的掩码
+             set client_p1_mask [::ipaddress::rtEntry_mask $addrIP]  
+	           expr [string equal $client_p1_network $poolNetwork]&&[string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 01:59:54] [Check] [info] Index: 22.1
+Description: Bootp客户端获取到地址池test1内的地址
+Result: passed
+[2026-05-21 01:59:54] [Step] [info] Index: 23
+Description: STEP4:查看DUT1上的地址池绑定信息表
+[2026-05-21 01:59:55] [Check] [info] Index: 23.1
+Description: DUT1上的地址绑定表中,有bootp客户对应的地址信息,且租约到期时间为无限期
+Result: passed
+[2026-05-21 01:59:55] [Step] [info] Index: 24
+Description: STEP56:配置租约为365天,对CLIENT的接口进行shut和undo shut操作,使Bootp用户重新申请地址,等待1分钟后,查看DUT1上的绑定信息表
+[2026-05-21 01:59:59] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> dhcp ip-in-use entry "--   " not found!
+[2026-05-21 01:59:59] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> DHCP server used ip info is:
+[2026-05-21 01:59:59] [GENERAL] [info] Custom check arguments #取client接口的地址条目
+             DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP 
+            expr  [DUT1 chkDhcpServerIpInUse -ip $mainIP]==1 failed!
+[2026-05-21 01:59:59] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:00:04] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> dhcp ip-in-use entry "--   " not found!
+[2026-05-21 02:00:04] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> DHCP server used ip info is:
+[2026-05-21 02:00:04] [GENERAL] [info] Custom check arguments #取client接口的地址条目
+             DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP 
+            expr  [DUT1 chkDhcpServerIpInUse -ip $mainIP]==1 failed!
+[2026-05-21 02:00:04] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:00:10] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> dhcp ip-in-use entry "--   " not found!
+[2026-05-21 02:00:10] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> DHCP server used ip info is:
+[2026-05-21 02:00:10] [GENERAL] [info] Custom check arguments #取client接口的地址条目
+             DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP 
+            expr  [DUT1 chkDhcpServerIpInUse -ip $mainIP]==1 failed!
+[2026-05-21 02:00:10] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:00:16] [GENERAL] [info] Custom check arguments #取client接口的地址条目
+             DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP 
+            expr  [DUT1 chkDhcpServerIpInUse -ip $mainIP]==1 passed!
+[2026-05-21 02:00:16] [Check] [info] Index: 24.1
+Description: DUT1上的地址绑定表中,有bootp客户对应的地址信息
+Result: passed
+[2026-05-21 02:00:16] [Check] [info] Index: 24.2
+Description: DUT1上的地址绑定表中,有bootp客户的租约到期时间为无限期
+Result: passed
+[2026-05-21 02:00:16] [Step] [info] Index: 25
+Description: STEP78:配置租约为无限期,对CLIENT的接口进行shut和undo shut操作,使Bootp用户重新申请地址,等待1分钟后,查看DUT1上的绑定信息表
+[2026-05-21 02:00:20] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> dhcp ip-in-use entry "--  Unlimited " not found!
+[2026-05-21 02:00:20] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> DHCP server used ip info is:
+[2026-05-21 02:00:20] [GENERAL] [info] Custom check arguments #取client的地址
+             DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [DUT1 chkDhcpServerIpInUse -ip $mainIP -expire Unlimited]==1 failed!
+[2026-05-21 02:00:20] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:00:25] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> dhcp ip-in-use entry "--  Unlimited " not found!
+[2026-05-21 02:00:25] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> DHCP server used ip info is:
+[2026-05-21 02:00:25] [GENERAL] [info] Custom check arguments #取client的地址
+             DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [DUT1 chkDhcpServerIpInUse -ip $mainIP -expire Unlimited]==1 failed!
+[2026-05-21 02:00:25] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:00:31] [GENERAL] [info] Custom check arguments #取client的地址
+             DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [DUT1 chkDhcpServerIpInUse -ip $mainIP -expire Unlimited]==1 passed!
+[2026-05-21 02:00:31] [Check] [info] Index: 25.1
+Description: DUT1上的地址绑定表中,有bootp客户对应的地址信息且租约到期时间为unlimited
+Result: passed
+[2026-05-21 02:00:31] [Step] [info] Index: 26
+Description: STEP9:全局下配置DHCP Server忽略BOOTP请求功能，对CLIENT的接口进行shut和undo shut操作,使Bootp用户重新申请地址,等待1分钟后,查看DUT1上的绑定信息表
+[2026-05-21 02:00:37] [GENERAL] [info] Custom check arguments #取CLIENT的接口地址
+     	 DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+     	 expr [string equal $mainIP "--"] passed!
+[2026-05-21 02:00:37] [Check] [info] Index: 26.1
+Description: Client无法获取到地址
+Result: passed
+[2026-05-21 02:00:48] [Step] [info] Index: 27
+Description: STEP1:在DUT1配置接口的主/从IP，配置地址池，CLIENT动态申请地址
+[2026-05-21 02:01:00] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool1Network] && [string equal $client_p1_mask $pool1Mask] failed!
+[2026-05-21 02:01:00] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:01:06] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool1Network] && [string equal $client_p1_mask $pool1Mask] passed!
+[2026-05-21 02:01:06] [Check] [info] Index: 27.1
+Description: client的地址的网段和地址池test1同网段，且client的地址掩码和地址池test1相同
+Result: passed
+[2026-05-21 02:01:06] [Step] [info] Index: 28
+Description: STEP23:配置地址池test2,在接口上分别指定使用地址池为test2和test3，使Client先释放原来的地址，再次使用DHCP方式申请地址
+[2026-05-21 02:01:17] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool2Network] && [string equal $client_p1_mask $pool2Mask] failed!
+[2026-05-21 02:01:17] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:01:23] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool2Network] && [string equal $client_p1_mask $pool2Mask] failed!
+[2026-05-21 02:01:23] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:01:29] [GENERAL] [info] Custom check arguments #取CLIENT接口获取的地址条目信息    
+                    DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+                    #取该地址条目的网段
+                    set client_p1_network [::ipaddress::rtEntry_network $priIP]
+                    #取该地址条目的掩码
+                    set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             expr [string equal $client_p1_network $pool2Network] && [string equal $client_p1_mask $pool2Mask] passed!
+[2026-05-21 02:01:29] [Check] [info] Index: 28.1
+Description: client的地址的网段和地址池test2同网段，且client的地址掩码和地址池test2相同
+Result: passed
+[2026-05-21 02:01:34] [GENERAL] [info] 02:01:34 : WAIT等待 20s...
+[2026-05-21 02:01:54] [GENERAL] [info] Custom check arguments #取CLIENT的接口地址
+	     DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+	     expr [string equal $mainIP "--"]==1 passed!
+[2026-05-21 02:01:54] [Check] [info] Index: 28.2
+Description: Client无法获取到地址
+Result: passed
+[2026-05-21 02:01:54] [Step] [info] Index: 29
+Description: STEP67:建全局池test4，绑定IP地址131.1.0.2和Client的Client ID，CLIETN释放地址后重新获取
+[2026-05-21 02:01:57] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-dhcp-pool-test4]static-bind ip-address 131.1.0.2 mask 255.255.0.0 client-identifier 0035-6134-612e-6531-6163-2e35-3963-662d-4745-322f-302f-30
+[2026-05-21 02:01:57] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setDhcpServerIpPoolStaticBind >> Command has been executed failed !
+[2026-05-21 02:02:00] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址	
+	         DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [string equal $mainIP $static_address]==1 failed!
+[2026-05-21 02:02:00] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:02:10] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址	
+	         DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [string equal $mainIP $static_address]==1 failed!
+[2026-05-21 02:02:10] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:02:21] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址	
+	         DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [string equal $mainIP $static_address]==1 failed!
+[2026-05-21 02:02:21] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:02:31] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址	
+	         DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [string equal $mainIP $static_address]==1 failed!
+[2026-05-21 02:02:31] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-21 02:02:41] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址	
+	         DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [string equal $mainIP $static_address]==1 failed!
+[2026-05-21 02:02:41] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-21 02:02:52] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址	
+	         DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [string equal $mainIP $static_address]==1 failed!
+[2026-05-21 02:02:52] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-21 02:03:02] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址	
+	         DUT2 getBriefIntfInfo -intf $l3intf(DUT2,PORT1) -mainIP mainIP
+             expr [string equal $mainIP $static_address]==1 failed!
+[2026-05-21 02:03:02] [Check] [info] Index: 29.1
+Description: Client获取到静态绑定地址131.1.0.2
+Result: failed
+[2026-05-21 02:03:02] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "mainIP:$mainIP"
+[2026-05-21 02:03:02] [GENERAL] [info] 测试调试信息：  mainIP:--
+[2026-05-21 02:03:02] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+l3intf(DUT2,PORT1): GigabitEthernet2/0/0
+mainIP: --
+static_address: 131.1.0.2
+[2026-05-21 02:03:02] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: display interface GigabitEthernet2/0/0 brief, screen: display interface GigabitEthernet2/0/0 briefBrief information on interfaces in route mode:Link: ADM - administratively down; Stby - standbyProtocol: (s) - spoofingInterface                         Link Protocol Primary IP        Description              GE2/0/0                           UP   UP       --                [H3C-GigabitEthernet2/0/0]}
+[2026-05-21 02:03:21] [Step] [info] Index: 30
+Description: STEP1234:配置DHCP-Server,建全局地址池test1,配置网段等相关参数,绑定一个IP到任意clientID,扣Client动态申请地址
+[2026-05-21 02:03:28] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-dhcp-pool-test1]static-bind ip-address 131.0.0.10 mask 255.255.255.0 client-identifier 3032-3033-2d30-3230-332d-3035-3036-4574-6865-726e-6574-3123-31
+[2026-05-21 02:03:28] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setDhcpServerIpPoolStaticBind >> Command has been executed failed !
+[2026-05-21 02:03:31] [Check] [info] Index: 30.1
+Description: Client成功获取到地址池的地址
+Result: skip
+[2026-05-21 02:03:31] [GENERAL] [error] Error occured in step 30 with description "STEP1234:配置DHCP-Server,建全局地址池test1,配置网段等相关参数,绑定一个IP到任意clientID,扣Client动态申请地址"!
+can't read "client_p1_address": no such variable
+The code of step 30 is invalid!
+[2026-05-21 02:03:31] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 30 with description "STEP1234:配置DHCP-Server,建全局地址池test1,配置网段等相关参数,绑定一个IP到任意clientID,扣Client动态申请地址"!
+can't read "client_p1_address": no such variable
+The code of step 30 is invalid!
+[2026-05-21 02:03:31] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231684/e3899ed4/DHCP-Server_20.1.7.12_1.topo.MIRROR_2/231684/30.1.7.12_DHCP-Server/DHCP-Server_20.1.7.12.2.1.14_1.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 30 with description "STEP1234:配置DHCP-Server,建全局地址池test1,配置网段等相关参数,绑定一个IP到任意clientID,扣Client动态申请地址"!
+can't read "client_p1_address": no such variable
+The code of step 30 is invalid!
+[2026-05-21 02:03:38] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:03:38] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:03:38] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:03:39] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:03:39] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:03:39] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:03:45] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:03:45] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:03:45] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:03:46] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:03:46] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:03:46] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:03:48] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 02:03:48] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{dhcp enable} {dhcp server ip-pool test1} {dhcp server ip-pool test1?gateway-list 131.0.0.1} {dhcp server ip-pool test1?network 131.0.0.0 mask 255.255.255.0} {dhcp server ip-pool test1?dns-list 131.0.0.250} {dhcp server ip-pool test1?domain-name h3c.com.cn} {dhcp server ip-pool test1?expired day 0 hour 0 minute 8} {interface GigabitEthernet2/0/0?ip address 131.0.0.1 255.255.255.0}".
+[2026-05-21 02:03:48] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{interface GigabitEthernet2/0/0?ip address 215.81.0.1 255.255.0.0} {interface GigabitEthernet2/0/0?ipv6 address 20B0:7BF5:810F:891D::1/64}".
+[2026-05-21 02:03:51] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-21 02:03:51] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{dhcp enable} {interface GigabitEthernet2/0/0?ip address dhcp-alloc}".
+[2026-05-21 02:03:51] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "{interface GigabitEthernet2/0/0?ip address 215.81.208.43 255.255.0.0}".
+[2026-05-21 02:03:52] [TestCase] [info] 测试结论: ER
+[2026-05-21 02:03:52] [TestCase] [info] ERROR: 2
+WARNING: 7
+NOTICE: 10
+[2026-05-21 02:03:52] [TestCase] [info] 配置清除: No
+[2026-05-21 02:03:52] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:03:52] [Device] [info] 设备窗口日志:
+[2026-05-21 02:03:52] [Device] [info] DUT1: <a href="DUT2_231684_42043900_20260521015122.log" target="_blank">DUT2_231684_42043900_20260521015122</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42043900_20260521015127.log" target="_blank">DUT1_231684_42043900_20260521015127</a><div>&nbsp;</div>
+[2026-05-21 02:03:52] [TestInstrument] [info] TestMaster: <a href="TestMaster_DHCP-Server_20.1.7.12.2.1.14_1_20260521015122.xml" target="_blank">TestMaster_DHCP-Server_20.1.7.12.2.1.14_1_20260521015122</a><div>&nbsp;</div>
+[2026-05-21 02:03:52] [GENERAL] [info] TestCase End

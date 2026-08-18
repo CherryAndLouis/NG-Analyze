@@ -1,0 +1,129 @@
+[2026-05-20 23:22:32] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:22:32] [TestCase] [info] Index: 20.1.11.31.2.2.1.1.1.2.1
+Title: DNAT功能_VSYS
+Level: 3
+Weight: 5
+Module: NAT
+Type: FUN
+Design: 覆盖验证DNAT在VSYS下功能
+Author: chubaoyu 19456 2023.11.15
+Limitation: 仅适用于CCmwV7
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/642a2e35/NAT_20.1.11.31_4.topo/231681/30.1.11.31_NAT/NAT_20.1.11.31.2.2.1.1.1.2.1_4.tcl
+[2026-05-20 23:22:32] [Topology] [info] Name: NAT_20.1.11.31.2.1.1.1.1.1.1_1.topo
+Description: DUT1 CmwV9Device 
+STC  TestInstrument
+Link1, DUT1 PORT1, STC PORT1
+Link2, DUT1 PORT2, STC PORT2
+Picture: ./topos/NAT_20.1.11.31.2.1.1.1.1.1.1_1_20260520232042.png
+Map: DUT1 <===> DUT1 [10.144.42.33:20528,10.144.42.33:20529]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+STC <===> TestMaster_42_35 [10.144.42.35]
+  PORT1 <----> GigabitEthernet0/0/6/C*
+  PORT2 <----> GigabitEthernet0/0/7/C*
+
+Alias: 
+[2026-05-20 23:22:36] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041153_2 成功！
+[2026-05-20 23:22:41] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041153 成功！
+[2026-05-20 23:22:42] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:22:42] [Device] [info] 设备版本信息:
+[2026-05-20 23:22:42] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:22:42] [TestCase] [info] Execute: <a href="NAT_20.1.11.31_setup_4_20260520232042.xml" target="_blank"> NAT_20.1.11.31_setup_4.tcl</a>
+Result: --
+[2026-05-20 23:22:42] [Step] [info] Index: 1
+Description: 配置VSYS下Dnat相关配置
+[2026-05-20 23:22:54] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-vsys1]dnat-rule name dnat id 1
+[2026-05-20 23:22:54] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-vsys1]source-ip object-group objSrc
+[2026-05-20 23:22:54] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-vsys1]destination-ip object-group objDes
+[2026-05-20 23:22:55] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-vsys1]service object-group objService
+[2026-05-20 23:22:55] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-vsys1]action Dnat object-group objTrans
+[2026-05-20 23:22:56] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 1!No check of this step will be implement!
+[2026-05-20 23:22:56] [Step] [info] Index: 2
+Description: 测试仪端口配置
+[2026-05-20 23:23:00] [GENERAL] [info] 23:23:00 : WAIT等待 10s...
+[2026-05-20 23:23:12] [GENERAL] [info] 23:23:12 : WAIT等待 20s...
+[2026-05-20 23:23:32] [GENERAL] [info] 测试调试信息：  占用端口
+[2026-05-20 23:23:33] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 2!No check of this step will be implement!
+[2026-05-20 23:23:33] [Step] [info] Index: 3
+Description: 测试仪用户配置
+[2026-05-20 23:23:35] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 3!No check of this step will be implement!
+[2026-05-20 23:23:35] [Step] [info] Index: 4
+Description: 验证Dnat规则生效和加速表生效
+[2026-05-20 23:23:36] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-vsys1]display  dnat-rule name dnat
+[2026-05-20 23:23:36] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  dnat-rule name $DnatName  "  -include "DNAT rule ID  : $DnatID" -checkreturn a1 &&  DUT1 CheckConfig -command "display  dnat-rule name $DnatName  "  -exclude "Inactive" -checkreturn a1 failed!
+[2026-05-20 23:23:36] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:23:41] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-vsys1]display  dnat-rule name dnat
+[2026-05-20 23:23:41] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  dnat-rule name $DnatName  "  -include "DNAT rule ID  : $DnatID" -checkreturn a1 &&  DUT1 CheckConfig -command "display  dnat-rule name $DnatName  "  -exclude "Inactive" -checkreturn a1 failed!
+[2026-05-20 23:23:41] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:23:47] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-vsys1]display  dnat-rule name dnat
+[2026-05-20 23:23:47] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  dnat-rule name $DnatName  "  -include "DNAT rule ID  : $DnatID" -checkreturn a1 &&  DUT1 CheckConfig -command "display  dnat-rule name $DnatName  "  -exclude "Inactive" -checkreturn a1 failed!
+[2026-05-20 23:23:47] [Check] [info] Index: 4.1
+Description: Dnat规则有效性
+Result: failed
+[2026-05-20 23:23:47] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "Dnat规则有效性测试失败"
+[2026-05-20 23:23:47] [GENERAL] [info] 测试调试信息：  Dnat规则有效性测试失败
+[2026-05-20 23:23:47] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+DnatName: dnat
+DnatID: 1
+[2026-05-20 23:23:47] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display  dnat-rule name dnat  , screen: display  dnat-rule name dnat                    ^ % Unrecognized command found at '^' position.[H3C-vsys1]}
+[2026-05-20 23:23:48] [Check] [info] Index: 4.2
+Description: 指定DnatID查看加速表测试
+Result: skip
+[2026-05-20 23:23:48] [GENERAL] [error] Error occured in step 4 with description "验证Dnat规则生效和加速表生效"!
+can't read "a2": no such variable
+The code of step 4 is invalid!
+[2026-05-20 23:23:48] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 4 with description "验证Dnat规则生效和加速表生效"!
+can't read "a2": no such variable
+The code of step 4 is invalid!
+[2026-05-20 23:23:48] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231681/642a2e35/NAT_20.1.11.31_4.topo/231681/30.1.11.31_NAT/NAT_20.1.11.31.2.2.1.1.1.2.1_4.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 4 with description "验证Dnat规则生效和加速表生效"!
+can't read "a2": no such variable
+The code of step 4 is invalid!
+[2026-05-20 23:23:55] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C-vsys1>dir slot?
+[2026-05-20 23:23:56] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C-vsys1>dir chassis?
+[2026-05-20 23:23:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:23:57] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C-vsys1>cd ..
+[2026-05-20 23:23:57] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C-vsys1>dir ?
+[2026-05-20 23:23:58] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C-vsys1>display kernel exception 2
+[2026-05-20 23:23:58] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C-vsys1>display kernel deadloop 2
+[2026-05-20 23:23:58] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C-vsys1>display kernel starvation 2
+[2026-05-20 23:23:58] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:23:58] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:23:58] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:24:00] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C-vsys1>screen-length disable
+[2026-05-20 23:24:01] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C-vsys1>undo screen-length disable
+[2026-05-20 23:24:01] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-20 23:24:01] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{object-group ip address objDes?10 network range 217.1.1.2 217.1.1.3} {object-group ip address objTrans?10 network range 17.1.1.2 17.1.1.3} {session aging-time state tcp-est 1000}".
+[2026-05-20 23:24:01] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{version 9.1.098, Alpha 7170} {sysname H3C} {vsys vsys1 id 2} {vsys vsys1 id 2?allocate interface GigabitEthernet2/0/0} {vsys vsys1 id 2?allocate interface GigabitEthernet2/0/1} {wlan global-configuration} {system-working-mode standard} {xbar load-balance} {forward-flow-mode standard} {vlan 1} {vlan 2000 to 2001} {vlan 2003} {vlan 2005} {vlan 2007} {interface NULL0} {interface Vlan-interface2000} {interface Vlan-interface2001} {interface Vlan-interface2003} {interface Vlan-interface2003?shutdown} {interface Vlan-interface2003?ip address 221.55.198.236 255.255.0.0} {interface Vlan-interface2003?ipv6 address 3890:75B5:C2B0:C8AD:303:20AE:2C16:B8F5/64} {interface Vlan-interface2005} {interface Vlan-interface2005?shutdown} {interface Vlan-interface2005?ip address 218.104.179.200 255.255.0.0} {interface Vlan-interface2005?ipv6 address 3149:5D9F:FE41:BFE9:F0FD:DB0A:FC32:64B2/64} {interface Vlan-interface2007} {interface Vlan-interface2007?shutdown} {interface Vlan-interface2007?ip address 223.214.218.105 255.255.0.0} {interface Vlan-interface2007?ipv6 address 2DE0:F76E:2AD4:1D2C:6D1E:C22E:3B90:E08B/64} {interface GigabitEthernet2/0/0} {interface GigabitEthernet2/0/0?port link-mode route} {interface GigabitEthernet2/0/0?combo enable copper} {interface GigabitEthernet2/0/0?ip address 20.9.27.1 255.255.0.0} {interface GigabitEthernet2/0/0?ipv6 address 2003:20E3::1/64} {interface GigabitEthernet2/0/1} {interface GigabitEthernet2/0/1?port link-mode route} {interface GigabitEthernet2/0/1?combo enable copper} {interface GigabitEthernet2/0/1?ip address 147.138.99.1 255.255.0.0} {interface GigabitEthernet2/0/1?ipv6 address 2003:5692::1/64} {interface GigabitEthernet2/0/2} {interface GigabitEthernet2/0/2?port link-mode bridge} {interface GigabitEthernet2/0/2?port access vlan 2003} {interface GigabitEthernet2/0/2?shutdown} {interface GigabitEthernet2/0/2?combo enable copper} {interface M-GigabitEthernet0/0/0} {interface Ten-GigabitEthernet2/0/3} {interface Ten-GigabitEthernet2/0/3?port link-mode bridge} {interface Ten-GigabitEthernet2/0/3?port access vlan 2005} {interface Ten-GigabitEthernet2/0/3?shutdown} {interface Ten-GigabitEthernet2/0/3?combo enable copper} {interface Ten-GigabitEthernet2/0/4} {interface Ten-GigabitEthernet2/0/4?port link-mode bridge} {interface Ten-GigabitEthernet2/0/4?port access vlan 2007} {interface Ten-GigabitEthernet2/0/4?shutdown} {interface Ten-GigabitEthernet2/0/4?combo enable copper} {interface vSys-interface1} {scheduler logfile size 16} {line class aux} {line class aux?user-role network-operator} {line class console} {line class console?user-role network-admin} {line class vty} {line class vty?user-role network-operator} {line aux 0} {line aux 0?user-role network-operator} {line con 0 2} {line con 0 2?user-role network-admin} {line vty 0 63} {line vty 0 63?user-role network-operator} {ssl version gm-tls1.1 disable} {undo ssl renegotiation disable} {undo ssl version tls1.0 disable} {undo ssl version tls1.1 disable} {undo ssl version tls1.2 disable} {undo ssl version tls1.3 disable} {wlan ap-group default-group} {wlan ap-group default-group?vlan 1} {wlan ap-group default-group?radio 2.4g} {wlan ap-group default-group?radio 5g} {wlan ap-group default-group?radio 6g} {wlan virtual-ap-group default-virtualapgroup} {interface vSys-interface2} {security-zone name Local} {security-zone name Trust} {security-zone name DMZ} {security-zone name Untrust} {security-zone name Management} {domain name system} {domain default enable system} {role name level-0} {role name level-0?description Predefined level-0 role} {role name level-1} {role name level-1?description Predefined level-1 role} {role name level-2} {role name level-2?description Predefined level-2 role} {role name level-3} {role name level-3?description Predefined level-3 role} {role name level-4} {role name level-4?description Predefined level-4 role} {role name level-5} {role name level-5?description Predefined level-5 role} {role name level-6} {role name level-6?description Predefined level-6 role} {role name level-7} {role name level-7?description Predefined level-7 role} {role name level-8} {role name level-8?description Predefined level-8 role} {role name level-9} {role name level-9?description Predefined level-9 role} {role name level-10} {role name level-10?description Predefined level-10 role} {role name level-11} {role name level-11?description Predefined level-11 role} {role name level-12} {role name level-12?description Predefined level-12 role} {role name level-13} {role name level-13?description Predefined level-13 role} {role name level-14} {role name level-14?description Predefined level-14 role} {user-group system} {security-enhanced level 1} {undo ssl version ssl3.0 disable} {session aging-time state tcp-est 100} return".
+[2026-05-20 23:24:02] [TestCase] [info] 测试结论: ER
+[2026-05-20 23:24:02] [TestCase] [info] ERROR: 2
+WARNING: 19
+NOTICE: 3
+[2026-05-20 23:24:02] [TestCase] [info] 配置清除: No
+[2026-05-20 23:24:02] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:24:02] [Device] [info] 设备窗口日志:
+[2026-05-20 23:24:02] [Device] [info] DUT1: <a href="DUT1_231681_42041153_2_20260520232232.log" target="_blank">DUT1_231681_42041153_2_20260520232232</a><div>&nbsp;</div><a href="DUT1_231681_42041153_20260520232232.log" target="_blank">DUT1_231681_42041153_20260520232232</a><div>&nbsp;</div>
+[2026-05-20 23:24:02] [TestInstrument] [info] TestMaster: <a href="TestMaster_NAT_20.1.11.31.2.2.1.1.1.2.1_4_20260520232232.xml" target="_blank">TestMaster_NAT_20.1.11.31.2.2.1.1.1.2.1_4_20260520232232</a><div>&nbsp;</div>
+[2026-05-20 23:24:02] [GENERAL] [info] TestCase End

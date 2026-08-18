@@ -1,0 +1,252 @@
+[2026-05-21 02:12:33] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:12:34] [TestCase] [info] Index: 20.1.7.1.2.45
+Title: ARP泛洪抑制no-broadcast功能
+Level: 3
+Weight: 3
+Module: ETHARP
+Type: Function
+Design: ARP泛洪抑制no-broadcast功能
+Author: sunguirong 13074 2021/9/17
+Limitation: Comware v7
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/000f9950/ETHARP_20.1.7.1_4.topo.MIRROR_1/231684/30.1.7.01_ETHARP/ETHARP_20.1.7.1.2.45_1_1_4.tcl
+[2026-05-21 02:12:34] [Topology] [info] Name: ETHARP_20.1.7.1_4.topo
+Description: DUT1 CmwV9Device 
+DUT2 CmwV9Device  
+DUT3 CmwV9Device 
+DUT4 CmwV9Device
+
+link1, DUT3 PORT1, DUT1 PORT2, p2p
+link2, DUT1 PORT1, DUT2 PORT1, p2p
+link3, DUT2 PORT2, DUT4 PORT1, p2p
+Picture: ./topos/ETHARP_20.1.7.1_4_20260521015431.png
+Map: DUT1 <===> DUT2 [10.141.187.200:20192]
+  PORT2 <----> Ten-GigabitEthernet2/0/4*
+  PORT1 <----> Ten-GigabitEthernet2/0/1*
+DUT2 <===> DUT1 [10.141.187.200:20176]
+  PORT1 <----> Ten-GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/0*
+DUT3 <===> DUT3 [10.141.187.200:20144]
+  PORT1 <----> Ten-GigabitEthernet2/0/4*
+DUT4 <===> SW [10.141.187.200:20160]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 02:12:37] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231684_42044027 成功！
+[2026-05-21 02:12:39] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:12:42] [Device] [info] DUT4 ( SW ) : 登录设备 SW_231684_42044027 成功！
+[2026-05-21 02:12:44] [Device] [info] DUT4 ( SW ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:12:47] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42044027 成功！
+[2026-05-21 02:12:49] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:12:52] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42044027 成功！
+[2026-05-21 02:12:54] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:12:54] [Device] [info] 设备版本信息:
+[2026-05-21 02:12:54] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:13:24] [Step] [info] Index: 1
+Description: 基本连通性检查
+[2026-05-21 02:13:25] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "ping -c 1 100.0.0.4" -include "56 bytes from 100.0.0.4" -checkreturn IpReturn passed!
+[2026-05-21 02:13:25] [Check] [info] Index: 1.1
+Description: 检查DUT3和DUT4可以通讯
+Result: passed
+[2026-05-21 02:13:26] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "display arp all" -include "100.0.0.4&#92;&#92;s+$mac4" -checkreturn ARPReturn passed!
+[2026-05-21 02:13:26] [Check] [info] Index: 1.2
+Description: 检查DUT3的ARP表中存在DUT4的ARP信息
+Result: passed
+[2026-05-21 02:13:26] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis arp suppression vsi name 1" -include "100.0.0.4&#92;&#92;s+$mac4" -include "100.0.0.3&#92;&#92;s+$mac3" -checkreturn ARPReturn passed!
+[2026-05-21 02:13:26] [Check] [info] Index: 1.3
+Description: 检查DUT1的泛洪抑制表项中有DUT3和DUT4的ARP信息
+Result: passed
+[2026-05-21 02:13:26] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "dis arp suppression vsi name 1" -include "100.0.0.4&#92;&#92;s+$mac4" -include "100.0.0.3&#92;&#92;s+$mac3" -checkreturn ARPReturn passed!
+[2026-05-21 02:13:26] [Check] [info] Index: 1.4
+Description: 检查DUT2的泛洪抑制表项中有DUT3和DUT4的ARP信息
+Result: passed
+[2026-05-21 02:13:27] [GENERAL] [info] Custom check arguments DUT4 CheckConfig -command "display arp all" -include "100.0.0.3&#92;&#92;s+$mac3" -checkreturn ARPReturn passed!
+[2026-05-21 02:13:27] [Check] [info] Index: 1.5
+Description: 检查DUT4的ARP表中存在DUT3的ARP信息
+Result: passed
+[2026-05-21 02:13:27] [Step] [info] Index: 2
+Description: 开启ARP泛洪抑制功能，不指定no-broadcast参数，未匹配泛洪抑制表项时会泛洪ARP请求报文。
+[2026-05-21 02:13:38] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "ping -c 1 100.0.0.4" -include "56 bytes from 100.0.0.4" -checkreturn IpReturn passed!
+[2026-05-21 02:13:38] [Check] [info] Index: 2.1
+Description: 检查DUT3和DUT4可以通讯
+Result: passed
+[2026-05-21 02:13:39] [GENERAL] [info] Custom check arguments set str1 [DUT4 GetBuffer]
+            #set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), format: 0, src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+	    set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+            set c [ regexp -nocase "Received an ARP message, operation: 1, sender MAC: $mac3, sender IP: 100.0.0.3" $str1 ]
+            expr $b==1 && $c==1 failed!
+[2026-05-21 02:13:39] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:13:44] [GENERAL] [info] Custom check arguments set str1 [DUT4 GetBuffer]
+            #set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), format: 0, src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+	    set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+            set c [ regexp -nocase "Received an ARP message, operation: 1, sender MAC: $mac3, sender IP: 100.0.0.3" $str1 ]
+            expr $b==1 && $c==1 failed!
+[2026-05-21 02:13:44] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:13:49] [GENERAL] [info] Custom check arguments set str1 [DUT4 GetBuffer]
+            #set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), format: 0, src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+	    set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+            set c [ regexp -nocase "Received an ARP message, operation: 1, sender MAC: $mac3, sender IP: 100.0.0.3" $str1 ]
+            expr $b==1 && $c==1 failed!
+[2026-05-21 02:13:49] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:13:54] [GENERAL] [info] Custom check arguments set str1 [DUT4 GetBuffer]
+            #set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), format: 0, src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+	    set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+            set c [ regexp -nocase "Received an ARP message, operation: 1, sender MAC: $mac3, sender IP: 100.0.0.3" $str1 ]
+            expr $b==1 && $c==1 failed!
+[2026-05-21 02:13:54] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:13:59] [GENERAL] [info] Custom check arguments set str1 [DUT4 GetBuffer]
+            #set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), format: 0, src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+	    set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+            set c [ regexp -nocase "Received an ARP message, operation: 1, sender MAC: $mac3, sender IP: 100.0.0.3" $str1 ]
+            expr $b==1 && $c==1 failed!
+[2026-05-21 02:13:59] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:14:04] [GENERAL] [info] Custom check arguments set str1 [DUT4 GetBuffer]
+            #set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), format: 0, src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+	    set b [ regexp -nocase "Received an ethernet packet, interface: $intf(DUT4,PORT1), src_addr: $mac3, dst_addr: ffff-ffff-ffff, payload: 08 06" $str1 ]
+            set c [ regexp -nocase "Received an ARP message, operation: 1, sender MAC: $mac3, sender IP: 100.0.0.3" $str1 ]
+            expr $b==1 && $c==1 failed!
+[2026-05-21 02:14:04] [Check] [info] Index: 2.2
+Description: 检查DUT4上面debug信息
+Result: failed
+[2026-05-21 02:14:04] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "str1:$str1 $b $c"
+[2026-05-21 02:14:04] [GENERAL] [info] 测试调试信息：  str1:[H3C-GigabitEthernet2/0/0]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]quit
+
+<H3C>reset arp all
+
+This will delete all entries. Continue? [Y/N]:y
+
+<H3C>debugging arp packet interface GigabitEthernet2/0/0
+
+<H3C>debugging ethernet packet interface GigabitEthernet2/0/0
+
+<H3C>t m
+
+The current terminal is enabled to display logs.
+
+<H3C>t d
+
+The current terminal is enabled to display debugging logs.
+
+<H3C>
+
+<H3C>*May 20 17:44:52:779 2026 H3C ETH/7/Eth_rcv: -Slot=2; Received an Ethernet packet, interface: GigabitEthernet2/0/0, format: 0, src_addr: 0015-a0e2-08bf, dst_addr: ffff-ffff-ffff, payload: 08 06 
+
+*May 20 17:44:52:780 2026 H3C ARP/7/ARP_RCV: -Slot=2; Received an ARP message, operation: 1, sender MAC: 0015-a0e2-08bf, sender IP: 100.0.0.3, target MAC: 0000-0000-0000, target IP: 100.0.0.4
+
+*May 20 17:44:52:780 2026 H3C ARP/7/ARP_SEND: -Slot=2; Sent an ARP message, operation: 2, sender MAC: 00af-5d64-40a1, sender IP: 100.0.0.4, target MAC: 0015-a0e2-08bf, target IP: 100.0.0.3
+
+*May 20 17:44:52:780 2026 H3C ETH/7/Eth_send: -Slot=2; Sent an Ethernet packet, interface: GigabitEthernet2/0/0, format: 0, src_addr: 00af-5d64-40a1, dst_addr: 0015-a0e2-08bf, payload: 08 06 
+
+*May 20 17:44:52:788 2026 H3C ETH/7/Eth_rcv: -Slot=2; Received an Ethernet packet, interface: GigabitEthernet2/0/0, format: 0, src_addr: 0015-a0e2-08bf, dst_addr: 00af-5d64-40a1, payload: 08 00 
+
+*May 20 17:44:52:788 2026 H3C ETH/7/Eth_send: -Slot=2; Sent an Ethernet packet, interface: GigabitEthernet2/0/0, format: 0, src_addr: 00af-5d64-40a1, dst_addr: 0015-a0e2-08bf, payload: 08 00 
+ 0 1
+[2026-05-21 02:14:04] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUT4,PORT1): GigabitEthernet2/0/0
+mac3: 0015-a0e2-08bf
+str1: [H3C-GigabitEthernet2/0/0]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]quit
+
+<H3C>reset arp all
+
+This will delete all entries. Continue? [Y/N]:y
+
+<H3C>debugging arp packet interface GigabitEthernet2/0/0
+
+<H3C>debugging ethernet packet interface GigabitEthernet2/0/0
+
+<H3C>t m
+
+The current terminal is enabled to display logs.
+
+<H3C>t d
+
+The current terminal is enabled to display debugging logs.
+
+<H3C>
+
+<H3C>*May 20 17:44:52:779 2026 H3C ETH/7/Eth_rcv: -Slot=2; Received an Ethernet packet, interface: GigabitEthernet2/0/0, format: 0, src_addr: 0015-a0e2-08bf, dst_addr: ffff-ffff-ffff, payload: 08 06 
+
+*May 20 17:44:52:780 2026 H3C ARP/7/ARP_RCV: -Slot=2; Received an ARP message, operation: 1, sender MAC: 0015-a0e2-08bf, sender IP: 100.0.0.3, target MAC: 0000-0000-0000, target IP: 100.0.0.4
+
+*May 20 17:44:52:780 2026 H3C ARP/7/ARP_SEND: -Slot=2; Sent an ARP message, operation: 2, sender MAC: 00af-5d64-40a1, sender IP: 100.0.0.4, target MAC: 0015-a0e2-08bf, target IP: 100.0.0.3
+
+*May 20 17:44:52:780 2026 H3C ETH/7/Eth_send: -Slot=2; Sent an Ethernet packet, interface: GigabitEthernet2/0/0, format: 0, src_addr: 00af-5d64-40a1, dst_addr: 0015-a0e2-08bf, payload: 08 06 
+
+*May 20 17:44:52:788 2026 H3C ETH/7/Eth_rcv: -Slot=2; Received an Ethernet packet, interface: GigabitEthernet2/0/0, format: 0, src_addr: 0015-a0e2-08bf, dst_addr: 00af-5d64-40a1, payload: 08 00 
+
+*May 20 17:44:52:788 2026 H3C ETH/7/Eth_send: -Slot=2; Sent an Ethernet packet, interface: GigabitEthernet2/0/0, format: 0, src_addr: 00af-5d64-40a1, dst_addr: 0015-a0e2-08bf, payload: 08 00 
+
+b: 0
+c: 1
+[2026-05-21 02:14:04] [Step] [info] Index: 3
+Description: 开启ARP泛洪抑制功能，指定no-broadcast参数，未匹配泛洪抑制表项时，不会泛洪ARP请求报文。
+[2026-05-21 02:14:18] [Check] [info] Index: 3.1
+Description: 检查DUT3和DUT4不可以通讯
+Result: skip
+[2026-05-21 02:14:18] [Check] [info] Index: 3.2
+Description: 检查DUT4上面无debug信息
+Result: skip
+[2026-05-21 02:14:55] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:14:55] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:14:55] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:14:57] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:14:57] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:14:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:15:03] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:03] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:03] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:15:05] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 02:15:05] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:15:05] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:15:10] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:10] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:10] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:15:12] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:15:12] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:15:12] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:15:18] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:18] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:18] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:15:20] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:15:20] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:15:20] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:15:35] [GENERAL] [info] 
+[2026-05-21 02:15:35] [TestCase] [info] CHECK项执行时间: 27.069s
+[2026-05-21 02:15:35] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:15:35] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 02:15:35] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:15:35] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:15:35] [Device] [info] 设备窗口日志:
+[2026-05-21 02:15:35] [Device] [info] DUT3: <a href="DUT3_231684_42044027_20260521021234.log" target="_blank">DUT3_231684_42044027_20260521021234</a><div>&nbsp;</div>
+DUT4: <a href="SW_231684_42044027_20260521021239.log" target="_blank">SW_231684_42044027_20260521021239</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231684_42044027_20260521021244.log" target="_blank">DUT2_231684_42044027_20260521021244</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42044027_20260521021249.log" target="_blank">DUT1_231684_42044027_20260521021249</a><div>&nbsp;</div>
+[2026-05-21 02:15:35] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.2.45_1_1_4_20260521021233.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.2.45_1_1_4_20260521021233</a><div>&nbsp;</div>
+[2026-05-21 02:15:35] [GENERAL] [info] TestCase End

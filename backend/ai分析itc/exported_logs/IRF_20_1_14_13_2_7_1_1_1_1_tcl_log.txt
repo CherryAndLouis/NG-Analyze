@@ -1,0 +1,278 @@
+[2026-05-20 23:21:23] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:21:23] [TestCase] [info] Index: 20.1.14.13.2.7.1
+Title: 堆叠桥MAC保持指定时长
+Level: 2
+Weight: 3
+Module: IRF
+Type: FUN
+Design: Master离开后6分钟内重回并建立堆叠，仍使用该Master的桥MAC；否则使用新Master的桥MAC
+Author: liupengyu 07296 2010.01.13
+Limitation: 
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/e3dd31dd/IRF_20.1.14.13_1.topo/231681/30.1.14.13_IRF/IRF_20.1.14.13.2.7.1_1_1_1.tcl
+[2026-05-20 23:21:23] [Topology] [info] Name: IRF_20.1.14.13_1.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+
+link1, DUT1 P1, DUT2 P1                  
+link9,  DUT2 P9,  DUT3 P9
+link13, DUT3 P13, DUT1 P13
+Picture: ./topos/IRF_20.1.14.13_1_20260520230054.png
+Map: DUT1 <===> DUT1 [10.141.186.64:20160]
+  P1 <----> Vlan-Interface2005*
+  P13 <----> Vlan-Interface2000*
+DUT2 <===> DUT3 [10.141.186.64:20144]
+  P1 <----> Vlan-Interface2004*
+  P9 <----> Vlan-Interface2003*
+DUT3 <===> DUT2 [10.141.186.64:20176]
+  P9 <----> Vlan-Interface2002*
+  P13 <----> Vlan-Interface2001*
+
+Alias: 
+[2026-05-20 23:21:27] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231681_42041727 成功！
+[2026-05-20 23:21:28] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:21:31] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041727 成功！
+[2026-05-20 23:21:33] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:21:36] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231681_42041727 成功！
+[2026-05-20 23:21:38] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:21:38] [Device] [info] 设备版本信息:
+[2026-05-20 23:21:38] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:21:38] [TestCase] [info] Execute: <a href="IRF_20.1.14.13_Setup_1_20260520230053.xml" target="_blank"> IRF_20.1.14.13_Setup_1.tcl</a>
+Result: --
+[2026-05-20 23:21:38] [Step] [info] Index: 1
+Description: 在DUT1、DUT2和DUT3上配置堆叠口1为P1，堆叠口2为P3，用堆叠线缆按 DUT1 P1－P3DUT2 P1－P3DUT3 连接3台设备并配置各台设备堆叠优先级pri(DUT1) ＞pri(DUT2)＞ pri(DUT3),DUT1～DUT3断电并同时上电启动。待堆叠收敛后，查看堆叠桥MAC信息
+[2026-05-20 23:21:42] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo irf mac-address persistent
+[2026-05-20 23:21:45] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]irf mac-address persistent timer
+[2026-05-20 23:21:45] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIrfMacPersistent >> Command has been executed failed !
+[2026-05-20 23:21:46] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]irf ?
+[2026-05-20 23:21:46] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]irf member 1 priority 4
+[2026-05-20 23:21:46] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIrfPriority >> Command has been executed failed !
+[2026-05-20 23:21:47] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]irf ?
+[2026-05-20 23:21:48] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]irf member 2 priority 3
+[2026-05-20 23:21:48] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIrfPriority >> Command has been executed failed !
+[2026-05-20 23:21:48] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]irf ?
+[2026-05-20 23:21:49] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]irf member 3 priority 2
+[2026-05-20 23:21:49] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setIrfPriority >> Command has been executed failed !
+[2026-05-20 23:21:50] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:21:50] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:21:52] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:21:52] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:21:54] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:21:54] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:21:55] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:21:55] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:21:57] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:21:57] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:21:58] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:21:58] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:21:59] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:22:00] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]irf-port ?
+[2026-05-20 23:22:02] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]irf-port 1
+[2026-05-20 23:22:02] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port group interface Vlan-Interface2005
+[2026-05-20 23:22:02] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIrfPhysicalPort >> Command has been executed failed !
+[2026-05-20 23:22:03] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:22:04] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]irf-port ?
+[2026-05-20 23:22:05] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]irf-port 2
+[2026-05-20 23:22:05] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port group interface Vlan-Interface2004
+[2026-05-20 23:22:05] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIrfPhysicalPort >> Command has been executed failed !
+[2026-05-20 23:22:06] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:22:07] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]irf-port ?
+[2026-05-20 23:22:09] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]irf-port 1
+[2026-05-20 23:22:09] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port group interface Vlan-Interface2003
+[2026-05-20 23:22:09] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIrfPhysicalPort >> Command has been executed failed !
+[2026-05-20 23:22:10] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:22:11] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]irf-port ?
+[2026-05-20 23:22:12] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]irf-port 2
+[2026-05-20 23:22:12] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]port group interface Vlan-Interface2002
+[2026-05-20 23:22:12] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setIrfPhysicalPort >> Command has been executed failed !
+[2026-05-20 23:22:14] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:22:14] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:22:15] [Device] [info] DUT1 ( DUT1 ) : 启动整机重启
+[2026-05-20 23:22:35] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:22:35] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:22:37] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:22:37] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:22:38] [Device] [info] DUT2 ( DUT3 ) : 启动整机重启
+[2026-05-20 23:22:59] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:22:59] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:23:00] [Device] [info] DUT3 ( DUT2 ) : 启动整机重启
+[2026-05-20 23:23:19] [GENERAL] [info] 23:23:19 : WAIT等待 200s...
+[2026-05-20 23:26:48] [GENERAL] [info] Custom check arguments #在DUT1上显示IRF堆叠信息，取出堆叠桥Mac
+            DUT1 getIrfInfo -BridgeMac BridgeMac1
+        
+            #查看DUT1桥MAc
+            DUT1 setStpState -state enable
+            DUT1 getBridgeMac -BridgeMac BridgeMac2
+        
+        
+            #检查堆叠桥MAC是否和DUT1（Master）的桥MAC一致
+            expr [string equal -nocase $BridgeMac1 $BridgeMac2] failed!
+[2026-05-20 23:26:48] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:26:57] [GENERAL] [info] Custom check arguments #在DUT1上显示IRF堆叠信息，取出堆叠桥Mac
+            DUT1 getIrfInfo -BridgeMac BridgeMac1
+        
+            #查看DUT1桥MAc
+            DUT1 setStpState -state enable
+            DUT1 getBridgeMac -BridgeMac BridgeMac2
+        
+        
+            #检查堆叠桥MAC是否和DUT1（Master）的桥MAC一致
+            expr [string equal -nocase $BridgeMac1 $BridgeMac2] failed!
+[2026-05-20 23:26:57] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:27:07] [GENERAL] [info] Custom check arguments #在DUT1上显示IRF堆叠信息，取出堆叠桥Mac
+            DUT1 getIrfInfo -BridgeMac BridgeMac1
+        
+            #查看DUT1桥MAc
+            DUT1 setStpState -state enable
+            DUT1 getBridgeMac -BridgeMac BridgeMac2
+        
+        
+            #检查堆叠桥MAC是否和DUT1（Master）的桥MAC一致
+            expr [string equal -nocase $BridgeMac1 $BridgeMac2] failed!
+[2026-05-20 23:27:07] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:27:16] [GENERAL] [info] Custom check arguments #在DUT1上显示IRF堆叠信息，取出堆叠桥Mac
+            DUT1 getIrfInfo -BridgeMac BridgeMac1
+        
+            #查看DUT1桥MAc
+            DUT1 setStpState -state enable
+            DUT1 getBridgeMac -BridgeMac BridgeMac2
+        
+        
+            #检查堆叠桥MAC是否和DUT1（Master）的桥MAC一致
+            expr [string equal -nocase $BridgeMac1 $BridgeMac2] failed!
+[2026-05-20 23:27:16] [Check] [info] Index: 1.1
+Description: 堆叠桥MAC为DUT1（Master）的桥MAC
+Result: failed
+[2026-05-20 23:27:16] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "BridgeMac1=$BridgeMac1 BridgeMac2=$BridgeMac2"
+[2026-05-20 23:27:16] [GENERAL] [info] 测试调试信息：  BridgeMac1= BridgeMac2=5e6d-694f-7d71
+[2026-05-20 23:27:16] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+BridgeMac1: 
+BridgeMac2: 5e6d-694f-7d71
+[2026-05-20 23:27:16] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: dis irf, screen: dis irf         ^ % Unrecognized command found at '^' position.<H3C>} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: stp global enable, screen: stp global enable[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: stp ?, screen: stp ?  bpdu-filter                Enable BPDU filter  bpdu-protection            Specify BPDU protection function  bridge-diameter            Specify bridge diameter  dispute-protection         Specify the dispute protection feature   global                     Specify global parameter  ignore-pvid-inconsistency  Ignore PVID inconsistency  ignored                    Specify ignored VLAN  instance                   Specify the spanning tree instance list  log                        Spanning tree logging settings  max-hops                   Specify max hops  mode                       Specify state machine mode  pathcost-standard          Specify port path cost standard  port                       Specify port parameter  port-log                   Specify port status logging  priority                   Specify bridge priority  pvst-bpdu-protection       Enable the PVST BPDU protection function  region-configuration       Enter MSTP region view  root                       Specify root switch  tc-group                   Specify a TC group whose member ports can forward                              TC-BPDUs only to each other  tc-protection              Specify TC protection function  tc-snooping                Specify TC snooping  timer                      Specify timer configuration  timer-factor               Specify aged out time factor  vlan                       Specify the VLAN list[H3C]stp} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: undo stp global enabledisplay stp    , screen: [H3C]} {::DUT1 cmd: undo stp global enabledisplay stp    , screen: undo stp global enable[H3C]} {::DUT1 cmd: undo stp global enabledisplay stp    , screen: display stp Protocol status    : Disabled Protocol Std.      : IEEE 802.1s Version            : 3 Bridge-Prio.       : 32768 MAC address        : 5e6d-694f-7d71 Max age(s)         : 20 Forward delay(s)   : 15 Hello time(s)      : 2 Max hops           : 20 TC Snooping        : Disabled[H3C]} {::DUT1 cmd: undo stp global enabledisplay stp    , screen: [H3C]}
+[2026-05-20 23:27:16] [Check] [info] Index: 1.2
+Description: 堆叠系统中DUT1为Master，其余成员设备为Standby
+Result: skip
+[2026-05-20 23:27:17] [Step] [info] Index: 2
+Description: 配置堆叠桥MAC保持指定时间，不妨设该时间规格值为time(MAC_PER);对DUT1断电（设时间戳为TimeTick1）并计时，待DUT2和DUT3形成的堆叠稳定后，查看堆叠相关信息
+[2026-05-20 23:27:23] [Check] [info] Index: 2.1
+Description: DUT2为Master、其余堆叠成员设备为Standby
+Result: skip
+[2026-05-20 23:27:23] [Check] [info] Index: 2.2
+Description: DUT2在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:27:23] [Check] [info] Index: 2.2
+Description: DUT2在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:27:23] [Check] [info] Index: 2.3
+Description: DUT3在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:27:23] [Check] [info] Index: 2.3
+Description: DUT3在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:27:23] [Check] [info] Index: 2.4
+Description: DUT2和DUT3按堆叠角色选举规则顺序选举出一个Master，另外一台为Standby
+Result: skip
+[2026-05-20 23:27:24] [Step] [info] Index: 3
+Description: 在时间time(MAC_PER)内对DUT1上电让其重回堆叠,自时间点TimeTick1起经过time(MAC_PER)时长、并且堆叠稳定后，查看堆叠相关信息
+[2026-05-20 23:27:29] [GENERAL] [info] 23:27:29 : WAIT等待 200s...
+[2026-05-20 23:27:30] [Check] [info] Index: 3.1
+Description: DUT2为Master、其余堆叠成员设备为Standby,堆叠桥MAC为DUT1的桥MAC
+Result: skip
+[2026-05-20 23:27:31] [Step] [info] Index: 4
+Description: 对DUT1断电（设时间戳为TimeTick2）并计时，自时间点TimeTick2起经过time(MAC_PER)时长，查看DUT2和DUT3形成堆叠的相关信息
+[2026-05-20 23:27:33] [Check] [info] Index: 4.1
+Description: DUT2为Master、其余堆叠成员设备为Standby
+Result: skip
+[2026-05-20 23:27:34] [Step] [info] Index: 5
+Description: 在时间time(MAC_PER)内对DUT1上电让其重回堆叠，待堆叠稳定后，查看堆叠相关信息
+[2026-05-20 23:27:46] [GENERAL] [info] 23:27:46 : WAIT等待 200s...
+[2026-05-20 23:27:48] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 5!No check of this step will be implement!
+[2026-05-20 23:27:48] [Step] [info] Index: 6
+Description: 对DUT1断电（设时间戳为TimeTick1）并计时，自TimeTick1起经过time(MAC_PER)时长，查看堆叠相关信息
+[2026-05-20 23:27:54] [Check] [info] Index: 6.1
+Description: 堆叠桥MAC为DUT1的桥MAC
+Result: skip
+[2026-05-20 23:27:55] [Step] [info] Index: 7
+Description: 在时间time(MAC_PER)内对DUT1上电让其重回堆叠，待堆叠稳定后，查看堆叠相关信息
+[2026-05-20 23:28:06] [GENERAL] [info] 23:28:06 : WAIT等待 200s...
+[2026-05-20 23:28:10] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 7!No check of this step will be implement!
+[2026-05-20 23:28:10] [Step] [info] Index: 8
+Description: 配置堆叠桥MAC不保持，对DUT1断电，待DUT2和DUT3形成的堆叠稳定后，立即查看堆叠相关信息
+[2026-05-20 23:28:14] [GENERAL] [info] 23:28:14 : WAIT等待 200s...
+[2026-05-20 23:28:19] [Check] [info] Index: 8.1
+Description: DUT2为Master、其余堆叠成员设备为Standby
+Result: skip
+[2026-05-20 23:28:20] [Step] [info] Index: 9
+Description: 在时间time(MAC_PER)内对DUT1上电让其重回堆叠，待堆叠稳定后，查看堆叠相关信息
+[2026-05-20 23:28:27] [GENERAL] [info] 23:28:27 : WAIT等待 200s...
+[2026-05-20 23:28:33] [Check] [info] Index: 9.1
+Description: DUT3在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:28:33] [Check] [info] Index: 9.1
+Description: DUT3在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:28:33] [Check] [info] Index: 9.2
+Description: 堆叠系统中DUT2为Master、DUT1和DUT3为Standby
+Result: skip
+[2026-05-20 23:28:33] [Step] [info] Index: 10
+Description: 拔掉DUT2与DUT3之间的堆叠连接线缆，观察拔线前堆叠角色为Standby设备的运行过程，待堆叠稳定后，在该设备上查看堆叠相关信息
+[2026-05-20 23:28:41] [Check] [info] Index: 10.1
+Description: DUT2在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:28:41] [Check] [info] Index: 10.1
+Description: DUT2在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:28:41] [Check] [info] Index: 10.2
+Description: DUT3在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:28:41] [Check] [info] Index: 10.2
+Description: DUT3在上电启动后成功加入堆叠前未发生过自动重启
+Result: skip
+[2026-05-20 23:28:41] [Check] [info] Index: 10.3
+Description: DUT2单台设备形成堆叠且为Master
+Result: skip
+[2026-05-20 23:28:41] [Check] [info] Index: 10.4
+Description: DUT3单台设备形成堆叠且为Master
+Result: skip
+[2026-05-20 23:29:12] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:29:12] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:29:12] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:29:13] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 23:29:13] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:29:13] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:29:19] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:29:19] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:29:19] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:29:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:29:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:29:20] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:29:25] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:29:25] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:29:25] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:29:26] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:29:26] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:29:26] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:29:35] [TestCase] [info] Execute: <a href="IRF_20.1.14.13_Clear_1_20260520231456.xml" target="_blank"> IRF_20.1.14.13_Clear_1.tcl</a>
+Result: --
+[2026-05-20 23:29:35] [GENERAL] [info] 
+[2026-05-20 23:29:35] [TestCase] [info] CHECK项执行时间: 32.114s
+[2026-05-20 23:29:35] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:29:35] [TestCase] [info] ERROR: 0
+WARNING: 52
+NOTICE: 2
+[2026-05-20 23:29:35] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:29:35] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:29:35] [Device] [info] 设备窗口日志:
+[2026-05-20 23:29:35] [Device] [info] DUT3: <a href="DUT2_231681_42041727_20260520232123.log" target="_blank">DUT2_231681_42041727_20260520232123</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42041727_20260520232128.log" target="_blank">DUT1_231681_42041727_20260520232128</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231681_42041727_20260520232133.log" target="_blank">DUT3_231681_42041727_20260520232133</a><div>&nbsp;</div>
+[2026-05-20 23:29:35] [TestInstrument] [info] TestMaster: <a href="TestMaster_IRF_20.1.14.13.2.7.1_1_1_1_20260520232123.xml" target="_blank">TestMaster_IRF_20.1.14.13.2.7.1_1_1_1_20260520232123</a><div>&nbsp;</div>
+[2026-05-20 23:29:35] [GENERAL] [info] TestCase End

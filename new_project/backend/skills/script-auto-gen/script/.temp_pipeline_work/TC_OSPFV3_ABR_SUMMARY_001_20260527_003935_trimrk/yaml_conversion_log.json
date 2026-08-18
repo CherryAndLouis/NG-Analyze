@@ -1,0 +1,48 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_001",
+  "module_name": "配置OSPFv3区域间路由聚合",
+  "conversion_timestamp": "2026-05-27T00:40:00Z",
+  "total_rounds": 2,
+  "final_quality_score": 1.00,
+  "target_quality_score": 0.90,
+  "rounds": [
+    {
+      "round": 1,
+      "file": "rounds/yaml_round_1.yaml",
+      "quality_score": 0.98,
+      "issues_found": [
+        "OSPFv3路由表verify缺少Interface和Nexthop字段验证",
+        "IPv6路由表verify缺少NextHop验证"
+      ],
+      "issues_fixed": 0,
+      "reflection_file": "rounds/reflection_1.md"
+    },
+    {
+      "round": 2,
+      "file": "rounds/yaml_round_2.yaml",
+      "quality_score": 1.00,
+      "issues_found": [],
+      "issues_fixed": 2,
+      "reflection_file": "rounds/reflection_2.md"
+    }
+  ],
+  "final_file": "test_case.yaml",
+  "best_round": 2,
+  "cmd_ke_searches": [
+    "display ospfv3 abr-summary",
+    "ospfv3 area abr-summary",
+    "display ospfv3 routing",
+    "display ospfv3 interface",
+    "display ipv6 routing-table ospfv3",
+    "display ospfv3 peer"
+  ],
+  "device_mappings": {
+    "DUT1": "DUT1",
+    "DUT2": "DUT2",
+    "DUT3": "DUT3"
+  },
+  "neighbor_status_format": "structured",
+  "protocol_version": "OSPFv3",
+  "expected_textfsm_processed": true,
+  "summary": "YAML转换完成，经过2轮迭代优化，最终质量分数1.00"
+}

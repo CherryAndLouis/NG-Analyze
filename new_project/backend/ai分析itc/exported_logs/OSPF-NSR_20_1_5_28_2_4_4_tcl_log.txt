@@ -1,0 +1,447 @@
+[2026-05-20 23:32:42] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:32:43] [TestCase] [info] Index: 20.1.5.28.2.5.11,20.1.5.28.2.5.19,20.1.5.28.2.5.20,20.1.5.28.2.5.21,20.1.5.28.2.5.23,20.1.5.28.2.5.24,20.1.5.28.2.5.25,20.1.5.28.2.5.26,20.1.5.28.2.5.28
+Title: OSPF-NSR.4
+Level: 3
+Weight: 3
+Module: OSPF-NSR
+Type: FUN
+Design: 本测试用例验证:
+2.5.11 对NSSA区ABR设备7转5功能的支持
+2.5.19 OSPF NSR特性对FRR特性的支持
+2.5.20 使能NSR特性后，承担GR Helper功能
+2.5.21 NSR特性对rfc1583兼容或非兼容模式的支持
+2.5.23 NSR特性对最大等价路由条数限制功能的支持
+2.5.24 NSR特性对主机路由发布功能的支持
+2.5.25 NSR对前缀抑制功能的支持
+2.5.26 对前缀无关收敛的支持
+2.5.28 对设置特定路由的路由计算优先级的支持
+Author: wangzhen 19929 2021-05-23
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/0418f6c6/OSPF-NSR_20.1.5.28_4.topo/231681/30.1.5.28_OSPF-NSR/OSPF-NSR_20.1.5.28.2.4_4.tcl
+[2026-05-20 23:32:43] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:32:43] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:32:43] [GENERAL] [info] Cannot find diagnosis file for current module "OSPF-NSR",
+which is "/ospf-nsr.dwf"!
+[2026-05-20 23:32:43] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:32:43] [GENERAL] [info] 逻辑设备列表
+RT2 RT3 DUT1 RT1
+[2026-05-20 23:32:43] [GENERAL] [info] 逻辑设备类型列表
+RT2 CmwV9Device RT3 CmwV9Device DUT1 CmwV9Device RT1 CmwV9Device
+[2026-05-20 23:32:43] [GENERAL] [info] 逻辑连接设备列表
+RT2 RT3 DUT1 RT1
+[2026-05-20 23:32:43] [GENERAL] [info] 逻辑连接设备接口列表
+RT2 {PORT1 PORT2} RT3 {PORT3 PORT1 PORT2} DUT1 {PORT3 PORT4 PORT1} RT1 {PORT4 PORT1}
+[2026-05-20 23:32:43] [GENERAL] [info] 逻辑连接接口地址列表
+RT2 {PORT1 {} PORT2 {}} RT3 {PORT3 {} PORT2 {} PORT1 {}} DUT1 {PORT1 {} PORT3 {} PORT4 {}} RT1 {PORT4 {} PORT1 {}}
+[2026-05-20 23:32:43] [GENERAL] [info] 逻辑连接列表
+4 {RT2 PORT2 RT3 PORT1} 0 {DUT1 PORT1 RT2 PORT1} 1 {DUT1 PORT3 RT1 PORT4} 2 {DUT1 PORT4 RT3 PORT3} 3 {RT1 PORT1 RT3 PORT2}
+[2026-05-20 23:32:43] [GENERAL] [info] 逻辑连接名称列表
+0 {} 4 {} 1 {} 2 {} 3 {}
+[2026-05-20 23:32:43] [GENERAL] [info] 逻辑连接限制列表
+0 {} 4 {} 1 {} 2 {} 3 {}
+[2026-05-20 23:32:43] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:32:43] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:32:43] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:32:43] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)} {DUT1 PORT3 Ethernet(L3)} {DUT1 PORT4 Ethernet(L3)} {RT1 PORT4 Ethernet(L3)} {RT1 PORT1 Ethernet(L3)} {RT2 PORT1 Ethernet(L3)} {RT2 PORT2 Ethernet(L3)} {RT3 PORT1 Ethernet(L3)} {RT3 PORT2 Ethernet(L3)} {RT3 PORT3 Ethernet(L3)}"
+[2026-05-20 23:32:43] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:32:43] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:32:43] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:32:43] [GENERAL] [info] topo_find called!
+[2026-05-20 23:32:43] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:32:45] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:32:45] [Topology] [info] Name: OSPF-NSR_20.1.5.28_4.topo
+Description: DUT1 CmwV9Device
+RT1 CmwV9Device
+RT2 CmwV9Device
+RT3 CmwV9Device
+DUT1 PORT1, RT2 PORT1
+DUT1 PORT3, RT1 PORT4
+DUT1 PORT4, RT3 PORT3
+RT1 PORT1, RT3 PORT2
+RT2 PORT2, RT3 PORT1
+Picture: ./topos/OSPF-NSR_20.1.5.28_4_20260520233243.png
+Map: RT2 <===> RT2 [10.141.186.50:20160]
+  PORT2 <----> Ten-GigabitEthernet2/0/4*
+  PORT1 <----> GigabitEthernet2/0/1*
+RT3 <===> RT1 [10.141.186.50:20192]
+  PORT1 <----> Ten-GigabitEthernet2/0/4*
+  PORT3 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+DUT1 <===> DUT1 [10.141.186.50:20176,10.141.186.50:20177]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/2*
+  PORT4 <----> GigabitEthernet2/0/1*
+RT1 <===> RT3 [10.141.186.50:20144]
+  PORT4 <----> GigabitEthernet2/0/1*
+  PORT1 <----> GigabitEthernet2/0/2*
+
+Alias: 
+[2026-05-20 23:32:45] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:32:49] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041755_2 成功！
+[2026-05-20 23:32:53] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041755 成功！
+[2026-05-20 23:32:55] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 23:32:55] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "217.218.94.40/16 21B3:3C3E:4609:B2C1:D2E0:178:CC9A:1ABB/64"
+[2026-05-20 23:32:55] [GENERAL] [info] IP address of logic interface "PORT4" of device "DUT1" has configured as "208.36.188.167/16 3DE0:1BE0:BE59:4148:9C44:CE52:F86C:F86C/64"
+[2026-05-20 23:32:55] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "220.124.144.84/16 26FA:E545:7B54:FE0E:E0A8:FFA1:A80E:7820/64"
+[2026-05-20 23:33:18] [GENERAL] [info] Config IP address 217.218.94.40/16 on interface Vlan-Interface2006.
+[2026-05-20 23:33:18] [GENERAL] [info] Config IP address 21B3:3C3E:4609:B2C1:D2E0:178:CC9A:1ABB/64 on interface Vlan-Interface2006.
+[2026-05-20 23:33:20] [GENERAL] [info] Config IP address 208.36.188.167/16 on interface Vlan-Interface2004.
+[2026-05-20 23:33:21] [GENERAL] [info] Config IP address 3DE0:1BE0:BE59:4148:9C44:CE52:F86C:F86C/64 on interface Vlan-Interface2004.
+[2026-05-20 23:33:23] [GENERAL] [info] Config IP address 220.124.144.84/16 on interface Vlan-Interface2002.
+[2026-05-20 23:33:24] [GENERAL] [info] Config IP address 26FA:E545:7B54:FE0E:E0A8:FFA1:A80E:7820/64 on interface Vlan-Interface2002.
+[2026-05-20 23:33:32] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:33:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:33:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:33:35] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:33:35] [GENERAL] [info] Initializing device "RT1" ......
+[2026-05-20 23:33:39] [Device] [info] RT1 ( RT3 ) : 登录设备 RT3_231681_42041755 成功！
+[2026-05-20 23:33:40] [Device] [info] RT1 ( RT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:33:40] [GENERAL] [info] IP address of logic interface "PORT4" of device "RT1" has configured as "217.218.0.1/16 21B3:3C3E:4609:B2C1::1/64"
+[2026-05-20 23:33:40] [GENERAL] [info] IP address of logic interface "PORT1" of device "RT1" has configured as "212.134.0.1/16 359A:FC6E:2C66:2805::1/64"
+[2026-05-20 23:33:58] [GENERAL] [info] Config IP address 217.218.0.1/16 on interface Vlan-Interface2007.
+[2026-05-20 23:33:59] [GENERAL] [info] Config IP address 21B3:3C3E:4609:B2C1::1/64 on interface Vlan-Interface2007.
+[2026-05-20 23:34:01] [GENERAL] [info] Config IP address 212.134.0.1/16 on interface Vlan-Interface2009.
+[2026-05-20 23:34:02] [GENERAL] [info] Config IP address 359A:FC6E:2C66:2805::1/64 on interface Vlan-Interface2009.
+[2026-05-20 23:34:09] [GENERAL] [info] Device "RT1" has been initialized!
+[2026-05-20 23:34:09] [GENERAL] [info] Initializing device "RT2" ......
+[2026-05-20 23:34:12] [Device] [info] RT2 ( RT2 ) : 登录设备 RT2_231681_42041755 成功！
+[2026-05-20 23:34:14] [Device] [info] RT2 ( RT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:34:14] [GENERAL] [info] IP address of logic interface "PORT1" of device "RT2" has configured as "220.124.0.1/16 26FA:E545:7B54:FE0E::1/64"
+[2026-05-20 23:34:14] [GENERAL] [info] IP address of logic interface "PORT2" of device "RT2" has configured as "205.56.0.1/16 3630:E09B:18F7:2E08::1/64"
+[2026-05-20 23:34:32] [GENERAL] [info] Config IP address 220.124.0.1/16 on interface Vlan-Interface2003.
+[2026-05-20 23:34:32] [GENERAL] [info] Config IP address 26FA:E545:7B54:FE0E::1/64 on interface Vlan-Interface2003.
+[2026-05-20 23:34:35] [GENERAL] [info] Config IP address 205.56.0.1/16 on interface Vlan-Interface2023.
+[2026-05-20 23:34:35] [GENERAL] [info] Config IP address 3630:E09B:18F7:2E08::1/64 on interface Vlan-Interface2023.
+[2026-05-20 23:34:42] [GENERAL] [info] Device "RT2" has been initialized!
+[2026-05-20 23:34:42] [GENERAL] [info] Initializing device "RT3" ......
+[2026-05-20 23:34:46] [Device] [info] RT3 ( RT1 ) : 登录设备 RT1_231681_42041755 成功！
+[2026-05-20 23:34:47] [Device] [info] RT3 ( RT1 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-20 23:34:47] [GENERAL] [info] IP address of logic interface "PORT3" of device "RT3" has configured as "208.36.0.1/16 3DE0:1BE0:BE59:4148::1/64"
+[2026-05-20 23:34:47] [GENERAL] [info] IP address of logic interface "PORT1" of device "RT3" has configured as "205.56.183.14/16 3630:E09B:18F7:2E08:69F7:45F9:F4C3:E965/64"
+[2026-05-20 23:34:47] [GENERAL] [info] IP address of logic interface "PORT2" of device "RT3" has configured as "212.134.10.165/16 359A:FC6E:2C66:2805:1C27:2189:C722:9CA/64"
+[2026-05-20 23:35:06] [GENERAL] [info] Config IP address 208.36.0.1/16 on interface Vlan-Interface2005.
+[2026-05-20 23:35:06] [GENERAL] [info] Config IP address 3DE0:1BE0:BE59:4148::1/64 on interface Vlan-Interface2005.
+[2026-05-20 23:35:09] [GENERAL] [info] Config IP address 205.56.183.14/16 on interface Vlan-Interface2022.
+[2026-05-20 23:35:09] [GENERAL] [info] Config IP address 3630:E09B:18F7:2E08:69F7:45F9:F4C3:E965/64 on interface Vlan-Interface2022.
+[2026-05-20 23:35:12] [GENERAL] [info] Config IP address 212.134.10.165/16 on interface Vlan-Interface2008.
+[2026-05-20 23:35:12] [GENERAL] [info] Config IP address 359A:FC6E:2C66:2805:1C27:2189:C722:9CA/64 on interface Vlan-Interface2008.
+[2026-05-20 23:35:20] [GENERAL] [info] Device "RT3" has been initialized!
+[2026-05-20 23:35:20] [Device] [info] 设备版本信息:
+[2026-05-20 23:35:20] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:36:06] [Step] [info] Index: 1
+Description: 步骤1:DUT1与RT1、RT2间OSPF邻居状态Full
+[2026-05-20 23:36:08] [GENERAL] [info] Custom check arguments #获取DUT1与RT1、RT2邻居状态
+				DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT1) -rID rID1 -state state1
+				DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT3) -rID rID2 -state state2
+                #获取RT3与RT1、RT2邻居状态
+				RT3 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(RT3,PORT1) -rID rID3 -state state3
+                RT3 getOSPFPeerBriefInfo -procID $OSPF_ProcId -inIntf $intf(RT3,PORT2) -rID rID4 -state state4                  
+				if { [string equal -nocase $rID1 $RT2_RouterId] && [string match -nocase "*Full*" $state1] &&  [string equal -nocase $rID2 $RT1_RouterId] && [string match -nocase "*Full*" $state2] &&  [string equal -nocase $rID3 $RT2_RouterId] && [string match -nocase "*Full*" $state3] &&  [string equal -nocase $rID4 $RT1_RouterId] && [string match -nocase "*Full*" $state4] } {
+					set flag 1
+				}
+				expr $flag == 1 failed!
+[2026-05-20 23:36:08] [GENERAL] [info] 等待6 秒后,进行第1 次重复检查
+[2026-05-20 23:36:15] [GENERAL] [info] Custom check arguments #获取DUT1与RT1、RT2邻居状态
+				DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT1) -rID rID1 -state state1
+				DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT3) -rID rID2 -state state2
+                #获取RT3与RT1、RT2邻居状态
+				RT3 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(RT3,PORT1) -rID rID3 -state state3
+                RT3 getOSPFPeerBriefInfo -procID $OSPF_ProcId -inIntf $intf(RT3,PORT2) -rID rID4 -state state4                  
+				if { [string equal -nocase $rID1 $RT2_RouterId] && [string match -nocase "*Full*" $state1] &&  [string equal -nocase $rID2 $RT1_RouterId] && [string match -nocase "*Full*" $state2] &&  [string equal -nocase $rID3 $RT2_RouterId] && [string match -nocase "*Full*" $state3] &&  [string equal -nocase $rID4 $RT1_RouterId] && [string match -nocase "*Full*" $state4] } {
+					set flag 1
+				}
+				expr $flag == 1 passed!
+[2026-05-20 23:36:15] [Check] [info] Index: 1.1
+Description: DUT与RT1、RT2邻居关系Full,RT3与RT1、RT2邻居关系Full
+Result: passed
+[2026-05-20 23:36:15] [Step] [info] Index: 2
+Description: 步骤2:对NSSA区ABR设备7转5功能的支持
+[2026-05-20 23:36:21] [GENERAL] [info] Custom check arguments #获取指定的LSA信息
+                    RT3 getOSPFLsdbInfo -procID $OSPF_ProcId -area $OSPFArea1 -type "nssa" -originer originate-router -originerID "$RT2_RouterId" -lsID lsID0 -netMask netMask0
+                    RT3 getOSPFLsdbInfo -procID $OSPF_ProcId -type "ase" -originer originate-router -originerID "$RT3_RouterId"  -lsID lsID1 -netMask netMask1 -forwardingAddress foward
+                    RT3 getOSPFBriefInfo -procID $OSPF_ProcId -translatorState translatorState
+                    #获取指定LS ID的信息
+                    set index0 [lsearch $lsID0 $staticDesIP1]
+                    set index1 [lsearch $lsID1 $staticDesIP1]
+                    set netmask0 [lindex $netMask0 $index0] 
+                    set netmask1 [lindex $netMask1 $index1]       
+                    expr $index0!=-1 && $index1!=-1 && [string equal -nocase $staticDesMask $netmask0] &&  [string equal -nocase $staticDesMask $netmask1] && [string equal -nocase "Elected" $translatorState] passed!
+[2026-05-20 23:36:21] [Check] [info] Index: 2.1
+Description: RT3区域0.0.0.1 的LSDB中有RT2产生的（即发布路由器为2.2.2.2 ）LS ID为213.0.0.0/255.255.255.0 的7类LSA；RT3的LSDB中有RT3产生的（即发布路由器为3.3.3.3）LS ID为213.0.0.0/255.255.255.0 的5类LSA；RT3上display ospf 1 verbose显示7转5状态为Elected
+Result: passed
+[2026-05-20 23:36:23] [GENERAL] [info] Custom check arguments DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT3) -rID rID -state state
+                    DUT1 getIPRoutingTableInfoWithIP -ip $staticDesIP1 -mask $staticDesMaskLen -pro pro -intf outIntf
+                    expr [string equal -nocase $rID $RT1_RouterId] && [string match -nocase "*Full*" $state] &&  [string equal -nocase "O_NSSA2" $pro] && [string equal -nocase $intf(DUT1,PORT1) $outIntf] failed!
+[2026-05-20 23:36:23] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:36:28] [GENERAL] [info] Custom check arguments DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT3) -rID rID -state state
+                    DUT1 getIPRoutingTableInfoWithIP -ip $staticDesIP1 -mask $staticDesMaskLen -pro pro -intf outIntf
+                    expr [string equal -nocase $rID $RT1_RouterId] && [string match -nocase "*Full*" $state] &&  [string equal -nocase "O_NSSA2" $pro] && [string equal -nocase $intf(DUT1,PORT1) $outIntf] failed!
+[2026-05-20 23:36:28] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:36:34] [GENERAL] [info] Custom check arguments DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT3) -rID rID -state state
+                    DUT1 getIPRoutingTableInfoWithIP -ip $staticDesIP1 -mask $staticDesMaskLen -pro pro -intf outIntf
+                    expr [string equal -nocase $rID $RT1_RouterId] && [string match -nocase "*Full*" $state] &&  [string equal -nocase "O_NSSA2" $pro] && [string equal -nocase $intf(DUT1,PORT1) $outIntf] failed!
+[2026-05-20 23:36:34] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:36:40] [GENERAL] [info] Custom check arguments DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT3) -rID rID -state state
+                    DUT1 getIPRoutingTableInfoWithIP -ip $staticDesIP1 -mask $staticDesMaskLen -pro pro -intf outIntf
+                    expr [string equal -nocase $rID $RT1_RouterId] && [string match -nocase "*Full*" $state] &&  [string equal -nocase "O_NSSA2" $pro] && [string equal -nocase $intf(DUT1,PORT1) $outIntf] failed!
+[2026-05-20 23:36:40] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 23:36:45] [GENERAL] [info] Custom check arguments DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT3) -rID rID -state state
+                    DUT1 getIPRoutingTableInfoWithIP -ip $staticDesIP1 -mask $staticDesMaskLen -pro pro -intf outIntf
+                    expr [string equal -nocase $rID $RT1_RouterId] && [string match -nocase "*Full*" $state] &&  [string equal -nocase "O_NSSA2" $pro] && [string equal -nocase $intf(DUT1,PORT1) $outIntf] failed!
+[2026-05-20 23:36:45] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 23:36:51] [GENERAL] [info] Custom check arguments DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT3) -rID rID -state state
+                    DUT1 getIPRoutingTableInfoWithIP -ip $staticDesIP1 -mask $staticDesMaskLen -pro pro -intf outIntf
+                    expr [string equal -nocase $rID $RT1_RouterId] && [string match -nocase "*Full*" $state] &&  [string equal -nocase "O_NSSA2" $pro] && [string equal -nocase $intf(DUT1,PORT1) $outIntf] failed!
+[2026-05-20 23:36:51] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-20 23:36:56] [GENERAL] [info] Custom check arguments DUT1 getOSPFPeerBriefInfo -procID $OSPF_ProcId  -inIntf $intf(DUT1,PORT3) -rID rID -state state
+                    DUT1 getIPRoutingTableInfoWithIP -ip $staticDesIP1 -mask $staticDesMaskLen -pro pro -intf outIntf
+                    expr [string equal -nocase $rID $RT1_RouterId] && [string match -nocase "*Full*" $state] &&  [string equal -nocase "O_NSSA2" $pro] && [string equal -nocase $intf(DUT1,PORT1) $outIntf] failed!
+[2026-05-20 23:36:56] [Check] [info] Index: 2.2
+Description: DUT1与RT1建立OSPF区域0.0.0.0 的邻居关系恢复，DUT1的路由表中到目的网段213.0.0.0/24 的OSPF NSSA路由
+Result: failed
+[2026-05-20 23:36:56] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUT1与RT1的OSPF邻居状态rID = $rID,state = $state&#92;nDUT1检查路由表中$staticDesIP1/$staticDesMaskLen 的路由协议$pro，出接口$outIntf"
+[2026-05-20 23:36:56] [GENERAL] [info] 测试调试信息：  DUT1与RT1的OSPF邻居状态rID = 1.1.1.1,state = {Full BDR}
+DUT1检查路由表中213.0.0.0/24 的路由协议O_NSSA2，出接口220.124.0.1
+[2026-05-20 23:36:57] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUT1,PORT3): GigabitEthernet2/0/2
+intf(DUT1,PORT1): GigabitEthernet2/0/0
+OSPF_ProcId: 1
+staticDesIP1: 213.0.0.0
+staticDesMaskLen: 24
+rID: 1.1.1.1
+RT1_RouterId: 1.1.1.1
+state: {Full BDR}
+pro: O_NSSA2
+outIntf: 220.124.0.1
+[2026-05-20 23:36:57] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ospf 1 peer GigabitEthernet2/0/2, screen: display ospf 1 peer GigabitEthernet2/0/2         OSPF Process 1 with Router ID 7.0.0.1               Neighbor Brief Information Area: 0.0.0.0         Router ID       Address         Pri Dead-Time  State             Interface 1.1.1.1         217.218.0.1     1   10         Full/BDR          GE2/0/2[H3C-GigabitEthernet2/0/2]} {::DUT1 cmd: display ip routing-table  213.0.0.0 24, screen: display ip routing-table  213.0.0.0 24Summary count : 1Flags:  B:Black hole route  D:Download to fib  E:ECMP backup route  R:Relay        T:To vpn-instanceDestination/Mask   Proto   Pre Cost        Flags   NextHop         Interface213.0.0.0/24       O_NSSA2 150 1           D       220.124.0.1     GE2/0/0[H3C-GigabitEthernet2/0/2]}
+[2026-05-20 23:36:57] [Check] [info] Index: 2.3
+Description: DUT1的LSDB中有DUT1产生的（即发布路由器为7.0.0.1）LS ID为213.0.0.0/24的5类LSA，不存在RT3产生的（即发布路由器为3.3.3.3）LS ID为213.0.0.0/24 的5类LSA；RT3的LSDB中有DUT1产生的（即发布路由器为7.0.0.1 ）LS ID为213.0.0.0/24 的5类LSA；不存在RT3产生的（即发布路由器为3.3.3.3 ）LS ID为213.0.0.0/24 的5类LSA
+Result: skip
+[2026-05-20 23:36:57] [Check] [info] Index: 2.4
+Description: DUT1上display ospf 1 verbose显示7转5状态为Elected；RT3上display ospf 1 verbose显示7转5状态为Disabled
+Result: skip
+[2026-05-20 23:37:02] [Check] [info] Index: 2.5
+Description: DUT1的路由表中到目的网段213.0.0.0/24 的OSPF NSSA路由，出接口为GigabitEthernet2/0/0 、协议为O_NSSA2
+Result: skip
+[2026-05-20 23:37:02] [Check] [info] Index: 2.6
+Description: DUT1的LSDB中存在DUT1产生的（即发布路由器为7.0.0.1 ）LS ID为213.0.0.0/255.255.255.0的5类LSA但不存在RT3产生LS ID为213.0.0.0/255.255.255.0的5类LSA；RT3的LSDB中存在DUT1产生的LS ID为213.0.0.0/255.255.255.0的5类LSA但不存在RT3产生LS ID为213.0.0.0/255.255.255.0的5类LSA；RT3区域0.0.0.1 的LSDB中，DUT1产生的1类LSA的Options中nt bit是置1的；RT3区域0.0.0.1 的LSDB中，RT3产生的1类LSA的Options中nt bit是置1的
+Result: skip
+[2026-05-20 23:37:02] [Check] [info] Index: 2.7
+Description: DUT1上display ospf 1 verbose显示7转5状态为Enabled；RT3上display ospf 1 verbose显示7转5状态为Enabled
+Result: skip
+[2026-05-20 23:37:03] [Check] [info] Index: 2.8
+Description: DUT1的路由表中到目的网段213.0.0.0/24 的OSPF NSSA路由，出接口为GigabitEthernet2/0/0 、协议为O_NSSA2
+Result: skip
+[2026-05-20 23:37:03] [Check] [info] Index: 2.9
+Description: DUT1的LSDB中存在DUT1产生的（即发布路由器为7.0.0.1 ）LS ID为213.0.0.0/255.255.255.0的5类LSA但不存在RT3产生LS ID为213.0.0.0/255.255.255.0的5类LSA；RT3的LSDB中存在DUT1产生的LS ID为213.0.0.0/255.255.255.0的5类LSA但不存在RT3产生LS ID为213.0.0.0/255.255.255.0的5类LSA；RT3区域0.0.0.1 的LSDB中，DUT1产生的1类LSA的Options中nt bit是置1的；RT3区域0.0.0.1 的LSDB中，RT3产生的1类LSA的Options中nt bit是置1的
+Result: skip
+[2026-05-20 23:37:03] [Check] [info] Index: 2.10
+Description: DUT1上display ospf 1 verbose显示7转5状态为Enabled；RT3上display ospf 1 verbose显示7转5状态为Enabled
+Result: skip
+[2026-05-20 23:37:09] [Check] [info] Index: 2.11
+Description: DUT1的路由表中到目的网段213.0.0.0/24 的OSPF NSSA路由，出接口为GigabitEthernet2/0/0 、协议为O_NSSA2
+Result: skip
+[2026-05-20 23:37:09] [Check] [info] Index: 2.12
+Description: DUT1的LSDB中有DUT1产生的LS ID为213.0.0.0/255.255.255.0 的5类LSA但不存在RT3产生的LS ID为213.0.0.0/255.255.255.0的5类LSA；RT3的LSDB中有DUT1产生的LS ID为213.0.0.0/255.255.255.0 的5类LSA但不存在RT3产生的LS ID为213.0.0.0/255.255.255.0的5类LSA
+Result: skip
+[2026-05-20 23:37:09] [Check] [info] Index: 2.13
+Description: DUT1上display ospf 1 verbose显示7转5状态为Disabled；RT3上display ospf 1 verbose显示7转5状态为Enabled
+Result: skip
+[2026-05-20 23:37:14] [Step] [info] Index: 3
+Description: 步骤3:OSPF NSR特性对FRR特性的支持
+[2026-05-20 23:37:25] [Check] [info] Index: 3.1
+Description: DUT与RT2邻居关系Full,RT3与RT2邻居关系Full
+Result: skip
+[2026-05-20 23:37:25] [Check] [info] Index: 3.2
+Description: DUT1的IP路由表中有到RT3上loopback接口的OSPF区域内路由211.0.0.1/32 ，其下一跳地址为RT2的PORT1的地址220.124.0.1 ，下一跳出接口为DUT1的PORT1，备份下一跳地址为RT1的PORT4的地址217.218.0.1，备份下一跳出接口为DUT1的PORT3，协议为O_INTRA
+Result: skip
+[2026-05-20 23:37:36] [Check] [info] Index: 3.3
+Description: DUT1的IP路由表中有到RT3上loopback接口的OSPF区域内路由211.0.0.1/32，其下一跳地址为RT3的PORT3的地址208.36.0.1 ，下一跳出接口为DUT1的PORT4，备份下一跳地址为RT2的PORT1的地址220.124.0.1，备份下一跳出接口为DUT1的PORT1，协议为O_INTRA
+Result: skip
+[2026-05-20 23:37:37] [Check] [info] Index: 3.4
+Description: DUT1的IP路由表中有到RT3上loopback接口的OSPF区域内路由211.0.0.1/32，其下一跳地址为RT3的PORT3的地址208.36.0.1，下一跳出接口为DUT1的PORT4，备份下一跳地址为RT2的PORT1的地址220.124.0.1，备份下一跳出接口为DUT1的PORT1，协议为O_INTRA
+Result: skip
+[2026-05-20 23:37:39] [Check] [info] Index: 3.5
+Description: DUT1的IP路由表中有到RT3上loopback接口的OSPF区域内路由211.0.0.1/32，其下一跳地址为RT3的PORT3的地址208.36.0.1 ，下一跳出接口为DUT1的PORT4，备份下一跳地址为RT2的PORT1的地址220.124.0.1，备份下一跳出接口为DUT1的PORT1，协议为O_INTRA
+Result: skip
+[2026-05-20 23:37:44] [Check] [info] Index: 3.6
+Description: DUT1的IP路由表中有到RT3上loopback接口的OSPF区域内路由211.0.0.1/32 ，其下一跳地址为RT2的PORT1的地址220.124.0.1 ，下一跳出接口为DUT1的PORT1，备份下一跳地址和备份下一跳出接口均不存在，协议为O_INTRA
+Result: skip
+[2026-05-20 23:37:47] [Check] [info] Index: 3.7
+Description: DUT1的IP路由表中有到RT3上loopback接口的OSPF区域内路由211.0.0.1/32，其下一跳地址为RT2的PORT1的地址220.124.0.1 ，下一跳出接口为DUT1的PORT1，备份下一跳地址为RT1的PORT4的地址217.218.0.1，备份下一跳出接口为DUT1的PORT3，协议为O_INTRA
+Result: skip
+[2026-05-20 23:38:00] [Step] [info] Index: 4
+Description: 步骤4:使能NSR特性后，承担GR Helper功能
+[2026-05-20 23:38:13] [Check] [info] Index: 4.1
+Description: 检查RT1上217.218.0.1与RT3上205.56.183.14可以相互ping通
+Result: skip
+[2026-05-20 23:38:14] [Check] [info] Index: 4.2
+Description: 在OSPF进程1 使能NSR后、首次启用GR流程和主备倒换前，在DUT1上检查NSR已完成将OSPF链路状态信息从主进程备份到备进程，主进程上的LSDB中所有类型的LSA都能在备进程上的LSDB中查看到
+Result: skip
+[2026-05-20 23:38:48] [Check] [info] Index: 4.3
+Description: DUT1上display ospf 1 graceful-restart显示Helper capability的状态为Enable（处于Helper状态），最近一次退出Helper的原因为Completed（表示最近一次正常履行了Helper功能）
+Result: skip
+[2026-05-20 23:38:48] [Check] [info] Index: 4.4
+Description: 检查RT2设备GR期间RT3与RT1双向ping不丢包
+Result: skip
+[2026-05-20 23:38:48] [Check] [info] Index: 4.4
+Description: 检查RT2设备GR期间RT3与RT1双向ping不丢包
+Result: skip
+[2026-05-20 23:38:48] [Check] [info] Index: 4.5
+Description: DUT与RT2邻居关系Full
+Result: skip
+[2026-05-20 23:38:51] [Check] [info] Index: 4.6
+Description: DUT1上display ospf 1 graceful-restart显示Helper capability的状态为Enable（处于Helper状态），最近一次退出Helper的原因为None（DUT1设备处于Helper时进行了倒换，NSR不会备份Helper状态，导致RT1设备GR失败）
+Result: skip
+[2026-05-20 23:39:06] [Check] [info] Index: 4.7
+Description: RT1 与RT3 相互可以ping通
+Result: skip
+[2026-05-20 23:39:40] [Check] [info] Index: 4.8
+Description: DUT1上display ospf 1 graceful-restart显示Helper capability的状态为Enable（处于Helper状态），最近一次退出Helper的原因为Completed（表示最近一次正常履行了Helper功能）
+Result: skip
+[2026-05-20 23:39:40] [Check] [info] Index: 4.9
+Description: 检查RT2设备GR期间RT3与RT1双向ping不丢包
+Result: skip
+[2026-05-20 23:39:40] [Check] [info] Index: 4.9
+Description: 检查RT2设备GR期间RT3与RT1双向ping不丢包
+Result: skip
+[2026-05-20 23:39:45] [Device] [warning] RT2 ( RT2 ) : 设备无法识别的命令：[H3C]undo non-stop-routing
+[2026-05-20 23:39:45] [Device] [warning] RT2 ( RT2 ) : 设备无法识别的命令：[H3C]undo graceful-restart
+[2026-05-20 23:39:45] [Device] [warning] RT2 ( RT2 ) : CCmwDevice::setOSPFGracefulRestartState >> Command has been executed failed !
+[2026-05-20 23:39:49] [Step] [info] Index: 5
+Description: 步骤5:NSR特性对rfc1583兼容或非兼容模式的支持
+[2026-05-20 23:40:24] [Check] [info] Index: 5.1
+Description: DUT1与RT1、RT3邻居关系Full，RT3与RT1、RT2邻居关系Full
+Result: skip
+[2026-05-20 23:40:25] [Check] [info] Index: 5.2
+Description: 工作在RFC1583兼容模式下DUT1上存在到到RT2上静态路由的下一跳所在区域为区域0.0.0.0,目的网段为214.0.0.1/32 出接口为GigabitEthernet2/0/2,协议为O_ASE2的路由路由
+Result: skip
+[2026-05-20 23:40:28] [Check] [info] Index: 5.3
+Description: 工作在RFC1583兼容模式下DUT1上存在到到RT2上静态路由的下一跳所在区域为区域0.0.0.1,目的网段为214.0.0.1/32 出接口为GigabitEthernet2/0/1,协议为O_ASE2的路由路由
+Result: skip
+[2026-05-20 23:40:32] [Check] [info] Index: 5.4
+Description: 工作在RFC1583非兼容模式下，DUT1上存在到到RT2上静态路由的下一跳所在区域为区域0.0.0.1,目的网段为214.0.0.1/32 出接口为GigabitEthernet2/0/1,协议为O_ASE2的路由路由
+Result: skip
+[2026-05-20 23:40:33] [Check] [info] Index: 5.5
+Description: 主备倒换后检查DUT1上存在到到RT2上静态路由的下一跳所在区域为区域0.0.0.1,目的网段为214.0.0.1/32 出接口为GigabitEthernet2/0/1,协议为O_ASE2的路由路由
+Result: skip
+[2026-05-20 23:40:53] [Step] [info] Index: 6
+Description: 步骤6:NSR特性对最大等价路由条数限制功能的支持；NSR特性对主机路由发布功能的支持；对设置特定路由的路由计算优先级的支持
+[2026-05-20 23:41:44] [Check] [info] Index: 6.1
+Description: DUT1与RT1及子接口间OSPF邻居关系Full，DUT1与RT2、RT3间OSPF邻居关系Full
+Result: skip
+[2026-05-20 23:41:57] [Step] [info] Index: 7
+Description: 步骤7:NSR对前缀抑制功能的支持
+[2026-05-20 23:42:10] [Check] [info] Index: 7.1
+Description: DUT1上的OSPF路由表不存在DUT1与RT1、RT2的连接的接口网段路由信息，存在DUT1与RT3直连接口网段路由信息
+Result: skip
+[2026-05-20 23:42:12] [Check] [info] Index: 7.2
+Description: 主备倒换后检查DUT1上的OSPF路由表不存在DUT1与RT1、RT2的连接的接口网段路由信息，存在DUT1与RT3直连接口网段路由信息
+Result: skip
+[2026-05-20 23:42:18] [Check] [info] Index: 7.3
+Description: 检查DUT1上的OSPF路由表仅存在DUT1与RT2的连接的接口网段路由信息，不存在DUT1与RT1、RT3直连接口网段路由信息
+Result: skip
+[2026-05-20 23:42:22] [Step] [info] Index: 8
+Description: 步骤8:对前缀无关收敛的支持
+[2026-05-20 23:42:34] [Check] [info] Index: 8.1
+Description: DUT1的IP路由表中有到211.0.0.1/32 的路由 ，其下一跳地址为RT1的PORT4的地址217.218.0.1 ，下一跳出接口为DUT1的PORT3，备份下一跳地址为RT3的PORT3的地址208.36.0.1 ，备份下一跳出接口为DUT1的PORT4，协议为O_ASE1
+Result: skip
+[2026-05-20 23:42:34] [Check] [info] Index: 8.2
+Description: DUT1的IP FIB表中有到211.0.0.1/32 的表项，主用表项的下一跳地址为RT1的PORT4的地址217.218.0.1 ，下一跳出接口为DUT1的PORT3，Flag中有标识F（FRR）、U（Useable），备份表项的下一跳地址为RT3的PORT3的地址208.36.0.1 ，下一跳出接口为DUT1的PORT4，Flag中有标识F（FRR）、没有U（Useable）
+Result: skip
+[2026-05-20 23:42:37] [Check] [info] Index: 8.3
+Description: 在OSPF进程1 使能NSR后、首次主备倒换前，在DUT1上检查NSR已完成将OSPF链路状态信息从主进程备份到备进程，主进程上的LSDB中所有类型的LSA都能在备进程上的LSDB中查看到
+Result: skip
+[2026-05-20 23:42:38] [Check] [info] Index: 8.4
+Description: 主备倒换检查DUT1的IP路由表中有到211.0.0.1/32 的路由 ，其下一跳地址为RT1的PORT4的地址217.218.0.1 ，下一跳出接口为DUT1的PORT3，备份下一跳地址为RT3的PORT3的地址208.36.0.1 ，备份下一跳出接口为DUT1的PORT4，协议为O_ASE1
+Result: skip
+[2026-05-20 23:42:38] [Check] [info] Index: 8.5
+Description: 主备倒换检查DUT1的IP FIB表中有到211.0.0.1/32 的表项，主用表项的下一跳地址为RT1的PORT4的地址217.218.0.1 ，下一跳出接口为DUT1的PORT3，Flag中有标识F（FRR）、U（Useable），备份表项的下一跳地址为RT3的PORT3的地址208.36.0.1 ，下一跳出接口为DUT1的PORT4，Flag中有标识F（FRR）、没有U（Useable）
+Result: skip
+[2026-05-20 23:42:40] [Check] [info] Index: 8.6
+Description: 主备倒换检查DUT1的IP路由表中有到211.0.0.1/32 的路由 ，其下一跳地址为RT1的PORT4的地址217.218.0.1 ，下一跳出接口为DUT1的PORT3，备份下一跳地址和备份下一跳出接口不存在，协议为O_ASE1
+Result: skip
+[2026-05-20 23:42:40] [Check] [info] Index: 8.7
+Description: 主备倒换检查DUT1的IP FIB表中有到211.0.0.1/32 的表项，表项的下一跳地址为RT1的PORT4的地址217.218.0.1 ，下一跳出接口为DUT1的PORT3，Flag中没有标识F（FRR）、有标识U（Useable）
+Result: skip
+[2026-05-20 23:42:42] [Check] [info] Index: 8.8
+Description: 检查DUT1的IP路由表中有到211.0.0.1/32 的路由 ，存在等价路由，其下一跳地址为RT1的PORT4的地址217.218.0.1 和RT3的PORT3的地址208.36.0.1，协议为O_ASE1，无备份出接口和备份下一跳
+Result: skip
+[2026-05-20 23:42:42] [Check] [info] Index: 8.9
+Description: 主备倒换检查DUT1的IP FIB表中有到211.0.0.1/32 的2条表项，其中一条表项的下一跳地址为RT1的PORT4的地址217.218.0.1 ，下一跳出接口为DUT1的PORT3，Flag中没有标识F（FRR）、有标识U（Useable），另一条表项的下一跳地址为RT3的PORT3的地址208.36.0.1 ，下一跳出接口为DUT1的PORT4，Flag中没有标识F（FRR）、有标识U（Useable）
+Result: skip
+[2026-05-20 23:43:21] [GENERAL] [info] 逻辑设备 RT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:43:21] [GENERAL] [info] 逻辑设备 RT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:43:21] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:43:22] [GENERAL] [info] 逻辑设备 RT2 kernel信息无变化，通过检查。
+[2026-05-20 23:43:22] [GENERAL] [info] 逻辑设备 RT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:43:22] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:43:27] [GENERAL] [info] 逻辑设备 RT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:43:27] [GENERAL] [info] 逻辑设备 RT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:43:27] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:43:28] [GENERAL] [info] 逻辑设备 RT3 kernel信息无变化，通过检查。
+[2026-05-20 23:43:28] [GENERAL] [info] 逻辑设备 RT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:43:28] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:44:07] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:07] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:07] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:07] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:44:07] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:44:10] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:44:10] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:44:10] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:44:10] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:44:10] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:44:16] [GENERAL] [info] 逻辑设备 RT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:16] [GENERAL] [info] 逻辑设备 RT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:16] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:44:18] [GENERAL] [info] 逻辑设备 RT1 kernel信息无变化，通过检查。
+[2026-05-20 23:44:18] [GENERAL] [info] 逻辑设备 RT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:44:18] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:44:30] [GENERAL] [info] 
+[2026-05-20 23:44:30] [TestCase] [info] CHECK项执行时间: 45.37s
+[2026-05-20 23:44:30] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:44:30] [TestCase] [info] ERROR: 0
+WARNING: 9
+NOTICE: 0
+[2026-05-20 23:44:30] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:44:30] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:44:30] [Device] [info] 设备窗口日志:
+[2026-05-20 23:44:30] [Device] [info] RT2: <a href="RT2_231681_42041755_20260520233414.log" target="_blank">RT2_231681_42041755_20260520233414</a><div>&nbsp;</div>
+RT3: <a href="RT1_231681_42041755_20260520233447.log" target="_blank">RT1_231681_42041755_20260520233447</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42041755_2_20260520233255.log" target="_blank">DUT1_231681_42041755_2_20260520233255</a><div>&nbsp;</div><a href="DUT1_231681_42041755_20260520233255.log" target="_blank">DUT1_231681_42041755_20260520233255</a><div>&nbsp;</div>
+RT1: <a href="RT3_231681_42041755_20260520233340.log" target="_blank">RT3_231681_42041755_20260520233340</a><div>&nbsp;</div>
+[2026-05-20 23:44:30] [TestInstrument] [info] TestMaster: <a href="TestMaster_OSPF-NSR_20.1.5.28.2.4_4_20260520233242.xml" target="_blank">TestMaster_OSPF-NSR_20.1.5.28.2.4_4_20260520233242</a><div>&nbsp;</div>
+[2026-05-20 23:44:30] [GENERAL] [info] TestCase End

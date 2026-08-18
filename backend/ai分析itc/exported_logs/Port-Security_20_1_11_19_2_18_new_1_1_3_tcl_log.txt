@@ -1,0 +1,407 @@
+[2026-05-21 00:08:23] [GENERAL] [info] TestCase Begin
+[2026-05-21 00:08:23] [TestCase] [info] Index: 20.1.11.16.2.1_1
+Title: 端口安全
+Level: 3
+Weight: 5
+Module: Port-Security
+Type: FUN
+Design: 用例2.18 接口限制指定vlan的最大用户数/2.19 基于vsi的授权acl/2.21 严格入侵检测功能/2.22 端口安全逃生到Critical VSI功能
+Author: weiwei kf9811 2023/6/16 V9补齐V7
+Limitation: SimwareV9Device
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/2600f493/Port-Security_20.1.11.19_3.topo/231681/30.1.11.19_Port-Security/Port-Security_20.1.11.19.2.18_new_1_1_3.tcl
+[2026-05-21 00:08:23] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 00:08:23] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 00:08:23] [GENERAL] [info] Cannot find diagnosis file for current module "Port-Security",
+which is "/port-security.dwf"!
+[2026-05-21 00:08:23] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 00:08:23] [GENERAL] [info] 逻辑设备列表
+DUT3 Radius HOST DUT1 DUT2
+[2026-05-21 00:08:23] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device Radius SpecialServer HOST LocalHost DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 00:08:23] [GENERAL] [info] 逻辑连接设备列表
+DUT3 Radius HOST DUT1 DUT2
+[2026-05-21 00:08:23] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 PORT1 Radius PORT1 HOST PORT0 DUT1 {PORT3 PORT4 PORT1 PORT2} DUT2 PORT1
+[2026-05-21 00:08:23] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {}} Radius {PORT1 {}} HOST {PORT0 {}} DUT1 {PORT1 {} PORT2 {} PORT3 {} PORT4 {}} DUT2 {PORT1 {}}
+[2026-05-21 00:08:23] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT1 PORT2 Radius PORT1} 2 {DUT1 PORT3 DUT3 PORT1} 3 {DUT1 PORT4 HOST PORT0}
+[2026-05-21 00:08:23] [GENERAL] [info] 逻辑连接名称列表
+0 Link1 1 Link2 2 link3 3 link4
+[2026-05-21 00:08:23] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {} 3 {}
+[2026-05-21 00:08:23] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 00:08:23] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 00:08:23] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 00:08:23] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L2)} {DUT1 PORT2 Ethernet(L3)} {DUT1 PORT3 Ethernet(L2)} {DUT1 PORT4 Ethernet(L2)} {DUT2 PORT1 Ethernet(L3)} {DUT3 PORT1 Ethernet(L3)}"
+[2026-05-21 00:08:23] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 00:08:23] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 00:08:23] [GENERAL] [info] topo_find calling......
+[2026-05-21 00:08:23] [GENERAL] [info] topo_find called!
+[2026-05-21 00:08:23] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 00:08:26] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 00:08:26] [Topology] [info] Name: Port-Security_20.1.11.19_3.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+HOST LocalHost
+Radius  SpecialServer
+Link1, DUT1 PORT1, DUT2 PORT1
+Link2, DUT1 PORT2, Radius PORT1
+link3, DUT1 PORT3, DUT3 PORT1
+link4, DUT1 PORT4, HOST PORT0
+Picture: ./topos/Port-Security_20.1.11.19_3_20260521000823.png
+Map: DUT3 <===> DUT2 [10.144.41.31:20176]
+  PORT1 <----> GigabitEthernet2/0/0
+Radius <===> SpecialServer_1
+  PORT1 <----> 0000
+HOST <===> LocalHost_42_229_2
+  PORT0 <----> 0002
+DUT1 <===> DUT1 [10.144.41.31:20160,10.144.41.31:20161]
+  PORT1 <----> GigabitEthernet2/0/2
+  PORT2 <----> GigabitEthernet2/0/1
+  PORT3 <----> GigabitEthernet2/0/0
+  PORT4 <----> GigabitEthernet2/0/3
+DUT2 <===> DUT3 [10.144.41.31:20144]
+  PORT1 <----> GigabitEthernet2/0/0
+
+Alias: 
+[2026-05-21 00:08:26] [GENERAL] [info] Initializing Local host "HOST" ......
+[2026-05-21 00:08:26] [GENERAL] [info] IP address of logic interface "PORT0" of device "HOST" has configured as "142.51.220.4/16 2003:35E9::4/64"
+[2026-05-21 00:08:26] [GENERAL] [info] 初始化localhost设备类对象HOST(打开并设置活跃通道)
+[2026-05-21 00:08:26] [GENERAL] [info] Local host "HOST" has been initialized!
+[2026-05-21 00:08:26] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 00:08:30] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041745_2 成功！
+[2026-05-21 00:08:34] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041745 成功！
+[2026-05-21 00:08:36] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 00:08:36] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "205.13.206.13/16 3A9F:864B:EFBB:79A1:EBD8:DE68:8516:4041/64"
+[2026-05-21 00:08:36] [GENERAL] [info] IP address of logic interface "PORT4" of device "DUT1" has configured as "142.51.220.1/16 2003:35E9::1/64"
+[2026-05-21 00:08:36] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "211.186.141.41/16 383E:E814:2F35:5B29:A39D:9550:7124:1D2C/64"
+[2026-05-21 00:08:36] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "9.1.1.1/16 2003:8C58::1/64"
+[2026-05-21 00:09:00] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-21 00:09:02] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-21 00:09:03] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-21 00:09:03] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 00:09:03] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 00:09:06] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231681_42041745 成功！
+[2026-05-21 00:09:08] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 00:09:08] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "211.186.0.1/16 383E:E814:2F35:5B29::1/64"
+[2026-05-21 00:09:29] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 00:09:29] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 00:09:33] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231681_42041745 成功！
+[2026-05-21 00:09:34] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 00:09:34] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "205.13.0.1/16 3A9F:864B:EFBB:79A1::1/64"
+[2026-05-21 00:09:56] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 00:09:56] [GENERAL] [info] Initializing Remote host "Radius" ......
+[2026-05-21 00:09:56] [GENERAL] [info] IP address of logic interface "PORT1" of device "Radius" has configured as "9.1.1.117/16 2003:8C58::2/64"
+[2026-05-21 00:09:56] [GENERAL] [info] PC Server "Radius" has been initialized!
+[2026-05-21 00:09:56] [Device] [info] 设备版本信息:
+[2026-05-21 00:09:56] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 00:09:56] [Step] [info] Index: 1
+Description: 用例2.18 接口限制指定vlan的最大用户数
+[2026-05-21 00:10:13] [GENERAL] [info] 00:10:13 : WAIT等待 3s...
+[2026-05-21 00:10:16] [GENERAL] [info] 00:10:16 : WAIT等待 6s...
+[2026-05-21 00:10:28] [GENERAL] [info] 00:10:28 : WAIT等待 6s...
+[2026-05-21 00:10:36] [GENERAL] [info] 00:10:36 : WAIT等待 3s...
+[2026-05-21 00:10:41] [GENERAL] [info] Custom check arguments expr [string first $Total $command]!= -1 && [string first $OnlineUser $command]== -1 && [string first $slient $command1]== -1 failed!
+[2026-05-21 00:10:41] [Check] [info] Index: 1.1
+Description: 接口下配置指定vlan的最大用户数后，当该接口下初始vlan为指定vlan的端口安全用户（mac认证、1x认证、web认证）总数达到最大后，将停止对该初始vlan的新用户进行认证，也不会加入静默
+Result: failed
+[2026-05-21 00:10:41] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "检查$command中是否包含此索引，未包含请打开操作日志"
+[2026-05-21 00:10:41] [GENERAL] [info] 测试调试信息：  检查<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display mac-authentication connection
+
+Total connections: 0
+
+[H3C]return
+
+<H3C>中是否包含此索引，未包含请打开操作日志
+[2026-05-21 00:10:41] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+Total: Total connections: 1
+command: <H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display mac-authentication connection
+
+Total connections: 0
+
+[H3C]return
+
+<H3C>
+OnlineUser: User MAC address: 0001-0001-0001
+slient: 0001-0001-0001   5
+command1: <H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display mac-authentication
+
+ Global MAC authentication parameters:
+
+   MAC authentication                  : Enabled
+
+   Authentication method               : PAP
+
+   M-LAG member configuration conflict : Unknown
+
+   Username format                     : Fixed account
+
+           Username                    : mcuser2
+
+           Password                    : ******
+
+   MAC range accounts                  : 0
+
+          MAC address          Mask                 Username          
+
+   Offline detect period                      : 300 s
+
+   Quiet period                               : 60 s
+
+   Server timeout                             : 100 s
+
+   Reauth period                              : 3600 s
+
+   User aging period for critical VLAN        : 1000 s
+
+   User aging period for critical VSI         : 1000 s
+
+   User aging period for guest VLAN           : 1000 s
+
+   User aging period for guest VSI            : 1000 s
+
+   User aging period for critical microsegment: 1000 s
+
+   Temporary user aging period                : 60 s
+
+   Authentication domain                      : bbb
+
+   HTTP proxy port list                       : Not configured
+
+   HTTPS proxy port list                      : Not configured
+
+   Max number of silent MACs                  : 1024 (per slot)
+
+ Online MAC-auth wired users                  : 0
+
+ Online MAC-auth wireless users        : 0
+
+
+
+ Silent MAC users:
+
+          MAC address       VLAN ID  From port               Port index 
+
+
+
+ GigabitEthernet2/0/2 is link-up
+
+   MAC authentication                         : Enabled
+
+   Access profile name                        : Not configured
+
+   Carry User-IP                              : Disabled
+
+   Authentication domain                      : Not configured
+
+   Auth-delay timer                           : Disabled
+
+   Periodic reauth                            : Disabled
+
+   Re-auth server-unreachable                 : Logoff
+
+   Guest VLAN                                 : Not configured
+
+   Guest VLAN reauthentication                : Enabled
+
+     Guest VLAN auth-period                   : 30 s
+
+   Critical VLAN                              : Not configured
+
+   Critical voice VLAN                        : Disabled
+
+   Host mode                                  : Single VLAN
+
+   Offline detection                          : Enabled
+
+   Packet detection                           : Disabled
+
+   Authentication order                       : Default
+
+   Unauthenticated-user aging                 : Enabled
+
+   Server-recovery online-user-sync           : Disabled
+
+
+
+   Guest VSI                                  : Not configured
+
+   Guest VSI reauthentication                 : Enabled
+
+     Guest VSI auth-period                    : 30 s
+
+   Critical VSI                               : Not configured
+
+   Critical microsegment ID                   : Not configured
+
+   Critical profile                           : Not configured
+
+   URL user logoff                            : No
+
+   Auto-tag feature                           : Disabled
+
+   VLAN tag configuration ignoring            : Disabled
+
+   Max online users                           : 4294967295
+
+   Max online preauth-domain users            : 4294967295
+
+   Max online Auth-Fail-domain users          : 4294967295
+
+   Auth-server-unavailable escape             : Disabled
+
+   Authentication attempts                    : successful 0, failed 2
+
+   Current online users                       : 0
+
+          MAC address       Auth state
+
+[H3C]return
+
+<H3C>
+[2026-05-21 00:10:41] [Step] [info] Index: 2
+Description: 用例2.19 基于vsi的授权acl
+[2026-05-21 00:10:58] [GENERAL] [info] 00:10:58 : WAIT等待 6s...
+[2026-05-21 00:11:10] [GENERAL] [info] 00:11:10 : WAIT等待 6s...
+[2026-05-21 00:11:11] [GENERAL] [info] 00:11:11 : WAIT等待 3s...
+[2026-05-21 00:11:27] [Check] [info] Index: 2.1
+Description: mac认证在vsi模式下，授权vsi的同时，radius属性H3C-AV-Pair=acl:match-by-vsiindex=0，则以vsi+acl为索引进行acl资源下发：授权的vsi和acl相同，授权只下发一次驱动资源，不同用户上线，授权vsi或者acl不同时，会分别下发acl资源
+    #simware需要驱动配合，目前acl仅支持下发授权
+Result: skip
+[2026-05-21 00:11:27] [Check] [info] Index: 2.1
+Description: mac认证在vsi模式下，授权vsi的同时，radius属性H3C-AV-Pair=acl:match-by-vsiindex=0，则以vsi+acl为索引进行acl资源下发：授权的vsi和acl相同，授权只下发一次驱动资源，不同用户上线，授权vsi或者acl不同时，会分别下发acl资源
+    #simware需要驱动配合，目前acl仅支持下发授权
+Result: skip
+[2026-05-21 00:11:36] [GENERAL] [info] 00:11:36 : WAIT等待 6s...
+[2026-05-21 00:11:36] [GENERAL] [info] 00:11:36 : WAIT等待 3s...
+[2026-05-21 00:11:52] [Check] [info] Index: 2.2
+Description: mac认证在vsi模式下，授权vsi的同时，radius属性H3C-AV-Pair=acl:match-by-vsiindex=0，则以vsi+acl为索引进行acl资源下发：授权的vsi和acl相同，授权只下发一次驱动资源，不同用户上线，授权vsi或者acl不同时，会分别下发acl资源
+    #simware需要驱动配合，目前查看acl仅支持下发授权信息
+Result: skip
+[2026-05-21 00:11:52] [Check] [info] Index: 2.2
+Description: mac认证在vsi模式下，授权vsi的同时，radius属性H3C-AV-Pair=acl:match-by-vsiindex=0，则以vsi+acl为索引进行acl资源下发：授权的vsi和acl相同，授权只下发一次驱动资源，不同用户上线，授权vsi或者acl不同时，会分别下发acl资源
+    #simware需要驱动配合，目前查看acl仅支持下发授权信息
+Result: skip
+[2026-05-21 00:11:52] [Step] [info] Index: 3
+Description: 用例2.21 严格入侵检测功能
+[2026-05-21 00:12:04] [GENERAL] [info] 00:12:04 : WAIT等待 6s...
+[2026-05-21 00:12:04] [Check] [info] Index: 3.1
+Description: 接口下配置指定vlan的最大用户数后，当该接口下初始vlan为指定vlan的端口安全用户（mac认证、1x认证、web认证）总数达到最大后，将停止对该初始vlan的新用户进行认证，也不会进入静默
+Result: skip
+[2026-05-21 00:12:04] [Check] [info] Index: 3.1
+Description: 接口下配置指定vlan的最大用户数后，当该接口下初始vlan为指定vlan的端口安全用户（mac认证、1x认证、web认证）总数达到最大后，将停止对该初始vlan的新用户进行认证，也不会进入静默
+Result: skip
+[2026-05-21 00:12:04] [Step] [info] Index: 4
+Description: 用例2.22 端口安全逃生到Critical VSI功能
+[2026-05-21 00:12:13] [GENERAL] [info] 00:12:13 : WAIT等待 6s...
+[2026-05-21 00:12:13] [GENERAL] [info] 00:12:13 : WAIT等待 15s...
+[2026-05-21 00:12:15] [GENERAL] [info] 00:12:15 : WAIT等待 3s...
+[2026-05-21 00:12:19] [Check] [info] Index: 4.1
+Description: Mac认证/1x认证在Vlan模式下授权Acl，不同Mac用户上线，授权的Acl单独下发驱动资源
+Result: skip
+[2026-05-21 00:12:19] [Check] [info] Index: 4.1
+Description: Mac认证/1x认证在Vlan模式下授权Acl，不同Mac用户上线，授权的Acl单独下发驱动资源
+Result: skip
+[2026-05-21 00:12:27] [GENERAL] [info] 00:12:27 : WAIT等待 6s...
+[2026-05-21 00:12:27] [GENERAL] [info] 00:12:27 : WAIT等待 15s...
+[2026-05-21 00:12:29] [GENERAL] [info] 00:12:29 : WAIT等待 3s...
+[2026-05-21 00:12:34] [Check] [info] Index: 4.2
+Description: Mac认证/1x认证在Vlan模式下授权Acl，不同Mac用户上线，授权的Acl单独下发驱动资源
+Result: skip
+[2026-05-21 00:12:34] [Check] [info] Index: 4.2
+Description: Mac认证/1x认证在Vlan模式下授权Acl，不同Mac用户上线，授权的Acl单独下发驱动资源
+Result: skip
+[2026-05-21 00:12:51] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:12:51] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:12:51] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:12:53] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 00:12:53] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:12:53] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:12:58] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:12:58] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:12:58] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:12:58] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:12:59] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-21 00:13:01] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-21 00:13:02] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-21 00:13:02] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 00:13:02] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-21 00:13:02] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:13:06] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:13:06] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:13:06] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:13:07] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 00:13:07] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:13:07] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:13:09] [GENERAL] [warning] 逻辑设备DUT3没有清除配置!
+[2026-05-21 00:13:09] [GENERAL] [info] Logic device "DUT3":Added Configuration is "{interface GigabitEthernet2/0/0?ip address 10.1.1.3 255.255.0.0}".
+[2026-05-21 00:13:09] [GENERAL] [info] Logic device "DUT3":Deleted Configuration is "".
+[2026-05-21 00:13:12] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 00:13:12] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{interface GigabitEthernet2/0/0?shutdown} {interface GigabitEthernet2/0/0?port-security port-mode mac-authentication}".
+[2026-05-21 00:13:12] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-21 00:13:15] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-21 00:13:15] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{interface GigabitEthernet2/0/0?ip address 10.1.1.2 255.255.0.0}".
+[2026-05-21 00:13:15] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "".
+[2026-05-21 00:13:16] [GENERAL] [info] 
+[2026-05-21 00:13:16] [TestCase] [info] CHECK项执行时间: 0.042s
+[2026-05-21 00:13:16] [TestCase] [info] 测试结论: NG
+[2026-05-21 00:13:16] [TestCase] [info] ERROR: 0
+WARNING: 9
+NOTICE: 0
+[2026-05-21 00:13:16] [TestCase] [info] 配置清除: No
+[2026-05-21 00:13:16] [TestCase] [info] 资源检查: Yes
+[2026-05-21 00:13:16] [Device] [info] 设备窗口日志:
+[2026-05-21 00:13:16] [Device] [info] DUT3: <a href="DUT2_231681_42041745_20260521000934.log" target="_blank">DUT2_231681_42041745_20260521000934</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42041745_2_20260521000836.log" target="_blank">DUT1_231681_42041745_2_20260521000836</a><div>&nbsp;</div><a href="DUT1_231681_42041745_20260521000836.log" target="_blank">DUT1_231681_42041745_20260521000836</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231681_42041745_20260521000908.log" target="_blank">DUT3_231681_42041745_20260521000908</a><div>&nbsp;</div>
+[2026-05-21 00:13:16] [TestInstrument] [info] TestMaster: <a href="TestMaster_Port-Security_20.1.11.19.2.18_new_1_1_3_20260521000823.xml" target="_blank">TestMaster_Port-Security_20.1.11.19.2.18_new_1_1_3_20260521000823</a><div>&nbsp;</div>
+[2026-05-21 00:13:16] [GENERAL] [info] TestCase End

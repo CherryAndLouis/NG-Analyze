@@ -1,0 +1,74 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_001",
+  "conversion_timestamp": "2026-05-26T22:02:47",
+  "total_rounds": 3,
+  "final_quality_score": 1.0,
+  "final_yaml": "test_case.yaml",
+  "rounds": [
+    {
+      "round": 1,
+      "file": "rounds/yaml_round_1.yaml",
+      "quality_score": 1.0,
+      "reflection": "rounds/reflection_1.md",
+      "improvements_needed": []
+    },
+    {
+      "round": 2,
+      "file": "rounds/yaml_round_2.yaml",
+      "quality_score": 1.0,
+      "reflection": "rounds/reflection_2.md",
+      "improvements_needed": [],
+      "changes_from_previous": [
+        "优化Schema参数（移除不必要的IPv6地址参数，新增ping_count）",
+        "Description字段使用多行格式增强可读性",
+        "neighbor_status增加Area标识",
+        "Ping命令参数化"
+      ]
+    },
+    {
+      "round": 3,
+      "file": "rounds/yaml_round_3.yaml",
+      "quality_score": 1.0,
+      "reflection": "rounds/reflection_3.md",
+      "selected_as_final": true,
+      "changes_from_previous": [
+        "新增route_converge_wait参数使路由收敛等待可配置",
+        "验证步骤添加验证层次注释（第1层、第3层、第4层、第5层）",
+        "Description进一步增强，包含验证原理说明",
+        "topology描述使用多行格式列出设备角色"
+      ]
+    }
+  ],
+  "device_mapping": {
+    "DUT1": "DUT1 (ABR, 连接Area 1和Area 0)",
+    "DUT2": "DUT2 (Area 1 Internal Router)",
+    "DUT3": "DUT3 (Area 0 Internal Router)"
+  },
+  "protocol": "OSPFv3",
+  "commands_retrieved": [
+    "display ospfv3 abr-summary",
+    "display ospfv3 routing",
+    "display ospfv3 peer",
+    "display ospfv3 interface",
+    "display ipv6 routing-table"
+  ],
+  "expected_textfsm_processed": {
+    "step_1": {
+      "display_checks_count": 3,
+      "format": "key_value",
+      "processed": true
+    },
+    "step_2": {
+      "display_checks_count": 3,
+      "format": "key_value",
+      "processed": true,
+      "additional_verifications": [
+        "not_expect_match FC00:21::/64",
+        "not_expect_match FC00:22::/64",
+        "ping ipv6 connectivity"
+      ]
+    }
+  },
+  "neighbor_status_format": "structured",
+  "neighbor_status_items": 2
+}

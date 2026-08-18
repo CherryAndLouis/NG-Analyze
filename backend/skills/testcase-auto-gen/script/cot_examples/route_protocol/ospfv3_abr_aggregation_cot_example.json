@@ -1,0 +1,354 @@
+{
+  "cot_example": {
+    "module_name": "OSPFv3 ABR路由聚合",
+    "cot_version": "1.0",
+    "description": "展示如何使用思维链方法生成OSPFv3 ABR路由聚合测试用例",
+
+    "phase_1_scene_analysis": {
+      "phase_name": "🎯 第1阶段：场景分析",
+      "questions_and_answers": [
+        {
+          "question": "1. 功能定义：这个功能是什么？",
+          "answer": "OSPFv3 ABR路由聚合功能：ABR（区域边界路由器）将一个区域的详细IPv6路由聚合为汇总路由，发布到其他区域。聚合路由在ABR上指向Null0接口，防止路由环路。"
+        },
+        {
+          "question": "2. 测试价值：为什么要测试这个功能？",
+          "answer": "测试价值包括：\n- 验证路由聚合能减少路由表项数量（优化网络性能）\n- 验证聚合路由的正确发布（ABR发布到其他区域）\n- 验证流量转发正确性（聚合路由Null0终止，但详细路由流量能正常转发）\n- 验证路由回退机制（详细路由失效时，聚合路由仍然可用）"
+        },
+        {
+          "question": "3. 验证逻辑设计：谁发布路由？谁学习路由？如何证明功能正确？",
+          "answer": "验证逻辑设计：\n- DUT2（Area 1内部路由器）：发布详细路由 2001:DB8:1::/64 和 2001:DB8:2::/64\n- DUT1（ABR）：配置路由聚合，将Area 1的路由聚合为 2001:DB8::/32，发布到Area 0\n- DUT3（Area 0内部路由器）：学习聚合路由 2001:DB8::/32，下一跳指向DUT1\n- **验证关键**：流量从DUT3侧发送到详细路由网段（如2001:DB8:1::/64），验证DUT1能正确转发流量到DUT2"
+        },
+        {
+          "question": "4. 测试难点：验证过程中有什么难点？",
+          "answer": "测试难点：\n- 聚合路由在ABR上指向Null0接口，如果直接发送流量到聚合网段，会被丢弃\n- 需要区分聚合路由验证和流量转发验证：\n  * 聚合路由验证：验证DUT3学到聚合路由（display ospfv3 routing）\n  * 流量转发验证：发送流量到详细路由网段（2001:DB8:1::/64），验证端到端转发\n- 必须使用3设备拓扑：DUT2（发布者）+ DUT1（ABR）+ DUT3（学习者）\n- 流量验证必须从DUT3侧（学习者侧）发送，不能从DUT2侧（发布者侧）发送"
+        }
+      ]
+    },
+
+    "phase_2_topology_design": {
+      "phase_name": "🌐 第2阶段：拓扑设计",
+      "decision_tree": {
+        "decision_1_device_count": {
+          "question": "决策1：设备数量（2设备 vs 3设备）",
+          "analysis": {
+            "scenario": "OSPFv3 ABR路由聚合",
+            "requires_3_devices": true,
+            "reason": "ABR路由聚合需要3个设备：\n- DUT2：路由发布者（Area 1内部路由器），发布详细路由\n- DUT1：ABR，配置路由聚合，将详细路由聚合为汇总路由\n- DUT3：路由学习者（Area 0内部路由器），学习聚合路由",
+            "conclusion": "必须使用3设备拓扑：DUT1 --- DUT2 --- DUT3"
+          }
+        },
+        "decision_2_device_roles": {
+          "question": "决策2：设备角色分配",
+          "roles": {
+            "DUT1": {
+              "role": "ABR（区域边界路由器）",
+              "area": "Area 0和Area 1的边界",
+              "responsibility": "配置路由聚合，将Area 1的详细路由聚合为汇总路由发布到Area 0",
+              "configuration": "ospfv3 1 area 0.0.0.1 aggregate 2001:DB8::/32"
+            },
+            "DUT2": {
+              "role": "路由发布者（Area 1内部路由器）",
+              "area": "Area 1",
+              "responsibility": "发布详细IPv6路由到Area 1",
+              "configuration": "发布路由 2001:DB8:1::/64 和 2001:DB8:2::/64"
+            },
+            "DUT3": {
+              "role": "路由学习者（Area 0内部路由器）",
+              "area": "Area 0",
+              "responsibility": "学习ABR发布的聚合路由，用于流量验证",
+              "verification_point": "从DUT3侧发送流量到详细路由网段，验证端到端转发"
+            }
+          }
+        },
+        "decision_3_tester_connection": {
+          "question": "决策3：测试仪连接（黄金法则）",
+          "golden_rule": {
+            "principle": "⭐⭐⭐ 流量验证必须在'学习者侧' ⭐⭐⭐",
+            "correct_design": {
+              "description": "正确设计：测试仪连接DUT3（学习者侧）",
+              "connection": "TestMaster1.PORT1 --- DUT3.G1/0/1",
+              "reason": "DUT3学习聚合路由，从DUT3侧发送流量可以验证：\n1. DUT3学到聚合路由\n2. 流量通过DUT1（ABR）转发到DUT2\n3. DUT2有详细路由，流量能到达目的地",
+              "traffic_flow": "TestMaster1.PORT1 → DUT3 → DUT1(ABR) → DUT2 → TestMaster1.PORT2"
+            },
+            "wrong_design": {
+              "description": "❌ 错误设计：测试仪连接DUT2（发布者侧）",
+              "connection": "TestMaster1.PORT1 --- DUT2.G1/0/1",
+              "problem": "如果从DUT2侧发送流量到聚合网段：\n1. DUT2有详细路由，流量会直接发送\n2. 无法验证聚合路由的学习和转发\n3. 无法验证ABR的聚合功能",
+              "conclusion": "流量验证必须在DUT3侧（学习者侧），不能在DUT2侧（发布者侧）"
+            }
+          }
+        }
+      }
+    },
+
+    "phase_3_traffic_verification_design": {
+      "phase_name": "📦 第3阶段：流量验证设计",
+      "verification_path": {
+        "path_description": "流量路径设计",
+        "step_by_step": [
+          {
+            "step": 1,
+            "description": "起点：测试仪Port1",
+            "device": "TestMaster1.PORT1",
+            "connection": "连接到DUT3.G1/0/1",
+            "ip_address": "2001:DB8:30::2/64"
+          },
+          {
+            "step": 2,
+            "description": "第1跳：DUT3（学习者）",
+            "device": "DUT3",
+            "interface": "G1/0/1",
+            "ip_address": "2001:DB8:30::1/64",
+            "function": "查找聚合路由 2001:DB8::/32，下一跳指向DUT1"
+          },
+          {
+            "step": 3,
+            "description": "第2跳：DUT1（ABR）",
+            "device": "DUT1",
+            "function": "收到流量后查找路由表，发现2001:DB8:1::/64是详细路由（在聚合范围内），下一跳指向DUT2",
+            "note": "聚合路由2001:DB8::/32指向Null0，但详细路由2001:DB8:1::/64的下一跳是DUT2"
+          },
+          {
+            "step": 4,
+            "description": "第3跳：DUT2（发布者）",
+            "device": "DUT2",
+            "function": "收到流量，发现2001:DB8:1::/64是直连路由，将流量转发到测试仪Port2",
+            "interface": "G1/0/2",
+            "ip_address": "2001:DB8:1::1/64"
+          },
+          {
+            "step": 5,
+            "description": "终点：测试仪Port2",
+            "device": "TestMaster1.PORT2",
+            "connection": "连接到DUT2.G1/0/2",
+            "ip_address": "2001:DB8:1::2/64",
+            "function": "接收流量，验证丢包率<1%"
+          }
+        ],
+        "visual_representation": "TestMaster1.PORT1 → DUT3 → DUT1(ABR) → DUT2 → TestMaster1.PORT2"
+      },
+      "traffic_destination": {
+        "question": "流量目的地址选择",
+        "correct_choice": {
+          "description": "✅ 正确：详细路由网段内的IP",
+          "examples": [
+            "2001:DB8:1::100（属于详细路由 2001:DB8:1::/64）",
+            "2001:DB8:2::100（属于详细路由 2001:DB8:2::/64）"
+          ],
+          "reason": "详细路由的下一跳指向DUT2，流量能正常转发到目的地"
+        },
+        "wrong_choice": {
+          "description": "❌ 错误：聚合路由网段内的IP（但不在详细路由范围内）",
+          "examples": [
+            "2001:DB8:100::1（属于聚合路由 2001:DB8::/32，但不在任何详细路由范围内）"
+          ],
+          "reason": "聚合路由在ABR上指向Null0，流量会被丢弃",
+          "consequence": "流量验证失败，误判为功能异常"
+        }
+      },
+      "verification_criteria": {
+        "description": "验证成功标准（4层验证）",
+        "layer_1": {
+          "layer_name": "第1层：直连路由验证",
+          "purpose": "验证基础连通性",
+          "verification_commands": [
+            "display ipv6 routing-table protocol direct"
+          ],
+          "expected_output": "显示直连路由 2001:DB8:10::/64（DUT1-DUT2链路）和 2001:DB8:20::/64（DUT1-DUT3链路）"
+        },
+        "layer_2": {
+          "layer_name": "第2层：路由协议学习验证",
+          "purpose": "验证路由协议学习",
+          "verification_commands": [
+            "display ospfv3 routing",
+            "display ipv6 routing-table protocol ospfv3"
+          ],
+          "expected_output": [
+            "DUT1显示：学到详细路由 2001:DB8:1::/64 和 2001:DB8:2::/64（来自DUT2）",
+            "DUT3显示：学到聚合路由 2001:DB8::/32（来自DUT1），下一跳为DUT1"
+          ]
+        },
+        "layer_3": {
+          "layer_name": "第3层：ARP/FIB验证",
+          "purpose": "验证硬件转发",
+          "verification_commands": [
+            "display ipv6 fib",
+            "display ipv6 neighbors"
+          ],
+          "expected_output": [
+            "DUT3的IPv6 FIB表包含 2001:DB8::/32，下一跳为DUT1的IPv6地址",
+            "DUT3的邻居表包含DUT1的IPv6邻居项"
+          ]
+        },
+        "layer_4": {
+          "layer_name": "第4层：流量验证",
+          "purpose": "验证端到端转发",
+          "verification_method": "使用测试仪发送ICMPv6流量",
+          "traffic_config": {
+            "source": "TestMaster1.PORT1",
+            "destination": "2001:DB8:1::100（详细路由网段）",
+            "packet_count": 1000,
+            "packet_type": "ICMPv6 Echo Request"
+          },
+          "expected_result": "TestMaster1.PORT2收到≥1000个响应包，丢包率<1%"
+        }
+      }
+    },
+
+    "phase_4_test_case_generation": {
+      "phase_name": "📝 第4阶段：生成测试用例",
+      "generated_test_case": {
+        "module_name": "OSPFv3 ABR路由聚合",
+        "test_background": {
+          "topology": {
+            "type": "3设备线性组网（Area 1 --- ABR --- Area 0）",
+            "topo_file": "default.topox",
+            "devices": [
+              "DUT1 (ABR，连接Area 0和Area 1)",
+              "DUT2 (Area 1内部路由器，发布详细路由)",
+              "DUT3 (Area 0内部路由器，学习聚合路由)",
+              "TestMaster1 (流量验证)"
+            ],
+            "areas": {
+              "DUT1": "ABR，属于Area 0和Area 1",
+              "DUT2": "Area 1",
+              "DUT3": "Area 0"
+            }
+          },
+          "interface_connectivity": [
+            {
+              "device": "DUT1",
+              "interface": "GigabitEthernet1/0/1",
+              "ipv6_address": "2001:DB8:10::1/64",
+              "peer_device": "DUT2",
+              "peer_interface": "GigabitEthernet1/0/2",
+              "peer_ipv6_address": "2001:DB8:10::2/64",
+              "area": "Area 1"
+            },
+            {
+              "device": "DUT1",
+              "interface": "GigabitEthernet1/0/2",
+              "ipv6_address": "2001:DB8:20::1/64",
+              "peer_device": "DUT3",
+              "peer_interface": "GigabitEthernet1/0/1",
+              "peer_ipv6_address": "2001:DB8:20::2/64",
+              "area": "Area 0"
+            },
+            {
+              "device": "DUT2",
+              "interface": "GigabitEthernet1/0/1",
+              "ipv6_address": "2001:DB8:1::1/64",
+              "peer_device": "TestMaster1",
+              "peer_interface": "PORT2",
+              "peer_ipv6_address": "2001:DB8:1::2/64",
+              "purpose": "连接测试仪，用于流量验证"
+            },
+            {
+              "device": "DUT3",
+              "interface": "GigabitEthernet1/0/2",
+              "ipv6_address": "2001:DB8:30::1/64",
+              "peer_device": "TestMaster1",
+              "peer_interface": "PORT1",
+              "peer_ipv6_address": "2001:DB8:30::2/64",
+              "purpose": "连接测试仪，用于流量发送（学习者侧）"
+            }
+          ],
+          "tester_config": {
+            "tester_type": "Spirent TestCenter",
+            "tester_ports": [
+              {
+                "port_id": "PORT1",
+                "port_type": "L23流量接口",
+                "ipv6_address": "2001:DB8:30::2/64",
+                "role": "流量发送端口（学习者侧）",
+                "connection": {
+                  "target_device": "DUT3",
+                  "target_interface": "GigabitEthernet1/0/2"
+                }
+              },
+              {
+                "port_id": "PORT2",
+                "port_type": "L23流量接口",
+                "ipv6_address": "2001:DB8:1::2/64",
+                "role": "流量接收端口",
+                "connection": {
+                  "target_device": "DUT2",
+                  "target_interface": "GigabitEthernet1/0/1"
+                }
+              }
+            ],
+            "traffic_flow": "PORT1发包 → DUT3 → DUT1(ABR) → DUT2 → PORT2收包",
+            "verification_side": "DUT3侧（学习者侧）⭐"
+          },
+          "base_config": {
+            "protocol_process": {
+              "DUT1": "OSPFv3进程1，Router-ID 1.1.1.1，ABR（Area 0和Area 1），配置路由聚合：ospfv3 1 area 0.0.0.1 aggregate 2001:DB8::/32",
+              "DUT2": "OSPFv3进程1，Router-ID 2.2.2.2，Area 1，发布详细路由：2001:DB8:1::/64 和 2001:DB8:2::/64",
+              "DUT3": "OSPFv3进程1，Router-ID 3.3.3.3，Area 0"
+            },
+            "neighbor_status": {
+              "DUT1-DUT2": "OSPFv3邻居建立，状态Full",
+              "DUT1-DUT3": "OSPFv3邻居建立，状态Full"
+            },
+            "route_advertisement": {
+              "DUT2": "发布详细路由 2001:DB8:1::/64 和 2001:DB8:2::/64 到Area 1",
+              "DUT1": "配置路由聚合 2001:DB8::/32，发布聚合路由到Area 0",
+              "DUT3": "学习聚合路由 2001:DB8::/32，下一跳指向DUT1"
+            }
+          }
+        },
+        "test_cases": [
+          {
+            "test_id": "TC_OSPFV3_AGG_001",
+            "test_name": "ABR路由聚合基本功能验证",
+            "test_objective": "验证ABR路由聚合功能，确认DUT3能学习到聚合路由，且流量能正常转发",
+            "steps": [
+              {
+                "step": 1,
+                "action": "配置OSPFv3基础环境和邻居关系",
+                "description": "在DUT1、DUT2、DUT3上配置OSPFv3进程，建立ABR连接Area 0和Area 1，DUT2在Area 1，DUT3在Area 0",
+                "expected": "DUT1、DUT2、DUT3的OSPFv3邻居状态为Full。命令：display ospfv3 peer，输出显示邻居状态为Full"
+              },
+              {
+                "step": 2,
+                "action": "在DUT2上发布详细IPv6路由",
+                "description": "在DUT2上配置IPv6接口地址，OSPFv3自动发布直连路由 2001:DB8:1::/64 和 2001:DB8:2::/64",
+                "expected": "DUT1学到DUT2发布的详细路由。命令：display ospfv3 routing，输出显示DUT1学到 2001:DB8:1::/64 和 2001:DB8:2::/64，下一跳为DUT2"
+              },
+              {
+                "step": 3,
+                "action": "在DUT1上配置路由聚合",
+                "description": "在DUT1（ABR）上配置路由聚合命令：ospfv3 1 area 0.0.0.1 aggregate 2001:DB8::/32",
+                "expected": "DUT1配置路由聚合成功。命令：display ospfv3 1 area 0.0.0.1，输出显示聚合路由 2001:DB8::/32 已配置"
+              },
+              {
+                "step": 4,
+                "action": "验证DUT3学习聚合路由",
+                "description": "在DUT3上查看OSPFv3路由表，验证是否学到聚合路由",
+                "expected": "在DUT3上查看OSPFv3路由表。命令：display ospfv3 routing，输出显示学到聚合路由 2001:DB8::/32，下一跳为DUT1（2001:DB8:20::1），路由类型为Inter-Area。在DUT3上查看IPv6路由表。命令：display ipv6 routing-table protocol ospfv3，输出显示 2001:DB8::/32 路由存在，下一跳为 2001:DB8:20::1"
+              },
+              {
+                "step": 5,
+                "action": "流量验证：从DUT3侧发送流量到详细路由网段",
+                "description": "从测试仪PORT1（连接DUT3）发送1000个ICMPv6请求包到 2001:DB8:1::100（详细路由网段），验证PORT2（连接DUT2）收包情况",
+                "expected": "在DUT3上查看直连路由表。命令：display ipv6 routing-table protocol direct，输出显示直连路由 2001:DB8:20::/64 和 2001:DB8:30::/64 存在。在DUT3上查看IPv6 FIB表。命令：display ipv6 fib 2001:DB8::/32，输出显示聚合路由已下发到FIB，下一跳为DUT1。从测试仪PORT1发送1000个ICMPv6 Echo Request包，源地址2001:DB8:30::2，目的地址2001:DB8:1::100，测试仪PORT2收到≥1000个ICMPv6 Echo Reply包，丢包率<1%，验证流量能通过聚合路由正常转发"
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    "key_takeaways": {
+      "summary": "思维链关键要点",
+      "points": [
+        "⭐ 路由聚合场景必须使用3设备拓扑：发布者 + ABR + 学习者",
+        "⭐ 流量验证必须从学习者侧（DUT3）发送，不能从发布者侧（DUT2）发送",
+        "⭐ 流量目的地址必须是详细路由网段内的IP，不能是聚合网段的随机IP",
+        "⭐ 验证必须包含4层：直连路由 → 协议学习 → ARP/FIB → 流量验证",
+        "⭐ expected字段必须详细，包含验证命令和预期输出"
+      ]
+    }
+  }
+}

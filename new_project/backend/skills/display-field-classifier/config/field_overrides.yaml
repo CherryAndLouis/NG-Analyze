@@ -1,0 +1,1057 @@
+# Display 命令字段覆写配置
+# 此文件用于人工调整自动分类结果
+
+# 命令级覆写：作用于具体命令的特定字段，优先级最高
+command_overrides:
+  # 示例格式：
+  # "<命令原文>":
+  #   fields:
+  #     "<字段名>": must | recommend | optional | exclude
+
+  "display ospf routing":
+    fields:
+      "Destination": must
+      "Interface": must
+      "Type": recommend
+      "Priority": recommend
+      "BkInterface": recommend
+  "display ospf routing verbose":
+    fields:
+      "Destination": must
+      "Interface": must
+      "BkInterface": must
+      "TI-LFA backup info": recommend
+      "LabelStack": recommend
+      "Remote-LFA backup Info": recommend
+    
+  "display segment-routing ipv6 te policy":
+    fields:
+      "Flags": must
+      "AdminStatus": must
+
+  # display ospfv3 - 显示OSPFv3进程信息
+  "display ospfv3":
+    cmd_type: "key_value"
+    fields:
+      "RouterID": must
+      "IPv6 RouterID": recommend
+      "Route tag": optional
+      "Route tag check": optional
+      "Multi-VPN-Instance": optional
+      "DN-bit check": optional
+      "DN-bit set": optional
+      "Isolation": optional
+      "ISPF": optional
+      "SPF-schedule-interval": optional
+      "LSA generation interval": optional
+      "LSA arrival interval": optional
+      "Transmit pacing": optional
+      "Route preference": optional
+
+  "display ospfv3 verbose":
+    cmd_type: "key_value"
+    fields:
+      "RouterID": must
+      "IPv6 RouterID": must
+      "Router type": must
+      "Process state": must
+      "Route tag": recommend
+      "Route tag check": recommend
+      "Multi-VPN-Instance": recommend
+      "Type value of extended community attributes": recommend
+      "Domain ID": recommend
+      "Route type": recommend
+      "Router ID": recommend
+      "DN-bit check": recommend
+      "DN-bit set": recommend
+      "Isolation": recommend
+      "ISPF": recommend
+      "SPF-schedule-interval": recommend
+      "LSA generation interval": recommend
+      "LSA arrival interval": recommend
+      "Transmit pacing": recommend
+      "Default ASE parameters": recommend
+      "Route preference": recommend
+      "ASE route preference": recommend
+      "FRR backup mode": recommend
+      "SPF calculation count": recommend
+      "External LSA count": recommend
+      "LSA originated count": recommend
+      "LSA received count": recommend
+      "Area count": recommend
+      "Stub area count": optional
+      "NSSA area count": optional
+      "ExChange/Loading neighbors": optional
+      "End.X SID deletion delay": optional
+      "Calculation trigger type": optional
+      "Current calculation type": optional
+      "Current calculation phase": optional
+      "Redistribute timer": optional
+      "Redistribute schedule type": optional
+      "Redistribute route count": optional
+      "Process reset state": optional
+      "Current reset type": optional
+      "Next reset type": optional
+
+  # display ospfv3 abr-asbr - 显示ABR和ASBR路由信息
+  "display ospfv3 abr-asbr":
+    cmd_type: "key_value"
+    fields:
+      "Destination": must
+      "Rtr Type": must
+      "Area": recommend
+      "Path Type": recommend
+      "Interface": must
+      "BkInterface": recommend
+      "NextHop": recommend
+      "BkNexthop": recommend
+      "Cost": recommend
+
+  # display ospfv3 abr-summary - 显示ABR聚合信息
+  "display ospfv3 abr-summary":
+    cmd_type: "key_value"
+    fields:
+      "Area": must
+      "Total summary addresses": recommend
+      "Prefix": must
+      "Status": must
+      "NULL0": recommend
+      "Cost": recommend
+      "Routes count": recommend
+
+  "display ospfv3 abr-summary verbose":
+    cmd_type: "key_value"
+    fields:
+      "Area": must
+      "Total summary addresses": recommend
+      "Prefix": must
+      "Status": must
+      "NULL0": recommend
+      "Cost": recommend
+      "Routes count": recommend
+      "Destination": optional
+      "Metric": optional
+
+  # display ospfv3 asbr-summary - 显示ASBR聚合信息
+  "display ospfv3 asbr-summary":
+    cmd_type: "key_value"
+    fields:
+      "Total summary addresses": recommend
+      "Prefix": must
+      "Status": must
+      "NULL0": recommend
+      "Cost": recommend
+      "Tag": recommend
+      "Nssa-only": recommend
+      "Routes count": recommend
+
+  "display ospfv3 asbr-summary verbose":
+    cmd_type: "key_value"
+    fields:
+      "Total summary addresses": recommend
+      "Prefix": must
+      "Status": must
+      "NULL0": recommend
+      "Cost": recommend
+      "Tag": recommend
+      "Nssa-only": recommend
+      "Routes count": recommend
+      "Destination": optional
+      "Metric": optional
+
+  # display ospfv3 event-log - 显示OSPFv3日志信息
+  "display ospfv3 event-log lsa-flush":
+    cmd_type: "key_value"
+    fields:
+      "Received MaxAge LSA from": must
+      "Flushed MaxAge LSA by itself": must
+      "Type": must
+      "LS ID": must
+      "AdvRtr": must
+      "Seq#": must
+
+  "display ospfv3 event-log spf":
+    cmd_type: "table"
+    fields:
+      "Date": must
+      "Time": must
+      "Duration": must
+      "Intra": must
+      "Inter": must
+      "External": must
+      "Reason": must
+
+  "display ospfv3 event-log peer":
+    cmd_type: "key_value"
+    fields:
+      "Neighbor ID": must
+      "Event": must
+      "Reason": must
+      "State": recommend
+      "Interface": recommend
+
+  # display ospfv3 global-statistics - 显示全局统计信息
+  "display ospfv3 global-statistics":
+    cmd_type: "key_value"
+    fields:
+      "Instance count": must
+      "Process count": must
+      "Interface Up": must
+      "Full": must
+      "LSA count": recommend
+      "Route count": recommend
+      "Packets sent": optional
+      "Packets received": optional
+
+  # display ospfv3 graceful-restart - 显示GR状态信息
+  "display ospfv3 graceful-restart":
+    cmd_type: "key_value"
+    fields:
+      "Graceful-restart capability": must
+      "Graceful-restart support": recommend
+      "Helper capability": recommend
+      "Helper support": recommend
+      "Current GR state": must
+      "Graceful-restart period": recommend
+      "Number of neighbors under helper": recommend
+      "Number of restarting neighbors": recommend
+      "Last exit reason": recommend
+
+  "display ospfv3 graceful-restart verbose":
+    cmd_type: "key_value"
+    fields:
+      "Graceful-restart capability": must
+      "Graceful-restart support": recommend
+      "Helper capability": recommend
+      "Helper support": recommend
+      "Current GR state": must
+      "Graceful-restart period": recommend
+      "Number of neighbors under helper": recommend
+      "Number of restarting neighbors": recommend
+      "Last exit reason": recommend
+      "Restart timer": optional
+      "Grace period timer": optional
+
+  # display ospfv3 interface - 显示接口信息
+  "display ospfv3 interface":
+    cmd_type: "key_value"
+    fields:
+      "Area": must
+      "Interface ID": must
+      "Instance ID": recommend
+      "IPv6 prefixes": recommend
+      "Cost": must
+      "State": must
+      "Type": recommend
+      "MTU": recommend
+      "Cost source": optional
+      "Priority": recommend
+      "Designated router": recommend
+      "Backup designated router": recommend
+      "Timers": recommend
+      "Transmit Delay": recommend
+      "Neighbor count": must
+      "Adjacent neighbor count": must
+
+  "display ospfv3 interface verbose":
+    cmd_type: "key_value"
+    fields:
+      "Area": must
+      "Interface ID": must
+      "Instance ID": recommend
+      "IPv6 prefixes": recommend
+      "Cost": must
+      "State": must
+      "Type": recommend
+      "MTU": recommend
+      "Cost source": recommend
+      "Priority": recommend
+      "Designated router": recommend
+      "Backup designated router": recommend
+      "Timers": recommend
+      "Transmit Delay": recommend
+      "Neighbor count": must
+      "Adjacent neighbor count": must
+      "FRR backup": recommend
+      "FRR TI-LFA": recommend
+      "Primary path detection mode": optional
+      "IPsec profile name": optional
+      "Keychain authentication": optional
+      "BFD": optional
+      "Wait timer": optional
+      "LsAck timer": optional
+      "Prefix-suppression": optional
+      "Link quality": optional
+      "BFD adjust cost": optional
+      "BFD suppress flapping": optional
+
+  # display ospfv3 lsdb - 显示链路状态数据库信息
+  "display ospfv3 lsdb":
+    cmd_type: "key_value"
+    fields:
+      "Link state ID": must
+      "Origin router": must
+      "LS type": recommend
+      "Length": recommend
+      "Age": recommend
+      "SeqNumber": recommend
+      "Checksum": recommend
+      "Prefix": optional
+      "Link": optional
+      "Reference": optional
+
+  "display ospfv3 lsdb link":
+    cmd_type: "key_value"
+    fields:
+      "Link state ID": must
+      "Origin router": must
+      "LS type": recommend
+      "Length": recommend
+      "Age": recommend
+      "SeqNumber": recommend
+      "Checksum": recommend
+      "Prefix": must
+      "Link": must
+
+  "display ospfv3 lsdb intra-te":
+    cmd_type: "key_value"
+    fields:
+      "Link state ID": must
+      "Origin router": must
+      "LS type": recommend
+      "Length": recommend
+      "Age": recommend
+      "SeqNumber": recommend
+      "Checksum": recommend
+      "Link state information": recommend
+
+  "display ospfv3 lsdb router-information":
+    cmd_type: "key_value"
+    fields:
+      "Link state ID": must
+      "Origin router": must
+      "LS type": recommend
+      "Length": recommend
+      "Age": recommend
+      "SeqNumber": recommend
+      "Checksum": recommend
+      "SRv6 capability": optional
+      "SRv6 node MSD": optional
+      "SRv6 algorithm": optional
+
+  "display ospfv3 lsdb locator":
+    cmd_type: "key_value"
+    fields:
+      "Link state ID": must
+      "Origin router": must
+      "LS type": recommend
+      "Length": recommend
+      "Age": recommend
+      "SeqNumber": recommend
+      "Checksum": recommend
+      "SRv6 locator": optional
+      "Route type": optional
+      "Metric": optional
+      "Algorithm": optional
+
+  "display ospfv3 lsdb e-router":
+    cmd_type: "key_value"
+    fields:
+      "Link state ID": must
+      "Origin router": must
+      "LS type": recommend
+      "Length": recommend
+      "Age": recommend
+      "SeqNumber": recommend
+      "Checksum": recommend
+      "Prefix": optional
+      "Link": optional
+
+  "display ospfv3 lsdb statistics":
+    cmd_type: "key_value"
+    fields:
+      "Type": must
+      "Count": must
+      "Area": recommend
+
+  "display ospfv3 lsdb verbose":
+    cmd_type: "key_value"
+    fields:
+      "Link state ID": must
+      "Origin router": must
+      "Age": recommend
+      "SeqNumber": recommend
+      "Checksum": recommend
+      "LSA Type": recommend
+      "AdvRouter": recommend
+      "Options": optional
+
+  # display ospfv3 nexthop - 显示路由下一跳信息
+  "display ospfv3 nexthop":
+    cmd_type: "key_value"
+    fields:
+      "Nexthop": must
+      "Interface": must
+      "RefCount": recommend
+      "Status": recommend
+      "NbrID": recommend
+      "NbrIntID": recommend
+
+  # display ospfv3 non-stop-routing - 显示NSR状态信息
+  "display ospfv3 non-stop-routing":
+    cmd_type: "key_value"
+    fields:
+      "Nonstop Routing capability": must
+      "Upgrade phase": must
+      "Status": optional
+
+  # display ospfv3 peer - 显示邻居信息
+  "display ospfv3 peer":
+    cmd_type: "table"
+    fields:
+      "Router ID": must
+      "Pri": recommend
+      "State": must
+      "Dead-Time": recommend
+      "InstID": recommend
+      "Interface": must
+
+  "display ospfv3 peer verbose":
+    cmd_type: "key_value"
+    fields:
+      "Router ID": must
+      "Address": must
+      "State": must
+      "Mode": recommend
+      "Priority": recommend
+      "DR": recommend
+      "BDR": recommend
+      "MTU": recommend
+      "Options": optional
+      "Dead timer due in": recommend
+      "Neighbor is up for": recommend
+      "Authentication sequence": optional
+      "Neighbor state change count": optional
+      "Database Summary List": optional
+      "Link State Request List": optional
+      "Link State Retransmission List": optional
+      "Neighbor interface ID": optional
+      "GR state": recommend
+      "Grace period": optional
+      "DD Rxmt Timer": optional
+      "LS Rxmt Timer": optional
+
+  "display ospfv3 peer statistics":
+    cmd_type: "key_value"
+    fields:
+      "Total neighbors": must
+      "Full": must
+      "Down": recommend
+      "Init": recommend
+      "Attempt": recommend
+      "2-Way": recommend
+      "ExStart": recommend
+      "Exchange": recommend
+      "Loading": recommend
+      "Area": recommend
+
+  # display ospfv3 request-queue - 显示请求列表信息
+  "display ospfv3 request-queue":
+    cmd_type: "table"
+    fields:
+      "Area": must
+      "Interface": must
+      "Nbr-ID": must
+      "Type": must
+      "LinkState ID": must
+      "AdvRouter": must
+      "SeqNum": recommend
+      "Age": recommend
+      "CkSum": optional
+
+  # display ospfv3 retrans-queue - 显示重传列表信息
+  "display ospfv3 retrans-queue":
+    cmd_type: "table"
+    fields:
+      "Area": must
+      "Interface": must
+      "Nbr-ID": must
+      "Type": must
+      "LinkState ID": must
+      "AdvRouter": must
+      "SeqNum": recommend
+      "Age": recommend
+      "CkSum": optional
+
+  # display ospfv3 routing - 显示OSPFv3路由表信息
+  "display ospfv3 routing":
+    cmd_type: "key_value"
+    fields:
+      "Destination": must
+      "Type": must
+      "Area": recommend
+      "AdvRouter": recommend
+      "Preference": recommend
+      "NibID": optional
+      "Cost": must
+      "Interface": must
+      "BkInterface": recommend
+      "Nexthop": must
+      "BkNexthop": recommend
+      "Status": must
+      "Tag": optional
+      "Mirror FRR": recommend
+      "TI-LFA": recommend
+      "Total": recommend
+      "Intra area": recommend
+      "Inter area": recommend
+      "ASE": recommend
+      "NSSA": recommend
+
+  # display ospfv3 spf-tree - 显示最短路径树信息
+  "display ospfv3 spf-tree":
+    cmd_type: "table"
+    fields:
+      "SPFNode": must
+      "Type": must
+      "Flag": recommend
+      "SPFLink": must
+      "Cost": recommend
+
+  "display ospfv3 spf-tree verbose":
+    cmd_type: "table"
+    fields:
+      "SPFNode": must
+      "Type": must
+      "Flag": recommend
+      "SPFLink": must
+      "Cost": recommend
+      "Nexthop": recommend
+      "Interface": recommend
+
+  # display ospfv3 statistics - 显示OSPFv3统计信息
+  "display ospfv3 statistics":
+    cmd_type: "table"
+    fields:
+      "Type": must
+      "Recv": recommend
+      "Send": recommend
+      "Count": recommend
+      "Router-LSA": recommend
+      "Network-LSA": recommend
+      "Inter-Area-Prefix-LSA": optional
+      "Inter-Area-Router-LSA": optional
+      "AS-external-LSA": recommend
+      "NSSA-LSA": optional
+      "Link-LSA": recommend
+      "Intra-Area-Prefix-LSA": recommend
+      "Grace-LSA": optional
+      "Unknown-LSA": optional
+      "Total": recommend
+      "Intra Area": recommend
+      "Inter Area": recommend
+      "ASE": recommend
+      "NSSA": recommend
+
+  "display ospfv3 statistics error":
+    cmd_type: "table"
+    fields:
+      "Error Type": must
+      "Count": must
+
+  "display ospfv3 statistics packet":
+    cmd_type: "table"
+    fields:
+      "Packet Type": must
+      "Interface": must
+      "Recv": recommend
+      "Send": recommend
+
+  # display ospfv3 vlink - 显示虚连接信息
+  "display ospfv3 vlink":
+    cmd_type: "key_value"
+    fields:
+      "Virtual-link Neighbor-ID": must
+      "Neighbor-state": must
+      "Interface": must
+      "Instance-ID": recommend
+      "Local IPv6 address": recommend
+      "Remote IPv6 address": recommend
+      "Cost": recommend
+      "State": must
+      "Type": recommend
+      "Transit area": must
+      "Timers": recommend
+      "Transmit delay": recommend
+      "IPsec profile name": optional
+      "Keychain authentication": optional
+
+  # display ipv6 fib - 显示IPv6 FIB信息
+  "display ipv6 fib":
+    cmd_type: "key_value"
+    fields:
+      "Route destination count": recommend
+      "Directly-connected host count": optional
+      "Entries issued to hardware": optional
+      "Destination": must
+      "Prefix length": must
+      "Nexthop": must
+      "Flags": recommend
+      "Time stamp": optional
+      "Label": optional
+      "Interface": must
+      "Token": optional
+
+  # display ipv6 routing-table - 显示IPv6路由表信息
+  "display ipv6 routing-table":
+    cmd_type: "key_value"
+    fields:
+      "Destinations": recommend
+      "Routes": recommend
+      "Destination": must
+      "NextHop": must
+      "Preference": recommend
+      "Interface": must
+      "Protocol": must
+      "Cost": recommend
+
+  "display ipv6 routing-table verbose":
+    cmd_type: "key_value"
+    fields:
+      "Destination": must
+      "Protocol": must
+      "Process ID": optional
+      "SubProtID": optional
+      "Age": optional
+      "Cost": recommend
+      "Preference": recommend
+      "IpPre": optional
+      "QosLocalID": optional
+      "Tag": optional
+      "State": recommend
+      "OrigTblID": optional
+      "OrigVrf": optional
+      "TableID": optional
+      "OrigAs": optional
+      "NibID": optional
+      "LastAs": optional
+      "AttrID": optional
+      "Neighbor": optional
+      "Flags": optional
+      "OrigNextHop": recommend
+      "Label": optional
+      "RealNextHop": recommend
+      "BkLabel": optional
+      "BkNexthop": optional
+      "SRLabel": optional
+      "BkSRLabel": optional
+      "SIDIndex": optional
+      "InLabel": optional
+      "Tunnel ID": optional
+      "Interface": must
+      "BkTunnel ID": optional
+      "BkInterface": recommend
+      "IPInterface": optional
+      "BkIPInterface": optional
+      "ColorInterface": optional
+      "BkColorInterface": optional
+      "TunnelInterface": optional
+      "BkTunnelInterface": optional
+      "SID": optional
+      "BkSID": optional
+
+  # display ipv6 fib - 显示IPv6 FIB信息
+  "display ipv6 fib":
+    cmd_type: "key_value"
+    fields:
+      "Route destination count": recommend
+      "Directly-connected host count": optional
+      "Entries issued to hardware": optional
+      "Destination": must
+      "Prefix length": must
+      "Nexthop": must
+      "Flags": recommend
+      "Time stamp": optional
+      "Label": optional
+      "Interface": must
+      "Token": optional
+
+  # display arp - 显示ARP表项
+  "display arp":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "VLAN/VSI name": recommend
+      "Interface": must
+      "Aging": recommend
+      "Type": recommend
+
+  "display arp all":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "VLAN/VSI name": recommend
+      "Interface": must
+      "Aging": recommend
+      "Type": recommend
+
+  "display arp dynamic":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "VLAN/VSI name": recommend
+      "Interface": must
+      "Aging": recommend
+      "Type": recommend
+
+  "display arp static":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "VLAN/VSI name": recommend
+      "Interface": must
+      "Aging": optional
+      "Type": recommend
+
+  "display arp all verbose":
+    cmd_type: "key_value"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "Type": recommend
+      "Aging": recommend
+      "Interface": recommend
+      "SVLAN/CVLAN": recommend
+      "VPN instance": optional
+      "Link ID": optional
+      "Service instance": optional
+      "VXLAN ID": optional
+      "VSI name": recommend
+      "VSI interface": optional
+
+  "display arp all count":
+    cmd_type: "key_value"
+    fields:
+      "Total number of entries": must
+
+  # display arp diff - 对比指定slot间ARP表项差异信息
+  "display arp diff":
+    cmd_type: "table"
+    fields:
+      "Slot": must
+      "CPU": recommend
+      "IP": must
+      "Interface": recommend
+      "\\ No newline at end of file": exclude
+
+  # display arp entry-limit - 显示设备支持ARP表项的最大数目
+  "display arp entry-limit":
+    cmd_type: "key_value"
+    fields:
+      "ARP entries": must
+
+  # display arp *ip-address* - 显示指定IP地址的ARP表项
+  "display arp ip-address":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "VLAN/VSI name": recommend
+      "Interface": recommend
+      "Aging": recommend
+      "Type": recommend
+
+  "display arp ip-address verbose":
+    cmd_type: "key_value"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "Type": recommend
+      "Aging": recommend
+      "Interface": recommend
+      "SVLAN/CVLAN": recommend
+      "VPN instance": optional
+      "Link ID": optional
+      "Service instance": optional
+      "VXLAN ID": optional
+      "VSI name": recommend
+      "VSI interface": optional
+
+  # display arp log - 显示ARP日志简要信息
+  "display arp log":
+    cmd_type: "table"
+    fields:
+      "Operate": must
+      "Reason": must
+      "IP": must
+      "Mac": recommend
+      "Interface": recommend
+      "SVLAN": recommend
+      "CVLAN": recommend
+      "Time": recommend
+
+  # display arp openflow count - 显示OpenFlow类型ARP表项个数
+  "display arp openflow count":
+    cmd_type: "key_value"
+    fields:
+      "Total number of OpenFlow ARP entries": must
+
+  # display arp timer aging - 显示动态ARP表项的老化时间
+  "display arp timer aging":
+    cmd_type: "key_value"
+    fields:
+      "Current ARP aging time": must
+
+  # display arp usage - 显示ARP表项数的使用率
+  "display arp usage":
+    cmd_type: "table"
+    fields:
+      "ARP table upper limit": must
+      "Time": must
+      "ARP entry count": recommend
+      "Usage": recommend
+
+  # display arp user-ip-conflict record - 显示ARP记录的终端用户间IP地址冲突表项信息
+  "display arp user-ip-conflict record":
+    cmd_type: "key_value"
+    fields:
+      "IP address": must
+      "System time": must
+      "Conflict count": recommend
+      "Log suppress count": optional
+      "Old interface": recommend
+      "New interface": recommend
+      "Old SVLAN/CVLAN": recommend
+      "New SVLAN/CVLAN": recommend
+      "Old MAC": recommend
+      "New MAC": recommend
+
+  # display arp user-move record - 显示ARP记录的终端用户迁移表项信息
+  "display arp user-move record":
+    cmd_type: "key_value"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "System time": recommend
+      "Move count": recommend
+      "Log suppress count": optional
+      "interface": recommend
+      "SVLAN/CVLAN": recommend
+
+  # display arp vpn-instance - 显示指定VPN实例的ARP表项
+  "display arp vpn-instance":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "VLAN/VSI name": recommend
+      "Interface": recommend
+      "Aging": recommend
+      "Type": recommend
+
+  "display arp vpn-instance count":
+    cmd_type: "key_value"
+    fields:
+      "Total number of entries": must
+
+  # display local-proxy-arp - 显示本地代理ARP的状态
+  "display local-proxy-arp":
+    cmd_type: "key_value"
+    fields:
+      "Interface": must
+      "Local Proxy ARP status": must
+
+  # display proxy-arp - 显示代理ARP的状态
+  "display proxy-arp":
+    cmd_type: "key_value"
+    fields:
+      "Interface": must
+      "Proxy ARP status": must
+
+  # display proxy-arp statistics - 显示代理ARP应答报文数的统计信息
+  "display proxy-arp statistics":
+    cmd_type: "key_value"
+    fields:
+      "Last": must
+
+  # display arp snooping - 显示ARP Snooping表项
+  "display arp snooping":
+    cmd_type: "table"
+    fields:
+      "IP Address": must
+      "MAC Address": must
+      "VLAN ID": recommend
+      "Interface": recommend
+      "Aging": recommend
+      "Status": recommend
+
+  "display arp snooping vsi":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "VSI name": recommend
+      "Link ID": recommend
+      "Aging(min)": recommend
+
+  "display arp snooping vlan ip":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "VLAN ID": recommend
+      "Interface": recommend
+      "Aging": recommend
+      "Status": recommend
+
+  "display arp snooping count":
+    cmd_type: "key_value"
+    fields:
+      "Total entries": must
+
+  # display arp pnp - 显示接入点在即插即用网关上的信息
+  "display arp pnp":
+    cmd_type: "table"
+    fields:
+      "Total number of entries": must
+      "Agent IP address": must
+      "User IP address": must
+      "MAC address": recommend
+      "Interface": recommend
+      "Aging": recommend
+
+  # display arp suppression xconnect-group - 显示ARP泛洪抑制表项
+  "display arp suppression xconnect-group":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "Xconnect-group": recommend
+      "Connection": recommend
+      "Aging": recommend
+
+  "display arp suppression xconnect-group count":
+    cmd_type: "key_value"
+    fields:
+      "Total entries": must
+
+  # display arp route-direct advertise - 显示通过ARP模块通告生成的直连路由的相关信息
+  "display arp route-direct advertise":
+    cmd_type: "table"
+    fields:
+      "IP address": must
+      "MAC address": must
+      "VLAN/VSI": recommend
+      "Interface": must
+      "Route": must
+      
+  # field_list支持人工指定字段描述
+  "display ospf lsdb summary":
+    cmd_type: "key_value"
+    fields:
+      "Type": must
+      "Metric": recommend
+      "Options": recommend
+    field_list:
+      - field: "Type"
+        description: "Sum-Net"
+      - field: "Adv Rtr"
+        description: "发布路由器"
+      - field: "Options"
+        description: "LSA选项，各选项含义如下：\n- O：Opaque LSA发布接受能力\n- E：AS外部LSA的接受能力\n- EA：外部扩展属性LSA的接受和转发能力\n- DC：支持按需链路\n- NP：N表示支持NSSA外部LSA；P表示非纯末稍区域中的ABR路由器将Type-7 LSA转换为Type-5 LSA的能力"
+      - field: "Net mask"
+        description: "网络掩码"
+
+# 全局覆写：按字段名匹配，作用于所有命令，优先级中等
+global_overrides:
+  # 示例格式：
+  # "<字段名>": must | recommend | optional | exclude
+
+  # "Total entries": exclude
+
+# 规则调参：影响自动分类的关键词匹配，优先级最低
+rules:
+  must_keywords:
+    - "router id"
+    - "ipv6 address"
+    - "ipv6 routerid"
+    - "destination"
+    - "status"
+    - "state"
+    - "area"
+    - "prefix"
+    - "interface"
+    - "process"
+    - "nexthop"
+    - "neighbor"
+    - "peer"
+    - "lsa type"
+    - "link state"
+    - "packet type"
+    - "address"
+
+  recommend_keywords:
+    - "cost"
+    - "priority"
+    - "metric"
+    - "timer"
+    - "lsa"
+    - "route"
+    - "type"
+    - "path"
+    - "transit"
+    - "instance"
+    - "router"
+    - "send"
+    - "recv"
+    - "receive"
+    - "dead"
+    - "area"
+    - "prefix"
+    - "count"
+    - "dr"
+    - "bdr"
+    - "mtu"
+    - "age"
+    - "sequence"
+    - "checksum"
+    - "preference"
+    - "router"
+    - "neighbor"
+
+  optional_keywords:
+    - "tag"
+    - "preference"
+    - "interval"
+    - "age"
+    - "sequence"
+    - "seqnum"
+    - "checksum"
+    - "cksum"
+    - "count"
+    - "packets"
+    - "bytes"
+    - "seconds"
+    - "support"
+    - "capability"
+    - "instance"
+    - "reference"
+    - "link"
+    - "options"
+    - "authentication"
+    - "grace period"
+    - "refcount"
+    - "opt"
+    - "bk"
+    - "time"
+    - "seconds"
+    - "probe"
+
+  exclude_keywords:
+    - "slot"
+    - "index"
+    - "board"

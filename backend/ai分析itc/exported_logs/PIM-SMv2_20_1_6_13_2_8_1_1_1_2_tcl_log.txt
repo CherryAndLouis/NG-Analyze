@@ -1,0 +1,544 @@
+[2026-05-20 23:15:02] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:15:02] [TestCase] [info] Index: 20.1.6.13.2.8.1,2.8.2,2.8.4,2.8.5,2.8.6,2.8.7
+Title: 组播路由/转发表象的刷新机制与RPF检查机制
+Level: 3
+Weight: 1
+Module: PIM-SMv2
+Type: FUN
+Design: 2.8.1， 2.8.2， 2.8.4， 2.8.5， 2.8.6， 2.8.7脚本整合落地simwareB75/B70/V9
+ 20220922优化 setup增加在脚本前列，防止3个脚本执行顺序不一样出现ng
+Author: zhenxingguo 12997 2022-06-15 优化于20220923 z12997  2023-3-13 
+Limitation: 
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/1ae0d2c0/PIM-SMv2_20.1.6.13_2.topo/231681/30.1.6.13_PIM-SMv2/PIM-SMv2_20.1.6.13.2.8.1_1_1_2.tcl
+[2026-05-20 23:15:02] [Topology] [info] Name: PIM-SMv2_20.1.6.13_2.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+DUT4 CmwV9Device
+SMB  TestInstrument
+
+
+Link1, DUT1 PORT1, DUT3 PORT1, SMB PORT0
+Link2, DUT2 PORT2, DUT4 PORT2,P2P
+Link3, DUT3 PORT3, DUT4 PORT3,P2P
+Link4, DUT3 PORT4, SMB PORT3,P2P
+Link5, DUT1 PORT4, SMB PORT2,P2P
+Link6, DUT4 PORT4, SMB PORT1,P2P
+Link7, DUT2 PORT5, DUT1 PORT5,P2P
+Picture: ./topos/PIM-SMv2_20.1.6.13_2_20260520223339.png
+Map: DUT1 <===> DUT3 [10.144.41.244:20912]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT4 <----> GigabitEthernet2/0/2*
+  PORT5 <----> Ten-GigabitEthernet2/0/6*
+  loopDUT1 <----> loop10
+DUT2 <===> DUT2 [10.144.41.244:20960]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT5 <----> Ten-GigabitEthernet2/0/4*
+  loopDUT2 <----> loop10
+DUT3 <===> DUT1 [10.144.41.244:20944]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT3 <----> Ten-GigabitEthernet2/0/8*
+  PORT4 <----> GigabitEthernet2/0/1*
+  loopDUT3 <----> loop10
+DUT4 <===> DUT4 [10.144.41.244:20928]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT3 <----> Ten-GigabitEthernet2/0/3*
+  PORT4 <----> GigabitEthernet2/0/2*
+  loopDUT4 <----> loop10
+SMB <===> TestMaster_42_63 [10.144.42.63]
+  PORT0 <----> GigabitEthernet0/0/9/C*
+  PORT3 <----> GigabitEthernet0/0/5/C*
+  PORT2 <----> GigabitEthernet0/0/10/C*
+  PORT1 <----> GigabitEthernet0/0/6/C*
+
+Alias: 
+[2026-05-20 23:15:06] [Device] [info] DUT3 ( DUT1 ) : 登录设备 DUT1_231681_42040999 成功！
+[2026-05-20 23:15:07] [Device] [info] DUT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:15:10] [Device] [info] DUT4 ( DUT4 ) : 登录设备 DUT4_231681_42040999 成功！
+[2026-05-20 23:15:12] [Device] [info] DUT4 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:15:15] [Device] [info] DUT1 ( DUT3 ) : 登录设备 DUT3_231681_42040999 成功！
+[2026-05-20 23:15:17] [Device] [info] DUT1 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:15:20] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42040999 成功！
+[2026-05-20 23:15:21] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 23:15:21] [Device] [info] 设备版本信息:
+[2026-05-20 23:15:21] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:15:52] [Device] [notice] DUT1 ( DUT3 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 23:15:57] [Device] [notice] DUT2 ( DUT2 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 23:16:02] [Device] [notice] DUT3 ( DUT1 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 23:16:07] [Device] [notice] DUT4 ( DUT4 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 23:17:51] [GENERAL] [info] 23:17:51 : WAIT等待 10s...
+[2026-05-20 23:18:02] [GENERAL] [info] 23:18:02 : WAIT等待 10s...
+[2026-05-20 23:18:14] [GENERAL] [info] 23:18:14 : WAIT等待 10s...
+[2026-05-20 23:18:25] [GENERAL] [info] 23:18:25 : WAIT等待 10s...
+[2026-05-20 23:18:36] [Step] [info] Index: 1
+Description: 将全网接口配置为OSPF的Silent-interface.然后全网启用ISIS，验证ISIS条件下的IGP的PIM功能
+[2026-05-20 23:19:04] [GENERAL] [info] 23:19:04 : WAIT等待 10s...
+[2026-05-20 23:19:15] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+ <WAIT> 10
+ SMB.PORT2 GetPortInfo -RcvTrigRate rate
+ DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched
+ expr $sgNumMatched >= 1 && $rate >= 98 failed!
+[2026-05-20 23:19:15] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-20 23:19:25] [GENERAL] [info] 23:19:25 : WAIT等待 10s...
+[2026-05-20 23:19:35] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+ <WAIT> 10
+ SMB.PORT2 GetPortInfo -RcvTrigRate rate
+ DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched
+ expr $sgNumMatched >= 1 && $rate >= 98 failed!
+[2026-05-20 23:19:35] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-20 23:19:45] [GENERAL] [info] 23:19:45 : WAIT等待 10s...
+[2026-05-20 23:19:56] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+ <WAIT> 10
+ SMB.PORT2 GetPortInfo -RcvTrigRate rate
+ DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched
+ expr $sgNumMatched >= 1 && $rate >= 98 failed!
+[2026-05-20 23:19:56] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-20 23:20:06] [GENERAL] [info] 23:20:06 : WAIT等待 10s...
+[2026-05-20 23:20:16] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+ <WAIT> 10
+ SMB.PORT2 GetPortInfo -RcvTrigRate rate
+ DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched
+ expr $sgNumMatched >= 1 && $rate >= 98 failed!
+[2026-05-20 23:20:16] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-20 23:20:26] [GENERAL] [info] 23:20:26 : WAIT等待 10s...
+[2026-05-20 23:20:37] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+ <WAIT> 10
+ SMB.PORT2 GetPortInfo -RcvTrigRate rate
+ DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched
+ expr $sgNumMatched >= 1 && $rate >= 98 passed!
+[2026-05-20 23:20:37] [Check] [info] Index: 1.1
+Description: 在ISIS条件下，组播数据流量可以转发，可以建立(S,G,SPT)
+Result: passed
+[2026-05-20 23:20:41] [Step] [info] Index: 2
+Description: 删除ISIS后，全网启用RIPv2，验证RIP条件下的IGP的PIM功能
+[2026-05-20 23:21:04] [GENERAL] [info] 23:21:04 : WAIT等待 10s...
+[2026-05-20 23:21:14] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+ <WAIT> 10
+ SMB.PORT2 GetPortInfo -RcvTrigRate rate
+ DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched
+ expr $sgNumMatched >= 1 && $rate >= 98 failed!
+[2026-05-20 23:21:14] [GENERAL] [info] 等待30 秒后,进行第1 次重复检查
+[2026-05-20 23:21:44] [GENERAL] [info] 23:21:44 : WAIT等待 10s...
+[2026-05-20 23:21:55] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+ <WAIT> 10
+ SMB.PORT2 GetPortInfo -RcvTrigRate rate
+ DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched
+ expr $sgNumMatched >= 1 && $rate >= 98 passed!
+[2026-05-20 23:21:55] [Check] [info] Index: 2.1
+Description: 在RIP条件下，组播数据流量可以转发，可以建立(S,G,SPT)
+Result: passed
+[2026-05-20 23:21:59] [Step] [info] Index: 3
+Description: 删除RIP后，配置静态路由，验证静态条件下的IGP的PIM功能
+[2026-05-20 23:22:05] [GENERAL] [info] 23:22:05 : WAIT等待 10s...
+[2026-05-20 23:22:15] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+ <WAIT> 10
+ SMB.PORT2 GetPortInfo -RcvTrigRate rate
+ DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched
+ expr $sgNumMatched >= 1 && $rate >= 98 passed!
+[2026-05-20 23:22:15] [Check] [info] Index: 3.1
+Description: 在静态路由条件下，组播数据流量可以转发，可以建立(S,G,SPT)
+Result: passed
+[2026-05-20 23:22:20] [Step] [info] Index: 4
+Description: 删除静态后，配置BGP，验证BGP下的PIM功能
+[2026-05-20 23:22:45] [GENERAL] [info] 23:22:45 : WAIT等待 10s...
+[2026-05-20 23:22:55] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+ <WAIT> 10
+ SMB.PORT2 GetPortInfo -RcvTrigRate rate
+ DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched
+ expr $sgNumMatched >= 1 && $rate >= 98 passed!
+[2026-05-20 23:22:55] [Check] [info] Index: 4.1
+Description: 在BGP条件下，组播数据流量可以转发，可以建立(S,G,SPT)
+Result: passed
+[2026-05-20 23:23:12] [GENERAL] [info] 23:23:12 : WAIT等待 30s...
+[2026-05-20 23:23:45] [GENERAL] [info] 23:23:45 : WAIT等待 10s...
+[2026-05-20 23:23:58] [GENERAL] [info] 23:23:58 : WAIT等待 10s...
+[2026-05-20 23:24:10] [Step] [info] Index: 5
+Description: 路由表变化导致组播路由/转发表项的刷新
+[2026-05-20 23:24:11] [GENERAL] [info] 23:24:11 : WAIT等待 10s...
+[2026-05-20 23:24:22] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+			 <WAIT> 10
+			 SMB.PORT2 GetPortInfo -RcvTrigRate rate
+			 DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched1 -upIntf upStreamIntf1
+			 set ifDUT1_UP [expr [string equal -nocase $intf(DUT1,PORT1) $upStreamIntf1] != -1 ]
+			 DUT3 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched3 -upIntf upStreamIntf3 -downIntf downStreamList3
+			 set ifDUT3_UP [expr [string equal -nocase $intf(DUT3,PORT3) $upStreamIntf3] != -1 ]
+			 set ifDUT3_DOWN [expr [string equal -nocase $intf(DUT3,PORT1) $downStreamList3] != -1 ]
+			 expr $sgNumMatched1 >= 1 && $sgNumMatched3 >= 1 && $rate >= 98 && $ifDUT1_UP && $ifDUT3_UP && $ifDUT3_DOWN passed!
+[2026-05-20 23:24:22] [Check] [info] Index: 5.1
+Description: 在DUT1连接的SMB上IGMP加入GROUP_A,DUT4连接的SMB发送组播数据。修改DUT3到DUT4链路的COST，使DUT1的RPF接口为DUT3的PORT1。
+			 检查组播数据转发路径应是DUT4-->DUT3-->DUT1,而且组播流量转发正常
+Result: passed
+[2026-05-20 23:24:24] [GENERAL] [info] 23:24:24 : WAIT等待 10s...
+[2026-05-20 23:24:35] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+			 <WAIT> 10
+			 SMB.PORT2 GetPortInfo -RcvTrigRate rate
+			 DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched1 -upIntf upStreamIntf1
+			 set ifDUT1_UP [expr [string equal -nocase $intf(DUT1,PORT5) $upStreamIntf1] != -1 ]
+			 DUT2 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched2 -upIntf upStreamIntf2 -downIntf downStreamList2
+			 set ifDUT2_UP [expr [string equal -nocase $intf(DUT2,PORT2) $upStreamIntf2] != -1 ]
+			 set ifDUT2_DOWN [expr [string equal -nocase $intf(DUT2,PORT5) $downStreamList2] != -1 ]
+			 expr $sgNumMatched1 >= 1 && $sgNumMatched2 >= 1 && $rate >= 98 && $ifDUT1_UP && $ifDUT2_UP && $ifDUT2_DOWN passed!
+[2026-05-20 23:24:35] [Check] [info] Index: 5.2
+Description: COST变化：恢复DUT3到DUT4链路的COST，修改DUT2与DUT4的COST，使DUT1的RPF接口为DUT2的PORT5。
+			 检查组播数据应是DUT4-->DUT2-->DUT1,而且组播流量转发正常
+Result: passed
+[2026-05-20 23:24:36] [GENERAL] [info] 23:24:36 : WAIT等待 10s...
+[2026-05-20 23:24:47] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+			 <WAIT> 10
+			 SMB.PORT2 GetPortInfo -RcvTrigRate rate
+			 DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched1 -upIntf upStreamIntf1
+			 set ifDUT1_UP [expr [string equal -nocase $intf(DUT1,PORT1) $upStreamIntf1] != -1 ]
+			 DUT3 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sgNumMatched3 -upIntf upStreamIntf3 -downIntf downStreamList3
+			 set ifDUT3_UP [expr [string equal -nocase $intf(DUT3,PORT3) $upStreamIntf3] != -1 ]
+			 set ifDUT3_DOWN [expr [string equal -nocase $intf(DUT3,PORT1) $downStreamList3] != -1 ]
+			 expr $sgNumMatched1 >= 1 && $sgNumMatched3 >= 1 && $rate >= 98 && $ifDUT1_UP && $ifDUT3_UP && $ifDUT3_DOWN passed!
+[2026-05-20 23:24:47] [Check] [info] Index: 5.3
+Description: 在DUT1连接的SMB上IGMP加入GROUP_A,DUT4连接的SMB发送组播数据。配置静态路由使DUT1的RPF接口为DUT3的PORT1。
+			 检查组播数据应是DUT4-->DUT3-->DUT1,而且组播流量转发正常
+Result: passed
+[2026-05-20 23:24:52] [GENERAL] [info] 23:24:52 : WAIT等待 30s...
+[2026-05-20 23:25:25] [Step] [info] Index: 6
+Description: ECMP情况下，不设置组播负载分担时，选择IP大的为上游入接口
+[2026-05-20 23:25:31] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -flag sg -srIP $addr(SMB,PORT1) -gIP $Group_A_net -gMask 24 -sgMatch sg
+ expr $sg == 0 passed!
+[2026-05-20 23:25:31] [Check] [info] Index: 6.1
+Description: 避免干扰，DUT1上应该没有GROUP_A相关的表项
+Result: passed
+[2026-05-20 23:25:31] [GENERAL] [info] Custom check arguments DUT1 getPimRPInfo -rp rpipAddr
+ expr [string first $rIDDUT3 $rpipAddr ] == -1 && [string first $rIDDUT4 $rpipAddr ] != -1 failed!
+[2026-05-20 23:25:31] [GENERAL] [info] 等待30 秒后,进行第1 次重复检查
+[2026-05-20 23:26:02] [GENERAL] [info] Custom check arguments DUT1 getPimRPInfo -rp rpipAddr
+ expr [string first $rIDDUT3 $rpipAddr ] == -1 && [string first $rIDDUT4 $rpipAddr ] != -1 passed!
+[2026-05-20 23:26:02] [Check] [info] Index: 6.2
+Description: DUT3 C-RP的loopback做SHUTDOWN，配置DUT4的loopback为RP。
+Result: passed
+[2026-05-20 23:26:03] [GENERAL] [info] 23:26:03 : WAIT等待 10s...
+[2026-05-20 23:26:16] [GENERAL] [info] 23:26:16 : WAIT等待 10s...
+[2026-05-20 23:26:27] [GENERAL] [info] 23:26:27 : WAIT等待 10s...
+[2026-05-20 23:26:41] [GENERAL] [info] 23:26:41 : WAIT等待 10s...
+[2026-05-20 23:26:52] [Check] [info] Index: 6.3
+Description: 在DUT4上发送10个组的组播数据，在DUT1上接收组播数据。DUT1到源的路由等价（下一跳分别是DUT2的PORT5和DUT3的PORT1）
+Result: passed
+[2026-05-20 23:27:07] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -flag sg -srIP $addr(SMB,PORT1) -gIP $Group_A_net -gMask 24 -inIntf $intf_select -sgMatch sg
+ expr $sg >= 10 passed!
+[2026-05-20 23:27:07] [Check] [info] Index: 6.4
+Description: 判断等价情况下，未设置负载分担，流量应IP地址大的作为上游接口。Ten-GigabitEthernet2/0/6 为10个组的组播表项(S,G)入接口
+Result: passed
+[2026-05-20 23:27:39] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -flag sg -srIP $addr(SMB,PORT1) -gIP $Group_A_net -gMask 24 -inIntf $intf(DUT1,PORT5) -sgMatch sg1 
+				 DUT1 getPimRtInfo -flag sg -srIP $addr(SMB,PORT1) -gIP $Group_A_net -gMask 24 -inIntf $intf(DUT1,PORT1) -sgMatch sg2 
+				 expr [expr $sg1 + $sg2] >= 10 && $sg1 >= 1 && $sg2 >= 1 passed!
+[2026-05-20 23:27:39] [Check] [info] Index: 6.5
+Description: DTU1设置source-group方式负载分担，两个EMCP接口应能形成(S,G,RPT)的负载分担。
+Result: passed
+[2026-05-20 23:28:11] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -flag sg -srIP $addr(SMB,PORT1) -gIP $Group_A_net -gMask 24 -inIntf $intf(DUT1,PORT5) -sgMatch sg1 
+				 DUT1 getPimRtInfo -flag sg -srIP $addr(SMB,PORT1) -gIP $Group_A_net -gMask 24 -inIntf $intf(DUT1,PORT1) -sgMatch sg2 
+				 expr [expr $sg1 + $sg2] >= 10 && $sg1 >= 1 && $sg2 >= 1 passed!
+[2026-05-20 23:28:11] [Check] [info] Index: 6.6
+Description: DTU1设置source-group方式负载分担，并且进行SPT切换，两个EMCP接口应能形成(S,G,SPT)的负载分担。
+Result: passed
+[2026-05-20 23:28:17] [GENERAL] [info] 23:28:17 : WAIT等待 30s...
+[2026-05-20 23:28:47] [Step] [info] Index: 7
+Description: 验证下游出接口的定期刷新，在300秒时间内，转发报文未丢包
+[2026-05-20 23:28:51] [GENERAL] [info] 23:28:51 : WAIT等待 10s...
+[2026-05-20 23:29:03] [GENERAL] [info] 23:29:03 : WAIT等待 10s...
+[2026-05-20 23:29:14] [GENERAL] [info] 23:29:14 : WAIT等待 10s...
+[2026-05-20 23:29:26] [GENERAL] [info] 23:29:26 : WAIT等待 10s...
+[2026-05-20 23:29:40] [GENERAL] [info] 23:29:40 : WAIT等待 305s...
+[2026-05-20 23:34:46] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+				 SMB.PORT1 Run
+				 <WAIT> 305 
+				 SMB.PORT1 Stop
+				 SMB.PORT2 GetPortInfo -RcvTrig count
+				 expr $count >= 3000 passed!
+[2026-05-20 23:34:46] [Check] [info] Index: 7.1
+Description: 先通过数据流量在被测设备上建立相关的(S,G)。然后在DUT4连接的SMB上发送 10PPS，总数3000个组播数据报文。持续时长为300秒。验证转发未丢包
+Result: passed
+[2026-05-20 23:34:49] [GENERAL] [info] 23:34:49 : WAIT等待 30s...
+[2026-05-20 23:35:19] [Step] [info] Index: 8
+Description: 将DUT2与DUT4之间链路SHUTDOWN，目的是使DUT4的组播下游接口为PORT3
+		在连接DUT1的SMB上发送GROUP_A的IGMP报文，在连接DUT4的SMB上发送GROUP_A组播数据流量
+[2026-05-20 23:35:28] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg -downIntf downStreamList
+				 set chk [expr [string first [get_abbr_portname $intf(DUT4,PORT3)] [get_abbr_portname $downStreamList]] != -1]
+				 expr $sg && $chk passed!
+[2026-05-20 23:35:28] [Check] [info] Index: 8.1
+Description: DUT4的组播表项存在(S,G),且存在下游接口Ten-GigabitEthernet2/0/3
+Result: passed
+[2026-05-20 23:35:28] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rate
+			 expr $rate >= 98 failed!
+[2026-05-20 23:35:28] [GENERAL] [info] 等待30 秒后,进行第1 次重复检查
+[2026-05-20 23:35:58] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rate
+			 expr $rate >= 98 passed!
+[2026-05-20 23:35:58] [Check] [info] Index: 8.2
+Description: 组播流量转发正常
+Result: passed
+[2026-05-20 23:35:58] [Step] [info] Index: 9
+Description: 停止发送组播数据流量，验证DUT4组播路由表项的老化
+[2026-05-20 23:36:01] [GENERAL] [info] 23:36:01 : WAIT等待 180s...
+[2026-05-20 23:39:01] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg -downIntf downStreamList
+	 set chk [expr [string first [get_abbr_portname $intf(DUT4,PORT3)] [get_abbr_portname $downStreamList]] != -1]
+	 expr $sg && $chk passed!
+[2026-05-20 23:39:01] [Check] [info] Index: 9.1
+Description: 停止组播数据流量180秒后，DUT4的(S,G)应还未老化
+Result: passed
+[2026-05-20 23:39:01] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:39:01] [GENERAL] [info] 等待30 秒后,进行第1 次重复检查
+[2026-05-20 23:39:32] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:39:32] [GENERAL] [info] 等待30 秒后,进行第2 次重复检查
+[2026-05-20 23:40:02] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:40:02] [GENERAL] [info] 等待30 秒后,进行第3 次重复检查
+[2026-05-20 23:40:32] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:40:32] [GENERAL] [info] 等待30 秒后,进行第4 次重复检查
+[2026-05-20 23:41:03] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:41:03] [GENERAL] [info] 等待30 秒后,进行第5 次重复检查
+[2026-05-20 23:41:33] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:41:33] [GENERAL] [info] 等待30 秒后,进行第6 次重复检查
+[2026-05-20 23:42:03] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:42:03] [GENERAL] [info] 等待30 秒后,进行第7 次重复检查
+[2026-05-20 23:42:34] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:42:34] [GENERAL] [info] 等待30 秒后,进行第8 次重复检查
+[2026-05-20 23:43:04] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:43:04] [GENERAL] [info] 等待30 秒后,进行第9 次重复检查
+[2026-05-20 23:43:34] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:43:34] [GENERAL] [info] 等待30 秒后,进行第10 次重复检查
+[2026-05-20 23:44:05] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 failed!
+[2026-05-20 23:44:05] [GENERAL] [info] 等待30 秒后,进行第11 次重复检查
+[2026-05-20 23:44:35] [GENERAL] [info] Custom check arguments DUT4 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg
+ expr $sg == 0 passed!
+[2026-05-20 23:44:35] [Check] [info] Index: 9.2
+Description: 停止组播数据流量210秒后，DUT4的(S,G)应超时老化
+Result: passed
+[2026-05-20 23:44:39] [Step] [info] Index: 10
+Description: 转发报文大于MTU时，需要分片转发
+[2026-05-20 23:44:41] [GENERAL] [info] 23:44:41 : WAIT等待 10s...
+[2026-05-20 23:44:52] [GENERAL] [info] 23:44:52 : WAIT等待 10s...
+[2026-05-20 23:45:04] [GENERAL] [info] 23:45:04 : WAIT等待 10s...
+[2026-05-20 23:45:15] [GENERAL] [info] 23:45:15 : WAIT等待 10s...
+[2026-05-20 23:45:27] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -flag sg -gIP $Group_A_first -srIP $addr(SMB,PORT1) -sgMatch sg -upIntf upStreamIntf
+ expr $sg >= 1 && [expr [string first [get_abbr_portname $intf(DUT1,PORT1)] [get_abbr_portname $upStreamIntf]] != -1 ] passed!
+[2026-05-20 23:45:27] [Check] [info] Index: 10.1
+Description: 判断DUT1上的(S,G,SPT)上游接口为到DUT3的GigabitEthernet2/0/0
+Result: passed
+[2026-05-20 23:45:27] [GENERAL] [info] 23:45:27 : WAIT等待 5s...
+[2026-05-20 23:45:32] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+				 <WAIT> 5
+				 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+				 expr $RxGrate_A >= 98 passed!
+[2026-05-20 23:45:32] [Check] [info] Index: 10.2
+Description: 组播流量发送包长为1000 速率 100pps，未分片时预期HUB上收到组播速率也应为100pps
+Result: passed
+[2026-05-20 23:45:34] [GENERAL] [info] 23:45:34 : WAIT等待 10s...
+[2026-05-20 23:45:45] [GENERAL] [info] 23:45:45 : WAIT等待 5s...
+[2026-05-20 23:45:50] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:45:50] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-20 23:46:00] [GENERAL] [info] 23:46:00 : WAIT等待 5s...
+[2026-05-20 23:46:05] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:46:05] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-20 23:46:15] [GENERAL] [info] 23:46:15 : WAIT等待 5s...
+[2026-05-20 23:46:20] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:46:20] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-20 23:46:31] [GENERAL] [info] 23:46:31 : WAIT等待 5s...
+[2026-05-20 23:46:36] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:46:36] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-20 23:46:46] [GENERAL] [info] 23:46:46 : WAIT等待 5s...
+[2026-05-20 23:46:51] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:46:51] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-20 23:47:01] [GENERAL] [info] 23:47:01 : WAIT等待 5s...
+[2026-05-20 23:47:06] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:47:06] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-20 23:47:16] [GENERAL] [info] 23:47:16 : WAIT等待 5s...
+[2026-05-20 23:47:21] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:47:21] [GENERAL] [info] 等待10 秒后,进行第7 次重复检查
+[2026-05-20 23:47:31] [GENERAL] [info] 23:47:31 : WAIT等待 5s...
+[2026-05-20 23:47:36] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:47:36] [GENERAL] [info] 等待10 秒后,进行第8 次重复检查
+[2026-05-20 23:47:46] [GENERAL] [info] 23:47:46 : WAIT等待 5s...
+[2026-05-20 23:47:51] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:47:51] [GENERAL] [info] 等待10 秒后,进行第9 次重复检查
+[2026-05-20 23:48:02] [GENERAL] [info] 23:48:02 : WAIT等待 5s...
+[2026-05-20 23:48:07] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:48:07] [GENERAL] [info] 等待10 秒后,进行第10 次重复检查
+[2026-05-20 23:48:17] [GENERAL] [info] 23:48:17 : WAIT等待 5s...
+[2026-05-20 23:48:22] [GENERAL] [info] Custom check arguments SMB.PORT2 Clear
+					 <WAIT> 5
+					 SMB.PORT2 GetPortInfo -RcvTrigRate RxGrate_A
+					 expr $RxGrate_A >= 190 failed!
+[2026-05-20 23:48:22] [Check] [info] Index: 10.3
+Description: 修改DUT3连接HUB的出接口MTU为700。组播数据报文需要分片，预期在HUB上捕获速率 200pps。
+Result: failed
+[2026-05-20 23:48:22] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "组播数据转发不通，或速率不是预期的200pps。 测试中的接收速率是$RxGrate_A pps "
+[2026-05-20 23:48:22] [GENERAL] [info] 测试调试信息：  组播数据转发不通，或速率不是预期的200pps。 测试中的接收速率是100 pps
+[2026-05-20 23:48:22] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+RxGrate_A: 100
+[2026-05-20 23:48:26] [GENERAL] [info] 23:48:26 : WAIT等待 30s...
+[2026-05-20 23:48:27] [Step] [info] Index: 11
+Description: 检查DUT1当前的BSR为DUT4的4.4.4.4
+[2026-05-20 23:48:28] [Check] [info] Index: 11.1
+Description: 判断DUT1上的BSR,预期结果为 4.4.4.4
+Result: skip
+[2026-05-20 23:48:28] [Step] [info] Index: 12
+Description: 在HUB连接的SMB发送携带GROUP_A，BSR和RP地址都为为DUT4环回口的BSR报文，IP源地址为DUT3连接HUB的接口IP。预期在DUT1上可以学到GROUP_A的RP信息
+[2026-05-20 23:48:30] [GENERAL] [info] 23:48:30 : WAIT等待 10s...
+[2026-05-20 23:48:32] [GENERAL] [info] 23:48:32 : WAIT等待 10s...
+[2026-05-20 23:48:33] [Check] [info] Index: 12.1
+Description: 判断DUT1上的RP信息,可以处理SMB发送的BSR消息，学习到GROUP_A的RP信息
+Result: skip
+[2026-05-20 23:48:33] [Step] [info] Index: 13
+Description: 验证BSR报文IP源地址不在邻居列表内的处理：在HUB连接的SMB发送BSR报文，组信息修改为GROUP_B,IP源地址修改为不是DUT1邻居的IP地址
+[2026-05-20 23:48:41] [GENERAL] [info] 23:48:41 : WAIT等待 10s...
+[2026-05-20 23:48:41] [Check] [info] Index: 13.1
+Description: 判断DUT1上的RP信息,应不处理SMB发送的BSR消息，不能学习到GROUP_B的RP信息
+Result: skip
+[2026-05-20 23:48:41] [Step] [info] Index: 14
+Description: 验证BSR内的IP不可达的BSR报文处理：在HUB连接的SMB发送BSR报文，组信息为GROUP_B,RP为DUT4环回口。BSR报文内BSR址修改为DUT1不可达的IP地址（8.8.8.8），IP报文的源IP为DUT3的20.29.52.1
+[2026-05-20 23:48:47] [GENERAL] [info] 23:48:47 : WAIT等待 10s...
+[2026-05-20 23:48:48] [Check] [info] Index: 14.1
+Description: 判断DUT1上的RP信息,应不处理SMB发送的BSR消息，不能学习到GROUP_B的RP信息
+Result: skip
+[2026-05-20 23:48:50] [GENERAL] [info] 23:48:50 : WAIT等待 30s...
+[2026-05-20 23:48:50] [Step] [info] Index: 15
+Description: 在DUT1的SMB上IGMP加入GROUP_A,DUT4连接的SMB发送GROUP_A的数据。检查DUT1到GROUP_A源IP的 multicast rpf-info可以看到
+ RPF neighbor: 213.38.163.7 Referenced route type: unicast . Route selection rule: preference-preferred 
+[2026-05-20 23:48:53] [GENERAL] [info] 23:48:53 : WAIT等待 10s...
+[2026-05-20 23:48:54] [GENERAL] [info] 23:48:54 : WAIT等待 10s...
+[2026-05-20 23:48:55] [GENERAL] [info] 23:48:55 : WAIT等待 10s...
+[2026-05-20 23:48:56] [GENERAL] [info] 23:48:56 : WAIT等待 10s...
+[2026-05-20 23:48:57] [Check] [info] Index: 15.1
+Description: 检查DUT1到GROUP_A源IP 192.150.243.8 的 multicast rpf-info
+Result: skip
+[2026-05-20 23:48:57] [Step] [info] Index: 16
+Description: 设置静态组播路由，检查DUT1到GROUP_A源IP的 multicast rpf-info可以看到
+ RPF neighbor: 20.29.52.1 Referenced route type: multicast static . Route selection rule: preference-preferred 
+[2026-05-20 23:48:58] [Check] [info] Index: 16.1
+Description: 检查DUT1到GROUP_A源IP 192.150.243.8 的 multicast rpf-info
+Result: skip
+[2026-05-20 23:48:58] [Step] [info] Index: 17
+Description: 在DUT1上配置组播静态路由使用最长匹配，并把静态路由的优先级改为20（小于OSPF的10），检查DUT1到GROUP_A源IP的 multicast rpf-info可以看到
+ RPF neighbor: 213.38.163.7 Referenced route type: igp . Route selection rule: longest-match 
+[2026-05-20 23:49:02] [Check] [info] Index: 17.1
+Description: 检查DUT1到GROUP_A源IP 192.150.243.8 的 multicast rpf-info
+Result: skip
+[2026-05-20 23:49:07] [GENERAL] [info] 23:49:07 : WAIT等待 30s...
+[2026-05-20 23:49:09] [Step] [info] Index: 18
+Description: RPT共享树的维护过程是通过接收端向RP周期性的发送(S,G,RPT)加入报文实现
+[2026-05-20 23:49:13] [Check] [info] Index: 18.1
+Description: DUT2到DUT4之间的COST修改为5，DUT1设置永不切换。避免干扰，先检查DUT1路由器不会存在GROUP_A的(S,G)
+Result: skip
+[2026-05-20 23:49:14] [GENERAL] [info] 23:49:14 : WAIT等待 10s...
+[2026-05-20 23:49:15] [GENERAL] [info] 23:49:15 : WAIT等待 10s...
+[2026-05-20 23:49:17] [GENERAL] [info] 23:49:17 : WAIT等待 10s...
+[2026-05-20 23:49:18] [GENERAL] [info] 23:49:18 : WAIT等待 10s...
+[2026-05-20 23:49:18] [Check] [info] Index: 18.2
+Description: 从连接DUT1的SMB IGMP加入组A，连接DUT4的SMB发送GROUP_A的组播数据，检查DUT1是否建立(*,g)和(S,G),而且(S,G)的上游接口为到RP(DUT3)的接口.在DUT2上没有GROUP_A的(S，G)
+Result: skip
+[2026-05-20 23:49:19] [GENERAL] [info] 23:49:19 : WAIT等待 10s...
+[2026-05-20 23:49:21] [Check] [info] Index: 18.3
+Description: 验证在DUT1上周期向RP发送JP报文,180秒发送的J/P报文大于等于3个
+Result: skip
+[2026-05-20 23:49:21] [Step] [info] Index: 19
+Description: SPT源树的维护过程是通过接收端向组播源周期性的发送(S,G,SPT)加入报文，同时向RP发送(*,G)加入及(S,G,RPT)剪枝报文实现
+[2026-05-20 23:49:24] [GENERAL] [info] 23:49:24 : WAIT等待 10s...
+[2026-05-20 23:49:26] [Check] [info] Index: 19.1
+Description: 设置DUT1进行SPT切换。然后查看DUT1的GROUP_A组播表项进行了SPT切换。存在(S,G),上游接口为到DUT2的接口
+Result: skip
+[2026-05-20 23:49:26] [GENERAL] [info] 23:49:26 : WAIT等待 180s...
+[2026-05-20 23:49:32] [GENERAL] [info] 23:49:32 : WAIT等待 30s...
+[2026-05-20 23:49:39] [GENERAL] [info] 23:49:39 : WAIT等待 10s...
+[2026-05-20 23:49:43] [Step] [info] Index: 20
+Description: 通过抓包可以看到DUT1连续发出多个JP报文
+[2026-05-20 23:49:46] [GENERAL] [info] 23:49:46 : WAIT等待 10s...
+[2026-05-20 23:49:47] [GENERAL] [info] 23:49:47 : WAIT等待 60s...
+[2026-05-20 23:49:47] [GENERAL] [info] 23:49:47 : WAIT等待 10s...
+[2026-05-20 23:49:47] [Check] [info] Index: 20.1
+Description: 能够检测DUT1约每60秒发送多个JP报文
+Result: skip
+[2026-05-20 23:49:52] [GENERAL] [info] 23:49:52 : WAIT等待 30s...
+[2026-05-20 23:51:05] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:05] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:05] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:51:06] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 23:51:06] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:51:06] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:51:11] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:11] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:11] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:51:13] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-20 23:51:13] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:51:13] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:51:18] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:18] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:18] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:51:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:51:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:51:20] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:51:25] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:25] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:25] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:51:26] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:51:26] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:51:26] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:51:39] [GENERAL] [info] 
+[2026-05-20 23:51:39] [TestCase] [info] CHECK项执行时间: 1140.039s
+[2026-05-20 23:51:39] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:51:39] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 4
+[2026-05-20 23:51:39] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:51:39] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:51:39] [Device] [info] 设备窗口日志:
+[2026-05-20 23:51:39] [Device] [info] DUT3: <a href="DUT1_231681_42040999_20260520231502.log" target="_blank">DUT1_231681_42040999_20260520231502</a><div>&nbsp;</div>
+DUT4: <a href="DUT4_231681_42040999_20260520231507.log" target="_blank">DUT4_231681_42040999_20260520231507</a><div>&nbsp;</div>
+DUT1: <a href="DUT3_231681_42040999_20260520231512.log" target="_blank">DUT3_231681_42040999_20260520231512</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231681_42040999_20260520231517.log" target="_blank">DUT2_231681_42040999_20260520231517</a><div>&nbsp;</div>
+[2026-05-20 23:51:39] [TestInstrument] [info] TestMaster: <a href="TestMaster_PIM-SMv2_20.1.6.13.2.8.1_1_1_2_20260520231502.xml" target="_blank">TestMaster_PIM-SMv2_20.1.6.13.2.8.1_1_1_2_20260520231502</a><div>&nbsp;</div>
+[2026-05-20 23:51:39] [GENERAL] [info] TestCase End

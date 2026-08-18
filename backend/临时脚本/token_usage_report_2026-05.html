@@ -1,0 +1,904 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token使用统计月报 - 2026-05</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1890ff;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #1890ff;
+            margin: 0;
+        }
+        .header .subtitle {
+            color: #666;
+            margin-top: 10px;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .summary-box h2 {
+            margin: 0 0 15px 0;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .summary-item {
+            text-align: center;
+        }
+        .summary-item .value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .summary-item .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        h2 {
+            color: #333;
+            border-left: 4px solid #1890ff;
+            padding-left: 10px;
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+        .top-user {
+            background-color: #fffbe6;
+        }
+        .top-user:nth-child(1) {
+            background-color: #ffd700;
+            color: #333;
+        }
+        .top-user:nth-child(2) {
+            background-color: #c0c0c0;
+            color: #333;
+        }
+        .top-user:nth-child(3) {
+            background-color: #cd7f32;
+            color: #333;
+        }
+        .footer {
+            text-align: center;
+            color: #999;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .highlight {
+            color: #1890ff;
+            font-weight: bold;
+        }
+        .group-summary {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Token使用统计月报</h1>
+            <div class="subtitle">
+                报告月份: 2026-05 | 生成日期: 2026-05-09
+            </div>
+        </div>
+        
+        <!-- 总体统计 -->
+        <div class="summary-box">
+            <h2>📈 本月总体使用情况</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="value">42</div>
+                    <div class="label">活跃用户数</div>
+                </div>
+                <div class="summary-item">
+                    <div class="value">122.66M</div>
+                    <div class="label">总Token消耗</div>
+                </div>
+                <div class="summary-item">
+                    <div class="value">4556</div>
+                    <div class="label">总调用次数</div>
+                </div>
+                <div class="summary-item">
+                    <div class="value">2.92M</div>
+                    <div class="label">人均Token消耗</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top10用户 -->
+        <h2>🏆 Token使用量 Top10 用户</h2>
+        <table>
+            <tr>
+                <th>排名</th>
+                <th>用户名</th>
+                <th>所属组</th>
+                <th>调用次数</th>
+                <th>输入Token</th>
+                <th>输出Token</th>
+                <th>总Token</th>
+            </tr>
+            
+            <tr class="top-user">
+                <td><strong>1</strong></td>
+                <td>xuwei05999</td>
+                <td>系统</td>
+                <td>732</td>
+                <td>21.21M</td>
+                <td>200.26K</td>
+                <td><strong>21.41M</strong></td>
+            </tr>
+
+            <tr class="top-user">
+                <td><strong>2</strong></td>
+                <td>guorao23702</td>
+                <td>ROUTE</td>
+                <td>458</td>
+                <td>18.42M</td>
+                <td>93.16K</td>
+                <td><strong>18.51M</strong></td>
+            </tr>
+
+            <tr class="top-user">
+                <td><strong>3</strong></td>
+                <td>l07873</td>
+                <td>未分组</td>
+                <td>412</td>
+                <td>12.58M</td>
+                <td>67.75K</td>
+                <td><strong>12.64M</strong></td>
+            </tr>
+
+            <tr class="top-user">
+                <td><strong>4</strong></td>
+                <td>huatingting27923</td>
+                <td>WAN</td>
+                <td>355</td>
+                <td>9.88M</td>
+                <td>39.65K</td>
+                <td><strong>9.92M</strong></td>
+            </tr>
+
+            <tr class="top-user">
+                <td><strong>5</strong></td>
+                <td>q57185</td>
+                <td>未分组</td>
+                <td>278</td>
+                <td>9.46M</td>
+                <td>61.58K</td>
+                <td><strong>9.52M</strong></td>
+            </tr>
+
+            <tr class="top-user">
+                <td><strong>6</strong></td>
+                <td>h41863</td>
+                <td>未分组</td>
+                <td>274</td>
+                <td>8.30M</td>
+                <td>72.92K</td>
+                <td><strong>8.37M</strong></td>
+            </tr>
+
+            <tr class="top-user">
+                <td><strong>7</strong></td>
+                <td>huangkang24464</td>
+                <td>IP/VPN</td>
+                <td>232</td>
+                <td>7.33M</td>
+                <td>103.55K</td>
+                <td><strong>7.44M</strong></td>
+            </tr>
+
+            <tr class="top-user">
+                <td><strong>8</strong></td>
+                <td>miaozhichao16136</td>
+                <td>wlan</td>
+                <td>351</td>
+                <td>7.34M</td>
+                <td>41.26K</td>
+                <td><strong>7.38M</strong></td>
+            </tr>
+
+            <tr class="top-user">
+                <td><strong>9</strong></td>
+                <td>caohaofengys44176</td>
+                <td>wlan</td>
+                <td>174</td>
+                <td>6.18M</td>
+                <td>36.53K</td>
+                <td><strong>6.22M</strong></td>
+            </tr>
+
+            <tr class="top-user">
+                <td><strong>10</strong></td>
+                <td>wubo09416</td>
+                <td>SUPPORT</td>
+                <td>59</td>
+                <td>2.20M</td>
+                <td>4.52K</td>
+                <td><strong>2.21M</strong></td>
+            </tr>
+
+        </table>
+        
+        <!-- 各组统计 -->
+        <h2>📊 各组Token使用统计</h2>
+        <table>
+            <tr>
+                <th>组名</th>
+                <th>用户数</th>
+                <th>总调用次数</th>
+                <th>输入Token</th>
+                <th>输出Token</th>
+                <th>总Token</th>
+                <th>人均Token</th>
+                <th>人均调用次数</th>
+            </tr>
+            
+            <tr>
+                <td><strong>未分组</strong></td>
+                <td>4</td>
+                <td>979</td>
+                <td>30.33M</td>
+                <td>202.49K</td>
+                <td><strong>30.54M</strong></td>
+                <td>7.63M</td>
+                <td>244.75</td>
+            </tr>
+
+            <tr>
+                <td><strong>ROUTE</strong></td>
+                <td>7</td>
+                <td>651</td>
+                <td>22.21M</td>
+                <td>144.44K</td>
+                <td><strong>22.35M</strong></td>
+                <td>3.19M</td>
+                <td>93.0</td>
+            </tr>
+
+            <tr>
+                <td><strong>系统</strong></td>
+                <td>2</td>
+                <td>771</td>
+                <td>21.42M</td>
+                <td>203.78K</td>
+                <td><strong>21.62M</strong></td>
+                <td>10.81M</td>
+                <td>385.5</td>
+            </tr>
+
+            <tr>
+                <td><strong>wlan</strong></td>
+                <td>9</td>
+                <td>863</td>
+                <td>18.27M</td>
+                <td>151.81K</td>
+                <td><strong>18.43M</strong></td>
+                <td>2.05M</td>
+                <td>95.89</td>
+            </tr>
+
+            <tr>
+                <td><strong>WAN</strong></td>
+                <td>6</td>
+                <td>448</td>
+                <td>11.40M</td>
+                <td>54.23K</td>
+                <td><strong>11.46M</strong></td>
+                <td>1.91M</td>
+                <td>74.67</td>
+            </tr>
+
+            <tr>
+                <td><strong>IP/VPN</strong></td>
+                <td>3</td>
+                <td>389</td>
+                <td>9.97M</td>
+                <td>127.61K</td>
+                <td><strong>10.10M</strong></td>
+                <td>3.37M</td>
+                <td>129.67</td>
+            </tr>
+
+            <tr>
+                <td><strong>LAN</strong></td>
+                <td>3</td>
+                <td>200</td>
+                <td>3.52M</td>
+                <td>75.26K</td>
+                <td><strong>3.59M</strong></td>
+                <td>1.20M</td>
+                <td>66.67</td>
+            </tr>
+
+            <tr>
+                <td><strong>SUPPORT</strong></td>
+                <td>3</td>
+                <td>75</td>
+                <td>2.28M</td>
+                <td>6.07K</td>
+                <td><strong>2.28M</strong></td>
+                <td>761.00K</td>
+                <td>25.0</td>
+            </tr>
+
+            <tr>
+                <td><strong>开发</strong></td>
+                <td>2</td>
+                <td>136</td>
+                <td>1.68M</td>
+                <td>29.44K</td>
+                <td><strong>1.71M</strong></td>
+                <td>856.52K</td>
+                <td>68.0</td>
+            </tr>
+
+            <tr>
+                <td><strong>miniware</strong></td>
+                <td>2</td>
+                <td>43</td>
+                <td>511.33K</td>
+                <td>3.47K</td>
+                <td><strong>514.79K</strong></td>
+                <td>257.40K</td>
+                <td>21.5</td>
+            </tr>
+
+            <tr>
+                <td><strong>SEC</strong></td>
+                <td>1</td>
+                <td>1</td>
+                <td>70.01K</td>
+                <td>85</td>
+                <td><strong>70.10K</strong></td>
+                <td>70.10K</td>
+                <td>1.0</td>
+            </tr>
+
+        </table>
+        
+        <!-- 各组详细用户列表 -->
+        <h2>📋 各组用户详细使用情况</h2>
+        
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">未分组组 (共4人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>l07873</td>
+                    <td>412</td>
+                    <td>12.58M</td>
+                    <td>67.75K</td>
+                    <td>12.64M</td>
+                </tr>
+
+                <tr>
+                    <td>q57185</td>
+                    <td>278</td>
+                    <td>9.46M</td>
+                    <td>61.58K</td>
+                    <td>9.52M</td>
+                </tr>
+
+                <tr>
+                    <td>h41863</td>
+                    <td>274</td>
+                    <td>8.30M</td>
+                    <td>72.92K</td>
+                    <td>8.37M</td>
+                </tr>
+
+                <tr>
+                    <td>模型测试</td>
+                    <td>15</td>
+                    <td>90</td>
+                    <td>240</td>
+                    <td>330</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">ROUTE组 (共7人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>guorao23702</td>
+                    <td>458</td>
+                    <td>18.42M</td>
+                    <td>93.16K</td>
+                    <td>18.51M</td>
+                </tr>
+
+                <tr>
+                    <td>suping07268</td>
+                    <td>41</td>
+                    <td>1.63M</td>
+                    <td>19.42K</td>
+                    <td>1.65M</td>
+                </tr>
+
+                <tr>
+                    <td>hongtao16540</td>
+                    <td>41</td>
+                    <td>1.01M</td>
+                    <td>14.48K</td>
+                    <td>1.03M</td>
+                </tr>
+
+                <tr>
+                    <td>wangzhen19929</td>
+                    <td>86</td>
+                    <td>825.80K</td>
+                    <td>16.28K</td>
+                    <td>842.08K</td>
+                </tr>
+
+                <tr>
+                    <td>zhantongkang31856</td>
+                    <td>15</td>
+                    <td>192.79K</td>
+                    <td>536</td>
+                    <td>193.33K</td>
+                </tr>
+
+                <tr>
+                    <td>liming23510</td>
+                    <td>6</td>
+                    <td>103.77K</td>
+                    <td>239</td>
+                    <td>104.01K</td>
+                </tr>
+
+                <tr>
+                    <td>xupanpan32537</td>
+                    <td>4</td>
+                    <td>26.65K</td>
+                    <td>327</td>
+                    <td>26.98K</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">系统组 (共2人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>xuwei05999</td>
+                    <td>732</td>
+                    <td>21.21M</td>
+                    <td>200.26K</td>
+                    <td>21.41M</td>
+                </tr>
+
+                <tr>
+                    <td>xuhuacheng16739</td>
+                    <td>39</td>
+                    <td>204.56K</td>
+                    <td>3.52K</td>
+                    <td>208.08K</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">wlan组 (共9人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>miaozhichao16136</td>
+                    <td>351</td>
+                    <td>7.34M</td>
+                    <td>41.26K</td>
+                    <td>7.38M</td>
+                </tr>
+
+                <tr>
+                    <td>caohaofengys44176</td>
+                    <td>174</td>
+                    <td>6.18M</td>
+                    <td>36.53K</td>
+                    <td>6.22M</td>
+                </tr>
+
+                <tr>
+                    <td>liuhongyanys47652</td>
+                    <td>121</td>
+                    <td>1.70M</td>
+                    <td>22.58K</td>
+                    <td>1.73M</td>
+                </tr>
+
+                <tr>
+                    <td>heshihangys48682</td>
+                    <td>64</td>
+                    <td>692.30K</td>
+                    <td>4.71K</td>
+                    <td>697.01K</td>
+                </tr>
+
+                <tr>
+                    <td>liboys45059</td>
+                    <td>47</td>
+                    <td>687.51K</td>
+                    <td>9.37K</td>
+                    <td>696.88K</td>
+                </tr>
+
+                <tr>
+                    <td>songluningys47901</td>
+                    <td>28</td>
+                    <td>475.27K</td>
+                    <td>20.95K</td>
+                    <td>496.21K</td>
+                </tr>
+
+                <tr>
+                    <td>anxinchenkf56729</td>
+                    <td>39</td>
+                    <td>431.97K</td>
+                    <td>8.88K</td>
+                    <td>440.85K</td>
+                </tr>
+
+                <tr>
+                    <td>wanghongwei05995</td>
+                    <td>31</td>
+                    <td>388.61K</td>
+                    <td>6.14K</td>
+                    <td>394.74K</td>
+                </tr>
+
+                <tr>
+                    <td>huzhixuys44970</td>
+                    <td>8</td>
+                    <td>370.24K</td>
+                    <td>1.41K</td>
+                    <td>371.65K</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">WAN组 (共6人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>huatingting27923</td>
+                    <td>355</td>
+                    <td>9.88M</td>
+                    <td>39.65K</td>
+                    <td>9.92M</td>
+                </tr>
+
+                <tr>
+                    <td>huangjinpu15944</td>
+                    <td>45</td>
+                    <td>836.24K</td>
+                    <td>8.06K</td>
+                    <td>844.30K</td>
+                </tr>
+
+                <tr>
+                    <td>qushengjie20009</td>
+                    <td>22</td>
+                    <td>300.26K</td>
+                    <td>2.29K</td>
+                    <td>302.55K</td>
+                </tr>
+
+                <tr>
+                    <td>yesongwei22037</td>
+                    <td>15</td>
+                    <td>274.23K</td>
+                    <td>3.40K</td>
+                    <td>277.62K</td>
+                </tr>
+
+                <tr>
+                    <td>cenjianan32453</td>
+                    <td>10</td>
+                    <td>83.69K</td>
+                    <td>801</td>
+                    <td>84.49K</td>
+                </tr>
+
+                <tr>
+                    <td>gumengyuan26307</td>
+                    <td>1</td>
+                    <td>29.84K</td>
+                    <td>30</td>
+                    <td>29.88K</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">IP/VPN组 (共3人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>huangkang24464</td>
+                    <td>232</td>
+                    <td>7.33M</td>
+                    <td>103.55K</td>
+                    <td>7.44M</td>
+                </tr>
+
+                <tr>
+                    <td>cailinzhi22527</td>
+                    <td>110</td>
+                    <td>1.88M</td>
+                    <td>12.79K</td>
+                    <td>1.89M</td>
+                </tr>
+
+                <tr>
+                    <td>madonghai16687</td>
+                    <td>47</td>
+                    <td>756.14K</td>
+                    <td>11.28K</td>
+                    <td>767.42K</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">LAN组 (共3人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>lixuan10819</td>
+                    <td>78</td>
+                    <td>1.29M</td>
+                    <td>39.64K</td>
+                    <td>1.33M</td>
+                </tr>
+
+                <tr>
+                    <td>wenqianming18667</td>
+                    <td>51</td>
+                    <td>1.17M</td>
+                    <td>20.08K</td>
+                    <td>1.19M</td>
+                </tr>
+
+                <tr>
+                    <td>gaoyingpeng17230</td>
+                    <td>71</td>
+                    <td>1.06M</td>
+                    <td>15.53K</td>
+                    <td>1.07M</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">SUPPORT组 (共3人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>wubo09416</td>
+                    <td>59</td>
+                    <td>2.20M</td>
+                    <td>4.52K</td>
+                    <td>2.21M</td>
+                </tr>
+
+                <tr>
+                    <td>fengyanjiao22808</td>
+                    <td>12</td>
+                    <td>41.15K</td>
+                    <td>1.42K</td>
+                    <td>42.57K</td>
+                </tr>
+
+                <tr>
+                    <td>liuxinyu18630</td>
+                    <td>4</td>
+                    <td>35.29K</td>
+                    <td>130</td>
+                    <td>35.42K</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">开发组 (共2人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>qiaodeyue15205</td>
+                    <td>98</td>
+                    <td>1.52M</td>
+                    <td>27.52K</td>
+                    <td>1.55M</td>
+                </tr>
+
+                <tr>
+                    <td>zhengpeirong11187</td>
+                    <td>38</td>
+                    <td>163.36K</td>
+                    <td>1.92K</td>
+                    <td>165.28K</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">miniware组 (共2人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>chenjianuo19050</td>
+                    <td>33</td>
+                    <td>447.57K</td>
+                    <td>3.24K</td>
+                    <td>450.81K</td>
+                </tr>
+
+                <tr>
+                    <td>lixiaoting14638</td>
+                    <td>10</td>
+                    <td>63.76K</td>
+                    <td>229</td>
+                    <td>63.98K</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="group-summary">
+            <h3 style="color: #1890ff; margin-bottom: 10px;">SEC组 (共1人)</h3>
+            <table>
+                <tr>
+                    <th>用户名</th>
+                    <th>调用次数</th>
+                    <th>输入Token</th>
+                    <th>输出Token</th>
+                    <th>总Token</th>
+                </tr>
+                
+                <tr>
+                    <td>haoguilan13127</td>
+                    <td>1</td>
+                    <td>70.01K</td>
+                    <td>85</td>
+                    <td>70.10K</td>
+                </tr>
+
+            </table>
+        </div>
+
+        
+        <div class="footer">
+            <p>本报告由自动化系统生成 | 如有疑问请联系管理员</p>
+            <p>报告统计周期: 2026-05</p>
+        </div>
+    </div>
+</body>
+</html>

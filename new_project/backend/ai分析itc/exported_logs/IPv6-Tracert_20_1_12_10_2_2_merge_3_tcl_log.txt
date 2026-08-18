@@ -1,0 +1,283 @@
+[2026-05-21 02:54:26] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:54:26] [TestCase] [info] Index: 20.1.12.10.2.11_1
+Title: Tracert支持显示AS号功能
+Level: 3
+Weight: 3
+Module: IPv6-Tracert
+Type: FUN
+Design: 验证Tracert是否支持显示AS号功能
+Author: xiechangwei 07767 2014.10.28
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/95ed4e5d/IPv6-Tracert_20.1.12.10_3.topo/231684/30.1.12.10_IPv6-Tracert/IPv6-Tracert_20.1.12.10.2.2_merge_3.tcl
+[2026-05-21 02:54:26] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:54:26] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:54:26] [GENERAL] [info] Cannot find diagnosis file for current module "IPv6-Tracert",
+which is "/ipv6-tracert.dwf"!
+[2026-05-21 02:54:26] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:54:26] [GENERAL] [info] 逻辑设备列表
+RT2 RT3 RT4 DUT1
+[2026-05-21 02:54:26] [GENERAL] [info] 逻辑设备类型列表
+RT2 CmwV9Device RT3 CmwV9Device RT4 CmwV9Device DUT1 CmwV9Device
+[2026-05-21 02:54:26] [GENERAL] [info] 逻辑连接设备列表
+RT2 RT3 RT4 DUT1
+[2026-05-21 02:54:26] [GENERAL] [info] 逻辑连接设备接口列表
+RT2 {PORT1 PORT2} RT3 {PORT3 PORT2} RT4 PORT3 DUT1 PORT1
+[2026-05-21 02:54:26] [GENERAL] [info] 逻辑连接接口地址列表
+RT2 {PORT1 {} PORT2 {}} RT3 {PORT2 {} PORT3 {}} RT4 {PORT3 {}} DUT1 {PORT1 {}}
+[2026-05-21 02:54:26] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 RT2 PORT1} 1 {RT2 PORT2 RT3 PORT2} 2 {RT3 PORT3 RT4 PORT3}
+[2026-05-21 02:54:26] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link3
+[2026-05-21 02:54:26] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {}
+[2026-05-21 02:54:26] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:54:26] [GENERAL] [info] topo_find called!
+[2026-05-21 02:54:26] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:54:28] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:54:28] [Topology] [info] Name: IPv6-Tracert_20.1.12.10_3.topo
+Description: DUT1 CmwV9Device
+RT2 CmwV9Device
+RT3 CmwV9Device
+RT4 CmwV9Device
+link1, DUT1 PORT1 , RT2 PORT1
+link2, RT2 PORT2 ,  RT3 PORT2
+link3, RT3 PORT3 ,  RT4 PORT3
+Picture: ./topos/IPv6-Tracert_20.1.12.10_3_20260521025426.png
+Map: RT2 <===> DUT4 [10.144.41.150:20544]
+  PORT1 <----> Vlan-Interface2027(Ten-GigabitEthernet2/0/4)
+  PORT2 <----> Vlan-Interface2017(Ten-GigabitEthernet2/0/1)
+RT3 <===> DUT1 [10.144.41.150:20560]
+  PORT2 <----> Vlan-Interface2016(Ten-GigabitEthernet2/0/6)
+  PORT3 <----> Vlan-Interface2010(Ten-GigabitEthernet2/0/3)
+RT4 <===> DUT3 [10.144.41.150:20528]
+  PORT3 <----> Vlan-Interface2011(Ten-GigabitEthernet2/0/2)
+DUT1 <===> DUT2 [10.144.41.150:20576]
+  PORT1 <----> Vlan-Interface2026(Ten-GigabitEthernet2/0/6)
+
+Alias: 
+[2026-05-21 02:54:28] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:54:32] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42044999 成功！
+[2026-05-21 02:54:33] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:54:33] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "195.201.0.137/16 3400:D0D7:15F0:A497:24E5:D89C:F927:3606/64"
+[2026-05-21 02:54:47] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:54:47] [GENERAL] [info] Initializing device "RT2" ......
+[2026-05-21 02:54:51] [Device] [info] RT2 ( DUT4 ) : 登录设备 DUT4_231684_42044999 成功！
+[2026-05-21 02:54:52] [Device] [info] RT2 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:54:52] [GENERAL] [info] IP address of logic interface "PORT1" of device "RT2" has configured as "195.201.0.1/16 3400:D0D7:15F0:A497::1/64"
+[2026-05-21 02:54:52] [GENERAL] [info] IP address of logic interface "PORT2" of device "RT2" has configured as "198.203.0.1/16 28E7:551E:4C82:858C::1/64"
+[2026-05-21 02:55:05] [GENERAL] [info] Device "RT2" has been initialized!
+[2026-05-21 02:55:05] [GENERAL] [info] Initializing device "RT3" ......
+[2026-05-21 02:55:09] [Device] [info] RT3 ( DUT1 ) : 登录设备 DUT1_231684_42044999 成功！
+[2026-05-21 02:55:10] [Device] [info] RT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:55:10] [GENERAL] [info] IP address of logic interface "PORT3" of device "RT3" has configured as "213.131.206.134/16 3C96:7940:C661:7B8C:348:9A93:1FCE:149E/64"
+[2026-05-21 02:55:10] [GENERAL] [info] IP address of logic interface "PORT2" of device "RT3" has configured as "198.203.90.228/16 28E7:551E:4C82:858C:2063:34C4:2161:F205/64"
+[2026-05-21 02:55:24] [GENERAL] [info] Device "RT3" has been initialized!
+[2026-05-21 02:55:24] [GENERAL] [info] Initializing device "RT4" ......
+[2026-05-21 02:55:28] [Device] [info] RT4 ( DUT3 ) : 登录设备 DUT3_231684_42044999 成功！
+[2026-05-21 02:55:29] [Device] [info] RT4 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:55:29] [GENERAL] [info] IP address of logic interface "PORT3" of device "RT4" has configured as "213.131.0.1/16 3C96:7940:C661:7B8C::1/64"
+[2026-05-21 02:55:43] [GENERAL] [info] Device "RT4" has been initialized!
+[2026-05-21 02:55:43] [Device] [info] 设备版本信息:
+[2026-05-21 02:55:43] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT4: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:55:48] [Step] [info] Index: 1
+Description: Tracert目的端在公网，Tracert输出从源端到目的端经过的路径信息时，对每一跳的地址在公网路由表中查找对应的AS号，若存在且不为0，应将对应的AS号也显示出来
+[2026-05-21 02:56:22] [GENERAL] [info] Custom check arguments set result [DUT1 chkRoutingTableVerboseInfo -rtEntry  $addr6(RT4,PORT3)/64] 
+		expr [string equal  $result 1 ]==1 passed!
+[2026-05-21 02:56:22] [Check] [info] Index: 1.1
+Description: DUT1上已生成到RT4的路由
+Result: passed
+[2026-05-21 02:56:27] [GENERAL] [info] Custom check arguments #在DUT1上Tracert RT4上与RT3相连的接口的IP地址
+		DUT1 executeTracert -target $addr6(RT4,PORT3) -ipv6Flag 1 -index index -traceIP traceIP -as aslist_from_tracert
+		#获取第一跳的IP地址
+		set firstIP [lindex $traceIP 0]
+		regexp -nocase $firstIP $addr6(RT2,PORT1)
+		#expr [string equal  $firstIP $addr6(RT2,PORT1) ]==1 passed!
+[2026-05-21 02:56:27] [Check] [info] Index: 1.2
+Description: 显示第一跳的地址为RT2上与DUT1相连的接口的IP地址
+Result: passed
+[2026-05-21 02:56:28] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $firstIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  0]==1 passed!
+[2026-05-21 02:56:28] [Check] [info] Index: 1.3
+Description: 该IP地址在公网路由表中的初始AS号为0
+Result: passed
+[2026-05-21 02:56:29] [GENERAL] [info] Custom check arguments #获取tracert在第一跳的AS号
+		DUT1 executeTracert -target $addr6(RT4,PORT3)  -ipv6Flag 1 -index index -traceIP traceIP -as aslist_from_tracert
+		set firtAs [lindex $aslist_from_tracert 0]
+		expr [string equal  $firtAs  null]==1 passed!
+[2026-05-21 02:56:29] [Check] [info] Index: 1.4
+Description: tracert不显示这一跳的AS号
+Result: passed
+[2026-05-21 02:56:30] [GENERAL] [info] Custom check arguments #获取第二跳的IP地址
+		DUT1 executeTracert -target $addr6(RT4,PORT3)  -ipv6Flag 1 -index index -traceIP traceIP -as aslist_from_tracert
+		set secondIP [lindex $traceIP 1]
+		regexp -nocase $secondIP $addr6(RT3,PORT2)
+		#expr [string equal  $secondIP $addr6(RT3,PORT2) ]==1 passed!
+[2026-05-21 02:56:30] [Check] [info] Index: 1.5
+Description: 显示第二跳的地址为RT3上与RT2相连的接口的IP地址
+Result: passed
+[2026-05-21 02:56:30] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:56:30] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:56:40] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:56:40] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:56:51] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:56:51] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:57:01] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:57:01] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-21 02:57:11] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:57:11] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-21 02:57:22] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:57:22] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-21 02:57:32] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:57:32] [GENERAL] [info] 等待10 秒后,进行第7 次重复检查
+[2026-05-21 02:57:42] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:57:42] [GENERAL] [info] 等待10 秒后,进行第8 次重复检查
+[2026-05-21 02:57:53] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:57:53] [GENERAL] [info] 等待10 秒后,进行第9 次重复检查
+[2026-05-21 02:58:03] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:58:03] [GENERAL] [info] 等待10 秒后,进行第10 次重复检查
+[2026-05-21 02:58:13] [GENERAL] [info] Custom check arguments #获取该IP地址在公网路由表中的初始AS号
+		DUT1 getRoutingTableVerboseInfo -rtEntry $secondIP/96 -oriAs as_from_route_table
+		expr [string equal  $as_from_route_table  $RT2_as_number]==1 failed!
+[2026-05-21 02:58:13] [Check] [info] Index: 1.6
+Description: 该IP地址在公网路由表中的初始AS号为RT2的AS号
+Result: failed
+[2026-05-21 02:58:13] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "as_from_route_table:$as_from_route_table, RT2_as_number:$RT2_as_number"
+[2026-05-21 02:58:13] [GENERAL] [info] 测试调试信息：  as_from_route_table:, RT2_as_number:4294967295
+[2026-05-21 02:58:13] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+secondIP: 28e7:551e:4c82:858c:2063:34c4:2161:f205
+as_from_route_table: 
+RT2_as_number: 4294967295
+[2026-05-21 02:58:13] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ipv6 routing-table 28E7:551E:4C82:858C:2063:34C4:: 96 verbose, screen: display ipv6 routing-table 28E7:551E:4C82:858C:2063:34C4:: 96 verbose<H3C>}
+[2026-05-21 02:58:13] [Check] [info] Index: 1.7
+Description: tracert显示这一跳的AS号也为RT2的AS号
+Result: skip
+[2026-05-21 02:58:13] [Check] [info] Index: 1.8
+Description: 显示第三跳的地址为RT4上与RT3相连的接口的IP地址
+Result: skip
+[2026-05-21 02:58:13] [Check] [info] Index: 1.9
+Description: 该IP地址在公网路由表中的初始AS号为RT3的AS号
+Result: skip
+[2026-05-21 02:58:13] [Check] [info] Index: 1.10
+Description: tracert显示这一跳的AS号也为RT3的AS号
+Result: skip
+[2026-05-21 02:58:13] [Step] [info] Index: 2
+Description: Tracert目的端在私网，指定从公网解析AS号，对每一跳的地址在公网路由表中查找对应的AS号，若存在且不为0，应将对应的AS号也显示出来
+[2026-05-21 02:58:14] [Check] [info] Index: 2.1
+Description: 显示第一跳的地址为RT2上与DUT1相连的接口的IP地址
+Result: skip
+[2026-05-21 02:58:15] [Check] [info] Index: 2.2
+Description: 该IP地址在公网路由表中不存在
+Result: skip
+[2026-05-21 02:58:15] [Check] [info] Index: 2.3
+Description: tracert不显示这一跳的AS号
+Result: skip
+[2026-05-21 02:58:15] [Check] [info] Index: 2.4
+Description: 显示第二跳的地址为RT3上与RT2相连的接口的IP地址
+Result: skip
+[2026-05-21 02:58:15] [Check] [info] Index: 2.5
+Description: 该IP地址在公网路由表中不存在
+Result: skip
+[2026-05-21 02:58:15] [Check] [info] Index: 2.6
+Description: tracert不显示这一跳的AS号
+Result: skip
+[2026-05-21 02:58:15] [Check] [info] Index: 2.7
+Description: 显示第三跳的地址为RT4上与RT3相连的接口的IP地址
+Result: skip
+[2026-05-21 02:58:15] [GENERAL] [error] Error occured in step 2 with description "Tracert目的端在私网，指定从公网解析AS号，对每一跳的地址在公网路由表中查找对应的AS号，若存在且不为0，应将对应的AS号也显示出来"!
+can't read "thirdIP": no such variable
+The code of step 2 is invalid!
+[2026-05-21 02:58:15] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 2 with description "Tracert目的端在私网，指定从公网解析AS号，对每一跳的地址在公网路由表中查找对应的AS号，若存在且不为0，应将对应的AS号也显示出来"!
+can't read "thirdIP": no such variable
+The code of step 2 is invalid!
+[2026-05-21 02:58:15] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231684/95ed4e5d/IPv6-Tracert_20.1.12.10_3.topo/231684/30.1.12.10_IPv6-Tracert/IPv6-Tracert_20.1.12.10.2.2_merge_3.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 2 with description "Tracert目的端在私网，指定从公网解析AS号，对每一跳的地址在公网路由表中查找对应的AS号，若存在且不为0，应将对应的AS号也显示出来"!
+can't read "thirdIP": no such variable
+The code of step 2 is invalid!
+[2026-05-21 02:58:37] [GENERAL] [info] 逻辑设备 RT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:58:37] [GENERAL] [info] 逻辑设备 RT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:58:37] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:58:38] [GENERAL] [info] 逻辑设备 RT2 kernel信息无变化，通过检查。
+[2026-05-21 02:58:38] [GENERAL] [info] 逻辑设备 RT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:58:38] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:58:44] [GENERAL] [info] 逻辑设备 RT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:58:44] [GENERAL] [info] 逻辑设备 RT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:58:44] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:58:45] [GENERAL] [info] 逻辑设备 RT3 kernel信息无变化，通过检查。
+[2026-05-21 02:58:45] [GENERAL] [info] 逻辑设备 RT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:58:45] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:58:52] [GENERAL] [info] 逻辑设备 RT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:58:52] [GENERAL] [info] 逻辑设备 RT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:58:52] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:58:53] [GENERAL] [info] 逻辑设备 RT4 kernel信息无变化，通过检查。
+[2026-05-21 02:58:53] [GENERAL] [info] 逻辑设备 RT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:58:53] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:58:57] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:58:57] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:58:57] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:58:58] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:58:58] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:58:58] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:59:00] [GENERAL] [warning] 逻辑设备RT2没有清除配置!
+[2026-05-21 02:59:00] [GENERAL] [info] Logic device "RT2":Added Configuration is "{ip ttl-expires enable} {bgp 4294967295} {bgp 4294967295?peer 28E7:551E:4C82:858C:2063:34C4:2161:F205 as-number 1} {bgp 4294967295?peer 3400:D0D7:15F0:A497:24E5:D89C:F927:3606 as-number 4294967294} {bgp 4294967295?address-family ipv6 unicast} {bgp 4294967295?address-family ipv6 unicast?import-route direct} {bgp 4294967295?address-family ipv6 unicast?peer 28E7:551E:4C82:858C:2063:34C4:2161:F205 enable} {bgp 4294967295?address-family ipv6 unicast?peer 3400:D0D7:15F0:A497:24E5:D89C:F927:3606 enable}".
+[2026-05-21 02:59:00] [GENERAL] [info] Logic device "RT2":Deleted Configuration is "".
+[2026-05-21 02:59:03] [GENERAL] [warning] 逻辑设备RT3没有清除配置!
+[2026-05-21 02:59:03] [GENERAL] [info] Logic device "RT3":Added Configuration is "{ip ttl-expires enable} {bgp 1} {bgp 1?peer 28E7:551E:4C82:858C::1 as-number 4294967295} {bgp 1?peer 3C96:7940:C661:7B8C::1 as-number 2} {bgp 1?address-family ipv6 unicast} {bgp 1?address-family ipv6 unicast?import-route direct} {bgp 1?address-family ipv6 unicast?peer 28E7:551E:4C82:858C::1 enable} {bgp 1?address-family ipv6 unicast?peer 3C96:7940:C661:7B8C::1 enable}".
+[2026-05-21 02:59:03] [GENERAL] [info] Logic device "RT3":Deleted Configuration is "".
+[2026-05-21 02:59:06] [GENERAL] [warning] 逻辑设备RT4没有清除配置!
+[2026-05-21 02:59:06] [GENERAL] [info] Logic device "RT4":Added Configuration is "{ipv6 unreachables enable} {bgp 2} {bgp 2?peer 3C96:7940:C661:7B8C:348:9A93:1FCE:149E as-number 1} {bgp 2?address-family ipv6 unicast} {bgp 2?address-family ipv6 unicast?import-route direct} {bgp 2?address-family ipv6 unicast?peer 3C96:7940:C661:7B8C:348:9A93:1FCE:149E enable}".
+[2026-05-21 02:59:06] [GENERAL] [info] Logic device "RT4":Deleted Configuration is "".
+[2026-05-21 02:59:09] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 02:59:09] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{bgp 4294967294} {bgp 4294967294?peer 3400:D0D7:15F0:A497::1 as-number 4294967295} {bgp 4294967294?address-family ipv6 unicast} {bgp 4294967294?address-family ipv6 unicast?import-route direct} {bgp 4294967294?address-family ipv6 unicast?peer 3400:D0D7:15F0:A497::1 enable}".
+[2026-05-21 02:59:09] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-21 02:59:10] [TestCase] [info] 测试结论: ER
+[2026-05-21 02:59:10] [TestCase] [info] ERROR: 2
+WARNING: 5
+NOTICE: 0
+[2026-05-21 02:59:10] [TestCase] [info] 配置清除: No
+[2026-05-21 02:59:10] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:59:10] [Device] [info] 设备窗口日志:
+[2026-05-21 02:59:10] [Device] [info] RT2: <a href="DUT4_231684_42044999_20260521025452.log" target="_blank">DUT4_231684_42044999_20260521025452</a><div>&nbsp;</div>
+RT3: <a href="DUT1_231684_42044999_20260521025510.log" target="_blank">DUT1_231684_42044999_20260521025510</a><div>&nbsp;</div>
+RT4: <a href="DUT3_231684_42044999_20260521025529.log" target="_blank">DUT3_231684_42044999_20260521025529</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231684_42044999_20260521025433.log" target="_blank">DUT2_231684_42044999_20260521025433</a><div>&nbsp;</div>
+[2026-05-21 02:59:10] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-Tracert_20.1.12.10.2.2_merge_3_20260521025426.xml" target="_blank">TestMaster_IPv6-Tracert_20.1.12.10.2.2_merge_3_20260521025426</a><div>&nbsp;</div>
+[2026-05-21 02:59:10] [GENERAL] [info] TestCase End

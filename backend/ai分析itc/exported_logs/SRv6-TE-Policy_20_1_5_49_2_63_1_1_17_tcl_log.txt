@@ -1,0 +1,441 @@
+[2026-05-21 03:33:29] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:33:29] [TestCase] [info] Index: 20.1.5.49.2.63.1,20.1.5.49.2.63.2,20.1.5.49.2.b.24.1,20.1.5.49.2.b.24.2,20.1.5.49.2.b.24.3,20.1.5.49.2.b.24.4,20.1.5.49.2.b.24.5,20.1.5.49.2.b.24.7
+Title: ODN policy-group支持te-class引流srv6 policy
+Level: 3
+Weight: 3
+Module: SRv6-TE-Policy
+Type: FUN
+Design: ODN policy-group支持te-class引流srv6 policy
+Author: liming 23510 2022.11.12
+Limitation: 适用于Comware9设备
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/4ae5ee56/SRv6-TE-Policy_20.1.5.49_17.topo.MIRROR_1/231684/30.1.5.49_SRv6-TE-Policy/SRv6-TE-Policy_20.1.5.49.2.63_1_1_17.tcl
+[2026-05-21 03:33:29] [Topology] [info] Name: SRv6-TE-Policy_20.1.5.49_17.topo
+Description: DUT1     CmwV9Device
+	    DUT2    CmwV9Device
+	    DUT3    CmwV9Device
+	    DUT4    CmwV9Device
+	link1, DUT1 PORT1,  DUT2 PORT1
+	link2, DUT1 PORT2,  DUT3 PORT2
+	link3, DUT2 PORT2,  DUT4 PORT2
+	link4, DUT3 PORT1,  DUT4 PORT1
+Picture: ./topos/SRv6-TE-Policy_20.1.5.49_17_20260521032148.png
+Map: DUT1 <===> DUT3 [10.144.41.244:20144]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT4 [10.144.41.244:20160]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/0*
+DUT3 <===> DUT1 [10.144.41.244:20176]
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT4 <===> DUT2 [10.144.41.244:20192]
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 03:33:33] [Device] [info] DUT3 ( DUT1 ) : 登录设备 DUT1_231684_42044234 成功！
+[2026-05-21 03:33:34] [Device] [info] DUT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 03:33:38] [Device] [info] DUT4 ( DUT2 ) : 登录设备 DUT2_231684_42044234 成功！
+[2026-05-21 03:33:39] [Device] [info] DUT4 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 03:33:43] [Device] [info] DUT1 ( DUT3 ) : 登录设备 DUT3_231684_42044234 成功！
+[2026-05-21 03:33:44] [Device] [info] DUT1 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:33:47] [Device] [info] DUT2 ( DUT4 ) : 登录设备 DUT4_231684_42044234 成功！
+[2026-05-21 03:33:49] [Device] [info] DUT2 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:33:49] [Device] [info] 设备版本信息:
+[2026-05-21 03:33:49] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:33:55] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-segment-routing-ipv6-locator-xlm]opcode 1 end
+[2026-05-21 03:34:14] [Device] [warning] DUT2 ( DUT4 ) : 设备无法识别的命令：[H3C-segment-routing-ipv6-locator-xlm]opcode 1 end
+[2026-05-21 03:34:21] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[H3C-segment-routing-ipv6-locator-xlm]opcode 1 end
+[2026-05-21 03:34:29] [Device] [warning] DUT4 ( DUT2 ) : 设备无法识别的命令：[H3C-segment-routing-ipv6-locator-xlm]opcode 1 end
+[2026-05-21 03:34:38] [Step] [info] Index: 1
+Description: 1 ODN policy-group支持te-class引流srv6 policy
+[2026-05-21 03:34:41] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		DUT1 Config "display isis peer"
+		set msg [ DUT1 GetBuffer ]
+		expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-21 03:34:41] [Check] [info] Index: 1.1
+Description: 接口使能isis，isis邻居建立
+Result: passed
+[2026-05-21 03:34:42] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display bgp peer ipv6"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Established"] == 1 passed!
+[2026-05-21 03:34:42] [Check] [info] Index: 1.2
+Description: bgp邻居建立
+Result: passed
+[2026-05-21 03:34:46] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy name p1"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Status: Up"] == 1 passed!
+[2026-05-21 03:34:46] [Check] [info] Index: 1.3
+Description: policy p1状态变为up
+Result: passed
+[2026-05-21 03:34:50] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display bgp routing-table ipv6 13::13 128"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "CO-Flag:Color(01:10)"] == 1 failed!
+[2026-05-21 03:34:50] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:34:57] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display bgp routing-table ipv6 13::13 128"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "CO-Flag:Color(01:10)"] == 1 failed!
+[2026-05-21 03:34:57] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:35:04] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display bgp routing-table ipv6 13::13 128"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "CO-Flag:Color(01:10)"] == 1 passed!
+[2026-05-21 03:35:04] [Check] [info] Index: 1.4
+Description: 尾端 配置路由策略，bgp下引用该路由策略，首端查看bgp路由，携带color属性
+Result: passed
+[2026-05-21 03:35:06] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "GroupState: Up"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Group type: Dynamic TE Class"] == 1 passed!
+[2026-05-21 03:35:06] [Check] [info] Index: 1.5
+Description: 配置ODN group,转发类型为teclass，查看policy-group的信息，状态变为up，类型为动态teclass
+Result: passed
+[2026-05-21 03:35:11] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display sbfd session initiator verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect " Total Session Num: 2     Up Session Num: 2"] == 1 failed!
+[2026-05-21 03:35:11] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:35:18] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display sbfd session initiator verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect " Total Session Num: 2     Up Session Num: 2"] == 1 passed!
+[2026-05-21 03:35:18] [Check] [info] Index: 1.6
+Description: TE视图下全局使能sbfd，sbfd会话均up
+Result: passed
+[2026-05-21 03:35:20] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] passed!
+[2026-05-21 03:35:20] [Check] [info] Index: 1.7
+Description: TE视图下全局使能sbfd，ODN policy-group下两个policy的映射关系均为active
+Result: passed
+[2026-05-21 03:35:24] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy name p1"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State(SBFD): Down"] == 1 failed!
+[2026-05-21 03:35:24] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:35:32] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy name p1"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State(SBFD): Down"] == 1 passed!
+[2026-05-21 03:35:32] [Check] [info] Index: 1.8
+Description: shutdown DUT4与DUT2之间的接口，DUT1上查看policy p1的sbfd会话down
+Result: passed
+[2026-05-21 03:35:33] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:35:33] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:35:40] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:35:40] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:35:47] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:35:47] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 03:35:54] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:35:54] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 03:36:01] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:36:01] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 03:36:08] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:36:08] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 03:36:15] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:36:15] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-21 03:36:22] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:36:22] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-21 03:36:29] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:36:29] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-21 03:36:36] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:36:36] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-21 03:36:43] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 te policy-group verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 set lines [regsub -all  {(&#92;w*&#92;s*&#92;w*&#92;s+:&#92;s)SRv6 TE Policy(.)active(.)} $msg h3c val]
+		 expr [string equal 2 $lines] failed!
+[2026-05-21 03:36:43] [Check] [info] Index: 1.9
+Description: shutdown DUT4与DUT2之间的接口，ODN policy-group下policy p1和p2的映射关系为active
+Result: failed
+[2026-05-21 03:36:43] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "检查失败，报错信息：msg: $msg"
+[2026-05-21 03:36:43] [GENERAL] [info] 测试调试信息：  检查失败，报错信息：msg: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display segment-routing ipv6 te policy-group verbose
+
+Total number of policy groups: 1 
+
+
+
+GroupID: 1                        GroupState: Up 
+
+GroupNID: 2152726530              Best-effort NID: 2156920834 
+
+Referenced: 1                     Flags:  None  
+
+Group type: Dynamic TE Class
+
+Group color: 10                     
+
+StateChangeTime: 2026-05-21 03:53:26 
+
+Endpoint: 3::3 
+
+TE class statistics: Disable 
+
+BSID:
+
+  Explicit BSID: -                       Request state: -
+
+Drop upon mismatch: Disabled 
+
+Delete delay time(ms): 180000
+
+Delete remain time(ms): -
+
+UP/Total Mappings: 2/3 
+
+  Default Match Type: None
+
+    Default SRv6 TE Policy Color: -
+
+    Default IPR Policy  : -
+
+  Index: 10               TE Class: 1
+
+    Match Type          : SRv6 TE Policy
+
+    SRv6 TE Policy Color: 1
+
+    IPR Policy          : -
+
+  Index: 20               TE Class: 2
+
+    Match Type          : SRv6 TE Policy(active)
+
+    SRv6 TE Policy Color: 2
+
+    IPR Policy          : -
+
+  Index: 100              TE Class: 10
+
+    Match Type          : SRv6 BE(active)
+
+    SRv6 TE Policy Color: -
+
+    IPR Policy          : -
+
+[H3C]
+[2026-05-21 03:36:43] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+msg: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display segment-routing ipv6 te policy-group verbose
+
+Total number of policy groups: 1 
+
+
+
+GroupID: 1                        GroupState: Up 
+
+GroupNID: 2152726530              Best-effort NID: 2156920834 
+
+Referenced: 1                     Flags:  None  
+
+Group type: Dynamic TE Class
+
+Group color: 10                     
+
+StateChangeTime: 2026-05-21 03:53:26 
+
+Endpoint: 3::3 
+
+TE class statistics: Disable 
+
+BSID:
+
+  Explicit BSID: -                       Request state: -
+
+Drop upon mismatch: Disabled 
+
+Delete delay time(ms): 180000
+
+Delete remain time(ms): -
+
+UP/Total Mappings: 2/3 
+
+  Default Match Type: None
+
+    Default SRv6 TE Policy Color: -
+
+    Default IPR Policy  : -
+
+  Index: 10               TE Class: 1
+
+    Match Type          : SRv6 TE Policy
+
+    SRv6 TE Policy Color: 1
+
+    IPR Policy          : -
+
+  Index: 20               TE Class: 2
+
+    Match Type          : SRv6 TE Policy(active)
+
+    SRv6 TE Policy Color: 2
+
+    IPR Policy          : -
+
+  Index: 100              TE Class: 10
+
+    Match Type          : SRv6 BE(active)
+
+    SRv6 TE Policy Color: -
+
+    IPR Policy          : -
+
+[H3C]
+lines: 1
+[2026-05-21 03:36:43] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: display segment-routing ipv6 te policy-group verbose, screen: display segment-routing ipv6 te policy-group verboseTotal number of policy groups: 1 GroupID: 1                        GroupState: Up GroupNID: 2152726530              Best-effort NID: 2156920834 Referenced: 1                     Flags:  None  Group type: Dynamic TE ClassGroup color: 10                     StateChangeTime: 2026-05-21 03:53:26 Endpoint: 3::3 TE class statistics: Disable BSID:  Explicit BSID: -                       Request state: -Drop upon mismatch: Disabled Delete delay time(ms): 180000Delete remain time(ms): -UP/Total Mappings: 2/3   Default Match Type: None    Default SRv6 TE Policy Color: -    Default IPR Policy  : -  Index: 10               TE Class: 1    Match Type          : SRv6 TE Policy    SRv6 TE Policy Color: 1    IPR Policy          : -  Index: 20               TE Class: 2    Match Type          : SRv6 TE Policy(active)    SRv6 TE Policy Color: 2    IPR Policy          : -  Index: 100              TE Class: 10    Match Type          : SRv6 BE(active)    SRv6 TE Policy Color: -    IPR Policy          : -[H3C]}
+[2026-05-21 03:36:44] [Check] [info] Index: 1.10
+Description: undo shutdown DUT4与DUT2之间的接口，DUT1上查看policy p1的sbfd会话重新变为up
+Result: skip
+[2026-05-21 03:36:44] [Check] [info] Index: 1.11
+Description: undo shutdown DUT4与DUT2之间的接口，ODN policy-group下两个policy的映射关系均为active
+Result: skip
+[2026-05-21 03:36:48] [Check] [info] Index: 1.12
+Description: TE视图下全局使能bfd echo，bfd echo会话均up
+Result: skip
+[2026-05-21 03:36:48] [Check] [info] Index: 1.13
+Description: TE视图下全局使能bfd echo，ODN policy-group下两个policy的映射关系均为active
+Result: skip
+[2026-05-21 03:36:50] [Check] [info] Index: 1.14
+Description: shutdown DUT4与DUT2之间的接口，DUT1上查看policy p1的bfd会话down
+Result: skip
+[2026-05-21 03:36:50] [Check] [info] Index: 1.15
+Description: shutdown DUT4与DUT2之间的接口，ODN policy-group下policy p1和p2的映射关系为active
+Result: skip
+[2026-05-21 03:36:51] [Check] [info] Index: 1.16
+Description: undo shutdown DUT4与DUT2之间的接口，DUT1上查看policy p1的bfd会话重新变为up
+Result: skip
+[2026-05-21 03:36:51] [Check] [info] Index: 1.17
+Description: undo shutdown DUT4与DUT2之间的接口，ODN policy-group下两个policy的映射关系均为active
+Result: skip
+[2026-05-21 03:36:54] [Check] [info] Index: 1.18
+Description: shutdown policy p1，DUT1上查看policy p1的状态变为down
+Result: skip
+[2026-05-21 03:36:54] [Check] [info] Index: 1.19
+Description: shutdown policy p1，ODN policy-group下policy p1的映射变为非active
+Result: skip
+[2026-05-21 03:36:56] [Check] [info] Index: 1.20
+Description: undo shutdown policy p1，DUT1上查看policy p1的状态重新变为up
+Result: skip
+[2026-05-21 03:36:56] [Check] [info] Index: 1.21
+Description: undo shutdown policy p1，ODN policy-group下policy p1的映射变为active
+Result: skip
+[2026-05-21 03:36:59] [Check] [info] Index: 1.22
+Description: 修改转发类型为dscp，查看policy-group的映射关系为up
+Result: skip
+[2026-05-21 03:37:03] [Check] [info] Index: 1.23
+Description: TE视图下全局使能drop-upon-invalid，查看policy drop-upon-invalid状态变为enabled
+Result: skip
+[2026-05-21 03:37:08] [Check] [info] Index: 1.24
+Description: policy下使能头端故障感知功能，删除DUT2上end-x sid查看policy 状态变为down
+Result: skip
+[2026-05-21 03:37:12] [Check] [info] Index: 1.25
+Description: 重新配置end-x sid，policy下去使能头端故障感知功能，查看policy 状态变为up
+Result: skip
+[2026-05-21 03:37:21] [Device] [warning] DUT2 ( DUT4 ) : 设备无法识别的命令：%May 21 03:55:44:000 2026 H3C ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.0003 (GigabitEthernet2/0/0) changed, because the protocol type changed to IPv6.undo interface loo0
+[2026-05-21 03:37:23] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：%May 21 03:55:45:895 2026 H3C ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.0001 (GigabitEthernet2/0/1) changed, because the protocol type changed to IPv6.undo interface loo0
+[2026-05-21 03:37:29] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:37:29] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:37:29] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:37:30] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 03:37:30] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:37:30] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:37:35] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:37:35] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:37:35] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:37:37] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 03:37:37] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:37:37] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:37:42] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:37:42] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:37:42] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:37:43] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:37:43] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:37:43] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:37:48] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:37:48] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:37:48] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:37:49] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:37:49] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:37:49] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:38:02] [GENERAL] [info] 
+[2026-05-21 03:38:02] [TestCase] [info] CHECK项执行时间: 115.453s
+[2026-05-21 03:38:02] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:38:02] [TestCase] [info] ERROR: 0
+WARNING: 6
+NOTICE: 0
+[2026-05-21 03:38:02] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:38:02] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:38:02] [Device] [info] 设备窗口日志:
+[2026-05-21 03:38:02] [Device] [info] DUT3: <a href="DUT1_231684_42044234_20260521033329.log" target="_blank">DUT1_231684_42044234_20260521033329</a><div>&nbsp;</div>
+DUT4: <a href="DUT2_231684_42044234_20260521033334.log" target="_blank">DUT2_231684_42044234_20260521033334</a><div>&nbsp;</div>
+DUT1: <a href="DUT3_231684_42044234_20260521033339.log" target="_blank">DUT3_231684_42044234_20260521033339</a><div>&nbsp;</div>
+DUT2: <a href="DUT4_231684_42044234_20260521033344.log" target="_blank">DUT4_231684_42044234_20260521033344</a><div>&nbsp;</div>
+[2026-05-21 03:38:02] [TestInstrument] [info] TestMaster: <a href="TestMaster_SRv6-TE-Policy_20.1.5.49.2.63_1_1_17_20260521033329.xml" target="_blank">TestMaster_SRv6-TE-Policy_20.1.5.49.2.63_1_1_17_20260521033329</a><div>&nbsp;</div>
+[2026-05-21 03:38:02] [GENERAL] [info] TestCase End

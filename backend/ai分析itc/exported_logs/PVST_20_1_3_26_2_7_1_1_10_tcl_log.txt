@@ -1,0 +1,197 @@
+[2026-05-21 03:04:06] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:04:06] [TestCase] [info] Index: 20.1.3.26.2.7_1,20.1.3.26.2.8_1,20.1.3.26.2.17_1,
+Title: PVST的Loopback功能，PVST的根保护功能
+Level: 2
+Weight: 4
+Module: PVST
+Type: FUNCTION
+Design: 该测试项主要测试PVST的Loopback功能。
+Author: Lixuejun 2014.10.13
+Limitation: 
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/5a4e13f0/PVST_20.1.3.26_10.topo/231684/30.1.3.26_PVST/PVST_20.1.3.26.2.7_1_1_10.tcl
+[2026-05-21 03:04:06] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 03:04:06] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 03:04:06] [GENERAL] [info] Cannot find diagnosis file for current module "PVST",
+which is "/pvst.dwf"!
+[2026-05-21 03:04:06] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 03:04:06] [GENERAL] [info] 逻辑设备列表
+DUT SMB
+[2026-05-21 03:04:06] [GENERAL] [info] 逻辑设备类型列表
+DUT CmwV9Device SMB TestInstrument
+[2026-05-21 03:04:06] [GENERAL] [info] 逻辑连接设备列表
+DUT SMB
+[2026-05-21 03:04:06] [GENERAL] [info] 逻辑连接设备接口列表
+DUT {PORT1 PORT2} SMB {PORT1 PORT2}
+[2026-05-21 03:04:06] [GENERAL] [info] 逻辑连接接口地址列表
+DUT {PORT1 {} PORT2 {}} SMB {PORT1 {} PORT2 {}}
+[2026-05-21 03:04:06] [GENERAL] [info] 逻辑连接列表
+0 {DUT PORT1 SMB PORT1} 1 {DUT PORT2 SMB PORT2}
+[2026-05-21 03:04:06] [GENERAL] [info] 逻辑连接名称列表
+0 LINK1 1 LINK2
+[2026-05-21 03:04:06] [GENERAL] [info] 逻辑连接限制列表
+0 P2P 1 P2P
+[2026-05-21 03:04:06] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 03:04:06] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 03:04:06] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 03:04:06] [GENERAL] [info] TestCase map limit IntfType: "{DUT PORT1 Ethernet(L2)} {DUT PORT2 Ethernet(L2)}"
+[2026-05-21 03:04:06] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 03:04:06] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 03:04:06] [GENERAL] [info] topo_find calling......
+[2026-05-21 03:04:06] [GENERAL] [info] topo_find called!
+[2026-05-21 03:04:06] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 03:04:08] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 03:04:08] [Topology] [info] Name: PVST_20.1.3.26_10
+Description: SMB  TestInstrument
+DUT CmwV9Device
+LINK1, DUT PORT1, SMB PORT1, P2P
+LINK2, DUT PORT2, SMB PORT2, P2P
+Picture: ./topos/PVST_20.1.3_20260521030406.png
+Map: DUT <===> DUT3 [10.144.41.244:20272]
+  PORT1 <----> GigabitEthernet2/0/1
+  PORT2 <----> GigabitEthernet2/0/2
+SMB <===> TestMaster_42_63 [10.144.42.63]
+  PORT1 <----> GigabitEthernet0/0/3/C
+  PORT2 <----> GigabitEthernet0/0/4/C
+
+Alias: 
+[2026-05-21 03:04:08] [GENERAL] [info] Initializing device "DUT" ......
+[2026-05-21 03:04:11] [Device] [info] DUT ( DUT3 ) : 登录设备 DUT3_231684_42043877 成功！
+[2026-05-21 03:04:12] [Device] [info] DUT ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:04:12] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT" has configured as "140.242.85.3/16 2003:89B4::3/64"
+[2026-05-21 03:04:13] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT" has configured as "145.202.0.1/16 2003:96E2::1/64"
+[2026-05-21 03:04:34] [GENERAL] [info] Device "DUT" has been initialized!
+[2026-05-21 03:04:34] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-21 03:04:34] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "140.242.85.4/16 2003:89B4::4/64"
+[2026-05-21 03:04:34] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "145.202.0.6/16 2003:96E2::6/64"
+[2026-05-21 03:04:34] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-21 03:04:34] [Device] [info] 设备版本信息:
+[2026-05-21 03:04:34] [Device] [info] DUT: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 03:04:39] [Step] [info] Index: 1
+Description: 配置DUT1的STP模式为PVST，使能STP协议，查看生成树状态，生成树模式为PVST，运行在VLAN 1下
+[2026-05-21 03:04:43] [GENERAL] [info] Custom check arguments DUT getStpModeInfo  -mode modeStr1
+            expr [string equal -nocase "$modeStr1" "PVST"]==1 passed!
+[2026-05-21 03:04:43] [Check] [info] Index: 1.1
+Description: 查看DUT 查看STP模式为PVST
+Result: passed
+[2026-05-21 03:04:43] [GENERAL] [info] Custom check arguments DUT getStpBriefInfo  -intf $intf(DUT,PORT1) -vlan "1" -mstid VlanId1
+            expr [string equal -nocase $VlanId1 "1"] == 1 passed!
+[2026-05-21 03:04:43] [Check] [info] Index: 1.2
+Description: 生成树运行在VLAN1下
+Result: passed
+[2026-05-21 03:04:43] [Step] [info] Index: 2
+Description: 创建VLAN 3002，配置port1、port2为trunk口，允许VLAN 3002通过，VLAN 3002自动映射到实例3002，查看生成树状态，VLAN 3002自动映射到实例3002，并单独计算出一个生成树；
+[2026-05-21 03:04:50] [GENERAL] [info] Custom check arguments DUT getStpBriefInfo -intf $intf(DUT,PORT1) -vlan $VID2 -mstid vlanid1
+            DUT getStpBriefInfo -intf $intf(DUT,PORT2) -vlan $VID2 -mstid vlanid2
+            expr [string equal -nocase "$vlanid1" "$VID2"]&&[string equal -nocase "$vlanid2" "$VID2"]==1 passed!
+[2026-05-21 03:04:50] [Check] [info] Index: 2.1
+Description: VLAN 3002自动映射到实例3002，并单独计算出一个生成树
+Result: passed
+[2026-05-21 03:04:50] [Step] [info] Index: 3
+Description: 停止发送报文，等待2倍的Forward Delay时间，查看端口port1的状态，该端口恢复为Forwarding状态。
+[2026-05-21 03:04:52] [GENERAL] [info] Custom check arguments DUT getStpBriefInfo -vlan "$VID2" -intf  $intf(DUT,PORT1) -state stateStr2
+            expr [string equal -nocase "$stateStr2" "FORWARDING"]==1 passed!
+[2026-05-21 03:04:52] [Check] [info] Index: 3.1
+Description: 查看端口port1的状态，该端口恢复为Forwarding状态。
+Result: passed
+[2026-05-21 03:04:52] [Step] [info] Index: 4
+Description: 在DUT端口port1使能根保护功能；通过SMB1发送一个VLAN1的高优先级PVST报文，查看端口port1的状态,该端口角色仍为指定端口，但在VLAN 1内被阻塞；
+[2026-05-21 03:04:56] [GENERAL] [info] Custom check arguments DUT getStpBriefInfo -vlan 1 -intf  $intf(DUT,PORT1) -role roleStr1 -state stateStr1
+            expr [string equal -nocase "$roleStr1" "DESI"]&&[string equal -nocase "$stateStr1" "FORWARDING"]==1 failed!
+[2026-05-21 03:04:56] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:05:02] [GENERAL] [info] Custom check arguments DUT getStpBriefInfo -vlan 1 -intf  $intf(DUT,PORT1) -role roleStr1 -state stateStr1
+            expr [string equal -nocase "$roleStr1" "DESI"]&&[string equal -nocase "$stateStr1" "FORWARDING"]==1 failed!
+[2026-05-21 03:05:02] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:05:07] [GENERAL] [info] Custom check arguments DUT getStpBriefInfo -vlan 1 -intf  $intf(DUT,PORT1) -role roleStr1 -state stateStr1
+            expr [string equal -nocase "$roleStr1" "DESI"]&&[string equal -nocase "$stateStr1" "FORWARDING"]==1 failed!
+[2026-05-21 03:05:07] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 03:05:12] [GENERAL] [info] Custom check arguments DUT getStpBriefInfo -vlan 1 -intf  $intf(DUT,PORT1) -role roleStr1 -state stateStr1
+            expr [string equal -nocase "$roleStr1" "DESI"]&&[string equal -nocase "$stateStr1" "FORWARDING"]==1 failed!
+[2026-05-21 03:05:12] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 03:05:17] [GENERAL] [info] Custom check arguments DUT getStpBriefInfo -vlan 1 -intf  $intf(DUT,PORT1) -role roleStr1 -state stateStr1
+            expr [string equal -nocase "$roleStr1" "DESI"]&&[string equal -nocase "$stateStr1" "FORWARDING"]==1 failed!
+[2026-05-21 03:05:17] [Check] [info] Index: 4.1
+Description: DUT该端口角色仍为指定端口，但在VLAN 1内被阻塞
+Result: failed
+[2026-05-21 03:05:17] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUT PORT1的角色为：roleStr1=$roleStr1
+        DUT 在VLAN1内的状态为：stateStr1=$stateStr1"
+[2026-05-21 03:05:17] [GENERAL] [info] 测试调试信息：  DUT PORT1的角色为：roleStr1=DESI
+        DUT 在VLAN1内的状态为：stateStr1=DISCARDING
+[2026-05-21 03:05:17] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUT,PORT1): GigabitEthernet2/0/1
+roleStr1: DESI
+stateStr1: DISCARDING
+[2026-05-21 03:05:17] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT cmd: display stp vlan 1 interface GigabitEthernet2/0/1 brief, screen: display stp vlan 1 interface GigabitEthernet2/0/1 brief VLAN ID  Port                                Role  STP State   Protection 1        GigabitEthernet2/0/1                DESI  DISCARDING  ROOT[H3C-GigabitEthernet2/0/1]}
+[2026-05-21 03:05:17] [Step] [info] Index: 5
+Description: 停止发送报文，等待2倍的Forward Delay时间，查看端口port1的状态，该端口在VLAN 1中恢复为Forwarding状态
+[2026-05-21 03:05:19] [Check] [info] Index: 5.1
+Description: 查看端口port1的状态，该端口在VLAN 1中恢复为Forwarding状态
+Result: skip
+[2026-05-21 03:05:19] [Step] [info] Index: 6
+Description: 通过SMB1发送一个VLAN2的高优先级PVST报文，查看端口port1的状态,该端口角色仍为指定端口，但在VLAN 1内被阻塞；
+[2026-05-21 03:05:26] [Check] [info] Index: 6.1
+Description: DUT该端口角色仍为指定端口，但在3002内被阻塞
+Result: skip
+[2026-05-21 03:05:26] [Step] [info] Index: 7
+Description: 停止发送报文，等待2倍的Forward Delay时间，查看端口port1的状态，该端口在VLAN2中恢复为Forwarding状态
+[2026-05-21 03:05:27] [GENERAL] [info] 03:05:27 : WAIT等待 20s...
+[2026-05-21 03:05:27] [Check] [info] Index: 7.1
+Description: 查看端口port1的状态，该端口在VLAN3002中恢复为Forwarding状态
+Result: skip
+[2026-05-21 03:05:27] [Step] [info] Index: 8
+Description: 配置DUT1的STP模式为PVST，使能STP协议，查看生成树状态，生成树模式为PVST，运行在VLAN 1下
+[2026-05-21 03:05:29] [Check] [info] Index: 8.1
+Description: 查看DUT 查看STP模式为PVST
+Result: skip
+[2026-05-21 03:05:29] [Check] [info] Index: 8.2
+Description: 生成树运行在VLAN1下
+Result: skip
+[2026-05-21 03:05:29] [Step] [info] Index: 9
+Description: 创建VLAN 3002，配置port1、port2为trunk口，允许VLAN 3002通过，VLAN 3002自动映射到实例3002，查看生成树状态，VLAN 3002自动映射到实例3002，并单独计算出一个生成树；
+[2026-05-21 03:05:35] [Check] [info] Index: 9.1
+Description: VLAN 3002自动映射到实例3002，并单独计算出一个生成树
+Result: skip
+[2026-05-21 03:05:35] [Step] [info] Index: 10
+Description: 在DUT端口port1使能根保护功能；通过SMB1发送一个VLAN1的高优先级PVST报文，查看端口port1的状态,该端口角色仍为指定端口，但在VLAN 1内被阻塞；
+[2026-05-21 03:05:39] [Check] [info] Index: 10.1
+Description: DUT该端口角色仍为指定端口，但在VLAN 1内被阻塞
+Result: skip
+[2026-05-21 03:05:39] [Step] [info] Index: 11
+Description: 停止发送报文，等待2倍的Forward Delay时间，查看端口port1的状态，该端口在VLAN 1中恢复为Forwarding状态
+[2026-05-21 03:05:41] [Check] [info] Index: 11.1
+Description: 查看端口port1的状态，该端口在VLAN 1中恢复为Forwarding状态
+Result: skip
+[2026-05-21 03:05:41] [Step] [info] Index: 12
+Description: 通过SMB1发送一个VLAN2的高优先级PVST报文，查看端口port1的状态,该端口角色仍为指定端口，但在VLAN 1内被阻塞；
+[2026-05-21 03:05:44] [Check] [info] Index: 12.1
+Description: DUT该端口角色仍为指定端口，但在3002内被阻塞
+Result: skip
+[2026-05-21 03:05:44] [Step] [info] Index: 13
+Description: 停止发送报文，等待2倍的Forward Delay时间，查看端口port1的状态，该端口在VLAN2中恢复为Forwarding状态
+[2026-05-21 03:05:45] [Check] [info] Index: 13.1
+Description: 查看端口port1的状态，该端口在VLAN3002中恢复为Forwarding状态
+Result: skip
+[2026-05-21 03:06:00] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:06:00] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:06:00] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:06:01] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-21 03:06:01] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:06:01] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:06:04] [GENERAL] [info] 
+[2026-05-21 03:06:04] [TestCase] [info] CHECK项执行时间: 24.758s
+[2026-05-21 03:06:04] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:06:04] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 03:06:04] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:06:04] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:06:04] [Device] [info] 设备窗口日志:
+[2026-05-21 03:06:04] [Device] [info] DUT: <a href="DUT3_231684_42043877_20260521030413.log" target="_blank">DUT3_231684_42043877_20260521030413</a><div>&nbsp;</div>
+[2026-05-21 03:06:04] [TestInstrument] [info] TestMaster: <a href="TestMaster_PVST_20.1.3.26.2.7_1_1_10_20260521030406.xml" target="_blank">TestMaster_PVST_20.1.3.26.2.7_1_1_10_20260521030406</a><div>&nbsp;</div>
+[2026-05-21 03:06:04] [GENERAL] [info] TestCase End

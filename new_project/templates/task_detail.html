@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}任务详情 - {{ task_id }}{% endblock %}
+
+{% block content %}
+<style>
+        .task-info {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .task-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .task-stats-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stat-box .label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .filter-tab {
+            padding: 8px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        .filter-tab:hover {
+            background: #f0f0f0;
+        }
+        .filter-tab.active {
+            background: #2196f3;
+            color: white;
+        }
+        .script-row {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .script-info {
+            flex: 1;
+        }
+        .script-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .script-path {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .script-meta {
+            font-size: 0.8em;
+            color: #999;
+        }
+        .script-status {
+            padding: 6px 15px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .status-pass { background: #c8e6c9; color: #2e7d32; }
+        .status-fail { background: #ffcdd2; color: #c62828; }
+        .status-error { background: #ffe0b2; color: #ef6c00; }
+        .status-skip { background: #e0e0e0; color: #616161; }
+        .status-notest { background: #e3f2fd; color: #1565c0; }
+        .script-actions {
+            margin-left: 15px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2196f3;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .error-message {
+            color: #c62828;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+    </style>
+
+    <a href="/task-list" class="back-link">← 返回任务列表</a>
+        
+        <div class="task-info">
+            <div class="task-title" id="task-title">任务: {{ task_id }}</div>
+            <div id="task-meta"></div>
+            
+            <div class="task-stats-bar" id="task-stats">
+                <div class="stat-box">
+                    <div class="number" style="color: #2196f3;">-</div>
+                    <div class="label">总脚本</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" style="color: #4caf50;">-</div>
+                    <div class="label">通过</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" style="color: #f44336;">-</div>
+                    <div class="label">失败</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" style="color: #ff9800;">-</div>
+                    <div class="label">错误</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" style="color: #9e9e9e;">-</div>
+                    <div class="label">未测试</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterScripts('')">全部</button>
+            <button class="filter-tab" onclick="filterScripts('OK')">通过(OK)</button>
+            <button class="filter-tab" onclick="filterScripts('NG')">失败(NG)</button>
+            <button class="filter-tab" onclick="filterScripts('ERROR')">错误(ERROR)</button>
+            <button class="filter-tab" onclick="filterScripts('NOT TEST')">未测试</button>
+        </div>
+        
+        <div id="script-list">
+            <div class="loading">正在加载脚本列表...</div>
+        </div>
+        
+        <div class="pagination" id="pagination"></div>
+    </div>
+    
+    <script>
+        const taskId = '{{ task_id }}';
+        let currentPage = 1;
+        let currentFilter = '';
+        let taskStats = {};
+        
+        // 加载任务脚本列表
+        function loadScripts(page = 1) {
+            currentPage = page;
+            const url = `/api/tasks/${taskId}/scripts?page=${page}&per_page=20&status=${currentFilter}`;
+            
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    // 更新任务信息
+                    if (data.task) {
+                        document.getElementById('task-meta').innerHTML = `
+                            <span style="color: #666;">版本: ${data.task.version}</span>
+                            <span style="color: #666; margin-left: 20px;">创建时间: ${formatDate(data.task.created_at)}</span>
+                        `;
+                    }
+                    
+                    // 显示任务汇总统计（使用后端返回的全量统计，不受分页/筛选影响）
+                    if (data.summary) {
+                        updateStats(data.summary);
+                    }
+                    
+                    // 渲染脚本列表
+                    renderScripts(data.scripts);
+                    renderPagination(data.total, data.pages, data.current_page);
+                })
+                .catch(err => {
+                    console.error('加载脚本列表失败:', err);
+                    document.getElementById('script-list').innerHTML = '<div class="error">加载失败，请刷新重试</div>';
+                });
+        }
+        
+        // 更新统计数字（使用后端汇总数据，始终显示整个任务的全量统计）
+        function updateStats(summary) {
+            const statBoxes = document.querySelectorAll('.stat-box .number');
+            statBoxes[0].textContent = summary.total;
+            statBoxes[1].textContent = summary.ok_count;
+            statBoxes[2].textContent = summary.ng_count;
+            statBoxes[3].textContent = summary.error_count;
+            statBoxes[4].textContent = summary.not_test_count;
+        }
+        
+        // 渲染脚本列表
+        function renderScripts(scripts) {
+            const container = document.getElementById('script-list');
+            
+            if (scripts.length === 0) {
+                container.innerHTML = '<div class="empty">暂无脚本记录</div>';
+                return;
+            }
+            
+            container.innerHTML = scripts.map(script => `
+                <div class="script-row">
+                    <div class="script-info">
+                        <div class="script-name">${escapeHtml(script.script_name)}</div>
+                        <div class="script-path">${escapeHtml(script.script_path)}</div>
+                        <div class="script-meta">
+                            小组: ${script.team_name || '未分组'} | 
+                            执行环境: ${script.test_env_ip || 'N/A'} | 
+                            执行时间: ${formatDate(script.executed_at)}
+                            ${script.itc_feature_name ? '| 模块: ' + script.itc_feature_name : ''}
+                        </div>
+                        ${script.error_message ? `<div class="error-message">${escapeHtml(script.error_message)}</div>` : ''}
+                    </div>
+                    <span class="script-status ${getStatusClass(script.status)}">${getStatusText(script.status)}</span>
+                    <div class="script-actions">
+                        <button class="btn-small" onclick="viewScriptDetail(${script.script_id})">查看详情</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 渲染分页
+        function renderPagination(total, pages, current) {
+            const container = document.getElementById('pagination');
+            if (pages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            if (current > 1) {
+                html += `<button class="btn-small" onclick="loadScripts(${current - 1})">上一页</button>`;
+            }
+            html += `<span style="padding: 5px 10px;">第 ${current} / ${pages} 页 (共 ${total} 条)</span>`;
+            if (current < pages) {
+                html += `<button class="btn-small" onclick="loadScripts(${current + 1})">下一页</button>`;
+            }
+            container.innerHTML = html;
+        }
+        
+        // 筛选脚本
+        function filterScripts(status) {
+            currentFilter = status;
+            currentPage = 1;
+            
+            // 更新标签样式
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadScripts(1);
+        }
+        
+        // 查看脚本详情
+        function viewScriptDetail(scriptId) {
+            window.open(`/script/${scriptId}`, '_blank');
+        }
+        
+        // 获取状态样式类
+        function getStatusClass(status) {
+            const classMap = {
+                'OK': 'status-pass',
+                'NG': 'status-fail',
+                'ERROR': 'status-error',
+                'NOT TEST': 'status-notest',
+                'NOT SUPPORT': 'status-skip'
+            };
+            return classMap[status] || 'status-notest';
+        }
+        
+        // 获取状态文本
+        function getStatusText(status) {
+            const textMap = {
+                'OK': 'OK',
+                'NG': 'NG',
+                'ERROR': 'ERROR',
+                'NOT TEST': 'NOT TEST',
+                'NOT SUPPORT': 'NOT SUPPORT'
+            };
+            return textMap[status] || status || 'NOT TEST';
+        }
+        
+        // 格式化日期
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            const date = new Date(dateStr);
+            return date.toLocaleString('zh-CN');
+        }
+        
+        // HTML转义
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+        
+        // 初始化
+        loadScripts();
+    </script>
+{% endblock %}

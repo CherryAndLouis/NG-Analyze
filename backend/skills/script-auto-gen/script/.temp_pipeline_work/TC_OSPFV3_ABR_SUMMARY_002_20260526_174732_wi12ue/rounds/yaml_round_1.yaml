@@ -1,0 +1,241 @@
+# =====================================================================
+# TC_OSPFV3_ABR_SUMMARY_002: Verify OSPFv3 ABR Route Aggregation Cost Setting
+# Description: Verify that ABR route aggregation supports cost parameter
+#              to set the cost value of aggregated routes
+# =====================================================================
+
+schema:
+  name: verify_ospfv3_abr_summary_cost
+  parameters:
+    ospfv3_process_id:
+      type: int
+      required: true
+      description: "OSPFv3 process ID"
+      default: 1
+    dut1_router_id:
+      type: string
+      required: true
+      description: "DUT1 OSPFv3 Router ID"
+      default: "1.1.1.1"
+    dut2_router_id:
+      type: string
+      required: true
+      description: "DUT2 OSPFv3 Router ID"
+      default: "2.2.2.2"
+    dut3_router_id:
+      type: string
+      required: true
+      description: "DUT3 OSPFv3 Router ID"
+      default: "3.3.3.3"
+    summary_prefix:
+      type: string
+      required: true
+      description: "Aggregated route prefix"
+      default: "FC00:20::"
+    summary_prefix_len:
+      type: int
+      required: true
+      description: "Aggregated route prefix length"
+      default: 32
+    summary_cost:
+      type: int
+      required: true
+      description: "Cost value for the aggregated route"
+      default: 100
+    area_1_id:
+      type: string
+      required: false
+      description: "Area 1 ID for ABR summary configuration"
+      default: "0.0.0.1"
+    area_0_id:
+      type: string
+      required: false
+      description: "Area 0 (backbone) ID"
+      default: "0.0.0.0"
+    dut1_port1_intf:
+      type: string
+      required: true
+      description: "DUT1 PORT1 interface (connected to DUT2)"
+      default: "{gl.DUT1.PORT1.intf}"
+    dut1_port2_intf:
+      type: string
+      required: true
+      description: "DUT1 PORT2 interface (connected to DUT3)"
+      default: "{gl.DUT1.PORT2.intf}"
+    dut2_port2_intf:
+      type: string
+      required: true
+      description: "DUT2 PORT2 interface (connected to DUT1)"
+      default: "{gl.DUT2.PORT2.intf}"
+    dut3_port1_intf:
+      type: string
+      required: true
+      description: "DUT3 PORT1 interface (connected to DUT1)"
+      default: "{gl.DUT3.PORT1.intf}"
+    dut1_port1_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT1 IPv6 address"
+      default: "{gl.DUT1.PORT1.ip6}"
+    dut1_port2_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT2 IPv6 address"
+      default: "{gl.DUT1.PORT2.ip6}"
+    dut2_port2_ipv6:
+      type: string
+      required: true
+      description: "DUT2 PORT2 IPv6 address"
+      default: "{gl.DUT2.PORT2.ip6}"
+    dut3_port1_ipv6:
+      type: string
+      required: true
+      description: "DUT3 PORT1 IPv6 address"
+      default: "{gl.DUT3.PORT1.ip6}"
+    ping_target:
+      type: string
+      required: false
+      description: "Ping target IPv6 address for connectivity verification"
+      default: "FC00:22::1"
+
+test_background:
+  topology: "3-device linear topology: DUT1(ABR) connects Area 1(DUT2) and Area 0(DUT3)"
+  description: >
+    Verify OSPFv3 ABR route aggregation Cost value setting.
+    DUT1 acts as ABR connecting Area 1 (with DUT2) and Area 0 (with DUT3).
+    DUT2 advertises detailed IPv6 routes FC00:21::/64 and FC00:22::/64 into OSPFv3 Area 1.
+    DUT1 configures abr-summary with cost parameter to aggregate routes into FC00:20::/32.
+    DUT3 verifies it learns the aggregated route with the configured cost value.
+  devices:
+    - DUT1
+    - DUT2
+    - DUT3
+  interface_connectivity:
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT1.intf}"
+      ipv6: "FC00:12::1/64"
+      peer_device: "DUT2"
+      peer_interface: "{gl.DUT2.PORT2.intf}"
+      peer_ipv6: "FC00:12::2/64"
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT2.intf}"
+      ipv6: "FC00:13::1/64"
+      peer_device: "DUT3"
+      peer_interface: "{gl.DUT3.PORT1.intf}"
+      peer_ipv6: "FC00:13::2/64"
+  neighbor_status:
+    description: "Expected OSPFv3 neighbor state verification (for conftest.py generation)"
+    expected:
+      - name: "Verify DUT1 and DUT2 OSPFv3 neighbor state is Full (Area 1)"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut2_router_id }}.*Full"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+      - name: "Verify DUT1 and DUT3 OSPFv3 neighbor state is Full (Area 0)"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut3_router_id }}.*Full"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+tasks:
+  # Step 1: Configure ABR summary with cost on DUT1
+  - name: "Configure ABR route aggregation with Cost on DUT1"
+    description: >
+      Configure OSPFv3 ABR route aggregation on DUT1 (ABR) in Area 1.
+      Set abr-summary FC00:20:: 32 cost 100 to aggregate detailed routes
+      and set the aggregated route cost to 100.
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area_1_id }}"
+      - "abr-summary {{ summary_prefix }} {{ summary_prefix_len }} cost {{ summary_cost }}"
+      - "return"
+    verify:
+      - name: "Verify ABR summary configuration with Cost on DUT1"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} area {{ area_1_id }} abr-summary verbose"
+        expect_match:
+          - "Area\\s*:\\s*1"
+          - "Prefix\\s*:\\s*FC00:20::/32"
+          - "Status\\s*:\\s*Advertise"
+          - "Cost\\s*:\\s*100\\s*\\(Configured\\)"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "Verify aggregated route FC00:20::/32 with Cost=100 is configured and in Advertise status"
+
+  # Step 2: Wait for route convergence and verify on DUT3
+  - name: "Wait for OSPFv3 route convergence and verify aggregated route on DUT3"
+    description: >
+      Wait for OSPFv3 route convergence, then verify on DUT3:
+      1. OSPFv3 routing table shows aggregated route FC00:20::/32 with Cost=100 (IA type)
+      2. IPv6 FIB table has the aggregated route entry
+      3. Ping connectivity to FC00:22::1 is successful
+    action: wait
+    wait_fixed: 10
+    verify:
+      # Layer 3: Routing table verification
+      - name: "Verify OSPFv3 routing table on DUT3 shows aggregated route with Cost 100"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} routing {{ summary_prefix }} {{ summary_prefix_len }}"
+        expect_match:
+          - "Destination\\s*:\\s*FC00:20::/32"
+          - "Type\\s*:\\s*IA"
+          - "Cost\\s*:\\s*100"
+          - "Interface\\s*:\\s*{{ dut3_port1_intf }}"
+          - "Nexthop\\s*:\\s*FC00:13::1"
+        is_strict: false
+        stop_max_attempt: 5
+        wait_fixed: 3
+        description: "Verify DUT3 learns aggregated route FC00:20::/32 as Inter-Area route with Cost=100"
+
+      # Layer 4: FIB verification
+      - name: "Verify IPv6 FIB table on DUT3 has aggregated route entry"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ipv6 fib {{ summary_prefix }} {{ summary_prefix_len }}"
+        expect_match:
+          - "Destination\\s*:\\s*FC00:20::"
+          - "Prefix length\\s*:\\s*32"
+          - "Nexthop\\s*:\\s*FC00:13::1"
+          - "Interface\\s*:\\s*{{ dut3_port1_intf }}"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "Verify FIB entry for aggregated route FC00:20::/32 with correct next-hop and interface"
+
+      # Layer 5: Connectivity verification
+      - name: "Verify DUT3 can ping FC00:22::1 through aggregated route"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "ping ipv6 {{ ping_target }}"
+        expect_match:
+          - "0%\\s*packet\\s*loss"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "Verify connectivity through aggregated route - ping FC00:22::1 should succeed with 0% packet loss"
+
+teardown:
+  - name: "Remove ABR summary configuration on DUT1"
+    description: "Remove the abr-summary configuration to restore original state"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area_1_id }}"
+      - "undo abr-summary {{ summary_prefix }} {{ summary_prefix_len }}"
+      - "return"

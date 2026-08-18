@@ -1,0 +1,172 @@
+[2026-05-21 03:04:22] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:04:22] [TestCase] [info] Index: 2.4.1,2.4.2,2.5,2.6
+Title: 2.4.1,2.4.2,2.5,2.6
+Level: 3
+Weight: 3
+Module: IPv6-AdjacentTable
+Type: FUN
+Design: 可以正确显示邻接表表项
+Author: hongdongwei 08868 2014.8.18
+Limitation: Comware V7 Router
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/3cbb5495/IPv6-AdjacentTable_20.1.8.13_2.topo/231684/30.1.8.13_IPv6-AdjacentTable/IPv6-AdjacentTable_20.1.8.13.2.4.1_1_1_2.tcl
+[2026-05-21 03:04:22] [Topology] [info] Name: IPv6-AdjacentTable_20.1.8.13_2.topo
+Description: DUT1 CmwV9Device
+RT1 CmwV9Device
+link1, DUT1 PORT2,  RT1 PORT2
+Picture: ./topos/IPv6-AdjacentTable_20.1.8.13_2_20260521025406.png
+Map: DUT1 <===> RT1 [10.144.43.12:20288]
+  PORT2 <----> Serial2/0/0
+RT1 <===> DUT1 [10.144.43.12:20272]
+  PORT2 <----> Serial2/0/0
+
+Alias: 
+[2026-05-21 03:04:25] [Device] [info] DUT1 ( RT1 ) : 登录设备 RT1_231684_42045758 成功！
+[2026-05-21 03:04:27] [Device] [info] DUT1 ( RT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:04:30] [Device] [info] RT1 ( DUT1 ) : 登录设备 DUT1_231684_42045758 成功！
+[2026-05-21 03:04:31] [Device] [info] RT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:04:31] [Device] [info] 设备版本信息:
+[2026-05-21 03:04:31] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+RT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:04:31] [TestCase] [info] Execute: <a href="IPv6-AdjacentTable_20.1.8.13_Setup_2_20260521025406.xml" target="_blank"> IPv6-AdjacentTable_20.1.8.13_Setup_2.tcl</a>
+Result: --
+[2026-05-21 03:04:31] [Step] [info] Index: 1
+Description: 配置链路协议为PPP，配置在多核设备P2接口上配置IPv6地址，配置链路协议为PPP,按照槽号显示该槽号生成的邻接表项,显示该槽号接口板的邻接表表项
+[2026-05-21 03:04:36] [GENERAL] [info] Custom check arguments DUT1 getIPv6AdjacentTableAllInfo -slot $slotNum -rtPhyIntf rtPhyIntf
+            expr [string equal -nocase $rtPhyIntf "$intf(DUT1,PORT2)"]==1 passed!
+[2026-05-21 03:04:36] [Check] [info] Index: 1.1
+Description: 按照槽号显示该槽号生成的邻接表项，显示该槽号接口板的邻接表表项
+Result: passed
+[2026-05-21 03:04:36] [Step] [info] Index: 2
+Description: 按照路由接口索引显示邻接表项，显示该路由接口索引下的邻接表项。
+[2026-05-21 03:04:37] [GENERAL] [info] Custom check arguments DUT1 getIPv6AdjacentTableInfo -rouIntf $intf(DUT1,PORT2) -serviceType type
+            expr [string equal -nocase $type "PPP"]==1 passed!
+[2026-05-21 03:04:37] [Check] [info] Index: 2.1
+Description: 按照路由接口索引显示邻接表项，显示该路由接口索引下的邻接表项。
+Result: passed
+[2026-05-21 03:04:37] [Step] [info] Index: 3
+Description: 指定物理接口索引，显示邻接表项，显示该物理接口索引下的邻接表项。
+[2026-05-21 03:04:37] [GENERAL] [info] Custom check arguments DUT1 getIPv6AdjacentTableInfo -rouIntf $intf(DUT1,PORT2) -serviceType type
+            expr [string equal -nocase $type "PPP"]==1 passed!
+[2026-05-21 03:04:37] [Check] [info] Index: 3.1
+Description: 指定物理接口索引，显示邻接表项，显示该物理接口索引下的邻接表项。
+Result: passed
+[2026-05-21 03:04:37] [Step] [info] Index: 4
+Description: 显示所有邻接表项，可以显示所有的邻接表项
+[2026-05-21 03:04:38] [GENERAL] [info] Custom check arguments DUT1 getIPv6AdjacentTableAllInfo -rtPhyIntf rtPhyIntf -type type
+            expr [string equal -nocase $type "PPP"]==1 passed!
+[2026-05-21 03:04:38] [Check] [info] Index: 4.1
+Description: 显示所有邻接表项，可以显示所有的邻接表项。
+Result: passed
+[2026-05-21 03:04:38] [Step] [info] Index: 5
+Description: 两个设备直连接口配置PPP（MP、VT）协议和IPv6地址，互相ping通，查看邻接表表项，路由口P2在本板只生成了一个邻接表表项：缺省邻接表。如果是VT接口，另外还生成一条接口类型为VA口的邻接表表项
+[2026-05-21 03:04:42] [GENERAL] [info] Custom check arguments #集中式设备
+            DUT1 getIPv6AdjacentTableAllInfo -slot $slotNum -rtPhyIntf rtPhyIntf1 -type type1
+            #DUT1 getIPv6AdjacentTableAllInfo -slot $mainslot -rtPhyIntf rtPhyIntf2
+            #expr ([string equal -nocase $rtPhyIntf1 "$intf(DUT1,PORT2)"]==1)&&([string equal -nocase $rtPhyIntf2 "$intf(DUT1,PORT2)"]==0) && ([string equal -nocase $type1 "PPP"]==1)
+            expr ([string equal -nocase $rtPhyIntf1 "$intf(DUT1,PORT2)"]==1) && ([string equal -nocase $type1 "PPP"]==1) passed!
+[2026-05-21 03:04:42] [Check] [info] Index: 5.1
+Description: 路由口P2在本板只生成了一个邻接表表项：缺省邻接表。
+Result: passed
+[2026-05-21 03:11:32] [Device] [warning] DUT1 ( RT1 ) : 查询端口状态失败---端口状态等待UP超时
+[2026-05-21 03:11:32] [GENERAL] [info] Custom check arguments #集中式设备
+            DUT1 getIPv6AdjacentTableAllInfo -slot $slotNum -rtPhyIntf rtPhyIntf1 -type type1
+            #DUT1 getIPv6AdjacentTableAllInfo -slot $mainslot -rtPhyIntf rtPhyIntf2
+            #expr ([string equal -nocase $rtPhyIntf1 "MP-group$mp_num1"]==1)&&([string equal -nocase $rtPhyIntf2 "MP-group$mp_num1"]==0) &&([string equal -nocase $type1 "PPP"]==1)
+            expr [string equal -nocase $rtPhyIntf1 "MP-group$mp_num1"]==1 && [string equal -nocase $type1 "PPP"]==1 failed!
+[2026-05-21 03:11:32] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:11:37] [GENERAL] [info] Custom check arguments #集中式设备
+            DUT1 getIPv6AdjacentTableAllInfo -slot $slotNum -rtPhyIntf rtPhyIntf1 -type type1
+            #DUT1 getIPv6AdjacentTableAllInfo -slot $mainslot -rtPhyIntf rtPhyIntf2
+            #expr ([string equal -nocase $rtPhyIntf1 "MP-group$mp_num1"]==1)&&([string equal -nocase $rtPhyIntf2 "MP-group$mp_num1"]==0) &&([string equal -nocase $type1 "PPP"]==1)
+            expr [string equal -nocase $rtPhyIntf1 "MP-group$mp_num1"]==1 && [string equal -nocase $type1 "PPP"]==1 failed!
+[2026-05-21 03:11:37] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:11:43] [GENERAL] [info] Custom check arguments #集中式设备
+            DUT1 getIPv6AdjacentTableAllInfo -slot $slotNum -rtPhyIntf rtPhyIntf1 -type type1
+            #DUT1 getIPv6AdjacentTableAllInfo -slot $mainslot -rtPhyIntf rtPhyIntf2
+            #expr ([string equal -nocase $rtPhyIntf1 "MP-group$mp_num1"]==1)&&([string equal -nocase $rtPhyIntf2 "MP-group$mp_num1"]==0) &&([string equal -nocase $type1 "PPP"]==1)
+            expr [string equal -nocase $rtPhyIntf1 "MP-group$mp_num1"]==1 && [string equal -nocase $type1 "PPP"]==1 failed!
+[2026-05-21 03:11:43] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 03:11:48] [GENERAL] [info] Custom check arguments #集中式设备
+            DUT1 getIPv6AdjacentTableAllInfo -slot $slotNum -rtPhyIntf rtPhyIntf1 -type type1
+            #DUT1 getIPv6AdjacentTableAllInfo -slot $mainslot -rtPhyIntf rtPhyIntf2
+            #expr ([string equal -nocase $rtPhyIntf1 "MP-group$mp_num1"]==1)&&([string equal -nocase $rtPhyIntf2 "MP-group$mp_num1"]==0) &&([string equal -nocase $type1 "PPP"]==1)
+            expr [string equal -nocase $rtPhyIntf1 "MP-group$mp_num1"]==1 && [string equal -nocase $type1 "PPP"]==1 failed!
+[2026-05-21 03:11:48] [Check] [info] Index: 5.2
+Description: 路由口P2在本板只生成了一个邻接表表项：缺省邻接表。
+Result: failed
+[2026-05-21 03:11:48] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "邻接表项异常，rtPhyIntf1：$rtPhyIntf1 type1:$type1"
+[2026-05-21 03:11:48] [GENERAL] [info] 测试调试信息：  邻接表项异常，rtPhyIntf1：Serial2/0/0 type1:PPP
+[2026-05-21 03:11:48] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+slotNum: 2
+mainslot: 0
+rtPhyIntf1: Serial2/0/0
+mp_num1: 0/0/1
+type1: PPP
+[2026-05-21 03:11:48] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ipv6 adjacent-table slot 2, screen: display ipv6 adjacent-table slot 2IPv6 address          Routing interface        Physical interface       Type    N/A                   Ser2/0/0                 Ser2/0/0                 PPP     [H3C-Serial2/0/0]}
+[2026-05-21 03:11:53] [Device] [warning] DUT1 ( RT1 ) : 设备无法识别的命令：[H3C-Virtual-Template1]undo shutdown
+[2026-05-21 03:11:54] [Device] [warning] RT1 ( DUT1 ) : 设备无法识别的命令：[H3C-Virtual-Template1]undo shutdown
+[2026-05-21 03:11:58] [Check] [info] Index: 5.3
+Description: 路由口P2在本板只生成了一个邻接表表项：缺省邻接表。
+Result: skip
+[2026-05-21 03:11:58] [GENERAL] [warning] <STEP> WARNING::
+STEP:"DUT1 P2是串口链路，两个设备直连接口配置HDLC协议和IPv6地址，互相ping通，查看邻接表表项：路由口P2在本板只生成了一个邻接表表项，缺省邻接表" 执行被注释.
+[2026-05-21 03:12:01] [Step] [info] Index: 6
+Description: DUT1和RT1上配置GRE隧道并使接口UP，互相ping通隧道对端地址，查看邻接表表项
+[2026-05-21 03:12:10] [Check] [info] Index: 6.1
+Description: 路由口P2在本板只生成了一个邻接表表项：缺省邻接表。
+Result: skip
+[2026-05-21 03:12:11] [Device] [info] DUT1 ( RT1 ) : after del {Serial2/0/0 PORT2} {Mp-group0/0/1 MP}
+[2026-05-21 03:12:12] [Device] [info] RT1 ( DUT1 ) : after del {Serial2/0/0 PORT2} {Mp-group0/0/1 MP}
+[2026-05-21 03:12:13] [Device] [info] DUT1 ( RT1 ) : after del {Serial2/0/0 PORT2}
+[2026-05-21 03:12:13] [Device] [info] RT1 ( DUT1 ) : after del {Serial2/0/0 PORT2}
+[2026-05-21 03:12:19] [Step] [info] Index: 7
+Description: DUT1分别配置局部接口如PPP链路和全局接口Tunnel，生成邻接表项，插拔PPP链路所在的接口板，查看各个接口板控制平面的邻接表项，可以看到DUT1控制平面：主控板和各个接口板的邻接表一致，两端能互相Ping通
+[2026-05-21 03:12:32] [Check] [info] Index: 7.1
+Description: For link 1 : DUT1 Port 2 Serial2/0/0 <--------> Serial2/0/0 Port 2 RT1 .
+Result: skip
+[2026-05-21 03:12:32] [Check] [info] Index: 7.2
+Description: For tunnel link: DUT1 tunnel1 <--------> tunnel1 RT1 .
+Result: skip
+[2026-05-21 03:12:32] [Step] [info] Index: 8
+Description: Shutdown对应链路，probe视图下查看各个接口板的邻接表项，主控板和各个接口板的邻接表均能正常删除。
+[2026-05-21 03:12:38] [GENERAL] [warning] <STEP> WARNING::
+STEP:"在分布式设备DUT1分别配置局部接口如PPP链路和全局接口Tunnel，生成邻接表项，查看各个接口板Probe视图下邻接表项，可以看到DUT1各个接口板邻接表一致，都存在对应的邻接表项，能ping通对端" 执行被注释.
+[2026-05-21 03:12:38] [GENERAL] [warning] <STEP> WARNING::
+STEP:"热插拔接口所在板，接口板起来后，查看各个接口板Probe视图下邻接表项，可以看到DUT1各个接口板邻接表一致，都存在对应的邻接表项，能ping通对端" 执行被注释.
+[2026-05-21 03:12:39] [Device] [warning] DUT1 ( RT1 ) : 设备无法识别的命令：[H3C]undo interface Tunnel1
+[2026-05-21 03:12:39] [Device] [warning] DUT1 ( RT1 ) : CCmwDevice::removeIntf >> Command has been executed failed !
+[2026-05-21 03:12:40] [Device] [warning] RT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo interface Tunnel1
+[2026-05-21 03:12:40] [Device] [warning] RT1 ( DUT1 ) : CCmwDevice::removeIntf >> Command has been executed failed !
+[2026-05-21 03:12:40] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 8!No check of this step will be implement!
+[2026-05-21 03:12:45] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:12:45] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:12:45] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:12:47] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:12:47] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:12:47] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:12:52] [GENERAL] [info] 逻辑设备 RT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:12:52] [GENERAL] [info] 逻辑设备 RT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:12:52] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:12:53] [GENERAL] [info] 逻辑设备 RT1 kernel信息无变化，通过检查。
+[2026-05-21 03:12:53] [GENERAL] [info] 逻辑设备 RT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:12:53] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:12:59] [TestCase] [info] Execute: <a href="IPv6-AdjacentTable_20.1.8.13_Clear_2_20260521025512.xml" target="_blank"> IPv6-AdjacentTable_20.1.8.13_Clear_2.tcl</a>
+Result: --
+[2026-05-21 03:12:59] [GENERAL] [info] 
+[2026-05-21 03:12:59] [TestCase] [info] CHECK项执行时间: 17.803s
+[2026-05-21 03:12:59] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:12:59] [TestCase] [info] ERROR: 0
+WARNING: 10
+NOTICE: 1
+[2026-05-21 03:12:59] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:12:59] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:12:59] [Device] [info] 设备窗口日志:
+[2026-05-21 03:12:59] [Device] [info] DUT1: <a href="RT1_231684_42045758_20260521030422.log" target="_blank">RT1_231684_42045758_20260521030422</a><div>&nbsp;</div>
+RT1: <a href="DUT1_231684_42045758_20260521030427.log" target="_blank">DUT1_231684_42045758_20260521030427</a><div>&nbsp;</div>
+[2026-05-21 03:12:59] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-AdjacentTable_20.1.8.13.2.4.1_1_1_2_20260521030422.xml" target="_blank">TestMaster_IPv6-AdjacentTable_20.1.8.13.2.4.1_1_1_2_20260521030422</a><div>&nbsp;</div>
+[2026-05-21 03:12:59] [GENERAL] [info] TestCase End

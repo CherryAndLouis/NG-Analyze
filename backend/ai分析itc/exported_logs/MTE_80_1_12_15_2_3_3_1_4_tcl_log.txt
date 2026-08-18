@@ -1,0 +1,215 @@
+[2026-05-18 16:08:54] [GENERAL] [info] TestCase Begin
+[2026-05-18 16:08:55] [TestCase] [info] Index: 80.1.12.15.0_2
+Title: MTE初始配置
+Level: 3
+Weight: 4
+Module: MTE
+Type: FUN
+Design: MTE_80.1.12.15_4.topo初始配置
+Author: linhong kf3562 2014.05.23
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/04dd88c7/MTE_80.1.12.15_4.topo.MIRROR_5/231609/30.1.12.15_MTE/MTE_80.1.12.15_setup_4.tcl
+[2026-05-18 16:08:55] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-18 16:08:55] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-18 16:08:55] [GENERAL] [info] Cannot find diagnosis file for current module "MTE",
+which is "/mte.dwf"!
+[2026-05-18 16:08:55] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-18 16:08:55] [GENERAL] [info] 逻辑设备列表
+SMB DUT1 PC
+[2026-05-18 16:08:55] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument DUT1 CmwV9Device PC LocalHost
+[2026-05-18 16:08:55] [GENERAL] [info] 逻辑连接设备列表
+SMB DUT1 PC
+[2026-05-18 16:08:55] [GENERAL] [info] 逻辑连接设备接口列表
+SMB PORT1 DUT1 {PORT1 PORT2} PC PORT1
+[2026-05-18 16:08:55] [GENERAL] [info] 逻辑连接接口地址列表
+SMB {PORT1 {}} DUT1 {PORT1 {} PORT2 {}} PC {PORT1 {}}
+[2026-05-18 16:08:55] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 PC PORT1} 1 {DUT1 PORT2 SMB PORT1}
+[2026-05-18 16:08:55] [GENERAL] [info] 逻辑连接名称列表
+0 {} 1 {}
+[2026-05-18 16:08:55] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-18 16:08:55] [GENERAL] [info] topo_find calling......
+[2026-05-18 16:08:55] [GENERAL] [info] topo_find called!
+[2026-05-18 16:08:55] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-18 16:08:57] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-18 16:08:57] [Topology] [info] Name: MTE_80.1.12.15_4
+Description: DUT1 CmwV9Device
+PC   LocalHost
+SMB  TestInstrument
+DUT1 PORT1, PC PORT1
+DUT1 PORT2, SMB PORT1
+Picture: ./topos/MTE_80.1.12_20260518160855.png
+Map: SMB <===> TestMaster_187_113 [10.141.187.113]
+  PORT1 <----> GigabitEthernet0/0/5/C
+DUT1 <===> DUT1 [10.141.187.207:20400]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet0/0/0)
+  PORT2 <----> Vlan-Interface2001(Ten-GigabitEthernet0/0/1)
+PC <===> LocalHost_187_112_1
+  PORT1 <----> 0003
+
+Alias: 
+[2026-05-18 16:08:57] [GENERAL] [info] Initializing Local host "PC" ......
+[2026-05-18 16:08:57] [GENERAL] [info] IP address of logic interface "PORT1" of device "PC" has configured as "142.82.26.2/16 2003:F25A::2/64"
+[2026-05-18 16:08:57] [GENERAL] [info] 初始化localhost设备类对象PC(打开并设置活跃通道)
+[2026-05-18 16:08:57] [GENERAL] [info] Local host "PC" has been initialized!
+[2026-05-18 16:08:57] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-18 16:09:01] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231609_41952109 成功！
+[2026-05-18 16:09:02] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 16:09:02] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "142.82.26.1/16 2003:F25A::1/64"
+[2026-05-18 16:09:02] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "145.105.115.1/16 2003:29D5::1/64"
+[2026-05-18 16:09:16] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-18 16:09:16] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-18 16:09:16] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "145.105.115.4/16 2003:29D5::4/64"
+[2026-05-18 16:09:16] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-18 16:09:16] [Device] [info] 设备版本信息:
+[2026-05-18 16:09:16] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-18 16:09:16] [Step] [info] Index: 1
+Description: 初始化配置
+[2026-05-18 16:09:38] [Device] [info] DUT1 ( DUT1 ) : packet loss :0.0%
+[2026-05-18 16:09:38] [Check] [info] Index: 1.1
+Description: 确认HOST与设备接口之间可以ping通，确保SNMP可以连接设备：DUT1可以ping通HOST
+Result: passed
+[2026-05-18 16:09:39] [GENERAL] [info] Custom check arguments #对节点ifDescr进行walk操作
+            set ret [::snmp_check::snmpWalk $ifDescrOID -1 $bigIndex common 1]
+            #将$::snmp_check::val转换成小写形式，防止大小写变更影响检查结果
+            set walkVal [string tolower $::snmp_check::val]          
+            #在walk得到的节点值中查找$logicalIntf1 、$logicalIntf2
+            set index1 [lsearch $walkVal $logicalIntf1]
+            set index2 [lsearch $walkVal $logicalIntf2]         
+            #walk的OID中查找$logicalIntf1 、$logicalIntf2的实例OID
+            set oid1 [lindex $::snmp_check::oid $index1]
+            set oid2 [lindex $::snmp_check::oid $index2]
+            #在$logicalIntf1 、$logicalIntf2的OID中找到实例编号
+            set instIndex1 [regexp -all -inline "&#92;&#92;d+$" $oid1]
+            set instIndex2 [regexp -all -inline "&#92;&#92;d+$" $oid2]
+                       
+            expr [string length $instIndex1] && [string length $instIndex2] && $ret==0 failed!
+[2026-05-18 16:09:39] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-18 16:09:44] [GENERAL] [info] Custom check arguments #对节点ifDescr进行walk操作
+            set ret [::snmp_check::snmpWalk $ifDescrOID -1 $bigIndex common 1]
+            #将$::snmp_check::val转换成小写形式，防止大小写变更影响检查结果
+            set walkVal [string tolower $::snmp_check::val]          
+            #在walk得到的节点值中查找$logicalIntf1 、$logicalIntf2
+            set index1 [lsearch $walkVal $logicalIntf1]
+            set index2 [lsearch $walkVal $logicalIntf2]         
+            #walk的OID中查找$logicalIntf1 、$logicalIntf2的实例OID
+            set oid1 [lindex $::snmp_check::oid $index1]
+            set oid2 [lindex $::snmp_check::oid $index2]
+            #在$logicalIntf1 、$logicalIntf2的OID中找到实例编号
+            set instIndex1 [regexp -all -inline "&#92;&#92;d+$" $oid1]
+            set instIndex2 [regexp -all -inline "&#92;&#92;d+$" $oid2]
+                       
+            expr [string length $instIndex1] && [string length $instIndex2] && $ret==0 failed!
+[2026-05-18 16:09:44] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-18 16:09:49] [GENERAL] [info] Custom check arguments #对节点ifDescr进行walk操作
+            set ret [::snmp_check::snmpWalk $ifDescrOID -1 $bigIndex common 1]
+            #将$::snmp_check::val转换成小写形式，防止大小写变更影响检查结果
+            set walkVal [string tolower $::snmp_check::val]          
+            #在walk得到的节点值中查找$logicalIntf1 、$logicalIntf2
+            set index1 [lsearch $walkVal $logicalIntf1]
+            set index2 [lsearch $walkVal $logicalIntf2]         
+            #walk的OID中查找$logicalIntf1 、$logicalIntf2的实例OID
+            set oid1 [lindex $::snmp_check::oid $index1]
+            set oid2 [lindex $::snmp_check::oid $index2]
+            #在$logicalIntf1 、$logicalIntf2的OID中找到实例编号
+            set instIndex1 [regexp -all -inline "&#92;&#92;d+$" $oid1]
+            set instIndex2 [regexp -all -inline "&#92;&#92;d+$" $oid2]
+                       
+            expr [string length $instIndex1] && [string length $instIndex2] && $ret==0 failed!
+[2026-05-18 16:09:49] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-18 16:09:54] [GENERAL] [info] Custom check arguments #对节点ifDescr进行walk操作
+            set ret [::snmp_check::snmpWalk $ifDescrOID -1 $bigIndex common 1]
+            #将$::snmp_check::val转换成小写形式，防止大小写变更影响检查结果
+            set walkVal [string tolower $::snmp_check::val]          
+            #在walk得到的节点值中查找$logicalIntf1 、$logicalIntf2
+            set index1 [lsearch $walkVal $logicalIntf1]
+            set index2 [lsearch $walkVal $logicalIntf2]         
+            #walk的OID中查找$logicalIntf1 、$logicalIntf2的实例OID
+            set oid1 [lindex $::snmp_check::oid $index1]
+            set oid2 [lindex $::snmp_check::oid $index2]
+            #在$logicalIntf1 、$logicalIntf2的OID中找到实例编号
+            set instIndex1 [regexp -all -inline "&#92;&#92;d+$" $oid1]
+            set instIndex2 [regexp -all -inline "&#92;&#92;d+$" $oid2]
+                       
+            expr [string length $instIndex1] && [string length $instIndex2] && $ret==0 failed!
+[2026-05-18 16:09:54] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-18 16:09:59] [GENERAL] [info] Custom check arguments #对节点ifDescr进行walk操作
+            set ret [::snmp_check::snmpWalk $ifDescrOID -1 $bigIndex common 1]
+            #将$::snmp_check::val转换成小写形式，防止大小写变更影响检查结果
+            set walkVal [string tolower $::snmp_check::val]          
+            #在walk得到的节点值中查找$logicalIntf1 、$logicalIntf2
+            set index1 [lsearch $walkVal $logicalIntf1]
+            set index2 [lsearch $walkVal $logicalIntf2]         
+            #walk的OID中查找$logicalIntf1 、$logicalIntf2的实例OID
+            set oid1 [lindex $::snmp_check::oid $index1]
+            set oid2 [lindex $::snmp_check::oid $index2]
+            #在$logicalIntf1 、$logicalIntf2的OID中找到实例编号
+            set instIndex1 [regexp -all -inline "&#92;&#92;d+$" $oid1]
+            set instIndex2 [regexp -all -inline "&#92;&#92;d+$" $oid2]
+                       
+            expr [string length $instIndex1] && [string length $instIndex2] && $ret==0 failed!
+[2026-05-18 16:09:59] [Check] [info] Index: 1.2
+Description: 对节点ifDescr进行walk，通过walk得到的结果得到vlan-interface3001 、vlan-interface3002 在IF-MIB中的实例编号
+Result: failed
+[2026-05-18 16:09:59] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "获取到$logicalIntf1 在IF-MIB中的实例编号为$instIndex1 ，$logicalIntf2 在IF-MIB中的实例编号为$instIndex2 ；
+        对节点ifDescr进行walk操作的执行结果为$ret (0表示成功执行，1表示失败)，
+        walk操作的返回值为$::snmp_check::val ，walk操作涉及的所有实例OID号为$::snmp_check::oid ，遍历的统计信息为$::snmp_check::walkMsg"
+[2026-05-18 16:09:59] [GENERAL] [info] 测试调试信息：  获取到vlan-interface3001 在IF-MIB中的实例编号为 ，vlan-interface3002 在IF-MIB中的实例编号为 ；
+        对节点ifDescr进行walk操作的执行结果为1 (0表示成功执行，1表示失败)，
+        walk操作的返回值为 ，walk操作涉及的所有实例OID号为 ，遍历的统计信息为起始节点Oid为 ： 1.3.6.1.2.1.2.2.1.2
+结束节点Oid为 ： 1.3.6.1.2.1.2.2.1.2
+遍历实例个数  ： 0
+遍历过程中发生错误，具体如下：
+snmp_check Error : GetNext操作失败，请检查网络连接和具体的配置是否正确。
+遍历过程到达整个MIB表的最后。
+[2026-05-18 16:09:59] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+ifDescrOID: 1.3.6.1.2.1.2.2.1.2
+bigIndex: 4294967295
+logicalIntf1: vlan-interface3001
+logicalIntf2: vlan-interface3002
+walkVal: 
+index1: -1
+index2: -1
+oid1: 
+oid2: 
+instIndex1: 
+instIndex2: 
+ret: 1
+[2026-05-18 16:09:59] [GENERAL] [error] Error occured in step 1 with description "初始化配置"!
+expected integer but got ""
+The code of step 1 is invalid!
+[2026-05-18 16:09:59] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 1 with description "初始化配置"!
+expected integer but got ""
+The code of step 1 is invalid!
+[2026-05-18 16:09:59] [GENERAL] [warning] ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 1 with description "初始化配置"!
+expected integer but got ""
+The code of step 1 is invalid!
+[2026-05-18 16:10:04] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:10:04] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:10:05] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 16:10:05] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:10:05] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:10:07] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-18 16:10:07] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{vlan 3001 to 3002} {interface Vlan-interface3001} {interface Vlan-interface3002} snmp-agent {snmp-agent local-engineid 800063A280000ABC4E0EBB00000001} {snmp-agent sys-info version all} {snmp-agent group v3 group1 write-view myview} {snmp-agent target-host trap address udp-domain 145.105.115.4 params securityname user1 v2c} {snmp-agent mib-view included myview mib-2} {snmp-agent usm-user v3 user1 group1} {snmp-agent trap source Vlan-interface2001} {snmp-agent context cisis} {snmp-agent context ctrill} {arp static 145.105.115.4 0000-0000-0001 2001 Ten-GigabitEthernet0/0/1}".
+[2026-05-18 16:10:07] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-18 16:10:08] [TestCase] [info] 测试结论: ER
+[2026-05-18 16:10:08] [TestCase] [info] ERROR: 2
+WARNING: 2
+NOTICE: 0
+[2026-05-18 16:10:08] [TestCase] [info] 配置清除: No
+[2026-05-18 16:10:08] [TestCase] [info] 资源检查: Yes
+[2026-05-18 16:10:08] [Device] [info] 设备窗口日志:
+[2026-05-18 16:10:08] [Device] [info] DUT1: <a href="DUT1_231609_41952109_20260518160902.log" target="_blank">DUT1_231609_41952109_20260518160902</a><div>&nbsp;</div>
+[2026-05-18 16:10:08] [TestInstrument] [info] TestMaster: <a href="TestMaster_MTE_80.1.12.15_setup_4_20260518160854.xml" target="_blank">TestMaster_MTE_80.1.12.15_setup_4_20260518160854</a><div>&nbsp;</div>
+[2026-05-18 16:10:08] [GENERAL] [info] TestCase End

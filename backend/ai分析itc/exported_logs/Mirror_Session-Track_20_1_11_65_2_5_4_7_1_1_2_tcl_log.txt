@@ -1,0 +1,296 @@
+[2026-05-21 01:43:32] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:43:32] [TestCase] [info] Index: 20.1.11.65.2.5.4.7_1_1_2
+Title: 用例2.5.4.7 按源地址、目的地址及服务进行统计和限制
+Level: 3
+Weight: 1
+Module: Session-Track
+Type: FUN
+Design: 接口应用连接数限制按目的地址、源地址及服务进行统计和限制
+Author: luhuiyu kf9407 2022.08.09
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/2c52ddf3/Session-Track_20.1.11.65_2.topo.MIRROR_1/231684/30.1.11.65_Session-Track/Mirror_Session-Track_20.1.11.65.2.5.4.7_1_1_2.tcl
+[2026-05-21 01:43:32] [Topology] [info] Name: Session-Track_20.1.11.65_2.topo
+Description: DUT1 CmwV9Device
+SMB TestInstrument
+
+Link1, DUT1 PORT1, SMB PORT1, p2p
+Link2, DUT1 PORT2, SMB PORT2, p2p
+Picture: ./topos/Session-Track_20.1.11.65_2_20260521012026.png
+Map: DUT1 <===> DUT1 [10.144.41.156:20784]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+SMB <===> TestMaster_41_158 [10.144.41.158]
+  PORT1 <----> GigabitEthernet0/0/1/C*
+  PORT2 <----> GigabitEthernet0/0/9/C*
+
+Alias: 
+[2026-05-21 01:43:36] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043964 成功！
+[2026-05-21 01:43:37] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:43:37] [Device] [info] 设备版本信息:
+[2026-05-21 01:43:37] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:43:37] [TestCase] [info] Execute: <a href="Session-Track_20.1.11.65_setup_2_20260521012026.xml" target="_blank"> Session-Track_20.1.11.65_setup_2.tcl</a>
+Result: --
+[2026-05-21 01:43:42] [Step] [info] Index: 1
+Description: step 1:构造ipv4 tcp报文-配置按目的地址、源地址及服务进行统计及限制规则
+[2026-05-21 01:43:53] [GENERAL] [info] 01:43:53 : WAIT等待 3s...
+[2026-05-21 01:43:57] [GENERAL] [info] 01:43:57 : WAIT等待 2s...
+[2026-05-21 01:43:59] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 5"  -checkreturn configreturn11 passed!
+[2026-05-21 01:43:59] [Check] [info] Index: 1.1
+Description: check 1:接口上应用连接数策略，测试仪打入高于连接数限制的上限值按上限值个数生成会话
+Result: passed
+[2026-05-21 01:44:01] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv4 verbose " -include "GENERAL_TCP"  -checkreturn configreturn12 passed!
+[2026-05-21 01:44:01] [Check] [info] Index: 1.2
+Description: check 2:创建TCP会话
+Result: passed
+[2026-05-21 01:44:07] [GENERAL] [info] 01:44:07 : WAIT等待 2s...
+[2026-05-21 01:44:10] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 10"  -checkreturn configreturn13 passed!
+[2026-05-21 01:44:10] [Check] [info] Index: 1.3
+Description: check 3:修改ACL，打入流量和acl中的限制的ip不配置，连接数限制不生效，所有流量均生成会话
+Result: passed
+[2026-05-21 01:44:13] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv4 verbose " -include "GENERAL_TCP"  -checkreturn configreturn14 passed!
+[2026-05-21 01:44:13] [Check] [info] Index: 1.4
+Description: check 4:创建TCP会话
+Result: passed
+[2026-05-21 01:44:19] [GENERAL] [info] 01:44:19 : WAIT等待 3s...
+[2026-05-21 01:44:23] [GENERAL] [info] 01:44:23 : WAIT等待 2s...
+[2026-05-21 01:44:26] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 4"  -checkreturn configreturn15 passed!
+[2026-05-21 01:44:26] [Check] [info] Index: 1.5
+Description: check 5:修改连接数限制匹配的ACL，按照新的acl进行限制匹配
+Result: passed
+[2026-05-21 01:44:27] [GENERAL] [info] 01:44:27 : WAIT等待 18s...
+[2026-05-21 01:44:45] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 0"  -checkreturn configreturn16 passed!
+[2026-05-21 01:44:45] [Check] [info] Index: 1.6
+Description: check 6:测试仪停止打流，等会话老化后查看会话个数
+Result: passed
+[2026-05-21 01:44:48] [GENERAL] [info] 01:44:48 : WAIT等待 3s...
+[2026-05-21 01:44:53] [GENERAL] [info] 01:44:53 : WAIT等待 2s...
+[2026-05-21 01:44:55] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 7"  -checkreturn configreturn17 passed!
+[2026-05-21 01:44:55] [Check] [info] Index: 1.7
+Description: check 7:修改连接数限制上限值，达到上限值不再生成会话
+Result: passed
+[2026-05-21 01:45:03] [GENERAL] [info] 01:45:03 : WAIT等待 3s...
+[2026-05-21 01:45:08] [GENERAL] [info] 01:45:08 : WAIT等待 2s...
+[2026-05-21 01:45:10] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 8"  -checkreturn configreturn18 passed!
+[2026-05-21 01:45:10] [Check] [info] Index: 1.8
+Description: check 8:修改连接数限制策略，按新的策略生效
+Result: passed
+[2026-05-21 01:45:12] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv4 verbose " -include "GENERAL_TCP"  -checkreturn configreturn19 passed!
+[2026-05-21 01:45:12] [Check] [info] Index: 1.9
+Description: check 9:创建TCP会话
+Result: passed
+[2026-05-21 01:45:14] [Step] [info] Index: 2
+Description: step 2:构造ipv4 udp报文-配置按目的地址、源地址及服务进行统计及限制规则
+[2026-05-21 01:45:21] [GENERAL] [info] 01:45:21 : WAIT等待 3s...
+[2026-05-21 01:45:25] [GENERAL] [info] 01:45:25 : WAIT等待 2s...
+[2026-05-21 01:45:28] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 5"  -checkreturn configreturn21 passed!
+[2026-05-21 01:45:28] [Check] [info] Index: 2.1
+Description: check 1:接口上应用连接数策略，测试仪打入高于连接数限制的上限值按上限值个数生成会话
+Result: passed
+[2026-05-21 01:45:30] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv4 verbose " -include "GENERAL_UDP"  -checkreturn configreturn22 passed!
+[2026-05-21 01:45:30] [Check] [info] Index: 2.2
+Description: check 2:创建UDP会话
+Result: passed
+[2026-05-21 01:45:36] [GENERAL] [info] 01:45:36 : WAIT等待 2s...
+[2026-05-21 01:45:39] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 10"  -checkreturn configreturn23 passed!
+[2026-05-21 01:45:39] [Check] [info] Index: 2.3
+Description: check 3:修改ACL，打入流量和acl中的限制的ip不配置，连接数限制不生效，所有流量均生成会话
+Result: passed
+[2026-05-21 01:45:42] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv4 verbose " -include "GENERAL_UDP"  -checkreturn configreturn24 passed!
+[2026-05-21 01:45:42] [Check] [info] Index: 2.4
+Description: check 4:创建UDP会话
+Result: passed
+[2026-05-21 01:45:48] [GENERAL] [info] 01:45:48 : WAIT等待 3s...
+[2026-05-21 01:45:53] [GENERAL] [info] 01:45:53 : WAIT等待 2s...
+[2026-05-21 01:45:55] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 4"  -checkreturn configreturn25 passed!
+[2026-05-21 01:45:55] [Check] [info] Index: 2.5
+Description: check 5:修改连接数限制匹配的ACL，按照新的acl进行限制匹配
+Result: passed
+[2026-05-21 01:45:56] [GENERAL] [info] 01:45:56 : WAIT等待 18s...
+[2026-05-21 01:46:15] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 0"  -checkreturn configreturn26 passed!
+[2026-05-21 01:46:15] [Check] [info] Index: 2.6
+Description: check 6:测试仪停止打流，等会话老化后查看会话个数
+Result: passed
+[2026-05-21 01:46:18] [GENERAL] [info] 01:46:18 : WAIT等待 3s...
+[2026-05-21 01:46:21] [TestMaster] [error] httpfail
+[2026-05-21 01:46:23] [GENERAL] [info] 01:46:23 : WAIT等待 2s...
+[2026-05-21 01:46:26] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 7"  -checkreturn configreturn27 passed!
+[2026-05-21 01:46:26] [Check] [info] Index: 2.7
+Description: check 7:修改连接数限制上限值，达到上限值不再生成会话
+Result: passed
+[2026-05-21 01:46:34] [GENERAL] [info] 01:46:34 : WAIT等待 3s...
+[2026-05-21 01:46:38] [GENERAL] [info] 01:46:38 : WAIT等待 2s...
+[2026-05-21 01:46:40] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 8"  -checkreturn configreturn28 passed!
+[2026-05-21 01:46:40] [Check] [info] Index: 2.8
+Description: check 8:修改连接数限制策略，按新的策略生效
+Result: passed
+[2026-05-21 01:46:43] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv4 verbose " -include "GENERAL_UDP"  -checkreturn configreturn29 passed!
+[2026-05-21 01:46:43] [Check] [info] Index: 2.9
+Description: check 9:创建UDP会话
+Result: passed
+[2026-05-21 01:46:44] [Step] [info] Index: 3
+Description: step 3:构造ipv6 tcp报文-配置按目的地址、源地址及服务进行统计及限制规则
+[2026-05-21 01:46:56] [GENERAL] [info] 01:46:56 : WAIT等待 2s...
+[2026-05-21 01:46:59] [GENERAL] [info] 01:46:59 : WAIT等待 2s...
+[2026-05-21 01:47:01] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 5"  -checkreturn configreturn31 passed!
+[2026-05-21 01:47:01] [Check] [info] Index: 3.1
+Description: check 1:接口上应用连接数策略，测试仪打入高于连接数限制的上限值按上限值个数生成会话
+Result: passed
+[2026-05-21 01:47:03] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv6 verbose " -include "GENERAL_TCP"  -checkreturn configreturn32 passed!
+[2026-05-21 01:47:03] [Check] [info] Index: 3.2
+Description: check 2:创建TCP会话
+Result: passed
+[2026-05-21 01:47:09] [GENERAL] [info] 01:47:09 : WAIT等待 2s...
+[2026-05-21 01:47:12] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 10"  -checkreturn configreturn33 passed!
+[2026-05-21 01:47:12] [Check] [info] Index: 3.3
+Description: check 3:修改ACL，打入流量和acl中的限制的ip不配置，连接数限制不生效，所有流量均生成会话
+Result: passed
+[2026-05-21 01:47:15] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv6 verbose " -include "GENERAL_TCP"  -checkreturn configreturn34 passed!
+[2026-05-21 01:47:15] [Check] [info] Index: 3.4
+Description: check 4:创建TCP会话
+Result: passed
+[2026-05-21 01:47:22] [GENERAL] [info] 01:47:22 : WAIT等待 3s...
+[2026-05-21 01:47:27] [GENERAL] [info] 01:47:27 : WAIT等待 2s...
+[2026-05-21 01:47:29] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 4"  -checkreturn configreturn35 passed!
+[2026-05-21 01:47:29] [Check] [info] Index: 3.5
+Description: check 5:修改连接数限制匹配的ACL，按照新的acl进行限制匹配
+Result: passed
+[2026-05-21 01:47:30] [GENERAL] [info] 01:47:30 : WAIT等待 18s...
+[2026-05-21 01:47:49] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 0"  -checkreturn configreturn36 passed!
+[2026-05-21 01:47:49] [Check] [info] Index: 3.6
+Description: check 6:测试仪停止打流，等会话老化后查看会话个数
+Result: passed
+[2026-05-21 01:47:52] [GENERAL] [info] 01:47:52 : WAIT等待 3s...
+[2026-05-21 01:47:56] [GENERAL] [info] 01:47:56 : WAIT等待 2s...
+[2026-05-21 01:47:59] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 7"  -checkreturn configreturn37 passed!
+[2026-05-21 01:47:59] [Check] [info] Index: 3.7
+Description: check 7:修改连接数限制上限值，达到上限值不再生成会话
+Result: passed
+[2026-05-21 01:48:06] [GENERAL] [info] 01:48:06 : WAIT等待 3s...
+[2026-05-21 01:48:11] [GENERAL] [info] 01:48:11 : WAIT等待 2s...
+[2026-05-21 01:48:13] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 8"  -checkreturn configreturn38 passed!
+[2026-05-21 01:48:13] [Check] [info] Index: 3.8
+Description: check 8:修改连接数限制策略，按新的策略生效
+Result: passed
+[2026-05-21 01:48:15] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv6 verbose " -include "GENERAL_TCP"  -checkreturn configreturn39 passed!
+[2026-05-21 01:48:15] [Check] [info] Index: 3.9
+Description: check 9:创建TCP会话
+Result: passed
+[2026-05-21 01:48:16] [Step] [info] Index: 4
+Description: step 4:构造ipv6 udp报文-配置按目的地址、源地址及服务进行统计及限制规则
+[2026-05-21 01:48:23] [GENERAL] [info] 01:48:23 : WAIT等待 2s...
+[2026-05-21 01:48:26] [GENERAL] [info] 01:48:26 : WAIT等待 3s...
+[2026-05-21 01:48:30] [GENERAL] [info] 01:48:30 : WAIT等待 2s...
+[2026-05-21 01:48:32] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 5"  -checkreturn configreturn41 passed!
+[2026-05-21 01:48:32] [Check] [info] Index: 4.1
+Description: check 1:接口上应用连接数策略，测试仪打入高于连接数限制的上限值按上限值个数生成会话
+Result: passed
+[2026-05-21 01:48:34] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv6 verbose " -include "GENERAL_UDP"  -checkreturn configreturn42 passed!
+[2026-05-21 01:48:34] [Check] [info] Index: 4.2
+Description: check 2:创建UDP会话
+Result: passed
+[2026-05-21 01:48:40] [GENERAL] [info] 01:48:40 : WAIT等待 2s...
+[2026-05-21 01:48:42] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 12"  -checkreturn configreturn43 passed!
+[2026-05-21 01:48:42] [Check] [info] Index: 4.3
+Description: check 3:修改ACL，打入流量和acl中的限制的ip不配置，连接数限制不生效，所有流量均生成会话
+Result: passed
+[2026-05-21 01:48:45] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session table ipv6 verbose " -include "GENERAL_UDP"  -checkreturn configreturn44 passed!
+[2026-05-21 01:48:45] [Check] [info] Index: 4.4
+Description: check 4:创建UDP会话
+Result: passed
+[2026-05-21 01:48:50] [GENERAL] [info] 01:48:50 : WAIT等待 2s...
+[2026-05-21 01:48:53] [GENERAL] [info] 01:48:53 : WAIT等待 3s...
+[2026-05-21 01:48:57] [GENERAL] [info] 01:48:57 : WAIT等待 2s...
+[2026-05-21 01:49:00] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 4"  -checkreturn configreturn45 passed!
+[2026-05-21 01:49:00] [Check] [info] Index: 4.5
+Description: check 5:修改连接数限制匹配的ACL，按照新的acl进行限制匹配
+Result: passed
+[2026-05-21 01:49:01] [GENERAL] [info] 01:49:01 : WAIT等待 18s...
+[2026-05-21 01:49:19] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 0"  -checkreturn configreturn46 passed!
+[2026-05-21 01:49:19] [Check] [info] Index: 4.6
+Description: check 6:测试仪停止打流，等会话老化后查看会话个数
+Result: passed
+[2026-05-21 01:49:23] [GENERAL] [info] 01:49:23 : WAIT等待 3s...
+[2026-05-21 01:49:26] [TestMaster] [error] retrycount:1
+[2026-05-21 01:49:26] [TestMaster] [error] retryerror:error flushing "sock856": socket is not connected
+[2026-05-21 01:49:27] [GENERAL] [info] 01:49:27 : WAIT等待 2s...
+[2026-05-21 01:49:29] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis session statistics | in sessions" -include "Current sessions: 7"  -checkreturn configreturn47 failed!
+[2026-05-21 01:49:29] [Check] [info] Index: 4.7
+Description: check 7:修改连接数限制上限值，达到上限值不再生成会话
+Result: failed
+[2026-05-21 01:49:29] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "$configreturn47"
+[2026-05-21 01:49:29] [GENERAL] [info] 测试调试信息：  Current sessions: 0
+
+          TCP sessions:                    0
+
+          UDP sessions:                    0
+
+         ICMP sessions:                    0
+
+       ICMPv6 sessions:                    0
+
+     UDP-Lite sessions:                    0
+
+         SCTP sessions:                    0
+
+         DCCP sessions:                    0
+
+        RAWIP sessions:                    0
+
+History average sessions per second:
+
+Current sessions: 8
+
+          TCP sessions:                    0
+
+          UDP sessions:                    7
+
+         ICMP sessions:                    0
+
+       ICMPv6 sessions:                    1
+
+     UDP-Lite sessions:                    0
+
+         SCTP sessions:                    0
+
+         DCCP sessions:                    0
+
+        RAWIP sessions:                    0
+
+History average sessions per second:
+[2026-05-21 01:49:29] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: dis session statistics | in sessions, screen: dis session statistics | in sessionsCurrent sessions: 0          TCP sessions:                    0          UDP sessions:                    0         ICMP sessions:                    0       ICMPv6 sessions:                    0     UDP-Lite sessions:                    0         SCTP sessions:                    0         DCCP sessions:                    0        RAWIP sessions:                    0History average sessions per second:Current sessions: 8          TCP sessions:                    0          UDP sessions:                    7         ICMP sessions:                    0       ICMPv6 sessions:                    1     UDP-Lite sessions:                    0         SCTP sessions:                    0         DCCP sessions:                    0        RAWIP sessions:                    0History average sessions per second:<H3C>}
+[2026-05-21 01:49:37] [GENERAL] [info] 01:49:37 : WAIT等待 3s...
+[2026-05-21 01:49:39] [GENERAL] [info] 01:49:39 : WAIT等待 2s...
+[2026-05-21 01:49:39] [Check] [info] Index: 4.8
+Description: check 8:修改连接数限制策略，按新的策略生效
+Result: skip
+[2026-05-21 01:49:39] [Check] [info] Index: 4.8
+Description: check 8:修改连接数限制策略，按新的策略生效
+Result: skip
+[2026-05-21 01:49:39] [Check] [info] Index: 4.9
+Description: check 9:创建UDP会话
+Result: skip
+[2026-05-21 01:49:39] [Check] [info] Index: 4.9
+Description: check 9:创建UDP会话
+Result: skip
+[2026-05-21 01:50:01] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:50:01] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:50:01] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:50:03] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 01:50:03] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:50:03] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:50:06] [GENERAL] [info] 
+[2026-05-21 01:50:06] [TestCase] [info] CHECK项执行时间: 34.605s
+[2026-05-21 01:50:06] [TestCase] [info] 测试结论: NG
+[2026-05-21 01:50:06] [TestCase] [info] ERROR: 1
+WARNING: 0
+NOTICE: 0
+[2026-05-21 01:50:06] [TestCase] [info] 配置清除: Yes
+[2026-05-21 01:50:06] [TestCase] [info] 资源检查: Yes
+[2026-05-21 01:50:06] [Device] [info] 设备窗口日志:
+[2026-05-21 01:50:06] [Device] [info] DUT1: <a href="DUT1_231684_42043964_20260521014332.log" target="_blank">DUT1_231684_42043964_20260521014332</a><div>&nbsp;</div>
+[2026-05-21 01:50:06] [TestInstrument] [info] TestMaster: <a href="TestMaster_Mirror_Session-Track_20.1.11.65.2.5.4.7_1_1_2_20260521014332.xml" target="_blank">TestMaster_Mirror_Session-Track_20.1.11.65.2.5.4.7_1_1_2_20260521014332</a><div>&nbsp;</div>
+[2026-05-21 01:50:06] [GENERAL] [info] TestCase End

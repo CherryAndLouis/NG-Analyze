@@ -1,0 +1,87 @@
+{
+  "domain": "转发",
+  "source_module": "IP转发基础配置/配置保持上一跳功能",
+  "example_name": "IP转发保持上一跳",
+  "description": "验证（2-3步结构）IP转发保持上一跳功能，确保正反向流量路径一致",
+  "reference": "test_json_all/WAN/WAN_2/IP转发基础配置.json",
+  "test_case_template": {
+    "id": "TC_IP_FWD_001",
+    "L6_name": [
+      "IP转发保持上一跳功能验证"
+    ],
+    "description": "验证接口开启ip last-hop hold后，正反向流量路径一致性",
+    "from_input": "在接口上开启保持上一跳功能，确保同一会话的流量走相同路径",
+    "test_background": {
+      "topology": {
+        "type": "多归组网",
+        "topo_file": "ip_last_hop.topo",
+        "devices": [
+          "External Server",
+          "ISP1",
+          "Device (DUT)",
+          "ISP2",
+          "Internal Server"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "Device",
+          "interface": "G1/0/1",
+          "ip": "10.1.1.1/24",
+          "peer_device": "ISP1",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "10.1.1.2/24"
+        },
+        {
+          "device": "Device",
+          "interface": "G1/0/2",
+          "ip": "10.2.1.1/24",
+          "peer_device": "ISP2",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "10.2.1.2/24"
+        }
+      ],
+      "base_config": {
+        "ip_routing": "Device已配置IP路由，到External Server和Internal Server路由可达"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】: 在Device上开启保持上一跳功能。命令：system-view -> interface gigabitethernet 1/0/1 -> ip last-hop hold。从External Server向Internal Server发起业务请求",
+        "expected": "【步骤1验证】配置已生效验证：\n【表项验证】（1-3个display命令）：\n  1. display ip forwarding-table\n     期望：配置已生效\n     期望：状态正确\n\n  2. display interface brief\n     期望：接口状态为UP\n\n  3. display ip forwarding-table verbose\n     期望：详细配置信息正确"
+      },
+      {
+        "action": "步骤2【功能验证】:\n发送流量验证功能\n流量配置：\n  协议: TCP/UDP/ICMP\n  持续发送（FrameRate=100）\n\n验证功能正确性和流量转发",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：保持上一跳配置验证\n  1. display interface gigabitethernet 1/0/1 verbose\n     期望：接口G1/0/1已启用ip last-hop hold\n     期望：保持上一跳功能已开启\n\n  2. display link-status interface gigabitethernet 1/0/1\n     期望：链路状态为UP\n\n  # 第3层：快速转发表验证\n  3. display ip fast-forwarding cache\n     期望：存在快速转发表项\n     期望：包含上一跳信息\n     期望：同一会话的正反向流量走相同路径\n\n  # 第4层：路由验证\n  4. display ip routing-table\n     期望：路由正确\n     期望：到External Server和Internal Server路由可达\n\n【流量验证】：\n  5. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  6. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试功能边界场景\n配置：\n  修改关键参数到边界值\n\n验证边界场景下的功能行为",
+        "expected": "【步骤3验证】边界验证：\n【表项验证】：\n  1. display 相关命令\n     期望：边界值配置生效\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display interface gigabitethernet 1/0/1",
+        "display interface gigabitethernet 1/0/1 verbose",
+        "display ip fast-forwarding cache",
+        "display ip routing-table"
+      ],
+      "data_plane": [
+        "业务请求测试",
+        "流量路径一致性测试",
+        "双向流量测试"
+      ],
+      "key_points": [
+        "保持上一跳功能开启成功",
+        "快速转发表建立上一跳信息",
+        "正反向流量路径一致",
+        "流量正常转发"
+      ]
+    },
+    "base_config_principles": [
+      "只包含IP路由可达性配置",
+      "不包含路由协议配置(除非测试)",
+      "最小化配置：IP路由 + 接口UP"
+    ]
+  }
+}

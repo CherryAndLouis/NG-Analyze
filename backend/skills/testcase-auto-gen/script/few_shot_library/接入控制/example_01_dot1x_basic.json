@@ -1,0 +1,91 @@
+{
+  "domain": "接入控制",
+  "source_module": "802.1X配置/开启802.1X",
+  "example_name": "802.1X基本认证功能",
+  "description": "验证（2-3步结构）802.1X端口认证功能，包括全局和端口启用、认证方法配置",
+  "reference": "test_json_all/LAN/LAN_1/802.1X配置.json",
+  "test_case_template": {
+    "id": "TC_DOT1X_001",
+    "L6_name": [
+      "802.1X端口认证基本功能验证"
+    ],
+    "description": "验证802.1X全局和端口启用、EAP中继认证方法、端口授权状态",
+    "from_input": "配置802.1X，启用全局和端口功能，配置EAP中继认证",
+    "test_background": {
+      "topology": {
+        "type": "星型组网",
+        "topo_file": "dot1x.topo",
+        "devices": [
+          "DUT (Auth Device)",
+          "RADIUS Server",
+          "Client (802.1X Supplicant)"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "DUT",
+          "interface": "G1/0/1",
+          "ip": "N/A",
+          "peer_device": "Client",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "N/A"
+        },
+        {
+          "device": "DUT",
+          "interface": "Vlan-interface1",
+          "ip": "192.168.1.1/24",
+          "peer_device": "RADIUS Server",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "192.168.1.2/24"
+        }
+      ],
+      "base_config": {
+        "interface_status": "DUT G1/0/1接口状态为UP",
+        "aaa_config": "DUT: radius scheme radius1, primary authentication 192.168.1.2",
+        "aaa_domain": "DUT: domain system, authentication lan-access radius-scheme radius1",
+        "client_config": "Client安装802.1X客户端软件，配置用户名密码"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】: 在DUT上启用802.1X并配置认证方法。命令：system-view -> dot1x -> dot1x authentication-method eap -> interface gigabitethernet 1/0/1 -> dot1x -> dot1x port-method port -> quit。在Client上发起802.1X认证",
+        "expected": "【步骤1验证】配置已生效验证：\n【表项验证】（1-3个display命令）：\n  1. display dot1x\n     期望：配置已生效\n     期望：状态正确\n\n  2. display interface brief\n     期望：接口状态为UP\n\n  3. display dot1x verbose\n     期望：详细配置信息正确"
+      },
+      {
+        "action": "步骤2【功能验证】:\n发送流量验证功能\n流量配置：\n  协议: TCP/UDP/ICMP\n  持续发送（FrameRate=100）\n\n验证功能正确性和流量转发",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：802.1X全局验证\n  1. display dot1x\n     期望：802.1X功能已启用\n     期望：认证方法为EAP中继\n     期望：全局状态为Running\n\n  # 第3层：端口认证验证\n  2. display dot1x interface gigabitethernet 1/0/1\n     期望：802.1X端口方法为port\n     期望：授权状态为Authorized\n     期望：连接的用户MAC地址正确\n\n  3. display dot1x connection\n     期望：存在已认证的用户\n     期望：认证状态为Authenticated\n\n【流量验证】：\n  4. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  5. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试功能边界场景\n配置：\n  修改关键参数到边界值\n\n验证边界场景下的功能行为",
+        "expected": "【步骤3验证】边界验证：\n【表项验证】：\n  1. display 相关命令\n     期望：边界值配置生效\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display dot1x",
+        "display dot1x verbose",
+        "display dot1x interface gigabitethernet 1/0/1",
+        "display dot1x connection",
+        "display dot1x statistics"
+      ],
+      "data_plane": [
+        "Client网络访问测试",
+        "认证前后的流量测试",
+        "ping测试"
+      ],
+      "key_points": [
+        "802.1X全局和端口启用成功",
+        "用户认证成功上线",
+        "认证方法正确生效",
+        "授权状态为Authorized",
+        "认证后流量正常转发"
+      ]
+    },
+    "base_config_principles": [
+      "只包含802.1X必需的AAA配置",
+      "只包含RADIUS scheme配置",
+      "不包含MAC地址认证、端口安全等其他认证方式",
+      "最小化配置：dot1x + interface dot1x + radius scheme"
+    ]
+  }
+}

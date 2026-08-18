@@ -1,0 +1,1600 @@
+[2026-05-21 03:41:30] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:41:30] [TestCase] [info] Index: 20.1.1.2.2.6.1.2,20.1.1.2.2.6.1.3,20.1.1.2.2.6.1.4,20.1.1.2.2.6.1.5,20.1.1.2.2.6.1.6,20.1.1.2.2.6.10
+Title: 过滤功能优化
+Level: 3
+Weight: 4
+Module: Config-management
+Type: FUN
+Design: 
+    1.按照section过滤显示配置段
+    1.1携带by-section参数查看设备当前的配置，满足过滤条件的配置能够按段显示
+    1.2携带by-section参数查看下次启动文件配置，满足过滤条件的配置能够按段显示
+    1.3携带by-section参数查看当前视图下生效配置，满足过滤条件的配置能够按段显示
+    1.4携带by-section参数查看当前视图下生效配置，满足过滤条件的配置能够按段显示
+    
+    2.多层过滤配置测试
+    2.1多层过滤查看设备当前的配置，满足过滤条件的配置能够正确显示
+    2.2多层过滤查看下次启动文件配置，满足过滤条件的配置能够正确显示
+    2.3多层过滤查看当前视图下生效的配置，满足过滤条件的配置能够正确显示
+    2.4多层过滤查看某模块配置，满足过滤条件的配置能够正确显示
+    
+    3.支持输入空格配置测试
+    3.1过滤条件包含空格查看设备当前的配置，满足过滤条件的配置能够正确显示
+    3.2过滤条件包含空格查看下次启动文件配置，满足过滤条件的配置能够正确显示
+    3.3过滤条件包含空格查看当前视图下生效的配置，满足过滤条件的配置能够正确显示
+    3.4过滤条件包含空格查看某模块配置，满足过滤条件的配置能够正确显示
+    
+    4.支持count参数测试
+    4.1携带count参数查看设备当前的配置，显示配置的行数
+    4.2携带count参数查看设备下次启动文件配置，显示配置的行数
+    4.3携带count参数查看当前视图下生效配置，显示配置的行数
+    4.4携带count参数查看某模块配置，满足过滤条件的配置能够正确显示
+    
+    5.多层过滤和支持空格配置组合测试
+    5.1多层过滤和包含空格查看设备当前的配置，满足过滤条件的配置能够按段显示
+    5.2多层过滤和包含空格查看下次启动文件配置配置，满足过滤条件的配置能够按段显示
+    5.3多层过滤和包含空格查看当前视图下生效配置，满足过滤条件的配置能够按段显示
+    5.4多层过滤和包含空格查看某模块配置，满足过滤条件的配置能够按段显示
+    
+    6.section过滤和支持count参数组合测试
+    6.1携带by-section参数和count参数查看设备当前的配置，显示配置的行数
+    6.2携带by-section参数和count参数查看下次启动文件配置配置，显示配置的行数
+    6.3携带by-section参数和count参数查看当前视图下生效配置，显示配置的行数
+    
+Author: fengyanjiao22808 2023/3/3
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/93da3742/Config-Management_20.1.1.2_8.topo/231684/30.1.1.02_Config-management/Config-management_20.1.1.2.2.6.1.2_1_1_8.tcl
+[2026-05-21 03:41:30] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 03:41:30] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 03:41:30] [GENERAL] [info] Cannot find diagnosis file for current module "Config-management",
+which is "/config-management.dwf"!
+[2026-05-21 03:41:30] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 03:41:30] [GENERAL] [info] 逻辑设备列表
+DUT HOST
+[2026-05-21 03:41:30] [GENERAL] [info] 逻辑设备类型列表
+DUT CmwV9Device HOST LocalHost
+[2026-05-21 03:41:30] [GENERAL] [info] 逻辑连接设备列表
+DUT HOST
+[2026-05-21 03:41:30] [GENERAL] [info] 逻辑连接设备接口列表
+DUT PORT1 HOST PORT1
+[2026-05-21 03:41:30] [GENERAL] [info] 逻辑连接接口地址列表
+DUT {PORT1 {}} HOST {PORT1 {}}
+[2026-05-21 03:41:30] [GENERAL] [info] 逻辑连接列表
+0 {HOST PORT1 DUT PORT1}
+[2026-05-21 03:41:30] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-21 03:41:30] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-21 03:41:30] [GENERAL] [info] topo_find calling......
+[2026-05-21 03:41:30] [GENERAL] [info] topo_find called!
+[2026-05-21 03:41:30] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 03:41:33] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 03:41:33] [Topology] [info] Name: Config-management_20.1.1.2_8.topo
+Description: DUT CmwV9Device
+HOST  LocalHost
+link1, HOST PORT1, DUT PORT1
+Picture: ./topos/Config-management_20.1.1.2_8_20260521034130.png
+Map: DUT <===> DUT [10.141.186.96:20528]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+HOST <===> LocalHost_186_244_3
+  PORT1 <----> 0004
+
+Alias: 
+[2026-05-21 03:41:33] [GENERAL] [info] Initializing Local host "HOST" ......
+[2026-05-21 03:41:33] [GENERAL] [info] IP address of logic interface "PORT1" of device "HOST" has configured as "144.11.171.2/16 2003:5C37::2/64"
+[2026-05-21 03:41:33] [GENERAL] [info] 初始化localhost设备类对象HOST(打开并设置活跃通道)
+[2026-05-21 03:41:33] [GENERAL] [info] Local host "HOST" has been initialized!
+[2026-05-21 03:41:33] [GENERAL] [info] Initializing device "DUT" ......
+[2026-05-21 03:47:59] [Device] [warning] DUT ( DUT ) : 登录设备 DUT_231684_42044527 结果未知，提示信息为: Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: quit
+
+Password: AAA authentication failed.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: quit
+
+Password: AAA authentication failed.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login: 
+
+Login: 
+
+Login: 
+
+Login failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Line con0 is available.
+
+
+
+
+
+Press ENTER to get started.
+
+Login:
+[2026-05-21 03:47:59] [Device] [error] DUT ( DUT ) : 设备DUT无法使用
+[2026-05-21 03:47:59] [GENERAL] [error] Cannot initialize logic Comware device "DUT" which mapped to "DUT"!
+ ERROR :	DUT ( DUT ) : 设备DUT无法使用
+[2026-05-21 03:47:59] [Device] [info] DUT ( DUT ) : after del
+[2026-05-21 03:47:59] [GENERAL] [error] Initialize logic device "DUT" failed!
+ ERROR :	Cannot initialize logic Comware device "DUT" which mapped to "DUT"!
+ ERROR :	DUT ( DUT ) : 设备DUT无法使用
+[2026-05-21 03:47:59] [GENERAL] [info] POST http://127.0.0.1:3000/rdtestproxy/kong/RdTestiTCExecutorService/task/info/log 请求成功，耗时0.055s
+请求体：{"currentTaskId":"231684", "info":"执行机 LocalHost_186_244_3 ：执行拓扑 (SUPPORT_DEV)30.1.1.02_Config-management/Config-Management_20.1.1.2_8.topo ，测试集日志路径为：&#92;n<p><font color=&#92;&#92;&#92;"green&#92;&#92;&#92;"> D:&#92;&#92;RDTestClientData&#92;&#92;itc&#92;&#92;auto&#92;&#92;231684&#92;&#92;93da3742&#92;&#92;Config-Management_20.1.1.2_8.topo&#92;&#92;log&#92;&#92;temp_1779299681629_20260521015443.xml </font></p>&#92;n 错误信息为 拓扑映射失败: ERROR :Initialize logic device &#92;&#92;&#92;"DUT&#92;&#92;&#92;" failed!&#92;n ERROR :Cannot initialize logic Comware device &#92;&#92;&#92;"DUT&#92;&#92;&#92;" which mapped to &#92;&#92;&#92;"DUT&#92;&#92;&#92;"!&#92;n ERROR :DUT ( DUT ) : 设备DUT无法使用", "level":2, "reporter":"LocalHost_186_244_3" }
+响应体："OK"
+[2026-05-21 03:47:59] [GENERAL] [error] ERROR :	Initialize logic device "DUT" failed!
+ ERROR :	Cannot initialize logic Comware device "DUT" which mapped to "DUT"!
+ ERROR :	DUT ( DUT ) : 设备DUT无法使用
+[2026-05-21 03:47:59] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231684/93da3742/Config-Management_20.1.1.2_8.topo/231684/30.1.1.02_Config-management/Config-management_20.1.1.2.2.6.1.2_1_1_8.tcl"! 
+ ERROR :	 ERROR :	Initialize logic device "DUT" failed!
+ ERROR :	Cannot initialize logic Comware device "DUT" which mapped to "DUT"!
+ ERROR :	DUT ( DUT ) : 设备DUT无法使用
+[2026-05-21 03:47:59] [GENERAL] [warning] No Test STEP given in current script!
+[2026-05-21 03:47:59] [TestCase] [info] 测试结论: ER
+[2026-05-21 03:47:59] [TestCase] [info] ERROR: 4
+WARNING: 3
+NOTICE: 0
+[2026-05-21 03:47:59] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:47:59] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:47:59] [Device] [info] 设备窗口日志:
+[2026-05-21 03:47:59] [Device] [info] 
+[2026-05-21 03:47:59] [TestInstrument] [info] TestMaster: <a href="TestMaster_Config-management_20.1.1.2.2.6.1.2_1_1_8_20260521034130.xml" target="_blank">TestMaster_Config-management_20.1.1.2.2.6.1.2_1_1_8_20260521034130</a><div>&nbsp;</div>
+[2026-05-21 03:47:59] [GENERAL] [info] TestCase End

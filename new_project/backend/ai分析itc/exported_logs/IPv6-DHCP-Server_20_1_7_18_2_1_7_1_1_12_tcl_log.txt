@@ -1,0 +1,403 @@
+[2026-05-21 02:52:25] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:52:25] [TestCase] [info] Index: 20.1.7.18.2.1.7,20.1.7.18.2.2.4,20.1.7.18.2.2.6,20.1.7.19.7.3
+Title: 引用前缀分配前缀
+Level: 3
+Weight: 1
+Module: IPv6-DHCP-Server
+Type: FUN
+Design: 配置静态前缀prefix1，在前缀池1中引用prefix1，在地址池中引用前缀池1，客户端申请前缀成功。静态前缀和动态前缀同时存在的情况下，静态前缀优先被引用。
+Author: liucongcong KF5277 2015.1.20
+Limitation: 仅适用于CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/77f347dd/IPv6-DHCP-Server_20.1.7.18_12.topo/231684/30.1.7.18_IPv6-DHCP-Server/IPv6-DHCP-Server_20.1.7.18.2.1.7_1_1_12.tcl
+[2026-05-21 02:52:25] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:52:25] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:52:25] [GENERAL] [info] Cannot find diagnosis file for current module "IPv6-DHCP-Server",
+which is "/ipv6-dhcp-server.dwf"!
+[2026-05-21 02:52:25] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:52:25] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT1 DUT2
+[2026-05-21 02:52:25] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 02:52:25] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT1 DUT2
+[2026-05-21 02:52:25] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 PORT1 DUT1 PORT1 DUT2 {PORT1 PORT2}
+[2026-05-21 02:52:25] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {}} DUT1 {PORT1 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-21 02:52:25] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT2 PORT2 DUT3 PORT1}
+[2026-05-21 02:52:25] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-21 02:52:25] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-21 02:52:25] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 02:52:25] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 02:52:25] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 02:52:25] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT2 PORT2 Ethernet(L3)} {DUT3 PORT1 Ethernet(L3)}"
+[2026-05-21 02:52:25] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 02:52:25] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 02:52:25] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:52:25] [GENERAL] [info] topo_find called!
+[2026-05-21 02:52:25] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:52:27] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:52:27] [Topology] [info] Name: IPv6-DHCP-Server_20.1.7.18_12
+Description: DUT1  CmwV9Device
+DUT2  CmwV9Device
+DUT3  CmwV9Device
+link1, DUT1 PORT1 ,  DUT2 PORT1
+link2, DUT2 PORT2 ,  DUT3 PORT1
+Picture: ./topos/IPv6-DHCP-Server_20.1.7_20260521025225.png
+Map: DUT3 <===> DUT8 [10.141.187.205:20192]
+  PORT1 <----> Ten-GigabitEthernet2/0/6*
+DUT1 <===> DUT9 [10.141.187.205:20208]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT7 [10.141.187.205:20176]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT2 <----> Ten-GigabitEthernet2/0/7*
+
+Alias: 
+[2026-05-21 02:52:27] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:52:31] [Device] [info] DUT1 ( DUT9 ) : 登录设备 DUT9_231684_42044296 成功！
+[2026-05-21 02:52:32] [Device] [info] DUT1 ( DUT9 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-21 02:52:32] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "211.185.0.1/16 29CC:F87B:5917:E474::1/64"
+[2026-05-21 02:52:52] [GENERAL] [info] Config IP address 211.185.0.1/16 on interface Vlan-Interface2007.
+[2026-05-21 02:52:52] [GENERAL] [info] Config IP address 29CC:F87B:5917:E474::1/64 on interface Vlan-Interface2007.
+[2026-05-21 02:53:16] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:53:16] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 02:53:19] [Device] [info] DUT2 ( DUT7 ) : 登录设备 DUT7_231684_42044296 成功！
+[2026-05-21 02:53:21] [Device] [info] DUT2 ( DUT7 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:53:21] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "211.185.17.133/16 29CC:F87B:5917:E474:1955:EA24:691A:5A1A/64"
+[2026-05-21 02:53:21] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "207.180.173.116/16 22B1:BE6C:F466:C4F5:B4DF:B74:64CB:8B22/64"
+[2026-05-21 02:53:42] [GENERAL] [info] Config IP address 211.185.17.133/16 on interface Vlan-Interface2006.
+[2026-05-21 02:53:42] [GENERAL] [info] Config IP address 29CC:F87B:5917:E474:1955:EA24:691A:5A1A/64 on interface Vlan-Interface2006.
+[2026-05-21 02:53:44] [GENERAL] [info] Config IP address 207.180.173.116/16 on interface Vlan-Interface2044.
+[2026-05-21 02:53:45] [GENERAL] [info] Config IP address 22B1:BE6C:F466:C4F5:B4DF:B74:64CB:8B22/64 on interface Vlan-Interface2044.
+[2026-05-21 02:53:52] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 02:53:52] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 02:53:56] [Device] [info] DUT3 ( DUT8 ) : 登录设备 DUT8_231684_42044296 成功！
+[2026-05-21 02:53:57] [Device] [info] DUT3 ( DUT8 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:53:57] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "207.180.0.1/16 22B1:BE6C:F466:C4F5::1/64"
+[2026-05-21 02:54:17] [GENERAL] [info] Config IP address 207.180.0.1/16 on interface Vlan-Interface2045.
+[2026-05-21 02:54:17] [GENERAL] [info] Config IP address 22B1:BE6C:F466:C4F5::1/64 on interface Vlan-Interface2045.
+[2026-05-21 02:54:25] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 02:54:25] [Device] [info] 设备版本信息:
+[2026-05-21 02:54:25] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:54:40] [Step] [info] Index: 1
+Description: DUT2配置静态前缀prefix1，在前缀池1中引用prefix1，在地址池中引用前缀池1，DUT2的P1上配置在前缀prefix1网段的IP地址，引用地址池。DUT1的P1申请前缀
+[2026-05-21 02:54:52] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix1
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix1_1
+            expr [string equal -nocase $prefix1 $prefixPoolAdd4_4]&&[string equal -nocase $prefix1 $prefix1_1] failed!
+[2026-05-21 02:54:52] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:54:55] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix1
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix1_1
+            expr [string equal -nocase $prefix1 $prefixPoolAdd4_4]&&[string equal -nocase $prefix1 $prefix1_1] passed!
+[2026-05-21 02:54:55] [Check] [info] Index: 1.1
+Description: DUT1申请前缀成功，前缀为prefix1网段的地址
+Result: passed
+[2026-05-21 02:54:55] [Step] [info] Index: 2
+Description: DUT1的P1释放前缀
+[2026-05-21 02:54:57] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix1
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix1_1
+            expr [string equal -nocase $prefix1 ""]&&[string equal -nocase $prefix1_1 ""] passed!
+[2026-05-21 02:54:57] [Check] [info] Index: 2.1
+Description: DUT1释放该前缀租约
+Result: passed
+[2026-05-21 02:54:58] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $prefixPoolAdd4/$prefixPoolAssignlen4 -interface interface
+            expr [string equal -nocase $interface ""] passed!
+[2026-05-21 02:54:58] [Check] [info] Index: 2.2
+Description: 查看DUT2上ipv6路由表，前缀路由正常撤销。
+Result: passed
+[2026-05-21 02:54:58] [Step] [info] Index: 3
+Description: DUT2删除静态前缀prefix1，P2接口申请前缀，获取前缀prefix2后，在前缀池2中引用prefix2，在地址池中引用前缀池2，DUT2的P1上配置在前缀prefix2网段的IP地址，引用地址池。DUT1的P1申请前缀
+[2026-05-21 02:55:04] [GENERAL] [info] Custom check arguments DUT2 getDHCPv6ClientInfo -intf $l3intf(DUT2,PORT2) -prefix  prefix2
+            DUT3 getDHCPv6ServerPdInUse  -prefix  prefix2_1
+            expr [string equal -nocase $prefix2 $prefixPoolAdd2_2]&&[string equal -nocase $prefix2 $prefix2_1] failed!
+[2026-05-21 02:55:04] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:55:08] [GENERAL] [info] Custom check arguments DUT2 getDHCPv6ClientInfo -intf $l3intf(DUT2,PORT2) -prefix  prefix2
+            DUT3 getDHCPv6ServerPdInUse  -prefix  prefix2_1
+            expr [string equal -nocase $prefix2 $prefixPoolAdd2_2]&&[string equal -nocase $prefix2 $prefix2_1] passed!
+[2026-05-21 02:55:08] [Check] [info] Index: 3.1
+Description: DUT2申请前缀成功，前缀为prefix2网段
+Result: passed
+[2026-05-21 02:55:13] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix3
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix3_1
+            expr [string equal -nocase $prefix3 $prefixPoolAdd2_2]&& [string equal -nocase $prefix3 $prefix3_1] failed!
+[2026-05-21 02:55:13] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:55:16] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix3
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix3_1
+            expr [string equal -nocase $prefix3 $prefixPoolAdd2_2]&& [string equal -nocase $prefix3 $prefix3_1] passed!
+[2026-05-21 02:55:16] [Check] [info] Index: 3.2
+Description: DUT1申请前缀成功，前缀为prefix2网段
+Result: passed
+[2026-05-21 02:55:16] [Step] [info] Index: 4
+Description: DUT1的P1释放前缀
+[2026-05-21 02:55:18] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix4
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix4_1
+            expr [string equal -nocase $prefix4 ""]&&[string equal -nocase $prefix4_1 ""] passed!
+[2026-05-21 02:55:18] [Check] [info] Index: 4.1
+Description: DUT2释放该前缀租约
+Result: passed
+[2026-05-21 02:55:19] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $prefixPoolAdd2/$prefixPoolAssignlen4 -interface interface
+            expr [string equal -nocase $interface ""] passed!
+[2026-05-21 02:55:19] [Check] [info] Index: 4.2
+Description: 查看DUT2上ipv6路由表，前缀路由正常撤销。
+Result: passed
+[2026-05-21 02:55:19] [Step] [info] Index: 5
+Description: 在上述步骤基础上，配置静态前缀prefix2，前缀范围不同于动态获取的前缀prefix2，DUT1的P1申请前缀
+[2026-05-21 02:55:25] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix5
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix5_1
+            expr [string equal -nocase $prefix5 $prefixPoolAdd5_5]&&[string equal -nocase $prefix5 $prefix5_1] failed!
+[2026-05-21 02:55:25] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:55:29] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix5
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix5_1
+            expr [string equal -nocase $prefix5 $prefixPoolAdd5_5]&&[string equal -nocase $prefix5 $prefix5_1] passed!
+[2026-05-21 02:55:29] [Check] [info] Index: 5.1
+Description: DUT1申请前缀成功，前缀为prefix2网段
+Result: passed
+[2026-05-21 02:55:29] [Step] [info] Index: 6
+Description: DUT1的P1释放前缀
+[2026-05-21 02:55:31] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix6
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix6_1
+            expr [string equal -nocase $prefix6 ""]&&[string equal -nocase $prefix6_1 ""] passed!
+[2026-05-21 02:55:31] [Check] [info] Index: 6.1
+Description: DUT1释放该前缀租约
+Result: passed
+[2026-05-21 02:55:31] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $prefixPoolAdd5/$prefixPoolAssignlen4 -interface interface
+            expr [string equal -nocase $interface ""] passed!
+[2026-05-21 02:55:31] [Check] [info] Index: 6.2
+Description: 查看DUT2上ipv6路由表，前缀路由正常撤销。
+Result: passed
+[2026-05-21 02:55:31] [Step] [info] Index: 7
+Description: DUT2上去使能前缀路由自动注入功能
+[2026-05-21 02:55:34] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $prefixPoolAdd5/$prefixPoolAssignlen4 -interface interface
+            expr [string equal -nocase $interface ""] passed!
+[2026-05-21 02:55:34] [Check] [info] Index: 7.1
+Description: 查看DUT2上ipv6路由表，前缀路由正常撤销。
+Result: passed
+[2026-05-21 02:55:34] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -prefix  prefix5
+            DUT2 getDHCPv6ServerPdInUse  -prefix  prefix5_1
+            expr [string equal -nocase $prefix5 $prefixPoolAdd5_5]&&[string equal -nocase $prefix5 $prefix5_1] passed!
+[2026-05-21 02:55:34] [Check] [info] Index: 7.2
+Description: DUT1依然申请前缀成功，前缀为prefix2网段
+Result: passed
+[2026-05-21 02:56:37] [Step] [info] Index: 8
+Description: DUT1的P1释放地址池
+[2026-05-21 02:56:39] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:56:39] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:56:43] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:56:43] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:56:46] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:56:46] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:56:50] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:56:50] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:56:54] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:56:54] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:56:57] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:56:57] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-21 02:57:01] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:57:01] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-21 02:57:04] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:57:04] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-21 02:57:08] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:57:08] [GENERAL] [info] 等待3 秒后,进行第9 次重复检查
+[2026-05-21 02:57:11] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:57:11] [GENERAL] [info] 等待3 秒后,进行第10 次重复检查
+[2026-05-21 02:57:15] [GENERAL] [info] Custom check arguments DUT1 getDHCPv6ClientInfo -intf $l3intf(DUT1,PORT1) -ipv6Addr  ipv6Addr2
+            DUT2 getDHCPv6ServerIpInUse  -ipv6Addr  ipv6Addr2_1
+            expr [string equal -nocase $ipv6Addr2 ""]&&[string equal -nocase $ipv6Addr2_1 ""] failed!
+[2026-05-21 02:57:15] [Check] [info] Index: 8.1
+Description: DUT2释放该地址租约
+Result: failed
+[2026-05-21 02:57:15] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "ipv6Addr2:$ipv6Addr2"
+            PUTSINFO "ipv6Addr2_1:$ipv6Addr2_1"
+[2026-05-21 02:57:15] [GENERAL] [info] 测试调试信息：  ipv6Addr2:
+[2026-05-21 02:57:15] [GENERAL] [info] 测试调试信息：  ipv6Addr2_1:1998:1::2
+[2026-05-21 02:57:15] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+l3intf(DUT1,PORT1): GigabitEthernet2/0/0
+ipv6Addr2: 
+ipv6Addr2_1: 1998:1::2
+[2026-05-21 02:57:15] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ipv6 dhcp client interface GigabitEthernet2/0/0, screen: display ipv6 dhcp client interface GigabitEthernet2/0/0[H3C-GigabitEthernet2/0/0]}
+{::DUT2 cmd: display ipv6 dhcp server ip-in-use , screen: display ipv6 dhcp server ip-in-usePool: test1 IPv6 address            Hardware address     Type      Lease expiration 1998:1::2               cafe-3f7b-e3cb       Auto(O)   May 20 18:21:35 2026[H3C-Ten-GigabitEthernet2/0/7]}
+[2026-05-21 02:57:15] [Step] [info] Index: 9
+Description: DUT2在地址池中配置network，引用prefix1，配置子前缀，DUT2的P1上配置在前缀prefix1与子前缀取交集后的网段的地址。DUT1的P1申请地址
+[2026-05-21 02:57:21] [Check] [info] Index: 9.1
+Description: DUT1申请地址成功，地址在prefix1网段和子前缀网段取交集的地址
+Result: skip
+[2026-05-21 02:57:21] [Step] [info] Index: 10
+Description: DUT1的P1释放地址池
+[2026-05-21 02:57:23] [Check] [info] Index: 10.1
+Description: DUT2释放该地址租约
+Result: skip
+[2026-05-21 02:57:23] [Step] [info] Index: 11
+Description: DUT2删除静态前缀prefix1，P2接口申请前缀，获取前缀prefix2后，在地址池中的network引用prefix2，DUT2的P1上配置在前缀prefix2网段的IP地址。DUT1的P1申请地址
+[2026-05-21 02:57:28] [Check] [info] Index: 11.1
+Description: DUT1申请前缀成功，前缀为prefix2网段
+Result: skip
+[2026-05-21 02:57:36] [Check] [info] Index: 11.2
+Description: DUT1申请地址成功，地址为动态prefix2网段的地址
+Result: skip
+[2026-05-21 02:57:36] [Step] [info] Index: 12
+Description: DUT1的P1释放地址池
+[2026-05-21 02:57:38] [Check] [info] Index: 12.1
+Description: DUT2释放该地址租约
+Result: skip
+[2026-05-21 02:57:38] [Step] [info] Index: 13
+Description: 在地址池配置network引用prefix2后，配置子前缀，DUT2的P1上配置在前缀prefix2与子前缀取交后的网段的地址。DUT1的P1申请地址
+[2026-05-21 02:57:45] [Check] [info] Index: 13.1
+Description: DUT1申请地址成功，地址在动态prefix2网段和子前缀网段取交集的地址
+Result: skip
+[2026-05-21 02:57:45] [Step] [info] Index: 14
+Description: DUT1的P1释放地址池
+[2026-05-21 02:57:47] [Check] [info] Index: 14.1
+Description: DUT2释放该地址租约
+Result: skip
+[2026-05-21 02:57:47] [Step] [info] Index: 15
+Description: 在上述步骤基础上，配置静态前缀prefix2，前缀范围不同于动态获取的前缀prefix2，DUT1的P1申请地址
+[2026-05-21 02:57:50] [Check] [info] Index: 15.1
+Description: DUT1申请地址成功，地址为静态prefix2网段的地址
+Result: skip
+[2026-05-21 02:57:50] [Step] [info] Index: 16
+Description: DUT1的P1释放地址池
+[2026-05-21 02:57:51] [Check] [info] Index: 16.1
+Description: DUT2释放该地址租约
+Result: skip
+[2026-05-21 02:58:43] [Step] [info] Index: 17
+Description: DUT2配置静态选项组group1，选项组里配置dns服务器地址dns1，在地址池中配置network,引用选项组group1,DUT2的P1上配置network网段的IP地址。DUT1的P1申请地址
+[2026-05-21 02:58:59] [Check] [info] Index: 17.1
+Description: DUT1申请地址成功，并且获取dns服务器地址dns1
+Result: skip
+[2026-05-21 02:58:59] [Step] [info] Index: 18
+Description: DUT1的P1释放地址
+[2026-05-21 02:59:01] [Check] [info] Index: 18.1
+Description: DUT1释放地址成功，并且删除掉dns服务器地址
+Result: skip
+[2026-05-21 02:59:01] [Step] [info] Index: 19
+Description: DUT2删除静态选项组group1，P2接口申请地址，并且把获取的网络参数保存在选项组group2中，获取group2的网络参数后，在地址池引用group2， DUT1的P1申请地址
+[2026-05-21 02:59:06] [Check] [info] Index: 19.1
+Description: DUT2申请地址成功
+Result: skip
+[2026-05-21 02:59:09] [Check] [info] Index: 19.2
+Description: DUT1申请地址成功，并且获取dns服务器地址dns2
+Result: skip
+[2026-05-21 02:59:09] [Step] [info] Index: 20
+Description: DUT1的P1释放地址
+[2026-05-21 02:59:10] [Check] [info] Index: 20.1
+Description: DUT1释放地址成功，并且删除掉dns服务器地址
+Result: skip
+[2026-05-21 02:59:10] [Step] [info] Index: 21
+Description: 在以上步骤后，配置静态选项组group2，静态选项组group2中配置dns服务器地址dns3，DUT1的P1申请地址
+[2026-05-21 02:59:14] [Check] [info] Index: 21.1
+Description: DUT1申请地址成功，并且获取dns服务器地址dns3
+Result: skip
+[2026-05-21 02:59:14] [Step] [info] Index: 22
+Description: DUT1的P1释放地址
+[2026-05-21 02:59:16] [Check] [info] Index: 22.1
+Description: DUT1释放地址成功，并且删除掉dns服务器地址
+Result: skip
+[2026-05-21 02:59:16] [Step] [info] Index: 23
+Description: 在以上步骤后，在地址池下配置dns服务器地址dns4，DUT1的P1申请地址
+[2026-05-21 02:59:19] [Check] [info] Index: 23.1
+Description: DUT1申请地址成功，并且获取dns服务器地址dns4
+Result: skip
+[2026-05-21 02:59:19] [Step] [info] Index: 24
+Description: DUT1的P1释放地址池
+[2026-05-21 02:59:21] [Check] [info] Index: 24.1
+Description: DUT1释放地址成功，并且删除掉dns服务器地址
+Result: skip
+[2026-05-21 03:00:10] [Step] [info] Index: 25
+Description: (测试用例步骤1-2)配置RT2为DHCPV6 RELAY,RT3为DHCPV6 SERVER ，DUT1的接口PORT1下配置DHCPv6方式申请IPv6地址，
+    有结果1，即DUT1的接口PORT1能申请到IPv6地址
+[2026-05-21 03:00:17] [Check] [info] Index: 25.1
+Description: DUT1的接口PORT1能申请到IPv6地址
+Result: skip
+[2026-05-21 03:00:17] [Step] [info] Index: 26
+Description: (测试用例步骤3)DUT1的接口PORT1下配置DHCPv6方式申请IPv6前缀，有结果2，即DUT1的接口PORT1能申请到IPv6前缀
+[2026-05-21 03:00:18] [Check] [info] Index: 26.1
+Description: DUT1的接口PORT1能申请到IPv6前缀
+Result: skip
+[2026-05-21 03:00:18] [Step] [info] Index: 27
+Description: (测试用例步骤4)DUT1的接口PORT1下配置DHCPv6无状态申请，有结果3，即DUT1的接口PORT1能正确申请到无状态租约
+[2026-05-21 03:00:21] [Check] [info] Index: 27.1
+Description: DUT1的接口PORT1能正确申请到无状态租约，状态为OPEN
+Result: skip
+[2026-05-21 03:00:29] [Step] [info] Index: 28
+Description: (测试用例步骤5-6)配置RT2为DHCPV6 SNOPPING，重复步骤2、3、4，分别有结果1、2、3，即
+          DUT1的接口PORT1能申请到IPv6地址、IPv6前缀、无状态租约
+[2026-05-21 03:00:41] [Check] [info] Index: 28.1
+Description: 查看DUT1的PORT1申请到的IPV6地址
+Result: skip
+[2026-05-21 03:00:41] [Check] [info] Index: 28.2
+Description: 查看DUT1的PORT1申请到的IPV6前缀
+Result: skip
+[2026-05-21 03:00:41] [Check] [info] Index: 28.3
+Description: 查看DUT1的无状态申请
+Result: skip
+[2026-05-21 03:01:01] [Device] [warning] DUT2 ( DUT7 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]undo ipv6 dhcp snooping binding record
+[2026-05-21 03:01:01] [Device] [warning] DUT2 ( DUT7 ) : CCmwDevice::setIntfDhcpv6SnoopingBindingState >> Command has been executed failed !
+[2026-05-21 03:01:03] [Device] [warning] DUT2 ( DUT7 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/7]undo ipv6 dhcp snooping trust
+[2026-05-21 03:01:03] [Device] [warning] DUT2 ( DUT7 ) : CCmwDevice::setIntfDHCPv6SnoopingTrustState >> Command has been executed failed !
+[2026-05-21 03:01:12] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:01:12] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:01:12] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:01:13] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 03:01:13] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:01:13] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:01:19] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:01:19] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:01:19] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:01:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:01:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:01:20] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:01:26] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:01:26] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:01:26] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:01:28] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:01:28] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:01:28] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:01:37] [GENERAL] [info] 
+[2026-05-21 03:01:37] [TestCase] [info] CHECK项执行时间: 56.838s
+[2026-05-21 03:01:37] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:01:37] [TestCase] [info] ERROR: 0
+WARNING: 4
+NOTICE: 0
+[2026-05-21 03:01:37] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:01:37] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:01:37] [Device] [info] 设备窗口日志:
+[2026-05-21 03:01:37] [Device] [info] DUT3: <a href="DUT8_231684_42044296_20260521025357.log" target="_blank">DUT8_231684_42044296_20260521025357</a><div>&nbsp;</div>
+DUT1: <a href="DUT9_231684_42044296_20260521025232.log" target="_blank">DUT9_231684_42044296_20260521025232</a><div>&nbsp;</div>
+DUT2: <a href="DUT7_231684_42044296_20260521025321.log" target="_blank">DUT7_231684_42044296_20260521025321</a><div>&nbsp;</div>
+[2026-05-21 03:01:37] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-DHCP-Server_20.1.7.18.2.1.7_1_1_12_20260521025225.xml" target="_blank">TestMaster_IPv6-DHCP-Server_20.1.7.18.2.1.7_1_1_12_20260521025225</a><div>&nbsp;</div>
+[2026-05-21 03:01:37] [GENERAL] [info] TestCase End

@@ -1,0 +1,637 @@
+[2026-05-20 23:15:52] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:15:52] [TestCase] [info] Index: 20.1.5.52.2.3.4.3_1
+Title: NSR测试
+Level: 3
+Weight: 3
+Module: BGP-SR
+Type: FUN
+Design: 2.3.4.3 本测试例测试要点:
+1,建立bgp sr-policy邻居,学习完所有sr-policy路由后,使能NSR,在备板查看邻居和路由批备正确.
+2,先使能NSR,再建立邻居,接收路由,再备板查看邻居和路由实备正确.
+3,去使能NSR,在备板查看无邻居和路由信.
+4,主备倒换,稳定后检查bgp sr-policy邻居未断开,路由数目正确.
+Author: guorao g23702 2020-11-10
+Limitation: 适用于V9设备
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/79af8ece/BGP-SR_20.1.5.52_3.topo/231681/30.1.5.52_BGP-SR/BGP-SR_20.1.5.52.2.3.4.3_1_1_3.tcl
+[2026-05-20 23:15:52] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:15:52] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:15:52] [GENERAL] [info] Cannot find diagnosis file for current module "BGP-SR",
+which is "/bgp-sr.dwf"!
+[2026-05-20 23:15:52] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:15:52] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT1 DUT2
+[2026-05-20 23:15:52] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 23:15:52] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT1 DUT2
+[2026-05-20 23:15:52] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 PORT2 DUT1 PORT1 DUT2 {PORT1 PORT2}
+[2026-05-20 23:15:52] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT2 {}} DUT1 {PORT1 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-20 23:15:52] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT2 PORT2 DUT3 PORT2}
+[2026-05-20 23:15:52] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-20 23:15:52] [GENERAL] [info] 逻辑连接限制列表
+0 P2P 1 P2P
+[2026-05-20 23:15:52] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:15:52] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:15:52] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:15:52] [GENERAL] [info] TestCase map limit IntfType: ""
+[2026-05-20 23:15:52] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:15:52] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:15:52] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:15:52] [GENERAL] [info] topo_find called!
+[2026-05-20 23:15:52] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:15:54] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:15:54] [Topology] [info] Name: BGP-SR_20.1.5.52_3.topo
+Description: DUT1   CmwV9Device
+DUT2   CmwV9Device
+DUT3   CmwV9Device
+link1, DUT1 PORT1, DUT2 PORT1,P2P
+link2, DUT2 PORT2, DUT3 PORT2,P2P
+Picture: ./topos/BGP-SR_20.1.5.52_3_20260520231552.png
+Map: DUT3 <===> DUTB [10.144.42.187:20688]
+  PORT2 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/1)
+DUT1 <===> DUTA [10.144.42.187:20672,10.144.42.187:20673]
+  PORT1 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/1)
+DUT2 <===> RT [10.144.42.187:20656]
+  PORT1 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/0)
+  PORT2 <----> Vlan-Interface2005(Ten-GigabitEthernet2/0/1)
+
+Alias: 
+[2026-05-20 23:15:54] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:15:57] [Device] [info] DUT1 ( DUTA ) : 登录设备 DUTA_231681_42041637_2 成功！
+[2026-05-20 23:16:02] [Device] [info] DUT1 ( DUTA ) : 登录设备 DUTA_231681_42041637 成功！
+[2026-05-20 23:16:03] [Device] [info] DUT1 ( DUTA ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:16:03] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "209.93.200.51/16 2EE3:5275:7106:1480:D0FE:7CF5:122E:C979/64"
+[2026-05-20 23:16:16] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:16:19] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:16:19] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:16:19] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:16:19] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 23:16:23] [Device] [info] DUT2 ( RT ) : 登录设备 RT_231681_42041637 成功！
+[2026-05-20 23:16:24] [Device] [info] DUT2 ( RT ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:16:24] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "209.93.0.1/16 2EE3:5275:7106:1480::1/64"
+[2026-05-20 23:16:24] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "219.137.0.1/16 23F6:2016:7716:C80F::1/64"
+[2026-05-20 23:16:37] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 23:16:37] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-20 23:16:41] [Device] [info] DUT3 ( DUTB ) : 登录设备 DUTB_231681_42041637 成功！
+[2026-05-20 23:16:42] [Device] [info] DUT3 ( DUTB ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 23:16:42] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "219.137.189.34/16 23F6:2016:7716:C80F:5492:EC31:423F:4EC/64"
+[2026-05-20 23:16:55] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-20 23:16:55] [Device] [info] 设备版本信息:
+[2026-05-20 23:16:55] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:16:55] [Step] [info] Index: 1
+Description: 步骤一,DUT1/DUT2/RT3配置相连接口及各自loopback0接口IP地址,配置OSPF.在DUT2检查OSPF邻居.
+[2026-05-20 23:17:26] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 3.3.3.3         219.137.189.34  1   39         init/ -           vlan2005
+期望信息为: 1.1.1.1.+.+.+.+full.+
+[2026-05-20 23:17:27] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 3.3.3.3         219.137.189.34  1   38         init/ -           vlan2005
+期望信息为: 3.3.3.3.+.+.+.+full.+
+[2026-05-20 23:17:27] [GENERAL] [info] Custom check arguments DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT1OSPFRouterID -state full
+	    DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT3OSPFRouterID -state full failed!
+[2026-05-20 23:17:27] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:17:33] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   35         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   32         init/ -           vlan2005
+期望信息为: 1.1.1.1.+.+.+.+full.+
+[2026-05-20 23:17:33] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   35         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   32         init/ -           vlan2005
+期望信息为: 3.3.3.3.+.+.+.+full.+
+[2026-05-20 23:17:33] [GENERAL] [info] Custom check arguments DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT1OSPFRouterID -state full
+	    DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT3OSPFRouterID -state full failed!
+[2026-05-20 23:17:33] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:17:39] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   39         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   36         2-way/ -          vlan2005
+期望信息为: 1.1.1.1.+.+.+.+full.+
+[2026-05-20 23:17:40] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   38         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   35         2-way/ -          vlan2005
+期望信息为: 3.3.3.3.+.+.+.+full.+
+[2026-05-20 23:17:40] [GENERAL] [info] Custom check arguments DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT1OSPFRouterID -state full
+	    DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT3OSPFRouterID -state full failed!
+[2026-05-20 23:17:40] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:17:46] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   32         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   39         2-way/ -          vlan2005
+期望信息为: 1.1.1.1.+.+.+.+full.+
+[2026-05-20 23:17:46] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   32         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   39         2-way/ -          vlan2005
+期望信息为: 3.3.3.3.+.+.+.+full.+
+[2026-05-20 23:17:46] [GENERAL] [info] Custom check arguments DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT1OSPFRouterID -state full
+	    DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT3OSPFRouterID -state full failed!
+[2026-05-20 23:17:46] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 23:17:52] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   36         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   33         2-way/ -          vlan2005
+期望信息为: 1.1.1.1.+.+.+.+full.+
+[2026-05-20 23:17:53] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   35         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   32         2-way/ -          vlan2005
+期望信息为: 3.3.3.3.+.+.+.+full.+
+[2026-05-20 23:17:53] [GENERAL] [info] Custom check arguments DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT1OSPFRouterID -state full
+	    DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT3OSPFRouterID -state full failed!
+[2026-05-20 23:17:53] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 23:17:59] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   39         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   36         2-way/ -          vlan2005
+期望信息为: 1.1.1.1.+.+.+.+full.+
+[2026-05-20 23:17:59] [GENERAL] [info] 测试调试信息：  处理后的设备信息为: area: 0.0.0.0        
+
+ router id       address         pri dead-time  state             interface
+
+ 1.1.1.1         209.93.200.51   1   39         2-way/ -          vlan2003
+
+ 3.3.3.3         219.137.189.34  1   36         2-way/ -          vlan2005
+期望信息为: 3.3.3.3.+.+.+.+full.+
+[2026-05-20 23:17:59] [GENERAL] [info] Custom check arguments DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT1OSPFRouterID -state full
+	    DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT3OSPFRouterID -state full failed!
+[2026-05-20 23:17:59] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-20 23:18:06] [GENERAL] [info] Custom check arguments DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT1OSPFRouterID -state full
+	    DUT2 chkOSPFPeerInfo -areaID $OSPFAreaID0 -procID $OSPFProcessID -rID $DUT3OSPFRouterID -state full passed!
+[2026-05-20 23:18:06] [Check] [info] Index: 1.1
+Description: DUT2上检查ospf邻居,与DUT1和DUT3都处于full状态,完全邻接.
+Result: passed
+[2026-05-20 23:18:06] [Step] [info] Index: 2
+Description: 步骤二,三台设备都使能OSPF-SR,各在loopback0接口下以index形式配置prefix-sid(分别为11,22,33),直连接口使能mpls.在DUT1检查mpls lsp表.
+[2026-05-20 23:18:29] [Device] [warning] DUT1 ( DUTA ) : CMPLSFeature::chkMplsLsp >>> Mpls lsp 2.2.2.2/32 is not found! The original infomation is:
+[2026-05-20 23:18:29] [GENERAL] [info] Custom check arguments DUT1 chkMplsLsp -destination $loopback2/$loopMask failed!
+[2026-05-20 23:18:29] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:18:35] [GENERAL] [info] Custom check arguments DUT1 chkMplsLsp -destination $loopback2/$loopMask passed!
+[2026-05-20 23:18:35] [Check] [info] Index: 2.1
+Description: DUT1上mpls lsp存在到DUT2 loopback0地址的表项存在
+Result: passed
+[2026-05-20 23:18:35] [GENERAL] [info] Custom check arguments DUT1 chkMplsLsp -destination $loopback3/$loopMask passed!
+[2026-05-20 23:18:35] [Check] [info] Index: 2.2
+Description: DUT1上mpls lsp存在到DUT3 loopback0地址的表项存在
+Result: passed
+[2026-05-20 23:18:35] [Step] [info] Index: 3
+Description: 步骤三,DUT1配置segment-list S1(index 1 16022, index 2 17033),配置SR-TE Policy(BSID为15000,color为4294967295,endpoint为3.3.3.3,候选路径preference为10)绑定SID列表S1.DUT1和DUT2使用直连接口建立IBGP IPv4 SR-Policy邻居.在DUT1检查IPv4 SR-Policy邻居.
+[2026-05-20 23:19:03] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerIPv4SrPolicyInfo  -peer peer_default -as as_default   -state  states_default
+	    if { [string equal -nocase $states_default "Established"] && [expr $as_default == $DUT2_ASNumber] && [string equal -nocase $peer_default $DUT2Intf1IP] } {
+		return 1
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:19:03] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:19:08] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerIPv4SrPolicyInfo  -peer peer_default -as as_default   -state  states_default
+	    if { [string equal -nocase $states_default "Established"] && [expr $as_default == $DUT2_ASNumber] && [string equal -nocase $peer_default $DUT2Intf1IP] } {
+		return 1
+	    } else {
+		return 0
+	    } passed!
+[2026-05-20 23:19:08] [Check] [info] Index: 3.1
+Description: DUT1通过display bgp  peer  ipv4 sr-policy可以查看到实例default下与DUT2通过直连接口建立了ipv4 sr-policy邻居建立.
+Result: passed
+[2026-05-20 23:19:08] [Step] [info] Index: 4
+Description: 步骤四,DUT1在bgp ipv4 sr-policy地址族视图下引入sr-policy路由.在DUT2上检查BGP IPv4 SR-Policy路由表.
+[2026-05-20 23:19:12] [GENERAL] [info] Custom check arguments DUT1  getBGPIPv4SrPolicyInfo -instance default  -network network_DUT1 -total total_DUT1
+	    DUT2  getBGPIPv4SrPolicyInfo -instance default  -network network_DUT2 -total total_DUT2
+	    expr [ string equal -nocase $network_DUT1 $network_DUT2 ] && [expr $total_DUT2 == $total_DUT1] passed!
+[2026-05-20 23:19:12] [Check] [info] Index: 4.1
+Description: DUT2上BGP路由表中存在DUT1通告的sr-policy路由.
+Result: passed
+[2026-05-20 23:19:12] [Step] [info] Index: 5
+Description: 步骤五, 在DUT2上检查BGP IPv4 SR-Policy路由的前缀信息与详细信息,与之前配置相同.
+[2026-05-20 23:19:13] [GENERAL] [info] Custom check arguments DUT2  getBGPIPv4SrPolicyInfo -instance default  -network network_DUT2 
+	    if { [regexp -all {^&#92;[(&#92;d+)&#92;]&#92;[(&#92;d+)&#92;]&#92;[(&#92;S+)&#92;]}  $network_DUT2 match preference color endPoint] } {
+		if { [expr $preference == $P1_Preference] && [expr $color == $P1_color] && [string equal -nocase $endPoint $P1_endPoint]} {
+		    return 1
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } passed!
+[2026-05-20 23:19:13] [Check] [info] Index: 5.1
+Description: DUT2通过display bgp routing-table ipv4 sr-policy获取到SR-Policy的路由前缀信息,其中的[preference]/[color][endpoint]与之前配置的相同.
+Result: passed
+[2026-05-20 23:19:13] [GENERAL] [info] Custom check arguments DUT2  getBGPIPv4SrPolicyPrefixInfo -instance default  -prefix $network_DUT2 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs
+	    set Sids  [lindex $SIDs 0]
+	    expr  [expr $BSID == $P1_BSID] && [expr $preference == $P1_Preference] && [expr $weight == $S1_weight ] && [expr [lindex $Sids 0] == $index1_label] &&  [expr [lindex $Sids 1] == $index2_label] && [string equal $name P1] passed!
+[2026-05-20 23:19:13] [Check] [info] Index: 5.2
+Description: DUT2通过display bgp routing-table ipv4 sr-policy prefix获取到SR-Policy的路由详细信息,其中的隧道封装信息(preference/BSID/name/weight/SIDs)正确.
+Result: passed
+[2026-05-20 23:19:13] [Step] [info] Index: 6
+Description: 步骤六, 在DUT1上BGP配置NSR,等待BGP NSR状态为ready之后,进入probe视图,查询BGP路由和BGP邻居的批备信息.
+[2026-05-20 23:19:18] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:19:18] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:19:19] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:19:19] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:19:19] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:19:25] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:19:25] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:19:25] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:19:25] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:19:25] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:19:31] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:19:31] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:19:32] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:19:32] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:19:32] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:19:38] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:19:38] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:19:39] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:19:39] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:19:39] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 23:19:45] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:19:45] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:19:45] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:19:45] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:19:45] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 23:19:52] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:19:52] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:19:52] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:19:52] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:19:52] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-20 23:19:58] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:19:58] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:19:59] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:19:59] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:19:59] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-20 23:20:05] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:20:05] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:20:06] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:20:06] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:20:06] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-20 23:20:12] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:20:12] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:20:12] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:20:12] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:20:12] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-20 23:20:18] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:20:18] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:20:19] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:20:19] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:20:19] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-20 23:20:25] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:20:25] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:20:26] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:20:26] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:20:26] [GENERAL] [info] 等待5 秒后,进行第11 次重复检查
+[2026-05-20 23:20:32] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:20:32] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:20:32] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:20:32] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:20:32] [GENERAL] [info] 等待5 秒后,进行第12 次重复检查
+[2026-05-20 23:20:39] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：[H3C-probe]display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}
+[2026-05-20 23:20:39] [Device] [warning] DUT1 ( DUTA ) : CCmwDevice::getProbeBGPIPv4SrPolicyPrefixstanbyInfo >> Command has been executed failed !
+[2026-05-20 23:20:39] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "15000 == _@_"!
+[2026-05-20 23:20:39] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo  -tcpNSRState state -prfStandBySlot  slotNum
+		
+		
+	    if {[string equal -nocase $state "Ready"] && ![string equal -nocase $slotNum ""]} { 
+		puts   aaa 
+	    	DUT1 getProbeBGPIPv4SrPolicyPrefixstanbyInfo -prefix $network_DUT1 -slot $slotNum  -bindingSid BSID_bak -preference preference_bak -policyname name_bak -weight weight_bak -sids SIDs_bak
+		DUT1 getBGPIPv4SrPolicyPrefixInfo  -prefix $network_DUT1 -bindingSid BSID -preference preference -policyname name -weight weight -sids SIDs   
+
+		if { [expr $BSID == $BSID_bak] && [expr $preference == $preference_bak] && [expr $weight == $weight_bak ] && [string equal -nocase $SIDs_bak $SIDs] } {
+		    return 1 
+		} else {
+		    return 0
+		}
+	    } else {
+		return 0
+	    } failed!
+[2026-05-20 23:20:39] [Check] [info] Index: 6.1
+Description: 在BGP NSR状态为ready之后,进入probe视图查看BGP路由批备详细信息各字段正确.
+Result: failed
+[2026-05-20 23:20:39] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "NSR状态为$state,备板为$slotNum.&#92;n备板备份的路由详细信息中SR-TE Policy隧道信息为:Policy name:$name_bak,BSID:$BSID_bak,preference:$preference_bak, weight:$weight_bak,SIDs:$SIDs_bak"
+[2026-05-20 23:20:39] [GENERAL] [info] 测试调试信息：  NSR状态为Ready,备板为{{Ready 0}}.
+备板备份的路由详细信息中SR-TE Policy隧道信息为:Policy name:,BSID:,preference:, weight:,SIDs:
+[2026-05-20 23:20:39] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+state: Ready
+slotNum: {{Ready 0}}
+network_DUT1: [10][4294967295][3.3.3.3]/96
+BSID: 15000
+BSID_bak: 
+preference: 10
+preference_bak: 
+weight: 3
+weight_bak: 
+SIDs_bak: 
+SIDs: {{16022} {17033}}
+[2026-05-20 23:20:39] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display bgp instance default non-stop-routing status, screen: display bgp instance default non-stop-routing status BGP NSR status: Ready Location of preferred standby process: Slot 0 Ready TCP NSR status: Ready[H3C-probe]} {::DUT1 cmd: , screen: [H3C-probe]} {::DUT1 cmd: , screen: [H3C-probe]} {::DUT1 cmd: display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}, screen: display system internal bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96  standby slot 0&#92;}                                                                                                                                ^ % Wrong parameter found at '^' position.[H3C-probe]} {::DUT1 cmd: display bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96, screen: display bgp instance default routing-table ipv4 sr-policy [10][4294967295][3.3.3.3]/96 BGP local router ID: 1.1.1.1 Local AS number: 200 Paths:   1 available, 1 best BGP routing table information of [10][4294967295][3.3.3.3]: Imported route.  Original nexthop: 0.0.0.0 Out interface   : NULL0 Route age       : 00h01m28s  OutLabel        : NULL RxPathID        : 0x0   TxPathID        : 0x0   Org-validation  : Valid     BGPsecValidation: Unknown   AS-path         : (null) Origin          : igp Attribute value : MED 0, localpref 100, pref-val 32768 State           : valid, local, best  IP precedence   : N/A QoS local ID    : N/A Traffic index   : N/A VPN-Peer UserID : N/A DSCP            : N/A EXP             : N/A Tunnel encapsulation info:    Type: 15 (SR Policy)     Binding SID: 15000     Preference: 10      PolicyName: P1     Path: 1      Weight: 3      SIDs: {16022} {17033}[H3C-probe]}
+[2026-05-20 23:20:39] [Check] [info] Index: 6.2
+Description: 在BGP NSR状态为ready之后,进入probe视图查看备板备进程上BGP邻居信息正确
+Result: skip
+[2026-05-20 23:20:39] [Step] [info] Index: 7
+Description: 步骤七, 在DUT1 reset BGP all,等待邻居重建完成且BGP NSR状态进入ready后,进入probe视图,查询备份进程上BGP路由和BGP邻居信息.
+[2026-05-20 23:20:41] [Check] [info] Index: 7.1
+Description: 在BGP NSR状态为ready之后,进入probe视图查看BGP路由批备详细信息各字段正确.
+Result: skip
+[2026-05-20 23:20:41] [Check] [info] Index: 7.2
+Description: 在BGP NSR状态为ready之后,进入probe视图查看备板备进程上BGP邻居信息正确
+Result: skip
+[2026-05-20 23:20:41] [Step] [info] Index: 8
+Description: 步骤八, 在DUT1上执行主备倒换,倒换前后,BGP IPv4 SR-Policy邻居未中断,路由数目不变.
+[2026-05-20 23:20:50] [Check] [info] Index: 8.1
+Description: 执行主备倒换后,BGP邻居状态不改变,且BGP路由数目不变.
+Result: skip
+[2026-05-20 23:20:50] [GENERAL] [warning] <STEP> WARNING::
+STEP:"步骤九, 在DUT1去使能BGP NSR, 重复步骤七.查看邻居和路由的备份信息." 执行被注释.
+[2026-05-20 23:21:26] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:21:26] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:21:26] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:21:27] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 23:21:27] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:21:27] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:21:34] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:21:34] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:21:34] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:21:34] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:21:35] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:21:37] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:21:38] [Device] [warning] DUT1 ( DUTA ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:21:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:21:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:21:38] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:21:43] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:21:43] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:21:43] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:21:44] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:21:44] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:21:44] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:21:53] [GENERAL] [info] 
+[2026-05-20 23:21:53] [TestCase] [info] CHECK项执行时间: 137.449s
+[2026-05-20 23:21:53] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:21:53] [TestCase] [info] ERROR: 0
+WARNING: 47
+NOTICE: 0
+[2026-05-20 23:21:53] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:21:53] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:21:53] [Device] [info] 设备窗口日志:
+[2026-05-20 23:21:53] [Device] [info] DUT3: <a href="DUTB_231681_42041637_20260520231642.log" target="_blank">DUTB_231681_42041637_20260520231642</a><div>&nbsp;</div>
+DUT1: <a href="DUTA_231681_42041637_2_20260520231603.log" target="_blank">DUTA_231681_42041637_2_20260520231603</a><div>&nbsp;</div><a href="DUTA_231681_42041637_20260520231603.log" target="_blank">DUTA_231681_42041637_20260520231603</a><div>&nbsp;</div>
+DUT2: <a href="RT_231681_42041637_20260520231624.log" target="_blank">RT_231681_42041637_20260520231624</a><div>&nbsp;</div>
+[2026-05-20 23:21:53] [TestInstrument] [info] TestMaster: <a href="TestMaster_BGP-SR_20.1.5.52.2.3.4.3_1_1_3_20260520231552.xml" target="_blank">TestMaster_BGP-SR_20.1.5.52.2.3.4.3_1_1_3_20260520231552</a><div>&nbsp;</div>
+[2026-05-20 23:21:53] [GENERAL] [info] TestCase End

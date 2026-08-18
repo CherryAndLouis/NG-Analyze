@@ -1,0 +1,128 @@
+[2026-05-20 09:18:24] [GENERAL] [info] TestCase Begin
+[2026-05-20 09:18:24] [TestCase] [info] Index: 20.1.6.2.2.9.4
+Title: 验证IGMPv3 Snooping proxy代理发送报文优先级功能。
+Level: 2
+Weight: 3
+Module: IGMPv3-Snooping
+Type: FUN
+Design: 配置IGMPv3 Snooping代理并指定报文携带优先级后，代理发送报文时报文中携带指定优先级。
+Author: xuying 07723 2016.1.5 ------去setup19和clear19,改拓扑和脚本加清配置的回滚配置 2023-3-31 z12997 NG hkf9948 2025-2-27
+Limitation: 
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/16b4a586/IGMPv3-Snooping_20.1.6.2_19.topo/231609/30.1.6.2_IGMPv3-Snooping/IGMPv3-Snooping_20.1.6.2.2.9.4_1_1_19.tcl
+[2026-05-20 09:18:24] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 09:18:24] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 09:18:24] [GENERAL] [info] Cannot find diagnosis file for current module "IGMPv3-Snooping",
+which is "/igmpv3-snooping.dwf"!
+[2026-05-20 09:18:24] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 09:18:24] [GENERAL] [info] 逻辑设备列表
+DUT1 TC RTA
+[2026-05-20 09:18:24] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device TC TestInstrument RTA CmwV9Device
+[2026-05-20 09:18:24] [GENERAL] [info] 逻辑连接设备列表
+DUT1 TC RTA
+[2026-05-20 09:18:24] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 {PORT3 PORT1 PORT2} TC {PORT3 PORT4 PORT1 PORT2} RTA {PORT1 PORT2}
+[2026-05-20 09:18:24] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {} PORT2 {} PORT3 {}} TC {PORT3 {} PORT1 {} PORT2 {} PORT4 {}} RTA {PORT2 {} PORT1 {}}
+[2026-05-20 09:18:24] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 RTA PORT2 TC PORT3} 1 {DUT1 PORT2 TC PORT1} 2 {DUT1 PORT3 TC PORT2} 3 {RTA PORT1 TC PORT4}
+[2026-05-20 09:18:24] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link3 3 link6
+[2026-05-20 09:18:24] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 P2P 2 P2P 3 P2P
+[2026-05-20 09:18:24] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 09:18:24] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 09:18:24] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 09:18:24] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT2 Ethernet(L2)} {DUT1 PORT3 Ethernet(L2)} {DUT1 PORT1 Ethernet(L2)} {RTA PORT2 Ethernet(L2)} {RTA PORT1 Ethernet(L2)}"
+[2026-05-20 09:18:24] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 09:18:24] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 09:18:24] [GENERAL] [info] topo_find calling......
+[2026-05-20 09:18:24] [GENERAL] [info] topo_find called!
+[2026-05-20 09:18:24] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 09:18:26] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 09:18:26] [Topology] [info] Name: IGMPv3-Snooping_20.1.6.2_19.topo
+Description: DUT1  CmwV9Device
+RTA   CmwV9Device
+TC   TestInstrument
+link1, DUT1 PORT1, RTA PORT2, TC PORT3
+link2, DUT1 PORT2, TC PORT1,P2P
+link3, DUT1 PORT3, TC PORT2,P2P
+link6, RTA  PORT1, TC PORT4,P2P
+Picture: ./topos/IGMPv3-Snooping_20.1.6.2_19_20260520091824.png
+Map: DUT1 <===> DUT1 [10.144.42.187:20400]
+  PORT1 <----> GigabitEthernet0/0/0*
+  PORT2 <----> GigabitEthernet0/0/1
+  PORT3 <----> GigabitEthernet0/0/2
+TC <===> TestMaster_42_213 [10.144.42.213]
+  PORT3 <----> GigabitEthernet0/0/5/C*
+  PORT1 <----> GigabitEthernet0/0/8/C
+  PORT2 <----> GigabitEthernet0/0/7/C
+  PORT4 <----> GigabitEthernet0/0/6/C
+RTA <===> RTA [10.144.42.187:20416]
+  PORT2 <----> GigabitEthernet0/0/0*
+  PORT1 <----> GigabitEthernet0/0/1
+
+Alias: 
+[2026-05-20 09:18:26] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 09:18:34] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231609_42025670 成功！
+[2026-05-20 09:18:35] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 09:18:35] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "142.7.68.1/16 2003:DA20::1/64"
+[2026-05-20 09:18:35] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "19.225.154.1/16 2003:DFD1::1/64"
+[2026-05-20 09:18:35] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "146.198.100.3/16 2003:E5A6::3/64"
+[2026-05-20 09:18:55] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 09:18:55] [GENERAL] [info] Initializing device "RTA" ......
+[2026-05-20 09:19:03] [Device] [info] RTA ( RTA ) : 登录设备 RTA_231609_42025670 成功！
+[2026-05-20 09:19:04] [Device] [info] RTA ( RTA ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 09:19:04] [GENERAL] [info] IP address of logic interface "PORT1" of device "RTA" has configured as "194.0.135.7/16 2003:7E86::7/64"
+[2026-05-20 09:19:04] [GENERAL] [info] IP address of logic interface "PORT2" of device "RTA" has configured as "19.225.154.3/16 2003:DFD1::3/64"
+[2026-05-20 09:19:23] [GENERAL] [info] Device "RTA" has been initialized!
+[2026-05-20 09:19:23] [GENERAL] [info] Initializing TestMaster device "TC" ......
+[2026-05-20 09:19:23] [GENERAL] [info] IP address of logic interface "PORT3" of device "TC" has configured as "19.225.154.2/16 2003:DFD1::2/64"
+[2026-05-20 09:19:23] [GENERAL] [info] IP address of logic interface "PORT4" of device "TC" has configured as "194.0.135.8/16 2003:7E86::8/64"
+[2026-05-20 09:19:23] [GENERAL] [info] IP address of logic interface "PORT1" of device "TC" has configured as "146.198.100.4/16 2003:E5A6::4/64"
+[2026-05-20 09:19:23] [GENERAL] [info] IP address of logic interface "PORT2" of device "TC" has configured as "142.7.68.6/16 2003:DA20::6/64"
+[2026-05-20 09:19:23] [GENERAL] [info] TestMaster device "TC" has been initialized!
+[2026-05-20 09:19:23] [Device] [info] 设备版本信息:
+[2026-05-20 09:19:23] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTA: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 09:19:33] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet0/0/0]y
+[2026-05-20 09:19:34] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet0/0/1]y
+[2026-05-20 09:19:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet0/0/2]y
+[2026-05-20 09:19:37] [Device] [warning] RTA ( RTA ) : 设备无法识别的命令：[H3C-GigabitEthernet0/0/1]y
+[2026-05-20 09:19:37] [Device] [warning] RTA ( RTA ) : 设备无法识别的命令：[H3C-GigabitEthernet0/0/0]y
+[2026-05-20 09:19:38] [Device] [error] RTA ( RTA ) : CLANSwitchingFeature::createVlan >>>initParam Error : Expect integer in ' vlanID ' , but got ' 0/0/1 ' !
+[2026-05-20 09:19:38] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231609/16b4a586/IGMPv3-Snooping_20.1.6.2_19.topo/231609/30.1.6.2_IGMPv3-Snooping/IGMPv3-Snooping_20.1.6.2.2.9.4_1_1_19.tcl"! 
+ ERROR :	RTA ( RTA ) : CLANSwitchingFeature::createVlan >>>initParam Error : Expect integer in ' vlanID ' , but got ' 0/0/1 ' !
+[2026-05-20 09:19:38] [GENERAL] [warning] No Test STEP given in current script!
+[2026-05-20 09:19:43] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 09:19:43] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 09:19:45] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 09:19:45] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 09:19:45] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 09:19:50] [GENERAL] [info] 逻辑设备 RTA slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 09:19:50] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 09:19:52] [GENERAL] [info] 逻辑设备 RTA kernel信息无变化，通过检查。
+[2026-05-20 09:19:52] [GENERAL] [info] 逻辑设备 RTA kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 09:19:52] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 09:19:54] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-20 09:19:54] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{vlan 3001}".
+[2026-05-20 09:19:54] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-20 09:19:58] [TestCase] [info] 测试结论: ER
+[2026-05-20 09:19:58] [TestCase] [info] ERROR: 1
+WARNING: 8
+NOTICE: 0
+[2026-05-20 09:19:58] [TestCase] [info] 配置清除: No
+[2026-05-20 09:19:58] [TestCase] [info] 资源检查: Yes
+[2026-05-20 09:19:58] [Device] [info] 设备窗口日志:
+[2026-05-20 09:19:58] [Device] [info] DUT1: <a href="DUT1_231609_42025670_20260520091835.log" target="_blank">DUT1_231609_42025670_20260520091835</a><div>&nbsp;</div>
+RTA: <a href="RTA_231609_42025670_20260520091904.log" target="_blank">RTA_231609_42025670_20260520091904</a><div>&nbsp;</div>
+[2026-05-20 09:19:58] [TestInstrument] [info] TestMaster: <a href="TestMaster_IGMPv3-Snooping_20.1.6.2.2.9.4_1_1_19_20260520091824.xml" target="_blank">TestMaster_IGMPv3-Snooping_20.1.6.2.2.9.4_1_1_19_20260520091824</a><div>&nbsp;</div>
+[2026-05-20 09:19:58] [GENERAL] [info] TestCase End

@@ -1,0 +1,238 @@
+[2026-05-21 02:45:56] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:45:56] [TestCase] [info] Index: 20.1.5.1.2.6.7
+Title: 静态路由可以选择优先迭代到主机路由
+Level: 3
+Weight: 3
+Module: Static-Route
+Type: FUN
+Design: 1,默认情况下,静态路由指定下一跳地址属于本地直连地址为同一个子网,则优先迭代到本地直连地址,使能优先迭代到最长前缀后可以迭代到实际出口
+Author: guorao  2022-03-31
+Limitation: 适用于Comwarev9设备
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/7922054d/Static-Route_20.1.5.1_17.topo/231684/30.1.5.01_Static-Route/Static-Route_20.1.5.1.2.6.7_1_1_17.tcl
+[2026-05-21 02:45:56] [Topology] [info] Name: Static-Route_20.1.5.1_17.topo
+Description: DUT1 CmwV9Device
+	DUT2 CmwV9Device
+	DUT3 CmwV9Device
+
+	link1, DUT1 PORT1, DUT2 PORT1
+	link2, DUT2 PORT2, DUT3 PORT2
+Picture: ./topos/Static-Route_20.1.5.1_17_20260521024218.png
+Map: DUT1 <===> DUT1 [10.144.42.55:20176]
+  PORT1 <----> Vlan-Interface2016(Ten-GigabitEthernet2/0/6)
+  loop1 <----> loopback1
+DUT2 <===> DUT4 [10.144.42.55:20160]
+  PORT1 <----> Vlan-Interface2017(Ten-GigabitEthernet2/0/1)
+  PORT2 <----> Vlan-Interface2027(Ten-GigabitEthernet2/0/4)
+  loop1 <----> loopback1
+DUT3 <===> DUT2 [10.144.42.55:20192]
+  PORT2 <----> Vlan-Interface2026(Ten-GigabitEthernet2/0/6)
+
+Alias: 
+[2026-05-21 02:45:59] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231684_42043834 成功！
+[2026-05-21 02:46:01] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:46:04] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043834 成功！
+[2026-05-21 02:46:05] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:46:09] [Device] [info] DUT2 ( DUT4 ) : 登录设备 DUT4_231684_42043834 成功！
+[2026-05-21 02:46:10] [Device] [info] DUT2 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:46:10] [Device] [info] 设备版本信息:
+[2026-05-21 02:46:10] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:46:12] [Device] [notice] DUT1 ( DUT1 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-21 02:46:12] [GENERAL] [warning] Physical interface is changed when update logic interface "loop1" of device "DUT1"!
+[2026-05-21 02:46:19] [Device] [notice] DUT2 ( DUT4 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-21 02:46:19] [GENERAL] [warning] Physical interface is changed when update logic interface "loop1" of device "DUT2"!
+[2026-05-21 02:46:37] [Step] [info] Index: 1
+Description: 步骤1：配置静态路由的下一跳地址属于本地直连接口地址
+[2026-05-21 02:46:39] [GENERAL] [info] Custom check arguments DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT1)  -rID rID1 -state state1
+        DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT2)  -rID rID2 -state state2
+        expr [string equal -nocase $rID1 $routerId1] && [string equal -nocase $rID2 $routerId3] && [string match -nocase "*Full*" $state1] && [string match -nocase "*Full*" $state2] failed!
+[2026-05-21 02:46:39] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:46:44] [GENERAL] [info] Custom check arguments DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT1)  -rID rID1 -state state1
+        DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT2)  -rID rID2 -state state2
+        expr [string equal -nocase $rID1 $routerId1] && [string equal -nocase $rID2 $routerId3] && [string match -nocase "*Full*" $state1] && [string match -nocase "*Full*" $state2] failed!
+[2026-05-21 02:46:44] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:46:50] [GENERAL] [info] Custom check arguments DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT1)  -rID rID1 -state state1
+        DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT2)  -rID rID2 -state state2
+        expr [string equal -nocase $rID1 $routerId1] && [string equal -nocase $rID2 $routerId3] && [string match -nocase "*Full*" $state1] && [string match -nocase "*Full*" $state2] failed!
+[2026-05-21 02:46:50] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:46:55] [GENERAL] [info] Custom check arguments DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT1)  -rID rID1 -state state1
+        DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT2)  -rID rID2 -state state2
+        expr [string equal -nocase $rID1 $routerId1] && [string equal -nocase $rID2 $routerId3] && [string match -nocase "*Full*" $state1] && [string match -nocase "*Full*" $state2] failed!
+[2026-05-21 02:46:55] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:47:01] [GENERAL] [info] Custom check arguments DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT1)  -rID rID1 -state state1
+        DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT2)  -rID rID2 -state state2
+        expr [string equal -nocase $rID1 $routerId1] && [string equal -nocase $rID2 $routerId3] && [string match -nocase "*Full*" $state1] && [string match -nocase "*Full*" $state2] failed!
+[2026-05-21 02:47:01] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:47:07] [GENERAL] [info] Custom check arguments DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT1)  -rID rID1 -state state1
+        DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT2)  -rID rID2 -state state2
+        expr [string equal -nocase $rID1 $routerId1] && [string equal -nocase $rID2 $routerId3] && [string match -nocase "*Full*" $state1] && [string match -nocase "*Full*" $state2] failed!
+[2026-05-21 02:47:07] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 02:47:12] [GENERAL] [info] Custom check arguments DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT1)  -rID rID1 -state state1
+        DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT2)  -rID rID2 -state state2
+        expr [string equal -nocase $rID1 $routerId1] && [string equal -nocase $rID2 $routerId3] && [string match -nocase "*Full*" $state1] && [string match -nocase "*Full*" $state2] failed!
+[2026-05-21 02:47:12] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-21 02:47:18] [GENERAL] [info] Custom check arguments DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT1)  -rID rID1 -state state1
+        DUT2 getOSPFPeerBriefInfo -procID $procId -inIntf $intf(DUT2,PORT2)  -rID rID2 -state state2
+        expr [string equal -nocase $rID1 $routerId1] && [string equal -nocase $rID2 $routerId3] && [string match -nocase "*Full*" $state1] && [string match -nocase "*Full*" $state2] passed!
+[2026-05-21 02:47:18] [Check] [info] Index: 1.1
+Description: DUT2查看OSPF邻居正常
+Result: passed
+[2026-05-21 02:47:18] [GENERAL] [info] Custom check arguments DUT2 getOSPFRoutingInfo -procID $procId  -ipAddr $next_sub -mask $loopmask -type network  -nexthop nexthops  -cost costs
+          
+          expr [string equal -nocase $nexthops $addr4(DUT1,PORT1)]  == 1 passed!
+[2026-05-21 02:47:18] [Check] [info] Index: 1.2
+Description: DUT2查看OSPF路由,198.230.0.16 该地址的下一跳地址为206.196.166.44
+Result: passed
+[2026-05-21 02:47:19] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $next_sub/$loopmask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $next_sub  -mask $loopmask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $rely_hop $addr4(DUT1,PORT1)]  &&  [string first  $intf(DUT2,PORT1) $outInt  ] != -1 passed!
+[2026-05-21 02:47:19] [Check] [info] Index: 1.3
+Description: DUT2查看IP路由表, 198.230.0.16 该地址的下一跳地址应为206.196.166.44
+Result: passed
+[2026-05-21 02:47:20] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:47:20] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:47:26] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:47:26] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:47:32] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:47:32] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:47:37] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:47:37] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:47:43] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:47:43] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:47:49] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:47:49] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 02:47:55] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:47:55] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-21 02:48:01] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:48:01] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-21 02:48:07] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:48:07] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-21 02:48:13] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:48:13] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-21 02:48:19] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:48:19] [GENERAL] [info] 等待5 秒后,进行第11 次重复检查
+[2026-05-21 02:48:24] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:48:24] [GENERAL] [info] 等待5 秒后,进行第12 次重复检查
+[2026-05-21 02:48:30] [GENERAL] [info] Custom check arguments DUT2 getRoutingTableVerboseInfo -rtEntry $static_route1/$static_mask -nexthop next_ip -relynextHop  rely_hop
+          DUT2 getFIBInfo -dstIP $static_route1  -mask $static_mask -nextHop next_fib -flag flags -intf outInt
+          
+          expr [string equal -nocase $next_ip $next_sub] && [string equal -nocase $rely_hop $next_sub ]  && [string equal -nocase $outInt $intf(DUT2,PORT2)] failed!
+[2026-05-21 02:48:30] [Check] [info] Index: 1.4
+Description: 默认情况下静态路由优先迭代到直连地址上
+Result: failed
+[2026-05-21 02:48:30] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUT2查看静态路由的下一跳地址为:$next_ip,rely_hop:$rely_hop&#92;nFIB表中的下一跳为:$next_fib,标志位:$flags,出口:$outInt"
+[2026-05-21 02:48:30] [GENERAL] [info] 测试调试信息：  DUT2查看静态路由的下一跳地址为:198.230.0.16,rely_hop:206.196.166.44
+FIB表中的下一跳为:206.196.166.44,标志位:USGR,出口:Vlan-Interface2017
+[2026-05-21 02:48:30] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUT2,PORT2): Vlan-Interface2027
+static_route1: 20.1.1.2
+static_mask: 24
+next_ip: 198.230.0.16
+next_sub: 198.230.0.16
+rely_hop: 206.196.166.44
+outInt: Vlan-Interface2017
+[2026-05-21 02:48:30] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: display ip routing-table  20.1.1.0 24 verbose, screen: display ip routing-table  20.1.1.0 24 verboseSummary count : 1Destination: 20.1.1.0/24   Protocol: Static        Process ID: 0   SubProtID: 0x1                        Age: 00h01m24s  FlushedAge: 00h01m51s        Cost: 0                   Preference: 60       IpPre: N/A                 QosLocalID: N/A         Tag: 0                        State: Active Adv    OrigTblID: 0x2                    OrigVrf: default-vrf     TableID: 0x2                     OrigAs: 0       NibID: 0x11000000              LastAs: 0      AttrID: 0xffffffffffffffff    BkAttrID: 0xffffffffffffffff    Neighbor: 0.0.0.0       Flags: 0x10060            OrigNextHop: 198.230.0.16       Label: NULL               RealNextHop: 206.196.166.44     BkLabel: NULL                 BkNextHop: N/A     SRLabel: NULL                 Interface: Vlan-interface2017   BkSRLabel: NULL               BkInterface: N/A   Tunnel ID: Invalid            IPInterface: Vlan-interface2017 BkTunnel ID: Invalid          BkIPInterface: N/A     InLabel: NULL            ColorInterface: N/A    SIDIndex: NULL          BkColorInterface: N/A    FtnIndex: 0x0            TunnelInterface: N/ATrafficIndex: N/A          BkTunnelInterface: N/A   Connector: N/A                     PathID: 0x0  SRTunnelID: Invalid         SID Type: N/A                        NID: Invalid    FlushNID: Invalid                  BkNID: Invalid  BkFlushNID: Invalid              StatFlags: 0x0         Exp: N/A   VpnPeerId: N/A                       Dscp: N/A         SID: N/A                 OrigLinkID: 0x0       BkSID: N/A                 RealLinkID: 0x0CommBlockLen: 0                     LinkCost: 0  MicroSegID: 0  MemberPort: N/A                  ExtFlags: 0x0  IsoGroupID: 256              BkIsoGroupID: 256    Priority: Low[H3C]} {::DUT2 cmd: display fib 20.1.1.2 24, screen: display fib 20.1.1.2 24FIB entry count: 1Entries issued to hardware: 1Flag:  U:Usable   G:Gateway   H:Host   B:Blackhole   D:Dynamic   S:Static  R:Relay    F:FRR Destination/Mask   Nexthop         Flag     OutInterface/Token       Label20.1.1.0/24        206.196.166.44  USGR     Vlan2017                 Null       [H3C]}
+[2026-05-21 02:48:30] [Step] [info] Index: 2
+Description: 步骤2:配置静态路由增加longest-match参数后,可以优先迭代到前缀长的地址上
+[2026-05-21 02:48:32] [Check] [info] Index: 2.1
+Description: 使能最长前缀优先后,静态路由优先迭代到直连地址上
+Result: skip
+[2026-05-21 02:48:34] [Check] [info] Index: 2.2
+Description: 使能最长前缀优先,取消迭代地址通告后,静态路由会恢复迭代到直连地址上
+Result: skip
+[2026-05-21 02:48:34] [Check] [info] Index: 2.3
+Description: DUT2查看IP路由表,198.230.0.16 的出接口应为直连口Vlan-Interface2027
+Result: skip
+[2026-05-21 02:48:34] [Check] [info] Index: 2.4
+Description: DUT2查看IP路由表,198.230.0.16 该地址的下一跳地址为206.196.166.44
+Result: skip
+[2026-05-21 02:48:34] [Check] [info] Index: 2.5
+Description: 使能最长前缀优先且恢复迭代地址通告后,静态路由优先可以重新迭代到指定迭代地址上
+Result: skip
+[2026-05-21 02:48:34] [Step] [info] Index: 3
+Description: 步骤3:静态路由修改下一跳地址为本地地址后,无法迭代
+[2026-05-21 02:48:37] [Check] [info] Index: 3.1
+Description: 使能最长前缀优先后,配置迭代地址为本地地址,路由无法迭代出
+Result: skip
+[2026-05-21 02:48:39] [Check] [info] Index: 3.2
+Description: DUT2查看OSPF邻居正常
+Result: skip
+[2026-05-21 02:48:39] [Check] [info] Index: 3.3
+Description: 震荡后,静态路由依然不会迭代出
+Result: skip
+[2026-05-21 02:48:51] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:51] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:51] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:48:53] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:48:53] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:48:53] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:48:58] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:58] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:58] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:48:59] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:48:59] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:48:59] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:49:04] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:49:04] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:49:04] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:49:05] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:49:05] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:49:05] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:49:14] [GENERAL] [info] 
+[2026-05-21 02:49:14] [TestCase] [info] CHECK项执行时间: 112.13s
+[2026-05-21 02:49:14] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:49:14] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 2
+[2026-05-21 02:49:14] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:49:14] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:49:14] [Device] [info] 设备窗口日志:
+[2026-05-21 02:49:14] [Device] [info] DUT3: <a href="DUT2_231684_42043834_20260521024556.log" target="_blank">DUT2_231684_42043834_20260521024556</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42043834_20260521024601.log" target="_blank">DUT1_231684_42043834_20260521024601</a><div>&nbsp;</div>
+DUT2: <a href="DUT4_231684_42043834_20260521024605.log" target="_blank">DUT4_231684_42043834_20260521024605</a><div>&nbsp;</div>
+[2026-05-21 02:49:14] [TestInstrument] [info] TestMaster: <a href="TestMaster_Static-Route_20.1.5.1.2.6.7_1_1_17_20260521024556.xml" target="_blank">TestMaster_Static-Route_20.1.5.1.2.6.7_1_1_17_20260521024556</a><div>&nbsp;</div>
+[2026-05-21 02:49:14] [GENERAL] [info] TestCase End

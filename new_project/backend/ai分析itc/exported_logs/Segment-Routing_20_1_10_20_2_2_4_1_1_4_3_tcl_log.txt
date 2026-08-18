@@ -1,0 +1,131 @@
+[2026-05-20 23:43:15] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:43:15] [TestCase] [info] Index: 20.1.10.20.0_3
+Title: Segment-Routing_20.1.10.20_3.topo初始配置
+Level: 3
+Weight: 4
+Module: Segment-Routing
+Type: FUN
+Design: Segment-Routing_20.1.10.20_3.topo初始配置
+Author: wangshuai kf6046 2016.02.26
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/a08d76ed/Segment-Routing_20.1.10.20_3.topo/231681/30.1.10.20_Segment-Routing/Segment-Routing_20.1.10.20_setup_3.tcl
+[2026-05-20 23:43:15] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:43:15] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:43:15] [GENERAL] [info] Cannot find diagnosis file for current module "Segment-Routing",
+which is "/segment-routing.dwf"!
+[2026-05-20 23:43:15] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:43:15] [GENERAL] [info] 逻辑设备列表
+RT2 RT3 DUT1
+[2026-05-20 23:43:15] [GENERAL] [info] 逻辑设备类型列表
+RT2 CmwV9Device RT3 CmwV9Device DUT1 CmwV9Device
+[2026-05-20 23:43:15] [GENERAL] [info] 逻辑连接设备列表
+RT2 RT3 DUT1
+[2026-05-20 23:43:15] [GENERAL] [info] 逻辑连接设备接口列表
+RT2 {E1 E2} RT3 {E3 E2} DUT1 {E3 E1}
+[2026-05-20 23:43:15] [GENERAL] [info] 逻辑连接接口地址列表
+RT2 {E1 {} E2 {}} RT3 {E2 {} E3 {}} DUT1 {E1 {} E3 {}}
+[2026-05-20 23:43:15] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 E1 RT2 E1} 1 {RT2 E2 RT3 E2} 2 {DUT1 E3 RT3 E3}
+[2026-05-20 23:43:15] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link5
+[2026-05-20 23:43:15] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {}
+[2026-05-20 23:43:15] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:43:15] [GENERAL] [info] topo_find called!
+[2026-05-20 23:43:15] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:43:18] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:43:18] [Topology] [info] Name: Segment-Routing_20.1.10.20_3.topo
+Description: DUT1 CmwV9Device
+RT2 CmwV9Device
+RT3 CmwV9Device
+link1, DUT1 E1, RT2 E1
+link2, RT2 E2, RT3 E2
+link5, DUT1 E3, RT3 E3
+Picture: ./topos/Segment-Routing_20.1.10.20_3_20260520234315.png
+Map: RT2 <===> RTA [10.141.186.50:20432]
+  E1 <----> Vlan-Interface2014(Ten-GigabitEthernet2/0/3)
+  E2 <----> Vlan-Interface2000(GigabitEthernet2/0/0)
+RT3 <===> DUT [10.141.186.50:20416]
+  E2 <----> Vlan-Interface2001(GigabitEthernet2/0/0)
+  E3 <----> Vlan-Interface2002(GigabitEthernet2/0/1)
+DUT1 <===> RTB [10.141.186.50:20400]
+  E1 <----> Vlan-Interface2015(Ten-GigabitEthernet2/0/4)
+  E3 <----> Vlan-Interface2003(GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-20 23:43:18] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:43:21] [Device] [info] DUT1 ( RTB ) : 登录设备 RTB_231681_42042234 成功！
+[2026-05-20 23:43:22] [Device] [info] DUT1 ( RTB ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:43:22] [GENERAL] [info] IP address of logic interface "E3" of device "DUT1" has configured as "205.177.0.1/16 24CB:4ACB:CE72:A7DF::1/64"
+[2026-05-20 23:43:22] [GENERAL] [info] IP address of logic interface "E1" of device "DUT1" has configured as "213.6.0.1/16 2E21:B4FB:6E3F:F87::1/64"
+[2026-05-20 23:43:51] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:43:51] [GENERAL] [info] Initializing device "RT2" ......
+[2026-05-20 23:43:55] [Device] [info] RT2 ( RTA ) : 登录设备 RTA_231681_42042234 成功！
+[2026-05-20 23:43:56] [Device] [info] RT2 ( RTA ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:43:56] [GENERAL] [info] IP address of logic interface "E1" of device "RT2" has configured as "213.6.2.7/16 2E21:B4FB:6E3F:F87:92BF:D46C:94C3:4E75/64"
+[2026-05-20 23:43:56] [GENERAL] [info] IP address of logic interface "E2" of device "RT2" has configured as "215.232.73.58/16 2401:D963:9A04:3447:321B:A519:23D6:E3E2/64"
+[2026-05-20 23:44:10] [GENERAL] [info] Device "RT2" has been initialized!
+[2026-05-20 23:44:10] [GENERAL] [info] Initializing device "RT3" ......
+[2026-05-20 23:44:13] [Device] [info] RT3 ( DUT ) : 登录设备 DUT_231681_42042234 成功！
+[2026-05-20 23:44:15] [Device] [info] RT3 ( DUT ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:44:15] [GENERAL] [info] IP address of logic interface "E3" of device "RT3" has configured as "205.177.140.79/16 24CB:4ACB:CE72:A7DF:43A3:F686:E1B5:67F8/64"
+[2026-05-20 23:44:15] [GENERAL] [info] IP address of logic interface "E2" of device "RT3" has configured as "215.232.0.1/16 2401:D963:9A04:3447::1/64"
+[2026-05-20 23:44:28] [GENERAL] [info] Device "RT3" has been initialized!
+[2026-05-20 23:44:28] [Device] [info] 设备版本信息:
+[2026-05-20 23:44:28] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:44:28] [Step] [info] Index: 1
+Description: 初始化配置
+[2026-05-20 23:44:29] [GENERAL] [error] Error occured in step 1 with description "初始化配置"!
+invalid command name "RT"
+The code of step 1 is invalid!
+[2026-05-20 23:44:29] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 1 with description "初始化配置"!
+invalid command name "RT"
+The code of step 1 is invalid!
+[2026-05-20 23:44:29] [GENERAL] [warning] ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 1 with description "初始化配置"!
+invalid command name "RT"
+The code of step 1 is invalid!
+[2026-05-20 23:44:29] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 1!No check of this step will be implement!
+[2026-05-20 23:44:32] [GENERAL] [info] 逻辑设备 RT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:32] [GENERAL] [info] 逻辑设备 RT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:32] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:44:35] [GENERAL] [info] 逻辑设备 RT2 kernel信息无变化，通过检查。
+[2026-05-20 23:44:35] [GENERAL] [info] 逻辑设备 RT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:44:35] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:44:39] [GENERAL] [info] 逻辑设备 RT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:39] [GENERAL] [info] 逻辑设备 RT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:39] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:44:40] [GENERAL] [info] 逻辑设备 RT3 kernel信息无变化，通过检查。
+[2026-05-20 23:44:40] [GENERAL] [info] 逻辑设备 RT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:44:40] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:45:00] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:45:00] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:45:00] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:45:01] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:45:01] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:45:01] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:45:10] [TestCase] [info] 测试结论: ER
+[2026-05-20 23:45:10] [TestCase] [info] ERROR: 2
+WARNING: 1
+NOTICE: 1
+[2026-05-20 23:45:10] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:45:10] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:45:10] [Device] [info] 设备窗口日志:
+[2026-05-20 23:45:10] [Device] [info] RT2: <a href="RTA_231681_42042234_20260520234356.log" target="_blank">RTA_231681_42042234_20260520234356</a><div>&nbsp;</div>
+RT3: <a href="DUT_231681_42042234_20260520234415.log" target="_blank">DUT_231681_42042234_20260520234415</a><div>&nbsp;</div>
+DUT1: <a href="RTB_231681_42042234_20260520234322.log" target="_blank">RTB_231681_42042234_20260520234322</a><div>&nbsp;</div>
+[2026-05-20 23:45:10] [TestInstrument] [info] TestMaster: <a href="TestMaster_Segment-Routing_20.1.10.20_setup_3_20260520234315.xml" target="_blank">TestMaster_Segment-Routing_20.1.10.20_setup_3_20260520234315</a><div>&nbsp;</div>
+[2026-05-20 23:45:10] [GENERAL] [info] TestCase End

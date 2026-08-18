@@ -1,0 +1,242 @@
+[2026-05-20 23:01:59] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:01:59] [TestCase] [info] Index: 20.1.13.4.2.2.1_1,20.1.13.4.2.2.2_1,20.1.13.4.2.2.3_1
+Title: 策略GTS：：匹配ACL、ANY、其他
+Level: 3
+Weight: 4
+Module: QoS-GTS
+Type: Fun
+Design: 覆盖用例2.2.1、2.2.2、2.2.3：
+	1、接口下发策略中匹配ACL的GTS，对于所有流量进行流量整形，整形后的速率应与设定的一致
+	2、接口下发策略中匹配ANY的GTS，对于所有流量进行流量整形，整形后的速率应与设定的一致
+	3、接口下发策略中匹配其他类型的GTS，对于匹配的流量进行流量整形，整形后的速率应与设定的一致
+	
+	2023-3-21 92150落地V9分布式simware，适配修改，重定义Err及fr_len，分片报文检查增加等待时间
+Author:  liangyujie 07805 2021-6-5
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/49a9cf68/QoS-GTS_20.1.13.4_1.topo/231681/30.1.13.04_QoS-GTS/QoS-GTS_20.1.13.4_mqcGts_1_1_1.tcl
+[2026-05-20 23:01:59] [Topology] [info] Name: QOS-GTS_20.1.13.4_1.topo
+Description: DUT0 CmwV9Device
+SMB  TestInstrument 
+
+SMB PORT1, DUT0 PORT2
+SMB PORT2, DUT0 PORT1
+Picture: ./topos/QOS-GTS_20.1.13.4_1_20260520225922.png
+Map: DUT0 <===> DUT1 [10.141.187.30:20656]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT1 <----> GigabitEthernet2/0/1*
+SMB <===> TestMaster_186_86 [10.141.186.86]
+  PORT1 <----> GigabitEthernet0/0/6/C*
+  PORT2 <----> GigabitEthernet0/0/5/C*
+
+Alias: 
+[2026-05-20 23:02:03] [Device] [info] DUT0 ( DUT1 ) : 登录设备 DUT1_231681_42041541 成功！
+[2026-05-20 23:02:04] [Device] [info] DUT0 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:02:04] [Device] [info] 设备版本信息:
+[2026-05-20 23:02:04] [Device] [info] DUT0: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:02:04] [TestCase] [info] Execute: <a href="QoS-GTS_20.1.13.4_setup_1_20260520225922.xml" target="_blank"> QoS-GTS_20.1.13.4_setup_1.tcl</a>
+Result: --
+[2026-05-20 23:02:04] [Step] [info] Index: 1
+Description: 2.2.1&2.2.2&2.2.3，策略GTS匹配ACLANYDSCP，发送报文长度为64，流量速率小于大于cir测试
+    1、流量速率小于cir，全部接收
+    2、流量速率大于cir，限速正确
+    3、接口up/down后，限速仍正确
+    4、匹配acl时，删除acl后，全部接收
+[2026-05-20 23:02:14] [TestMaster] [error] retrycount:1
+[2026-05-20 23:02:14] [TestMaster] [error] retryerror:error flushing "sock992": socket is not connected
+[2026-05-20 23:02:17] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate1 failed!
+[2026-05-20 23:02:17] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:02:22] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate1 failed!
+[2026-05-20 23:02:22] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:02:27] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate1 passed!
+[2026-05-20 23:02:27] [Check] [info] Index: 1.1
+Description: 下发策略GTS，匹配acl，SMB1发送小包流量速率小于cir，预期报文全部被SMB2接收
+Result: passed
+[2026-05-20 23:02:32] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+	    expr $rcvTrigRate == $framerate1 passed!
+[2026-05-20 23:02:32] [Check] [info] Index: 1.2
+Description: 下发策略GTS，匹配any，SMB1发送小包流量速率小于cir，预期报文全部被SMB2接收
+Result: passed
+[2026-05-20 23:02:38] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+		expr $rcvTrigRate == $framerate1 passed!
+[2026-05-20 23:02:38] [Check] [info] Index: 1.3
+Description: 下发策略GTS，匹配dscp，SMB1发送小包流量速率小于cir，预期报文全部被SMB2接收
+Result: passed
+[2026-05-20 23:02:42] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate - [expr ($cir*1000)/$framelen1/8]) < [expr [expr ($cir*1000)/$framelen1/8]*$Err] failed!
+[2026-05-20 23:02:42] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:02:47] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate - [expr ($cir*1000)/$framelen1/8]) < [expr [expr ($cir*1000)/$framelen1/8]*$Err] passed!
+[2026-05-20 23:02:47] [Check] [info] Index: 1.4
+Description: 下发策略GTS，匹配dscp，SMB1发送小包流量速率大于cir，预期SMB2接收报文的速率为GTS的cir值速率
+Result: passed
+[2026-05-20 23:02:49] [GENERAL] [info] Custom check arguments DUT0 resetIntfCounter
+            DUT0 getQosPolicyIntfInfo -intf $intf(DUT0,PORT1) -queueSize queueSize -discardedPkts discardedPkts
+            expr $queueSize > 0 && $discardedPkts > 0 passed!
+[2026-05-20 23:02:49] [Check] [info] Index: 1.5
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: passed
+[2026-05-20 23:02:51] [GENERAL] [info] 23:02:51 : WAIT等待 3s...
+[2026-05-20 23:02:56] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate - [expr ($cir*1000)/$framelen1/8]) < [expr [expr ($cir*1000)/$framelen1/8]*$Err] failed!
+[2026-05-20 23:02:56] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:03:01] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate - [expr ($cir*1000)/$framelen1/8]) < [expr [expr ($cir*1000)/$framelen1/8]*$Err] passed!
+[2026-05-20 23:03:01] [Check] [info] Index: 1.6
+Description: 流量下shut/undo shut下发MQC的接口，执行多次，undo shut后流量正常:预期SMB2接收报文的速率为GTS的cir值速率
+Result: passed
+[2026-05-20 23:03:03] [GENERAL] [info] Custom check arguments DUT0 resetIntfCounter
+            DUT0 getQosPolicyIntfInfo -intf $intf(DUT0,PORT1) -queueSize queueSize -discardedPkts discardedPkts
+            expr $queueSize > 0 && $discardedPkts > 0 passed!
+[2026-05-20 23:03:03] [Check] [info] Index: 1.7
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: passed
+[2026-05-20 23:03:09] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+		expr abs($rcvTrigRate - [expr ($cir*1000)/$framelen1/8]) < [expr [expr ($cir*1000)/$framelen1/8]*$Err] failed!
+[2026-05-20 23:03:09] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:03:14] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+		expr abs($rcvTrigRate - [expr ($cir*1000)/$framelen1/8]) < [expr [expr ($cir*1000)/$framelen1/8]*$Err] passed!
+[2026-05-20 23:03:14] [Check] [info] Index: 1.8
+Description: 下发策略GTS，匹配any，SMB1发送小包流量速率大于cir，预期SMB2接收报文的速率为GTS的cir值速率
+Result: passed
+[2026-05-20 23:03:16] [GENERAL] [info] Custom check arguments DUT0 resetIntfCounter
+		DUT0 getQosPolicyIntfInfo -intf $intf(DUT0,PORT1) -queueSize queueSize -discardedPkts discardedPkts
+		expr $queueSize > 0 && $discardedPkts > 0 passed!
+[2026-05-20 23:03:16] [Check] [info] Index: 1.9
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: passed
+[2026-05-20 23:03:21] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+		expr abs($rcvTrigRate - [expr ($cir*1000)/$framelen1/8]) < [expr [expr ($cir*1000)/$framelen1/8]*$Err] failed!
+[2026-05-20 23:03:21] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:03:26] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+		expr abs($rcvTrigRate - [expr ($cir*1000)/$framelen1/8]) < [expr [expr ($cir*1000)/$framelen1/8]*$Err] passed!
+[2026-05-20 23:03:26] [Check] [info] Index: 1.10
+Description: 下发策略GTS，匹配acl，SMB1发送小包流量速率大于cir，预期SMB2接收报文的速率为GTS的cir值速率
+Result: passed
+[2026-05-20 23:03:29] [GENERAL] [info] Custom check arguments DUT0 resetIntfCounter
+		DUT0 getQosPolicyIntfInfo -intf $intf(DUT0,PORT1) -queueSize queueSize -discardedPkts discardedPkts
+		expr $queueSize > 0 && $discardedPkts > 0 passed!
+[2026-05-20 23:03:29] [Check] [info] Index: 1.11
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: passed
+[2026-05-20 23:03:31] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate2 failed!
+[2026-05-20 23:03:31] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:03:36] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate2 failed!
+[2026-05-20 23:03:36] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:03:41] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate2 failed!
+[2026-05-20 23:03:41] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:03:46] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate2 failed!
+[2026-05-20 23:03:46] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 23:03:51] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate2 failed!
+[2026-05-20 23:03:51] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 23:03:56] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate2 failed!
+[2026-05-20 23:03:56] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-20 23:04:01] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate == $framerate2 failed!
+[2026-05-20 23:04:01] [Check] [info] Index: 1.12
+Description: 删除MQC GTS匹配的ACL后,预期报文全部被SMB2接收
+Result: failed
+[2026-05-20 23:04:01] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "RcvTrigRate:$rcvTrigRate"
+[2026-05-20 23:04:01] [GENERAL] [info] 测试调试信息：  RcvTrigRate:333
+[2026-05-20 23:04:01] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+rcvTrigRate: 333
+framerate2: 1000
+[2026-05-20 23:04:01] [Check] [info] Index: 1.13
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: skip
+[2026-05-20 23:04:07] [Device] [warning] DUT0 ( DUT1 ) : CCmwDevice::chkCmdReturn >>>:addACLBasicRule >> Command not accepted by device.
+[2026-05-20 23:04:07] [Step] [info] Index: 2
+Description: 2.2.1&2.2.2&2.2.3，策略GTS匹配ACLANYDSCP，发送报文长度为1518，流量速率小于大于cir测试
+    1、流量速率小于cir，全部接收
+    2、流量速率大于cir，限速正确
+[2026-05-20 23:04:12] [Check] [info] Index: 2.1
+Description: 下发策略GTS，匹配acl，SMB1发送大包流量速率小于cir，预期报文全部被SMB2接收
+Result: skip
+[2026-05-20 23:04:18] [Check] [info] Index: 2.2
+Description: 下发策略GTS，匹配any，SMB1发送大包流量速率小于cir，预期报文全部被SMB2接收
+Result: skip
+[2026-05-20 23:04:22] [Check] [info] Index: 2.3
+Description: 下发策略GTS，匹配dscp，SMB1发送大包流量速率小于cir，预期报文全部被SMB2接收
+Result: skip
+[2026-05-20 23:04:29] [Check] [info] Index: 2.4
+Description: 下发策略GTS，匹配dscp，SMB1发送大包流量速率大于cir，预期SMB2接收报文的速率为GTS的cir值速率
+Result: skip
+[2026-05-20 23:04:29] [Check] [info] Index: 2.5
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: skip
+[2026-05-20 23:04:34] [Check] [info] Index: 2.6
+Description: 下发策略GTS，匹配acl，SMB1发送大包流量速率大于cir，预期SMB2接收报文的速率为GTS的cir值速率
+Result: skip
+[2026-05-20 23:04:34] [Check] [info] Index: 2.7
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: skip
+[2026-05-20 23:04:39] [Check] [info] Index: 2.8
+Description: 下发策略GTS，匹配any，SMB1发送大包流量速率大于cir，预期SMB2接收报文的速率为GTS的cir值速率
+Result: skip
+[2026-05-20 23:04:39] [Check] [info] Index: 2.9
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: skip
+[2026-05-20 23:04:41] [Step] [info] Index: 3
+Description: 2.2.1&2.2.2&2.2.3，策略GTS匹配ACLANYDSCP，发送分片报文，流量速率小于大于cir测试
+    1、流量速率小于cir，全部接收
+    2、流量速率大于cir，限速正确
+[2026-05-20 23:04:43] [GENERAL] [info] 23:04:43 : WAIT等待 60s...
+[2026-05-20 23:04:44] [Check] [info] Index: 3.1
+Description: 下发策略GTS，匹配any，SMB1发送分片流量速率小于cir，预期报文全部被SMB2接收
+Result: skip
+[2026-05-20 23:04:49] [Check] [info] Index: 3.2
+Description: 下发策略GTS，匹配dscp，SMB1发送分片流量速率小于cir，预期报文全部被SMB2接收
+Result: skip
+[2026-05-20 23:04:54] [Check] [info] Index: 3.3
+Description: 下发策略GTS，匹配acl，SMB1发送分片流量速率小于cir，预期报文全部被SMB2接收
+Result: skip
+[2026-05-20 23:05:03] [Check] [info] Index: 3.4
+Description: 下发策略GTS，匹配acl，测试仪Port1发送分片报文，速率大于cir值时，Port2接收报文的速率为GTS的cir值速率
+Result: skip
+[2026-05-20 23:05:03] [Check] [info] Index: 3.5
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: skip
+[2026-05-20 23:05:08] [Check] [info] Index: 3.6
+Description: 下发策略GTS，匹配dscp，测试仪Port1发送分片报文，速率大于cir值时，Port2接收报文的速率为GTS的cir值速率
+Result: skip
+[2026-05-20 23:05:08] [Check] [info] Index: 3.7
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: skip
+[2026-05-20 23:05:12] [Check] [info] Index: 3.8
+Description: 下发策略GTS，匹配any，测试仪Port1发送分片报文，速率大于cir值时，Port2接收报文的速率为GTS的cir值速率
+Result: skip
+[2026-05-20 23:05:12] [Check] [info] Index: 3.9
+Description: 清空接口统计信息，查看接口MQC GTS相关状态显示信息
+Result: skip
+[2026-05-20 23:05:24] [GENERAL] [info] 逻辑设备 DUT0 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:05:24] [GENERAL] [info] 逻辑设备 DUT0 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:05:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:05:25] [GENERAL] [info] 逻辑设备 DUT0 kernel信息无变化，通过检查。
+[2026-05-20 23:05:25] [GENERAL] [info] 逻辑设备 DUT0 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:05:25] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:05:28] [TestCase] [info] Execute: <a href="QoS-GTS_20.1.13.4_clear_1_20260520230010.xml" target="_blank"> QoS-GTS_20.1.13.4_clear_1.tcl</a>
+Result: --
+[2026-05-20 23:05:28] [GENERAL] [info] 
+[2026-05-20 23:05:28] [TestCase] [info] CHECK项执行时间: 70.421s
+[2026-05-20 23:05:28] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:05:28] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-20 23:05:28] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:05:28] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:05:28] [Device] [info] 设备窗口日志:
+[2026-05-20 23:05:28] [Device] [info] DUT0: <a href="DUT1_231681_42041541_20260520230159.log" target="_blank">DUT1_231681_42041541_20260520230159</a><div>&nbsp;</div>
+[2026-05-20 23:05:28] [TestInstrument] [info] TestMaster: <a href="TestMaster_QoS-GTS_20.1.13.4_mqcGts_1_1_1_20260520230159.xml" target="_blank">TestMaster_QoS-GTS_20.1.13.4_mqcGts_1_1_1_20260520230159</a><div>&nbsp;</div>
+[2026-05-20 23:05:28] [GENERAL] [info] TestCase End

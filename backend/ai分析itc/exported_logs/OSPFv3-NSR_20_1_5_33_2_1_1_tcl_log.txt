@@ -1,0 +1,711 @@
+[2026-05-20 22:46:18] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:46:18] [TestCase] [info] Index: 20.1.5.33.2.1.1,20.1.5.33.2.1.2,20.1.5.33.2.1.3,20.1.5.33.2.1.4,20.1.5.33.2.2.1,20.1.5.33.2.2.2,20.1.5.33.2.2.3,20.1.5.33.2.3.1,20.1.5.33.2.4.1,20.1.5.33.2.4.2,20.1.5.33.2.5.1,20.1.5.33.2.5.2,20.1.5.33.2.6.1,20.1.5.33.2.6.2,20.1.5.33.2.6.3
+Title: OSPFv3-NSR
+Level: 3
+Weight: 5
+Module: OSPFv3-NSR
+Type: FUN
+Design: 本测试用例验证：
+2.1.1 OSPFv3接口信息的备份处理
+2.1.2 OSPFv3邻居信息的备份 
+2.1.3 对非自己产生的LSA的备份 
+2.1.4 对自己产生的LSA的备份
+2.2.1 备板上OSPFv3接口信息的恢复
+2.2.2 备板上OSPFv3邻居信息的恢复
+2.2.3 备板上对LSA的恢复
+2.3.1 备板上对VPN事件的恢复处理
+2.4.1 主备倒换期间OSPFv3拓扑发生变化，倒换后邻居可以重新恢复
+2.4.2 主备倒换期间其他协议路由拓扑发生变化，但是OSPFv3拓扑保持稳定
+2.5.1 多进程同时进行NSR的测试
+2.5.2 多进程同时进行NSR与GR的测试
+2.6.1 OSPFv3多实例进程对NSR特性的支持
+2.6.2 NSR对IPSec认证的支持
+2.6.3 对其他协议路由的引入
+Author: wangzhen 19929 2021-5-17
+Limitation: 适用于Comware设备
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/add53330/OSPFv3-NSR_20.1.5.33_1.topo/231681/30.1.5.33_OSPFv3-NSR/OSPFv3-NSR_20.1.5.33.2.1_1.tcl
+[2026-05-20 22:46:18] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 22:46:18] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 22:46:18] [GENERAL] [info] Cannot find diagnosis file for current module "OSPFv3-NSR",
+which is "/ospfv3-nsr.dwf"!
+[2026-05-20 22:46:18] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 22:46:18] [GENERAL] [info] 逻辑设备列表
+RTB RTC DUT RTA
+[2026-05-20 22:46:18] [GENERAL] [info] 逻辑设备类型列表
+RTB CmwV9Device RTC CmwV9Device DUT CmwV9Device RTA CmwV9Device
+[2026-05-20 22:46:18] [GENERAL] [info] 逻辑连接设备列表
+RTB RTC DUT RTA
+[2026-05-20 22:46:18] [GENERAL] [info] 逻辑连接设备接口列表
+RTB {PORT1 PORT2} RTC {PORT3 PORT1 PORT2} DUT {PORT3 PORT4 PORT1} RTA {PORT4 PORT1}
+[2026-05-20 22:46:18] [GENERAL] [info] 逻辑连接接口地址列表
+RTB {PORT1 {} PORT2 {}} RTC {PORT3 {} PORT1 {} PORT2 {}} DUT {PORT1 {} PORT3 {} PORT4 {}} RTA {PORT4 {} PORT1 {}}
+[2026-05-20 22:46:18] [GENERAL] [info] 逻辑连接列表
+4 {RTC PORT2 RTA PORT1} 0 {DUT PORT1 RTB PORT1} 1 {DUT PORT3 RTA PORT4} 2 {DUT PORT4 RTC PORT3} 3 {RTB PORT2 RTC PORT1}
+[2026-05-20 22:46:18] [GENERAL] [info] 逻辑连接名称列表
+0 {} 4 {} 1 {} 2 {} 3 {}
+[2026-05-20 22:46:18] [GENERAL] [info] 逻辑连接限制列表
+0 {} 4 {} 1 {} 2 {} 3 {}
+[2026-05-20 22:46:18] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 22:46:18] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 22:46:18] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 22:46:18] [GENERAL] [info] TestCase map limit IntfType: "{DUT PORT1 Ethernet(L3)} {DUT PORT3 Ethernet(L3)} {DUT PORT4 Ethernet(L3)} {RTA PORT1 Ethernet(L3)} {RTA PORT4 Ethernet(L3)} {RTB PORT1 Ethernet(L3)} {RTB PORT2 Ethernet(L3)} {RTC PORT1 Ethernet(L3)} {RTC PORT2 Ethernet(L3)} {RTC PORT3 Ethernet(L3)}"
+[2026-05-20 22:46:18] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 22:46:18] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 22:46:18] [GENERAL] [info] topo_find calling......
+[2026-05-20 22:46:18] [GENERAL] [info] topo_find called!
+[2026-05-20 22:46:18] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 22:46:21] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 22:46:21] [Topology] [info] Name: OSPFv3-NSR_20.1.5.33_1.topo
+Description: DUT CmwV9Device
+RTA CmwV9Device
+RTB CmwV9Device
+RTC CmwV9Device
+DUT PORT1, RTB PORT1
+DUT PORT3, RTA PORT4
+DUT PORT4, RTC PORT3
+RTB PORT2, RTC PORT1
+RTC PORT2, RTA PORT1
+Picture: ./topos/OSPFv3-NSR_20.1.5.33_1_20260520224618.png
+Map: RTB <===> RTB [10.144.42.189:20544]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+RTC <===> RTC [10.144.42.189:20528,10.144.42.189:20529]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT1 <----> GigabitEthernet2/0/2*
+DUT <===> DUT [10.144.42.189:20560,10.144.42.189:20561]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT4 <----> GigabitEthernet2/0/2*
+RTA <===> RTA [10.144.42.189:20576]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT4 <----> GigabitEthernet2/0/1*
+
+Alias: 
+[2026-05-20 22:46:21] [GENERAL] [info] Initializing device "DUT" ......
+[2026-05-20 22:46:25] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231681_42041603_2 成功！
+[2026-05-20 22:46:30] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231681_42041603 成功！
+[2026-05-20 22:46:31] [Device] [info] DUT ( DUT ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-20 22:46:31] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT" has configured as "212.43.153.192/16 3E48:19CD:462B:E347:34CA:4AD1:44B7:4AB/64"
+[2026-05-20 22:46:31] [GENERAL] [info] IP address of logic interface "PORT4" of device "DUT" has configured as "215.26.118.25/16 23C5:8ECD:F95B:15AC:823B:CE62:B29E:F8B1/64"
+[2026-05-20 22:46:31] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT" has configured as "222.209.85.2/16 3E85:BEF8:46BF:A6C9:9E90:DEEA:CF33:894F/64"
+[2026-05-20 22:46:54] [GENERAL] [info] Config IP address 212.43.153.192/16 on interface Vlan-Interface2004.
+[2026-05-20 22:46:54] [GENERAL] [info] Config IP address 3E48:19CD:462B:E347:34CA:4AD1:44B7:4AB/64 on interface Vlan-Interface2004.
+[2026-05-20 22:46:57] [GENERAL] [info] Config IP address 215.26.118.25/16 on interface Vlan-Interface2006.
+[2026-05-20 22:46:57] [GENERAL] [info] Config IP address 23C5:8ECD:F95B:15AC:823B:CE62:B29E:F8B1/64 on interface Vlan-Interface2006.
+[2026-05-20 22:47:00] [GENERAL] [info] Config IP address 222.209.85.2/16 on interface Vlan-Interface2002.
+[2026-05-20 22:47:00] [GENERAL] [info] Config IP address 3E85:BEF8:46BF:A6C9:9E90:DEEA:CF33:894F/64 on interface Vlan-Interface2002.
+[2026-05-20 22:47:08] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 22:47:10] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 22:47:11] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 22:47:11] [GENERAL] [info] Device "DUT" has been initialized!
+[2026-05-20 22:47:11] [GENERAL] [info] Initializing device "RTA" ......
+[2026-05-20 22:47:14] [Device] [info] RTA ( RTA ) : 登录设备 RTA_231681_42041603 成功！
+[2026-05-20 22:47:16] [Device] [info] RTA ( RTA ) : 完成设备 VtpTerminal_cVtpTerminal5 初始化！
+[2026-05-20 22:47:16] [GENERAL] [info] IP address of logic interface "PORT4" of device "RTA" has configured as "212.43.0.1/16 3E48:19CD:462B:E347::1/64"
+[2026-05-20 22:47:16] [GENERAL] [info] IP address of logic interface "PORT1" of device "RTA" has configured as "221.248.0.1/16 27BC:8197:F52A:BFD1::1/64"
+[2026-05-20 22:47:35] [GENERAL] [info] Config IP address 212.43.0.1/16 on interface Vlan-Interface2005.
+[2026-05-20 22:47:35] [GENERAL] [info] Config IP address 3E48:19CD:462B:E347::1/64 on interface Vlan-Interface2005.
+[2026-05-20 22:47:38] [GENERAL] [info] Config IP address 221.248.0.1/16 on interface Vlan-Interface2001.
+[2026-05-20 22:47:38] [GENERAL] [info] Config IP address 27BC:8197:F52A:BFD1::1/64 on interface Vlan-Interface2001.
+[2026-05-20 22:47:46] [GENERAL] [info] Device "RTA" has been initialized!
+[2026-05-20 22:47:46] [GENERAL] [info] Initializing device "RTB" ......
+[2026-05-20 22:47:49] [Device] [info] RTB ( RTB ) : 登录设备 RTB_231681_42041603 成功！
+[2026-05-20 22:47:51] [Device] [info] RTB ( RTB ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 22:47:51] [GENERAL] [info] IP address of logic interface "PORT1" of device "RTB" has configured as "222.209.0.1/16 3E85:BEF8:46BF:A6C9::1/64"
+[2026-05-20 22:47:51] [GENERAL] [info] IP address of logic interface "PORT2" of device "RTB" has configured as "193.30.145.181/16 3DFF:A4D0:8E29:1A0B:1D19:602C:5C37:89CC/64"
+[2026-05-20 22:48:09] [GENERAL] [info] Config IP address 222.209.0.1/16 on interface Vlan-Interface2003.
+[2026-05-20 22:48:10] [GENERAL] [info] Config IP address 3E85:BEF8:46BF:A6C9::1/64 on interface Vlan-Interface2003.
+[2026-05-20 22:48:12] [GENERAL] [info] Config IP address 193.30.145.181/16 on interface Vlan-Interface2008.
+[2026-05-20 22:48:13] [GENERAL] [info] Config IP address 3DFF:A4D0:8E29:1A0B:1D19:602C:5C37:89CC/64 on interface Vlan-Interface2008.
+[2026-05-20 22:48:20] [GENERAL] [info] Device "RTB" has been initialized!
+[2026-05-20 22:48:20] [GENERAL] [info] Initializing device "RTC" ......
+[2026-05-20 22:48:24] [Device] [info] RTC ( RTC ) : 登录设备 RTC_231681_42041603_2 成功！
+[2026-05-20 22:48:28] [Device] [info] RTC ( RTC ) : 登录设备 RTC_231681_42041603 成功！
+[2026-05-20 22:48:30] [Device] [info] RTC ( RTC ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 22:48:30] [GENERAL] [info] IP address of logic interface "PORT3" of device "RTC" has configured as "215.26.0.1/16 23C5:8ECD:F95B:15AC::1/64"
+[2026-05-20 22:48:30] [GENERAL] [info] IP address of logic interface "PORT1" of device "RTC" has configured as "193.30.0.1/16 3DFF:A4D0:8E29:1A0B::1/64"
+[2026-05-20 22:48:30] [GENERAL] [info] IP address of logic interface "PORT2" of device "RTC" has configured as "221.248.131.226/16 27BC:8197:F52A:BFD1:A08B:CB8C:FE08:70AB/64"
+[2026-05-20 22:48:55] [GENERAL] [info] Config IP address 215.26.0.1/16 on interface Vlan-Interface2007.
+[2026-05-20 22:48:56] [GENERAL] [info] Config IP address 23C5:8ECD:F95B:15AC::1/64 on interface Vlan-Interface2007.
+[2026-05-20 22:48:58] [GENERAL] [info] Config IP address 193.30.0.1/16 on interface Vlan-Interface2009.
+[2026-05-20 22:48:58] [GENERAL] [info] Config IP address 3DFF:A4D0:8E29:1A0B::1/64 on interface Vlan-Interface2009.
+[2026-05-20 22:49:01] [GENERAL] [info] Config IP address 221.248.131.226/16 on interface Vlan-Interface2000.
+[2026-05-20 22:49:01] [GENERAL] [info] Config IP address 27BC:8197:F52A:BFD1:A08B:CB8C:FE08:70AB/64 on interface Vlan-Interface2000.
+[2026-05-20 22:49:10] [Device] [warning] RTC ( RTC ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 22:49:13] [Device] [warning] RTC ( RTC ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 22:49:13] [Device] [warning] RTC ( RTC ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 22:49:14] [GENERAL] [info] Device "RTC" has been initialized!
+[2026-05-20 22:49:14] [Device] [info] 设备版本信息:
+[2026-05-20 22:49:14] [Device] [info] DUT: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTA: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTB: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTC: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 22:54:25] [Step] [info] Index: 1
+Description: 步骤1:OSPFv3邻居关系正常
+[2026-05-20 22:54:29] [GENERAL] [info] Custom check arguments #获取DUT与RTA主接口、子接口vlan 3001、vlan 3002邻居状态
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L0AreaID -inputIntf $intf(DUT,PORT3) -neighborID neigId1 -state state1
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId2 -areaID $OSPFv3L0AreaID -inputIntf $intf(DUT,PORT3).$vlanId2 -neighborID neigId2 -state state2
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L0AreaID -inputIntf $intf(DUT,PORT3).$vlanId3 -neighborID neigId3 -state state3
+				#获取DUT与RTB主接口邻居状态
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId  -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -neighborID neigId4 -state state4
+				#获取DUT与RTC主接口、子接口vlan 3000邻居状态
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L1AreaID -inputIntf $intf(DUT,PORT4) -neighborID neigId5 -state state5
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L1AreaID -inputIntf $intf(DUT,PORT4).$vlanId1 -neighborID neigId6 -state state6
+				#获取DUT与RTC vlink状态
+				DUT getOSPFv3VlinkInfo -procID $OSPFv3_ProcId -peerRouterID routerId -adjState state7
+				#获取RTA与RTC OSPFv3 邻居状态
+				RTA getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L1AreaID -inputIntf $intf(RTA,PORT1) -neighborID neigId8 -state state8				
+				if { [ string equal -nocase $neigId1 $RTA_RouterId ] && [ string equal -nocase $neigId1 $neigId2 ] &&  [ string equal -nocase $neigId1 $neigId3 ] && [ string equal -nocase $neigId4 $RTB_RouterId ] &&  [ string equal -nocase $neigId5 $RTC_RouterId ] && [ string equal -nocase $neigId6 $RTC_RouterId ] &&  [ string equal -nocase $routerId $RTC_RouterId ] && [ string equal -nocase $neigId8 $RTC_RouterId ] &&  [ string equal -nocase "Full" $state1 ] && [ string equal -nocase "Full" $state2 ] &&  [ string equal -nocase "Full" $state3 ] && [ string equal -nocase "Full" $state4 ] && [ string equal -nocase "Full" $state5 ] &&  [ string equal -nocase "Full" $state6 ] && [ string equal -nocase "Full" $state7 ] && [ string equal -nocase "Full" $state8 ] } {
+					set flag1 1
+				}
+                expr $flag1==1 passed!
+[2026-05-20 22:54:29] [Check] [info] Index: 1.1
+Description: DUT与RTA、RTB、RTC OSPFv3邻居关系Full，RTA与RTC OSPFv3邻居关系Full
+Result: passed
+[2026-05-20 22:54:30] [GENERAL] [info] Custom check arguments DUT getRipngNbrInfo -procID $Ripng_ProcId -intfName intfName
+				DUT getISISPeerInfo -procID $ISIS_ProcId -verboseF 1 -systemId systemId -state state9 -adjProtocol adj
+				DUT getBGPIPv6PeerBriefInfo -peerIP peer -state state10
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId3 -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -neighborID neigId11 -state state11				
+				if { [ string equal -nocase $intfName $intf(DUT,PORT1) ] && [ string equal -nocase $systemId $SysId2 ] &&  [ string equal -nocase "Up" $state9 ] && [ string equal -nocase "IPv6" $adj ] && [ string equal -nocase $peer $addr6(RTB,PORT1) ] &&  [ string equal -nocase "Established" $state10 ] && [ string equal -nocase $neigId11 $RTB_RouterId3 ] &&  [ string equal -nocase "Full" $state11 ] } {
+					set flag2 1
+				}
+                expr $flag2==1 failed!
+[2026-05-20 22:54:30] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:54:37] [GENERAL] [info] Custom check arguments DUT getRipngNbrInfo -procID $Ripng_ProcId -intfName intfName
+				DUT getISISPeerInfo -procID $ISIS_ProcId -verboseF 1 -systemId systemId -state state9 -adjProtocol adj
+				DUT getBGPIPv6PeerBriefInfo -peerIP peer -state state10
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId3 -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -neighborID neigId11 -state state11				
+				if { [ string equal -nocase $intfName $intf(DUT,PORT1) ] && [ string equal -nocase $systemId $SysId2 ] &&  [ string equal -nocase "Up" $state9 ] && [ string equal -nocase "IPv6" $adj ] && [ string equal -nocase $peer $addr6(RTB,PORT1) ] &&  [ string equal -nocase "Established" $state10 ] && [ string equal -nocase $neigId11 $RTB_RouterId3 ] &&  [ string equal -nocase "Full" $state11 ] } {
+					set flag2 1
+				}
+                expr $flag2==1 failed!
+[2026-05-20 22:54:37] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 22:54:43] [GENERAL] [info] Custom check arguments DUT getRipngNbrInfo -procID $Ripng_ProcId -intfName intfName
+				DUT getISISPeerInfo -procID $ISIS_ProcId -verboseF 1 -systemId systemId -state state9 -adjProtocol adj
+				DUT getBGPIPv6PeerBriefInfo -peerIP peer -state state10
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId3 -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -neighborID neigId11 -state state11				
+				if { [ string equal -nocase $intfName $intf(DUT,PORT1) ] && [ string equal -nocase $systemId $SysId2 ] &&  [ string equal -nocase "Up" $state9 ] && [ string equal -nocase "IPv6" $adj ] && [ string equal -nocase $peer $addr6(RTB,PORT1) ] &&  [ string equal -nocase "Established" $state10 ] && [ string equal -nocase $neigId11 $RTB_RouterId3 ] &&  [ string equal -nocase "Full" $state11 ] } {
+					set flag2 1
+				}
+                expr $flag2==1 failed!
+[2026-05-20 22:54:43] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 22:54:50] [GENERAL] [info] Custom check arguments DUT getRipngNbrInfo -procID $Ripng_ProcId -intfName intfName
+				DUT getISISPeerInfo -procID $ISIS_ProcId -verboseF 1 -systemId systemId -state state9 -adjProtocol adj
+				DUT getBGPIPv6PeerBriefInfo -peerIP peer -state state10
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId3 -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -neighborID neigId11 -state state11				
+				if { [ string equal -nocase $intfName $intf(DUT,PORT1) ] && [ string equal -nocase $systemId $SysId2 ] &&  [ string equal -nocase "Up" $state9 ] && [ string equal -nocase "IPv6" $adj ] && [ string equal -nocase $peer $addr6(RTB,PORT1) ] &&  [ string equal -nocase "Established" $state10 ] && [ string equal -nocase $neigId11 $RTB_RouterId3 ] &&  [ string equal -nocase "Full" $state11 ] } {
+					set flag2 1
+				}
+                expr $flag2==1 failed!
+[2026-05-20 22:54:50] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 22:54:56] [GENERAL] [info] Custom check arguments DUT getRipngNbrInfo -procID $Ripng_ProcId -intfName intfName
+				DUT getISISPeerInfo -procID $ISIS_ProcId -verboseF 1 -systemId systemId -state state9 -adjProtocol adj
+				DUT getBGPIPv6PeerBriefInfo -peerIP peer -state state10
+				DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId3 -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -neighborID neigId11 -state state11				
+				if { [ string equal -nocase $intfName $intf(DUT,PORT1) ] && [ string equal -nocase $systemId $SysId2 ] &&  [ string equal -nocase "Up" $state9 ] && [ string equal -nocase "IPv6" $adj ] && [ string equal -nocase $peer $addr6(RTB,PORT1) ] &&  [ string equal -nocase "Established" $state10 ] && [ string equal -nocase $neigId11 $RTB_RouterId3 ] &&  [ string equal -nocase "Full" $state11 ] } {
+					set flag2 1
+				}
+                expr $flag2==1 passed!
+[2026-05-20 22:54:56] [Check] [info] Index: 1.2
+Description: DUT与RTB Ripng邻居关系建立成功，ISISv6邻居关系Up，BGP邻居关系Established，OSPFv3邻居关系Full
+Result: passed
+[2026-05-20 22:55:00] [Step] [info] Index: 2
+Description: 步骤2:OSPFv3接口信息的备份、邻居信息的备份
+[2026-05-20 22:55:32] [GENERAL] [info] Custom check arguments DUT getOSPFv3IntfInfo -intf $intf(DUT,PORT1) -state state1
+					DUT getOSPFv3IntfInfo -intf $intf(DUT,PORT3) -state state2
+					DUT getOSPFv3IntfInfo -intf $intf(DUT,PORT3).$vlanId2 -state state3
+					DUT getOSPFv3IntfInfo -intf $intf(DUT,PORT3).$vlanId3 -state state4
+					DUT getOSPFv3IntfInfo -intf $intf(DUT,PORT4) -state state5
+					DUT getOSPFv3IntfInfo -intf $intf(DUT,PORT4).$vlanId1 -state state6
+					DUT getOSPFv3IntfInfo -intf loopback0 -state state7
+					DUT getProbeOSPFv3IntfInfo -procID $OSPFv3_ProcId -intf $intf(DUT,PORT1) -slot $StandbySlot -nsrState status11
+					DUT getProbeOSPFv3IntfInfo -procID $OSPFv3_ProcId3 -intf $intf(DUT,PORT1) -slot $StandbySlot -nsrState status12
+					DUT getProbeOSPFv3IntfInfo -procID $OSPFv3_ProcId -intf $intf(DUT,PORT3) -slot $StandbySlot -nsrState status2
+					DUT getProbeOSPFv3IntfInfo -procID $OSPFv3_ProcId2 -intf $intf(DUT,PORT3).$vlanId2 -slot $StandbySlot -nsrState status3
+					DUT getProbeOSPFv3IntfInfo -procID $OSPFv3_ProcId -intf $intf(DUT,PORT3).$vlanId3 -slot $StandbySlot -nsrState status4
+					DUT getProbeOSPFv3IntfInfo -procID $OSPFv3_ProcId -intf $intf(DUT,PORT4) -slot $StandbySlot -nsrState status5
+					DUT getProbeOSPFv3IntfInfo -procID $OSPFv3_ProcId -intf $intf(DUT,PORT4).$vlanId1 -slot $StandbySlot -nsrState status6
+					DUT getProbeOSPFv3IntfInfo -procID $OSPFv3_ProcId -intf loopback0 -slot $StandbySlot -nsrState status7		
+					expr [ string equal -nocase $state1 "P-2-P DR" ] && [ string equal -nocase $state1 "$status11 $status12" ] && [ string equal -nocase "DR" $state2 ] &&  [ string equal -nocase $state2 $status2 ] && [ string equal -nocase "DROther" $state3 ] && [ string equal -nocase $state3 $status3 ] &&  [ string equal -nocase "BDR" $state4 ] && [ string equal -nocase $state4 $status4 ] && [ string equal -nocase "P-2-P" $state5 ] &&  [ string equal -nocase $state5 $status5 ] && [ string equal -nocase "DR" $state6 ] && [ string equal -nocase $state6 $status6 ] &&  [ string equal -nocase "Loopback" $state7 ] && [ string equal -nocase $state7 $status7 ] passed!
+[2026-05-20 22:55:32] [Check] [info] Index: 2.1
+Description: 当接口处于DR、BDR、DROther状态时或接口的网络类型为P2P、P2MP、NBMA或回环接口时，备进程上的接口状态与主进程的接口状态信息一致
+Result: passed
+[2026-05-20 22:55:40] [GENERAL] [info] Custom check arguments #DUT与RTA直连接口去使能ospfv3，再重新使能ospfv3 10 
+					DUT removeIntfOSPFv3 -procID $OSPFv3_ProcId -intf $intf(DUT,PORT3) -area $OSPFv3L0AreaID
+					DUT setIntfOSPFv3 -procID $OSPFv3_ProcId -intf $intf(DUT,PORT3) -area $OSPFv3L0AreaID
+					#获取接口信息和备板接口信息
+					DUT getProbeOSPFv3IntfInfo -procID $OSPFv3_ProcId -intf $intf(DUT,PORT3) -slot $StandbySlot -nsrState status1
+					DUT getOSPFv3IntfInfo -intf $intf(DUT,PORT3) -state state1
+					#DUT与RTC直连接口去使能ospfv3，再重新使能ospfv3 10 
+					DUT removeIntfOSPFv3 -procID $OSPFv3_ProcId -intf $intf(DUT,PORT4) -area $OSPFv3L1AreaID
+					DUT setIntfOSPFv3 -procID $OSPFv3_ProcId -intf $intf(DUT,PORT4) -area $OSPFv3L1AreaID
+					#获取接口信息和备板接口信息
+					DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L1AreaID -inputIntf $intf(DUT,PORT4) -state state2
+					DUT getProbeOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L1AreaID -inputIntf $intf(DUT,PORT4) -slot $StandbySlot -state state3
+					#由于存在时间上的误差，当处于wating状态时 和  处于已经建立会话时 两种情况
+					if {[ string equal -nocase "Waiting" $state1 ] } {
+					expr [ string equal -nocase "Waiting" $state1 ] && [ string equal -nocase "Down" $status1 ] &&  [ string equal -nocase "Down" $state2 ] && [ string equal -nocase "Down" $state3 ]} else {
+						
+						expr [ string equal -nocase "BDR" $state1 ] && [ string equal -nocase "BDR" $status1 ] &&  [ string equal -nocase "Full" $state2 ] && [ string equal -nocase "Full" $state3 ]
+						} passed!
+[2026-05-20 22:55:40] [Check] [info] Index: 2.2
+Description: 当接口处于waiting状态时，备进程上的接口状态信息为DOWN状态;当邻居状态为DOWN的邻居状态时可以在备进程上查看到上述的邻居状态
+Result: passed
+[2026-05-20 22:55:48] [GENERAL] [info] Custom check arguments DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -state state1
+					DUT getProbeOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -slot $StandbySlot -state state2
+					DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L0AreaID -inputIntf $intf(DUT,PORT3) -state state3
+					DUT getProbeOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L0AreaID -inputIntf $intf(DUT,PORT3) -slot $StandbySlot -state state4
+					DUT getOSPFv3VlinkInfo -procID $OSPFv3_ProcId -peerRouterID routerId -adjState state5
+					DUT getProbeOSPFv3VlinkInfo -procID $OSPFv3_ProcId -slot $StandbySlot -peerRouterID routerId2 -adjState state6		
+					expr [ string equal -nocase "2-Way" $state1 ] && [ string equal -nocase $state1 $state2 ] &&  [ string equal -nocase "Full" $state3 ] && [ string equal -nocase $state3 $state4 ] &&  [ string equal -nocase $RTC_RouterId $routerId ] && [ string equal -nocase $routerId2 $routerId ] &&  [ string equal -nocase "Full" $state5 ] && [ string equal -nocase $state3 $state6 ] failed!
+[2026-05-20 22:55:48] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-20 22:55:55] [GENERAL] [info] Custom check arguments DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -state state1
+					DUT getProbeOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -slot $StandbySlot -state state2
+					DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L0AreaID -inputIntf $intf(DUT,PORT3) -state state3
+					DUT getProbeOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L0AreaID -inputIntf $intf(DUT,PORT3) -slot $StandbySlot -state state4
+					DUT getOSPFv3VlinkInfo -procID $OSPFv3_ProcId -peerRouterID routerId -adjState state5
+					DUT getProbeOSPFv3VlinkInfo -procID $OSPFv3_ProcId -slot $StandbySlot -peerRouterID routerId2 -adjState state6		
+					expr [ string equal -nocase "2-Way" $state1 ] && [ string equal -nocase $state1 $state2 ] &&  [ string equal -nocase "Full" $state3 ] && [ string equal -nocase $state3 $state4 ] &&  [ string equal -nocase $RTC_RouterId $routerId ] && [ string equal -nocase $routerId2 $routerId ] &&  [ string equal -nocase "Full" $state5 ] && [ string equal -nocase $state3 $state6 ] failed!
+[2026-05-20 22:55:55] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-20 22:56:01] [GENERAL] [info] Custom check arguments DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -state state1
+					DUT getProbeOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L2AreaID -inputIntf $intf(DUT,PORT1) -slot $StandbySlot -state state2
+					DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L0AreaID -inputIntf $intf(DUT,PORT3) -state state3
+					DUT getProbeOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L0AreaID -inputIntf $intf(DUT,PORT3) -slot $StandbySlot -state state4
+					DUT getOSPFv3VlinkInfo -procID $OSPFv3_ProcId -peerRouterID routerId -adjState state5
+					DUT getProbeOSPFv3VlinkInfo -procID $OSPFv3_ProcId -slot $StandbySlot -peerRouterID routerId2 -adjState state6		
+					expr [ string equal -nocase "2-Way" $state1 ] && [ string equal -nocase $state1 $state2 ] &&  [ string equal -nocase "Full" $state3 ] && [ string equal -nocase $state3 $state4 ] &&  [ string equal -nocase $RTC_RouterId $routerId ] && [ string equal -nocase $routerId2 $routerId ] &&  [ string equal -nocase "Full" $state5 ] && [ string equal -nocase $state3 $state6 ] passed!
+[2026-05-20 22:56:01] [Check] [info] Index: 2.3
+Description: 当邻居状态为2-Way、FULL、init的邻居状态时可以在备进程上查看到上述的邻居状态;备进程上的vlink邻居信息与主进程保持一致
+Result: passed
+[2026-05-20 22:56:05] [Step] [info] Index: 3
+Description: 步骤3:OSPFv3 非自己产生的的LSA备份
+[2026-05-20 22:56:10] [GENERAL] [info] Custom check arguments DUT getOSPFv3RouterLSA -procID $OSPFv3_ProcId -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -LSID RTA1LSID -options RTA1options -linkType RTA1linkType -linkMetric RTA1linkMetric -intfID RTA1intfID -neiIntfID RTA1neiIntfID -neiRouterID RTA1neiRouterID -flags RTA1flags
+					DUT getProbeOSPFv3RouterLSAInfo -procID $OSPFv3_ProcId -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -slot $StandbySlot -LSID NSRLSID -options NSRoptions -linkType NSRlinkType -linkMetric NSRlinkMetric -intfID NSRintfID -neiIntfID NSRneiIntfID -neiRouterID NSRneiRouterID -flags NSRflags
+					if { [ string equal -nocase $RTA1LSID $NSRLSID ] && [ string equal -nocase $RTA1options $NSRoptions ] && [ string equal -nocase $RTA1linkType $NSRlinkType] &&  [ string equal -nocase $RTA1linkMetric $NSRlinkMetric ] && [ string equal -nocase $RTA1intfID $NSRintfID ] &&  [ string equal -nocase $RTA1neiIntfID  $NSRneiIntfID ] && [ string equal -nocase $RTA1flags $NSRflags ] } {
+						return 1
+					} passed!
+[2026-05-20 22:56:10] [Check] [info] Index: 3.1
+Description: RTA产生的1类LSA的备份
+Result: passed
+[2026-05-20 22:56:13] [GENERAL] [info] Custom check arguments DUT getOSPFv3RouterLSA -procID $OSPFv3_ProcId2 -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -LSID LSID -options options -linkType linkType -linkMetric linkMetric -intfID intfID -neiIntfID neiIntfID -neiRouterID neiRouterID -flags flags
+					DUT getProbeOSPFv3RouterLSAInfo -procID  $OSPFv3_ProcId2 -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -slot $StandbySlot -LSID NSRLSID -options NSRoptions -linkType NSRlinkType -linkMetric NSRlinkMetric -intfID NSRintfID -neiIntfID NSRneiIntfID -neiRouterID NSRneiRouterID -flags NSRflags
+					if { [ string equal -nocase $LSID $NSRLSID ] && [ string equal -nocase $options $NSRoptions ] &&  [ string equal -nocase $linkType $NSRlinkType ] && [ string equal -nocase $linkMetric $NSRlinkMetric ] &&  [ string equal -nocase $intfID $NSRintfID ] && [ string equal -nocase $neiIntfID $NSRneiIntfID ] &&  [ string equal -nocase $neiRouterID $NSRneiRouterID ] && [ string equal -nocase $flags $NSRflags ] } {					
+						return 1
+					} passed!
+[2026-05-20 22:56:13] [Check] [info] Index: 3.2
+Description: 查看ospfv3 进程20 LSDB中存在RTA产生的1类LSA的备份
+Result: passed
+[2026-05-20 22:56:15] [GENERAL] [info] Custom check arguments DUT getOSPFv3NetworkLSA -procID $OSPFv3_ProcId -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -options RTA2options -LSID RTA2LSID -attachedRouter RTA2attachedRouter
+					DUT getProbeOSPFv3NetworkLSAInfo -procID $OSPFv3_ProcId -originerID $RTA_RouterId  -areaID $OSPFv3L0AreaID -slot $StandbySlot -options NSRoptions -LSID NSRLSID -attachedRouter NSRattachedRouter
+					if { [ string equal -nocase $RTA2LSID $NSRLSID ] && [ string equal -nocase $RTA2options $NSRoptions ] &&  [ string equal -nocase $RTA2attachedRouter $NSRattachedRouter ] } {						
+						return 1
+					} passed!
+[2026-05-20 22:56:15] [Check] [info] Index: 3.3
+Description: RTA产生的2类LSA的备份
+Result: passed
+[2026-05-20 22:56:18] [GENERAL] [info] Custom check arguments DUT getOSPFv3NetworkLSA -procID $OSPFv3_ProcId2 -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -options options -LSID LSID -attachedRouter attachedRouter
+					DUT getProbeOSPFv3NetworkLSAInfo -procID $OSPFv3_ProcId2 -originerID $RTA_RouterId  -areaID $OSPFv3L0AreaID -slot $StandbySlot -options NSRoptions -LSID NSRLSID -attachedRouter NSRattachedRouter
+					if { [ string equal -nocase $LSID $NSRLSID ] && [ string equal -nocase $options $NSRoptions ] &&  [ string equal -nocase $RTA2attachedRouter $NSRattachedRouter ] } {						
+						return 1
+					} passed!
+[2026-05-20 22:56:18] [Check] [info] Index: 3.4
+Description: DUT上OSPFv3 进程20查看RTA产生的2类LSA的备份
+Result: passed
+[2026-05-20 22:56:53] [GENERAL] [info] Custom check arguments DUT getOSPFv3InterPrefixLSA -procID $OSPFv3_ProcId -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -prefix RTA3prefix -prefixMetric RTA3prefixMetric
+					DUT getProbeOSPFv3InterPrefixLSAInfo -procID $OSPFv3_ProcId -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -slot $StandbySlot -prefix NSRprefix  -prefixMetric NSRprefixMetric
+					if { [ string equal -nocase $RTA3prefix $NSRprefix ] && [ string equal -nocase $RTA3prefixMetric $NSRprefixMetric ] } {					
+						return 1
+					} passed!
+[2026-05-20 22:56:53] [Check] [info] Index: 3.5
+Description: RTA产生的3类LSA的备份
+Result: passed
+[2026-05-20 22:56:56] [GENERAL] [info] Custom check arguments DUT getOSPFv3InterPrefixLSA -procID $OSPFv3_ProcId2 -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -prefix prefix -prefixMetric prefixMetric
+					DUT getProbeOSPFv3InterPrefixLSAInfo -procID $OSPFv3_ProcId2 -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -slot $StandbySlot -prefix NSRprefix  -prefixMetric NSRprefixMetric
+					if { [ string equal -nocase $prefix $NSRprefix ] && [ string equal -nocase $prefixMetric $NSRprefixMetric ] } {					
+						return 1
+					} passed!
+[2026-05-20 22:56:56] [Check] [info] Index: 3.6
+Description: DUT上OSPFv3 进程20 查看RTA产生的3类LSA的备份
+Result: passed
+[2026-05-20 22:56:59] [GENERAL] [info] Custom check arguments DUT getOSPFv3InterRouterLSA -procID $OSPFv3_ProcId -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID -LSID RTA4LSID -options RTA4options -prefixMetric RTA4prefixMetric -destRouterID RTA4destRouterID
+					DUT getProbeOSPFv3InterRouterLSAInfo -procID $OSPFv3_ProcId -originerID $RTA_RouterId -areaID $OSPFv3L0AreaID  -slot $StandbySlot -LSID NSRLSID -options NSRoptions -prefixMetric NSRprefixMetric -destRouterID NSRdestRouterID
+					if { [ string equal -nocase $RTA4LSID $NSRLSID ] && [ string equal -nocase $RTA4options $NSRoptions ] &&  [ string equal -nocase $RTA4prefixMetric $NSRprefixMetric ] && [ string equal -nocase $RTA4destRouterID $NSRdestRouterID ] } {						
+						return 1
+					} passed!
+[2026-05-20 22:56:59] [Check] [info] Index: 3.7
+Description: RTA产生的4类LSA的备份
+Result: passed
+[2026-05-20 22:57:02] [GENERAL] [info] Custom check arguments DUT getOSPFv3LinkLSA -procID $OSPFv3_ProcId -originerID $RTA_RouterId -intf $intf(DUT,PORT3) -options RTA8options -priority RTA8priority -linkLocalAddr RTA8linkLocalAddr -prefixNum RTA8prefixNum -prefix RTA8prefix -prefixOption RTA8prefixOption -LSID RTA8LSID
+					DUT getProbeOSPFv3LinkLSAInfo -procID $OSPFv3_ProcId -originerID $RTA_RouterId -intf $intf(DUT,PORT3) -slot $StandbySlot -options NSRoptions -priority NSRpriority -linkLocalAddr NSRlinkLocalAddr -prefixNum NSRprefixNum -prefix NSRprefix -prefixOption NSRprefixOption -LSID NSRLSID
+					if { [ string equal -nocase $RTA8LSID $NSRLSID ] && [ string equal -nocase $RTA8options $NSRoptions ] &&  [ string equal -nocase $RTA8priority $NSRpriority ] && [ string equal -nocase $RTA8linkLocalAddr $NSRlinkLocalAddr ] &&  [ string equal -nocase $RTA8prefixNum $NSRprefixNum ] && [ string equal -nocase $RTA8prefix  $NSRprefix ] &&  [ string equal -nocase $RTA8prefixOption $NSRprefixOption ] } {						
+						return 1
+					}
+					return 0 passed!
+[2026-05-20 22:57:02] [Check] [info] Index: 3.8
+Description: RTA产生的8类LSA的备份
+Result: passed
+[2026-05-20 22:57:04] [GENERAL] [info] Custom check arguments DUT getOSPFv3ExternalLSA -procID $OSPFv3_ProcId -originerID $RTA_RouterId -prefixMetric RTC5prefixMetric -prefix RTC5prefix
+					DUT getProbeOSPFv3ExternalLSAInfo -procID $OSPFv3_ProcId -originerID $RTA_RouterId -slot $StandbySlot -prefixMetric NSRprefixMetric -prefix NSRprefix
+					if { [ string equal -nocase $RTC5prefixMetric $NSRprefixMetric ] && [ string equal -nocase $RTC5prefix $NSRprefix ]  } {					
+						return 1
+					} passed!
+[2026-05-20 22:57:04] [Check] [info] Index: 3.9
+Description: RTC产生的5类LSA的备份
+Result: passed
+[2026-05-20 22:57:06] [GENERAL] [info] Custom check arguments DUT getOSPFv3RouterLSA -procID $OSPFv3_ProcId -originerID $RTB_RouterId -areaID $OSPFv3L2AreaID -LSID RTB1LSID -options RTB1options -linkType RTB1linkType -linkMetric RTB1linkMetric -intfID RTB1intfID -neiIntfID RTB1neiIntfID -neiRouterID RTB1neiRouterID -flags RTB1flags
+					DUT getProbeOSPFv3RouterLSAInfo -procID  $OSPFv3_ProcId -originerID $RTB_RouterId -areaID $OSPFv3L2AreaID -slot $StandbySlot -LSID NSRLSID -options NSRoptions -linkType NSRlinkType -linkMetric NSRlinkMetric -intfID NSRintfID -neiIntfID NSRneiIntfID -neiRouterID NSRneiRouterID -flags NSRflags
+					if { [ string equal -nocase $RTB1LSID $NSRLSID ] && [ string equal -nocase $RTB1options $NSRoptions ] &&  [ string equal -nocase $RTB1linkType $NSRlinkType ] && [ string equal -nocase $RTB1linkMetric $NSRlinkMetric ] &&  [ string equal -nocase $RTB1intfID $NSRintfID ] && [ string equal -nocase $RTB1neiIntfID $NSRneiIntfID ] &&  [ string equal -nocase $RTB1flags $NSRflags ] } {					
+						return 1
+					}
+					return 0 passed!
+[2026-05-20 22:57:06] [Check] [info] Index: 3.10
+Description: RTB产生的1类LSA的备份
+Result: passed
+[2026-05-20 22:57:09] [GENERAL] [info] Custom check arguments DUT getOSPFv3NssaLSA -procID $OSPFv3_ProcId -originerID $RTB_RouterId -LSID RTB7LSID -metricType RTB7metricType -prefixMetric RTB7prefixMetric -prefix RTB7prefix -prefixOption RTB7prefixOption -forwardingAddress RTB7forwardingAddress
+					DUT getProbeOSPFv3NssaLSAInfo -procID $OSPFv3_ProcId -originerID $RTB_RouterId -slot $StandbySlot -LSID NSRLSID -metricType NSRmetricType -prefixMetric NSRprefixMetric -prefix NSRprefix -prefixOption NSRprefixOption -forwardingAddress NSRforwardingAddress
+					if { [ string equal -nocase $RTB7LSID $NSRLSID ] && [ string equal -nocase $RTB7metricType $NSRmetricType ] &&  [ string equal -nocase $RTB7prefixMetric $NSRprefixMetric ] && [ string equal -nocase $RTB7prefix $NSRprefix ] &&  [ string equal -nocase $RTB7prefixOption $NSRprefixOption ] && [ string equal -nocase $RTB7forwardingAddress $NSRforwardingAddress ] } {					
+						return 1
+					} passed!
+[2026-05-20 22:57:09] [Check] [info] Index: 3.11
+Description: RTB产生的7类LSA的备份
+Result: passed
+[2026-05-20 22:57:11] [GENERAL] [info] Custom check arguments DUT getOSPFv3LinkLSA -procID $OSPFv3_ProcId -originerID $RTB_RouterId -intf $intf(DUT,PORT3) -options RTB8options -priority RTB8priority -linkLocalAddr RTB8linkLocalAddr -prefixNum RTB8prefixNum -prefix RTB8prefix -prefixOption RTB8prefixOption -LSID RTB8LSID
+					DUT getProbeOSPFv3LinkLSAInfo -procID $OSPFv3_ProcId -originerID $RTB_RouterId -intf $intf(DUT,PORT3) -slot $StandbySlot -options NSRoptions -priority NSRpriority -linkLocalAddr NSRlinkLocalAddr -prefixNum NSRprefixNum -prefix NSRprefix -prefixOption NSRprefixOption -LSID NSRLSID
+					if { [ string equal -nocase $RTB8LSID $NSRLSID ] && [ string equal -nocase $RTB8options $NSRoptions ] &&  [ string equal -nocase $RTB8priority $NSRpriority ] && [ string equal -nocase $RTB8linkLocalAddr $NSRlinkLocalAddr ] &&  [ string equal -nocase $RTB8prefixNum $NSRprefixNum ] && [ string equal -nocase $RTB8prefix $NSRprefix ] &&  [ string equal -nocase $RTB8prefixOption $NSRprefixOption ] } {						
+						return 1
+					} passed!
+[2026-05-20 22:57:11] [Check] [info] Index: 3.12
+Description: RTB产生的8类LSA的备份
+Result: passed
+[2026-05-20 22:57:13] [GENERAL] [info] Custom check arguments DUT getOSPFv3IntraPrefixLSA -procID $OSPFv3_ProcId -originerID $RTB_RouterId -areaID $OSPFv3L2AreaID -LSID RTB9LSID -prefix RTB9prefix -prefixOption RTB9prefixOption -prefixMetric RTB9prefixMetric -refLSType RTB9refLSType -refLSID RTB9refLSID -refOriginRtId RTB9refOriginRtId -prefixNum RTB9prefixNum
+					DUT getProbeOSPFv3IntraPrefixLSAInfo -procID $OSPFv3_ProcId -originerID $RTB_RouterId -areaID $OSPFv3L2AreaID -slot $StandbySlot -LSID NSRLSID -prefix NSRprefix -prefixOption NSRprefixOption -prefixMetric NSRprefixMetric -refLSType NSRrefLSType -refLSID NSRrefLSID -refOriginRtId NSRrefOriginRtId -prefixNum NSRprefixNum
+					if {[ string equal -nocase $RTB9LSID $NSRLSID ] && [ string equal -nocase $RTB9prefix $NSRprefix ] &&  [ string equal -nocase $RTB9prefixOption $NSRprefixOption ] && [ string equal -nocase $RTB9prefixMetric $NSRprefixMetric ] &&  [ string equal -nocase $RTB9refLSType $NSRrefLSType ] && [ string equal -nocase $RTB9refLSID $NSRrefLSID ] &&  [ string equal -nocase $RTB9refOriginRtId $NSRrefOriginRtId ] && [ string equal -nocase $RTB9prefixNum $NSRprefixNum ] } {						
+						return 1
+					} passed!
+[2026-05-20 22:57:13] [Check] [info] Index: 3.13
+Description: RTB产生的9类LSA的备份
+Result: passed
+[2026-05-20 22:57:15] [GENERAL] [info] Custom check arguments DUT getOSPFv3ExternalLSA -procID $OSPFv3_ProcId2 -originerID $RTC_RouterId -prefixMetric RTC5prefixMetric2 -prefix RTC5prefix2
+					DUT getProbeOSPFv3ExternalLSAInfo -procID $OSPFv3_ProcId2 -originerID $RTC_RouterId -slot $StandbySlot -prefixMetric NSRprefixMetric -prefix NSRprefix
+					if { [ string equal -nocase $RTC5prefixMetric2 $NSRprefixMetric ] && [ string equal -nocase $RTC5prefix2 $NSRprefix ]  } {						
+						return 1
+					} passed!
+[2026-05-20 22:57:15] [Check] [info] Index: 3.14
+Description: RTC产生的5类LSA
+Result: passed
+[2026-05-20 22:57:15] [Step] [info] Index: 4
+Description: 步骤4:对自己产生的LSA的备份
+[2026-05-20 22:57:20] [GENERAL] [info] Custom check arguments DUT getOSPFv3RouterLSA -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -areaID $OSPFv3L0AreaID -LSID DUT1LSID -options DUT1options -linkType DUT1linkType -linkMetric DUT1linkMetric -intfID DUT1intfID -neiIntfID DUT1neiIntfID -neiRouterID DUT1neiRouterID -flags DUT1flags
+					DUT getProbeOSPFv3RouterLSAInfo -procID  $OSPFv3_ProcId -originerID $DUT_RouterId1 -areaID $OSPFv3L0AreaID -slot $StandbySlot -LSID NSRLSID -options NSRoptions -linkType NSRlinkType -linkMetric NSRlinkMetric -intfID NSRintfID -neiIntfID NSRneiIntfID -neiRouterID NSRneiRouterID -flags NSRflags
+					if { [ string equal -nocase $DUT1LSID $NSRLSID ] && [ string equal -nocase $DUT1options $NSRoptions ] &&  [ string equal -nocase $DUT1linkType $NSRlinkType ] && [ string equal -nocase $DUT1linkMetric $NSRlinkMetric ] &&  [ string equal -nocase $DUT1intfID $NSRintfID ] && [ string equal -nocase $DUT1neiIntfID  $NSRneiIntfID ] &&  [ string equal -nocase $DUT1flags $NSRflags ] } {					
+						return 1
+					} passed!
+[2026-05-20 22:57:20] [Check] [info] Index: 4.1
+Description: DUT产生的1类LSA的备份
+Result: passed
+[2026-05-20 22:57:22] [GENERAL] [info] Custom check arguments DUT getOSPFv3NetworkLSA -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -areaID $OSPFv3L0AreaID -options DUT2options -LSID DUT2LSID -attachedRouter DUT2attachedRouter
+					DUT getProbeOSPFv3NetworkLSAInfo -procID $OSPFv3_ProcId -originerID $DUT_RouterId1  -areaID $OSPFv3L0AreaID -slot $StandbySlot -options NSRoptions -LSID NSRLSID -attachedRouter NSRattachedRouter
+					if { [ string equal -nocase $DUT2LSID $NSRLSID] && [ string equal -nocase $DUT2options $NSRoptions] &&  [ string equal -nocase $DUT2attachedRouter $NSRattachedRouter] } {					
+						return 1
+					} passed!
+[2026-05-20 22:57:22] [Check] [info] Index: 4.2
+Description: DUT产生的2类LSA的备份
+Result: passed
+[2026-05-20 22:57:30] [GENERAL] [info] Custom check arguments DUT getOSPFv3InterPrefixLSA -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -areaID $OSPFv3L0AreaID -prefix DUT3prefix  -prefixMetric DUT3prefixMetric
+					DUT getProbeOSPFv3InterPrefixLSAInfo -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -areaID $OSPFv3L0AreaID -slot $StandbySlot -prefix NSRprefix  -prefixMetric NSRprefixMetric
+					if {[ string equal -nocase $DUT3prefix $NSRprefix ] && [ string equal -nocase $DUT3prefixMetric $NSRprefixMetric ] } {						
+						return 1
+					} passed!
+[2026-05-20 22:57:30] [Check] [info] Index: 4.3
+Description: DUT产生的3类LSA的备份
+Result: passed
+[2026-05-20 22:58:04] [GENERAL] [info] Custom check arguments DUT getOSPFv3ExternalLSA -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -prefixMetric DUT5prefixMetric -prefix DUT5prefix
+					DUT getProbeOSPFv3ExternalLSAInfo -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -slot $StandbySlot -prefixMetric NSRprefixMetric -prefix NSRprefix
+					if { [ string equal -nocase $DUT5prefixMetric $NSRprefixMetric ] && [ string equal -nocase $DUT5prefix $NSRprefix ]  } {				
+						return 1
+					} passed!
+[2026-05-20 22:58:04] [Check] [info] Index: 4.4
+Description: DUT产生的5类LSA的备份
+Result: passed
+[2026-05-20 22:58:07] [GENERAL] [info] Custom check arguments DUT getOSPFv3NssaLSA -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -LSID DUT7LSID -metricType DUT7metricType -prefixMetric DUT7prefixMetric -prefix DUT7prefix -prefixOption DUT7prefixOption -forwardingAddress DUT7forwardingAddress
+					DUT getProbeOSPFv3NssaLSAInfo -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -slot $StandbySlot -LSID NSRLSID -metricType NSRmetricType -prefixMetric NSRprefixMetric -prefix NSRprefix -prefixOption NSRprefixOption -forwardingAddress NSRforwardingAddress
+					if { [ string equal -nocase $DUT7LSID $NSRLSID ] && [ string equal -nocase $DUT7metricType $NSRmetricType ] &&  [ string equal -nocase $DUT7prefixMetric $NSRprefixMetric ] && [ string equal -nocase $DUT7prefix $NSRprefix ] &&  [ string equal -nocase $DUT7prefixOption $NSRprefixOption ] && [ string equal -nocase $DUT7forwardingAddress $NSRforwardingAddress ] } {					
+						return 1
+					} passed!
+[2026-05-20 22:58:07] [Check] [info] Index: 4.5
+Description: DUT产生的7类LSA的备份
+Result: passed
+[2026-05-20 22:58:11] [GENERAL] [info] Custom check arguments DUT getOSPFv3LinkLSA -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -intf $intf(DUT,PORT3) -options DUT8options -priority DUT8priority -linkLocalAddr DUT8linkLocalAddr -prefixNum DUT8prefixNum -prefix DUT8prefix -prefixOption DUT8prefixOption -LSID DUT8LSID
+					DUT getProbeOSPFv3LinkLSAInfo -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -intf $intf(DUT,PORT3) -slot $StandbySlot -options NSRoptions -priority NSRpriority -linkLocalAddr NSRlinkLocalAddr -prefixNum NSRprefixNum -prefix NSRprefix -prefixOption NSRprefixOption -LSID NSRLSID
+					if { [ string equal -nocase $DUT8LSID $NSRLSID ] && [ string equal -nocase $DUT8options $NSRoptions ] &&  [ string equal -nocase $DUT8priority $NSRpriority ] && [ string equal -nocase $DUT8linkLocalAddr $NSRlinkLocalAddr ] &&  [ string equal -nocase $DUT8prefixNum $NSRprefixNum ] && [ string equal -nocase $DUT8prefix $NSRprefix ] &&  [ string equal -nocase $DUT8prefixOption $NSRprefixOption ] } {					
+						return 1
+					} passed!
+[2026-05-20 22:58:11] [Check] [info] Index: 4.6
+Description: DUT产生的8类LSA的备份
+Result: passed
+[2026-05-20 22:58:15] [GENERAL] [info] Custom check arguments DUT getOSPFv3IntraPrefixLSA -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -areaID $OSPFv3L1AreaID -LSID DUT9LSID -prefix DUT9prefix -prefixOption DUT9prefixOption -prefixMetric DUT9prefixMetric -refLSType DUT9refLSType -refLSID DUT9refLSID -refOriginRtId DUT9refOriginRtId -prefixNum DUT9prefixNum
+					DUT getProbeOSPFv3IntraPrefixLSAInfo -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -areaID $OSPFv3L1AreaID -slot $StandbySlot -LSID NSRLSID -prefix NSRprefix -prefixOption NSRprefixOption -prefixMetric NSRprefixMetric -refLSType NSRrefLSType -refLSID NSRrefLSID -refOriginRtId NSRrefOriginRtId -prefixNum NSRprefixNum
+					if {[ string equal -nocase $DUT9LSID $NSRLSID ] && [ string equal -nocase $DUT9prefix $NSRprefix ] &&  [ string equal -nocase $DUT9prefixOption $NSRprefixOption ] && [ string equal -nocase $DUT9prefixMetric  $NSRprefixMetric ] &&  [ string equal -nocase $DUT9refLSType $NSRrefLSType ] && [ string equal -nocase $DUT9refLSID  $NSRrefLSID ] &&  [ string equal -nocase $DUT9refOriginRtId $NSRrefOriginRtId ] && [ string equal -nocase $DUT9prefixNum  $NSRprefixNum ] } {					
+						return 1
+					} passed!
+[2026-05-20 22:58:15] [Check] [info] Index: 4.7
+Description: DUT产生的9类LSA的备份
+Result: passed
+[2026-05-20 22:58:28] [GENERAL] [info] Custom check arguments DUT getOSPFv3GraceLSA -procID $OSPFv3_ProcId -originerID $RTC_RouterId -intf $intf(DUT,PORT4) -LSType DUT11LSType -gracefulRestartPeriod DUT11gracefulRestartPeriod -restartReason DUT11restartReason -LSID DUT11LSID
+					DUT getProbeOSPFv3GraceLSAInfo -procID $OSPFv3_ProcId -originerID $RTC_RouterId -intf $intf(DUT,PORT4) -slot $StandbySlot -LSType NSRLSType -gracefulRestartPeriod NSRgracefulRestartPeriod -restartReason NSRrestartReason -LSID NSRLSID
+					if { [ string equal -nocase $DUT11LSID $NSRLSID ] && [ string equal -nocase $DUT11gracefulRestartPeriod $NSRgracefulRestartPeriod ] &&  [ string equal -nocase $DUT11restartReason $NSRrestartReason ] } {						
+						return 1
+					} passed!
+[2026-05-20 22:58:28] [Check] [info] Index: 4.8
+Description: DUT设备上对新接收到的11类LSA进行备份
+Result: passed
+[2026-05-20 22:58:28] [Step] [info] Index: 5
+Description: 步骤5：主备倒换，检查备板上OSPFv3接口信息的恢复、备板上OSPFv3邻居信息的恢复、备板上对LSA的恢复；对其他协议路由的引入;多进程同时进行NSR的测试
+[2026-05-20 22:58:35] [GENERAL] [info] Custom check arguments #获取主备上的OSPFv3信息
+					DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L2AreaID -neighborID NID1 -state State1
+					DUT getProbeOSPFv3PeerInfo -procID $OSPFv3_ProcId -areaID $OSPFv3L2AreaID -slot $StandbySlot -neighborID NSRNID1 -state NSRState1
+					DUT getOSPFv3PeerInfo -procID $OSPFv3_ProcId3 -areaID $OSPFv3L2AreaID -neighborID NID2 -state State2
+					DUT getProbeOSPFv3PeerInfo -procID $OSPFv3_ProcId3 -areaID $OSPFv3L2AreaID -slot $StandbySlot -neighborID NSRNID2 -state NSRState2			
+					if { [ string equal -nocase $NID1 $NSRNID1 ] && [ string equal -nocase $RTB_RouterId $NSRNID1 ] &&  [ string equal -nocase $State1 $NSRState1 ] && [ string equal -nocase "Full" $State1 ] &&  [ string equal -nocase $RTB_RouterId3 $NID2 ] && [ string equal -nocase "Full" $State2 ] &&  [ string equal -nocase "" $NSRNID2 ] && [ string equal -nocase "" $NSRState2 ] } {
+						return 1
+					} passed!
+[2026-05-20 22:58:35] [Check] [info] Index: 5.1
+Description: 所有OSPFv3进程的邻居信息备份正常
+Result: passed
+[2026-05-20 22:58:41] [GENERAL] [info] Custom check arguments DUT getOSPFv3RouterLSA -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -areaID $OSPFv3L2AreaID -LSID LSID1 -linkType linkType1 -neiRouterID neiRouterID1
+					DUT getProbeOSPFv3RouterLSAInfo -procID $OSPFv3_ProcId -originerID $DUT_RouterId1 -areaID $OSPFv3L2AreaID -slot $StandbySlot -LSID NSRLSID1 -linkType NSRlinkType1 -neiRouterID NSRneiRouterID1
+					DUT getProbeOSPFv3RouterLSAInfo -procID $OSPFv3_ProcId3 -originerID $DUT_RouterId3 -areaID $OSPFv3L2AreaID -slot $StandbySlot -LSID NSRLSID2 -linkType NSRlinkType2 -neiRouterID NSRneiRouterID2				
+					if {[ string equal -nocase $LSID1 $NSRLSID1 ] && [ string equal -nocase $linkType1 $NSRlinkType1 ] &&  [ string equal -nocase $neiRouterID1 $NSRneiRouterID1 ] && [ string equal -nocase "" $NSRLSID2 ] &&  [ string equal -nocase "" $NSRlinkType2 ] && [ string equal -nocase "" $NSRneiRouterID2 ] } {
+						return 1
+					} passed!
+[2026-05-20 22:58:41] [Check] [info] Index: 5.2
+Description: DUT产生的LSA的备份
+Result: passed
+[2026-05-20 22:58:43] [GENERAL] [info] The check code custom given has a non-BOOL result ""!
+[2026-05-20 22:58:43] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+					DUT setOSPFv3NSRState -procID $OSPFv3_ProcId3 -state enable
+					set buffer [DUT GetBuffer]
+					if { [ ::check::check_text -search $buffer -match newline|multimatch -expect "Can't configure NSR when GR configuration is present" ] } {
+						return 1
+					} failed!
+[2026-05-20 22:58:43] [GENERAL] [info] 等待1 秒后,进行第1 次重复检查
+[2026-05-20 22:58:46] [GENERAL] [info] The check code custom given has a non-BOOL result ""!
+[2026-05-20 22:58:46] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+					DUT setOSPFv3NSRState -procID $OSPFv3_ProcId3 -state enable
+					set buffer [DUT GetBuffer]
+					if { [ ::check::check_text -search $buffer -match newline|multimatch -expect "Can't configure NSR when GR configuration is present" ] } {
+						return 1
+					} failed!
+[2026-05-20 22:58:46] [GENERAL] [info] 等待1 秒后,进行第2 次重复检查
+[2026-05-20 22:58:49] [GENERAL] [info] The check code custom given has a non-BOOL result ""!
+[2026-05-20 22:58:49] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+					DUT setOSPFv3NSRState -procID $OSPFv3_ProcId3 -state enable
+					set buffer [DUT GetBuffer]
+					if { [ ::check::check_text -search $buffer -match newline|multimatch -expect "Can't configure NSR when GR configuration is present" ] } {
+						return 1
+					} failed!
+[2026-05-20 22:58:49] [Check] [info] Index: 5.3
+Description: 同OSPFv3进程下不能同时使能NSR和GR，提示信息正确
+Result: failed
+[2026-05-20 22:58:49] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "buffer:$buffer"
+[2026-05-20 22:58:49] [GENERAL] [info] 测试调试信息：  buffer:[H3C-ospfv3-30]
+
+[H3C-ospfv3-30]
+
+[H3C-ospfv3-30]non-stop-routing
+
+[H3C-ospfv3-30]
+[2026-05-20 22:58:49] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+OSPFv3_ProcId3: 30
+buffer: [H3C-ospfv3-30]
+
+[H3C-ospfv3-30]
+
+[H3C-ospfv3-30]non-stop-routing
+
+[H3C-ospfv3-30]
+[2026-05-20 22:58:49] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT cmd: # --------------- #, screen: [H3C-ospfv3-30]} {::DUT cmd: # --------------- #, screen: [H3C-ospfv3-30]} {::DUT cmd: # --------------- #, screen: # --------------- #[H3C-ospfv3-30]} {::DUT cmd: , screen: [H3C-ospfv3-30]} {::DUT cmd: , screen: [H3C-ospfv3-30]} {::DUT cmd: non-stop-routing, screen: non-stop-routing[H3C-ospfv3-30]}
+[2026-05-20 22:58:51] [Check] [info] Index: 5.4
+Description: 所有OSPFv3进程的邻居信息备份正常
+Result: skip
+[2026-05-20 22:58:51] [Check] [info] Index: 5.5
+Description: DUT产生的LSA的备份
+Result: skip
+[2026-05-20 22:58:51] [Check] [info] Index: 5.6
+Description: DUT上ospfv3 路由表存在RTB各协议引入的路由，RTA上ipv6路由表存在RTB各协议引入的路由
+Result: skip
+[2026-05-20 22:58:51] [Check] [info] Index: 5.7
+Description: DUT和RTB之间的区域2为NSSA区域，RTC上ipv6路由查看到RTB引入的静态路由，RTB上ipv6表不存在RTC引入的静态路由
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.8
+Description: 在RTA上检查IPv6路由表在倒换过程中仍可以查询RTB通告的路由,且ping不丢包
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.8
+Description: 在RTA上检查IPv6路由表在倒换过程中仍可以查询RTB通告的路由,且ping不丢包
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.9
+Description: 当接口处于DR、BDR、DROther状态时或接口的网络类型为P2P、P2MP、NBMA或回环接口时，倒换前后DUT的接口状态一致
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.10
+Description: 倒换后在DUT新主板上检查邻居，邻居状态和主备倒换前相同
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.11
+Description: 主备倒换后RTA产生的1类LSA的备份
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.12
+Description: 主备倒换后RTA产生的2类LSA的备份
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.13
+Description: 主备倒换后RTA产生的3类LSA的备份
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.14
+Description: 主备倒换后RTA产生的4类LSA的备份
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.15
+Description: 主备倒换后RTA产生的8类LSA的备份
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.16
+Description: 主备倒换后RTC产生的5类LSA的备份
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.17
+Description: 主备倒换后RTB产生的1类LSA的备份
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.18
+Description: 主备倒换后RTB产生的7类LSA的备份
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.19
+Description: 主备倒换后RTB产生的8类LSA的备份
+Result: skip
+[2026-05-20 22:58:56] [Check] [info] Index: 5.20
+Description: 主备倒换后RTB产生的9类LSA的备份
+Result: skip
+[2026-05-20 22:59:02] [Check] [info] Index: 5.21
+Description: DUT上与RTB之间设备上OSPFv3邻居FULL，RTC上ipv6路由表查询不到RTB上路由
+Result: skip
+[2026-05-20 22:59:05] [Step] [info] Index: 6
+Description: 步骤6：主备倒换后立刻在RTA上将和DUT建立OSPFv3邻居的接口silent掉，邻居不震荡；主备倒换期间OSPFv3拓扑发生变化或其他协议路由拓扑发生变化，倒换后邻居可以重新恢复，OSPFv3拓扑保持稳定；
+[2026-05-20 22:59:35] [Check] [info] Index: 6.1
+Description: 检查DUT上的ipv6路由表，存在RTC的ospfv3引入的直连路由；检查RTA上的ipv6路由表，不存在RTC的ospfv3引入的直连路由
+Result: skip
+[2026-05-20 22:59:37] [Check] [info] Index: 6.2
+Description: 检查DUT上的ipv6路由表，存在RTC的ospfv3引入的直连路由；检查RTA上的ipv6路由表，存在RTC的ospfv3引入的直连路由
+Result: skip
+[2026-05-20 22:59:37] [Check] [info] Index: 6.3
+Description: 检查DUT上的5类LSA，存在DUT产生的描述RTB发布的RIPng路由的5类LSA
+Result: skip
+[2026-05-20 22:59:44] [Check] [info] Index: 6.4
+Description: DUT上RTA的OSPFv3邻居超时down掉，DUT变为DR而RTA变为DROther,和RTB的OSPFv3邻居没有出现过震荡依然保持稳定
+Result: skip
+[2026-05-20 22:59:45] [Check] [info] Index: 6.5
+Description: DUT的LSA更新正确
+Result: skip
+[2026-05-20 22:59:49] [Step] [info] Index: 7
+Description: 步骤7：DUT系统视图下undo ip vpn VPN1，在DUT设备上查看OSPFv3相关信息，DUT上查看对应绑定vpn ospfv3进程没有RTA产生的1类LSA的备份，没有RTC产生的5类LSA；DUT去使能NSR功能后，备进程的接口、邻居信息不存在
+[2026-05-20 22:59:51] [Check] [info] Index: 7.1
+Description: 没有RTA产生的1类LSA的备份
+Result: skip
+[2026-05-20 22:59:51] [Check] [info] Index: 7.2
+Description: 没有RTC产生的5类LSA
+Result: skip
+[2026-05-20 22:59:54] [Check] [info] Index: 7.3
+Description: DUT去使能NSR功能后，备进程的接口信息不存在
+Result: skip
+[2026-05-20 22:59:55] [Check] [info] Index: 7.4
+Description: DUT去使能NSR功能后，备进程的邻居信息不存在
+Result: skip
+[2026-05-20 23:01:42] [GENERAL] [info] 逻辑设备 RTB slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:01:42] [GENERAL] [info] 逻辑设备 RTB slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:01:42] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:01:44] [GENERAL] [info] 逻辑设备 RTB kernel信息无变化，通过检查。
+[2026-05-20 23:01:44] [GENERAL] [info] 逻辑设备 RTB kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:01:44] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:02:21] [GENERAL] [info] 逻辑设备 RTC slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:02:21] [GENERAL] [info] 逻辑设备 RTC slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:02:21] [GENERAL] [info] 逻辑设备 RTC slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:02:21] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:02:22] [Device] [warning] RTC ( RTC ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:02:24] [Device] [warning] RTC ( RTC ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:02:25] [Device] [warning] RTC ( RTC ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:02:25] [GENERAL] [info] 逻辑设备 RTC kernel信息无变化，通过检查。
+[2026-05-20 23:02:25] [GENERAL] [info] 逻辑设备 RTC kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:02:25] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:03:03] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:03:03] [GENERAL] [info] 逻辑设备 DUT slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:03:03] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:03:03] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:03:04] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:03:07] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:03:08] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:03:08] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-20 23:03:08] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:03:08] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:03:13] [GENERAL] [info] 逻辑设备 RTA slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:03:13] [GENERAL] [info] 逻辑设备 RTA slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:03:13] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:03:15] [GENERAL] [info] 逻辑设备 RTA kernel信息无变化，通过检查。
+[2026-05-20 23:03:15] [GENERAL] [info] 逻辑设备 RTA kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:03:15] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:03:17] [GENERAL] [warning] 逻辑设备RTB没有清除配置!
+[2026-05-20 23:03:17] [GENERAL] [info] Logic device "RTB":Added Configuration is "{undo info-center enable}".
+[2026-05-20 23:03:17] [GENERAL] [info] Logic device "RTB":Deleted Configuration is "".
+[2026-05-20 23:03:29] [GENERAL] [info] 
+[2026-05-20 23:03:29] [TestCase] [info] CHECK项执行时间: 231.586s
+[2026-05-20 23:03:29] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:03:29] [TestCase] [info] ERROR: 0
+WARNING: 13
+NOTICE: 0
+[2026-05-20 23:03:29] [TestCase] [info] 配置清除: No
+[2026-05-20 23:03:29] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:03:29] [Device] [info] 设备窗口日志:
+[2026-05-20 23:03:29] [Device] [info] RTB: <a href="RTB_231681_42041603_20260520224751.log" target="_blank">RTB_231681_42041603_20260520224751</a><div>&nbsp;</div>
+RTC: <a href="RTC_231681_42041603_2_20260520224830.log" target="_blank">RTC_231681_42041603_2_20260520224830</a><div>&nbsp;</div><a href="RTC_231681_42041603_20260520224830.log" target="_blank">RTC_231681_42041603_20260520224830</a><div>&nbsp;</div>
+DUT: <a href="DUT_231681_42041603_2_20260520224631.log" target="_blank">DUT_231681_42041603_2_20260520224631</a><div>&nbsp;</div><a href="DUT_231681_42041603_20260520224631.log" target="_blank">DUT_231681_42041603_20260520224631</a><div>&nbsp;</div>
+RTA: <a href="RTA_231681_42041603_20260520224716.log" target="_blank">RTA_231681_42041603_20260520224716</a><div>&nbsp;</div>
+[2026-05-20 23:03:29] [TestInstrument] [info] TestMaster: <a href="TestMaster_OSPFv3-NSR_20.1.5.33.2.1_1_20260520224618.xml" target="_blank">TestMaster_OSPFv3-NSR_20.1.5.33.2.1_1_20260520224618</a><div>&nbsp;</div>
+[2026-05-20 23:03:29] [GENERAL] [info] TestCase End

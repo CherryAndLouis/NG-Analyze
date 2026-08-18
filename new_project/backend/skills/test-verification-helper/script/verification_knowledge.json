@@ -1,0 +1,519 @@
+{
+  "_metadata": {
+    "version": "1.0",
+    "last_updated": "2026-04-03",
+    "source": "cmd_ke database",
+    "description": "测试验证知识库 - 包含H3C设备验证命令、输出格式和Few-Shot示例"
+  },
+  "routing": {
+    "existence": {
+      "commands": [
+        "display ip routing-table [ip-address]",
+        "display ip routing-table [ip-address] verbose",
+        "display ipv6 routing-table [ipv6-address]",
+        "display ipv6 routing-table [ipv6-address] verbose"
+      ],
+      "output_format": "路由表输出包含：Destination（目标网络）、Protocol（路由协议）、NextHop（下一跳）、Preference（优先级）等字段",
+      "field_names": {
+        "Destination": "目标网络，格式为IP/掩码（如0.0.0.0/0）",
+        "Protocol": "路由协议类型（Direct/Static/OSPF/IS_L1/IS_L2/BGP等）",
+        "NextHop": "下一跳IP地址",
+        "Preference": "路由优先级（默认值：Static-60, OSPF-10, IS-IS-15, BGP-255）",
+        "Cost": "路由开销（OSPF/IS-IS使用）",
+        "Flags": "路由标志（如D表示下发到FIB）"
+      },
+      "examples": [
+        {
+          "scenario": "验证IPv4缺省路由存在",
+          "action": "在DUT2上查看路由表。命令：display ip routing-table 0.0.0.0",
+          "expected": "输出中包含：Destination: 0.0.0.0/0，Protocol: IS_L2，NextHop为DUT1的接口IP",
+          "warnings": []
+        },
+        {
+          "scenario": "验证路由优先级",
+          "action": "在DUT2上查看路由详细信息。命令：display ip routing-table 0.0.0.0 verbose",
+          "expected": "输出中包含Destination: 0.0.0.0/0，Preference: 15，Protocol: IS_L2",
+          "warnings": []
+        },
+        {
+          "scenario": "验证IPv6缺省路由存在",
+          "action": "在DUT2上查看IPv6路由表。命令：display ipv6 routing-table ::",
+          "expected": "输出中包含：Destination: ::/0，Protocol: IS_L2，NextHop为DUT1的Link-Local地址",
+          "warnings": []
+        }
+      ],
+      "common_errors": [
+        {
+          "error": "display ip routing-table protocol isis",
+          "correction": "display ip routing-table 0.0.0.0 verbose，然后检查Protocol: IS_L2",
+          "reason": "不存在protocol参数，应使用verbose查看详细信息，然后过滤协议字段"
+        },
+        {
+          "error": "expect=['Summary count: 0']验证路由消失",
+          "correction": "not_expect=['0.0.0.0/0']",
+          "reason": "Summary count统计所有路由，检查为0会导致误判。只需检查目标路由不存在即可"
+        }
+      ]
+    },
+    "disappearance": {
+      "commands": [
+        "display ip routing-table [ip-address]",
+        "display ipv6 routing-table [ipv6-address]"
+      ],
+      "output_format": "路由表输出，不包含指定的路由条目",
+      "field_names": {
+        "Destination": "目标网络"
+      },
+      "examples": [
+        {
+          "scenario": "验证IPv4缺省路由撤销",
+          "action": "在DUT2上查看路由表。命令：display ip routing-table 0.0.0.0",
+          "expected": "输出中不包含0.0.0.0/0（表示缺省路由已撤销）",
+          "warnings": [
+            "不要检查Summary count: 0，因为可能有其他IS-IS路由存在",
+            "只检查不包含目标路由即可"
+          ]
+        },
+        {
+          "scenario": "验证IPv6缺省路由撤销",
+          "action": "在DUT2上查看IPv6路由表。命令：display ipv6 routing-table ::",
+          "expected": "输出中不包含::/0（表示IPv6缺省路由已撤销）",
+          "warnings": []
+        }
+      ],
+      "common_errors": [
+        {
+          "error": "expect=['Summary count: 0']",
+          "correction": "not_expect=['0.0.0.0/0']",
+          "reason": "检查路由表为空是错误的，其他路由可能仍然存在"
+        },
+        {
+          "error": "使用display ip routing-table protocol isis",
+          "correction": "使用display ip routing-table，然后检查not_expect",
+          "reason": "protocol参数不存在"
+        }
+      ]
+    },
+    "state": {
+      "commands": [
+        "display isis peer",
+        "display bgp peer",
+        "display ospf peer",
+        "display rip peer"
+      ],
+      "output_format": "邻居状态输出包含：System ID、Interface、State（状态）等字段",
+      "field_names": {
+        "State": "邻居状态，首字母大写（Up/Down/Init）",
+        "System ID": "IS-IS系统ID",
+        "Interface": "接口名称",
+        "Holdtime": "保持时间"
+      },
+      "examples": [
+        {
+          "scenario": "验证IS-IS邻居状态为Up",
+          "action": "在DUT1上查看IS-IS邻居。命令：display isis peer",
+          "expected": "输出中包含State: Up（注意：首字母必须大写，不是state: up）",
+          "warnings": [
+            "字段名称首字母大写：State不是state",
+            "状态值首字母大写：Up不是up"
+          ]
+        },
+        {
+          "scenario": "验证BGP邻居状态为Established",
+          "action": "在DUT1上查看BGP邻居。命令：display bgp peer",
+          "expected": "输出中包含State: Established",
+          "warnings": []
+        },
+        {
+          "scenario": "验证OSPF邻居状态为Full",
+          "action": "在DUT1上查看OSPF邻居。命令：display ospf peer",
+          "expected": "输出中包含State: Full",
+          "warnings": []
+        }
+      ],
+      "common_errors": [
+        {
+          "error": "expect=['state: up']（小写）",
+          "correction": "expect=['State: Up']（首字母大写）",
+          "reason": "设备输出字段首字母大写，必须与设备输出完全匹配"
+        },
+        {
+          "error": "使用display ip routing-table验证邻居",
+          "correction": "使用display isis peer/bgp peer/ospf peer",
+          "reason": "路由表不包含邻居状态信息"
+        }
+      ]
+    },
+    "attribute": {
+      "commands": [
+        "display ip routing-table [ip-address] verbose",
+        "display ipv6 routing-table [ipv6-address] verbose",
+        "display isis lsdb verbose",
+        "display bgp routing-table [network-address]"
+      ],
+      "output_format": "路由详细信息输出，包含Preference、Cost、Tag等属性字段",
+      "field_names": {
+        "Preference": "路由优先级",
+        "Cost": "路由开销",
+        "Tag": "路由标签",
+        "Flags": "路由标志"
+      },
+      "examples": [
+        {
+          "scenario": "验证路由优先级",
+          "action": "在DUT2上查看路由详细信息。命令：display ip routing-table 0.0.0.0 verbose",
+          "expected": "输出中包含Destination: 0.0.0.0/0，Preference: 15",
+          "warnings": []
+        },
+        {
+          "scenario": "验证路由Tag值",
+          "action": "在DUT2上查看路由详细信息。命令：display ip routing-table 0.0.0.0 verbose",
+          "expected": "输出中包含Tag: 100或Tag: 0x64（十六进制格式）",
+          "warnings": [
+            "Tag值可能以十进制或十六进制显示",
+            "使用verbose参数才能看到Tag字段"
+          ]
+        },
+        {
+          "scenario": "验证路由策略生效（Cost值）",
+          "action": "在DUT2上查看路由详细信息。命令：display ip routing-table 10.2.1.0 verbose",
+          "expected": "输出中包含Cost: 10（路由策略设置的值）",
+          "warnings": []
+        }
+      ],
+      "common_errors": [
+        {
+          "error": "使用display ip routing-table（不带verbose）",
+          "correction": "使用display ip routing-table [ip-address] verbose",
+          "reason": "不带verbose不显示Preference、Tag等详细属性"
+        },
+        {
+          "error": "expect=['Tag: 100']但设备显示Tag: 0x64",
+          "correction": "expect=['Tag: 100']或expect=['Tag: 0x64']（两种格式都接受）",
+          "reason": "设备可能以十进制或十六进制显示Tag值"
+        }
+      ]
+    }
+  },
+  "l2_switch": {
+    "existence": {
+      "commands": [
+        "display vlan [vlan-id]",
+        "display mac-address",
+        "display mac-address vlan [vlan-id]",
+        "display mac-address [mac-address]"
+      ],
+      "output_format": "VLAN信息输出包含：VLAN ID、VLAN type、Description、Tagged/Untagged端口列表",
+      "field_names": {
+        "VLAN ID": "VLAN编号（1-4094）",
+        "VLAN type": "VLAN类型（Static/Dynamic）",
+        "Description": "VLAN描述",
+        "Tagged ports": "Tagged端口列表",
+        "Untagged ports": "Untagged端口列表"
+      },
+      "examples": [
+        {
+          "scenario": "验证VLAN创建",
+          "action": "查看VLAN 10信息。命令：display vlan 10",
+          "expected": "输出中包含：VLAN ID: 10，VLAN type: Static，Description包含配置的描述",
+          "warnings": []
+        },
+        {
+          "scenario": "验证端口加入VLAN",
+          "action": "查看VLAN 10信息。命令：display vlan 10",
+          "expected": "输出中Untagged ports或Tagged ports包含G1/0/1",
+          "warnings": []
+        },
+        {
+          "scenario": "验证MAC地址学习",
+          "action": "查看MAC地址表。命令：display mac-address",
+          "expected": "输出中包含：MAC Address: 00e0-fc00-5800，VLAN ID: 10，Port: GE1/0/1，State: Learned",
+          "warnings": []
+        }
+      ],
+      "common_errors": [
+        {
+          "error": "使用display vlan（不带参数）验证单个VLAN",
+          "correction": "使用display vlan [vlan-id]指定VLAN编号",
+          "reason": "不带参数会显示所有VLAN，输出过长且不聚焦"
+        }
+      ]
+    },
+    "disappearance": {
+      "commands": [
+        "display vlan [vlan-id]",
+        "display mac-address [mac-address]",
+        "display mac-address vlan [vlan-id]"
+      ],
+      "output_format": "VLAN或MAC地址表输出，不包含指定的条目",
+      "field_names": {
+        "VLAN ID": "VLAN编号",
+        "MAC Address": "MAC地址"
+      },
+      "examples": [
+        {
+          "scenario": "验证VLAN删除",
+          "action": "查看VLAN信息。命令：display vlan 10",
+          "expected": "输出中不包含VLAN ID: 10（或提示VLAN不存在）",
+          "warnings": []
+        },
+        {
+          "scenario": "验证MAC地址老化",
+          "action": "查看MAC地址表。命令：display mac-address",
+          "expected": "输出中不包含指定的MAC地址",
+          "warnings": [
+            "MAC地址会自动老化，需要等待足够时间",
+            "使用display mac-address static只查看静态MAC"
+          ]
+        }
+      ],
+      "common_errors": []
+    },
+    "state": {
+      "commands": [
+        "display stp [interface interface-list]",
+        "display stp brief",
+        "display link-aggregation summary"
+      ],
+      "output_format": "STP状态输出包含端口角色、状态、路径开销等",
+      "field_names": {
+        "Port Role": "端口角色（Root/Designated/Alternate/Backup）",
+        "Port State": "端口状态（Forwarding/Discarding/Learning）"
+      },
+      "examples": [
+        {
+          "scenario": "验证STP端口状态",
+          "action": "查看生成树状态。命令：display stp interface GE1/0/1",
+          "expected": "输出中接口GE1/0/1的Port State为Forwarding",
+          "warnings": []
+        }
+      ],
+      "common_errors": []
+    },
+    "attribute": {
+      "commands": [
+        "display mac-address statistics"
+      ],
+      "output_format": "MAC地址统计信息",
+      "field_names": {},
+      "examples": [
+        {
+          "scenario": "验证MAC地址统计",
+          "action": "查看MAC地址统计。命令：display mac-address statistics",
+          "expected": "输出显示各类MAC地址的数量",
+          "warnings": []
+        }
+      ],
+      "common_errors": []
+    }
+  },
+  "security": {
+    "existence": {
+      "commands": [
+        "display acl [ipv6|mac|user-defined|wlan] [acl-number|all|name acl-name]",
+        "display packet-filter [global|interface|vlan] [inbound|outbound]"
+      ],
+      "output_format": "ACL配置输出包含规则编号、规则内容、匹配计数等",
+      "field_names": {
+        "rule": "ACL规则编号和内容",
+        "permit": "允许规则",
+        "deny": "拒绝规则",
+        "counting": "匹配计数",
+        "times matched": "匹配次数"
+      },
+      "examples": [
+        {
+          "scenario": "验证基本ACL规则创建",
+          "action": "查看ACL配置。命令：display acl 2000",
+          "expected": "输出中包含：rule 10 permit source 10.1.1.0 0.0.0.255",
+          "warnings": [
+            "基本ACL编号范围：2000-2999",
+            "高级ACL编号范围：3000-3999",
+            "二层ACL编号范围：4000-4999"
+          ]
+        },
+        {
+          "scenario": "验证包过滤应用",
+          "action": "查看接口包过滤。命令：display packet-filter interface GE1/0/1",
+          "expected": "输出中Inbound policy或Outbound policy包含IPv4 ACL 2000",
+          "warnings": []
+        },
+        {
+          "scenario": "验证ACL规则匹配",
+          "action": "查看ACL配置。命令：display acl 3000",
+          "expected": "输出中包含rule 5 permit ip source 10.0.0.100 0 (2854 times matched)",
+          "warnings": [
+            "只有配置了counting关键字才会显示匹配次数",
+            "匹配次数可能为0或很大的数字"
+          ]
+        }
+      ],
+      "common_errors": [
+        {
+          "error": "display acl（不带参数）",
+          "correction": "display acl [acl-number]指定ACL编号",
+          "reason": "不带参数会显示所有ACL，输出不聚焦"
+        },
+        {
+          "error": "检查匹配次数但规则未配置counting",
+          "correction": "先确认规则配置了counting，或只检查规则存在",
+          "reason": "未配置counting时不显示匹配次数"
+        }
+      ]
+    },
+    "disappearance": {
+      "commands": [
+        "display acl [acl-number]",
+        "display packet-filter [interface]"
+      ],
+      "output_format": "ACL配置或包过滤应用输出，不包含指定的规则或ACL",
+      "field_names": {},
+      "examples": [
+        {
+          "scenario": "验证ACL规则删除",
+          "action": "查看ACL配置。命令：display acl 2000",
+          "expected": "输出中不包含rule 10（或显示0 rules）",
+          "warnings": []
+        },
+        {
+          "scenario": "验证包过滤取消应用",
+          "action": "查看接口包过滤。命令：display packet-filter interface GE1/0/1",
+          "expected": "输出中Inbound policy或Outbound policy不包含指定ACL",
+          "warnings": []
+        }
+      ],
+      "common_errors": []
+    },
+    "state": {
+      "commands": [
+        "display firewall session",
+        "display connection-statistics"
+      ],
+      "output_format": "防火墙会话或连接统计信息",
+      "field_names": {},
+      "examples": [
+        {
+          "scenario": "验证会话存在",
+          "action": "查看防火墙会话。命令：display firewall session",
+          "expected": "输出包含指定IP或端口的会话信息",
+          "warnings": []
+        }
+      ],
+      "common_errors": []
+    },
+    "attribute": {
+      "commands": [
+        "display acl [acl-number]"
+      ],
+      "output_format": "ACL详细信息，包含规则步长、起始ID、匹配计数等",
+      "field_names": {
+        "ACL's step": "规则编号步长",
+        "start ID": "起始ID",
+        "times matched": "匹配次数"
+      },
+      "examples": [
+        {
+          "scenario": "验证ACL规则匹配次数",
+          "action": "查看ACL配置。命令：display acl 3000",
+          "expected": "输出中rule 5包含(2854 times matched)表示匹配了2854次",
+          "warnings": [
+            "只有规则配置了counting才显示匹配次数",
+            "匹配次数为0表示(0 times matched)"
+          ]
+        }
+      ],
+      "common_errors": []
+    }
+  },
+  "mpls": {
+    "existence": {
+      "commands": [
+        "display mpls tunnel all",
+        "display mpls te tunnel [tunnel-id]",
+        "display srv6 tunnel [ipv6-address]"
+      ],
+      "output_format": "MPLS隧道信息输出包含：Destination（目的地址）、Type（隧道类型）、Tunnel/NHLFE等",
+      "field_names": {
+        "Destination": "隧道目的地址",
+        "Type": "隧道类型（LSP/CRLSP/GRE）",
+        "Tunnel/NHLFE": "隧道名称或NHLFE编号",
+        "VPN Instance": "VPN实例名称"
+      },
+      "examples": [
+        {
+          "scenario": "验证MPLS TE隧道建立",
+          "action": "查看MPLS隧道。命令：display mpls tunnel all",
+          "expected": "输出中包含指定的隧道目的地址，Type为CRLSP，隧道状态为Up",
+          "warnings": [
+            "使用all参数显示所有隧道",
+            "只有隧道Up时才能在display mpls tunnel中看到"
+          ]
+        },
+        {
+          "scenario": "验证SRv6隧道建立",
+          "action": "查看SRv6隧道。命令：display srv6 tunnel",
+          "expected": "输出中包含指定的隧道目的地址和隧道状态",
+          "warnings": []
+        }
+      ],
+      "common_errors": [
+        {
+          "error": "display mpls te tunnel",
+          "correction": "display mpls tunnel all",
+          "reason": "display mpls te tunnel命令不存在，应使用display mpls tunnel"
+        }
+      ]
+    },
+    "disappearance": {
+      "commands": [
+        "display mpls tunnel all"
+      ],
+      "output_format": "MPLS隧道列表，不包含指定的隧道",
+      "field_names": {},
+      "examples": [
+        {
+          "scenario": "验证MPLS隧道删除",
+          "action": "查看MPLS隧道。命令：display mpls tunnel all",
+          "expected": "输出中不包含指定的隧道目的地址和类型",
+          "warnings": []
+        }
+      ],
+      "common_errors": []
+    },
+    "state": {
+      "commands": [
+        "display mpls lsp [verbose]",
+        "display mpls te tunnel [tunnel-id] verbose"
+      ],
+      "output_format": "LSP详细信息，包含状态、标签路径等",
+      "field_names": {
+        "Status": "LSP状态（Up/Down）"
+      },
+      "examples": [
+        {
+          "scenario": "验证LSP状态",
+          "action": "查看LSP信息。命令：display mpls lsp",
+          "expected": "输出中LSP的Status为Up",
+          "warnings": []
+        }
+      ],
+      "common_errors": []
+    },
+    "attribute": {
+      "commands": [
+        "display mpls te tunnel [tunnel-id] verbose"
+      ],
+      "output_format": "TE隧道详细属性",
+      "field_names": {},
+      "examples": [
+        {
+          "scenario": "验证隧道属性",
+          "action": "查看TE隧道详细信息。命令：display mpls te tunnel Tunnel10 verbose",
+          "expected": "输出包含隧道配置参数",
+          "warnings": []
+        }
+      ],
+      "common_errors": []
+    }
+  }
+}

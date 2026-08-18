@@ -1,0 +1,181 @@
+[2026-05-21 03:32:46] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:32:46] [TestCase] [info] Index: 2.4
+Title: 代理ARP
+Level: 2
+Weight: 2
+Module: ETHARP
+Type: FUN
+Design: 使能普通代理ARP，然后配置DUTA相连的两个SMB在不同的子网，SMB之间发起ARP请求，SMB之间打入三层流量转发。
+Author: CaoZuoqing 2009-10-10
+Limitation: 适用于Comware V7
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/000f9950/ETHARP_20.1.7.1_16.topo/231684/30.1.7.01_ETHARP/ETHARP_20.1.7.1.2.4_1_1_16.tcl
+[2026-05-21 03:32:46] [Topology] [info] Name: ETHARP_20.1.7.1_16
+Description: DUT1    CmwV9Device
+DUT2    CmwV9Device 
+SMB     TestInstrument   
+
+link1,  DUT1 PORT1, DUT2 PORT1
+link2,  DUT1 PORT2, SMB PORT1
+link3,  DUT1 PORT3, SMB PORT2
+link4,  DUT2 PORT2, SMB PORT3
+Picture: ./topos/ETHARP_20.1.7_20260521032824.png
+Map: DUT1 <===> DUT1 [10.144.43.77:20656]
+  PORT1 <----> GigabitEthernet2/0/0
+  PORT2 <----> GigabitEthernet2/0/1
+  PORT3 <----> GigabitEthernet2/0/2
+DUT2 <===> DUT2 [10.144.43.77:20672]
+  PORT1 <----> GigabitEthernet2/0/0
+  PORT2 <----> GigabitEthernet2/0/1
+SMB <===> TestMaster_43_79 [10.144.43.79]
+  PORT1 <----> GigabitEthernet0/0/2/C
+  PORT2 <----> GigabitEthernet0/0/3/C
+  PORT3 <----> GigabitEthernet0/0/1/C
+
+Alias: 
+[2026-05-21 03:32:49] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42045824 成功！
+[2026-05-21 03:32:51] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:32:54] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42045824 成功！
+[2026-05-21 03:32:55] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:32:55] [Device] [info] 设备版本信息:
+[2026-05-21 03:32:55] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:32:55] [TestCase] [info] Execute: <a href="ETHARP_20.1.7.1_setup_16_20260521032823.xml" target="_blank"> ETHARP_20.1.7.1_setup_16.tcl</a>
+Result: --
+[2026-05-21 03:32:59] [Step] [info] Index: 1
+Description: 在DUTA的上能正确使能本地代理ARP，ARP学习及流量转发正确
+[2026-05-21 03:33:33] [GENERAL] [info] Custom check arguments DUT1 getProxyArpInfo -intf $vid1 -state arpstate
+            expr [string equal -nocase $arpstate enabled ]==1 passed!
+[2026-05-21 03:33:33] [Check] [info] Index: 1.1
+Description: 普通ARP代理使能成功，VLAN99接口的ARP普通代理状态为使能
+Result: passed
+[2026-05-21 03:33:34] [GENERAL] [info] Custom check arguments DUT1 getProxyArpInfo -intf $vid2 -state arpstate
+            expr [string equal -nocase $arpstate enabled ]==1 passed!
+[2026-05-21 03:33:34] [Check] [info] Index: 1.2
+Description: 普通ARP代理使能成功，VLAN100接口的ARP普通代理状态为使能
+Result: passed
+[2026-05-21 03:33:41] [GENERAL] [info] Custom check arguments expr [DUT1 chkARPEntry -ip "$addr(SMB,PORT1)" -mac "0000-0000-0001"  -type d] == 1 passed!
+[2026-05-21 03:33:41] [Check] [info] Index: 1.3
+Description: DUTA正确学习到SMB PORT1的动态ARP表项
+Result: passed
+[2026-05-21 03:33:41] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -RcvTrig rcvTrig2
+            expr $rcvTrig2>0 failed!
+[2026-05-21 03:33:41] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:33:46] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -RcvTrig rcvTrig2
+            expr $rcvTrig2>0 passed!
+[2026-05-21 03:33:46] [Check] [info] Index: 1.4
+Description: SMB PORT1收到源MAC为DUTA设备MAC的ARP应答报文
+Result: passed
+[2026-05-21 03:33:47] [Step] [info] Index: 2
+Description: SMB PORT2向DUTA PORT3所在接口IP发起ARP请求，ARP学习及流量转发正确
+[2026-05-21 03:33:52] [GENERAL] [info] Custom check arguments expr [DUT1 chkARPEntry -ip "$addr_(SMB,PORT2)" -mac "0000-0000-0001"  -type d] == 1 passed!
+[2026-05-21 03:33:52] [Check] [info] Index: 2.1
+Description: DUTA学习到SMB PORT2的ARP
+Result: passed
+[2026-05-21 03:33:58] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrig rcvTrig3
+            expr $rcvTrig3 > 0 failed!
+[2026-05-21 03:33:58] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:34:03] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrig rcvTrig3
+            expr $rcvTrig3 > 0 passed!
+[2026-05-21 03:34:03] [Check] [info] Index: 2.2
+Description: SMB PORT2上能抓到SMB PORT1发送的IP三层流量
+Result: passed
+[2026-05-21 03:34:05] [Step] [info] Index: 3
+Description: 在DUTA的vlan100和vlan99接口上能正确去使能普通代理ARP，收到ARP请求后不会发出ARP应答
+[2026-05-21 03:34:10] [GENERAL] [info] Custom check arguments DUT1 getProxyArpInfo -intf $vid1 -state arpstate
+            expr [string equal -nocase $arpstate disabled ]==1 passed!
+[2026-05-21 03:34:10] [Check] [info] Index: 3.1
+Description: 普通ARP代理去使能成功，VLAN99接口的ARP普通代理状态为去使能
+Result: passed
+[2026-05-21 03:34:11] [GENERAL] [info] Custom check arguments DUT1 getProxyArpInfo -intf $vid2 -state arpstate
+            expr [string equal -nocase $arpstate disabled]==1 passed!
+[2026-05-21 03:34:11] [Check] [info] Index: 3.2
+Description: 普通ARP代理去使能成功，VLAN100接口的ARP普通代理状态为去使能
+Result: passed
+[2026-05-21 03:34:15] [GENERAL] [info] 03:34:15 : WAIT等待 5s...
+[2026-05-21 03:34:20] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -RcvTrig rcvTrig4
+            expr $rcvTrig4 == 0 passed!
+[2026-05-21 03:34:20] [Check] [info] Index: 3.3
+Description: SMB PORT1收不到源MAC为DUTB设备MAC的ARP应答报文
+Result: passed
+[2026-05-21 03:34:21] [Step] [info] Index: 4
+Description: 在DUTA和DUTB的vlan 99接口上使能本地代理ARP及配置到对端的网段路由后，流量转发正常
+[2026-05-21 03:34:28] [GENERAL] [info] Custom check arguments DUT1 getProxyArpInfo -intf $vid1 -state arpstate
+            expr [string equal -nocase $arpstate enabled ]==1 passed!
+[2026-05-21 03:34:28] [Check] [info] Index: 4.1
+Description: DUTA设备普通ARP代理使能成功，VLAN99接口的ARP普通代理状态为使能
+Result: passed
+[2026-05-21 03:34:29] [GENERAL] [info] Custom check arguments DUT2 getProxyArpInfo -intf $vid1 -state arpstate
+            expr [string equal -nocase $arpstate enabled ]==1 passed!
+[2026-05-21 03:34:29] [Check] [info] Index: 4.2
+Description: DUTB设备普通ARP代理使能成功，VLAN99接口的ARP普通代理状态为使能
+Result: passed
+[2026-05-21 03:34:30] [GENERAL] [info] Custom check arguments expr [DUT1 addRemoveStaticRt -dstIP $addr(SMB,PORT3) -dstMask 16 -nextHopIP $addr_(DUT2,PORT1)] == 1 passed!
+[2026-05-21 03:34:30] [Check] [info] Index: 4.3
+Description: DUTA设备正确添加到对端设备所连接的SMB PORT3的静态路由
+Result: passed
+[2026-05-21 03:34:31] [GENERAL] [info] Custom check arguments expr [DUT2 addRemoveStaticRt -dstIP $addr(SMB,PORT1) -dstMask 16 -nextHopIP $addr_(DUT1,PORT1)] == 1 passed!
+[2026-05-21 03:34:31] [Check] [info] Index: 4.4
+Description: DUTB设备正确添加到对端设备所连接的SMB PORT1的静态路由
+Result: passed
+[2026-05-21 03:34:43] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrig rcvTrig5
+            expr $rcvTrig5 > 0 failed!
+[2026-05-21 03:34:43] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:34:48] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrig rcvTrig5
+            expr $rcvTrig5 > 0 failed!
+[2026-05-21 03:34:48] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:34:53] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrig rcvTrig5
+            expr $rcvTrig5 > 0 failed!
+[2026-05-21 03:34:53] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 03:34:58] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrig rcvTrig5
+            expr $rcvTrig5 > 0 failed!
+[2026-05-21 03:34:58] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 03:35:03] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrig rcvTrig5
+            expr $rcvTrig5 > 0 failed!
+[2026-05-21 03:35:03] [Check] [info] Index: 4.5
+Description: SMB PORT3上能抓到SMB PORT1发送的IP三层流量
+Result: failed
+[2026-05-21 03:35:03] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "rcvTrig5:$rcvTrig5"
+[2026-05-21 03:35:03] [GENERAL] [info] 测试调试信息：  rcvTrig5:0
+[2026-05-21 03:35:03] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+rcvTrig5: 0
+[2026-05-21 03:35:04] [Check] [info] Index: 4.6
+Description: DUTA设备删除到对端设备所连接的SMB PORT3的静态路由
+Result: skip
+[2026-05-21 03:35:09] [Check] [info] Index: 4.7
+Description: SMB PORT3上不能抓到SMB PORT1发送的IP三层流量
+Result: skip
+[2026-05-21 03:35:28] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:28] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:28] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:35:29] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:35:29] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:35:29] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:35:34] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:34] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:34] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:35:35] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:35:35] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:35:35] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:35:37] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 03:35:37] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{ip route-static 133.1.0.0 16 133.1.3.2}".
+[2026-05-21 03:35:37] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-21 03:35:41] [TestCase] [info] Execute: <a href="ETHARP_20.1.7.1_clear_16_20260521032952.xml" target="_blank"> ETHARP_20.1.7.1_clear_16.tcl</a>
+Result: --
+[2026-05-21 03:35:41] [GENERAL] [info] 
+[2026-05-21 03:35:41] [TestCase] [info] CHECK项执行时间: 38.072s
+[2026-05-21 03:35:41] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:35:41] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-21 03:35:41] [TestCase] [info] 配置清除: No
+[2026-05-21 03:35:41] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:35:41] [Device] [info] 设备窗口日志:
+[2026-05-21 03:35:41] [Device] [info] DUT1: <a href="DUT1_231684_42045824_20260521033246.log" target="_blank">DUT1_231684_42045824_20260521033246</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42045824_20260521033251.log" target="_blank">DUT2_231684_42045824_20260521033251</a><div>&nbsp;</div>
+[2026-05-21 03:35:41] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.2.4_1_1_16_20260521033246.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.2.4_1_1_16_20260521033246</a><div>&nbsp;</div>
+[2026-05-21 03:35:41] [GENERAL] [info] TestCase End

@@ -1,0 +1,313 @@
+{
+  "cot_example": {
+    "module_name": "BGP基础配置",
+    "cot_version": "1.0",
+    "description": "展示如何使用思维链方法生成BGP基础配置测试用例",
+
+    "phase_1_scene_analysis": {
+      "phase_name": "🎯 第1阶段：场景分析",
+      "questions_and_answers": [
+        {
+          "question": "1. 功能定义：这个功能是什么？",
+          "answer": "BGP（边界网关协议）基础配置功能：BGP是一种路径矢量路由协议，用于在不同自治系统（AS）之间交换路由信息。BGP基础配置包括BGP进程启动、AS号配置、BGP邻居建立、路由发布和学习。"
+        },
+        {
+          "question": "2. 测试价值：为什么要测试这个功能？",
+          "answer": "测试价值包括：\n- 验证BGP邻居建立过程（TCP连接建立、Open消息交换、Keepalive保持）\n- 验证BGP路由的发布和学习（路由表更新）\n- 验证BGP路由的优选规则（优先选择本地优先级高的路由）\n- 验证流量转发（基于BGP路由的端到端连通性）"
+        },
+        {
+          "question": "3. 验证逻辑设计：谁发布路由？谁学习路由？如何证明功能正确？",
+          "answer": "验证逻辑设计：\n- DUT2（AS 200）：发布路由 192.168.1.0/24 和 192.168.2.0/24\n- DUT1（AS 100）：学习DUT2发布的BGP路由\n- **验证关键**：DUT1学到BGP路由后，从DUT1侧发送流量到 192.168.1.0/24 网段，验证流量能到达DUT2侧的测试仪"
+        },
+        {
+          "question": "4. 测试难点：验证过程中有什么难点？",
+          "answer": "测试难点：\n- BGP邻居建立需要时间（TCP三次握手 + BGP FSM状态转换）\n- BGP路由的下一跳可能是对端设备的IP，需要通过直连路由可达\n- 流量验证需要确保测试仪端口配置了IP地址，DUT能将流量转发到测试仪\n- 需要验证4层：直连路由 → BGP学习 → ARP → 流量验证"
+        }
+      ]
+    },
+
+    "phase_2_topology_design": {
+      "phase_name": "🌐 第2阶段：拓扑设计",
+      "decision_tree": {
+        "decision_1_device_count": {
+          "question": "决策1：设备数量（2设备 vs 3设备）",
+          "analysis": {
+            "scenario": "BGP基础配置",
+            "requires_3_devices": false,
+            "reason": "BGP基础配置只需要2个设备：\n- DUT1：BGP路由学习者（AS 100）\n- DUT2：BGP路由发布者（AS 200）\n- 测试仪：连接DUT1和DUT2，用于流量验证",
+            "conclusion": "使用2设备拓扑：DUT1 --- DUT2"
+          }
+        },
+        "decision_2_device_roles": {
+          "question": "决策2：设备角色分配",
+          "roles": {
+            "DUT1": {
+              "role": "BGP路由学习者（AS 100）",
+              "as_number": 100,
+              "responsibility": "学习DUT2发布的BGP路由，用于流量转发",
+              "configuration": "bgp 100，peer 10.1.1.2 as-number 200"
+            },
+            "DUT2": {
+              "role": "BGP路由发布者（AS 200）",
+              "as_number": 200,
+              "responsibility": "发布BGP路由到DUT1",
+              "configuration": "bgp 200，peer 10.1.1.1 as-number 100，network 192.168.1.0 24，network 192.168.2.0 24"
+            }
+          }
+        },
+        "decision_3_tester_connection": {
+          "question": "决策3：测试仪连接（黄金法则）",
+          "golden_rule": {
+            "principle": "⭐⭐⭐ 流量验证从学习者侧发送 ⭐⭐⭐",
+            "correct_design": {
+              "description": "正确设计：测试仪连接DUT1和DUT2",
+              "connection": "TestMaster1.PORT1 --- DUT1, TestMaster1.PORT2 --- DUT2",
+              "reason": "DUT1学习BGP路由，从DUT1侧发送流量可以验证：\n1. DUT1学到BGP路由\n2. 流量通过BGP路由转发到DUT2\n3. DUT2有直连路由，流量能到达测试仪PORT2",
+              "traffic_flow": "TestMaster1.PORT1 → DUT1 → DUT2 → TestMaster1.PORT2"
+            }
+          }
+        }
+      }
+    },
+
+    "phase_3_traffic_verification_design": {
+      "phase_name": "📦 第3阶段：流量验证设计",
+      "verification_path": {
+        "path_description": "流量路径设计",
+        "step_by_step": [
+          {
+            "step": 1,
+            "description": "起点：测试仪PORT1",
+            "device": "TestMaster1.PORT1",
+            "connection": "连接到DUT1",
+            "ip_address": "192.168.100.2/24"
+          },
+          {
+            "step": 2,
+            "description": "第1跳：DUT1（BGP学习者）",
+            "device": "DUT1",
+            "function": "查找BGP路由 192.168.1.0/24，下一跳指向DUT2（10.1.1.2）",
+            "note": "DUT1需要配置直连路由到测试仪PORT1的网段"
+          },
+          {
+            "step": 3,
+            "description": "第2跳：DUT2（BGP发布者）",
+            "device": "DUT2",
+            "function": "收到流量，发现192.168.1.0/24是直连路由，将流量转发到测试仪PORT2",
+            "interface": "G1/0/2",
+            "ip_address": "192.168.1.1/24"
+          },
+          {
+            "step": 4,
+            "description": "终点：测试仪PORT2",
+            "device": "TestMaster1.PORT2",
+            "connection": "连接到DUT2",
+            "ip_address": "192.168.1.2/24",
+            "function": "接收流量，验证丢包率<1%"
+          }
+        ],
+        "visual_representation": "TestMaster1.PORT1 → DUT1 → DUT2 → TestMaster1.PORT2"
+      },
+      "traffic_destination": {
+        "question": "流量目的地址选择",
+        "correct_choice": {
+          "description": "✅ 正确：测试仪PORT2的IP地址",
+          "example": "192.168.1.2（测试仪PORT2的IP）",
+          "reason": "流量目的地址是测试仪自身的IP，流量会到达DUT2，然后被测试仪PORT2接收"
+        }
+      },
+      "verification_criteria": {
+        "description": "验证成功标准（4层验证）",
+        "layer_1": {
+          "layer_name": "第1层：直连路由验证",
+          "purpose": "验证基础连通性",
+          "verification_commands": [
+            "display ip routing-table protocol direct"
+          ],
+          "expected_output": "显示直连路由 10.1.1.0/24（DUT1-DUT2链路）和 192.168.100.0/24（DUT1-测试仪PORT1）"
+        },
+        "layer_2": {
+          "layer_name": "第2层：BGP路由学习验证",
+          "purpose": "验证BGP路由学习",
+          "verification_commands": [
+            "display bgp routing-table ipv4",
+            "display ip routing-table protocol bgp"
+          ],
+          "expected_output": [
+            "DUT1显示：学到BGP路由 192.168.1.0/24 和 192.168.2.0/24（来自DUT2），下一跳为10.1.1.2",
+            "BGP邻居状态为Established"
+          ]
+        },
+        "layer_3": {
+          "layer_name": "第3层：ARP/FIB验证",
+          "purpose": "验证硬件转发",
+          "verification_commands": [
+            "display arp",
+            "display fib"
+          ],
+          "expected_output": [
+            "DUT1的ARP表包含10.1.1.2（DUT2）的邻居项",
+            "DUT1的FIB表包含 192.168.1.0/24，下一跳为10.1.1.2"
+          ]
+        },
+        "layer_4": {
+          "layer_name": "第4层：流量验证",
+          "purpose": "验证端到端转发",
+          "verification_method": "使用测试仪发送ICMP流量",
+          "traffic_config": {
+            "source": "TestMaster1.PORT1",
+            "destination": "192.168.1.2（测试仪PORT2）",
+            "packet_count": 1000,
+            "packet_type": "ICMP Echo Request"
+          },
+          "expected_result": "TestMaster1.PORT2收到≥1000个响应包，丢包率<1%"
+        }
+      }
+    },
+
+    "phase_4_test_case_generation": {
+      "phase_name": "📝 第4阶段：生成测试用例",
+      "generated_test_case": {
+        "module_name": "BGP基础配置",
+        "test_background": {
+          "topology": {
+            "type": "2设备线性组网（AS 100 --- AS 200）",
+            "topo_file": "default.topox",
+            "devices": [
+              "DUT1 (BGP路由学习者，AS 100)",
+              "DUT2 (BGP路由发布者，AS 200)",
+              "TestMaster1 (流量验证)"
+            ],
+            "as_numbers": {
+              "DUT1": "AS 100",
+              "DUT2": "AS 200"
+            }
+          },
+          "interface_connectivity": [
+            {
+              "device": "DUT1",
+              "interface": "GigabitEthernet1/0/1",
+              "ip_address": "10.1.1.1/24",
+              "peer_device": "DUT2",
+              "peer_interface": "GigabitEthernet1/0/2",
+              "peer_ip_address": "10.1.1.2/24",
+              "purpose": "BGP邻居建立链路"
+            },
+            {
+              "device": "DUT1",
+              "interface": "GigabitEthernet1/0/3",
+              "ip_address": "192.168.100.1/24",
+              "peer_device": "TestMaster1",
+              "peer_interface": "PORT1",
+              "peer_ip_address": "192.168.100.2/24",
+              "purpose": "连接测试仪，用于流量发送"
+            },
+            {
+              "device": "DUT2",
+              "interface": "GigabitEthernet1/0/3",
+              "ip_address": "192.168.1.1/24",
+              "peer_device": "TestMaster1",
+              "peer_interface": "PORT2",
+              "peer_ip_address": "192.168.1.2/24",
+              "purpose": "连接测试仪，用于流量接收"
+            }
+          ],
+          "tester_config": {
+            "tester_type": "Spirent TestCenter",
+            "tester_ports": [
+              {
+                "port_id": "PORT1",
+                "port_type": "L23流量接口",
+                "ip_address": "192.168.100.2/24",
+                "role": "流量发送端口",
+                "connection": {
+                  "target_device": "DUT1",
+                  "target_interface": "GigabitEthernet1/0/3"
+                }
+              },
+              {
+                "port_id": "PORT2",
+                "port_type": "L23流量接口",
+                "ip_address": "192.168.1.2/24",
+                "role": "流量接收端口",
+                "connection": {
+                  "target_device": "DUT2",
+                  "target_interface": "GigabitEthernet1/0/3"
+                }
+              }
+            ],
+            "traffic_flow": "PORT1发包 → DUT1 → DUT2 → PORT2收包",
+            "verification_side": "DUT1侧（BGP学习者侧）⭐"
+          },
+          "base_config": {
+            "protocol_process": {
+              "DUT1": "BGP进程100，peer 10.1.1.2 as-number 200",
+              "DUT2": "BGP进程200，peer 10.1.1.1 as-number 100，network 192.168.1.0 24，network 192.168.2.0 24"
+            },
+            "neighbor_status": {
+              "DUT1-DUT2": "BGP邻居建立，状态Established"
+            },
+            "route_advertisement": {
+              "DUT2": "发布BGP路由 192.168.1.0/24 和 192.168.2.0/24",
+              "DUT1": "学习BGP路由 192.168.1.0/24 和 192.168.2.0/24，下一跳为10.1.1.2"
+            },
+            "static_route": {
+              "DUT1": "配置静态路由：ip route-static 192.168.100.0 24 0.0.0.0（直连）",
+              "note": "DUT1需要配置到测试仪PORT1的直连路由，确保流量可达"
+            }
+          }
+        },
+        "test_cases": [
+          {
+            "test_id": "TC_BGP_BASIC_001",
+            "test_name": "BGP邻居建立与路由学习验证",
+            "test_objective": "验证BGP邻居建立和路由学习功能，确认DUT1能学习到DUT2发布的BGP路由，且流量能正常转发",
+            "steps": [
+              {
+                "step": 1,
+                "action": "配置BGP进程和邻居",
+                "description": "在DUT1上配置BGP进程100，peer 10.1.1.2 as-number 200；在DUT2上配置BGP进程200，peer 10.1.1.1 as-number 100",
+                "expected": "DUT1和DUT2的BGP邻居状态为Established。命令：display bgp peer，输出显示BGP邻居状态为Established"
+              },
+              {
+                "step": 2,
+                "action": "在DUT2上发布BGP路由",
+                "description": "在DUT2上配置network命令，发布路由 192.168.1.0/24 和 192.168.2.0/24",
+                "expected": "DUT1学到DUT2发布的BGP路由。命令：display bgp routing-table ipv4，输出显示DUT1学到 192.168.1.0/24 和 192.168.2.0/24，下一跳为10.1.1.2"
+              },
+              {
+                "step": 3,
+                "action": "验证直连路由",
+                "description": "在DUT1上查看直连路由表，验证到测试仪PORT1的直连路由存在",
+                "expected": "在DUT1上查看直连路由表。命令：display ip routing-table protocol direct，输出显示直连路由 192.168.100.0/24 存在，接口为GigabitEthernet1/0/3"
+              },
+              {
+                "step": 4,
+                "action": "验证BGP路由下一跳可达性",
+                "description": "在DUT1上验证BGP路由的下一跳（10.1.1.2）在直连路由网段内",
+                "expected": "在DUT1上查看直连路由表。命令：display ip routing-table protocol direct，输出显示直连路由 10.1.1.0/24 存在，包含BGP下一跳10.1.1.2。在DUT1上查看ARP表。命令：display arp 10.1.1.2，输出显示10.1.1.2的ARP表项已学习"
+              },
+              {
+                "step": 5,
+                "action": "流量验证：从DUT1侧发送流量到DUT2侧测试仪",
+                "description": "从测试仪PORT1（连接DUT1）发送1000个ICMP请求包到 192.168.1.2（测试仪PORT2的IP），验证PORT2收包情况",
+                "expected": "在DUT1上查看FIB表。命令：display fib 192.168.1.0，输出显示路由已下发到FIB，下一跳为10.1.1.2。从测试仪PORT1发送1000个ICMP Echo Request包，源地址192.168.100.2，目的地址192.168.1.2，测试仪PORT2收到≥1000个ICMP Echo Reply包，丢包率<1%，验证流量能通过BGP路由正常转发"
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    "key_takeaways": {
+      "summary": "思维链关键要点",
+      "points": [
+        "⭐ BGP基础配置使用2设备拓扑：DUT1（学习者）--- DUT2（发布者）",
+        "⭐ 流量验证从学习者侧（DUT1）发送，验证BGP路由学习后的转发能力",
+        "⭐ 流量目的地址是测试仪PORT2的IP，流量会到达DUT2并被测试仪接收",
+        "⭐ 必须配置直连路由：DUT1需要到测试仪PORT1的直连路由",
+        "⭐ 验证必须包含4层：直连路由 → BGP学习 → ARP → 流量验证"
+      ]
+    }
+  }
+}

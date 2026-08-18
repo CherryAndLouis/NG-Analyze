@@ -1,0 +1,349 @@
+[2026-05-20 22:41:52] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:41:52] [TestCase] [info] Index: 20.1.11.19.2.1.1.1，20.1.11.19.2.1.1.2，20.1.11.19.2.1.1.3，20.1.11.19.2.1.2.1,20.1.11.19.2.1.2.3，20.1.11.19.2.1.2.4，20.1.11.19.2.1.2.5
+Title: 用例2.1.1.1 autolearn下对报文的处理/2.1.1.2autolearn模式下配置、删除端口最大安全mac数的关系/2.1.1.3使能autolearn，同一vlan下的多个端口学习到同一mac,后学习到的mac被丢弃/2.1.2.1autolearn模式下安全mac的学习和保存/
+				/2.1.2.3/2.1.2.4端口安全autolearn与secure切换/2.1.2.5端口安全未使能、非autolearn、安全mac已满或设为静态/黑洞mac时，添加安全mac失败
+Level: 3
+Weight: 5
+Module: Port-Security
+Type: FUN
+Design: autolearn基本功能，autolearn与安全mac
+Author: weiwei kf9811 2023/6/16 V9补齐V7
+Limitation: SimwareV9Device 
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/2600f493/Port-Security_20.1.11.19_3.topo/231681/30.1.11.19_Port-Security/Port-Security_20.1.11.19.2.1.1.1_new_1_1_3.tcl
+[2026-05-20 22:41:52] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 22:41:52] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 22:41:52] [GENERAL] [info] Cannot find diagnosis file for current module "Port-Security",
+which is "/port-security.dwf"!
+[2026-05-20 22:41:52] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 22:41:52] [GENERAL] [info] 逻辑设备列表
+DUT3 Radius HOST DUT1 DUT2
+[2026-05-20 22:41:52] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device Radius SpecialServer HOST LocalHost DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 22:41:52] [GENERAL] [info] 逻辑连接设备列表
+DUT3 Radius HOST DUT1 DUT2
+[2026-05-20 22:41:52] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 PORT1 Radius PORT1 HOST PORT0 DUT1 {PORT3 PORT4 PORT1 PORT2} DUT2 PORT1
+[2026-05-20 22:41:52] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {}} Radius {PORT1 {}} HOST {PORT0 {}} DUT1 {PORT1 {} PORT2 {} PORT3 {} PORT4 {}} DUT2 {PORT1 {}}
+[2026-05-20 22:41:52] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT1 PORT2 Radius PORT1} 2 {DUT1 PORT3 DUT3 PORT1} 3 {DUT1 PORT4 HOST PORT0}
+[2026-05-20 22:41:52] [GENERAL] [info] 逻辑连接名称列表
+0 Link1 1 Link2 2 link3 3 link4
+[2026-05-20 22:41:52] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {} 3 {}
+[2026-05-20 22:41:52] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 22:41:52] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 22:41:52] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 22:41:52] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L2)} {DUT1 PORT2 Ethernet(L3)} {DUT1 PORT3 Ethernet(L2)} {DUT1 PORT4 Ethernet(L2)} {DUT2 PORT1 Ethernet(L3)} {DUT3 PORT1 Ethernet(L3)}"
+[2026-05-20 22:41:52] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 22:41:52] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 22:41:52] [GENERAL] [info] topo_find calling......
+[2026-05-20 22:41:52] [GENERAL] [info] topo_find called!
+[2026-05-20 22:41:52] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 22:41:54] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 22:41:54] [Topology] [info] Name: Port-Security_20.1.11.19_3.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+HOST LocalHost
+Radius  SpecialServer
+Link1, DUT1 PORT1, DUT2 PORT1
+Link2, DUT1 PORT2, Radius PORT1
+link3, DUT1 PORT3, DUT3 PORT1
+link4, DUT1 PORT4, HOST PORT0
+Picture: ./topos/Port-Security_20.1.11.19_3_20260520224152.png
+Map: DUT3 <===> DUT2 [10.141.187.230:20688]
+  PORT1 <----> GigabitEthernet2/0/0
+Radius <===> SPEServer
+  PORT1 <----> 0000
+HOST <===> LocalHost_187_231_2
+  PORT0 <----> 0003
+DUT1 <===> DUT1 [10.141.187.230:20672,10.141.187.230:20673]
+  PORT1 <----> GigabitEthernet2/0/2
+  PORT2 <----> GigabitEthernet2/0/1
+  PORT3 <----> GigabitEthernet2/0/0
+  PORT4 <----> GigabitEthernet2/0/3
+DUT2 <===> DUT3 [10.141.187.230:20656]
+  PORT1 <----> GigabitEthernet2/0/0
+
+Alias: 
+[2026-05-20 22:41:54] [GENERAL] [info] Initializing Local host "HOST" ......
+[2026-05-20 22:41:54] [GENERAL] [info] IP address of logic interface "PORT0" of device "HOST" has configured as "143.95.86.4/16 2003:4B77::4/64"
+[2026-05-20 22:41:54] [GENERAL] [info] 初始化localhost设备类对象HOST(打开并设置活跃通道)
+[2026-05-20 22:41:54] [GENERAL] [info] Local host "HOST" has been initialized!
+[2026-05-20 22:41:54] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 22:41:58] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041745_2 成功！
+[2026-05-20 22:42:03] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041745 成功！
+[2026-05-20 22:42:04] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 22:42:04] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "193.79.150.222/16 3203:7A9:34D6:BFF8:2ADB:539B:DE1D:8E07/64"
+[2026-05-20 22:42:04] [GENERAL] [info] IP address of logic interface "PORT4" of device "DUT1" has configured as "143.95.86.1/16 2003:4B77::1/64"
+[2026-05-20 22:42:04] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "219.237.43.217/16 31CE:FDBD:88BC:394D:4BB1:B33:AFD9:8FDE/64"
+[2026-05-20 22:42:04] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "144.120.29.1/16 2003:DFD0::1/64"
+[2026-05-20 22:42:28] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 22:42:30] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 22:42:30] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 22:42:30] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 22:42:30] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 22:42:34] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231681_42041745 成功！
+[2026-05-20 22:42:35] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 22:42:35] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "219.237.0.1/16 31CE:FDBD:88BC:394D::1/64"
+[2026-05-20 22:42:56] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 22:42:56] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-20 22:43:00] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231681_42041745 成功！
+[2026-05-20 22:43:01] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 22:43:01] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "193.79.0.1/16 3203:7A9:34D6:BFF8::1/64"
+[2026-05-20 22:43:22] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-20 22:43:22] [GENERAL] [info] Initializing Remote host "Radius" ......
+[2026-05-20 22:43:22] [GENERAL] [info] IP address of logic interface "PORT1" of device "Radius" has configured as "144.120.29.2/16 2003:DFD0::2/64"
+[2026-05-20 22:43:22] [GENERAL] [info] PC Server "Radius" has been initialized!
+[2026-05-20 22:43:22] [Device] [info] 设备版本信息:
+[2026-05-20 22:43:22] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 22:43:27] [Step] [info] Index: 1
+Description: 2.1.1.1autolearn模式下对报文的处理
+[2026-05-20 22:43:35] [GENERAL] [info] 22:43:35 : WAIT等待 5s...
+[2026-05-20 22:43:41] [GENERAL] [info] Custom check arguments expr [string first $SecureMac $command]!= -1 failed!
+[2026-05-20 22:43:41] [Check] [info] Index: 1.1
+Description: autolearn模式下，对于原MAC未知的报文端口会进行原MAC地址学习并保存为安全MAC
+Result: failed
+[2026-05-20 22:43:41] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "检查$command中是否包含此索引，未包含请打开操作日志"
+[2026-05-20 22:43:41] [GENERAL] [info] 测试调试信息：  检查[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]interface GigabitEthernet2/0/2
+
+[H3C-GigabitEthernet2/0/2]display this
+
+#
+
+interface GigabitEthernet2/0/2
+
+ port link-mode bridge
+
+ port access vlan 3
+
+ combo enable copper
+
+ port-security max-mac-count 2
+
+ port-security port-mode autolearn
+
+ port-security max-mac-count 2 vlan 3
+
+#
+
+return
+
+[H3C-GigabitEthernet2/0/2]return
+
+<H3C>中是否包含此索引，未包含请打开操作日志
+[2026-05-20 22:43:41] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+SecureMac: port-security mac-address security sticky 0001-0001-0001 vlan 3
+command: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]interface GigabitEthernet2/0/2
+
+[H3C-GigabitEthernet2/0/2]display this
+
+#
+
+interface GigabitEthernet2/0/2
+
+ port link-mode bridge
+
+ port access vlan 3
+
+ combo enable copper
+
+ port-security max-mac-count 2
+
+ port-security port-mode autolearn
+
+ port-security max-mac-count 2 vlan 3
+
+#
+
+return
+
+[H3C-GigabitEthernet2/0/2]return
+
+<H3C>
+[2026-05-20 22:43:47] [GENERAL] [info] 22:43:47 : WAIT等待 10s...
+[2026-05-20 22:43:49] [Check] [info] Index: 1.2
+Description: 安全mac数目小于最大安全mac数目时会继续学习源mac未知地址
+Result: skip
+[2026-05-20 22:43:49] [Check] [info] Index: 1.2
+Description: 安全mac数目小于最大安全mac数目时会继续学习源mac未知地址
+Result: skip
+[2026-05-20 22:43:59] [GENERAL] [info] 22:43:59 : WAIT等待 10s...
+[2026-05-20 22:44:01] [GENERAL] [info] 22:44:01 : WAIT等待 3s...
+[2026-05-20 22:44:01] [Check] [info] Index: 1.3
+Description: 端口学习到的安全数目等于最大mac数时，端口安全状态切换为secure，收到源mac未知报文不在学习
+Result: skip
+[2026-05-20 22:44:01] [Check] [info] Index: 1.3
+Description: 端口学习到的安全数目等于最大mac数时，端口安全状态切换为secure，收到源mac未知报文不在学习
+Result: skip
+[2026-05-20 22:44:11] [Step] [info] Index: 2
+Description: 同一vlan下的多个端口学习到同一mac，后学习到的丢弃
+[2026-05-20 22:44:31] [Check] [info] Index: 2.1
+Description: 同一vlan下的多个端口学习同一mac，只能有一个端口学习到
+Result: skip
+[2026-05-20 22:44:31] [Check] [info] Index: 2.2
+Description: 同一vlan下的多个端口学习同一mac，另一个一个端口学习不到
+Result: skip
+[2026-05-20 22:44:49] [Check] [info] Index: 2.3
+Description: 不同一vlan下的端口学习同一mac,各个端口都能学习到该mac地址
+Result: skip
+[2026-05-20 22:44:49] [Check] [info] Index: 2.4
+Description: 不同一vlan下的端口学习同一mac,各个端口都能学习到该mac地址
+Result: skip
+[2026-05-20 22:44:49] [Step] [info] Index: 3
+Description: autolearn模式下安全mac的学习和保存
+[2026-05-20 22:44:53] [Check] [info] Index: 3.1
+Description: 设备可以学习到源mac未知的mac地址
+Result: skip
+[2026-05-20 22:45:12] [Check] [info] Index: 3.2
+Description: 设备重启可仍然可以查看到之前学习到的mac地址
+Result: skip
+[2026-05-20 22:45:12] [Check] [info] Index: 3.2
+Description: 设备重启可仍然可以查看到之前学习到的mac地址
+Result: skip
+[2026-05-20 22:48:50] [Check] [info] Index: 3.3
+Description: 验证能够学习到手工配置的地址
+Result: skip
+[2026-05-20 22:48:50] [GENERAL] [info] 22:48:50 : WAIT等待 20s...
+[2026-05-20 22:48:50] [Check] [info] Index: 3.4
+Description: 验证安全mac老化功能，此时验证之前学习到的mac地址不存在
+Result: skip
+[2026-05-20 22:48:50] [Step] [info] Index: 4
+Description: 端口状态autolearn与secure的切换
+[2026-05-20 22:48:56] [Check] [info] Index: 4.1
+Description: 端口安全状态切换为secure状态
+Result: skip
+[2026-05-20 22:48:57] [Check] [info] Index: 4.2
+Description: 端口安全状态切换为secure状态
+Result: skip
+[2026-05-20 22:48:58] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/2]undo port-security mac-address security
+[2026-05-20 22:48:59] [Check] [info] Index: 4.3
+Description: 端口安全状态切换为autolearn状态
+Result: skip
+[2026-05-20 22:49:00] [GENERAL] [info] 22:49:00 : WAIT等待 5s...
+[2026-05-20 22:49:01] [Check] [info] Index: 4.4
+Description: 收到原未知报文继续学习
+Result: skip
+[2026-05-20 22:49:01] [Step] [info] Index: 5
+Description: 2.1.2.5
+[2026-05-20 22:49:13] [GENERAL] [info] 22:49:13 : WAIT等待 5s...
+[2026-05-20 22:49:15] [GENERAL] [info] 22:49:15 : WAIT等待 3s...
+[2026-05-20 22:49:15] [Check] [info] Index: 5.1
+Description: 验证端口下未学习到安全mac
+Result: skip
+[2026-05-20 22:49:15] [Check] [info] Index: 5.1
+Description: 验证端口下未学习到安全mac
+Result: skip
+[2026-05-20 22:49:24] [GENERAL] [info] 22:49:24 : WAIT等待 5s...
+[2026-05-20 22:49:25] [GENERAL] [info] 22:49:25 : WAIT等待 3s...
+[2026-05-20 22:49:25] [Check] [info] Index: 5.2
+Description: 验证端口下未学习到安全mac
+Result: skip
+[2026-05-20 22:49:25] [Check] [info] Index: 5.2
+Description: 验证端口下未学习到安全mac
+Result: skip
+[2026-05-20 22:49:27] [GENERAL] [info] 22:49:27 : WAIT等待 3s...
+[2026-05-20 22:49:27] [Check] [info] Index: 5.3
+Description: 手工添加安全mac失败
+Result: skip
+[2026-05-20 22:49:27] [Check] [info] Index: 5.3
+Description: 手工添加安全mac失败
+Result: skip
+[2026-05-20 22:49:32] [GENERAL] [info] 22:49:32 : WAIT等待 3s...
+[2026-05-20 22:49:32] [Check] [info] Index: 5.4
+Description: 手工添加安全mac失败
+Result: skip
+[2026-05-20 22:49:32] [Check] [info] Index: 5.4
+Description: 手工添加安全mac失败
+Result: skip
+[2026-05-20 22:49:36] [Check] [info] Index: 5.5
+Description: 手工添加安全mac失败
+Result: skip
+[2026-05-20 22:49:36] [Check] [info] Index: 5.5
+Description: 手工添加安全mac失败
+Result: skip
+[2026-05-20 22:49:59] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:49:59] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:49:59] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:50:00] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 22:50:00] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:50:00] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:50:37] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:50:37] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:50:37] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:50:37] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:50:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 22:50:40] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 22:50:41] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 22:50:41] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 22:50:41] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 22:50:41] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:50:47] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:50:47] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:50:47] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:50:48] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 22:50:48] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:50:48] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:50:53] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-20 22:50:53] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{vlan 4} {interface Vlan-interface4} {interface GigabitEthernet2/0/0?shutdown} {interface GigabitEthernet2/0/2?shutdown}".
+[2026-05-20 22:50:53] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-20 22:50:57] [GENERAL] [info] 
+[2026-05-20 22:50:57] [TestCase] [info] CHECK项执行时间: 0.127s
+[2026-05-20 22:50:57] [TestCase] [info] 测试结论: NG
+[2026-05-20 22:50:57] [TestCase] [info] ERROR: 0
+WARNING: 8
+NOTICE: 0
+[2026-05-20 22:50:57] [TestCase] [info] 配置清除: No
+[2026-05-20 22:50:57] [TestCase] [info] 资源检查: Yes
+[2026-05-20 22:50:57] [Device] [info] 设备窗口日志:
+[2026-05-20 22:50:57] [Device] [info] DUT3: <a href="DUT2_231681_42041745_20260520224301.log" target="_blank">DUT2_231681_42041745_20260520224301</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42041745_2_20260520224204.log" target="_blank">DUT1_231681_42041745_2_20260520224204</a><div>&nbsp;</div><a href="DUT1_231681_42041745_20260520224204.log" target="_blank">DUT1_231681_42041745_20260520224204</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231681_42041745_20260520224235.log" target="_blank">DUT3_231681_42041745_20260520224235</a><div>&nbsp;</div>
+[2026-05-20 22:50:57] [TestInstrument] [info] TestMaster: <a href="TestMaster_Port-Security_20.1.11.19.2.1.1.1_new_1_1_3_20260520224152.xml" target="_blank">TestMaster_Port-Security_20.1.11.19.2.1.1.1_new_1_1_3_20260520224152</a><div>&nbsp;</div>
+[2026-05-20 22:50:57] [GENERAL] [info] TestCase End

@@ -1,0 +1,110 @@
+[2026-05-20 14:51:00] [GENERAL] [info] TestCase Begin
+[2026-05-20 14:51:00] [TestCase] [info] Index: 20.1.7.4.1.z.3
+Title: hh3cARPTrapIPConflictAlarm功能；hh3cARPTrapIPConflictAlarm功能
+Level: 3
+Weight: 1
+Module: ETHARP
+Type: Function
+Design: hh3cARPTrapIPConflictAlarm功能；hh3cARPTrapIPConflictAlarm功能
+Author: sunguirong 13074
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231636/45543037/ETHARP_20.1.7.1_26.topo/231636/tcl/ETHARP_20.1.7.1.1.z.3_1_1_26.tcl
+[2026-05-20 14:51:00] [Topology] [info] Name: ETHARP_20.1.7.1_26.topo
+Description: DUT1 CmwV9Device 
+STC TestInstrument
+HOST   LocalHost
+
+link1, DUT1 PORT1, STC PORT1        
+link2, DUT1 PORT2, HOST PORT1
+Picture: ./topos/ETHARP_20.1.7.1_26_20260520143934.png
+Map: HOST <===> LocalHost_42_79_1
+  PORT1 <----> 0002*
+DUT1 <===> DUT1 [10.144.42.2:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+STC <===> TestMaster_42_80 [10.144.42.80]
+  PORT1 <----> GigabitEthernet0/0/10/C*
+
+Alias: 
+[2026-05-20 14:51:03] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231636_42031370 成功！
+[2026-05-20 14:51:05] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 14:51:05] [Device] [info] 设备版本信息:
+[2026-05-20 14:51:05] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 14:51:11] [Step] [info] Index: 1
+Description: 三层物理接口，使能snmp-agent trap enable arp local-conflict，hh3cARPTrapIPConflictAlarm故障告警和hh3cARPTrapIPConflictResume恢复告警功能测试
+[2026-05-20 14:51:22] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapIPConflictAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapIPConflictAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapLocalConflictIf.0: $l3intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapLocalConflictIP.0: $addr(DUT1,PORT1)" $info1 ]==1 && [ regexp "hh3cARPTrapLocalSrcMac.0: $SMAC1" $info1 ]==1 &&  [ regexp "hh3cARPTrapLocalPeVlan.0: 65535" $info1 ]==1 && [ regexp "hh3cARPTrapLocalCeVlan.0: 65535" $info1 ]==1 failed!
+[2026-05-20 14:51:22] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 14:51:27] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapIPConflictAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapIPConflictAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapLocalConflictIf.0: $l3intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapLocalConflictIP.0: $addr(DUT1,PORT1)" $info1 ]==1 && [ regexp "hh3cARPTrapLocalSrcMac.0: $SMAC1" $info1 ]==1 &&  [ regexp "hh3cARPTrapLocalPeVlan.0: 65535" $info1 ]==1 && [ regexp "hh3cARPTrapLocalCeVlan.0: 65535" $info1 ]==1 failed!
+[2026-05-20 14:51:27] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 14:51:32] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapIPConflictAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapIPConflictAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapLocalConflictIf.0: $l3intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapLocalConflictIP.0: $addr(DUT1,PORT1)" $info1 ]==1 && [ regexp "hh3cARPTrapLocalSrcMac.0: $SMAC1" $info1 ]==1 &&  [ regexp "hh3cARPTrapLocalPeVlan.0: 65535" $info1 ]==1 && [ regexp "hh3cARPTrapLocalCeVlan.0: 65535" $info1 ]==1 failed!
+[2026-05-20 14:51:32] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 14:51:37] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapIPConflictAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapIPConflictAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapLocalConflictIf.0: $l3intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapLocalConflictIP.0: $addr(DUT1,PORT1)" $info1 ]==1 && [ regexp "hh3cARPTrapLocalSrcMac.0: $SMAC1" $info1 ]==1 &&  [ regexp "hh3cARPTrapLocalPeVlan.0: 65535" $info1 ]==1 && [ regexp "hh3cARPTrapLocalCeVlan.0: 65535" $info1 ]==1 failed!
+[2026-05-20 14:51:37] [Check] [info] Index: 1.1
+Description: 检查本机IP地址冲突时，上报hh3cARPTrapIPConflictAlarm故障告警，内容正确
+Result: failed
+[2026-05-20 14:51:37] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "info1:$info1"
+[2026-05-20 14:51:37] [GENERAL] [info] 测试调试信息：  info1:<H3C>
+[2026-05-20 14:51:37] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(HOST,PORT1): 145.195.159.4
+l3intf(DUT1,PORT1): GigabitEthernet2/0/0
+addr(DUT1,PORT1): 144.141.2.1
+info1: <H3C>
+hh3cARPTrapIPConflictAlarmOid: 1.3.6.1.4.1.25506.2.217.2.1.0.5
+SMAC1: 0001-0002-0003
+[2026-05-20 14:51:38] [GENERAL] [info] 14:51:38 : WAIT等待 185s...
+[2026-05-20 14:51:38] [Check] [info] Index: 1.2
+Description: 检查本机IP地址冲突消除时，上报hh3cARPTrapIPConflictResume恢复告警，内容正确
+Result: skip
+[2026-05-20 14:51:40] [Step] [info] Index: 2
+Description: 三层物理接口，去使能snmp-agent trap enable arp local-conflict，hh3cARPTrapIPConflictAlarm故障告警和hh3cARPTrapIPConflictResume恢复告警功能测试
+[2026-05-20 14:51:51] [Check] [info] Index: 2.1
+Description: 检查本机IP地址冲突时，不会上报hh3cARPTrapIPConflictAlarm故障告警
+Result: skip
+[2026-05-20 14:51:51] [GENERAL] [info] 14:51:51 : WAIT等待 185s...
+[2026-05-20 14:51:51] [Check] [info] Index: 2.2
+Description: 检查本机IP地址冲突消除时，不会上报hh3cARPTrapIPConflictResume恢复告警
+Result: skip
+[2026-05-20 14:52:02] [Step] [info] Index: 3
+Description: VLAN接口，使能snmp-agent trap enable arp local-conflict，hh3cARPTrapIPConflictAlarm故障告警和hh3cARPTrapIPConflictResume恢复告警功能测试
+[2026-05-20 14:52:13] [Check] [info] Index: 3.1
+Description: 检查本机IP地址冲突时，上报hh3cARPTrapIPConflictAlarm故障告警，内容正确
+Result: skip
+[2026-05-20 14:52:13] [GENERAL] [info] 14:52:13 : WAIT等待 185s...
+[2026-05-20 14:52:13] [Check] [info] Index: 3.2
+Description: 检查本机IP地址冲突消除时，上报hh3cARPTrapIPConflictResume恢复告警，内容正确
+Result: skip
+[2026-05-20 14:52:15] [Step] [info] Index: 4
+Description: VLAN接口，去使能snmp-agent trap enable arp local-conflict，hh3cARPTrapIPConflictAlarm故障告警和hh3cARPTrapIPConflictResume恢复告警功能测试
+[2026-05-20 14:52:27] [Check] [info] Index: 4.1
+Description: 检查本机IP地址冲突时，不会上报hh3cARPTrapIPConflictAlarm故障告警
+Result: skip
+[2026-05-20 14:52:27] [GENERAL] [info] 14:52:27 : WAIT等待 185s...
+[2026-05-20 14:52:28] [Check] [info] Index: 4.2
+Description: 检查本机IP地址冲突消除时，不会上报hh3cARPTrapIPConflictResume恢复告警
+Result: skip
+[2026-05-20 14:52:48] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:52:48] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:52:48] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 14:52:49] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 14:52:49] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 14:52:49] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 14:52:52] [GENERAL] [info] 
+[2026-05-20 14:52:52] [TestCase] [info] CHECK项执行时间: 15.109s
+[2026-05-20 14:52:52] [TestCase] [info] 测试结论: NG
+[2026-05-20 14:52:52] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 14:52:52] [TestCase] [info] 配置清除: Yes
+[2026-05-20 14:52:52] [TestCase] [info] 资源检查: Yes
+[2026-05-20 14:52:52] [Device] [info] 设备窗口日志:
+[2026-05-20 14:52:52] [Device] [info] DUT1: <a href="DUT1_231636_42031370_20260520145100.log" target="_blank">DUT1_231636_42031370_20260520145100</a><div>&nbsp;</div>
+[2026-05-20 14:52:52] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.1.z.3_1_1_26_20260520145100.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.1.z.3_1_1_26_20260520145100</a><div>&nbsp;</div>
+[2026-05-20 14:52:52] [GENERAL] [info] TestCase End

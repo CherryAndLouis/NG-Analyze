@@ -1,0 +1,115 @@
+[2026-05-20 14:53:01] [GENERAL] [info] TestCase Begin
+[2026-05-20 14:53:02] [TestCase] [info] Index: 20.1.7.4.1.z.4
+Title: hh3cARPTrapSlotThresholdAlarm功能；hh3cARPTrapSlotThresholdResume功能
+Level: 3
+Weight: 1
+Module: ETHARP
+Type: Function
+Design: hh3cARPTrapSlotThresholdAlarm功能；hh3cARPTrapSlotThresholdResume功能
+Author: sunguirong 13074
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231636/45543037/ETHARP_20.1.7.1_26.topo/231636/tcl/ETHARP_20.1.7.1.1.z.4_1_1_26.tcl
+[2026-05-20 14:53:02] [Topology] [info] Name: ETHARP_20.1.7.1_26.topo
+Description: DUT1 CmwV9Device 
+STC TestInstrument
+HOST   LocalHost
+
+link1, DUT1 PORT1, STC PORT1        
+link2, DUT1 PORT2, HOST PORT1
+Picture: ./topos/ETHARP_20.1.7.1_26_20260520143934.png
+Map: HOST <===> LocalHost_42_79_1
+  PORT1 <----> 0002*
+DUT1 <===> DUT1 [10.144.42.2:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+STC <===> TestMaster_42_80 [10.144.42.80]
+  PORT1 <----> GigabitEthernet0/0/10/C*
+
+Alias: 
+[2026-05-20 14:53:05] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231636_42031370 成功！
+[2026-05-20 14:53:06] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 14:53:06] [Device] [info] 设备版本信息:
+[2026-05-20 14:53:06] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 14:53:16] [Step] [info] Index: 1
+Description: 使能snmp-agent trap enable arp entry-limit，当单板ARP表项大于告警阈值时，上报hh3cARPTrapSlotThresholdAlarm故障告警功能测试
+[2026-05-20 14:53:22] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 01 00 01 00 01 08 06 00 01 08 00 06 04 00 01 00 01 00 01 00 01 7b 00 00 02 00 00 00 00 00 00 7b 00 00 01
+[2026-05-20 14:53:25] [GENERAL] [info] 14:53:25 : WAIT等待 60s...
+[2026-05-20 14:54:27] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display arp slot $slotnum1 count" -include "Total number of entries on slot $slotnum1: $alarm" -checkreturn checkreturn failed!
+[2026-05-20 14:54:27] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 14:54:32] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display arp slot $slotnum1 count" -include "Total number of entries on slot $slotnum1: $alarm" -checkreturn checkreturn failed!
+[2026-05-20 14:54:32] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 14:54:37] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display arp slot $slotnum1 count" -include "Total number of entries on slot $slotnum1: $alarm" -checkreturn checkreturn failed!
+[2026-05-20 14:54:37] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 14:54:43] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display arp slot $slotnum1 count" -include "Total number of entries on slot $slotnum1: $alarm" -checkreturn checkreturn failed!
+[2026-05-20 14:54:43] [Check] [info] Index: 1.1
+Description: 检查单板ARP表项不超过告警阈值
+Result: failed
+[2026-05-20 14:54:43] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "checkreturn:$checkreturn"
+[2026-05-20 14:54:43] [GENERAL] [info] 测试调试信息：  checkreturn: Total number of entries on slot 2: 0
+[2026-05-20 14:54:43] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+slotnum1: 2
+alarm: 8
+[2026-05-20 14:54:43] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display arp slot 2 count, screen: display arp slot 2 count Total number of entries on slot 2: 0<H3C>}
+[2026-05-20 14:54:43] [Check] [info] Index: 1.2
+Description: 检查单板ARP表项不超过告警阈值时，不上报hh3cARPTrapSlotThresholdAlarm故障告警
+Result: skip
+[2026-05-20 14:54:46] [GENERAL] [info] 14:54:46 : WAIT等待 5s...
+[2026-05-20 14:54:47] [Check] [info] Index: 1.3
+Description: 检查单板ARP表项超过告警阈值
+Result: skip
+[2026-05-20 14:54:47] [Check] [info] Index: 1.4
+Description: 检查单板ARP表项超过告警阈值时，上报hh3cARPTrapSlotThresholdAlarm故障告警，内容正确
+Result: skip
+[2026-05-20 14:54:49] [Step] [info] Index: 2
+Description: 当单板ARP表项小于恢复阈值时，上报hh3cARPTrapSlotThresholdResume恢复告警功能测试
+[2026-05-20 14:54:56] [Check] [info] Index: 2.1
+Description: 检查单板ARP表项等于（不小于）恢复阈值
+Result: skip
+[2026-05-20 14:54:56] [Check] [info] Index: 2.2
+Description: 检查单板ARP表项不小于恢复阈值时，不上报hh3cARPTrapSlotThresholdResume恢复告警
+Result: skip
+[2026-05-20 14:54:58] [Check] [info] Index: 2.3
+Description: 检查单板ARP表项小于恢复阈值
+Result: skip
+[2026-05-20 14:54:58] [Check] [info] Index: 2.4
+Description: 检查单板ARP表项小于恢复阈值时，上报hh3cARPTrapSlotThresholdResume恢复告警
+Result: skip
+[2026-05-20 14:55:01] [Step] [info] Index: 3
+Description: 去使能snmp-agent trap enable arp entry-limit，当单板ARP表项大于告警阈值时，不上报hh3cARPTrapSlotThresholdAlarm故障告警功能测试
+[2026-05-20 14:55:07] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 01 00 01 00 01 08 06 00 01 08 00 06 04 00 01 00 01 00 01 00 01 7b 00 00 02 00 00 00 00 00 00 7b 00 00 01
+[2026-05-20 14:55:10] [GENERAL] [info] 14:55:10 : WAIT等待 60s...
+[2026-05-20 14:55:11] [Check] [info] Index: 3.1
+Description: 检查单板ARP表项超过告警阈值
+Result: skip
+[2026-05-20 14:55:11] [Check] [info] Index: 3.2
+Description: 检查单板ARP表项超过告警阈值时，不上报hh3cARPTrapSlotThresholdAlarm故障告警
+Result: skip
+[2026-05-20 14:55:13] [Step] [info] Index: 4
+Description: 当单板ARP表项小于恢复阈值时，不上报hh3cARPTrapSlotThresholdResume恢复告警功能测试
+[2026-05-20 14:55:19] [Check] [info] Index: 4.1
+Description: 检查单板ARP表项小于恢复阈值时，不上报hh3cARPTrapSlotThresholdResume恢复告警
+Result: skip
+[2026-05-20 14:55:40] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:55:40] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:55:40] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 14:55:41] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 14:55:41] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 14:55:41] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 14:55:44] [GENERAL] [info] 
+[2026-05-20 14:55:44] [TestCase] [info] CHECK项执行时间: 16.188s
+[2026-05-20 14:55:44] [TestCase] [info] 测试结论: NG
+[2026-05-20 14:55:44] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 14:55:44] [TestCase] [info] 配置清除: Yes
+[2026-05-20 14:55:44] [TestCase] [info] 资源检查: Yes
+[2026-05-20 14:55:44] [Device] [info] 设备窗口日志:
+[2026-05-20 14:55:44] [Device] [info] DUT1: <a href="DUT1_231636_42031370_20260520145302.log" target="_blank">DUT1_231636_42031370_20260520145302</a><div>&nbsp;</div>
+[2026-05-20 14:55:44] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.1.z.4_1_1_26_20260520145301.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.1.z.4_1_1_26_20260520145301</a><div>&nbsp;</div>
+[2026-05-20 14:55:44] [GENERAL] [info] TestCase End

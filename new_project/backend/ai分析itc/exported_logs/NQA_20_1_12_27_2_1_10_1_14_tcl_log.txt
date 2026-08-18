@@ -1,0 +1,345 @@
+[2026-05-21 02:22:05] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:22:06] [TestCase] [info] Index: 20.1.12.27.2.1.10.1
+Title: IPV4 ICMP-echo支持dhcp探测
+Level: 3
+Weight: 1
+Module: NQA
+Type: FUN
+Design: IPV4 ICMP-echo支持dhcp探测
+			   测试要点：
+			   1、icmp、icmp1同时开启探测，主要链路icmp探测成功，备份链路icmp1探测失败，display nqa statistics admin icmp1查看失败原因是timeout。display track 1查看状态为Positive。display track 2查看状态为Negative。display ip routing-table可以看到静态路由，出接口为DUT1与DUT2直连的接口，路由协议类型为Static。
+			   2、去配置DUT2上与DUT3直连接口的IP地址，等待数秒，NQA探测从主要链路将切换至备份链路，主要链路icmp探测失败，备份链路icmp1探测成功。display nqa statistics admin icmp查看失败原因是timeout。display track 1查看状态为Negative。display track 2查看状态为Positive。display ip routing-table可以看到静态路由，出接口为DUT1与DUT4直连的接口，路由协议类型为Static。
+			   3、配置DUT2上与DUT3直连接口的IP地址，等待数秒，NQA探测从备份链路将切换至主要链路，主要链路icmp探测成功，备份链路icmp1探测失败。display nqa statistics admin icmp查看失败原因是timeout。display track 1查看状态为Negative。display track 2查看状态为Positive。display ip routing-table可以看到静态路由，出接口为DUT1与DUT4直连的接口，路由协议类型为Static。
+                	  
+Author: wangjunjie YS1027 2022/11/24
+Limitation: CmwV9Device
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/81e5979b/NQA_20.1.12.27_14.topo/231684/30.1.12.27_NQA/NQA_20.1.12.27.2.1.10.1_14.tcl
+[2026-05-21 02:22:06] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:22:06] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:22:06] [GENERAL] [info] Cannot find diagnosis file for current module "NQA",
+which is "/nqa.dwf"!
+[2026-05-21 02:22:06] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:22:06] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT4 DUT1 DUT2
+[2026-05-21 02:22:06] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device DUT4 CmwV9Device DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 02:22:06] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT4 DUT1 DUT2
+[2026-05-21 02:22:06] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 {PORT1 PORT2} DUT4 {PORT1 PORT2} DUT1 {PORT1 PORT2} DUT2 {PORT1 PORT2}
+[2026-05-21 02:22:06] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT2 {} PORT1 {}} DUT4 {PORT1 {} PORT2 {}} DUT1 {PORT1 {} PORT2 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-21 02:22:06] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT2 PORT2 DUT3 PORT2} 2 {DUT3 PORT1 DUT4 PORT1} 3 {DUT1 PORT2 DUT4 PORT2}
+[2026-05-21 02:22:06] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link3 3 link4
+[2026-05-21 02:22:06] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {} 3 {}
+[2026-05-21 02:22:06] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 02:22:06] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 02:22:06] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 02:22:06] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)} {DUT1 PORT2 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT2 PORT2 Ethernet(L3)} {DUT3 PORT1 Ethernet(L3)} {DUT3 PORT2 Ethernet(L3)} {DUT4 PORT1 Ethernet(L3)} {DUT4 PORT2 Ethernet(L3)}"
+[2026-05-21 02:22:06] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 02:22:06] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 02:22:06] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:22:06] [GENERAL] [info] topo_find called!
+[2026-05-21 02:22:06] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:22:09] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:22:09] [Topology] [info] Name: NQA_20.1.12.27_14.topo
+Description: DUT1  	CmwV9Device
+DUT2  	CmwV9Device
+DUT3  	CmwV9Device
+DUT4  	CmwV9Device
+link1, 	DUT1 PORT1, DUT2 PORT1
+link2, 	DUT2 PORT2, DUT3 PORT2
+link3, 	DUT3 PORT1, DUT4 PORT1
+link4, 	DUT1 PORT2, DUT4 PORT2
+Picture: ./topos/NQA_20.1.12.27_14_20260521022206.png
+Map: DUT3 <===> DUT2 [10.141.187.200:20192]
+  PORT2 <----> Ten-GigabitEthernet2/0/1*
+  PORT1 <----> Ten-GigabitEthernet2/0/4*
+DUT4 <===> DUT3 [10.141.187.200:20144]
+  PORT1 <----> Ten-GigabitEthernet2/0/4*
+  PORT2 <----> GigabitEthernet2/0/0*
+DUT1 <===> SW [10.141.187.200:20160]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/2*
+DUT2 <===> DUT1 [10.141.187.200:20176]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> Ten-GigabitEthernet2/0/1*
+
+Alias: 
+[2026-05-21 02:22:09] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:22:13] [Device] [info] DUT1 ( SW ) : 登录设备 SW_231684_42044027 成功！
+[2026-05-21 02:22:14] [Device] [info] DUT1 ( SW ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:22:14] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "208.171.0.1/16 3199:5325:839D:333E::1/64"
+[2026-05-21 02:22:14] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "194.191.0.1/16 2E62:60E0:5790:E381::1/64"
+[2026-05-21 02:22:33] [GENERAL] [info] Config IP address 208.171.0.1/16 on interface Vlan-Interface2001.
+[2026-05-21 02:22:34] [GENERAL] [info] Config IP address 3199:5325:839D:333E::1/64 on interface Vlan-Interface2001.
+[2026-05-21 02:22:36] [GENERAL] [info] Config IP address 194.191.0.1/16 on interface Vlan-Interface2005.
+[2026-05-21 02:22:37] [GENERAL] [info] Config IP address 2E62:60E0:5790:E381::1/64 on interface Vlan-Interface2005.
+[2026-05-21 02:22:45] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:22:45] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 02:22:48] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42044027 成功！
+[2026-05-21 02:22:49] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:22:49] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "208.171.117.189/16 3199:5325:839D:333E:C3D5:FE07:6FBD:877D/64"
+[2026-05-21 02:22:49] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "216.79.209.227/16 3DEA:F3BC:AE6C:2B43:6196:6E17:8CC1:2A74/64"
+[2026-05-21 02:23:09] [GENERAL] [info] Config IP address 208.171.117.189/16 on interface Vlan-Interface2000.
+[2026-05-21 02:23:09] [GENERAL] [info] Config IP address 3199:5325:839D:333E:C3D5:FE07:6FBD:877D/64 on interface Vlan-Interface2000.
+[2026-05-21 02:23:12] [GENERAL] [info] Config IP address 216.79.209.227/16 on interface Vlan-Interface2006.
+[2026-05-21 02:23:12] [GENERAL] [info] Config IP address 3DEA:F3BC:AE6C:2B43:6196:6E17:8CC1:2A74/64 on interface Vlan-Interface2006.
+[2026-05-21 02:23:21] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 02:23:21] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 02:23:24] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231684_42044027 成功！
+[2026-05-21 02:23:26] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:23:26] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "198.247.150.238/16 3F77:1C4F:DD5B:FA98:9E9C:1AA2:63A0:DC46/64"
+[2026-05-21 02:23:26] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "216.79.0.1/16 3DEA:F3BC:AE6C:2B43::1/64"
+[2026-05-21 02:23:46] [GENERAL] [info] Config IP address 198.247.150.238/16 on interface Vlan-Interface2022.
+[2026-05-21 02:23:47] [GENERAL] [info] Config IP address 3F77:1C4F:DD5B:FA98:9E9C:1AA2:63A0:DC46/64 on interface Vlan-Interface2022.
+[2026-05-21 02:23:49] [GENERAL] [info] Config IP address 216.79.0.1/16 on interface Vlan-Interface2007.
+[2026-05-21 02:23:50] [GENERAL] [info] Config IP address 3DEA:F3BC:AE6C:2B43::1/64 on interface Vlan-Interface2007.
+[2026-05-21 02:23:59] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 02:23:59] [GENERAL] [info] Initializing device "DUT4" ......
+[2026-05-21 02:24:02] [Device] [info] DUT4 ( DUT3 ) : 登录设备 DUT3_231684_42044027 成功！
+[2026-05-21 02:24:04] [Device] [info] DUT4 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:24:04] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT4" has configured as "198.247.0.1/16 3F77:1C4F:DD5B:FA98::1/64"
+[2026-05-21 02:24:04] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT4" has configured as "194.191.75.230/16 2E62:60E0:5790:E381:666E:E69A:81E0:9007/64"
+[2026-05-21 02:24:23] [GENERAL] [info] Config IP address 198.247.0.1/16 on interface Vlan-Interface2023.
+[2026-05-21 02:24:23] [GENERAL] [info] Config IP address 3F77:1C4F:DD5B:FA98::1/64 on interface Vlan-Interface2023.
+[2026-05-21 02:24:26] [GENERAL] [info] Config IP address 194.191.75.230/16 on interface Vlan-Interface2004.
+[2026-05-21 02:24:26] [GENERAL] [info] Config IP address 2E62:60E0:5790:E381:666E:E69A:81E0:9007/64 on interface Vlan-Interface2004.
+[2026-05-21 02:24:35] [GENERAL] [info] Device "DUT4" has been initialized!
+[2026-05-21 02:24:35] [Device] [info] 设备版本信息:
+[2026-05-21 02:24:35] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:25:01] [Step] [info] Index: 1
+Description: DUT1检测DHCP Current state
+[2026-05-21 02:25:03] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display dhcp client"]
+		expr [string first "Current state: BOUND" $cmdReturn1] != -1 failed!
+[2026-05-21 02:25:03] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:25:08] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display dhcp client"]
+		expr [string first "Current state: BOUND" $cmdReturn1] != -1 failed!
+[2026-05-21 02:25:08] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:25:13] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display dhcp client"]
+		expr [string first "Current state: BOUND" $cmdReturn1] != -1 passed!
+[2026-05-21 02:25:13] [Check] [info] Index: 1.1
+Description: DUT1检测DHCP Current state成功
+Result: passed
+[2026-05-21 02:25:13] [Step] [info] Index: 2
+Description: 主要链路切换备份链路前，DUT1启动探测，主要链路探测成功，备用链路探测失败
+[2026-05-21 02:25:17] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display track 1"]
+		set cmdReturn2 [DUT1 Send "display track 2"]
+		expr [string first "State: Positive" $cmdReturn1] != -1 && [string first "State: Negative" $cmdReturn2] != -1 failed!
+[2026-05-21 02:25:17] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:25:22] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display track 1"]
+		set cmdReturn2 [DUT1 Send "display track 2"]
+		expr [string first "State: Positive" $cmdReturn1] != -1 && [string first "State: Negative" $cmdReturn2] != -1 failed!
+[2026-05-21 02:25:22] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:25:28] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display track 1"]
+		set cmdReturn2 [DUT1 Send "display track 2"]
+		expr [string first "State: Positive" $cmdReturn1] != -1 && [string first "State: Negative" $cmdReturn2] != -1 failed!
+[2026-05-21 02:25:28] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:25:33] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display track 1"]
+		set cmdReturn2 [DUT1 Send "display track 2"]
+		expr [string first "State: Positive" $cmdReturn1] != -1 && [string first "State: Negative" $cmdReturn2] != -1 failed!
+[2026-05-21 02:25:33] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:25:39] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display track 1"]
+		set cmdReturn2 [DUT1 Send "display track 2"]
+		expr [string first "State: Positive" $cmdReturn1] != -1 && [string first "State: Negative" $cmdReturn2] != -1 failed!
+[2026-05-21 02:25:39] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:25:44] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display track 1"]
+		set cmdReturn2 [DUT1 Send "display track 2"]
+		expr [string first "State: Positive" $cmdReturn1] != -1 && [string first "State: Negative" $cmdReturn2] != -1 failed!
+[2026-05-21 02:25:44] [Check] [info] Index: 2.1
+Description: 主要链路切换备份链路前，检测DUT1 Track项的信息正确
+Result: failed
+[2026-05-21 02:25:44] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "主要链路切换备份链路前，DUT1检测Track项的信息失败 cmdReturn1:$cmdReturn1  cmdReturn2:$cmdReturn2"
+[2026-05-21 02:25:44] [GENERAL] [info] 测试调试信息：  主要链路切换备份链路前，DUT1检测Track项的信息失败 cmdReturn1:Track ID: 1
+
+  State: Negative
+
+  Duration: 0 days 0 hours 0 minutes 13 seconds
+
+  Tracked object type: NQA
+
+  Notification delay: Positive 0, Negative 0 (in seconds)
+
+  Tracked object:
+
+    NQA entry: admin icmp
+
+    Reaction: 1
+
+    Remote IP/URL: 216.79.0.1                                                  
+
+    Local IP: --                                                          
+
+    Interface: --  cmdReturn2:Track ID: 2
+
+  State: Positive
+
+  Duration: 0 days 0 hours 0 minutes 13 seconds
+
+  Tracked object type: NQA
+
+  Notification delay: Positive 0, Negative 0 (in seconds)
+
+  Tracked object:
+
+    NQA entry: admin icmp1
+
+    Reaction: 2
+
+    Remote IP/URL: 216.79.0.1                                                  
+
+    Local IP: --                                                          
+
+    Interface: --
+[2026-05-21 02:25:44] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+cmdReturn1: Track ID: 1
+
+  State: Negative
+
+  Duration: 0 days 0 hours 0 minutes 13 seconds
+
+  Tracked object type: NQA
+
+  Notification delay: Positive 0, Negative 0 (in seconds)
+
+  Tracked object:
+
+    NQA entry: admin icmp
+
+    Reaction: 1
+
+    Remote IP/URL: 216.79.0.1                                                  
+
+    Local IP: --                                                          
+
+    Interface: --
+cmdReturn2: Track ID: 2
+
+  State: Positive
+
+  Duration: 0 days 0 hours 0 minutes 13 seconds
+
+  Tracked object type: NQA
+
+  Notification delay: Positive 0, Negative 0 (in seconds)
+
+  Tracked object:
+
+    NQA entry: admin icmp1
+
+    Reaction: 2
+
+    Remote IP/URL: 216.79.0.1                                                  
+
+    Local IP: --                                                          
+
+    Interface: --
+[2026-05-21 02:25:44] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display track 1, screen: display track 1Track ID: 1  State: Negative  Duration: 0 days 0 hours 0 minutes 13 seconds  Tracked object type: NQA  Notification delay: Positive 0, Negative 0 (in seconds)  Tracked object:    NQA entry: admin icmp    Reaction: 1    Remote IP/URL: 216.79.0.1                                                      Local IP: --                                                              Interface: --[H3C]} {::DUT1 cmd: display track 2, screen: display track 2Track ID: 2  State: Positive  Duration: 0 days 0 hours 0 minutes 13 seconds  Tracked object type: NQA  Notification delay: Positive 0, Negative 0 (in seconds)  Tracked object:    NQA entry: admin icmp1    Reaction: 2    Remote IP/URL: 216.79.0.1                                                      Local IP: --                                                              Interface: --[H3C]}
+[2026-05-21 02:25:44] [Check] [info] Index: 2.2
+Description: 主要链路切换备份链路前，DUT1检测路由表正确
+Result: skip
+[2026-05-21 02:25:44] [Check] [info] Index: 2.3
+Description: 主要链路切换备份链路前，NQA探测主链路探测成功
+Result: skip
+[2026-05-21 02:25:45] [Check] [info] Index: 2.4
+Description: 主要链路切换备份链路前，NQA探测备份链路探测不成功
+Result: skip
+[2026-05-21 02:25:45] [Step] [info] Index: 3
+Description: 去配置DUT2设备上的接口 208.171.117.189 地址，将NQA探测从主要链路切换成备份链路，主要链路探测失败，备用链路探测成功
+[2026-05-21 02:25:47] [GENERAL] [info] 02:25:47 : WAIT等待 20s...
+[2026-05-21 02:25:47] [Check] [info] Index: 3.1
+Description: NQA探测从主要链路切换成备份链路，检测DUT1 Track项的信息正确
+Result: skip
+[2026-05-21 02:25:47] [Check] [info] Index: 3.2
+Description: NQA探测从主要链路切换成备份链路，DUT1检测路由表正确
+Result: skip
+[2026-05-21 02:25:47] [Check] [info] Index: 3.3
+Description: NQA探测从主要链路切换成备份链路，NQA探测主链路探测失败
+Result: skip
+[2026-05-21 02:25:48] [Check] [info] Index: 3.4
+Description: NQA探测从主要链路切换成备份链路，NQA探测备份链路探测成功
+Result: skip
+[2026-05-21 02:25:48] [Check] [info] Index: 3.5
+Description: NQA探测从主要链路切换成备份链路，NQA探测备份链路探测成功，备份链路超时丢包个数不增长
+Result: skip
+[2026-05-21 02:25:48] [Step] [info] Index: 4
+Description: 再配置DUT2设备上的接口 208.171.117.189 地址，将NQA探测从备份链路切换成主要链路，主要链路探测成功，备用链路探测失败
+[2026-05-21 02:25:51] [Check] [info] Index: 4.1
+Description: 将NQA探测从备份链路切换成主要链路，检测DUT1 Track项的信息正确
+Result: skip
+[2026-05-21 02:25:51] [Check] [info] Index: 4.2
+Description: 将NQA探测从备份链路切换成主要链路，DUT1检测路由表正确
+Result: skip
+[2026-05-21 02:25:51] [Check] [info] Index: 4.3
+Description: NQA探测从备份链路切换成主要链路，NQA探测主链路探测成功
+Result: skip
+[2026-05-21 02:25:51] [Check] [info] Index: 4.4
+Description: NQA探测从备份链路切换成主要链路，NQA探测备份链路探测失败，备份链路超时丢包个数增长
+Result: skip
+[2026-05-21 02:25:51] [Step] [info] Index: 5
+Description: next-hop dhcp命令行commit测试
+[2026-05-21 02:26:04] [Check] [info] Index: 5.1
+Description: next-hop dhcp命令行 commit测试
+Result: skip
+[2026-05-21 02:26:19] [Device] [warning] DUT1 ( SW ) : 设备无法识别的命令：[H3C]system
+[2026-05-21 02:26:25] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]system
+[2026-05-21 02:26:30] [GENERAL] [info] 02:26:30 : WAIT等待 3s...
+[2026-05-21 02:26:35] [GENERAL] [info] 02:26:35 : WAIT等待 3s...
+[2026-05-21 02:26:40] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:40] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:40] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:26:42] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:26:42] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:26:42] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:26:48] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:48] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:48] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:26:49] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 02:26:49] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:26:49] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:26:53] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:53] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:53] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:26:55] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:26:55] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:26:55] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:26:59] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:59] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:59] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:27:01] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:27:01] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:27:01] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:27:14] [GENERAL] [info] 
+[2026-05-21 02:27:14] [TestCase] [info] CHECK项执行时间: 39.406s
+[2026-05-21 02:27:14] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:27:14] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 0
+[2026-05-21 02:27:14] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:27:14] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:27:14] [Device] [info] 设备窗口日志:
+[2026-05-21 02:27:14] [Device] [info] DUT3: <a href="DUT2_231684_42044027_20260521022326.log" target="_blank">DUT2_231684_42044027_20260521022326</a><div>&nbsp;</div>
+DUT4: <a href="DUT3_231684_42044027_20260521022404.log" target="_blank">DUT3_231684_42044027_20260521022404</a><div>&nbsp;</div>
+DUT1: <a href="SW_231684_42044027_20260521022214.log" target="_blank">SW_231684_42044027_20260521022214</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42044027_20260521022250.log" target="_blank">DUT1_231684_42044027_20260521022250</a><div>&nbsp;</div>
+[2026-05-21 02:27:14] [TestInstrument] [info] TestMaster: <a href="TestMaster_NQA_20.1.12.27.2.1.10.1_14_20260521022205.xml" target="_blank">TestMaster_NQA_20.1.12.27.2.1.10.1_14_20260521022205</a><div>&nbsp;</div>
+[2026-05-21 02:27:14] [GENERAL] [info] TestCase End

@@ -1,0 +1,625 @@
+[2026-05-20 10:38:02] [GENERAL] [info] TestCase Begin
+[2026-05-20 10:38:02] [TestCase] [info] Index: 20.1.10.3.2.2.3_1,20.1.10.3.2.2.6_1，20.1.10.3.2.13_1,20.1.10.3.2.14_1，20.1.10.3.2.15.1_2,20.1.10.3.2.1.2_1
+Title: 静态不同类型公网隧道,端口加VLAN方式下不同类型静态公网隧道，双bypass单活测试,双bypass双活测试，PW状态机测试,VPWS内二层转发关闭
+Level: 3
+Weight: 1
+Module: MPLS-L2VPN
+Type: FUN
+Design: 验证隧道策略为选择单一类型静态公网隧道、选择多种类型静态公网隧道、选择多条同类型静态公网隧道情况下VPWS的建立和转发。
+Author: qianxin kf2985 2013-3-6
+Limitation: CmwV7Device
+Version: 2.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/e6b3f0cd/MPLS-L2VPN_20.1.10.3_4.topo/231609/30.1.10.03_MPLS-L2VPN/MPLS-L2VPN_20.1.10.3.2.2.3_1_1_6_4.tcl
+[2026-05-20 10:38:02] [Topology] [info] Name: MPLS-L2VPN_20.1.10.3_4
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+	    	DUT4 CmwV9Device
+
+
+link1,  DUT1 PORT1, DUT3 PORT1,P2P
+link2,  DUT1 PORT3, DUT2 PORT3,P2P 
+link3,  DUT3 PORT3, DUT4 PORT3,P2P  
+			link4,	DUT2 PORT4,DUT3 PORT2,P2P
+			link5,	DUT2 PORT2,DUT4 PORT2,P2P
+			link6,  DUT1 PORT5,DUT4 PORT5
+Picture: ./topos/MPLS-L2VPN_20.1.10_20260520101713.png
+Map: DUT1 <===> DUT2 [10.141.186.55:20576]
+  PORT1 <----> GigabitEthernet0/0/2*
+  PORT3 <----> GigabitEthernet0/0/1*
+  PORT5 <----> GigabitEthernet0/0/0*
+  loop0 <----> loopback0
+  Lo0 <----> LoopBack0
+  Lo1 <----> LoopBack1
+DUT2 <===> DUT3 [10.141.186.55:20528]
+  PORT3 <----> GigabitEthernet0/0/2*
+  PORT4 <----> GigabitEthernet0/0/1*
+  PORT2 <----> GigabitEthernet0/0/0*
+  loop0 <----> loopback0
+  Lo0 <----> LoopBack0
+  Lo1 <----> LoopBack1
+DUT3 <===> DUT4 [10.141.186.55:20544]
+  PORT1 <----> GigabitEthernet0/0/1*
+  PORT3 <----> GigabitEthernet0/0/2*
+  PORT2 <----> GigabitEthernet0/0/0*
+  loop0 <----> loopback0
+  Lo0 <----> LoopBack0
+  Lo1 <----> LoopBack1
+DUT4 <===> DUT1 [10.141.186.55:20560]
+  PORT3 <----> GigabitEthernet0/0/2*
+  PORT2 <----> GigabitEthernet0/0/0*
+  PORT5 <----> GigabitEthernet0/0/1*
+  loop0 <----> loopback0
+  Lo0 <----> LoopBack0
+  LA1 <----> Bridge-Aggregation1
+
+Alias: 
+[2026-05-20 10:38:06] [Device] [info] DUT3 ( DUT4 ) : 登录设备 DUT4_231609_42025052 成功！
+[2026-05-20 10:38:07] [Device] [info] DUT3 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 10:38:10] [Device] [info] DUT4 ( DUT1 ) : 登录设备 DUT1_231609_42025052 成功！
+[2026-05-20 10:38:12] [Device] [info] DUT4 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 10:38:15] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231609_42025052 成功！
+[2026-05-20 10:38:16] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 10:38:20] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231609_42025052 成功！
+[2026-05-20 10:38:21] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 10:38:21] [Device] [info] 设备版本信息:
+[2026-05-20 10:38:21] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 10:38:21] [TestCase] [info] Execute: <a href="MPLS-L2VPN_20.1.10.3_setup_4_20260520101712.xml" target="_blank"> MPLS-L2VPN_20.1.10.3_setup_4.tcl</a>
+Result: --
+[2026-05-20 10:39:02] [Step] [info] Index: 1
+Description: DUT1和DUT3之间创建VPWS类型L2vpn，绑定DUT1的GigabitEthernet0/0/1和DUT3的GigabitEthernet0/0/2作为CE侧接口,
+            DUT1与DUT3之间VPWS连接状态UP，CE之间可以ping通，debug信息或抓包可以看到转发的l2vpn报文沿选定的静态lsp转发
+[2026-05-20 10:39:34] [GENERAL] [info] Custom check arguments expr [DUT1 chkMplsLdpPeer -peerId $DUT3_Loopback0_Addr -status Operational] ==1 ||  [DUT3 chkMplsLdpPeer -peerId $DUT1_Loopback0_Addr -status Operational] ==1 passed!
+[2026-05-20 10:39:34] [Check] [info] Index: 1.1
+Description: 等待初始配置生效
+Result: passed
+[2026-05-20 10:39:44] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state1
+                   DUT3 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state3
+                   expr [string equal -nocase "Up" $state1] && [string equal -nocase "Up" $state3] passed!
+[2026-05-20 10:39:44] [Check] [info] Index: 1.2
+Description: 检查L2VPN pw UP
+Result: passed
+[2026-05-20 10:39:47] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $min_packet -passRate 80 ] == 1 passed!
+[2026-05-20 10:39:47] [Check] [info] Index: 1.3
+Description: CE设备之间可以ping通
+Result: passed
+[2026-05-20 10:39:50] [GENERAL] [info] Custom check arguments expr [ DUT4 chkPing -timeout 300 -milliseconds 300 -target $ce1IP -size $min_packet -passRate 80 ] == 1 passed!
+[2026-05-20 10:39:50] [Check] [info] Index: 1.4
+Description: CE设备之间可以ping通
+Result: passed
+[2026-05-20 10:39:54] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:39:54] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:39:54] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:39:54] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-20 10:40:02] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:40:02] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:40:02] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:40:02] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-20 10:40:09] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:40:09] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:40:09] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:40:09] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-20 10:40:17] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:40:17] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:40:17] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:40:17] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-20 10:40:24] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:40:24] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:40:24] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:40:24] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-20 10:40:32] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:40:32] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:40:32] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:40:32] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-20 10:40:39] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:40:39] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:40:39] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:40:39] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-20 10:40:47] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:40:47] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:40:47] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:40:47] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-20 10:40:54] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:40:54] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:40:54] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:40:54] [GENERAL] [info] 等待3 秒后,进行第9 次重复检查
+[2026-05-20 10:41:02] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:41:02] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:41:02] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:41:02] [GENERAL] [info] 等待3 秒后,进行第10 次重复检查
+[2026-05-20 10:41:09] [Device] [warning] DUT2 ( DUT3 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (80)!
+[2026-05-20 10:41:09] [Device] [warning] DUT2 ( DUT3 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping -s 8100 -m 300 -t 300 211.11.1.2
+
+Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 211.11.1.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-20 10:41:09] [GENERAL] [info] Custom check arguments expr [ DUT2 chkPing -timeout 300 -milliseconds 300 -target $ce2IP -size $max_packet -passRate 80 ] == 1 failed!
+[2026-05-20 10:41:09] [Check] [info] Index: 1.5
+Description: CE设备之间可以ping通
+Result: failed
+[2026-05-20 10:41:09] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+ce2IP: 211.11.1.2
+max_packet: 8100
+[2026-05-20 10:41:10] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: # --------------- #, screen: <H3C>} {::DUT2 cmd: # --------------- #, screen: <H3C>} {::DUT2 cmd: # --------------- #, screen: # --------------- #<H3C>} {::DUT2 cmd: , screen: <H3C>} {::DUT2 cmd: , screen: <H3C>} {::DUT2 cmd: ping -s 8100 -m 300 -t 300 211.11.1.2, screen: ping -s 8100 -m 300 -t 300 211.11.1.2Ping 211.11.1.2 (211.11.1.2): 8100 data bytes, press CTRL_C to breakRequest time outRequest time outRequest time outRequest time outRequest time out--- Ping statistics for 211.11.1.2 ---5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss<H3C>}
+[2026-05-20 10:41:10] [Check] [info] Index: 1.6
+Description: CE设备之间可以ping通
+Result: skip
+[2026-05-20 10:41:10] [Check] [info] Index: 1.7
+Description: 公网隧道选择正确
+Result: skip
+[2026-05-20 10:41:10] [Step] [info] Index: 2
+Description: DUT1和DUT3上配置PW模板的隧道选择策略为只选择普通lsp作为公网隧道，
+            DUT1与DUT3之间VPWS连接状态UP，CE之间可以ping通，debug信息或抓包可以看到转发的l2vpn报文沿选定的静态lsp转发
+[2026-05-20 10:41:20] [Check] [info] Index: 2.1
+Description: 检查L2VPN pw UP
+Result: skip
+[2026-05-20 10:41:20] [Check] [info] Index: 2.2
+Description: CE设备之间可以ping通
+Result: skip
+[2026-05-20 10:41:20] [Check] [info] Index: 2.3
+Description: 公网隧道选择正确
+Result: skip
+[2026-05-20 10:41:20] [Step] [info] Index: 3
+Description: 采用静态空标签（0 和 3）的方式，重新配置静态lsp，DUT1与DUT3之间VPWS连接状态UP，
+            CE之间可以ping通，debug信息或抓包可以看到转发的l2vpn报文沿选定的静态lsp转发
+[2026-05-20 10:41:28] [Check] [info] Index: 3.1
+Description: 检查L2VPN pw UP
+Result: skip
+[2026-05-20 10:41:28] [Check] [info] Index: 3.2
+Description: CE设备之间可以ping通
+Result: skip
+[2026-05-20 10:41:28] [Check] [info] Index: 3.3
+Description: 公网隧道选择正确
+Result: skip
+[2026-05-20 10:41:28] [Step] [info] Index: 4
+Description: 修改VPWS隧道选择策略为只选择cr-lsp作为公网隧道，DUT1与DUT3之间VPWS连接状态UP，
+            CE之间可以ping通，debug信息或抓包可以看到转发的l2vpn报文沿重新选定的静态cr lsp转发
+[2026-05-20 10:41:33] [Check] [info] Index: 4.1
+Description: 检查L2VPN pw UP
+Result: skip
+[2026-05-20 10:41:33] [Check] [info] Index: 4.2
+Description: CE设备之间可以ping通
+Result: skip
+[2026-05-20 10:41:33] [Check] [info] Index: 4.3
+Description: 公网隧道选择正确
+Result: skip
+[2026-05-20 10:41:33] [GENERAL] [warning] <STEP> WARNING::
+STEP:"采用静态空标签（0 和 3）的方式，重新配置静态cr-lsp，DUT1与DUT3之间VPWS连接状态UP，
+            CE之间可以ping通，debug信息或抓包可以看到转发的l2vpn报文沿重新选定的静态cr lsp转发" 执行被注释.
+[2026-05-20 10:41:33] [Step] [info] Index: 5
+Description: 配置PW模板的隧道选择策略为选择普通lsp和cr-lsp均可作为公网隧道且进行负载分担(分担lsp条数为8条)，
+            DUT1与DUT3之间VPWS连接状态UP，CE之间可以ping通，debug信息或抓包可以看到转发的l2vpn报文沿静态lsp和静态cr lsp负载分担转发
+[2026-05-20 10:41:35] [Check] [info] Index: 5.1
+Description: 检查L2VPN pw UP
+Result: skip
+[2026-05-20 10:41:36] [Check] [info] Index: 5.2
+Description: CE设备之间可以ping通
+Result: skip
+[2026-05-20 10:41:36] [Check] [info] Index: 5.3
+Description: 公网隧道选择正确
+Result: skip
+[2026-05-20 10:41:36] [Step] [info] Index: 6
+Description: VPWS内二层转发关闭
+[2026-05-20 10:41:41] [Check] [info] Index: 6.1
+Description: CE设备之间不可以ping通
+Result: skip
+[2026-05-20 10:41:42] [Check] [info] Index: 6.2
+Description: CE设备之间可以ping通
+Result: skip
+[2026-05-20 10:42:11] [Check] [info] Index: 6.3
+Description: 检查VLAN方式L2VPN pw UP
+Result: skip
+[2026-05-20 10:42:11] [Check] [info] Index: 6.4
+Description: CE设备之间可以ping通
+Result: skip
+[2026-05-20 10:42:38] [Device] [notice] DUT1 ( DUT2 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 10:42:42] [Device] [notice] DUT2 ( DUT3 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 10:42:46] [Device] [notice] DUT3 ( DUT4 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 10:43:59] [Device] [notice] DUT4 ( DUT1 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 10:44:13] [GENERAL] [info] 测试调试信息：  link-delay 0 命令有的设备可能会报不支持，但不影响测试，因为缺省情况下，当接口状态发生改变时，接口会立即上报CPU。
+[2026-05-20 10:44:30] [Step] [info] Index: 7
+Description: （测试步骤1~3）DUT1上配置主备PW和双收，分别指向DUT2和DUT3，CE1为测试仪，DUT2和DUT3上配置双bypass；
+    CE2上PORT2和PORT3为动态聚合成员口，其中DUT2上系统视图需要配置lacp系统优先级为1，优先选中这个端口，PORT2和PORT3上需要配置link-delay 0 mode updown；
+    DUT2的PORT2配置动态聚合，PORT2加入聚合组，DUT3的PORT3加入动态聚合组，有结果1，
+    即在CE2上查看聚合信息，其中PORT2为选中状态，PORT3为非选中状态；DUT2上查看聚合信息，PORT2为选中；DUT3查看聚合信息，PORT3为非选中状态
+[2026-05-20 10:44:31] [Check] [info] Index: 7.1
+Description: DUT1与DUT2的mpls ldp session可以正常建立，在DUT1上能看到Peer LDP ID为2.2.2.2 、State为Operational的的LDP会话
+Result: skip
+[2026-05-20 10:44:31] [Check] [info] Index: 7.2
+Description: DUT1与DUT3的mpls ldp session可以正常建立，在DUT1上能看到Peer LDP ID为3.3.3.3 、State为Operational的的LDP会话
+Result: skip
+[2026-05-20 10:44:31] [Check] [info] Index: 7.3
+Description: DUT2与DUT3的mpls ldp session可以正常建立，在DUT2上能看到Peer LDP ID为3.3.3.3 、State为Operational的的LDP会话
+Result: skip
+[2026-05-20 10:44:31] [Check] [info] Index: 7.4
+Description: RT2上查看聚合口Bridge-Aggregation1 的信息，GigabitEthernet0/0/0 为select端口，GigabitEthernet0/0/2 为unselect端口
+Result: skip
+[2026-05-20 10:44:31] [Check] [info] Index: 7.5
+Description: DUT2上查看聚合口Route-Aggregation1 的信息，GigabitEthernet0/0/0 为select端口
+Result: skip
+[2026-05-20 10:44:31] [Check] [info] Index: 7.6
+Description: DUT3上查看聚合口Route-Aggregation1 的信息，GigabitEthernet0/0/2 为unselect端口
+Result: skip
+[2026-05-20 10:44:31] [Step] [info] Index: 8
+Description: （测试步骤4）PW状态验证，DUT2上dis l2vpn pw验证PW表项，有结果2，即MPW为UP，PBY和ABY为Blocked状态
+[2026-05-20 10:44:32] [Check] [info] Index: 8.1
+Description: DUT2上display l2vpn pw xconnect-group vpna verbose显示MPW为UP，即PW ID为11 的PW的属性为Main，状态为UP；
+        PBY为Blocked状态，即PW ID为331 的PW的属性为PW-bypass，状态为Blocked；
+        ABY为Blocked状态，即PW ID为332 的PW的属性为AC-bypass，状态为Blocked
+Result: skip
+[2026-05-20 10:44:32] [Step] [info] Index: 9
+Description: （测试步骤5）从CE1和CE2侧打入流量，有结果3，即转发路径为，CE1-DUT1-DUT2-CE2，CE2-DUT2-DUT1-CE1
+[2026-05-20 10:44:33] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 9!No check of this step will be implement!
+[2026-05-20 10:44:33] [Step] [info] Index: 10
+Description: （测试步骤6）瞬间DUT2的PORT1链路故障，由于存在bypass冗余保护，会有流量在DUT2上走pw-bypass转发，有结果4，即瞬间链路故障后，
+    流量走CE2-DUT2-DUT3-DUT1-CE1， CE1-DUT1-DUT3-DUT2-CE2
+[2026-05-20 10:44:36] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 10!No check of this step will be implement!
+[2026-05-20 10:44:36] [Step] [info] Index: 11
+Description: （测试步骤7）DUT2的PORT2链路故障，此时聚合会选中PORT3，有结果5，即转发路径，CE1瞬间走CE1-DUT1-DUT2-DUT3-CE2，稳定后CE1-DUT1-DUT3-CE2；
+    CE2的转发路径CE2-DUT3-DUT1-CE1
+[2026-05-20 10:44:37] [Check] [info] Index: 11.1
+Description: DUT2的PORT1链路故障恢复后，
+        DUT2上display l2vpn pw xconnect-group vpna verbose显示MPW为UP，即PW ID为11 的PW的属性为Main，状态为UP；
+        PBY为Blocked状态，即PW ID为331 的PW的属性为PW-bypass，状态为Blocked；
+        ABY为Blocked状态，即PW ID为332 的PW的属性为AC-bypass，状态为Blocked
+Result: skip
+[2026-05-20 10:44:37] [Check] [info] Index: 11.2
+Description: ping pw bypass
+Result: skip
+[2026-05-20 10:44:39] [Check] [info] Index: 11.3
+Description: DUT2的PORT2瞬间链路故障后，RT2上查看聚合口Bridge-Aggregation1 的信息，GigabitEthernet0/0/0 为unselect端口，GigabitEthernet0/0/2 为select端口
+Result: skip
+[2026-05-20 10:44:39] [Check] [info] Index: 11.4
+Description: DUT2的PORT2瞬间链路故障后，DUT2上查看聚合口Route-Aggregation1 的信息，GigabitEthernet0/0/0 为unselect端口
+Result: skip
+[2026-05-20 10:44:39] [Check] [info] Index: 11.5
+Description: DUT2的PORT2瞬间链路故障后，DUT3上查看聚合口Route-Aggregation1 的信息，GigabitEthernet0/0/2 为select端口
+Result: skip
+[2026-05-20 10:44:40] [Step] [info] Index: 12
+Description: （测试步骤1,主从模式）DUT1上配置主备PW和双收，分别指向DUT2和DUT3，CE1和CE2为测试仪，DUT1上配置冗余模式为主，DUT2和DUT3为默认的从模式，有结果1，
+    即在DUT1上查看主PW为UP，备PW为Blocked，双向转发正常
+[2026-05-20 10:44:46] [Check] [info] Index: 12.1
+Description: DUT1上display l2vpn pw xconnect-group vpna verbose显示主PW为UP，即PW ID为11 的PW的属性为Main，状态为UP；
+        备PW为Blocked，即PW ID为22 的PW的属性为Backup，状态为Blocked
+Result: skip
+[2026-05-20 10:44:46] [Step] [info] Index: 13
+Description: （测试步骤2）在DUT1上手动执行主备PW切换，有结果2，即主备PW发生切换，变成主Blocked备UP，display l2vpn pw state-machine查看状态机为PA:M:L
+[2026-05-20 10:44:48] [Check] [info] Index: 13.1
+Description: DUT1上display l2vpn pw state-machine xconnect-group vpna 查看状态机为PA:M:L
+Result: skip
+[2026-05-20 10:44:48] [Check] [info] Index: 13.2
+Description: DUT1上display l2vpn pw xconnect-group vpna verbose显示原主PW为Blocked，即PW ID为11 的PW的属性为Main，状态为Blocked；
+        原备PW为UP，即PW ID为22 的PW的属性为Backup，状态为UP
+Result: skip
+[2026-05-20 10:44:48] [Step] [info] Index: 14
+Description: （测试步骤3）在DUT1上再进行回切操作，有结果3，即主备PW发生回切，变成主UP，备Blocked，display l2vpn pw state-machine查看状态机为N
+[2026-05-20 10:44:50] [Check] [info] Index: 14.1
+Description: DUT1上display l2vpn pw state-machine xconnect-group vpna 查看状态机为N
+Result: skip
+[2026-05-20 10:44:50] [Check] [info] Index: 14.2
+Description: DUT1上display l2vpn pw xconnect-group vpna verbose显示原主PW为UP，即PW ID为11 的PW的属性为Main，状态为UP；
+        原备PW为Blocked，即PW ID为22 的PW的属性为Backup，状态为Blocked
+Result: skip
+[2026-05-20 10:44:50] [GENERAL] [warning] <STEP> WARNING::
+STEP:"（测试步骤1）DUT1上配置主备PW和双收，分别指向DUT2和DUT3，CE1和CE2为测试仪，DUT1、DUT2、DUT3配置冗余模式为独立模式，有结果1，
+    即在DUT1上查看主PW为UP，备PW为Blocked，双向转发正常" 执行被注释.
+[2026-05-20 10:44:50] [GENERAL] [warning] <STEP> WARNING::
+STEP:"（测试步骤2）在DUT1上手动执行主备PW切换，有结果2，即主备PW发生切换，变成主Blocked备UP，display l2vpn pw state-machine查看状态机为PA:M:L" 执行被注释.
+[2026-05-20 10:44:50] [GENERAL] [warning] <STEP> WARNING::
+STEP:"（测试步骤3）在DUT1上再进行回切操作，有结果3，即主备PW发生回切，变成主UP，备Blocked，display l2vpn pw state-machine查看状态机为N" 执行被注释.
+[2026-05-20 10:45:22] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 10:45:22] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 10:45:23] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 10:45:23] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 10:45:23] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 10:45:28] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 10:45:28] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 10:45:29] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-20 10:45:29] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 10:45:29] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 10:45:34] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 10:45:34] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 10:45:36] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 10:45:36] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 10:45:36] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 10:45:41] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 10:45:41] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 10:45:42] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 10:45:42] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 10:45:42] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 10:45:55] [TestCase] [info] Execute: <a href="MPLS-L2VPN_20.1.10.3_clear_4_20260520102236.xml" target="_blank"> MPLS-L2VPN_20.1.10.3_clear_4.tcl</a>
+Result: --
+[2026-05-20 10:45:55] [GENERAL] [info] 
+[2026-05-20 10:45:55] [TestCase] [info] CHECK项执行时间: 117.72s
+[2026-05-20 10:45:55] [TestCase] [info] 测试结论: NG
+[2026-05-20 10:45:55] [TestCase] [info] ERROR: 0
+WARNING: 26
+NOTICE: 6
+[2026-05-20 10:45:55] [TestCase] [info] 配置清除: Yes
+[2026-05-20 10:45:55] [TestCase] [info] 资源检查: Yes
+[2026-05-20 10:45:55] [Device] [info] 设备窗口日志:
+[2026-05-20 10:45:55] [Device] [info] DUT3: <a href="DUT4_231609_42025052_20260520103802.log" target="_blank">DUT4_231609_42025052_20260520103802</a><div>&nbsp;</div>
+DUT4: <a href="DUT1_231609_42025052_20260520103807.log" target="_blank">DUT1_231609_42025052_20260520103807</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231609_42025052_20260520103812.log" target="_blank">DUT2_231609_42025052_20260520103812</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231609_42025052_20260520103816.log" target="_blank">DUT3_231609_42025052_20260520103816</a><div>&nbsp;</div>
+[2026-05-20 10:45:55] [TestInstrument] [info] TestMaster: <a href="TestMaster_MPLS-L2VPN_20.1.10.3.2.2.3_1_1_6_4_20260520103802.xml" target="_blank">TestMaster_MPLS-L2VPN_20.1.10.3.2.2.3_1_1_6_4_20260520103802</a><div>&nbsp;</div>
+[2026-05-20 10:45:55] [GENERAL] [info] TestCase End

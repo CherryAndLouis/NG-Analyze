@@ -1,0 +1,168 @@
+[2026-05-18 16:56:45] [GENERAL] [info] TestCase Begin
+[2026-05-18 16:56:45] [TestCase] [info] Index: 80.1.12.21.2.5_1
+Title: SNMP支持VPN测试
+Level: 3
+Weight: 4
+Module: SNMP-Agent
+Type: FUN
+Design: 1、使用IPV4 VPN私网地址对SNMP Agent进行Get/GetNext/GetBulk操作，可以返回MIB节点取值。
+               2、使用IPV4 VPN私网地址对SNMP Agent进行Set操作，可以正确设置MIB节点取值。
+               3、SNMP Agent向IPV4 VPN目标主机发送trap/inform，IPV4 VPN目标主机可以正确接收，并解包该trap/inform报文。
+               4、使用IPV6 VPN私网地址对SNMP Agent进行Get/GetNext/GetBulk操作，可以返回MIB节点取值。
+               5、使用IPV6 VPN私网地址对SNMP Agent进行Set操作，可以正确设置MIB节点取值。
+               6、SNMP Agent向IPV6 VPN目标主机发送trap/inform，IPV6 VPN目标主机可以正确接收，并解包该trap/inform报文。
+               7、目标主机可以配置地址或主机名。
+Author: zhengyuan kf3731, 2013-10-11
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/30c753df/SNMP-Agent_20.1.12.21_1.topo.MIRROR_2/231609/30.1.12.21_SNMP-Agent/SNMP-Agent_80.1.12.21.2.5_1_1_1.tcl
+[2026-05-18 16:56:45] [Topology] [info] Name: SNMP-Agent_20.1.12.21_1.topo
+Description: DUT1 CmwV9Device  
+	HOST localhost
+link1, DUT1 PORT1,  HOST PORT1
+Picture: ./topos/SNMP-Agent_20.1.12.21_1_20260518163646.png
+Map: HOST <===> LocalHost_187_55_3
+  PORT1 <----> 0005
+DUT1 <===> DUT1 [10.141.187.21:20784]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet0/0/0)
+
+Alias: 
+[2026-05-18 16:56:49] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231609_41952855 成功！
+[2026-05-18 16:56:50] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 16:56:50] [Device] [info] 设备版本信息:
+[2026-05-18 16:56:50] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-18 16:57:03] [Step] [info] Index: 1
+Description: 连接方式为SNMPv1，使用IPV4 VPN私网地址对SNMP Agent进行Get/GetNext/GetBulk操作，可以返回MIB节点取值。
+[2026-05-18 16:58:44] [GENERAL] [info] Custom check arguments snmp_reset_pdu 
+        snmp_getnext $OID
+        snmp_get_val getSysName
+        expr [string equal -nocase $sysNameInfo $getSysName] failed!
+[2026-05-18 16:58:44] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-18 17:00:34] [GENERAL] [info] Custom check arguments snmp_reset_pdu 
+        snmp_getnext $OID
+        snmp_get_val getSysName
+        expr [string equal -nocase $sysNameInfo $getSysName] failed!
+[2026-05-18 17:00:34] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-18 17:02:24] [GENERAL] [info] Custom check arguments snmp_reset_pdu 
+        snmp_getnext $OID
+        snmp_get_val getSysName
+        expr [string equal -nocase $sysNameInfo $getSysName] failed!
+[2026-05-18 17:02:24] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-18 17:04:14] [GENERAL] [info] Custom check arguments snmp_reset_pdu 
+        snmp_getnext $OID
+        snmp_get_val getSysName
+        expr [string equal -nocase $sysNameInfo $getSysName] failed!
+[2026-05-18 17:04:14] [Check] [info] Index: 1.1
+Description: 使用IPV4 VPN私网地址进行Get操作成功，可以返回MIB节点取值
+Result: failed
+[2026-05-18 17:04:14] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "Get返回信息为：$getSysName，当前设备系统名为：$sysNameInfo"
+[2026-05-18 17:04:14] [GENERAL] [info] 测试调试信息：  Get返回信息为：，当前设备系统名为：H3C
+[2026-05-18 17:04:14] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+OID: 1.3.6.1.2.1.1.5
+sysNameInfo: H3C
+getSysName: 
+[2026-05-18 17:05:54] [Check] [info] Index: 1.2
+Description: 使用IPV4 VPN私网地址进行GetNext操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:05:54] [Check] [info] Index: 1.3
+Description: 使用IPV4 VPN私网地址进行GetBulk操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:05:54] [Step] [info] Index: 2
+Description: 使用IPV4 VPN私网地址对SNMP Agent进行Set操作，可以正确设置MIB节点取值。
+[2026-05-18 17:05:54] [Check] [info] Index: 2.1
+Description: 使用IPV4 VPN私网地址进行Set操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:05:55] [Step] [info] Index: 3
+Description: 目标主机配置IP地址，SNMP Agent向IPV4 VPN目标主机发送trap/inform，IPV4 VPN目标主机可以正确接收，并解包该trap/inform报文。
+[2026-05-18 17:06:05] [Check] [info] Index: 3.1
+Description: SNMP Agent向IPV4 VPN目标主机发送trap成功
+Result: skip
+[2026-05-18 17:06:09] [Step] [info] Index: 4
+Description: 目标主机配置主机名，SNMP Agent向IPV4 VPN目标主机发送trap/inform，IPV4 VPN目标主机可以正确接收，并解包该trap/inform报文。
+[2026-05-18 17:06:14] [Check] [info] Index: 4.1
+Description: SNMP Agent向IPV4 VPN目标主机发送trap成功
+Result: skip
+[2026-05-18 17:06:45] [Step] [info] Index: 5
+Description: 连接方式为SNMPv2，使用IPV4 VPN私网地址对SNMP Agent进行Get/GetNext/GetBulk操作，可以返回MIB节点取值。
+[2026-05-18 17:06:46] [Check] [info] Index: 5.1
+Description: 使用IPV4 VPN私网地址进行Get操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:08:26] [Check] [info] Index: 5.2
+Description: 使用IPV4 VPN私网地址进行GetNext操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:08:26] [Check] [info] Index: 5.3
+Description: 使用IPV4 VPN私网地址进行GetBulk操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:08:26] [Step] [info] Index: 6
+Description: 使用IPV4 VPN私网地址对SNMP Agent进行Set操作，可以正确设置MIB节点取值。
+[2026-05-18 17:08:26] [Check] [info] Index: 6.1
+Description: 使用IPV4 VPN私网地址进行Set操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:08:27] [Step] [info] Index: 7
+Description: 目标主机配置IP地址，SNMP Agent向IPV4 VPN目标主机发送trap/inform，IPV4 VPN目标主机可以正确接收，并解包该trap/inform报文。
+[2026-05-18 17:08:36] [Check] [info] Index: 7.1
+Description: SNMP Agent向IPV4 VPN目标主机发送trap成功
+Result: skip
+[2026-05-18 17:08:36] [Check] [info] Index: 7.2
+Description: SNMP Agent向IPV4 VPN目标主机发送inform成功
+Result: skip
+[2026-05-18 17:08:40] [Step] [info] Index: 8
+Description: 目标主机配置主机名，SNMP Agent向IPV4 VPN目标主机发送trap/inform，IPV4 VPN目标主机可以正确接收，并解包该trap/inform报文。
+[2026-05-18 17:08:45] [Check] [info] Index: 8.1
+Description: SNMP Agent向IPV4 VPN目标主机发送trap成功
+Result: skip
+[2026-05-18 17:08:45] [Check] [info] Index: 8.2
+Description: SNMP Agent向IPV4 VPN目标主机发送inform成功
+Result: skip
+[2026-05-18 17:08:55] [Step] [info] Index: 9
+Description: 连接方式为SNMPv3，使用IPV4 VPN私网地址对SNMP Agent进行Get/GetNext/GetBulk操作，可以返回MIB节点取值。
+[2026-05-18 17:08:56] [Check] [info] Index: 9.1
+Description: 使用IPV4 VPN私网地址进行Get操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:10:36] [Check] [info] Index: 9.2
+Description: 使用IPV4 VPN私网地址进行GetNext操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:10:36] [Check] [info] Index: 9.3
+Description: 使用IPV4 VPN私网地址进行GetBulk操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:10:36] [Step] [info] Index: 10
+Description: 使用IPV4 VPN私网地址对SNMP Agent进行Set操作，可以正确设置MIB节点取值。
+[2026-05-18 17:10:36] [Check] [info] Index: 10.1
+Description: 使用IPV4 VPN私网地址进行Set操作成功，可以返回MIB节点取值
+Result: skip
+[2026-05-18 17:10:37] [Step] [info] Index: 11
+Description: 目标主机配置IP地址，SNMP Agent向IPV4 VPN目标主机发送trap/inform，IPV4 VPN目标主机可以正确接收，并解包该trap/inform报文。
+[2026-05-18 17:10:46] [Check] [info] Index: 11.1
+Description: SNMP Agent向IPV4 VPN目标主机发送trap成功
+Result: skip
+[2026-05-18 17:10:46] [Check] [info] Index: 11.2
+Description: SNMP Agent向IPV4 VPN目标主机发送inform成功
+Result: skip
+[2026-05-18 17:10:51] [Step] [info] Index: 12
+Description: 目标主机配置主机名，SNMP Agent向IPV4 VPN目标主机发送trap/inform，IPV4 VPN目标主机可以正确接收，并解包该trap/inform报文。
+[2026-05-18 17:10:56] [Check] [info] Index: 12.1
+Description: SNMP Agent向IPV4 VPN目标主机发送trap成功
+Result: skip
+[2026-05-18 17:10:56] [Check] [info] Index: 12.2
+Description: SNMP Agent向IPV4 VPN目标主机发送inform成功
+Result: skip
+[2026-05-18 17:11:20] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:11:20] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:11:21] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 17:11:21] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:11:21] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:11:24] [GENERAL] [info] 
+[2026-05-18 17:11:24] [TestCase] [info] CHECK项执行时间: 430.192s
+[2026-05-18 17:11:24] [TestCase] [info] 测试结论: NG
+[2026-05-18 17:11:24] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-18 17:11:24] [TestCase] [info] 配置清除: Yes
+[2026-05-18 17:11:24] [TestCase] [info] 资源检查: Yes
+[2026-05-18 17:11:24] [Device] [info] 设备窗口日志:
+[2026-05-18 17:11:24] [Device] [info] DUT1: <a href="DUT1_231609_41952855_20260518165645.log" target="_blank">DUT1_231609_41952855_20260518165645</a><div>&nbsp;</div>
+[2026-05-18 17:11:24] [TestInstrument] [info] TestMaster: <a href="TestMaster_SNMP-Agent_80.1.12.21.2.5_1_1_1_20260518165645.xml" target="_blank">TestMaster_SNMP-Agent_80.1.12.21.2.5_1_1_1_20260518165645</a><div>&nbsp;</div>
+[2026-05-18 17:11:24] [GENERAL] [info] TestCase End

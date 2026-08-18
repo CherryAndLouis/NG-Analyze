@@ -1,0 +1,604 @@
+[2026-05-21 02:48:22] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:48:23] [TestCase] [info] Index: 2.10.1.1,2.10.1.2,2.10.1.3,2.10.1.4,2.10.1.5,2.10.1.6,2.10.1.7,2.10.1.8,2.10.1.9,2.10.1.10,2.10.1.11,2.10.1.12,2.10.1.13
+Title: 公网单标签ILM和FTN转发-构造LDP LSP公网测等价软转测试,多层出标签nhlfe转发-SR-TE Policy构造多层公网,nhlfe主备转发-SR-TE Policy构造主备,nhlfe等价转发-SR-TE Policy构造,BSID转发-SR-TE Policy构造,TE隧道转发-SR-TE 隧道构造,TE隧道等价转发-SR-TE 隧道构造,TE隧道主备转发-SR-TE 隧道构造,LDP OVER TE隧道-SR-TE 隧道构造,隧道等价转发-SR-TE 隧道构造,TE隧道多级主备转发-SR-TE 隧道构造,LDP多级主备转发,GRE和SR-TE混合类型的隧道转发
+Level: 3
+Weight: 4
+Module: MPLS-LSPM
+Type: FUN
+Design: 表项结构测试
+Author: guowei 09265
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/abb35884/MPLS_LSPM_20.1.10.13_1.topo/231684/30.1.10.13_MPLS-LSPM/MPLS_LSPM_20.1.10.13.2_10_1_1.tcl
+[2026-05-21 02:48:23] [Topology] [info] Name: MPLS_LSPM_20.1.10.13_1.topo
+Description: DUT1 CmwV9Device 
+DUT2 CmwV9Device
+DUT3 CmwV9Device 
+
+link1, DUT1 PORT1, DUT3 PORT1
+link2, DUT1 PORT3, DUT2 PORT1
+link4, DUT2 PORT2, DUT3 PORT2
+link5, DUT2 PORT3, DUT3 PORT3
+link6, DUT1 PORT4, DUT3 PORT4
+Picture: ./topos/MPLS_LSPM_20.1.10.13_1_20260521024407.png
+Map: DUT1 <===> DUT1 [10.144.42.188:20320]
+  PORT4 <----> Ten-GigabitEthernet2/0/7*
+  PORT1 <----> Ten-GigabitEthernet2/0/8*
+  PORT3 <----> GigabitEthernet2/0/1*
+  loop0 <----> loopback0
+DUT2 <===> DUT2 [10.144.42.188:20336]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Ten-GigabitEthernet2/0/7*
+  loop0 <----> loopback0
+DUT3 <===> DUT3 [10.144.42.188:20272]
+  PORT4 <----> Ten-GigabitEthernet2/0/5*
+  PORT1 <----> Ten-GigabitEthernet2/0/6*
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT3 <----> Ten-GigabitEthernet2/0/8*
+  loop0 <----> loopback0
+
+Alias: 
+[2026-05-21 02:48:26] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231684_42043749 成功！
+[2026-05-21 02:48:28] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:48:32] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043749 成功！
+[2026-05-21 02:48:34] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:48:38] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42043749 成功！
+[2026-05-21 02:48:40] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-21 02:48:41] [Device] [info] 设备版本信息:
+[2026-05-21 02:48:41] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:48:41] [Device] [info] 接口状态信息:
+[2026-05-21 02:48:41] [Device] [info] DUT3: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+GE2/0/0                           UP   UP       197.1.0.1         
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    3.1.1.1           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/5                          UP   UP       212.250.0.1       
+
+XGE2/0/6                          UP   UP       202.30.0.1        
+
+XGE2/0/8                          UP   UP       192.52.0.1        
+
+Vlan2005                          DOWN DOWN     --                
+
+Vlan2006                          ADM  DOWN     212.231.221.20    
+
+Vlan2020                          ADM  DOWN     196.160.0.1       
+
+Vlan2022                          ADM  DOWN     200.37.0.1        
+
+Vlan2024                          ADM  DOWN     220.205.0.1       
+
+Vlan2036                          DOWN DOWN     --                
+
+Vlan2038                          DOWN DOWN     --                
+
+Vlan2040                          ADM  DOWN     201.146.0.1       
+
+Vlan2046                          DOWN DOWN     --                
+
+Vlan2048                          ADM  DOWN     220.94.0.1        
+
+Vlan2055                          ADM  DOWN     200.114.194.223   
+
+Vlan2057                          ADM  DOWN     195.93.152.152    
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/1                           ADM  auto      A      A    2006 
+
+XGE2/0/2                          ADM  10G       A      A    2020 
+
+XGE2/0/3                          ADM  10G       A      A    2022 
+
+XGE2/0/4                          ADM  10G       A      A    2024 
+
+XGE2/0/7                          ADM  10G       A      A    2040 
+
+XGE2/0/9                          ADM  10G       A      A    2048 
+
+XGE2/0/10                         ADM  10G       A      A    2055 
+
+XGE2/0/11                         ADM  10G       A      A    2057 
+
+
+DUT1: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+GE2/0/1                           UP   UP       198.29.243.3      
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    1.1.1.1           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/7                          UP   UP       212.250.114.142   
+
+XGE2/0/8                          UP   UP       202.30.48.185     
+
+Vlan2001                          ADM  DOWN     203.104.0.1       
+
+Vlan2002                          DOWN DOWN     --                
+
+Vlan2008                          ADM  DOWN     145.220.122.1     
+
+Vlan2010                          ADM  DOWN     194.192.0.1       
+
+Vlan2012                          ADM  DOWN     209.187.0.1       
+
+Vlan2031                          ADM  DOWN     196.227.111.181   
+
+Vlan2033                          ADM  DOWN     200.192.232.217   
+
+Vlan2035                          DOWN DOWN     --                
+
+Vlan2037                          DOWN DOWN     --                
+
+Vlan2039                          ADM  DOWN     201.146.64.111    
+
+Vlan2041                          ADM  DOWN     216.67.138.91     
+
+Vlan2043                          ADM  DOWN     211.81.224.2      
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/0                           ADM  auto      A      A    2001 
+
+GE2/0/2                           ADM  auto      A      A    2008 
+
+XGE2/0/3                          ADM  10G       A      A    2010 
+
+XGE2/0/4                          ADM  10G       A      A    2012 
+
+XGE2/0/5                          ADM  10G       A      A    2031 
+
+XGE2/0/6                          ADM  10G       A      A    2033 
+
+XGE2/0/9                          ADM  10G       A      A    2039 
+
+XGE2/0/10                         ADM  10G       A      A    2041 
+
+XGE2/0/11                         ADM  10G       A      A    2043 
+
+
+DUT2: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+GE2/0/0                           UP   UP       198.29.0.1        
+
+GE2/0/1                           UP   UP       197.1.185.234     
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    2.1.1.1           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/7                          UP   UP       192.52.245.229    
+
+Vlan2003                          DOWN DOWN     --                
+
+Vlan2004                          DOWN DOWN     --                
+
+Vlan2014                          ADM  DOWN     206.98.0.1        
+
+Vlan2016                          ADM  DOWN     197.250.0.1       
+
+Vlan2018                          ADM  DOWN     215.211.0.1       
+
+Vlan2032                          ADM  DOWN     196.227.0.1       
+
+Vlan2034                          ADM  DOWN     200.192.0.1       
+
+Vlan2045                          DOWN DOWN     --                
+
+Vlan2047                          ADM  DOWN     220.94.232.26     
+
+Vlan2049                          ADM  DOWN     215.199.209.40    
+
+Vlan2051                          ADM  DOWN     215.166.79.237    
+
+Vlan2053                          ADM  DOWN     214.245.132.91    
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+XGE2/0/2                          ADM  10G       A      A    2014 
+
+XGE2/0/3                          ADM  10G       A      A    2016 
+
+XGE2/0/4                          ADM  10G       A      A    2018 
+
+XGE2/0/5                          ADM  10G       A      A    2032 
+
+XGE2/0/6                          ADM  10G       A      A    2034 
+
+XGE2/0/8                          ADM  10G       A      A    2047 
+
+XGE2/0/9                          ADM  10G       A      A    2049 
+
+XGE2/0/10                         ADM  10G       A      A    2051 
+
+XGE2/0/11                         ADM  10G       A      A    2053 
+
+
+[2026-05-21 02:48:41] [TestCase] [info] Execute: <a href="MPLS_LSPM_20.1.10.13_setup_1_20260521024406.xml" target="_blank"> MPLS_LSPM_20.1.10.13_setup_1.tcl</a>
+Result: --
+[2026-05-21 02:48:47] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-segment-routing-ipv6-locator-1]opcode 1 end
+[2026-05-21 02:48:58] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:49:25] [Device] [warning] DUT3 ( DUT3 ) : 设备无法识别的命令：[H3C-segment-routing-ipv6-locator-1]opcode 1 end
+[2026-05-21 02:49:37] [Device] [warning] DUT3 ( DUT3 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:49:59] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls ldp lsp 11.1.1.3 32" -include "Ingress: 2" -checkreturn strunklog1 failed!
+[2026-05-21 02:49:59] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:50:04] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls ldp lsp 11.1.1.3 32" -include "Ingress: 2" -checkreturn strunklog1 failed!
+[2026-05-21 02:50:04] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:50:10] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls ldp lsp 11.1.1.3 32" -include "Ingress: 2" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:10] [Check] [info] Index: 0.1
+Description: 显示ldp lsp
+Result: passed
+[2026-05-21 02:50:11] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping mpls ipv4 11.1.1.3 32" -include "5 packet(s) received" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:11] [Check] [info] Index: 0.2
+Description: 测试ping lsp公网
+Result: passed
+[2026-05-21 02:50:11] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "display mpls ldp lsp 11.1.1.1 32" -include "Ingress: 2" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:11] [Check] [info] Index: 0.3
+Description: 显示ldp lsp
+Result: passed
+[2026-05-21 02:50:13] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "ping mpls ipv4 11.1.1.1 32" -include "5 packets receiv" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:13] [Check] [info] Index: 0.4
+Description: 测试ping lsp公网
+Result: passed
+[2026-05-21 02:50:14] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls ldp lsp 11.1.1.3 32" -include "Ingress: 2" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:14] [Check] [info] Index: 0.5
+Description: 非空标签显示ldp lsp
+Result: passed
+[2026-05-21 02:50:16] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping mpls ipv4 11.1.1.3 32" -include "5 packets receiv" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:16] [Check] [info] Index: 0.6
+Description: 非空标签测试ping lsp公网
+Result: passed
+[2026-05-21 02:50:16] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "display mpls ldp lsp 11.1.1.1 32" -include "Ingress: 2" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:16] [Check] [info] Index: 0.7
+Description: 非空标签显示ldp lsp
+Result: passed
+[2026-05-21 02:50:17] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "ping mpls ipv4 11.1.1.1 32" -include "5 packets receiv" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:17] [Check] [info] Index: 0.8
+Description: 非空标签测试ping lsp公网
+Result: passed
+[2026-05-21 02:50:19] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls ldp lsp 11.1.1.3 32" -include "Ingress: 2" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:19] [Check] [info] Index: 0.9
+Description: 0标签显示ldp lsp
+Result: passed
+[2026-05-21 02:50:21] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping mpls ipv4 11.1.1.3 32" -include "5 packets receiv" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:21] [Check] [info] Index: 0.10
+Description: 0标签测试ping lsp公网
+Result: passed
+[2026-05-21 02:50:21] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "display mpls ldp lsp 11.1.1.1 32" -include "Ingress: 2" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:21] [Check] [info] Index: 0.11
+Description: 0标签显示ldp lsp
+Result: passed
+[2026-05-21 02:50:22] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "ping mpls ipv4 11.1.1.1 32" -include "5 packets receiv" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:22] [Check] [info] Index: 0.12
+Description: 0标签测试ping lsp公网
+Result: passed
+[2026-05-21 02:50:32] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display ip routing-table 11.1.1.3 verbose" -include "Interface: 1" -checkreturn strunklog1 failed!
+[2026-05-21 02:50:32] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:50:39] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display ip routing-table 11.1.1.3 verbose" -include "Interface: 1" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:39] [Check] [info] Index: 0.13
+Description: 测试ping srpolicy多层标签的公网迭代
+Result: passed
+[2026-05-21 02:50:40] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping 11.1.1.3" -include ", 0.0% packet loss" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:40] [Check] [info] Index: 0.14
+Description: 测试ping srpolicy多层标签的公网ping通
+Result: passed
+[2026-05-21 02:50:41] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe" -exclude "TB" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:41] [Check] [info] Index: 0.15
+Description: 测试srpolicy主备表项
+Result: passed
+[2026-05-21 02:50:46] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:50:46] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:50:51] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe" -include "TB" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:51] [Check] [info] Index: 0.16
+Description: 测试srpolicy主备表项
+Result: passed
+[2026-05-21 02:50:54] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping mpls sr-policy policy-name 1" -exclude "100.0% packet loss" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:54] [Check] [info] Index: 0.17
+Description: 测试srpolicy主备表项mpls ping
+Result: passed
+[2026-05-21 02:50:58] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe" -exclude "TB" -checkreturn strunklog1 passed!
+[2026-05-21 02:50:58] [Check] [info] Index: 0.18
+Description: 测试srpolicy等价表项，TB删除
+Result: passed
+[2026-05-21 02:51:00] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe $nid" -checkreturn strunklog1 
+		expr [regexp -all {TA} $strunklog1] == 2 failed!
+[2026-05-21 02:51:00] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:51:06] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe $nid" -checkreturn strunklog1 
+		expr [regexp -all {TA} $strunklog1] == 2 passed!
+[2026-05-21 02:51:06] [Check] [info] Index: 0.19
+Description: 测试srpolicy等价表项
+Result: passed
+[2026-05-21 02:51:08] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping mpls sr-policy policy-name 1" -exclude "100.0% packet loss" -checkreturn strunklog1 passed!
+[2026-05-21 02:51:08] [Check] [info] Index: 0.20
+Description: 测试ping srpolicy等价的公网ping通
+Result: passed
+[2026-05-21 02:51:11] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding ilm 15666" -include "$nid" -checkreturn strunklog1 failed!
+[2026-05-21 02:51:11] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:51:16] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding ilm 15666" -include "$nid" -checkreturn strunklog1 passed!
+[2026-05-21 02:51:16] [Check] [info] Index: 0.21
+Description: 测试srpolicy的bsid生效
+Result: passed
+[2026-05-21 02:51:19] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping mpls sr-policy binding-sid 15666" -exclude "100.0% packet loss" -checkreturn strunklog1 passed!
+[2026-05-21 02:51:19] [Check] [info] Index: 0.22
+Description: 测试ping srpolicy的bsid
+Result: passed
+[2026-05-21 02:51:26] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display fib 11.1.1.3" -include "268435456" -checkreturn strunklog1 passed!
+[2026-05-21 02:51:26] [Check] [info] Index: 0.23
+Description: 测试FIB的sr-te迭代上
+Result: passed
+[2026-05-21 02:51:27] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping 11.1.1.3" -include ", 0.0% packet loss" -checkreturn strunklog1 passed!
+[2026-05-21 02:51:27] [Check] [info] Index: 0.24
+Description: 测试迭代后ping通路由
+Result: passed
+[2026-05-21 02:51:28] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping mpls te Tunnel 0" -include ", 0.0% packet loss" -checkreturn strunklog1 passed!
+[2026-05-21 02:51:28] [Check] [info] Index: 0.25
+Description: 测试SR-TE隧道
+Result: passed
+[2026-05-21 02:51:28] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TA" -checkreturn strunklog1
+		expr [regexp -all {TA} $strunklog1]==1 passed!
+[2026-05-21 02:51:28] [Check] [info] Index: 0.26
+Description: 测试SR-TE等价表项不存在
+Result: passed
+[2026-05-21 02:51:30] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TA" -checkreturn strunklog1
+		expr [regexp -all {TA} $strunklog1]==2 failed!
+[2026-05-21 02:51:30] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:51:35] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TA" -checkreturn strunklog1
+		expr [regexp -all {TA} $strunklog1]==2 failed!
+[2026-05-21 02:51:35] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:51:41] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TA" -checkreturn strunklog1
+		expr [regexp -all {TA} $strunklog1]==2 failed!
+[2026-05-21 02:51:41] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:51:46] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TA" -checkreturn strunklog1
+		expr [regexp -all {TA} $strunklog1]==2 failed!
+[2026-05-21 02:51:46] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:51:51] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TA" -checkreturn strunklog1
+		expr [regexp -all {TA} $strunklog1]==2 failed!
+[2026-05-21 02:51:51] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:51:57] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TA" -checkreturn strunklog1
+		expr [regexp -all {TA} $strunklog1]==2 passed!
+[2026-05-21 02:51:57] [Check] [info] Index: 0.27
+Description: 测试SR-TE等价表项存在
+Result: passed
+[2026-05-21 02:51:58] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "ping mpls te Tunnel 0" -include ", 0.0% packet loss" -checkreturn strunklog1 passed!
+[2026-05-21 02:51:58] [Check] [info] Index: 0.28
+Description: 测试等价SR-TE隧道ping
+Result: passed
+[2026-05-21 02:52:04] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TA" -checkreturn strunklog1 passed!
+[2026-05-21 02:52:04] [Check] [info] Index: 0.29
+Description: 测试主备SR-TE隧道生成正确
+Result: passed
+[2026-05-21 02:52:05] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:05] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:52:10] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:10] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:52:15] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:15] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:52:21] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:21] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:52:26] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:26] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:52:31] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:31] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 02:52:36] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:36] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-21 02:52:42] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:42] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-21 02:52:47] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:47] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-21 02:52:52] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:52] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-21 02:52:58] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display mpls forwarding nhlfe 268435456" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:52:58] [Check] [info] Index: 0.30
+Description: 测试主备SR-TE隧道生成正确
+Result: failed
+[2026-05-21 02:52:58] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "打印信息为$strunklog1"
+[2026-05-21 02:52:58] [GENERAL] [info] 测试调试信息：  打印信息为Flags: T  - Forwarded through a tunnel
+
+       N  - Forwarded through the outgoing interface to the nexthop IP address
+
+       B  - Backup forwarding information
+
+       HB - Hot-Backup forwarding information
+
+       A  - Active forwarding information
+
+       M  - P2MP forwarding information
+
+       S  - Secondary backup path
+
+
+
+NID        Tnl-Type   Flag    OutLabel Forwarding Info
+
+           Attri-Val
+
+--------------------------------------------------------------------------------
+
+268435456  TE         TA      -        18
+
+                      THB     -        19
+[2026-05-21 02:52:58] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: display mpls forwarding nhlfe 268435456, screen: display mpls forwarding nhlfe 268435456Flags: T  - Forwarded through a tunnel       N  - Forwarded through the outgoing interface to the nexthop IP address       B  - Backup forwarding information       HB - Hot-Backup forwarding information       A  - Active forwarding information       M  - P2MP forwarding information       S  - Secondary backup pathNID        Tnl-Type   Flag    OutLabel Forwarding Info           Attri-Val--------------------------------------------------------------------------------268435456  TE         TA      -        18                      THB     -        19[H3C-Ten-GigabitEthernet2/0/7]}
+[2026-05-21 02:52:58] [Check] [info] Index: 0.31
+Description: 测试主备SR-TE隧道ping
+Result: skip
+[2026-05-21 02:52:59] [Check] [info] Index: 0.32
+Description: 测试主备切换后FIB的sr-te迭代上
+Result: skip
+[2026-05-21 02:52:59] [Check] [info] Index: 0.33
+Description: 测试主备切换后测试迭代后ping通路由
+Result: skip
+[2026-05-21 02:52:59] [Check] [info] Index: 0.34
+Description: 测试主备切换后的SR-TE隧道ping
+Result: skip
+[2026-05-21 02:53:00] [Check] [info] Index: 0.35
+Description: 测试主备SR-TE隧道回切生成正确
+Result: skip
+[2026-05-21 02:53:00] [Check] [info] Index: 0.36
+Description: 测试主备SR-TE隧道回切生成正确
+Result: skip
+[2026-05-21 02:53:03] [Check] [info] Index: 0.37
+Description: 检查LDP LSP OVER TE成功建立
+Result: skip
+[2026-05-21 02:53:03] [Check] [info] Index: 0.38
+Description: 检查LSM LSP OVER TE成功建立
+Result: skip
+[2026-05-21 02:53:03] [Check] [info] Index: 0.39
+Description: 检查LSP类型NHLFE迭代TA
+Result: skip
+[2026-05-21 02:53:03] [Check] [info] Index: 0.40
+Description: 测试ping lsp公网
+Result: skip
+[2026-05-21 02:53:07] [Check] [info] Index: 0.41
+Description: 测试公网fib等价
+Result: skip
+[2026-05-21 02:53:07] [Check] [info] Index: 0.42
+Description: 测试公网fib等价
+Result: skip
+[2026-05-21 02:53:07] [Check] [info] Index: 0.43
+Description: 测试ping lsp公网
+Result: skip
+[2026-05-21 02:53:16] [Check] [info] Index: 0.44
+Description: 测试ping lsp公网
+Result: skip
+[2026-05-21 02:53:16] [Check] [info] Index: 0.45
+Description: 检查LSP类型LDP存在备份标记
+Result: skip
+[2026-05-21 02:53:25] [Check] [info] Index: 0.46
+Description: 检查私网的VPN路由迭代到三个隧道
+Result: skip
+[2026-05-21 02:53:25] [Check] [info] Index: 0.47
+Description: 检查私网的VPN路由迭代到三个隧道
+Result: skip
+[2026-05-21 02:53:26] [Check] [info] Index: 0.48
+Description: 检查私网的VPN路由迭代到三个隧道
+Result: skip
+[2026-05-21 02:53:26] [Check] [info] Index: 0.49
+Description: 检查VPN路由迭代到三个隧道能ping通
+Result: skip
+[2026-05-21 02:53:48] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:48] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:48] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:53:49] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:53:49] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:53:49] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:53:53] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:53] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:53] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:53:54] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:53:54] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:53:54] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:54:00] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:54:00] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:54:00] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:54:01] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:54:01] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:54:01] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:54:11] [TestCase] [info] Execute: <a href="MPLS_LSPM_20.1.10.13_clear_1_20260521024812.xml" target="_blank"> MPLS_LSPM_20.1.10.13_clear_1.tcl</a>
+Result: --
+[2026-05-21 02:54:11] [GENERAL] [info] 
+[2026-05-21 02:54:11] [TestCase] [info] CHECK项执行时间: 139.515s
+[2026-05-21 02:54:11] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:54:11] [TestCase] [info] ERROR: 0
+WARNING: 4
+NOTICE: 0
+[2026-05-21 02:54:11] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:54:11] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:54:11] [Device] [info] 设备窗口日志:
+[2026-05-21 02:54:11] [Device] [info] DUT3: <a href="DUT3_231684_42043749_20260521024823.log" target="_blank">DUT3_231684_42043749_20260521024823</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42043749_20260521024829.log" target="_blank">DUT1_231684_42043749_20260521024829</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42043749_20260521024835.log" target="_blank">DUT2_231684_42043749_20260521024835</a><div>&nbsp;</div>
+[2026-05-21 02:54:11] [TestInstrument] [info] TestMaster: <a href="TestMaster_MPLS_LSPM_20.1.10.13.2_10_1_1_20260521024822.xml" target="_blank">TestMaster_MPLS_LSPM_20.1.10.13.2_10_1_1_20260521024822</a><div>&nbsp;</div>
+[2026-05-21 02:54:11] [GENERAL] [info] TestCase End

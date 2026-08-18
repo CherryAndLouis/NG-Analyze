@@ -1,0 +1,100 @@
+[2026-05-20 14:47:21] [GENERAL] [info] TestCase Begin
+[2026-05-20 14:47:21] [TestCase] [info] Index: 20.1.7.4.1.z.14
+Title: hh3cARPTrapEntryCheckAlarm功能
+Level: 3
+Weight: 1
+Module: ETHARP
+Type: Function
+Design: hh3cARPTrapEntryCheckAlarm功能
+Author: huatingting 27923
+Limitation: CCmwV9
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231636/45543037/ETHARP_20.1.7.1_26.topo/231636/tcl/ETHARP_20.1.7.1.1.z.14_1_1_26.tcl
+[2026-05-20 14:47:21] [Topology] [info] Name: ETHARP_20.1.7.1_26.topo
+Description: DUT1 CmwV9Device 
+STC TestInstrument
+HOST   LocalHost
+
+link1, DUT1 PORT1, STC PORT1        
+link2, DUT1 PORT2, HOST PORT1
+Picture: ./topos/ETHARP_20.1.7.1_26_20260520143934.png
+Map: HOST <===> LocalHost_42_79_1
+  PORT1 <----> 0002*
+DUT1 <===> DUT1 [10.144.42.2:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+STC <===> TestMaster_42_80 [10.144.42.80]
+  PORT1 <----> GigabitEthernet0/0/10/C*
+
+Alias: 
+[2026-05-20 14:47:25] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231636_42031370 成功！
+[2026-05-20 14:47:26] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 14:47:26] [Device] [info] 设备版本信息:
+[2026-05-20 14:47:26] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 14:47:36] [Step] [info] Index: 1
+Description: 使能snmp-agent trap enable arp entry-check，当设备收到企图修改已有arp表项时，上报hh3cARPTrapEntryCheckAlarm故障告警功能测试
+[2026-05-20 14:47:43] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 55 00 05 00 05 81 00 00 0a 08 06 00 01 08 00 06 04 00 01 00 55 00 05 00 05 17 00 00 21 00 00 00 00 00 00 17 00 00 01
+[2026-05-20 14:47:45] [GENERAL] [info] 14:47:45 : WAIT等待 5s...
+[2026-05-20 14:47:52] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis arp $ip_addr" -include "$mac" -checkreturn checkreturn failed!
+[2026-05-20 14:47:52] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 14:47:57] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis arp $ip_addr" -include "$mac" -checkreturn checkreturn failed!
+[2026-05-20 14:47:57] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 14:48:03] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis arp $ip_addr" -include "$mac" -checkreturn checkreturn failed!
+[2026-05-20 14:48:03] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 14:48:08] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis arp $ip_addr" -include "$mac" -checkreturn checkreturn failed!
+[2026-05-20 14:48:08] [Check] [info] Index: 1.1
+Description: 检查arp表项
+Result: failed
+[2026-05-20 14:48:08] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "checkreturn:$checkreturn"
+[2026-05-20 14:48:08] [GENERAL] [info] 测试调试信息：  checkreturn:  Type: S-Static   D-Dynamic   O-Openflow   R-Rule   M-Multiport  I-Invalid
+
+IP address      MAC address    VLAN/VSI name Interface                Aging Type
+[2026-05-20 14:48:08] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+ip_addr: 23.0.0.33
+mac: 0055-0005-0005
+[2026-05-20 14:48:08] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: dis arp 23.0.0.33, screen: dis arp 23.0.0.33  Type: S-Static   D-Dynamic   O-Openflow   R-Rule   M-Multiport  I-InvalidIP address      MAC address    VLAN/VSI name Interface                Aging Type<H3C>}
+[2026-05-20 14:48:08] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 55 00 05 00 06 81 00 00 0a 08 06 00 01 08 00 06 04 00 01 00 55 00 05 00 06 17 00 00 21 00 00 00 00 00 00 17 00 00 01
+[2026-05-20 14:48:10] [GENERAL] [info] 14:48:10 : WAIT等待 5s...
+[2026-05-20 14:48:12] [Check] [info] Index: 1.2
+Description: 检查arp表项mac地址被修改
+Result: skip
+[2026-05-20 14:48:12] [Step] [info] Index: 2
+Description: 去使能snmp-agent trap enable arp entry-check，当设备收到企图修改已有arp表项时，不上报hh3cARPTrapEntryCheckAlarm故障告警功能测试
+[2026-05-20 14:48:19] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 55 00 05 00 05 81 00 00 0a 08 06 00 01 08 00 06 04 00 01 00 55 00 05 00 05 17 00 00 21 00 00 00 00 00 00 17 00 00 01
+[2026-05-20 14:48:21] [GENERAL] [info] 14:48:21 : WAIT等待 5s...
+[2026-05-20 14:48:23] [Check] [info] Index: 2.1
+Description: 检查arp表项
+Result: skip
+[2026-05-20 14:48:23] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 55 00 05 00 06 81 00 00 0a 08 06 00 01 08 00 06 04 00 01 00 55 00 05 00 06 17 00 00 21 00 00 00 00 00 00 17 00 00 01
+[2026-05-20 14:48:25] [GENERAL] [info] 14:48:25 : WAIT等待 5s...
+[2026-05-20 14:48:27] [Check] [info] Index: 2.2
+Description: 检查arp表项mac地址被修改
+Result: skip
+[2026-05-20 14:48:27] [Check] [info] Index: 2.3
+Description: 当设备收到企图修改已有arp表项时，不上报hh3cARPTrapEntryCheckAlarm告警
+Result: skip
+[2026-05-20 14:48:46] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:48:46] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:48:46] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 14:48:47] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 14:48:47] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 14:48:47] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 14:48:50] [GENERAL] [info] 
+[2026-05-20 14:48:50] [TestCase] [info] CHECK项执行时间: 16.149s
+[2026-05-20 14:48:50] [TestCase] [info] 测试结论: NG
+[2026-05-20 14:48:50] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 14:48:50] [TestCase] [info] 配置清除: Yes
+[2026-05-20 14:48:50] [TestCase] [info] 资源检查: Yes
+[2026-05-20 14:48:50] [Device] [info] 设备窗口日志:
+[2026-05-20 14:48:50] [Device] [info] DUT1: <a href="DUT1_231636_42031370_20260520144721.log" target="_blank">DUT1_231636_42031370_20260520144721</a><div>&nbsp;</div>
+[2026-05-20 14:48:50] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.1.z.14_1_1_26_20260520144721.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.1.z.14_1_1_26_20260520144721</a><div>&nbsp;</div>
+[2026-05-20 14:48:50] [GENERAL] [info] TestCase End

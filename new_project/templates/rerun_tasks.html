@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}重跑任务管理{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>重跑任务管理</h1>
+</div>
+
+<!-- 触发重跑区域 -->
+<div class="rerun-trigger-section">
+    <div class="rerun-trigger-header">
+        <h2>触发重跑</h2>
+    </div>
+    <div class="rerun-trigger-controls">
+        <div class="version-selector">
+            <label>版本:</label>
+            <select id="rerun-version">
+                <option value="V9">V9</option>
+            </select>
+        </div>
+        <button onclick="previewRerun()" class="btn btn-info">
+            <span class="icon">🔍</span> 预览脚本
+        </button>
+        <button onclick="showStrategyDialog()" id="trigger-btn" class="btn btn-success">
+            <span class="icon">▶</span> 开始重跑
+        </button>
+    </div>
+    <div id="rerun-preview" class="rerun-preview-box"></div>
+</div>
+
+<!-- 统计卡片 -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon total">📊</div>
+        <div class="stat-info">
+            <div class="stat-label">总任务数</div>
+            <div class="stat-value" id="total-tasks">0</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon running">🔄</div>
+        <div class="stat-info">
+            <div class="stat-label">运行中</div>
+            <div class="stat-value" id="running-tasks">0</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon completed">✅</div>
+        <div class="stat-info">
+            <div class="stat-label">已完成</div>
+            <div class="stat-value" id="completed-tasks">0</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon failed">❌</div>
+        <div class="stat-info">
+            <div class="stat-label">失败</div>
+            <div class="stat-value" id="failed-tasks">0</div>
+        </div>
+    </div>
+</div>
+
+<!-- 任务列表 -->
+<div class="task-list-section">
+    <div class="task-list-header">
+        <h2>重跑任务列表</h2>
+        <div class="task-list-controls">
+            <div class="filter-group">
+                <label for="status-filter">状态筛选:</label>
+                <select id="status-filter" onchange="onFilterChange()">
+                    <option value="">全部状态</option>
+                </select>
+            </div>
+            <button onclick="loadRerunTasks()" class="btn btn-refresh">
+                <span class="icon">🔄</span> 刷新
+            </button>
+        </div>
+    </div>
+
+    <div id="tasks-container">
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>加载中...</p>
+        </div>
+    </div>
+
+    <!-- 分页控件 -->
+    <div id="pagination-container" class="pagination" style="display: none;">
+        <div class="pagination-info">
+            共 <span id="total-count">0</span> 条记录，
+            第 <span id="current-page">1</span> / <span id="total-pages">1</span> 页
+        </div>
+        <div class="pagination-controls">
+            <button id="prev-page" onclick="changePage(-1)" class="btn btn-small" disabled>上一页</button>
+            <div id="page-numbers" class="page-numbers"></div>
+            <button id="next-page" onclick="changePage(1)" class="btn btn-small" disabled>下一页</button>
+        </div>
+        <div class="page-size-selector">
+            <label>每页:</label>
+            <select id="page-size" onchange="onPageSizeChange()">
+                <option value="30" selected>30条</option>
+                <option value="50">50条</option>
+                <option value="100">100条</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- 策略选择弹窗 -->
+<div id="strategy-dialog" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 400px;">
+        <span class="close" onclick="closeStrategyDialog()" style="cursor: pointer; float: right; font-size: 24px;">&times;</span>
+        <h3 style="margin-bottom: 15px;">选择重跑策略</h3>
+        <div style="margin: 15px 0;">
+            <select id="strategy-select" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="failed">失败脚本重跑（最近一次NG，前三次OK）</option>
+                <option value="not_executed">未执行脚本重跑</option>
+                <option value="not_executed_3days">超过三天未执行的脚本（排除暂不支持和Netconf）</option>
+                <option value="all">所有需要重跑的脚本</option>
+            </select>
+            <p style="margin-top: 10px; color: #666; font-size: 12px;">"超过三天未执行"策略会排除NOT SUPPORT和Netconf相关脚本</p>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button onclick="closeStrategyDialog()" style="padding: 8px 15px; background: #f0f0f0; border: 1px solid #ddd; border-radius: 4px;">取消</button>
+            <button onclick="executeStrategyRerun()" style="padding: 8px 15px; background: #28a745; color: white; border: none; border-radius: 4px;">确认重跑</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/rerun_tasks.js"></script>
+{% endblock %}

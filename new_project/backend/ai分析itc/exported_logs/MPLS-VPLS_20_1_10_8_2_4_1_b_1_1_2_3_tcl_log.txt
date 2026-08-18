@@ -1,0 +1,582 @@
+[2026-05-21 02:22:15] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:22:15] [TestCase] [info] Index: 20.1.10.8.2.4.1.b_1,20.1.10.8.2.4.2_1
+Title: LDP方式私网标签协商,BGP方式私网标签协商
+Level: 3
+Weight: 1
+Module: MPLS-VPLS
+Type: FUN
+Design: 验证VSI VC标签的分配和释放，特别是存在大量VSI实例，同时申请和释放大量私网标签的情况。
+Author: qianxin kf2985 2013.6.18
+Limitation: CmwV7Device
+Version: 2.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/1881bf40/MPLS-VPLS_20.1.10.8_3.topo/231684/30.1.10.08_MPLS-VPLS/MPLS-VPLS_20.1.10.8.2.4.1.b_1_1_2_3.tcl
+[2026-05-21 02:22:15] [Topology] [info] Name: MPLS-VPLS_20.1.10.8_3.topo
+Description: DUT1 CmwV9Device
+
+DUT2 CmwV9Device
+
+DUT3 CmwV9Device
+
+
+link12, DUT1 PORT2, DUT2 PORT1,P2P
+link13, DUT1 PORT3, DUT3 PORT1,P2P
+link23, DUT2 PORT3, DUT3 PORT2,P2P
+
+link121, DUT1 PORT9, DUT2 PORT9,P2P
+link231, DUT2 PORT8, DUT3 PORT8,P2P
+link131, DUT3 PORT5, DUT1 PORT5,P2P
+Picture: ./topos/MPLS-VPLS_20.1.10.8_3_20260521021254.png
+Map: DUT1 <===> DUT3 [10.141.187.205:20656]
+  PORT2 <----> GigabitEthernet2/0/2*
+  PORT3 <----> GigabitEthernet2/0/0*
+  PORT9 <----> Ten-GigabitEthernet2/0/3*
+  PORT5 <----> GigabitEthernet2/0/1*
+  loop1 <----> loopback1
+DUT2 <===> DUT1 [10.141.187.205:20672]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT3 <----> GigabitEthernet2/0/0*
+  PORT9 <----> Ten-GigabitEthernet2/0/4*
+  PORT8 <----> Ten-GigabitEthernet2/0/2*
+  loop1 <----> loopback1
+DUT3 <===> DUT2 [10.141.187.205:20688]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT8 <----> Ten-GigabitEthernet2/0/3*
+  PORT5 <----> GigabitEthernet2/0/2*
+  loop1 <----> loopback1
+
+Alias: 
+[2026-05-21 02:22:18] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231684_42043982 成功！
+[2026-05-21 02:22:20] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:22:23] [Device] [info] DUT1 ( DUT3 ) : 登录设备 DUT3_231684_42043982 成功！
+[2026-05-21 02:22:25] [Device] [info] DUT1 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:22:28] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42043982 成功！
+[2026-05-21 02:22:30] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:22:30] [Device] [info] 设备版本信息:
+[2026-05-21 02:22:30] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:22:30] [TestCase] [info] Execute: <a href="MPLS-VPLS_20.1.10.8_setup_3_20260521021254.xml" target="_blank"> MPLS-VPLS_20.1.10.8_setup_3.tcl</a>
+Result: --
+[2026-05-21 02:22:34] [Step] [info] Index: 1
+Description: 检查初始配置
+[2026-05-21 02:22:36] [GENERAL] [info] Custom check arguments expr [DUT1 chkMplsLdpPeer "-peerId $lsr_id2 -status Operational
+                                                 -peerId $lsr_id3 -status Operational" ] == 1 passed!
+[2026-05-21 02:22:36] [Check] [info] Index: 1.1
+Description: 检查DUT1与DUT2,3之间的LDP会话是否建立
+Result: passed
+[2026-05-21 02:22:36] [GENERAL] [info] Custom check arguments expr [DUT2 chkMplsLdpPeer "-peerId $lsr_id1 -status Operational
+                                                 -peerId $lsr_id3 -status Operational" ] == 1 passed!
+[2026-05-21 02:22:36] [Check] [info] Index: 1.2
+Description: 检查DUT2与DUT1,3之间的LDP会话是否建立
+Result: passed
+[2026-05-21 02:22:37] [GENERAL] [info] Custom check arguments expr [DUT3 chkMplsLdpPeer "-peerId $lsr_id1 -status Operational
+                                                 -peerId $lsr_id2 -status Operational" ] == 1 passed!
+[2026-05-21 02:22:37] [Check] [info] Index: 1.3
+Description: 检查DUT3与DUT1,2之间的LDP会话是否建立
+Result: passed
+[2026-05-21 02:22:37] [Step] [info] Index: 2
+Description: DUT1上创建一定数量的LDP方式的VSI实例，10 个，分别配置DUT2,DUT3为peer。同时在port1上配置多个服务实例，分别绑定不同的VSI
+            DUT2上配置与DUT1一致, DUT3上配置与DUT1一致,检查所有的VSI实例UP
+[2026-05-21 02:26:22] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwVerboseInfo -peer peer -vsiname $vsiName$i -state sta1
+                          expr [string equal -nocase $peer "$lsr_id2 $lsr_id3"] &&  [string equal -nocase $sta1 "Up Up"] failed!
+[2026-05-21 02:26:22] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:26:32] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwVerboseInfo -peer peer -vsiname $vsiName$i -state sta1
+                          expr [string equal -nocase $peer "$lsr_id2 $lsr_id3"] &&  [string equal -nocase $sta1 "Up Up"] failed!
+[2026-05-21 02:26:32] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:26:43] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwVerboseInfo -peer peer -vsiname $vsiName$i -state sta1
+                          expr [string equal -nocase $peer "$lsr_id2 $lsr_id3"] &&  [string equal -nocase $sta1 "Up Up"] failed!
+[2026-05-21 02:26:43] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:26:53] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwVerboseInfo -peer peer -vsiname $vsiName$i -state sta1
+                          expr [string equal -nocase $peer "$lsr_id2 $lsr_id3"] &&  [string equal -nocase $sta1 "Up Up"] failed!
+[2026-05-21 02:26:53] [Check] [info] Index: 2.1
+Description: 检查DUT1 VSI实例建立情况
+Result: failed
+[2026-05-21 02:26:53] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "VSI实例状态为 peer $peer state $sta1 "
+[2026-05-21 02:26:53] [GENERAL] [info] 测试调试信息：  VSI实例状态为 peer 2.2.2.2 3.3.3.3 state Down Up
+[2026-05-21 02:26:53] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+vsiName: vpls
+i: 1
+peer: 2.2.2.2 3.3.3.3
+lsr_id2: 2.2.2.2
+lsr_id3: 3.3.3.3
+sta1: Down Up
+[2026-05-21 02:26:53] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display l2vpn pw vsi vpls1 verbose, screen: display l2vpn pw vsi vpls1 verboseVSI Name: vpls1  Peer: 2.2.2.2          PW ID: 1    Signaling Protocol  : LDP    Link ID             : 0x10000000 PW State : Down    In Label            : 775125     Out Label: 775125    MTU                 : 1500    PW Attributes       : Main    VCCV CC             : Router-Alert    VCCV BFD            : Fault Detection with BFD    Flow Label          : -    Control Word        : Disabled    Tunnel Mode         : MPLS    Tunnel Group ID     : 0x800000630000000    Tunnel NHLFE IDs    : -    Admin PW            : -    E-Tree Mode         : -    E-Tree Role         : root    Root Vlan           : -    Leaf Vlan           : -    Color               : -    Down Reason         : Local LDP PW VN defect                          Remote LDP PW VN defect                          Tunnel Down  Peer: 3.3.3.3          PW ID: 1    Signaling Protocol  : LDP    Link ID             : 0x10000001 PW State : Up    In Label            : 775124     Out Label: 775125    MTU                 : 1500    PW Attributes       : Main    VCCV CC             : Router-Alert    VCCV BFD            : Fault Detection with BFD    Flow Label          : -    Control Word        : Disabled    Tunnel Mode         : MPLS    Tunnel Group ID     : 0x800000730000001    Tunnel NHLFE IDs    : 77    Admin PW            : -    E-Tree Mode         : -    E-Tree Role         : root    Root Vlan           : -    Leaf Vlan           : -    Color               : -[H3C-Ten-GigabitEthernet2/0/3.10]}
+[2026-05-21 02:26:53] [Check] [info] Index: 2.2
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:53] [Check] [info] Index: 2.3
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:53] [Check] [info] Index: 2.4
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:53] [Check] [info] Index: 2.5
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:53] [Check] [info] Index: 2.6
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:53] [Check] [info] Index: 2.7
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:53] [Check] [info] Index: 2.8
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.9
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.10
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.11
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.12
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.13
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.14
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.15
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.16
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.17
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.18
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.19
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.20
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.21
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.22
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.23
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.24
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.25
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.26
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.27
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.28
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.29
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Check] [info] Index: 2.30
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:26:54] [Step] [info] Index: 3
+Description: 测试仪SMB1,SMB2,SMB3构造广播流量,CE节点之间流量互通。SMB1,SMB2,SMB3均收到其他两个发送的流量
+[2026-05-21 02:27:10] [Check] [info] Index: 3.1
+Description: 检查CE1 ping CE2
+Result: skip
+[2026-05-21 02:27:10] [Check] [info] Index: 3.2
+Description: 检查CE1 ping CE3
+Result: skip
+[2026-05-21 02:27:11] [Check] [info] Index: 3.3
+Description: 检查CE2 ping CE1
+Result: skip
+[2026-05-21 02:27:11] [Check] [info] Index: 3.4
+Description: 检查CE2 ping CE3
+Result: skip
+[2026-05-21 02:27:13] [Check] [info] Index: 3.5
+Description: 检查CE3 ping CE1
+Result: skip
+[2026-05-21 02:27:13] [Check] [info] Index: 3.6
+Description: 检查CE3 ping CE2
+Result: skip
+[2026-05-21 02:27:13] [Step] [info] Index: 4
+Description: DUT1上重复操作shutdown/undo shutdown port1，使所有VSI反复同时申请和释放私网标签，查看DUT1,DUT2,DUT3上的标签分配情况及流量
+[2026-05-21 02:27:15] [Check] [info] Index: 4.1
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:15] [Check] [info] Index: 4.2
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:15] [Check] [info] Index: 4.3
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:15] [Check] [info] Index: 4.4
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:15] [Check] [info] Index: 4.5
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:15] [Check] [info] Index: 4.6
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:15] [Check] [info] Index: 4.7
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:15] [Check] [info] Index: 4.8
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:15] [Check] [info] Index: 4.9
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:15] [Check] [info] Index: 4.10
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:16] [Check] [info] Index: 4.11
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:16] [Check] [info] Index: 4.12
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:16] [Check] [info] Index: 4.13
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.14
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.15
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.16
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.17
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.18
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.19
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.20
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.21
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.22
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.23
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.24
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.25
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.26
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.27
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.28
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.29
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:17] [Check] [info] Index: 4.30
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:27:18] [Check] [info] Index: 4.31
+Description: 检查CE1 ping CE2
+Result: skip
+[2026-05-21 02:27:19] [Check] [info] Index: 4.32
+Description: 检查CE1 ping CE3
+Result: skip
+[2026-05-21 02:27:20] [Check] [info] Index: 4.33
+Description: 检查CE2 ping CE1
+Result: skip
+[2026-05-21 02:27:20] [Check] [info] Index: 4.34
+Description: 检查CE2 ping CE3
+Result: skip
+[2026-05-21 02:27:22] [Check] [info] Index: 4.35
+Description: 检查CE3 ping CE1
+Result: skip
+[2026-05-21 02:27:22] [Check] [info] Index: 4.36
+Description: 检查CE3 ping CE2
+Result: skip
+[2026-05-21 02:27:46] [Step] [info] Index: 5
+Description: DUT1,2,3上创建 10 个LDP方式的VSI实例，分别配置相邻设备为peer。并同时配置多个服务实例，分别绑定不同的VSI
+[2026-05-21 02:32:51] [Check] [info] Index: 5.1
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:51] [Check] [info] Index: 5.2
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.3
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.4
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.5
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.6
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.7
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.8
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.9
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.10
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.11
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.12
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.13
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.14
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.15
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.16
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.17
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.18
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.19
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.20
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.21
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.22
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.23
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.24
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.25
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.26
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.27
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.28
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.29
+Description: 检查DUT2 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Check] [info] Index: 5.30
+Description: 检查DUT3 VSI实例建立情况
+Result: skip
+[2026-05-21 02:32:52] [Step] [info] Index: 6
+Description: 测试仪SMB1,SMB2,SMB3构造广播流量,CE节点之间流量互通。SMB1,SMB2,SMB3均收到其他两个发送的流量
+[2026-05-21 02:33:03] [Check] [info] Index: 6.1
+Description: 检查CE1 ping CE2
+Result: skip
+[2026-05-21 02:33:03] [Check] [info] Index: 6.2
+Description: 检查CE1 ping CE3
+Result: skip
+[2026-05-21 02:33:04] [Check] [info] Index: 6.3
+Description: 检查CE2 ping CE1
+Result: skip
+[2026-05-21 02:33:04] [Check] [info] Index: 6.4
+Description: 检查CE2 ping CE3
+Result: skip
+[2026-05-21 02:33:06] [Check] [info] Index: 6.5
+Description: 检查CE3 ping CE1
+Result: skip
+[2026-05-21 02:33:06] [Check] [info] Index: 6.6
+Description: 检查CE3 ping CE2
+Result: skip
+[2026-05-21 02:33:06] [Step] [info] Index: 7
+Description: DUT1上重复操作shutdown/undo shutdown port1，使所有VSI反复同时申请和释放私网标签，查看DUT1,DUT2,DUT3上的标签分配情况及流量
+[2026-05-21 02:33:08] [Check] [info] Index: 7.1
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:08] [Check] [info] Index: 7.2
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:08] [Check] [info] Index: 7.3
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:08] [Check] [info] Index: 7.4
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:08] [Check] [info] Index: 7.5
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:08] [Check] [info] Index: 7.6
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:08] [Check] [info] Index: 7.7
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:08] [Check] [info] Index: 7.8
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:08] [Check] [info] Index: 7.9
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:08] [Check] [info] Index: 7.10
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.11
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.12
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.13
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.14
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.15
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.16
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.17
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.18
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.19
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.20
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.21
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.22
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.23
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.24
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.25
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.26
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.27
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.28
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:09] [Check] [info] Index: 7.29
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:10] [Check] [info] Index: 7.30
+Description: 检查DUT1 VSI实例建立情况
+Result: skip
+[2026-05-21 02:33:11] [Check] [info] Index: 7.31
+Description: 检查CE1 ping CE2
+Result: skip
+[2026-05-21 02:33:11] [Check] [info] Index: 7.32
+Description: 检查CE1 ping CE3
+Result: skip
+[2026-05-21 02:33:13] [Check] [info] Index: 7.33
+Description: 检查CE2 ping CE1
+Result: skip
+[2026-05-21 02:33:13] [Check] [info] Index: 7.34
+Description: 检查CE2 ping CE3
+Result: skip
+[2026-05-21 02:33:14] [Check] [info] Index: 7.35
+Description: 检查CE3 ping CE1
+Result: skip
+[2026-05-21 02:33:14] [Check] [info] Index: 7.36
+Description: 检查CE3 ping CE2
+Result: skip
+[2026-05-21 02:34:29] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:34:29] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:34:29] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:34:30] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:34:30] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:34:30] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:34:35] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:34:35] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:34:35] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:34:37] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:34:37] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:34:37] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:34:42] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:34:42] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:34:42] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:34:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:34:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:34:43] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:34:52] [TestCase] [info] Execute: <a href="MPLS-VPLS_20.1.10.8_clear_3_20260521021644.xml" target="_blank"> MPLS-VPLS_20.1.10.8_clear_3.tcl</a>
+Result: --
+[2026-05-21 02:34:52] [GENERAL] [info] 
+[2026-05-21 02:34:52] [TestCase] [info] CHECK项执行时间: 35.014s
+[2026-05-21 02:34:52] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:34:52] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 02:34:52] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:34:52] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:34:52] [Device] [info] 设备窗口日志:
+[2026-05-21 02:34:52] [Device] [info] DUT3: <a href="DUT2_231684_42043982_20260521022215.log" target="_blank">DUT2_231684_42043982_20260521022215</a><div>&nbsp;</div>
+DUT1: <a href="DUT3_231684_42043982_20260521022220.log" target="_blank">DUT3_231684_42043982_20260521022220</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42043982_20260521022225.log" target="_blank">DUT1_231684_42043982_20260521022225</a><div>&nbsp;</div>
+[2026-05-21 02:34:52] [TestInstrument] [info] TestMaster: <a href="TestMaster_MPLS-VPLS_20.1.10.8.2.4.1.b_1_1_2_3_20260521022215.xml" target="_blank">TestMaster_MPLS-VPLS_20.1.10.8.2.4.1.b_1_1_2_3_20260521022215</a><div>&nbsp;</div>
+[2026-05-21 02:34:52] [GENERAL] [info] TestCase End

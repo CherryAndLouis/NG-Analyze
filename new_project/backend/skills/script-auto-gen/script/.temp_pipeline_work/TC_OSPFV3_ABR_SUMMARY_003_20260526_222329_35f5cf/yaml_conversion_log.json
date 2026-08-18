@@ -1,0 +1,63 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_003",
+  "conversion_timestamp": "2026-05-26T22:24:00",
+  "description": "验证ABR路由聚合的not-advertise参数（抑制路由发布）",
+  "module": "配置OSPFv3区域间路由聚合",
+  "protocol": "OSPFv3",
+  "iterations": {
+    "round_1": {
+      "quality_score": 0.96,
+      "file": "rounds/yaml_round_1.yaml",
+      "reflection": "rounds/reflection_1.md",
+      "issues": [
+        "not_expect_match精确性可优化",
+        "ping验证条件可简化",
+        "注释和description可进一步完善"
+      ]
+    },
+    "round_2": {
+      "quality_score": 1.00,
+      "file": "rounds/yaml_round_2.yaml",
+      "reflection": "rounds/reflection_2.md",
+      "improvements": [
+        "简化not_expect_match条件",
+        "简化ping验证not_expect_match",
+        "增加expected_textfsm来源注释",
+        "丰富description内容"
+      ]
+    },
+    "round_3": {
+      "skipped": true,
+      "reason": "Round 2 achieved perfect score 1.00, no further optimization needed"
+    }
+  },
+  "final_score": 1.00,
+  "final_file": "test_case.yaml",
+  "best_round": 2,
+  "files_generated": [
+    "rounds/yaml_round_1.yaml",
+    "rounds/reflection_1.md",
+    "rounds/yaml_round_2.yaml",
+    "rounds/reflection_2.md",
+    "rounds/device_name_mapping.json",
+    "rounds/extracted_commands.json",
+    "rounds/logs/cmd_ke_abr_summary.log",
+    "rounds/logs/cmd_ke_ospfv3_routing.log",
+    "rounds/logs/cmd_ke_ospfv3_peer.log",
+    "rounds/logs/cmd_ke_ipv6_route.log",
+    "rounds/logs/testmaster_ke_ospfv3.log",
+    "rounds/logs/testmaster_ke_traffic.log",
+    "test_case.yaml",
+    "yaml_conversion_log.json"
+  ],
+  "cmd_ke_references": {
+    "abr_summary": "display ospfv3 [process-id] [area area-id] abr-summary [ipv6-address prefix-length] [verbose]",
+    "abr_summary_config": "abr-summary ipv6-prefix prefix-length [advertise|not-advertise|cost cost-value]",
+    "status_values": ["Advertise", "Not-advertise"]
+  },
+  "neighbor_status_format": "structured",
+  "expected_textfsm_processed": true,
+  "textfsm_formats_encountered": ["key_value"],
+  "not_expect_match_used": true,
+  "h3c_verification_logic": "verified"
+}

@@ -1,0 +1,206 @@
+{
+  "domain": "路由协议",
+  "source_module": "OSPFv3 ABR路由聚合",
+  "test_case_template": {
+    "id": "TC_OSPFV3_AGG_001",
+    "description": "验证ABR路由聚合基本功能(直连路由验证版)",
+    "from_input": "#### 功能简介\nABR路由聚合功能可以将多个区域内的路由聚合成一个路由,减少LSDB规模和路由表大小。\n\n#### 配置步骤\n(1) 配置OSPFv3进程\n(2) 在ABR上配置abr-summary命令\n(3) 验证聚合路由生成\n(4) 验证明细路由被抑制\n\n#### 验证方法\n使用display ospfv3 lsdb inter-prefix命令验证聚合路由LSA。\n使用display ipv6 routing-table protocol ospfv3命令验证路由表。\n**使用测试仪收发包验证聚合路由可达性(直连路由验证方法)**。",
+    "test_background": {
+      "topology": {
+        "type": "3设备ABR聚合拓扑",
+        "description": "DUT1(ABR)连接Area 0和Area 1, DUT2在Area 1内发布3条LoopBack路由, DUT3在Area 1内学习聚合路由",
+        "devices": ["DUT1", "DUT2", "DUT3", "TestMaster1"],
+        "connections": [
+          {"device": "DUT1", "port": "PORT1", "peer_device": "DUT2", "peer_port": "PORT1", "area": "Area 1"},
+          {"device": "DUT1", "port": "PORT2", "peer_device": "DUT3", "peer_port": "PORT1", "area": "Area 1"},
+          {"device": "DUT1", "port": "PORT3", "peer_device": null, "peer_port": null, "area": "Area 0"},
+          {"device": "DUT2", "port": "PORT2", "peer_device": "TestMaster1", "peer_port": "PORT2"},
+          {"device": "DUT3", "port": "PORT2", "peer_device": "TestMaster1", "peer_port": "PORT1"}
+        ]
+      },
+      "interface_connectivity": [
+        {"device": "DUT1", "interface": "PORT1", "ip": "2001:db8:12::1/64", "peer_device": "DUT2", "peer_interface": "PORT1", "peer_ip": "2001:db8:12::2/64"},
+        {"device": "DUT1", "interface": "PORT2", "ip": "2001:db8:13::1/64", "peer_device": "DUT3", "peer_interface": "PORT1", "peer_ip": "2001:db8:13::2/64"},
+        {"device": "DUT2", "interface": "LoopBack0", "ip": "fc00:10::1/128", "peer_device": null, "peer_interface": null, "peer_ip": null},
+        {"device": "DUT2", "interface": "LoopBack1", "ip": "fc00:10::2/128", "peer_device": null, "peer_interface": null, "peer_ip": null},
+        {"device": "DUT2", "interface": "LoopBack2", "ip": "fc00:20::1/128", "peer_device": null, "peer_interface": null, "peer_ip": null}
+      ],
+      "base_config": {
+        "ospfv3_process": "DUT1/DUT2/DUT3: OSPFv3 进程 1",
+        "router_id": "DUT1: 1.1.1.1, DUT2: 2.2.2.2, DUT3: 3.3.3.3",
+        "area_config": "DUT1: Area 0(骨干) + Area 1(普通), DUT2: Area 1(普通), DUT3: Area 1(普通)",
+        "route_advertisement": "DUT2在Area 1内发布fc00:10::1/128, fc00:10::2/128, fc00:20::1/128",
+        "aggregation_config": "DUT1(ABR)配置abr-summary fc00:10:: 32",
+        "direct_route_config": "DUT3配置静态路由指向测试仪PORT1 IP"
+      },
+      "preconditions": [
+        "OSPFv3邻居状态为Full",
+        "DUT1为ABR(连接Area 0和Area 1)",
+        "DUT2的LoopBack路由已通过OSPFv3发布",
+        "DUT3学习到DUT2的LoopBack明细路由(O_INTRA)",
+        "测试仪PORT1已配置IPv6地址: fc00:3::2/64",
+        "DUT3已配置静态路由: ipv6 route-static fc00:10:: 64 fc00:3::1"
+      ]
+    },
+    "steps": [
+      {
+        "sequence": 1,
+        "description": "配置ABR路由聚合",
+        "action": "在DUT1(OSPFv3进程1的Area 1视图)配置abr-summary fc00:10:: 32",
+        "expected_result": "ABR聚合配置生效,display ospfv3 1 area 1 abr-summary verbose显示Advertise状态",
+        "verification_dimension": "配置验证",
+        "verification_commands": [
+          {
+            "device": "DUT1",
+            "command": "display ospfv3 1 area 1 abr-summary verbose",
+            "expected_output": ["FC00:10::", "Advertise"]
+          }
+        ]
+      },
+      {
+        "sequence": 2,
+        "description": "验证聚合路由LSA生成",
+        "action": "等待LSA泛洪完成(5秒)",
+        "expected_result": "DUT1生成聚合前缀的Inter-Area-Prefix LSA,不包含明细路由",
+        "verification_dimension": "协议状态验证",
+        "verification_commands": [
+          {
+            "device": "DUT1",
+            "command": "display ospfv3 1 lsdb inter-prefix",
+            "expected_output": ["fc00:10::"],
+            "not_expected_output": ["fc00:10::1/128", "fc00:10::2/128"]
+          }
+        ]
+      },
+      {
+        "sequence": 3,
+        "description": "验证DUT3路由表(路由验证)",
+        "action": "检查DUT3路由表Active部分",
+        "expected_result": "DUT3路由表Active部分存在OSPFv3区域间路由(O_INTER),不存在明细路由",
+        "verification_dimension": "路由验证",
+        "verification_commands": [
+          {
+            "device": "DUT3",
+            "command": "display ipv6 routing-table protocol ospfv3",
+            "expected_output": ["OSPFv3 Routing table status : <Active>", "O_INTER"],
+            "note": "Active部分包含O_INTER聚合路由"
+          },
+          {
+            "device": "DUT3",
+            "command": "display ipv6 routing-table fc00:10::1 128",
+            "not_expected_output": ["O_INTER", "O_ASE"],
+            "note": "明细路由fc00:10::1/128不存在O_INTER或O_ASE路由"
+          },
+          {
+            "device": "DUT3",
+            "command": "display ipv6 routing-table fc00:10::2 128",
+            "not_expected_output": ["O_INTER", "O_ASE"],
+            "note": "明细路由fc00:10::2/128不存在O_INTER或O_ASE路由"
+          }
+        ]
+      },
+      {
+        "sequence": 4,
+        "description": "验证FIB表(FIB验证)",
+        "action": "检查DUT3 FIB表",
+        "expected_result": "DUT3 FIB表存在聚合路由的FIB条目",
+        "verification_dimension": "FIB验证",
+        "verification_commands": [
+          {
+            "device": "DUT3",
+            "command": "display ipv6 fib fc00:10::",
+            "expected_output": ["fc00:10::/32"]
+          }
+        ]
+      },
+      {
+        "sequence": 5,
+        "description": "直连路由验证(流量验证)",
+        "action": "测试仪PORT1发送IPv6流量,PORT1接收,验证聚合路由可达性",
+        "expected_result": "流量无丢包,txframes == rxframes",
+        "verification_dimension": "流量验证",
+        "verification_method": "直连路由验证",
+        "verification_details": {
+          "principle": "流量目的地址为测试仪PORT1自身IP,流量会穿越DUT3->DUT1->DUT2并返回测试仪PORT1",
+          "traffic_path": "TestMaster1.PORT1 -> DUT3.PORT2 -> DUT3.PORT1 -> DUT1.PORT2 -> DUT1.PORT1 -> DUT2.PORT1 -> DUT2.PORT2 -> TestMaster1.PORT2",
+          "verification_point": "DUT3侧(学习者侧),而不是DUT2侧",
+          "reason": "DUT1的聚合路由会发布Null0防环路由,DUT2侧流量会终止"
+        },
+        "traffic_config": {
+          "tx_port": "TestMaster1.PORT1",
+          "rx_port": "TestMaster1.PORT1",
+          "stream_name": "stream1",
+          "frame_length": 128,
+          "traffic_load": 1000,
+          "traffic_load_unit": "fps",
+          "l3_protocol": "IPv6",
+          "ipv6_src_address": "fc00:3::2",
+          "ipv6_gateway": "2001:db8:13::1",
+          "ipv6_dst_address": "fc00:3::2",
+          "profile_name": "profile1"
+        },
+        "verification_criteria": {
+          "drop_pkt": 0,
+          "stop_max_attempt": 3,
+          "wait_fixed": 2
+        }
+      }
+    ],
+    "verification_dimensions": [
+      {
+        "dimension": "配置验证",
+        "description": "验证ABR聚合配置已生效",
+        "commands": ["display ospfv3 1 area 1 abr-summary verbose"],
+        "key_fields": ["Advertise", "Active"]
+      },
+      {
+        "dimension": "协议状态验证",
+        "description": "验证聚合路由的Inter-Area-Prefix LSA已生成",
+        "commands": ["display ospfv3 1 lsdb inter-prefix"],
+        "key_fields": ["Prefix", "Link State ID"]
+      },
+      {
+        "dimension": "路由验证",
+        "description": "验证DUT3路由表学习到聚合路由,明细路由被抑制",
+        "commands": ["display ipv6 routing-table protocol ospfv3", "display ipv6 routing-table fc00:10::1 128"],
+        "key_fields": ["Protocol", "Prefix"]
+      },
+      {
+        "dimension": "FIB验证",
+        "description": "验证DUT3 FIB表存在聚合路由条目",
+        "commands": ["display ipv6 fib fc00:10::"],
+        "key_fields": ["Prefix", "OutInterface"]
+      },
+      {
+        "dimension": "流量验证",
+        "description": "使用直连路由验证方法验证聚合路由可达性",
+        "method": "直连路由验证(测试仪PORT1发收)",
+        "key_fields": ["TxFrames", "RxFrames", "DropPackets"],
+        "success_criteria": "txframes == rxframes, drop_pkt == 0"
+      }
+    ],
+    "notes": [
+      "**关键**: 使用3设备拓扑,而不是2设备",
+      "**关键**: 流量验证在DUT3侧(学习者侧),而不是DUT2侧(发布者侧)",
+      "**关键**: DUT1的聚合路由会发布Null0防环路由,DUT2侧流量会终止",
+      "**关键**: 使用直连路由验证方法,流量目的地址为测试仪PORT1自身IP",
+      "**关键**: DUT3需要配置静态路由指向测试仪PORT1 IP",
+      "如果流量验证失败,检查DUT3的静态路由配置是否正确",
+      "如果流量验证失败,检查测试仪PORT1的IPv6地址配置是否正确"
+    ]
+  },
+  "metadata": {
+    "version": "1.0",
+    "created_date": "2026-04-27",
+    "author": "AIGC Generated V4 (Direct Route Verification)",
+    "tags": ["OSPFv3", "ABR", "聚合", "直连路由验证", "3设备拓扑"],
+    "category": "路由协议",
+    "complexity": "中等",
+    "estimated_duration": "15分钟",
+    "dependencies": [
+      "OSPFv3基础功能",
+      "ABR角色理解",
+      "直连路由验证原理"
+    ]
+  }
+}

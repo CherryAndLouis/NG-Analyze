@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}规格点管理 - 测试脚本看板{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>规格点管理</h1>
+    <div class="version-selector">
+        <label for="version-select">版本:</label>
+        <select id="version-select" onchange="changeVersion()">
+            <option value="V9">V9</option>
+        </select>
+    </div>
+</div>
+
+<div class="filters">
+    <label>
+        模块筛选:
+        <select id="module-filter" onchange="filterSpecs()">
+            <option value="">全部</option>
+        </select>
+    </label>
+    <button class="btn btn-success" onclick="executeSelected()" id="execute-btn" disabled>
+        执行选中项 (<span id="selected-count">0</span>)
+    </button>
+</div>
+
+<div class="card">
+    <div id="specs-container"></div>
+</div>
+
+<!-- 脚本执行历史模态框 -->
+<div id="execution-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title"></h2>
+        <div id="modal-body"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/specifications.js"></script>
+{% endblock %}

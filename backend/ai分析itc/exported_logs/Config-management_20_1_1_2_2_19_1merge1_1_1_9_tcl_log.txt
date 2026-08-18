@@ -1,0 +1,461 @@
+[2026-05-21 01:57:13] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:57:13] [TestCase] [info] Index: 20.1.1.2.2.19.1,20.1.1.2.2.19.2,20.1.1.2.2.19.3,20.1.1.2.2.19.4,20.1.1.2.2.19.5,20.1.1.2.2.19.6,20.1.1.2.2.19.8,,20.1.1.2.2.19.10,20.1.1.2.2.19.11,20.1.1.2.2.19.12
+Title: 延迟生效功能整合脚本1
+Level: 3
+Weight: 5
+Module: Config-management
+Type: Function
+Design: 1 测试延迟生效私有模式功能 Config-management_20.1.1.2.2.19.1_1_1_9
+                           2 测试延迟生效独占模式功能 Config-management_20.1.1.2.2.19.2_1_1_10
+                           3 显示目标配置 Config-management_20.1.1.2.2.19.3_1_1_9
+                           4 目标配置提交功能 Config-management_20.1.1.2.2.19.4_1_1_9 
+                           5 清除目标配置功能 Config-management_20.1.1.2.2.19.5_1_1_9
+                           6 测试私有模式下配置会话信息功能 Config-management_20.1.1.2.2.19.6_1_1_9
+                           7 私有模式下创建回滚点功能 Config-management_20.1.1.2.2.19.8_1_1_9 
+                           8 清除已创建的回滚点 Config-management_20.1.1.2.2.19.10_1_1_9
+                           9 清除已创建的回滚点 Config-management_20.1.1.2.2.19.11_1_1_9
+                           10 显示回滚点信息功能 Config-management_20.1.1.2.2.19.12_1_1_9
+                            
+Author: Liyulong 2017.8.22 modified by wangyazhi 2021.6.9
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/93da3742/Config-management_20.1.1.2_9.topo/231684/30.1.1.02_Config-management/Config-management_20.1.1.2.2.19.1merge1_1_1_9.tcl
+[2026-05-21 01:57:13] [Topology] [info] Name: Config-management_20.1.1.2_9.topo
+Description: DUT1 CmwV9Device
+
+DUT2 CmwV9Device
+
+DUT1 PORT1, DUT2 PORT1 , p2p
+Picture: ./topos/Config-management_20.1.1.2_9_20260521015531.png
+Map: DUT1 <===> DUT1 [10.141.186.19:20912]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+DUT2 <===> DUT2 [10.141.186.19:20928]
+  PORT1 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-21 01:57:17] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044048 成功！
+[2026-05-21 01:57:18] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:57:22] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42044048 成功！
+[2026-05-21 01:57:22] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:57:22] [Device] [info] 设备版本信息:
+[2026-05-21 01:57:22] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:57:30] [Step] [info] Index: 1
+Description: Config-management_20.1.1.2.2.19.1_1_1_9 从用户视图可以正确进入延迟生效私有模式视图，命令帮助信息正确
+[2026-05-21 01:57:33] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+            DUT1 ClearBuffer
+            #下发一条不完整命令，提示命令帮助
+	        DUT1 Config "&#92;032&#92;nsystem-view private&#92;ndis vl?"
+            set screenInfo [DUT1 GetBuffer]
+            expr {[string first $inform1 $screenInfo]!=-1} passed!
+[2026-05-21 01:57:33] [Check] [info] Index: 1.1
+Description: 检查命令帮助信息正确
+Result: passed
+[2026-05-21 01:57:33] [Step] [info] Index: 2
+Description: Config-management_20.1.1.2.2.19.1_1_1_9 延迟生效私有模式视图下，执行支持延迟生效的命令，命令不会立即下发，只有执行commit命令后才能下发生效。
+[2026-05-21 01:57:39] [GENERAL] [info] 01:57:39 : WAIT等待 1s...
+[2026-05-21 01:57:59] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+             DUT1 ClearBuffer
+             <WAIT> 1
+             #下发延迟生效模式下发不带commit的vlan设置
+             DUT1 Config "&#92;032&#92;nsystem-view private&#92;nvlan 3000&#92;nname abcd&#92;nquit&#92;nquit&#92;nn" 
+             set screenInfo1 [DUT1 GetBuffer]
+		     DUT1 getVlanInfo -vlanid  $VLAN_ID  -vlanname index1
+		
+             expr {  [string equal -nocase  $index1 $inform2]==0 &&  [string equal -nocase  $index1 $vname]==1 &&  [string first $inform4 $screenInfo1]!=-1		     
+             } passed!
+[2026-05-21 01:57:59] [Check] [info] Index: 2.1
+Description: 未commit确认的命令未生效,会提示是否需要下发目标配置
+Result: passed
+[2026-05-21 01:58:05] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+            DUT1 ClearBuffer
+            #下发延迟生效模式下发带commit的vlan设置
+            DUT1 Config  "&#92;032&#92;nsystem-view private&#92;nvlan 3000&#92;nname efgh&#92;ncommit"
+      
+            set screenInfo2 [DUT1 GetBuffer]
+            DUT1 getVlanInfo -vlanid $VLAN_ID -vlanname index2
+            expr {[string equal -nocase $index2 $inform3]&&[string first $inform5 $screenInfo2]!=-1} passed!
+[2026-05-21 01:58:05] [Check] [info] Index: 2.2
+Description: commit确认后的命令生效
+Result: passed
+[2026-05-21 01:58:05] [Step] [info] Index: 3
+Description: Config-management_20.1.1.2.2.19.2_1_1_10 从用户视图可以正确进入延迟生效独占模式功能视图，命令帮助信息正确，输入不完整命令时，可以使用Tab补全命令
+[2026-05-21 01:58:08] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+            DUT1 ClearBuffer
+            #下发一条不完整命令，提示命令帮助
+	        DUT1 Send "&#92;032&#92;nsystem-view exclusive&#92;ndis vl?"
+            set screenInfo [DUT1 GetBuffer]
+            expr {[string first $inform1 $screenInfo]!=-1} passed!
+[2026-05-21 01:58:08] [Check] [info] Index: 3.1
+Description: 检查命令帮助信息正确
+Result: passed
+[2026-05-21 01:58:08] [Step] [info] Index: 4
+Description: Config-management_20.1.1.2.2.19.2_1_1_10 延迟生效独占模式视图下，执行支持延迟生效的命令，命令不会立即下发，只有执行commit命令后才能下发生效。
+[2026-05-21 01:58:14] [GENERAL] [info] 01:58:14 : WAIT等待 2s...
+[2026-05-21 01:58:34] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+             DUT1 ClearBuffer
+             <WAIT> 2
+             #下发延迟生效模式下发不带commit的vlan设置
+             DUT1 Send "&#92;032&#92;nsystem-view exclusive&#92;nvlan 3000&#92;nname abcd&#92;nquit&#92;nquit&#92;nn"
+             set screenInfo [DUT1 GetBuffer]
+		     DUT1 getVlanInfo -vlanid  $VLAN_ID  -vlanname index1
+		     expr {  [string equal -nocase  $index1 $inform2]==0 &&  [string equal -nocase  $index1 $vname]==1 &&  [string first $inform4 $screenInfo1]!=-1		     
+				  } passed!
+[2026-05-21 01:58:34] [Check] [info] Index: 4.1
+Description: 未commit确认的命令未生效
+Result: passed
+[2026-05-21 01:58:40] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+            DUT1 ClearBuffer
+            #下发延迟生效模式下发带commit的vlan设置
+            DUT1 Send "&#92;032&#92;nsystem-view exclusive&#92;nvlan 3000&#92;nname efgh&#92;ncommit"
+            set screenInfo [DUT1 GetBuffer]
+            DUT1 getVlanInfo -vlanid  $VLAN_ID  -vlanname index2
+            expr {[string equal -nocase $index2 $inform3]&&[string first $inform5 $screenInfo]!=-1} passed!
+[2026-05-21 01:58:40] [Check] [info] Index: 4.2
+Description: commit确认后的命令生效
+Result: passed
+[2026-05-21 01:58:40] [Step] [info] Index: 5
+Description: Config-management_20.1.1.2.2.19.2_1_1_10 用户进入延迟生效独占模式视图后，独占模式下其他用户无法再进入独占模式，且其他用户无法对设备进行配置修改操作
+[2026-05-21 01:58:44] [GENERAL] [info] 01:58:44 : WAIT等待 3s...
+[2026-05-21 01:59:11] [GENERAL] [info] 01:59:11 : WAIT等待 2s...
+[2026-05-21 01:59:15] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+            DUT2 ClearBuffer
+            <WAIT> 2
+            DUT2 Send "&#92;032&#92;nsystem-view exclusive&#92;n"
+            set screenInfo [DUT2 GetBuffer]
+            expr {[string first $inform6 $screenInfo]!= -1} passed!
+[2026-05-21 01:59:15] [Check] [info] Index: 5.1
+Description: 独占模式下其他用户无法再进入独占模式
+Result: passed
+[2026-05-21 01:59:16] [GENERAL] [info] 01:59:16 : WAIT等待 2s...
+[2026-05-21 01:59:36] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+            DUT2 ClearBuffer
+            <WAIT> 2
+            DUT2 Send "&#92;032&#92;nsystem-view private&#92;nundo vlan 3000&#92;ncommit&#92;nquit&#92;nn&#92;ny"
+            set screenInfo [DUT2 GetBuffer]
+            expr {[string first $inform6 $screenInfo]!=-1} passed!
+[2026-05-21 01:59:36] [Check] [info] Index: 5.2
+Description: 独占模式下,其他用户在私有视图下无法对设备进行配置修改操作
+Result: passed
+[2026-05-21 01:59:38] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+            DUT2 ClearBuffer
+            DUT2 removeVlan -vlanID $VLAN_ID
+            set screenInfo [DUT2 GetBuffer]
+            expr {[string first $inform6 $screenInfo]!=-1} passed!
+[2026-05-21 01:59:38] [Check] [info] Index: 5.3
+Description: 独占模式下，其他用户在实时生效视图下无法对设备进行配置修改操作
+Result: passed
+[2026-05-21 01:59:40] [Step] [info] Index: 6
+Description: Config-management_20.1.1.2.2.19.3_1_1_9 延迟生效私有模式视图下，配置支持延迟生效命令，可以正确显示全部目标配置；
+[2026-05-21 01:59:46] [GENERAL] [info] 01:59:46 : WAIT等待 2s...
+[2026-05-21 02:00:06] [GENERAL] [info] Custom check arguments #清除屏幕缓冲区内容
+            DUT1 ClearBuffer
+            #配置支持延迟生效命令
+            DUT1 ClearBuffer
+            <WAIT> 2
+            #下面命令行下发未敲全，check时$inform1为唯一值
+	        DUT1 Send "&#92;032&#92;nsystem-view private&#92;nvl 3000&#92;nna qwer&#92;ndis target-configuration&#92;nquit&#92;nquit&#92;nn&#92;ny"
+            set screenInfo [DUT1 GetBuffer]
+            expr {[string first $inform0 $screenInfo]!= -1 && [string first $inform1 $screenInfo]!= -1} passed!
+[2026-05-21 02:00:06] [Check] [info] Index: 6.1
+Description: 显示全部目标配置
+Result: passed
+[2026-05-21 02:00:06] [Step] [info] Index: 7
+Description: Config-management_20.1.1.2.2.19.3_1_1_9 延迟生效私有模式视图下，配置支持延迟生效命令，可以显示目标配置和运行配置合并后的配置
+[2026-05-21 02:00:07] [GENERAL] [info] 02:00:07 : WAIT等待 2s...
+[2026-05-21 02:00:14] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+             <WAIT> 2
+             #配置支持延迟生效命令
+             DUT1 Send "&#92;032&#92;nsystem-view private&#92;nvl 3001&#92;nvla 3002&#92;ndis target-configuration merge&#92;n"
+		     set screenInfo [DUT1 GetBuffer]
+             expr {[string first "vlan 3001 to 3002" $screenInfo]!=-1} passed!
+[2026-05-21 02:00:14] [Check] [info] Index: 7.1
+Description: 可以显示目标配置和运行配置合并后的配置
+Result: passed
+[2026-05-21 02:00:14] [Step] [info] Index: 8
+Description: Config-management_20.1.1.2.2.19.3_1_1_9 延迟生效私有模式视图下，配置支持延迟生效命令，执行commit后,查看目标配置为空
+[2026-05-21 02:00:15] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+             DUT1 Send "dis target-configuration"
+             set screenInfo [DUT1 GetBuffer]
+             expr {[string first $inform0 $screenInfo]==-1 && [string first $inform3 $screenInfo]==-1} passed!
+[2026-05-21 02:00:15] [Check] [info] Index: 8.1
+Description: 显示下发成功的目标配置及显示目标配置为空
+Result: passed
+[2026-05-21 02:00:19] [Step] [info] Index: 9
+Description: Config-management_20.1.1.2.2.19.4_1_1_9 延迟生效私有模式视图下，配置支持延迟生效命令，执行commit best-effort，正确的配置下发成功
+[2026-05-21 02:00:22] [GENERAL] [info] 02:00:22 : WAIT等待 2s...
+[2026-05-21 02:00:27] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+             <WAIT> 2
+             #配置支持延迟生效命令
+             DUT1 Send "&#92;032&#92;nsystem-view private&#92;nvla 3000&#92;ncommit best-effort"
+		     set screenInfo [DUT1 GetBuffer]
+             expr {[string first $string0 $screenInfo]!=-1} passed!
+[2026-05-21 02:00:27] [Check] [info] Index: 9.1
+Description: 执行commit best-effort，正确的配置下发成功
+Result: passed
+[2026-05-21 02:00:27] [Step] [info] Index: 10
+Description: Config-management_20.1.1.2.2.19.4_1_1_9 延迟生效私有模式视图下，配置支持延迟生效命令，执行commit save-running，在下发目标配置前，可以将当前运行配置保存到指定的配置文件中
+[2026-05-21 02:00:36] [GENERAL] [info] 02:00:36 : WAIT等待 2s...
+[2026-05-21 02:00:41] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+             <WAIT> 2
+             #配置支持延迟生效命令并commit
+             DUT1 Send "&#92;032&#92;nsystem-view private&#92;nvlan 3000&#92;nname abcd&#92;ncommit save-running flash:/$commitcfg&#92;ny"
+             set screenInfo [DUT1 GetBuffer]
+             expr {[string first $string0 $screenInfo]!=-1 && [string first $string1 $screenInfo]!=-1} passed!
+[2026-05-21 02:00:41] [Check] [info] Index: 10.1
+Description: commit save-running显示下发成功的目标配置及提示信息
+Result: passed
+[2026-05-21 02:00:41] [Step] [info] Index: 11
+Description: Config-management_20.1.1.2.2.19.4_1_1_9 延迟生效私有模式视图下，配置支持延迟生效命令，执行commit confirmed，在执行超时内需要再次执行commit，如在执行超时内未执行commit，则进行配置回滚
+[2026-05-21 02:00:43] [GENERAL] [info] 02:00:43 : WAIT等待 2s...
+[2026-05-21 02:00:51] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+             <WAIT> 2
+             #配置支持延迟生效命令并commit
+             DUT1 Send "&#92;032&#92;nsystem-view private&#92;nvlan 3000&#92;nname aaa&#92;ncommit confirmed 30&#92;ncommit&#92;n"
+		     set screenInfo [DUT1 GetBuffer]
+		     DUT1 getVlanInfo -vlanid  $VLAN_ID  -vlanname index1
+             expr {[string first $string2 $screenInfo]!=-1 && [string equal $index1 "aaa"]} failed!
+[2026-05-21 02:00:51] [Check] [info] Index: 11.1
+Description: 在执行超时内需要再次执行commit,命令可下发生效
+Result: failed
+[2026-05-21 02:00:51] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "屏幕信息 $screenInfo"
+[2026-05-21 02:00:51] [GENERAL] [info] 测试调试信息：  屏幕信息 ~[H3C-vlan3000]
+
+<H3C>system-view private
+
+System View: return to User View with Ctrl+Z.
+
+~[H3C]vlan 3000
+
+~[H3C-vlan3000]name aaa
+
+*[H3C-vlan3000]commit confirmed 30
+
+Wait for the configuration commit: Done.
+
+~[H3C-vlan3000]commit
+
+Target configuration successfully committed within the trial period.
+
+~[H3C-vlan3000]
+
+~[H3C-vlan3000]commit
+
+No configuration changes to commit.
+
+~[H3C-vlan3000]
+[2026-05-21 02:00:51] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+VLAN_ID: 3000
+string2: Target configuration successfully committed.
+screenInfo: ~[H3C-vlan3000]
+
+<H3C>system-view private
+
+System View: return to User View with Ctrl+Z.
+
+~[H3C]vlan 3000
+
+~[H3C-vlan3000]name aaa
+
+*[H3C-vlan3000]commit confirmed 30
+
+Wait for the configuration commit: Done.
+
+~[H3C-vlan3000]commit
+
+Target configuration successfully committed within the trial period.
+
+~[H3C-vlan3000]
+
+~[H3C-vlan3000]commit
+
+No configuration changes to commit.
+
+~[H3C-vlan3000]
+index1: aaa
+[2026-05-21 02:00:51] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: # --------------- #, screen: ~[H3C-vlan3000]} {::DUT1 cmd: # --------------- #, screen: ~[H3C-vlan3000]} {::DUT1 cmd: # --------------- #, screen: # --------------- #~[H3C-vlan3000]} {::DUT1 cmd: system-view privatevlan 3000name aaacommit confirmed 30commit, screen: <H3C>} {::DUT1 cmd: system-view privatevlan 3000name aaacommit confirmed 30commit, screen: system-view privateSystem View: return to User View with Ctrl+Z.~[H3C]} {::DUT1 cmd: system-view privatevlan 3000name aaacommit confirmed 30commit, screen: vlan 3000~[H3C-vlan3000]} {::DUT1 cmd: system-view privatevlan 3000name aaacommit confirmed 30commit, screen: name aaa*[H3C-vlan3000]} {::DUT1 cmd: system-view privatevlan 3000name aaacommit confirmed 30commit, screen: commit confirmed 30Wait for the configuration commit: Done.~[H3C-vlan3000]} {::DUT1 cmd: system-view privatevlan 3000name aaacommit confirmed 30commit, screen: commitTarget configuration successfully committed within the trial period.~[H3C-vlan3000]} {::DUT1 cmd: system-view privatevlan 3000name aaacommit confirmed 30commit, screen: ~[H3C-vlan3000]} {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: display vlan 3000, screen: display vlan 3000 VLAN ID: 3000 VLAN type: Static Route interface: Not configured Description: VLAN 3000 Name: aaa Tagged ports:       None Untagged ports:     None<H3C>}
+[2026-05-21 02:00:51] [Step] [info] Index: 12
+Description: Config-management_20.1.1.2.2.19.4_1_1_9 延迟生效私有模式视图下，配置支持延迟生效命令，执行commit force，正确的配置下发成功
+[2026-05-21 02:00:52] [Check] [info] Index: 12.1
+Description: 执行commit force，正确的配置下发成功
+Result: skip
+[2026-05-21 02:00:52] [Check] [info] Index: 12.1
+Description: 执行commit force，正确的配置下发成功
+Result: skip
+[2026-05-21 02:00:52] [Step] [info] Index: 13
+Description: Config-management_20.1.1.2.2.19.4_1_1_9 延迟生效私有模式视图下，配置支持延迟生效命令，执行commit show-error，正确的配置下发成功
+[2026-05-21 02:00:52] [Check] [info] Index: 13.1
+Description: 执行commit show-error，正确的配置下发成功
+Result: skip
+[2026-05-21 02:00:52] [Check] [info] Index: 13.1
+Description: 执行commit show-error，正确的配置下发成功
+Result: skip
+[2026-05-21 02:00:52] [Step] [info] Index: 14
+Description: Config-management_20.1.1.2.2.19.4_1_1_9 延迟生效私有模式视图下，配置支持延迟生效命令，执行commit clear-error，正确的配置下发成功
+[2026-05-21 02:00:53] [Check] [info] Index: 14.1
+Description: 执行commit clear-error，正确的配置下发成功
+Result: skip
+[2026-05-21 02:00:53] [Check] [info] Index: 14.1
+Description: 执行commit clear-error，正确的配置下发成功
+Result: skip
+[2026-05-21 02:00:53] [Step] [info] Index: 15
+Description: Config-management_20.1.1.2.2.19.5_1_1_9 执行清除指定目标配置命令后，可以正确清除指定的目标配置。commit后，被清除配置未生效
+[2026-05-21 02:00:56] [Check] [info] Index: 15.1
+Description: 显示全部目标配置
+Result: skip
+[2026-05-21 02:00:56] [Check] [info] Index: 15.1
+Description: 显示全部目标配置
+Result: skip
+[2026-05-21 02:00:56] [Step] [info] Index: 16
+Description: Config-management_20.1.1.2.2.19.5_1_1_9 延迟生效模式视图下，执行清除所有目标配置命令后，可以清除所有目标配置。
+[2026-05-21 02:00:58] [Check] [info] Index: 16.1
+Description: 可以显示目标配置和运行配置合并后的配置
+Result: skip
+[2026-05-21 02:00:58] [Check] [info] Index: 16.1
+Description: 可以显示目标配置和运行配置合并后的配置
+Result: skip
+[2026-05-21 02:00:58] [Step] [info] Index: 17
+Description: Config-management_20.1.1.2.2.19.5_1_1_9 延迟生效模式视图下，执行清除目标配置命令后，再执行commit提示无配置变化
+[2026-05-21 02:01:00] [Check] [info] Index: 17.1
+Description: 显示下发成功的目标配置及提示信息
+Result: skip
+[2026-05-21 02:01:00] [Step] [info] Index: 18
+Description: Config-management_20.1.1.2.2.19.6_1_1_9 进入延迟生效私有模式视图，显示用户的配置会话信息
+[2026-05-21 02:01:01] [Check] [info] Index: 18.1
+Description: 可以正确显示此CLI用户的配置会话信息，且会话信息显示正确，显示信息中lock为-
+Result: skip
+[2026-05-21 02:01:01] [Check] [info] Index: 18.1
+Description: 可以正确显示此CLI用户的配置会话信息，且会话信息显示正确，显示信息中lock为-
+Result: skip
+[2026-05-21 02:01:01] [Step] [info] Index: 19
+Description: Config-management_20.1.1.2.2.19.6_1_1_9  进入延迟生效独占模式视图，显示用户的配置会话信息
+[2026-05-21 02:01:01] [Check] [info] Index: 19.1
+Description: 可以正确显示此CLI用户的配置会话信息，且会话信息显示正确，显示信息中lock为*
+Result: skip
+[2026-05-21 02:01:01] [Check] [info] Index: 19.1
+Description: 可以正确显示此CLI用户的配置会话信息，且会话信息显示正确，显示信息中lock为*
+Result: skip
+[2026-05-21 02:01:01] [Step] [info] Index: 20
+Description: Config-management_20.1.1.2.2.19.8_1_1_9 延迟生效私有模式视图,未指定回滚点的标签，可以正确创建回滚点。显示回滚点的信息，信息各字段与实际配置情况一致
+[2026-05-21 02:01:04] [Check] [info] Index: 20.1
+Description: 显示全部目标配置
+Result: skip
+[2026-05-21 02:01:04] [Check] [info] Index: 20.1
+Description: 显示全部目标配置
+Result: skip
+[2026-05-21 02:01:05] [Step] [info] Index: 21
+Description: Config-management_20.1.1.2.2.19.8_1_1_9  延迟生效私有模式视图，指定回滚点的标签和描述信息，可以正确创建回滚点。显示回滚点的信息，信息各字段与实际配置情况一致
+[2026-05-21 02:01:05] [Check] [info] Index: 21.1
+Description: 可以显示目标配置和运行配置合并后的配置
+Result: skip
+[2026-05-21 02:01:05] [Check] [info] Index: 21.1
+Description: 可以显示目标配置和运行配置合并后的配置
+Result: skip
+[2026-05-21 02:01:05] [Step] [info] Index: 22
+Description: Config-management_20.1.1.2.2.19.10_1_1_9 延迟生效私有模式视图,创建回滚点，清除最早创建的回滚点数量小于等于已创建回滚点数量时，可以正确清除
+[2026-05-21 02:01:06] [Check] [info] Index: 22.1
+Description: 显示全部目标配置
+Result: skip
+[2026-05-21 02:01:06] [Check] [info] Index: 22.1
+Description: 显示全部目标配置
+Result: skip
+[2026-05-21 02:01:06] [Step] [info] Index: 23
+Description: Config-management_20.1.1.2.2.19.10_1_1_9 延迟生效私有模式视图,创建回滚点,清除最早创建的回滚点数量大于已创建回滚点数量时,已创建的回滚点不会被清除
+[2026-05-21 02:01:06] [GENERAL] [info] 02:01:06 : WAIT等待 2s...
+[2026-05-21 02:01:12] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>reset configuration commit 2
+[2026-05-21 02:01:12] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeCommitNum >> Command has been executed failed !
+[2026-05-21 02:01:12] [Check] [info] Index: 23.1
+Description: 显示全部目标配置
+Result: skip
+[2026-05-21 02:01:12] [Check] [info] Index: 23.1
+Description: 显示全部目标配置
+Result: skip
+[2026-05-21 02:01:13] [Step] [info] Index: 24
+Description: Config-management_20.1.1.2.2.19.11_1_1_9 延迟生效私有模式视图,将配置回滚到指定标签对应的回滚点,可以正确回滚,且回滚后的配置与回滚点一致
+[2026-05-21 02:01:14] [GENERAL] [info] 02:01:14 : WAIT等待 2s...
+[2026-05-21 02:01:21] [GENERAL] [info] 02:01:21 : WAIT等待 2s...
+[2026-05-21 02:01:26] [Check] [info] Index: 24.1
+Description: 将配置回滚到指定标签对应的回滚点,可以正确回滚且回滚后的配置与回滚点一致
+Result: skip
+[2026-05-21 02:01:26] [Step] [info] Index: 25
+Description: Config-management_20.1.1.2.2.19.11_1_1_9 延迟生效私有模式视图,将将配置回滚到指定回滚点对应的配置,可以正确回滚,且回滚后的配置与回滚点一致
+[2026-05-21 02:01:30] [GENERAL] [info] 02:01:30 : WAIT等待 2s...
+[2026-05-21 02:01:38] [GENERAL] [info] 02:01:38 : WAIT等待 2s...
+[2026-05-21 02:01:42] [Check] [info] Index: 25.1
+Description: 将配置回滚到回滚点编号对应的回滚点,可以正确回滚且回滚后的配置与回滚点一致
+Result: skip
+[2026-05-21 02:01:42] [Step] [info] Index: 26
+Description: Config-management_20.1.1.2.2.19.11_1_1_9 延迟生效私有模式视图,将配置回滚到以最新的创建的回滚点开始，倒数第n个回滚点的配置，可以正确回滚，且回滚后的配置与回滚点一致
+[2026-05-21 02:01:48] [GENERAL] [info] 02:01:48 : WAIT等待 2s...
+[2026-05-21 02:01:56] [Check] [info] Index: 26.1
+Description: 回滚到以最新的创建的回滚点开始，倒数第n个回滚点的配置，可以正确回滚，且回滚后的配置与回滚点一致
+Result: skip
+[2026-05-21 02:01:56] [Check] [info] Index: 26.1
+Description: 回滚到以最新的创建的回滚点开始，倒数第n个回滚点的配置，可以正确回滚，且回滚后的配置与回滚点一致
+Result: skip
+[2026-05-21 02:01:56] [Step] [info] Index: 27
+Description: Config-management_20.1.1.2.2.19.12_1_1_9 延迟生效私有模式视图,设备上无回滚点示时,显示回滚点的信息,没有显示回滚点的信息
+[2026-05-21 02:02:01] [Check] [info] Index: 27.1
+Description: 设备上无回滚点示时,显示回滚点的信息,没有显示回滚点的信息
+Result: skip
+[2026-05-21 02:02:01] [Check] [info] Index: 27.1
+Description: 设备上无回滚点示时,显示回滚点的信息,没有显示回滚点的信息
+Result: skip
+[2026-05-21 02:02:01] [Step] [info] Index: 28
+Description: Config-management_20.1.1.2.2.19.12_1_1_9 延迟生效私有模式视图,设备上存在多个回滚点时,显示回滚点的信息,可以显示回滚点的信息，信息各字段与实际情况一致
+[2026-05-21 02:02:01] [GENERAL] [info] 02:02:01 : WAIT等待 2s...
+[2026-05-21 02:02:08] [Check] [info] Index: 28.1
+Description: 设备上存在多个回滚点时,显示回滚点的信息,可以显示回滚点的信息,信息各字段与实际情况一致
+Result: skip
+[2026-05-21 02:02:08] [Check] [info] Index: 28.1
+Description: 设备上存在多个回滚点时,显示回滚点的信息,可以显示回滚点的信息,信息各字段与实际情况一致
+Result: skip
+[2026-05-21 02:02:08] [Step] [info] Index: 29
+Description: Config-management_20.1.1.2.2.19.12_1_1_9 延迟生效私有模式视图,设备上存在多个回滚点时，显示回滚点对应配置与当前运行配置或其他回滚点之间的差异
+[2026-05-21 02:02:09] [Check] [info] Index: 29.1
+Description: 正确显示与指定的回滚点对应配置的差异
+Result: skip
+[2026-05-21 02:02:09] [Check] [info] Index: 29.1
+Description: 正确显示与指定的回滚点对应配置的差异
+Result: skip
+[2026-05-21 02:02:09] [Check] [info] Index: 29.2
+Description: 正确显示与指定的回滚点之间配置的差异
+Result: skip
+[2026-05-21 02:02:09] [Check] [info] Index: 29.2
+Description: 正确显示与指定的回滚点之间配置的差异
+Result: skip
+[2026-05-21 02:02:09] [Check] [info] Index: 29.3
+Description: 正确显示与指定的回滚点对应配置的差异
+Result: skip
+[2026-05-21 02:02:09] [Check] [info] Index: 29.3
+Description: 正确显示与指定的回滚点对应配置的差异
+Result: skip
+[2026-05-21 02:02:18] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:02:18] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:02:18] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:02:19] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:02:19] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:02:19] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:02:23] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:02:23] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:02:23] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:02:24] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:02:24] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:02:24] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:02:29] [GENERAL] [info] 
+[2026-05-21 02:02:29] [TestCase] [info] CHECK项执行时间: 135.976s
+[2026-05-21 02:02:29] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:02:29] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 0
+[2026-05-21 02:02:29] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:02:29] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:02:29] [Device] [info] 设备窗口日志:
+[2026-05-21 02:02:29] [Device] [info] DUT1: <a href="DUT1_231684_42044048_20260521015713.log" target="_blank">DUT1_231684_42044048_20260521015713</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42044048_20260521015718.log" target="_blank">DUT2_231684_42044048_20260521015718</a><div>&nbsp;</div>
+[2026-05-21 02:02:29] [TestInstrument] [info] TestMaster: <a href="TestMaster_Config-management_20.1.1.2.2.19.1merge1_1_1_9_20260521015713.xml" target="_blank">TestMaster_Config-management_20.1.1.2.2.19.1merge1_1_1_9_20260521015713</a><div>&nbsp;</div>
+[2026-05-21 02:02:29] [GENERAL] [info] TestCase End

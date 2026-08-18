@@ -1,0 +1,376 @@
+[2026-05-21 02:19:42] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:19:42] [TestCase] [info] Index: 20.1.5.26.2.4.4_1,20.1.5.26.2.4.5_1,20.1.5.26.2.4.6_1
+Title: 指定下一跳的接口网段删除/重配/基于报文长度设置出接口/基于报文长度设置下一跳
+Level: 3
+Weight: 1
+Module: Policy-Routing
+Type: Function
+Design: 该测试项是验证当指定下一跳时，删除接口网段地址并重新配置的策略路由行为
+Author: Zhao Limin 2012.12.20 modify by wangpanpan wkf8765 2021.7.1
+Limitation: CmwV7Device
+Version: 2.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/83e577b8/IPv6-Policy-Routing_20.1.5.26_2.topo/231684/30.1.5.26_IPv6-Policy-Routing/IPv6-Policy-Routing_20.1.5.26.2.4.4_1_1_2.tcl
+[2026-05-21 02:19:42] [Topology] [info] Name: IPv6-Policy-Routing_20.1.5.26_2
+Description: DUT1 CmwV9Device
+
+SMB TestInstrument
+RT1 CmwV9Device
+
+	
+link1, DUT1 E1, SMB Port1, P2P
+link2, DUT1 E2, SMB Port2, P2P
+link3, DUT1 E3, SMB Port3, P2P
+link4, DUT1 S1, RT1 S2, P2P
+link5, RT1 E4, SMB Port4, P2P
+Picture: ./topos/IPv6-Policy-Routing_20.1.5_20260521020030.png
+Map: DUT1 <===> DUT1 [10.137.39.36:20272]
+  E1 <----> GigabitEthernet2/0/0*
+  E2 <----> GigabitEthernet2/0/1*
+  E3 <----> GigabitEthernet2/0/2*
+  S1 <----> GigabitEthernet2/0/3*
+RT1 <===> RT1 [10.137.39.36:20288]
+  S2 <----> GigabitEthernet2/0/0*
+  E4 <----> GigabitEthernet2/0/1*
+SMB <===> TM_35 [10.137.39.35]
+  Port1 <----> GigabitEthernet0/0/10/C*
+  Port2 <----> GigabitEthernet0/0/2/C*
+  Port3 <----> GigabitEthernet0/0/3/C*
+  Port4 <----> GigabitEthernet0/0/4/C*
+
+Alias: 
+[2026-05-21 02:19:45] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044113 成功！
+[2026-05-21 02:19:47] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:19:50] [Device] [info] RT1 ( RT1 ) : 登录设备 RT1_231684_42044113 成功！
+[2026-05-21 02:19:52] [Device] [info] RT1 ( RT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:19:52] [Device] [info] 设备版本信息:
+[2026-05-21 02:19:52] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+RT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:19:56] [GENERAL] [info] 02:19:56 : WAIT等待 3s...
+[2026-05-21 02:20:22] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::executePing >>> : Pass Rate is 0.0 % , invalid value or less than 100 % !
+[2026-05-21 02:20:35] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::executePing >>> : Pass Rate is 0.0 % , invalid value or less than 100 % !
+[2026-05-21 02:20:35] [Step] [info] Index: 1
+Description: 第1步: 在SMB_Port1上构造2条流量，不配置策略路由情况下，对端能够收到这两条流量
+[2026-05-21 02:20:38] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:20:38] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:20:43] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:20:43] [Check] [info] Index: 1.1
+Description: 检查SMB Port2收到第一条流，源IP 2003:6EB4::2
+Result: passed
+[2026-05-21 02:20:49] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:20:49] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:20:54] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:20:54] [Check] [info] Index: 1.2
+Description: 检查SMB Port2收到第二条流，源IP 2003:6EB4::3
+Result: passed
+[2026-05-21 02:20:56] [Step] [info] Index: 2
+Description: 第2、3、4步: 在DUT1上配置策略路由，强制下一跳2003:9E3E::6
+[2026-05-21 02:21:02] [GENERAL] [info] 02:21:02 : WAIT等待 5s...
+[2026-05-21 02:21:10] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:21:10] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:21:15] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:21:15] [Check] [info] Index: 2.1
+Description: 检查SMB Port2收到第一条流，源IP 2003:6EB4::2
+Result: passed
+[2026-05-21 02:21:20] [GENERAL] [info] 02:21:20 : WAIT等待 5s...
+[2026-05-21 02:21:25] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate2
+            SMB.Port3 GetPortInfo -RcvTrigRate rcvTrigRate3
+            expr $rcvTrigRate2==0&&$rcvTrigRate3>0 passed!
+[2026-05-21 02:21:25] [Check] [info] Index: 2.2
+Description: 检查SMB Port2不能收到第二条流，SMB Port3能收到第二条流，源IP 2003:6EB4::3
+Result: passed
+[2026-05-21 02:21:27] [GENERAL] [info] Custom check arguments # DUT1 getIpPolicyBasedRouteIntfInfo -totalMatch total2 -intf $intf(DUT1,E1)
+            set return_info [DUT1 Send "display ipv6 policy-based-route interface $intf(DUT1,E1)"]
+			regexp {Total matches: (&#92;d+)} $return_info ret total2
+			expr $total2>$total1 passed!
+[2026-05-21 02:21:27] [Check] [info] Index: 2.3
+Description: display ipv6 policy-based-route interface DUT1_E1的Total matched计数有增长
+Result: passed
+[2026-05-21 02:21:27] [Step] [info] Index: 3
+Description: 第5步：删除DUT1_E3的IP地址
+[2026-05-21 02:21:32] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:21:32] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:21:37] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:21:37] [Check] [info] Index: 3.1
+Description: 检查SMB Port2能收到第一条流，源IP 2003:6EB4::2
+Result: passed
+[2026-05-21 02:21:45] [GENERAL] [info] 02:21:45 : WAIT等待 5s...
+[2026-05-21 02:21:50] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate2
+            SMB.Port3 GetPortInfo -RcvTrigRate rcvTrigRate3
+            expr $rcvTrigRate2>0&&$rcvTrigRate3==0 passed!
+[2026-05-21 02:21:50] [Check] [info] Index: 3.2
+Description: 检查SMB Port2能收到第二条流，SMB Port3不能收到第二条流，源IP 2003:6EB4::3
+Result: passed
+[2026-05-21 02:21:52] [GENERAL] [info] Custom check arguments # DUT1 getIpPolicyBasedRouteIntfInfo -totalMatch total2 -intf $intf(DUT1,E1)
+            set return_info [DUT1 Send "display ipv6 policy-based-route interface $intf(DUT1,E1)"]
+			regexp {Total matches: (&#92;d+)} $return_info ret total2
+			expr $total2>$total1 passed!
+[2026-05-21 02:21:52] [Check] [info] Index: 3.3
+Description: display ipv6 policy-based-route interface DUT1_E1的Total matched计数有增长
+Result: passed
+[2026-05-21 02:21:52] [Step] [info] Index: 4
+Description: 第6步：恢复DUT1_E3的IP地址2003:9E3E::5，等待约10秒钟
+[2026-05-21 02:21:54] [GENERAL] [info] 02:21:54 : WAIT等待 10s...
+[2026-05-21 02:22:17] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::executePing >>> : Pass Rate is 0.0 % , invalid value or less than 100 % !
+[2026-05-21 02:22:19] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:22:19] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:22:24] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:22:24] [Check] [info] Index: 4.1
+Description: 检查SMB Port2收到第一条流，源IP 2003:6EB4::2
+Result: passed
+[2026-05-21 02:22:33] [GENERAL] [info] 02:22:33 : WAIT等待 5s...
+[2026-05-21 02:22:38] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate2
+            SMB.Port3 GetPortInfo -RcvTrigRate rcvTrigRate3
+            expr $rcvTrigRate2==0&&$rcvTrigRate3>0 passed!
+[2026-05-21 02:22:38] [Check] [info] Index: 4.2
+Description: 检查SMB Port2不能收到第二条流，SMB Port3能收到第二条流，源IP 2003:6EB4::3
+Result: passed
+[2026-05-21 02:22:39] [GENERAL] [info] Custom check arguments # DUT1 getIpPolicyBasedRouteIntfInfo -totalMatch total2 -intf $intf(DUT1,E1)
+            set return_info [DUT1 Send "display ipv6 policy-based-route interface $intf(DUT1,E1)"]
+			regexp {Total matches: (&#92;d+)} $return_info ret total2
+			expr $total2>$total1 passed!
+[2026-05-21 02:22:39] [Check] [info] Index: 4.3
+Description: display ipv6 policy-based-route interface DUT1_E1的Total matched计数有增长
+Result: passed
+[2026-05-21 02:22:45] [Step] [info] Index: 5
+Description: 第1步: 在SMB_Port1上构造2条流量，不配置策略路由情况下，对端能够收到这两条流量
+[2026-05-21 02:22:48] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:22:48] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:22:54] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:22:54] [Check] [info] Index: 5.1
+Description: 检查SMB Port2收到第一条流，源IP 2003:6EB4::2
+Result: passed
+[2026-05-21 02:23:01] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:23:01] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:23:06] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:23:06] [Check] [info] Index: 5.2
+Description: 检查SMB Port2收到第二条流，源IP 2003:6EB4::3
+Result: passed
+[2026-05-21 02:23:07] [Step] [info] Index: 6
+Description: 第2、3步: 在DUT1上配置策略路由，基于报文大小指定出接口为GigabitEthernet2/0/3
+[2026-05-21 02:23:13] [GENERAL] [info] 02:23:13 : WAIT等待 5s...
+[2026-05-21 02:23:21] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:23:21] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:23:26] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:23:26] [Check] [info] Index: 6.1
+Description: 检查SMB Port2收到第一条流，源IP 2003:6EB4::2
+Result: passed
+[2026-05-21 02:23:33] [GENERAL] [info] 02:23:33 : WAIT等待 5s...
+[2026-05-21 02:23:39] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate2
+            SMB.Port4 GetPortInfo -RcvTrigRate rcvTrigRate4
+            expr $rcvTrigRate2==0&&$rcvTrigRate4>0 passed!
+[2026-05-21 02:23:39] [Check] [info] Index: 6.2
+Description: 检查SMB Port2不能收到第二条流，SMB Port4能收到第二条流，源IP 2003:6EB4::3
+Result: passed
+[2026-05-21 02:23:39] [GENERAL] [info] Custom check arguments # DUT1 getIpPolicyBasedRouteIntfInfo -totalMatch total2 -intf $intf(DUT1,E1)
+			set return_info [DUT1 Send "display ipv6 policy-based-route interface $intf(DUT1,E1)"]
+			regexp {Total matches: (&#92;d+)} $return_info ret total2
+            expr $total2>$total1 passed!
+[2026-05-21 02:23:39] [Check] [info] Index: 6.3
+Description: display ip policy-based-route interface DUT1_E1的Total matched计数有增长
+Result: passed
+[2026-05-21 02:23:42] [Step] [info] Index: 7
+Description: 第4步：将DUT1_E1的策略路由取消，等待5秒钟
+[2026-05-21 02:23:43] [GENERAL] [info] 02:23:43 : WAIT等待 5s...
+[2026-05-21 02:23:51] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:23:51] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:23:56] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:23:56] [Check] [info] Index: 7.1
+Description: 检查SMB Port2收到第一条流，源IP 2003:6EB4::2
+Result: passed
+[2026-05-21 02:24:01] [GENERAL] [info] 02:24:01 : WAIT等待 5s...
+[2026-05-21 02:24:06] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate2
+            SMB.Port4 GetPortInfo -RcvTrigRate rcvTrigRate4
+            expr $rcvTrigRate2>0&&$rcvTrigRate4==0 passed!
+[2026-05-21 02:24:06] [Check] [info] Index: 7.2
+Description: 检查SMB Port2能收到第二条流，SMB Port4不能收到第二条流，源IP 2003:6EB4::3
+Result: passed
+[2026-05-21 02:24:07] [Step] [info] Index: 8
+Description: 第5、6步：DUT1设置基于固定报文大小的策略路由
+[2026-05-21 02:24:11] [GENERAL] [info] 02:24:11 : WAIT等待 5s...
+[2026-05-21 02:24:18] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 failed!
+[2026-05-21 02:24:18] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:24:23] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr $rcvTrigRate>0 passed!
+[2026-05-21 02:24:23] [Check] [info] Index: 8.1
+Description: 检查SMB Port2收到第一条流，源IP 2003:6EB4::2
+Result: passed
+[2026-05-21 02:24:32] [GENERAL] [info] 02:24:32 : WAIT等待 5s...
+[2026-05-21 02:24:37] [GENERAL] [info] Custom check arguments SMB.Port2 GetPortInfo -RcvTrigRate rcvTrigRate2
+            SMB.Port4 GetPortInfo -RcvTrigRate rcvTrigRate4
+            expr $rcvTrigRate2==0&&$rcvTrigRate4>0 passed!
+[2026-05-21 02:24:37] [Check] [info] Index: 8.2
+Description: 检查SMB Port2不能收到第二条流，SMB Port4能收到第二条流，源IP 2003:6EB4::3
+Result: passed
+[2026-05-21 02:24:38] [GENERAL] [info] Custom check arguments # DUT1 getIpPolicyBasedRouteIntfInfo -totalMatch total2 -intf $intf(DUT1,E1)
+			set return_info [DUT1 Send "display ipv6 policy-based-route interface $intf(DUT1,E1)"]
+		    regexp {Total matches: (&#92;d+)} $return_info ret total2
+            expr $total2==$total1 failed!
+[2026-05-21 02:24:38] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:24:43] [GENERAL] [info] Custom check arguments # DUT1 getIpPolicyBasedRouteIntfInfo -totalMatch total2 -intf $intf(DUT1,E1)
+			set return_info [DUT1 Send "display ipv6 policy-based-route interface $intf(DUT1,E1)"]
+		    regexp {Total matches: (&#92;d+)} $return_info ret total2
+            expr $total2==$total1 failed!
+[2026-05-21 02:24:43] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:24:49] [GENERAL] [info] Custom check arguments # DUT1 getIpPolicyBasedRouteIntfInfo -totalMatch total2 -intf $intf(DUT1,E1)
+			set return_info [DUT1 Send "display ipv6 policy-based-route interface $intf(DUT1,E1)"]
+		    regexp {Total matches: (&#92;d+)} $return_info ret total2
+            expr $total2==$total1 failed!
+[2026-05-21 02:24:49] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:24:54] [GENERAL] [info] Custom check arguments # DUT1 getIpPolicyBasedRouteIntfInfo -totalMatch total2 -intf $intf(DUT1,E1)
+			set return_info [DUT1 Send "display ipv6 policy-based-route interface $intf(DUT1,E1)"]
+		    regexp {Total matches: (&#92;d+)} $return_info ret total2
+            expr $total2==$total1 failed!
+[2026-05-21 02:24:54] [Check] [info] Index: 8.3
+Description: display ip policy-based-route interface DUT1_E1的Total matched计数有增长
+Result: failed
+[2026-05-21 02:24:54] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "total2=$total2"
+            PUTSINFO "total1=$total1"
+[2026-05-21 02:24:54] [GENERAL] [info] 测试调试信息：  total2=177
+[2026-05-21 02:24:54] [GENERAL] [info] 测试调试信息：  total1=45
+[2026-05-21 02:24:54] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUT1,E1): GigabitEthernet2/0/0
+return_info: Policy-based routing information for interface GigabitEthernet2/0/0:
+
+Policy name: myPolicy
+
+  node 1 permit:
+
+    if-match packet-length 786 786
+
+    apply output-interface GigabitEthernet2/0/3 
+
+  Matches: 177, bytes: 139122
+
+Total matches: 177, total bytes: 139122
+total2: 177
+total1: 45
+[2026-05-21 02:24:54] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ipv6 policy-based-route interface GigabitEthernet2/0/0, screen: display ipv6 policy-based-route interface GigabitEthernet2/0/0Policy-based routing information for interface GigabitEthernet2/0/0:Policy name: myPolicy  node 1 permit:    if-match packet-length 786 786    apply output-interface GigabitEthernet2/0/3   Matches: 177, bytes: 139122Total matches: 177, total bytes: 139122[H3C]}
+[2026-05-21 02:24:56] [Step] [info] Index: 9
+Description: 第7步：修改流量2为799字节
+[2026-05-21 02:25:00] [Check] [info] Index: 9.1
+Description: 检查SMB Port2收到第一条流，源IP 2003:6EB4::2
+Result: skip
+[2026-05-21 02:25:05] [GENERAL] [info] 02:25:05 : WAIT等待 5s...
+[2026-05-21 02:25:05] [Check] [info] Index: 9.2
+Description: 检查SMB Port2能收到第二条流，SMB Port4不能收到第二条流，源IP 2003:6EB4::3
+Result: skip
+[2026-05-21 02:25:05] [Check] [info] Index: 9.3
+Description: display ip policy-based-route interface DUT1_E1的Total matched计数没有增长
+Result: skip
+[2026-05-21 02:25:11] [Step] [info] Index: 10
+Description: 第1步: 在SMB_Port1上构造2条流量，不配置策略路由情况下，对端能够收到这两条流量
+[2026-05-21 02:25:14] [Check] [info] Index: 10.1
+Description: 检查SMB Port2收到第一条流，源IP 2003:6EB4::2
+Result: skip
+[2026-05-21 02:25:17] [Check] [info] Index: 10.2
+Description: 检查SMB Port2收到第二条流，源IP 2003:6EB4::3
+Result: skip
+[2026-05-21 02:25:19] [Step] [info] Index: 11
+Description: 第2、3步: 在DUT1上配置路由策略，基于报文大小指定下一跳
+[2026-05-21 02:25:25] [GENERAL] [info] 02:25:25 : WAIT等待 5s...
+[2026-05-21 02:25:28] [GENERAL] [info] 02:25:28 : WAIT等待 5s...
+[2026-05-21 02:25:28] [Check] [info] Index: 11.1
+Description: 检查SMB Port2能收到第一条流，SMB Port4不能收到第一条流，源IP 2003:6EB4::2
+Result: skip
+[2026-05-21 02:25:30] [TestMaster] [error] retrycount:1
+[2026-05-21 02:25:30] [TestMaster] [error] retryerror:error flushing "sock1492": socket is not connected
+[2026-05-21 02:25:33] [GENERAL] [info] 02:25:33 : WAIT等待 5s...
+[2026-05-21 02:25:33] [Check] [info] Index: 11.2
+Description: 检查SMB Port2不能收到第二条流，SMB Port4能收到第二条流，源IP 2003:6EB4::3
+Result: skip
+[2026-05-21 02:25:33] [Check] [info] Index: 11.3
+Description: display ipv6 policy-based-route interface DUT1_E1的Total matched计数有增长
+Result: skip
+[2026-05-21 02:25:34] [Step] [info] Index: 12
+Description: 第4步：将DUT1_E1的策略路由取消，等待5秒钟
+[2026-05-21 02:25:36] [GENERAL] [info] 02:25:36 : WAIT等待 5s...
+[2026-05-21 02:25:39] [GENERAL] [info] 02:25:39 : WAIT等待 5s...
+[2026-05-21 02:25:39] [Check] [info] Index: 12.1
+Description: 检查SMB Port2能收到第一条流，SMB Port4不能收到第一条流，源IP 2003:6EB4::2
+Result: skip
+[2026-05-21 02:25:43] [GENERAL] [info] 02:25:43 : WAIT等待 5s...
+[2026-05-21 02:25:43] [Check] [info] Index: 12.2
+Description: 检查SMB Port2能收到第二条流，SMB Port4不能收到第二条流，源IP 2003:6EB4::3
+Result: skip
+[2026-05-21 02:25:44] [Step] [info] Index: 13
+Description: 第5、6步：DUT1设置基于固定报文大小为786的策略路由
+[2026-05-21 02:25:48] [GENERAL] [info] 02:25:48 : WAIT等待 5s...
+[2026-05-21 02:25:51] [GENERAL] [info] 02:25:51 : WAIT等待 5s...
+[2026-05-21 02:25:51] [Check] [info] Index: 13.1
+Description: 检查SMB Port2能收到第一条流，SMB Port4不能收到第一条流，源IP 2003:6EB4::2
+Result: skip
+[2026-05-21 02:25:56] [TestMaster] [error] retrycount:1
+[2026-05-21 02:25:56] [TestMaster] [error] retryerror:error flushing "sock1448": socket is not connected
+[2026-05-21 02:25:56] [GENERAL] [info] 02:25:56 : WAIT等待 5s...
+[2026-05-21 02:25:56] [Check] [info] Index: 13.2
+Description: 检查SMB Port2能收到第二条流，SMB Port4不能收到第二条流，源IP 2003:6EB4::3
+Result: skip
+[2026-05-21 02:25:56] [Check] [info] Index: 13.3
+Description: display ipv6 policy-based-route interface DUT1_E1的Total matched计数有增长
+Result: skip
+[2026-05-21 02:25:57] [Step] [info] Index: 14
+Description: 第7步：修改流量2为799字节
+[2026-05-21 02:26:01] [GENERAL] [info] 02:26:01 : WAIT等待 5s...
+[2026-05-21 02:26:05] [GENERAL] [info] 02:26:05 : WAIT等待 5s...
+[2026-05-21 02:26:05] [Check] [info] Index: 14.1
+Description: 检查SMB Port2能收到第一条流，SMB Port4不能收到第一条流，源IP 2003:6EB4::2
+Result: skip
+[2026-05-21 02:26:10] [GENERAL] [info] 02:26:10 : WAIT等待 5s...
+[2026-05-21 02:26:10] [Check] [info] Index: 14.2
+Description: 检查SMB Port2能收到第二条流，SMB Port4不能收到第二条流，源IP 2003:6EB4::3
+Result: skip
+[2026-05-21 02:26:10] [Check] [info] Index: 14.3
+Description: display ipv6 policy-based-route interface DUT1_E1的Total matched计数没有增长
+Result: skip
+[2026-05-21 02:26:20] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]system
+[2026-05-21 02:26:23] [Device] [warning] RT1 ( RT1 ) : 设备无法识别的命令：[H3C]system
+[2026-05-21 02:26:26] [GENERAL] [info] 02:26:26 : WAIT等待 3s...
+[2026-05-21 02:26:30] [GENERAL] [info] 02:26:30 : WAIT等待 3s...
+[2026-05-21 02:26:33] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:33] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:33] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:26:35] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:26:35] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:26:35] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:26:39] [GENERAL] [info] 逻辑设备 RT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:39] [GENERAL] [info] 逻辑设备 RT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:26:39] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:26:40] [GENERAL] [info] 逻辑设备 RT1 kernel信息无变化，通过检查。
+[2026-05-21 02:26:40] [GENERAL] [info] 逻辑设备 RT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:26:40] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:26:46] [GENERAL] [info] 
+[2026-05-21 02:26:46] [TestCase] [info] CHECK项执行时间: 70.375s
+[2026-05-21 02:26:46] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:26:46] [TestCase] [info] ERROR: 0
+WARNING: 5
+NOTICE: 0
+[2026-05-21 02:26:46] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:26:46] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:26:46] [Device] [info] 设备窗口日志:
+[2026-05-21 02:26:46] [Device] [info] DUT1: <a href="DUT1_231684_42044113_20260521021942.log" target="_blank">DUT1_231684_42044113_20260521021942</a><div>&nbsp;</div>
+RT1: <a href="RT1_231684_42044113_20260521021947.log" target="_blank">RT1_231684_42044113_20260521021947</a><div>&nbsp;</div>
+[2026-05-21 02:26:46] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-Policy-Routing_20.1.5.26.2.4.4_1_1_2_20260521021942.xml" target="_blank">TestMaster_IPv6-Policy-Routing_20.1.5.26.2.4.4_1_1_2_20260521021942</a><div>&nbsp;</div>
+[2026-05-21 02:26:46] [GENERAL] [info] TestCase End

@@ -1,0 +1,674 @@
+[2026-05-21 01:46:58] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:46:58] [TestCase] [info] Index: 20.1.5.13.2.1.1_1,2.1.1,2.1.3,2.1.6,2.1.7,2.2.6,2.2.9,2.2.10,2.2.11,2.6.1,2.6.4,2.6.5,2.7.2,2.8.1,2.8.2
+Title: topo 1 整合
+Level: 3
+Weight: 3
+Module: MBGP
+Type: FUN
+Design: 2.1.1 MBGP邻居正常建立
+                           2.1.3 动态邻居
+                           2.1.6 rt-filter邻居建立
+                           2.1.7 vpnv4邻居支持add-paths能力
+                           2.2.6 public-as-only
+                           2.2.9 本地As 替换pa-path属性中指定对等体
+                           2.2.10 路由更新间隔时间参数
+                           2.2.11 虚拟本地自治系统号
+                           2.6.1 filter-policy过滤路由
+                           2.6.4 as-path-acl 过滤路由
+                           2.6.5 prefix-list过滤路由
+                           2.7.2 bestroute as-path-neglect/compare-med/med-confederation
+                           2.8.1 update-group 创建删除
+                           2.8.2 update-group 分组依据
+Author: renlei kf8869 2021.04.27
+Limitation: 适用于v7平台
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/1c3883c3/MBGP_20.1.5.13_4.topo/231684/30.1.5.13_MBGP/MBGP_20.1.5.13.2.1.1_1_1_4.tcl
+[2026-05-21 01:46:58] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 01:46:58] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 01:46:58] [GENERAL] [info] Cannot find diagnosis file for current module "MBGP",
+which is "/mbgp.dwf"!
+[2026-05-21 01:46:58] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 01:46:58] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT1 DUT2
+[2026-05-21 01:46:58] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 01:46:58] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT1 DUT2
+[2026-05-21 01:46:58] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 PORT1 DUT1 PORT1 DUT2 {PORT1 PORT2}
+[2026-05-21 01:46:58] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {}} DUT1 {PORT1 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-21 01:46:58] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT2 PORT2 DUT3 PORT1}
+[2026-05-21 01:46:58] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-21 01:46:58] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-21 01:46:58] [GENERAL] [info] topo_find calling......
+[2026-05-21 01:46:58] [GENERAL] [info] topo_find called!
+[2026-05-21 01:46:58] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 01:47:01] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 01:47:01] [Topology] [info] Name: MBGP_20.1.5.13_4.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+link1, DUT1 PORT1, DUT2 PORT1
+link2, DUT2 PORT2, DUT3 PORT1
+Picture: ./topos/MBGP_20.1.5.13_4_20260521014658.png
+Map: DUT3 <===> DUT1 [10.141.187.31:20816]
+  PORT1 <----> Vlan-Interface2000(GigabitEthernet2/0/0)
+DUT1 <===> DUT3 [10.141.187.31:20784]
+  PORT1 <----> Vlan-Interface2021(Ten-GigabitEthernet2/0/3)
+DUT2 <===> DUT2 [10.141.187.31:20832]
+  PORT1 <----> Vlan-Interface2020(Ten-GigabitEthernet2/0/4)
+  PORT2 <----> Vlan-Interface2001(GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-21 01:47:01] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 01:47:04] [Device] [info] DUT1 ( DUT3 ) : 登录设备 DUT3_231684_42043601 成功！
+[2026-05-21 01:47:05] [Device] [info] DUT1 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:47:05] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "201.58.0.1/16 3EA9:F21B:4130:67F::1/64"
+[2026-05-21 01:47:19] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 01:47:19] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 01:47:22] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42043601 成功！
+[2026-05-21 01:47:24] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 01:47:24] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "201.58.60.114/16 3EA9:F21B:4130:67F:DFBD:35:8924:701A/64"
+[2026-05-21 01:47:24] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "215.184.0.1/16 39C2:FB6B:5E22:B552::1/64"
+[2026-05-21 01:47:37] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 01:47:37] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 01:47:41] [Device] [info] DUT3 ( DUT1 ) : 登录设备 DUT1_231684_42043601 成功！
+[2026-05-21 01:47:42] [Device] [info] DUT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 01:47:42] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "215.184.197.36/16 39C2:FB6B:5E22:B552:BCCA:B0B9:323E:BFB6/64"
+[2026-05-21 01:47:56] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 01:47:56] [Device] [info] 设备版本信息:
+[2026-05-21 01:47:56] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 01:48:27] [Step] [info] Index: 1
+Description: DUT2和DUT1建立直连MBGP IBGP邻居，DUT2和DUT3建立非直连MBGP EBGP邻居，使用bgp peer状态查看命令查看BGP邻居建立情况,邻居建立
+[2026-05-21 01:49:19] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT1,PORT1) -curState str1
+            expr [regexp  -nocase {Established} $str1] failed!
+[2026-05-21 01:49:19] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 01:49:22] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT1,PORT1) -curState str1
+            expr [regexp  -nocase {Established} $str1] passed!
+[2026-05-21 01:49:22] [Check] [info] Index: 1.1
+Description: DUT2与DUT1建立直连MBGP IBGP邻居关系
+Result: passed
+[2026-05-21 01:49:23] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerVerboseInfo -ipaddress $addr(DUT1,PORT1) -curState str1  -type ipv4  -castMode rtfilter
+            expr [regexp  -nocase {Established} $str1] == 1 passed!
+[2026-05-21 01:49:23] [Check] [info] Index: 1.2
+Description: DUT2与DUT1建立RT-Filter地址族IBGP邻居关系
+Result: passed
+[2026-05-21 01:49:24] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1
+            expr [regexp  -nocase {Established} $str1] failed!
+[2026-05-21 01:49:24] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 01:49:28] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1
+            expr [regexp  -nocase {Established} $str1] failed!
+[2026-05-21 01:49:28] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 01:49:32] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1
+            expr [regexp  -nocase {Established} $str1] failed!
+[2026-05-21 01:49:32] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 01:49:36] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1
+            expr [regexp  -nocase {Established} $str1] failed!
+[2026-05-21 01:49:36] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 01:49:40] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1
+            expr [regexp  -nocase {Established} $str1] failed!
+[2026-05-21 01:49:40] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 01:49:43] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1
+            expr [regexp  -nocase {Established} $str1] failed!
+[2026-05-21 01:49:43] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-21 01:49:47] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1
+            expr [regexp  -nocase {Established} $str1] failed!
+[2026-05-21 01:49:47] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-21 01:49:51] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1
+            expr [regexp  -nocase {Established} $str1] passed!
+[2026-05-21 01:49:51] [Check] [info] Index: 1.3
+Description: DUT2与DUT3建立非直连MBGP EBGP邻居关系
+Result: passed
+[2026-05-21 01:49:52] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1 -type ipv4  -castMode rtfilter
+            expr [regexp  -nocase {Established} $str1] == 1 passed!
+[2026-05-21 01:49:52] [Check] [info] Index: 1.4
+Description: DUT2与DUT3建立非直连MBGP EBGP邻居关系
+Result: passed
+[2026-05-21 01:49:52] [Step] [info] Index: 2
+Description: DUT2和DUT1之间使用环回口建立MBGP邻居，DUT2和DUT3之间使用直连口建立MBGP邻居，使用bgp peer状态查看命令查看BGP邻居建立情况,邻居建立
+[2026-05-21 01:50:56] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT1,lo0) -curState str1
+            expr [regexp  -nocase {Established} $str1] passed!
+[2026-05-21 01:50:56] [Check] [info] Index: 2.1
+Description: DUT2与DUT1建立非直连MBGP IBGP邻居关系
+Result: passed
+[2026-05-21 01:50:57] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerVerboseInfo -ipaddress $addr(DUT1,lo0) -curState str1 -type ipv4  -castMode rtfilter
+            expr [regexp  -nocase {Established} $str1] == 1 passed!
+[2026-05-21 01:50:57] [Check] [info] Index: 2.2
+Description: DUT2与DUT1建立非直连MBGP RT-Filter地址族 IBGP邻居关系
+Result: passed
+[2026-05-21 01:51:12] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,PORT1) -curState str1
+            expr [regexp  -nocase {Established} $str1] failed!
+[2026-05-21 01:51:12] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 01:51:16] [GENERAL] [info] Custom check arguments DUT2 getBGPVpnv4PeerVerboseInfo -ipaddress $addr(DUT3,PORT1) -curState str1
+            expr [regexp  -nocase {Established} $str1] passed!
+[2026-05-21 01:51:16] [Check] [info] Index: 2.3
+Description: DUT2与DUT3建立直连MBGP EBGP邻居关系
+Result: passed
+[2026-05-21 01:51:17] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerVerboseInfo -ipaddress $addr(DUT3,PORT1) -curState str1 -type ipv4  -castMode rtfilter
+            expr [regexp  -nocase {Established} $str1] == 1 passed!
+[2026-05-21 01:51:17] [Check] [info] Index: 2.4
+Description: DUT2与DUT3建立直连MBGP RT-Filter地址族EBGP邻居关系
+Result: passed
+[2026-05-21 01:51:18] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1 -type ipv4  -castMode rtfilter
+            expr [regexp  -nocase {Established} $str1] == 1 failed!
+[2026-05-21 01:51:18] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 01:51:29] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT3,lo0) -curState str1 -type ipv4  -castMode rtfilter
+            expr [regexp  -nocase {Established} $str1] == 1 passed!
+[2026-05-21 01:51:29] [Check] [info] Index: 2.5
+Description: DUT1与DUT3建立非直连多跳MBGP RT-Filter地址族EBGP邻居关系
+Result: passed
+[2026-05-21 01:51:29] [Step] [info] Index: 3
+Description: 在DUT2上查看BGP按组打包分组情况,分组正确
+[2026-05-21 01:51:30] [GENERAL] [info] Custom check arguments DUT2 getBGPUpdateGroupInfo -mode rtfilter -ipAddr $addr(DUT1,lo0) -updategroupID updategroupID1
+            DUT2 getBGPUpdateGroupInfo -mode rtfilter -ipAddr $addr(DUT3,lo0) -updategroupID updategroupID2
+            expr [string equal -nocase $updategroupID1  $updategroupID2]!=1 passed!
+[2026-05-21 01:51:30] [Check] [info] Index: 3.1
+Description: DUT1和DUT3不在同一个BGP按组打包组中
+Result: passed
+[2026-05-21 01:51:31] [GENERAL] [info] Custom check arguments DUT2 getBGPUpdateGroupInfo -mode rtfilter -ipAddr $addr(DUT2,lo0) -updategroupID updategroupID1
+            DUT3 getBGPUpdateGroupInfo -mode rtfilter -ipAddr $addr(DUT3,lo0) -updategroupID updategroupID2
+            expr [string equal -nocase $updategroupID1  $updategroupID2]==1 passed!
+[2026-05-21 01:51:31] [Check] [info] Index: 3.2
+Description: DUT2和DUT3在同一个BGP按组打包组中
+Result: passed
+[2026-05-21 01:51:54] [Step] [info] Index: 4
+Description: （测试用例步骤1-3)DUT2与DUT1、DUT3之间配置BGP邻居，邻居建立正常，路由发送正确
+[2026-05-21 01:53:03] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:53:03] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-21 01:53:06] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] passed!
+[2026-05-21 01:53:06] [Check] [info] Index: 4.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: passed
+[2026-05-21 01:53:07] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:53:07] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-21 01:53:10] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:53:10] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-21 01:53:13] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:53:13] [GENERAL] [info] 等待2 秒后,进行第3 次重复检查
+[2026-05-21 01:53:16] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:53:16] [GENERAL] [info] 等待2 秒后,进行第4 次重复检查
+[2026-05-21 01:53:18] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:53:18] [GENERAL] [info] 等待2 秒后,进行第5 次重复检查
+[2026-05-21 01:53:21] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:53:21] [GENERAL] [info] 等待2 秒后,进行第6 次重复检查
+[2026-05-21 01:53:24] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:53:24] [GENERAL] [info] 等待2 秒后,进行第7 次重复检查
+[2026-05-21 01:53:27] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] passed!
+[2026-05-21 01:53:27] [Check] [info] Index: 4.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: passed
+[2026-05-21 01:53:27] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 failed!
+[2026-05-21 01:53:27] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 01:53:31] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 passed!
+[2026-05-21 01:53:31] [Check] [info] Index: 4.3
+Description: 在DUT3上看到DUT1引入的静态路由211.1.1.0
+Result: passed
+[2026-05-21 01:53:31] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableIPAddressInfo -vpnName vpn1 -ipaddress 211.1.1.0 -ASPath as1
+            expr [string equal -nocase "{100 65537}" $as1] passed!
+[2026-05-21 01:53:31] [Check] [info] Index: 4.4
+Description: 在DUT3上路由211.1.1.0的AS-PATH属性为100 65537
+Result: passed
+[2026-05-21 01:53:31] [Step] [info] Index: 5
+Description: （测试用例步骤4)在DUT2上BGP VPNv4视图下，配置向邻居DUT3仅发送公共AS,路由发送正确
+[2026-05-21 01:53:35] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 passed!
+[2026-05-21 01:53:35] [Check] [info] Index: 5.1
+Description: 在DUT3上看到DUT1引入的静态路由211.1.1.0
+Result: passed
+[2026-05-21 01:53:35] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableIPAddressInfo -vpnName vpn1 -ipaddress 211.1.1.0 -ASPath as1
+            expr [string equal -nocase "{100 65537}" $as1] passed!
+[2026-05-21 01:53:35] [Check] [info] Index: 5.2
+Description: 在DUT3上路由211.1.1.0的AS-PATH属性为100 65537
+Result: passed
+[2026-05-21 01:53:35] [Step] [info] Index: 6
+Description: （测试用例步骤5-6)DUT1上配置出方向路由策略policyout修改发送到邻居DUT2的VPNv4路由的属性,路由发送正确
+[2026-05-21 01:53:41] [GENERAL] [info] Custom check arguments DUT2 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 passed!
+[2026-05-21 01:53:41] [Check] [info] Index: 6.1
+Description: 在DUT2上看到DUT1引入的静态路由211.1.1.0
+Result: passed
+[2026-05-21 01:53:41] [GENERAL] [info] Custom check arguments DUT2 getBGPRoutingTableIPAddressInfo -vpnName vpn1 -ipaddress 211.1.1.0 -ASPath as1
+            expr [string equal -nocase "{65537 65531 65532 65533}" $as1] failed!
+[2026-05-21 01:53:41] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-21 01:53:44] [GENERAL] [info] Custom check arguments DUT2 getBGPRoutingTableIPAddressInfo -vpnName vpn1 -ipaddress 211.1.1.0 -ASPath as1
+            expr [string equal -nocase "{65537 65531 65532 65533}" $as1] failed!
+[2026-05-21 01:53:44] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-21 01:53:46] [GENERAL] [info] Custom check arguments DUT2 getBGPRoutingTableIPAddressInfo -vpnName vpn1 -ipaddress 211.1.1.0 -ASPath as1
+            expr [string equal -nocase "{65537 65531 65532 65533}" $as1] passed!
+[2026-05-21 01:53:46] [Check] [info] Index: 6.2
+Description: 在DUT2上路由211.1.1.0的AS-PATH属性为65537 65531 65532 65533
+Result: passed
+[2026-05-21 01:53:47] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 passed!
+[2026-05-21 01:53:47] [Check] [info] Index: 6.3
+Description: 在DUT3上看到DUT1引入的静态路由211.1.1.0
+Result: passed
+[2026-05-21 01:53:47] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableIPAddressInfo -vpnName vpn1 -ipaddress 211.1.1.0 -ASPath as1
+            expr [string equal -nocase "{100 65537 65531 65532 65533}" $as1] passed!
+[2026-05-21 01:53:47] [Check] [info] Index: 6.4
+Description: 在DUT3上路由211.1.1.0的AS-PATH属性为100 65537 65531 65532 65533
+Result: passed
+[2026-05-21 01:53:47] [Step] [info] Index: 7
+Description: （测试用例步骤7)修改路由策略policyout，设置as-path为 65531 65532 400 65533,路由发送正确
+[2026-05-21 01:53:53] [GENERAL] [info] Custom check arguments DUT2 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 passed!
+[2026-05-21 01:53:53] [Check] [info] Index: 7.1
+Description: 在DUT2上看到DUT1引入的静态路由211.1.1.0
+Result: passed
+[2026-05-21 01:53:54] [GENERAL] [info] Custom check arguments DUT2 getBGPRoutingTableIPAddressInfo -vpnName vpn1 -ipaddress 211.1.1.0 -ASPath as1
+            expr [string equal -nocase "{65537 65531 65532 400 65533}" $as1] failed!
+[2026-05-21 01:53:54] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:53:59] [GENERAL] [info] Custom check arguments DUT2 getBGPRoutingTableIPAddressInfo -vpnName vpn1 -ipaddress 211.1.1.0 -ASPath as1
+            expr [string equal -nocase "{65537 65531 65532 400 65533}" $as1] passed!
+[2026-05-21 01:53:59] [Check] [info] Index: 7.2
+Description: 在DUT2上路由211.1.1.0的AS-PATH属性为65537 65531 65532 400 65533
+Result: passed
+[2026-05-21 01:54:00] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 passed!
+[2026-05-21 01:54:00] [Check] [info] Index: 7.3
+Description: 在DUT3上看到DUT1引入的静态路由211.1.1.0
+Result: passed
+[2026-05-21 01:54:00] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableIPAddressInfo -vpnName vpn1 -ipaddress 211.1.1.0 -ASPath as1
+            expr [string equal -nocase "{100 65537 65531 65532 400 65533}" $as1] passed!
+[2026-05-21 01:54:00] [Check] [info] Index: 7.4
+Description: 在DUT3上路由211.1.1.0的AS-PATH属性为100 65537 65531 65532 400 65533
+Result: passed
+[2026-05-21 01:54:00] [Step] [info] Index: 8
+Description: （测试用例步骤8)在DUT2上查看BGP按组打包分组结果，DUT2上BGP按组打包分组正确
+[2026-05-21 01:54:52] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:54:52] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-21 01:54:55] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:54:55] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-21 01:54:58] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:54:58] [GENERAL] [info] 等待2 秒后,进行第3 次重复检查
+[2026-05-21 01:55:01] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:55:01] [GENERAL] [info] 等待2 秒后,进行第4 次重复检查
+[2026-05-21 01:55:04] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:55:04] [GENERAL] [info] 等待2 秒后,进行第5 次重复检查
+[2026-05-21 01:55:06] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:55:06] [GENERAL] [info] 等待2 秒后,进行第6 次重复检查
+[2026-05-21 01:55:09] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] passed!
+[2026-05-21 01:55:09] [Check] [info] Index: 8.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: passed
+[2026-05-21 01:55:10] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:55:10] [GENERAL] [info] 等待6 秒后,进行第1 次重复检查
+[2026-05-21 01:55:17] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:55:17] [GENERAL] [info] 等待6 秒后,进行第2 次重复检查
+[2026-05-21 01:55:24] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] passed!
+[2026-05-21 01:55:24] [Check] [info] Index: 8.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: passed
+[2026-05-21 01:55:24] [GENERAL] [info] Custom check arguments DUT2 getBGPUpdateGroupInfo -type vpnv4 -ipAddr $addr(DUT1,lo0) -updategroupID updategroupID1
+            DUT2 getBGPUpdateGroupInfo -type vpnv4 -ipAddr $addr(DUT3,lo0) -updategroupID updategroupID2
+            expr [string equal -nocase $updategroupID1  $updategroupID2]==1 passed!
+[2026-05-21 01:55:24] [Check] [info] Index: 8.3
+Description: DUT1和DUT3在同一个BGP按组打包组中
+Result: passed
+[2026-05-21 01:55:24] [Step] [info] Index: 9
+Description: （测试用例步骤9)在DUT2上BGP VPNv4视图下，配置向邻居DUT1仅发送公共AS，DUT上BGP按组打包分组正确
+[2026-05-21 01:55:29] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] failed!
+[2026-05-21 01:55:29] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-21 01:55:32] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] passed!
+[2026-05-21 01:55:32] [Check] [info] Index: 9.1
+Description: DUT1与DUT建立EBGP邻居关系
+Result: passed
+[2026-05-21 01:55:33] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerVerboseInfo -ipaddress $addr(DUT2,lo0) -curState str1
+            expr [regexp -nocase {Established} $str1] passed!
+[2026-05-21 01:55:33] [Check] [info] Index: 9.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: passed
+[2026-05-21 01:55:34] [GENERAL] [info] Custom check arguments DUT2 getBGPUpdateGroupInfo -type vpnv4 -ipAddr $addr(DUT1,lo0) -updategroupID updategroupID1
+            DUT2 getBGPUpdateGroupInfo -type vpnv4 -ipAddr $addr(DUT3,lo0) -updategroupID updategroupID2
+            expr [string equal -nocase $updategroupID1  $updategroupID2]!=1 passed!
+[2026-05-21 01:55:34] [Check] [info] Index: 9.3
+Description: DUT1和DUT3不在同一个BGP按组打包组中
+Result: passed
+[2026-05-21 01:56:28] [Step] [info] Index: 10
+Description: （测试用例步骤5)在DUT1上对邻居DUT3配置substitute-as，用本地AS号替换AS_PATH属性中指定对等体AS号,路由发送正确
+[2026-05-21 01:56:30] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 failed!
+[2026-05-21 01:56:30] [GENERAL] [info] 等待4 秒后,进行第1 次重复检查
+[2026-05-21 01:56:35] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 failed!
+[2026-05-21 01:56:35] [GENERAL] [info] 等待4 秒后,进行第2 次重复检查
+[2026-05-21 01:56:39] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 failed!
+[2026-05-21 01:56:39] [GENERAL] [info] 等待4 秒后,进行第3 次重复检查
+[2026-05-21 01:56:43] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 failed!
+[2026-05-21 01:56:43] [GENERAL] [info] 等待4 秒后,进行第4 次重复检查
+[2026-05-21 01:56:47] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 failed!
+[2026-05-21 01:56:47] [GENERAL] [info] 等待4 秒后,进行第5 次重复检查
+[2026-05-21 01:56:52] [GENERAL] [info] Custom check arguments DUT3 getBGPRoutingTableInfo -vpnName vpn1 -network prefix
+            expr [lsearch $prefix "211.1.1.0/24"]!=-1 failed!
+[2026-05-21 01:56:52] [Check] [info] Index: 10.1
+Description: 在DUT3上看到DUT1引入的静态路由211.1.1.0
+Result: failed
+[2026-05-21 01:56:52] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "在DUT3上接收到路由有$prefix,没有接收到路由211.1.1.0/24"
+[2026-05-21 01:56:52] [GENERAL] [info] 测试调试信息：  在DUT3上接收到路由有,没有接收到路由211.1.1.0/24
+[2026-05-21 01:56:52] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+prefix: 
+[2026-05-21 01:56:52] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT3 cmd: display bgp routing-table ipv4 vpn-instance vpn1, screen: display bgp routing-table ipv4 vpn-instance vpn1 Total number of routes: 0[H3C-bgp-default-vpnv4]}
+[2026-05-21 01:56:52] [Check] [info] Index: 10.2
+Description: 在DUT3上路由211.1.1.0 的AS-PATH属性为100 100
+Result: skip
+[2026-05-21 01:56:52] [Step] [info] Index: 11
+Description: （测试用例步骤7)在DUT2上对邻居DUT1配置substitute-as，用本地AS号替换AS_PATH属性中指定对等体AS号，分组正确
+[2026-05-21 01:56:54] [Check] [info] Index: 11.1
+Description: DUT1和DUT3在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 01:56:55] [Step] [info] Index: 12
+Description: 在DUT2上配置对DUT1邻居的路由更新间隔时间为1s后，查看BGP按组打包分组结果
+[2026-05-21 01:56:58] [Check] [info] Index: 12.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:56:58] [Check] [info] Index: 12.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:56:58] [Check] [info] Index: 12.3
+Description: DUT1和DUT3不在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 01:56:58] [Step] [info] Index: 13
+Description: 在DUT2上配置对DUT3邻居的路由更新间隔时间为1s后，查看BGP按组打包分组结果
+[2026-05-21 01:57:02] [Check] [info] Index: 13.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:57:02] [Check] [info] Index: 13.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:57:02] [Check] [info] Index: 13.3
+Description: DUT1和DUT3不在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 01:57:02] [Step] [info] Index: 14
+Description: (测试步骤1-3）DUT与DUT1、DUT3之间配置BGP邻居，邻居建立正常
+[2026-05-21 01:57:14] [Check] [info] Index: 14.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:57:14] [Check] [info] Index: 14.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:57:14] [Step] [info] Index: 15
+Description: （测试用例步骤4-5)在DUT3上配置VPN多实例静态路由，并引入静态路由，路由发送正常
+[2026-05-21 01:57:18] [Check] [info] Index: 15.1
+Description: 在DUT1上路由211.1.1.0的AS-PATH属性为10 10
+Result: skip
+[2026-05-21 01:57:19] [Step] [info] Index: 16
+Description: (测试用例步骤6)在DUT2查看BGP按组打包分组结果，分组正确
+[2026-05-21 01:57:20] [Check] [info] Index: 16.1
+Description: DUT1和DUT3不在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 01:57:20] [Step] [info] Index: 17
+Description: （测试用例步骤7）在DUT上对DUT3配置出策略虚拟自治系统号10，建立邻居后查看BGP按组打包分组结果
+[2026-05-21 01:57:32] [Check] [info] Index: 17.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:57:32] [Check] [info] Index: 17.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:57:32] [Check] [info] Index: 17.3
+Description: DUT1和DUT3在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 01:57:32] [Step] [info] Index: 18
+Description: （测试用例步骤1-7)DUT2与DUT1、DUT3之间配置BGP邻居，邻居建立正常，路由过滤发送正确
+[2026-05-21 01:57:45] [Check] [info] Index: 18.1
+Description: RT1 与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:57:46] [Check] [info] Index: 18.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:57:46] [Check] [info] Index: 18.3
+Description: 在DUT上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:57:46] [Check] [info] Index: 18.4
+Description: 在DUT2上看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:57:46] [Check] [info] Index: 18.5
+Description: 在DUT2上看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:57:46] [Check] [info] Index: 18.6
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:57:46] [Check] [info] Index: 18.7
+Description: 在DUT3上看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:57:46] [Check] [info] Index: 18.8
+Description: 在DUT3上看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:57:46] [Step] [info] Index: 19
+Description: （测试用例步骤8)在DUT2设备上，向邻居DUT3配置filter-policy通过ACL 2001对出方向路由过滤,路由发送正确
+[2026-05-21 01:57:48] [Check] [info] Index: 19.1
+Description: 在DUT2上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:57:48] [Check] [info] Index: 19.2
+Description: 在DUT2上看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:57:48] [Check] [info] Index: 19.3
+Description: 在DUT2上看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:57:48] [Check] [info] Index: 19.4
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:57:48] [Check] [info] Index: 19.5
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:57:48] [Check] [info] Index: 19.6
+Description: 在DUT3上看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:57:48] [Step] [info] Index: 20
+Description: （测试用例步骤10-11)在DUT2上删除向邻居DUT1配置filter-policy对入方向路由过滤，配置filter-policy通过ACL 2001对出方向路由过滤，分组正确
+[2026-05-21 01:57:51] [Check] [info] Index: 20.1
+Description: DUT1和DUT3在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 01:57:53] [Step] [info] Index: 21
+Description: （测试用例步骤1-6)DUT2与DUT1、DUT3之间配置BGP邻居，邻居建立正常，路由过滤发送正确
+[2026-05-21 01:59:08] [Check] [info] Index: 21.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:59:08] [Check] [info] Index: 21.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:59:08] [Check] [info] Index: 21.3
+Description: 在DUT2上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:59:08] [Check] [info] Index: 21.4
+Description: 在DUT2上不能看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:59:08] [Check] [info] Index: 21.5
+Description: 在DUT2上不能看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:59:08] [Check] [info] Index: 21.6
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:59:08] [Check] [info] Index: 21.7
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:59:08] [Check] [info] Index: 21.8
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:59:08] [Step] [info] Index: 22
+Description: （测试用例步骤7-8)在DUT2设备上，删除在DUT2设备上，向邻居DUT1入方向路由过滤配置的AS-PATH-ACL，并向邻居DUT3通过AS-PATH-ACL对出方向路由过滤,路由发送正确
+[2026-05-21 01:59:12] [Check] [info] Index: 22.1
+Description: 在DUT2上看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:59:12] [Check] [info] Index: 22.2
+Description: 在DUT2上看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:59:12] [Check] [info] Index: 22.3
+Description: 在DUT2上看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:59:12] [Check] [info] Index: 22.4
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:59:12] [Check] [info] Index: 22.5
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:59:12] [Check] [info] Index: 22.6
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:59:12] [Step] [info] Index: 23
+Description: （测试用例步骤9)在DUT2查看BGP按组打包分组结果，分组正确
+[2026-05-21 01:59:12] [Check] [info] Index: 23.1
+Description: DUT1和DUT3不在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 01:59:12] [Step] [info] Index: 24
+Description: （测试用例步骤10)在DUT2设备上，向邻居DUT1通过AS-PATH-ACL对出方向路由过滤，分组正确
+[2026-05-21 01:59:15] [Check] [info] Index: 24.1
+Description: DUT1和DUT3在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 01:59:19] [Step] [info] Index: 25
+Description: （测试用例步骤1-5)DUT2与DUT1、DUT3之间配置BGP邻居，邻居建立正常，路由过滤发送正确
+[2026-05-21 01:59:24] [Check] [info] Index: 25.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:59:24] [Check] [info] Index: 25.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:59:24] [Check] [info] Index: 25.3
+Description: 在DUT2上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:59:24] [Check] [info] Index: 25.4
+Description: 在DUT2上看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:59:24] [Check] [info] Index: 25.5
+Description: 在DUT2上看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:59:24] [Check] [info] Index: 25.6
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:59:24] [Check] [info] Index: 25.7
+Description: 在DUT3上看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:59:24] [Check] [info] Index: 25.8
+Description: 在DUT3上看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:59:24] [Step] [info] Index: 26
+Description: （测试用例步骤6)在DUT2设备上向邻居DUT3配置前缀列表listout对出方向路由过滤,路由发送正确
+[2026-05-21 01:59:29] [Check] [info] Index: 26.1
+Description: 在DUT2上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:59:29] [Check] [info] Index: 26.2
+Description: 在DUT2上看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:59:29] [Check] [info] Index: 26.3
+Description: 在DUT2上看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:59:29] [Check] [info] Index: 26.4
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.1.0
+Result: skip
+[2026-05-21 01:59:29] [Check] [info] Index: 26.5
+Description: 在DUT3上不能看到DUT1引入的静态路由211.1.2.0
+Result: skip
+[2026-05-21 01:59:29] [Check] [info] Index: 26.6
+Description: 在DUT3上看到DUT1引入的静态路由211.1.3.0
+Result: skip
+[2026-05-21 01:59:29] [Step] [info] Index: 27
+Description: （测试用例步骤9)在DUT2查看BGP按组打包分组结果，分组正确
+[2026-05-21 01:59:29] [Check] [info] Index: 27.1
+Description: DUT1和DUT3不在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 01:59:29] [Step] [info] Index: 28
+Description: （测试用例步骤4)在DUT2上断开DUT1之间的MBGP邻居,DUT2与DUT1的邻居关系断开并删除按组打包组
+[2026-05-21 01:59:32] [Check] [info] Index: 28.1
+Description: DUT1与DUT2的BGP邻居关系断开
+Result: skip
+[2026-05-21 01:59:32] [Check] [info] Index: 28.2
+Description: DUT2删除了DUT1所在的BGP按组打包组
+Result: skip
+[2026-05-21 01:59:32] [Step] [info] Index: 29
+Description: （测试用例步骤5)重新使DUT2和DUT1之间使用环回口建立MBGP邻居,DUT2重新创建按组打包组
+[2026-05-21 01:59:34] [Check] [info] Index: 29.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:59:34] [Check] [info] Index: 29.2
+Description: DUT2新创建了一个Update-Group，并将DUT1加入此BGP按组打包组
+Result: skip
+[2026-05-21 01:59:34] [Step] [info] Index: 30
+Description: （测试用例步骤5)在DUT2上对邻居DUT1配置route-update-interval为100s，分组正确
+[2026-05-21 01:59:37] [Check] [info] Index: 30.1
+Description: DUT1与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:59:38] [Check] [info] Index: 30.2
+Description: DUT3与DUT2建立EBGP邻居关系
+Result: skip
+[2026-05-21 01:59:38] [Step] [info] Index: 31
+Description: （测试用例步骤10)在DUT2上删除向邻居DUT1配置前缀列表listin对入方向路由过滤，并向向邻居DUT1配置前缀列表listout对出方向路由过滤，分组正确
+[2026-05-21 01:59:42] [Check] [info] Index: 31.1
+Description: DUT1和DUT3不在同一个BGP按组打包组中
+Result: skip
+[2026-05-21 02:00:01] [Device] [info] DUT2 ( DUT2 ) : after del {Vlan-Interface2020 PORT1} {Vlan-Interface2001 PORT2}
+[2026-05-21 02:00:02] [Device] [info] DUT1 ( DUT3 ) : after del {Vlan-Interface2021 PORT1}
+[2026-05-21 02:00:02] [Device] [info] DUT3 ( DUT1 ) : after del {Vlan-Interface2000 PORT1}
+[2026-05-21 02:00:16] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:00:16] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:00:16] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:00:17] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:00:17] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:00:17] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:00:23] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:00:23] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:00:23] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:00:24] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:00:24] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:00:24] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:00:29] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:00:29] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:00:29] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:00:30] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:00:30] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:00:30] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:00:40] [GENERAL] [info] 
+[2026-05-21 02:00:40] [TestCase] [info] CHECK项执行时间: 173.074s
+[2026-05-21 02:00:40] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:00:40] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 02:00:40] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:00:40] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:00:40] [Device] [info] 设备窗口日志:
+[2026-05-21 02:00:40] [Device] [info] DUT3: <a href="DUT1_231684_42043601_20260521014742.log" target="_blank">DUT1_231684_42043601_20260521014742</a><div>&nbsp;</div>
+DUT1: <a href="DUT3_231684_42043601_20260521014705.log" target="_blank">DUT3_231684_42043601_20260521014705</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42043601_20260521014724.log" target="_blank">DUT2_231684_42043601_20260521014724</a><div>&nbsp;</div>
+[2026-05-21 02:00:40] [TestInstrument] [info] TestMaster: <a href="TestMaster_MBGP_20.1.5.13.2.1.1_1_1_4_20260521014658.xml" target="_blank">TestMaster_MBGP_20.1.5.13.2.1.1_1_1_4_20260521014658</a><div>&nbsp;</div>
+[2026-05-21 02:00:40] [GENERAL] [info] TestCase End

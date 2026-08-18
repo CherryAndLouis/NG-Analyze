@@ -1,0 +1,36 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_004",
+  "total_commands": 5,
+  "commands": [
+    {
+      "original": "system-view -> ospfv3 1 -> area 1 -> abr-summary FC00:20:: 32 cost 10",
+      "type": "config",
+      "step": 1,
+      "location": "TC-步骤1.1"
+    },
+    {
+      "original": "system-view -> ospfv3 1 -> area 1 -> abr-summary FC00:20:: 32 cost 20",
+      "type": "config",
+      "step": 1,
+      "location": "TC-步骤1.2"
+    },
+    {
+      "original": "display ospfv3 1 area 1 abr-summary verbose",
+      "type": "display",
+      "step": 1,
+      "location": "TC-步骤1验证"
+    },
+    {
+      "original": "display ospfv3 1 routing FC00:20:: 32 verbose",
+      "type": "display",
+      "step": 2,
+      "location": "TC-步骤2验证"
+    },
+    {
+      "original": "ping ipv6 FC00:21::1",
+      "type": "verify",
+      "step": 2,
+      "location": "TC-步骤2连通性验证"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_003",
+  "mappings": {
+    "devices": {
+      "DUT1": "DUT1",
+      "DUT2": "DUT2",
+      "DUT3": "DUT3"
+    },
+    "ports": {}
+  },
+  "note": "All device names already follow the standard naming convention (DUTx). No mapping needed."
+}

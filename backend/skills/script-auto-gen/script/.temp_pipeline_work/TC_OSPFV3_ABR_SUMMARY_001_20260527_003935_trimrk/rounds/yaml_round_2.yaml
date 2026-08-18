@@ -1,0 +1,321 @@
+# =====================================================================
+# TC_OSPFV3_ABR_SUMMARY_001: 验证ABR路由聚合基本功能
+# 描述：配置聚合后，只发布聚合路由，抑制明细路由
+# =====================================================================
+
+# 1. 输入契约 (Schema 定义)
+schema:
+  name: verify_ospfv3_abr_summary
+  parameters:
+    ospfv3_process_id:
+      type: int
+      required: true
+      description: "OSPFv3进程号"
+      default: 1
+    dut1_router_id:
+      type: string
+      required: true
+      description: "DUT1的OSPFv3 Router ID"
+      default: "1.1.1.1"
+    dut2_router_id:
+      type: string
+      required: true
+      description: "DUT2的OSPFv3 Router ID"
+      default: "2.2.2.2"
+    dut3_router_id:
+      type: string
+      required: true
+      description: "DUT3的OSPFv3 Router ID"
+      default: "3.3.3.3"
+    dut1_port1_intf:
+      type: string
+      required: true
+      description: "DUT1 PORT1接口名称（连接DUT2）"
+      default: "{gl.DUT1.PORT1.intf}"
+    dut1_port2_intf:
+      type: string
+      required: true
+      description: "DUT1 PORT2接口名称（连接DUT3）"
+      default: "{gl.DUT1.PORT2.intf}"
+    dut2_port2_intf:
+      type: string
+      required: true
+      description: "DUT2 PORT2接口名称（连接DUT1）"
+      default: "{gl.DUT2.PORT2.intf}"
+    dut3_port1_intf:
+      type: string
+      required: true
+      description: "DUT3 PORT1接口名称（连接DUT1）"
+      default: "{gl.DUT3.PORT1.intf}"
+    dut1_port1_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT1 IPv6地址"
+      default: "{gl.DUT1.PORT1.ip6}"
+    dut1_port2_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT2 IPv6地址"
+      default: "{gl.DUT1.PORT2.ip6}"
+    dut2_port2_ipv6:
+      type: string
+      required: true
+      description: "DUT2 PORT2 IPv6地址"
+      default: "{gl.DUT2.PORT2.ip6}"
+    dut3_port1_ipv6:
+      type: string
+      required: true
+      description: "DUT3 PORT1 IPv6地址"
+      default: "{gl.DUT3.PORT1.ip6}"
+    abr_summary_prefix:
+      type: string
+      required: true
+      description: "ABR聚合路由前缀"
+      default: "FC00:20::"
+    abr_summary_prefix_len:
+      type: int
+      required: true
+      description: "ABR聚合路由前缀长度"
+      default: 32
+    area1_id:
+      type: string
+      required: false
+      description: "OSPFv3 Area 1 ID"
+      default: "0.0.0.1"
+    area0_id:
+      type: string
+      required: false
+      description: "OSPFv3 Area 0 ID"
+      default: "0.0.0.0"
+    ping_target:
+      type: string
+      required: true
+      description: "Ping测试目标地址（DUT2侧地址）"
+      default: "FC00:21::1"
+    dut1_port1_ipv6_network:
+      type: string
+      required: false
+      description: "DUT1-DUT2互连网段IPv6前缀"
+      default: "FC00:12::"
+    dut1_port2_ipv6_network:
+      type: string
+      required: false
+      description: "DUT1-DUT3互连网段IPv6前缀"
+      default: "FC00:13::"
+    dut1_port2_link_local:
+      type: string
+      required: false
+      description: "DUT1 PORT2的链路本地地址（用于OSPFv3下一跳验证）"
+      default: ""
+    dut1_to_dut3_nexthop:
+      type: string
+      required: true
+      description: "DUT3到DUT1方向OSPFv3路由下一跳（DUT1 PORT2 IPv6全局地址或link-local地址）"
+      default: "FC00:13::1"
+
+# 2. 测试背景 (Test Background)
+test_background:
+  topology: "3设备线性组网：DUT1(ABR) --- DUT2(Area1), DUT1(ABR) --- DUT3(Area0)"
+  devices:
+    - DUT1
+    - DUT2
+    - DUT3
+  interface_connectivity:
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT1.intf}"
+      ipv6: "FC00:12::1/64"
+      peer_device: "DUT2"
+      peer_interface: "{gl.DUT2.PORT2.intf}"
+      peer_ipv6: "FC00:12::2/64"
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT2.intf}"
+      ipv6: "FC00:13::1/64"
+      peer_device: "DUT3"
+      peer_interface: "{gl.DUT3.PORT1.intf}"
+      peer_ipv6: "FC00:13::2/64"
+  neighbor_status:
+    description: "预期邻居状态验证（用于生成conftest.py）"
+    expected:
+      - name: "验证DUT1与DUT2的OSPFv3邻居状态为Full"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut2_router_id }}.*Full/"
+        is_strict: false
+        stop_max_attempt: 5
+        wait_fixed: 3
+      - name: "验证DUT1与DUT3的OSPFv3邻居状态为Full"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut3_router_id }}.*Full/"
+        is_strict: false
+        stop_max_attempt: 5
+        wait_fixed: 3
+
+# 3. 执行步骤 (Tasks)
+tasks:
+  # ===== 步骤1：配置下发 - 在DUT1（ABR）上配置路由聚合 =====
+  - name: "在DUT1(ABR)的OSPFv3 Area 1视图下配置路由聚合FC00:20::/32"
+    description: "在DUT1(ABR)的OSPFv3进程1 Area 1视图下配置abr-summary FC00:20:: 32路由聚合，将DUT2发布的FC00:21::/64和FC00:22::/64明细路由聚合为FC00:20::/32发布到Area 0"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area1_id }}"
+      - "abr-summary {{ abr_summary_prefix }} {{ abr_summary_prefix_len }}"
+      - "return"
+    verify:
+      - name: "验证DUT1上ABR聚合配置 - 聚合路由FC00:20::/32存在且状态为Advertise"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} area {{ area1_id }} abr-summary"
+        expect_match:
+          - "Area\\s*:\\s*1"
+          - "Prefix\\s*:\\s*FC00:20::/32"
+          - "Status\\s*:\\s*Advertise"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证ABR聚合路由FC00:20::/32配置成功，Area为1，状态为Advertise"
+
+      - name: "验证DUT1上OSPFv3接口G1/0/1状态（Area 1）"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} interface {{ dut1_port1_intf }}"
+        expect_match:
+          - "Area\\s*:\\s*0\\.0\\.0\\.1"
+          - "State\\s*:\\s*P-2-P"
+          - "Neighbor count is 1"
+          - "Adjacent neighbor count is 1"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证DUT1连接DUT2的接口处于Area 1，状态P-2-P，邻居数1，邻接数1"
+
+      - name: "验证DUT1上OSPFv3接口G1/0/2状态（Area 0）"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} interface {{ dut1_port2_intf }}"
+        expect_match:
+          - "Area\\s*:\\s*0\\.0\\.0\\.0"
+          - "State\\s*:\\s*P-2-P"
+          - "Neighbor count is 1"
+          - "Adjacent neighbor count is 1"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证DUT1连接DUT3的接口处于Area 0，状态P-2-P，邻居数1，邻接数1"
+
+  # ===== 步骤2：功能验证 - 多维度验证聚合路由效果 =====
+  - name: "等待路由收敛并验证聚合路由效果"
+    description: "等待OSPFv3路由收敛后，在DUT3上验证只学到聚合路由FC00:20::/32（类型Inter-Area），未学到明细路由FC00:21::/64和FC00:22::/64，验证IPv6路由表中聚合路由存在且下一跳指向DUT1，最后通过ping测试验证流量可达性"
+    action: wait
+    wait_fixed: 10
+    verify:
+      # 第1层：配置验证（verbose模式）
+      - name: "验证DUT1上ABR聚合详细配置 - 聚合路由生效且有2条被聚合路由"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} area {{ area1_id }} abr-summary verbose"
+        expect_match:
+          - "Area\\s*:\\s*1"
+          - "Prefix\\s*:\\s*FC00:20::/32"
+          - "Status\\s*:\\s*Advertise"
+          - "Routes count\\s*:\\s*2"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证ABR聚合详细配置：Area为1，聚合前缀FC00:20::/32，状态为Advertise，被聚合路由数为2"
+
+      # 第3层：路由验证 - 聚合路由存在（含Interface和Nexthop）
+      - name: "验证DUT3上OSPFv3路由表中学到聚合路由FC00:20::/32（Inter-Area类型）"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} routing"
+        expect_match:
+          - "Destination\\s*:\\s*FC00:20::/32"
+          - "Type\\s*:\\s*IA"
+          - "Interface\\s*:\\s*{{ dut3_port1_intf }}"
+          - "Nexthop\\s*:"
+          - "Status\\s*:\\s*Rely"
+        is_strict: false
+        stop_max_attempt: 5
+        wait_fixed: 3
+        description: "验证DUT3的OSPFv3路由表中学到聚合路由FC00:20::/32，类型为IA(Inter-Area)，出接口为连接DUT1的接口，状态为Rely"
+
+      # 第3层：路由验证 - 明细路由被抑制
+      - name: "验证DUT3上未学到FC00:21::/64明细路由（被抑制）"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} routing"
+        not_expect_match:
+          - "FC00:21::/64"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证DUT3的OSPFv3路由表中不包含FC00:21::/64明细路由，确认聚合后明细被抑制"
+
+      - name: "验证DUT3上未学到FC00:22::/64明细路由（被抑制）"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} routing"
+        not_expect_match:
+          - "FC00:22::/64"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证DUT3的OSPFv3路由表中不包含FC00:22::/64明细路由，确认聚合后明细被抑制"
+
+      # 第4层：FIB验证 - IPv6路由表（含NextHop）
+      - name: "验证DUT3上IPv6路由表中存在聚合路由FC00:20::/32且协议为OSPFv3"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ipv6 routing-table protocol ospfv3"
+        expect_match:
+          - "FC00:20::/32"
+          - "{{ dut1_to_dut3_nexthop }}"
+          - "OSPFv3"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证DUT3的IPv6路由表中包含聚合路由FC00:20::/32，下一跳指向DUT1，协议为OSPFv3"
+
+      # 第5层：连通性验证 - Ping测试
+      - name: "验证DUT3 ping聚合网段内地址FC00:21::1可达性"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "ping ipv6 {{ ping_target }}"
+        expect_match:
+          - "0%\\s*packet\\s*loss"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "在DUT3上ping验证聚合网段内地址FC00:21::1可达，证明聚合路由指导转发成功"
+
+# 4. 清理步骤 (Teardown)
+teardown:
+  - name: "在DUT1上删除ABR聚合配置"
+    description: "清理DUT1上的abr-summary聚合配置，恢复测试前状态"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area1_id }}"
+      - "undo abr-summary {{ abr_summary_prefix }} {{ abr_summary_prefix_len }}"
+      - "return"
+    verify:
+      - name: "验证DUT1上ABR聚合配置已删除"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} area {{ area1_id }} abr-summary"
+        not_expect_match:
+          - "FC00:20::/32"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证ABR聚合路由FC00:20::/32已被成功删除"

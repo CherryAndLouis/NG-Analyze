@@ -1,0 +1,393 @@
+[2026-05-20 22:53:13] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:53:13] [TestCase] [info] Index: BGP_20.1.5.9.2.b.6.4
+Title: 与路由策略组合的优选功能测试
+Level: 3
+Weight: 5
+Module: BGP
+Type: FUN
+Design: 验证与路由策略组合的优选功能测试
+Author: xxx 2022-08-30
+Limitation: 使用于ComwareV9设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/6ad1992a/BGP_20.1.5.9_9.topo/231681/30.1.5.09_BGP/BGP_20.1.5.9_2.b.4.4_1_3_9.tcl
+[2026-05-20 22:53:13] [Topology] [info] Name: BGP_20.1.5.9_9
+Description: RT2 CmwV9Device
+	DUT5 CmwV9Device
+	RT6 CmwV9Device
+link4, DUT5 PORT2, RT2 PORT2 
+link5, DUT5 PORT3, RT6 PORT1
+link7, RT6 PORT3, RT2 PORT3
+Picture: ./topos/BGP_20.1.5_20260520223909.png
+Map: DUT5 <===> RT2 [10.144.42.168:20912]
+  PORT2 <----> Vlan-Interface2005(Ten-GigabitEthernet2/0/1)
+  PORT3 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)
+  loop1 <----> loopback1
+RT2 <===> RT6 [10.144.42.168:20944]
+  PORT2 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/1)
+  PORT3 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/0)
+  loop1 <----> loopback1
+RT6 <===> DUT5 [10.144.42.168:20928]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+  PORT3 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/1)
+  loop1 <----> loopback1
+
+Alias: 
+[2026-05-20 22:53:16] [Device] [info] RT6 ( DUT5 ) : 登录设备 DUT5_231681_42041477 成功！
+[2026-05-20 22:53:18] [Device] [info] RT6 ( DUT5 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 22:53:21] [Device] [info] RT2 ( RT6 ) : 登录设备 RT6_231681_42041477 成功！
+[2026-05-20 22:53:23] [Device] [info] RT2 ( RT6 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 22:53:26] [Device] [info] DUT5 ( RT2 ) : 登录设备 RT2_231681_42041477 成功！
+[2026-05-20 22:53:27] [Device] [info] DUT5 ( RT2 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 22:53:27] [Device] [info] 设备版本信息:
+[2026-05-20 22:53:27] [Device] [info] RT6: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+RT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT5: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 22:53:42] [GENERAL] [info] Custom check arguments # 预期结果
+		    set expect_res "System ID: 0000.0000.0001
+		     State: Up     HoldTime:          Type: L2
+		     System ID: 0000.0000.0003
+		     State: Up     HoldTime:          Type: L2"
+		    # 清除屏幕内容
+		    DUT5 ClearBuffer
+		    DUT5 Config "display isis peer verbose $isisProcID"
+		    # 获取屏显内容
+		    set buffer [DUT5 GetBuffer]
+		    if { [string is list $expect_res] } {
+			# 实际屏幕回显内容匹配到预期结果
+			expr [compare_result $buffer $expect_res]==1     
+		    } else { 
+			# 实际屏幕回显内容匹配到预期结果
+			expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+		    } passed!
+[2026-05-20 22:53:42] [Check] [info] Index: 0.1
+Description: 在DUT5设备上查看DUT5与RT2、RT6 ISISv4邻居建立正确
+Result: passed
+[2026-05-20 22:53:58] [GENERAL] [info] 22:53:58 : WAIT等待 10s...
+[2026-05-20 22:54:08] [GENERAL] [info] Custom check arguments # 预期结果
+	    set expect_res "0.0% packet loss"
+	    # 清除屏幕内容
+	    RT2 ClearBuffer
+	    RT2 Config "ping -c 10 $loopback3"
+	    <WAIT> 10 
+	    # 获取屏显内容
+	    set buffer [RT2 GetBuffer]
+	    if { [string is list $expect_res] } {
+		# 实际屏幕回显内容匹配到预期结果
+		expr [compare_result $buffer $expect_res]==1     
+	    } else { 
+		# 实际屏幕回显内容匹配到预期结果
+		expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+	    } passed!
+[2026-05-20 22:54:08] [Check] [info] Index: 0.2
+Description: RT2上可以ping通RT6
+Result: passed
+[2026-05-20 22:54:10] [GENERAL] [info] Custom check arguments # 预期结果
+		    set expect_res "OrigNextHop: $addr4(DUT5,PORT3)
+			   Label: NULL               RealNextHop: $addr4(DUT5,PORT3)"
+		    # 清除屏幕内容
+		    RT6 ClearBuffer
+		    RT6 Config "display ip routing-table $next_subv4 $loopmaskLenv4 verbose"
+		    # 获取屏显内容
+		    set buffer [RT6 GetBuffer]
+		    if { [string is list $expect_res] } {
+			# 实际屏幕回显内容匹配到预期结果
+			expr [compare_result $buffer $expect_res]==1     
+		    } else { 
+			# 实际屏幕回显内容匹配到预期结果
+			expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+		    } passed!
+[2026-05-20 22:54:10] [Check] [info] Index: 0.3
+Description: 在RT6上查看RT2的loopback接口的路由,迭代正确
+Result: passed
+[2026-05-20 22:54:10] [Step] [info] Index: 1
+Description: 步骤1: 1、bgp接收公网/私网的ipv4/ipv6单播路由，本地存在某一ip地址包含bgp路由下一跳所在网段时，bgp路由迭代直连口，导致路由不通
+[2026-05-20 22:54:24] [GENERAL] [info] Custom check arguments # 预期结果
+                set expect_res "BGP current state: Established"
+                # 清除屏幕内容
+                DUT5 ClearBuffer
+                DUT5 Config "display bgp peer ipv4 verbose"
+                # 获取屏显内容
+                set buffer [DUT5 GetBuffer]
+                if { [string is list $expect_res] } {
+                    # 实际屏幕回显内容匹配到预期结果
+                    expr [compare_result $buffer $expect_res]==1     
+                } else { 
+                    # 实际屏幕回显内容匹配到预期结果
+                    expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+                } passed!
+[2026-05-20 22:54:24] [Check] [info] Index: 1.1
+Description: RT2与DUT5建立IBGPv4邻居关系，预期结果正确
+Result: passed
+[2026-05-20 22:54:26] [GENERAL] [info] Custom check arguments # 预期结果
+		set expect_res "Original nexthop: $next_subv4"
+		# 清除屏幕内容
+		DUT5 ClearBuffer
+		DUT5 Config "display bgp routing-table ipv4 unicast $addr4(RT2,PORT3) $mask(RT2,PORT3)"
+		# 获取屏显内容
+		set buffer [DUT5 GetBuffer]
+		if { [string is list $expect_res] } {
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [compare_result $buffer $expect_res]==1     
+		} else { 
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+		} passed!
+[2026-05-20 22:54:26] [Check] [info] Index: 1.2
+Description: DUT5查看Vlan-Interface2003 地址BGP路由表的迭代地址为218.60.0.16，预期结果正确
+Result: passed
+[2026-05-20 22:54:29] [GENERAL] [info] 测试调试信息：  预期结果：Request time out 匹配失败
+[2026-05-20 22:54:29] [GENERAL] [info] Custom check arguments # 预期结果
+		set expect_res "Request time out"
+		# 清除屏幕内容
+		DUT5 ClearBuffer
+		DUT5 Config "ping -c 10 $addr4(RT2,PORT3)"
+		# 获取屏显内容
+		set buffer [DUT5 GetBuffer]
+		if { [string is list $expect_res] } {
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [compare_result $buffer $expect_res]==1     
+		} else { 
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+		} failed!
+[2026-05-20 22:54:29] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-20 22:54:35] [GENERAL] [info] 测试调试信息：  预期结果：Request time out 匹配失败
+[2026-05-20 22:54:35] [GENERAL] [info] Custom check arguments # 预期结果
+		set expect_res "Request time out"
+		# 清除屏幕内容
+		DUT5 ClearBuffer
+		DUT5 Config "ping -c 10 $addr4(RT2,PORT3)"
+		# 获取屏显内容
+		set buffer [DUT5 GetBuffer]
+		if { [string is list $expect_res] } {
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [compare_result $buffer $expect_res]==1     
+		} else { 
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+		} failed!
+[2026-05-20 22:54:35] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-20 22:54:42] [GENERAL] [info] 测试调试信息：  预期结果：Request time out 匹配失败
+[2026-05-20 22:54:42] [GENERAL] [info] Custom check arguments # 预期结果
+		set expect_res "Request time out"
+		# 清除屏幕内容
+		DUT5 ClearBuffer
+		DUT5 Config "ping -c 10 $addr4(RT2,PORT3)"
+		# 获取屏显内容
+		set buffer [DUT5 GetBuffer]
+		if { [string is list $expect_res] } {
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [compare_result $buffer $expect_res]==1     
+		} else { 
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+		} failed!
+[2026-05-20 22:54:42] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-20 22:54:48] [GENERAL] [info] 测试调试信息：  预期结果：Request time out 匹配失败
+[2026-05-20 22:54:48] [GENERAL] [info] Custom check arguments # 预期结果
+		set expect_res "Request time out"
+		# 清除屏幕内容
+		DUT5 ClearBuffer
+		DUT5 Config "ping -c 10 $addr4(RT2,PORT3)"
+		# 获取屏显内容
+		set buffer [DUT5 GetBuffer]
+		if { [string is list $expect_res] } {
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [compare_result $buffer $expect_res]==1     
+		} else { 
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+		} failed!
+[2026-05-20 22:54:48] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-20 22:54:54] [GENERAL] [info] 测试调试信息：  预期结果：Request time out 匹配失败
+[2026-05-20 22:54:54] [GENERAL] [info] Custom check arguments # 预期结果
+		set expect_res "Request time out"
+		# 清除屏幕内容
+		DUT5 ClearBuffer
+		DUT5 Config "ping -c 10 $addr4(RT2,PORT3)"
+		# 获取屏显内容
+		set buffer [DUT5 GetBuffer]
+		if { [string is list $expect_res] } {
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [compare_result $buffer $expect_res]==1     
+		} else { 
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+		} failed!
+[2026-05-20 22:54:54] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-20 22:55:01] [GENERAL] [info] 测试调试信息：  预期结果：Request time out 匹配失败
+[2026-05-20 22:55:01] [GENERAL] [info] Custom check arguments # 预期结果
+		set expect_res "Request time out"
+		# 清除屏幕内容
+		DUT5 ClearBuffer
+		DUT5 Config "ping -c 10 $addr4(RT2,PORT3)"
+		# 获取屏显内容
+		set buffer [DUT5 GetBuffer]
+		if { [string is list $expect_res] } {
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [compare_result $buffer $expect_res]==1     
+		} else { 
+		    # 实际屏幕回显内容匹配到预期结果
+		    expr [::check::check_text -search $buffer -expect $expect_res -line sequence -match newline|multimatch]==1
+		} failed!
+[2026-05-20 22:55:01] [Check] [info] Index: 1.3
+Description: DUT5无法ping 通206.204.0.1，预期结果正确
+Result: failed
+[2026-05-20 22:55:01] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUT5 屏幕实际显示内容: $buffer"
+[2026-05-20 22:55:01] [GENERAL] [info] 测试调试信息：  DUT5 屏幕实际显示内容: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]ping -c 10 206.204.0.1
+
+Ping 206.204.0.1 (206.204.0.1): 56 data bytes, press CTRL_C to break
+
+56 bytes from 206.204.0.1: icmp_seq=0 ttl=255 time=2.567 ms
+
+56 bytes from 206.204.0.1: icmp_seq=1 ttl=255 time=1.043 ms
+
+56 bytes from 206.204.0.1: icmp_seq=2 ttl=255 time=0.816 ms
+
+56 bytes from 206.204.0.1: icmp_seq=3 ttl=255 time=0.659 ms
+
+56 bytes from 206.204.0.1: icmp_seq=4 ttl=255 time=0.991 ms
+
+56 bytes from 206.204.0.1: icmp_seq=5 ttl=255 time=0.782 ms
+
+56 bytes from 206.204.0.1: icmp_seq=6 ttl=255 time=0.970 ms
+
+56 bytes from 206.204.0.1: icmp_seq=7 ttl=255 time=0.945 ms
+
+56 bytes from 206.204.0.1: icmp_seq=8 ttl=255 time=0.829 ms
+
+56 bytes from 206.204.0.1: icmp_seq=9 ttl=255 time=1.211 ms
+
+
+
+--- Ping statistics for 206.204.0.1 ---
+
+10 packet(s) transmitted, 10 packet(s) received, 0.0% packet loss
+
+round-trip min/avg/max/std-dev = 0.659/1.081/2.567/0.516 ms
+
+[H3C]
+[2026-05-20 22:55:01] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr4(RT2,PORT3): 206.204.0.1
+expect_res: Request time out
+buffer: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]ping -c 10 206.204.0.1
+
+Ping 206.204.0.1 (206.204.0.1): 56 data bytes, press CTRL_C to break
+
+56 bytes from 206.204.0.1: icmp_seq=0 ttl=255 time=2.567 ms
+
+56 bytes from 206.204.0.1: icmp_seq=1 ttl=255 time=1.043 ms
+
+56 bytes from 206.204.0.1: icmp_seq=2 ttl=255 time=0.816 ms
+
+56 bytes from 206.204.0.1: icmp_seq=3 ttl=255 time=0.659 ms
+
+56 bytes from 206.204.0.1: icmp_seq=4 ttl=255 time=0.991 ms
+
+56 bytes from 206.204.0.1: icmp_seq=5 ttl=255 time=0.782 ms
+
+56 bytes from 206.204.0.1: icmp_seq=6 ttl=255 time=0.970 ms
+
+56 bytes from 206.204.0.1: icmp_seq=7 ttl=255 time=0.945 ms
+
+56 bytes from 206.204.0.1: icmp_seq=8 ttl=255 time=0.829 ms
+
+56 bytes from 206.204.0.1: icmp_seq=9 ttl=255 time=1.211 ms
+
+
+
+--- Ping statistics for 206.204.0.1 ---
+
+10 packet(s) transmitted, 10 packet(s) received, 0.0% packet loss
+
+round-trip min/avg/max/std-dev = 0.659/1.081/2.567/0.516 ms
+
+[H3C]
+[2026-05-20 22:55:01] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT5 cmd: # --------------- #, screen: [H3C]} {::DUT5 cmd: # --------------- #, screen: [H3C]} {::DUT5 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT5 cmd: system-view, screen: <H3C>} {::DUT5 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT5 cmd: ping -c 10 206.204.0.1, screen: ping -c 10 206.204.0.1Ping 206.204.0.1 (206.204.0.1): 56 data bytes, press CTRL_C to break56 bytes from 206.204.0.1: icmp_seq=0 ttl=255 time=2.567 ms56 bytes from 206.204.0.1: icmp_seq=1 ttl=255 time=1.043 ms56 bytes from 206.204.0.1: icmp_seq=2 ttl=255 time=0.816 ms56 bytes from 206.204.0.1: icmp_seq=3 ttl=255 time=0.659 ms56 bytes from 206.204.0.1: icmp_seq=4 ttl=255 time=0.991 ms56 bytes from 206.204.0.1: icmp_seq=5 ttl=255 time=0.782 ms56 bytes from 206.204.0.1: icmp_seq=6 ttl=255 time=0.970 ms56 bytes from 206.204.0.1: icmp_seq=7 ttl=255 time=0.945 ms56 bytes from 206.204.0.1: icmp_seq=8 ttl=255 time=0.829 ms56 bytes from 206.204.0.1: icmp_seq=9 ttl=255 time=1.211 ms--- Ping statistics for 206.204.0.1 ---10 packet(s) transmitted, 10 packet(s) received, 0.0% packet lossround-trip min/avg/max/std-dev = 0.659/1.081/2.567/0.516 ms[H3C]}
+[2026-05-20 22:55:01] [Step] [info] Index: 2
+Description: 步骤2: 2、配置选择最长前缀匹配并使能路由策略，通告的路由只有经过路由策略，才能选择最长匹配前缀迭代地址，未匹配路由策略的地址依然选择直连接口迭代，结果正确
+[2026-05-20 22:55:03] [Check] [info] Index: 2.1
+Description: DUT5查看Vlan-Interface2003 地址BGP的迭代地址出口变为Vlan-Interface2005，预期结果正确
+Result: skip
+[2026-05-20 22:55:03] [Check] [info] Index: 2.2
+Description: DUT5可以ping 通206.204.0.1，预期结果正确
+Result: skip
+[2026-05-20 22:55:06] [Check] [info] Index: 2.3
+Description: 应用路由策略不匹配目的路由,最长前缀匹配功能不生效.DUT5查看Vlan-Interface2003 地址BGP的迭代地址出口变为Vlan-Interface2001，预期结果正确
+Result: skip
+[2026-05-20 22:55:06] [Check] [info] Index: 2.4
+Description: DUT5无法ping 通206.204.0.1，预期结果正确
+Result: skip
+[2026-05-20 22:55:06] [Step] [info] Index: 3
+Description: 步骤3: 3、修改路由策略后，路由策略依然可以生效，且不匹配路由策略的地址依然选择直连接口迭代
+[2026-05-20 22:55:10] [Check] [info] Index: 3.1
+Description: 应用路由策略不匹配目的路由,最长前缀匹配功能不生效.DUT5查看Vlan-Interface2003 地址BGP的迭代地址出口变为Vlan-Interface2001，预期结果正确
+Result: skip
+[2026-05-20 22:55:10] [Step] [info] Index: 4
+Description: 步骤4: 4、对于deny的匹配路由无法迭代到主机路由，只能迭代到直连出口
+[2026-05-20 22:55:13] [Check] [info] Index: 4.1
+Description: 修改路由策略为deny后,DUT5查看Vlan-Interface2003 地址BGP的迭代地址出口变为Vlan-Interface2001)，预期结果正确
+Result: skip
+[2026-05-20 22:55:13] [Step] [info] Index: 5
+Description: 步骤5: 5、取消路由策略后，所有路由都可以按照最长匹配优选迭代；
+[2026-05-20 22:55:15] [Check] [info] Index: 5.1
+Description: 取消路由策略后，所有路由都可以按照最长匹配优选迭代，预期结果正确
+Result: skip
+[2026-05-20 22:55:41] [GENERAL] [info] 逻辑设备 RT6 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:55:41] [GENERAL] [info] 逻辑设备 RT6 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:55:41] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:55:42] [GENERAL] [info] 逻辑设备 RT6 kernel信息无变化，通过检查。
+[2026-05-20 22:55:42] [GENERAL] [info] 逻辑设备 RT6 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:55:42] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:55:48] [GENERAL] [info] 逻辑设备 RT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:55:48] [GENERAL] [info] 逻辑设备 RT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:55:48] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:55:49] [GENERAL] [info] 逻辑设备 RT2 kernel信息无变化，通过检查。
+[2026-05-20 22:55:49] [GENERAL] [info] 逻辑设备 RT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:55:49] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:55:55] [GENERAL] [info] 逻辑设备 DUT5 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:55:55] [GENERAL] [info] 逻辑设备 DUT5 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:55:55] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:55:57] [GENERAL] [info] 逻辑设备 DUT5 kernel信息无变化，通过检查。
+[2026-05-20 22:55:57] [GENERAL] [info] 逻辑设备 DUT5 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:55:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:55:59] [GENERAL] [warning] 逻辑设备RT6没有清除配置!
+[2026-05-20 22:55:59] [GENERAL] [info] Logic device "RT6":Added Configuration is "{interface LoopBack1}".
+[2026-05-20 22:55:59] [GENERAL] [info] Logic device "RT6":Deleted Configuration is "".
+[2026-05-20 22:56:02] [GENERAL] [warning] 逻辑设备RT2没有清除配置!
+[2026-05-20 22:56:02] [GENERAL] [info] Logic device "RT2":Added Configuration is "{interface LoopBack1}".
+[2026-05-20 22:56:02] [GENERAL] [info] Logic device "RT2":Deleted Configuration is "".
+[2026-05-20 22:56:05] [GENERAL] [warning] 逻辑设备DUT5没有清除配置!
+[2026-05-20 22:56:05] [GENERAL] [info] Logic device "DUT5":Added Configuration is "{interface LoopBack1}".
+[2026-05-20 22:56:05] [GENERAL] [info] Logic device "DUT5":Deleted Configuration is "".
+[2026-05-20 22:56:05] [GENERAL] [info] 
+[2026-05-20 22:56:05] [TestCase] [info] CHECK项执行时间: 69.092s
+[2026-05-20 22:56:05] [TestCase] [info] 测试结论: NG
+[2026-05-20 22:56:06] [TestCase] [info] ERROR: 0
+WARNING: 3
+NOTICE: 0
+[2026-05-20 22:56:06] [TestCase] [info] 配置清除: No
+[2026-05-20 22:56:06] [TestCase] [info] 资源检查: Yes
+[2026-05-20 22:56:06] [Device] [info] 设备窗口日志:
+[2026-05-20 22:56:06] [Device] [info] RT6: <a href="DUT5_231681_42041477_20260520225313.log" target="_blank">DUT5_231681_42041477_20260520225313</a><div>&nbsp;</div>
+RT2: <a href="RT6_231681_42041477_20260520225318.log" target="_blank">RT6_231681_42041477_20260520225318</a><div>&nbsp;</div>
+DUT5: <a href="RT2_231681_42041477_20260520225323.log" target="_blank">RT2_231681_42041477_20260520225323</a><div>&nbsp;</div>
+[2026-05-20 22:56:06] [TestInstrument] [info] TestMaster: <a href="TestMaster_BGP_20.1.5.9_2.b.4.4_1_3_9_20260520225313.xml" target="_blank">TestMaster_BGP_20.1.5.9_2.b.4.4_1_3_9_20260520225313</a><div>&nbsp;</div>
+[2026-05-20 22:56:06] [GENERAL] [info] TestCase End

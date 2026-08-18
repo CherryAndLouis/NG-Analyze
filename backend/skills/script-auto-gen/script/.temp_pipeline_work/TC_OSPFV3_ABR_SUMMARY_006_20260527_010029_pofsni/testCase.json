@@ -1,0 +1,88 @@
+{
+  "module_name": "配置OSPFv3区域间路由聚合",
+  "test_background": {
+    "功能定义": "OSPFv3 ABR路由聚合功能，允许ABR将特定区域的详细IPv6路由聚合为一条聚合路由发布到其他区域，从而减小LSDB规模和路由表项数量。",
+    "测试价值": "验证ABR能否正确配置路由聚合，确认聚合路由生效且明细路由被抑制，同时验证聚合路由的Cost属性设置及流量转发可达性，确保网络规划最优。",
+    "验证逻辑": "a) DUT2在非骨干区域发布多条连续的IPv6详细路由 → b) DUT1作为ABR配置abr-summary命令进行路由聚合 → c) DUT3在骨干区域验证只学到聚合路由，未学到明细路由 → d) 在DUT3上执行ping测试验证聚合网段流量可达性。",
+    "topology": {
+      "type": "3设备线性组网",
+      "topo_file": "default.topo",
+      "devices": [
+        "DUT1 (H3C Switch, ABR, 连接Area 1和Area 0)",
+        "DUT2 (H3C Switch, Area 1 Internal Router)",
+        "DUT3 (H3C Switch, Area 0 Internal Router)"
+      ]
+    },
+    "interface_connectivity": [
+      {
+        "device": "DUT1",
+        "interface": "GigabitEthernet1/0/1",
+        "ipv6": "FC00:12::1/64",
+        "peer_device": "DUT2",
+        "peer_interface": "GigabitEthernet1/0/2",
+        "peer_ipv6": "FC00:12::2/64"
+      },
+      {
+        "device": "DUT1",
+        "interface": "GigabitEthernet1/0/2",
+        "ipv6": "FC00:13::1/64",
+        "peer_device": "DUT3",
+        "peer_interface": "GigabitEthernet1/0/1",
+        "peer_ipv6": "FC00:13::2/64"
+      }
+    ],
+    "base_config": {
+      "protocol_process": "DUT1/DUT2/DUT3: OSPFv3进程1, Router-ID 1.1.1.1/2.2.2.2/3.3.3.3",
+      "neighbor_status": "DUT1与DUT2建立OSPFv3邻居(Area 1)，DUT1与DUT3建立OSPFv3邻居(Area 0)，状态均为Full",
+      "route_advertisement": "DUT2引入直连路由FC00:21::/64和FC00:22::/64到OSPFv3 Area 1"
+    }
+  },
+  "test_cases": [
+    {
+      "id": "TC_OSPFV3_ABR_SUMMARY_006",
+      "description": "验证ABR路由聚合Cost参数边界值（最大值）",
+      "from_input": "功能描述：验证abr-summary cost参数配置为最大值16777215时的功能",
+      "steps": [
+        {
+          "action": "步骤1【配置下发】: 在DUT1（ABR）上配置聚合路由Cost为最大值。命令：system-view -> ospfv3 1 -> area 1 -> abr-summary FC00:40:: 32 cost 16777215",
+          "expected": "【步骤1验证】在DUT1上查看ABR聚合配置。命令：display ospfv3 1 area 1 abr-summary verbose，输出显示聚合路由FC00:40::/32，Cost值为16777215",
+          "expected_textfsm": {
+            "verification_type": "textfsm_structured",
+            "display_checks": [
+              {
+                "cmd": "display ospfv3 1 area 1 abr-summary verbose",
+                "format_type": "key_value",
+                "expect_structure": [
+                  "Area: 1",
+                  "Prefix: FC00:40::/32",
+                  "Status: Advertise",
+                  "Cost: 16777215 (Configured)"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "action": "步骤2【功能验证】: \n验证最大Cost值路由在DUT3上的学习情况及选路影响（如果有备用路径）",
+          "expected": "【步骤2验证】多维度验证：\n【第3层：路由验证】\n  1. 在DUT3上执行：display ospfv3 1 routing FC00:40:: 32 verbose\n     期望：路由Cost值为16777215（最大开销值）\n\n【第5层：连通性验证】\n  2. 在DUT3上执行：ping ipv6 FC00:40::1\n     期望：收到响应包（前提DUT2发布FC00:40网段路由），丢包率 < 1%\n     证明：边界值配置生效，虽然Cost极大但依然可达",
+          "expected_textfsm": {
+            "verification_type": "textfsm_structured",
+            "display_checks": [
+              {
+                "cmd": "display ospfv3 1 routing",
+                "format_type": "key_value",
+                "expect_structure": [
+                  "Destination: FC00:40::/32",
+                  "Type: IA",
+                  "Cost: 16777215",
+                  "Interface: GigabitEthernet1/0/1",
+                  "Nexthop: FC00:13::1"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

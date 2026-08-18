@@ -1,0 +1,145 @@
+[2026-05-18 17:38:08] [GENERAL] [info] TestCase Begin
+[2026-05-18 17:38:09] [TestCase] [info] Index: 20.1.9.6.2.15.1
+Title: 设备正常回应目的地址为单播的ECHO REQUEST报文
+Level: 3
+Weight: 3
+Module: IPv6-AddressManagement
+Type: FUN
+Design: 测试设备在接收到目的地址是单播的合法ICMPV6 ECHO REQUEST报文后，能正确地回复ECHO REPLY报文。
+Author: xuyancheng 07323 xionghaiyan 2012.3.15
+Limitation: 
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/b6b91319/IPv6-AddressManagement_20.1.9.6_12.topo/231609/30.1.9.06_IPv6-AddressManagement/IPv6-AddressManagement_20.1.9.6.2.15.1_1_1_12.tcl
+[2026-05-18 17:38:09] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-18 17:38:09] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-18 17:38:09] [GENERAL] [info] Cannot find diagnosis file for current module "IPv6-AddressManagement",
+which is "/ipv6-addressmanagement.dwf"!
+[2026-05-18 17:38:09] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-18 17:38:09] [GENERAL] [info] 逻辑设备列表
+SMB DUT1
+[2026-05-18 17:38:09] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument DUT1 CmwV9Device
+[2026-05-18 17:38:09] [GENERAL] [info] 逻辑连接设备列表
+SMB DUT1
+[2026-05-18 17:38:09] [GENERAL] [info] 逻辑连接设备接口列表
+SMB PORT1 DUT1 PORT1
+[2026-05-18 17:38:09] [GENERAL] [info] 逻辑连接接口地址列表
+SMB {PORT1 {}} DUT1 {PORT1 {}}
+[2026-05-18 17:38:09] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 SMB PORT1}
+[2026-05-18 17:38:09] [GENERAL] [info] 逻辑连接名称列表
+0 LINK1
+[2026-05-18 17:38:09] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-18 17:38:09] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-18 17:38:09] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-18 17:38:09] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-18 17:38:09] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)}"
+[2026-05-18 17:38:09] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-18 17:38:09] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-18 17:38:09] [GENERAL] [info] topo_find calling......
+[2026-05-18 17:38:09] [GENERAL] [info] topo_find called!
+[2026-05-18 17:38:09] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-18 17:38:11] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-18 17:38:11] [Topology] [info] Name: IPv6-AddressManagement_20.1.9.6_12
+Description: DUT1 CmwV9Device
+SMB TestInstrument
+LINK1 , DUT1 PORT1, SMB PORT1
+Picture: ./topos/IPv6-AddressManagement_20.1.9_20260518173809.png
+Map: SMB <===> TestMaster_42_63 [10.144.42.63]
+  PORT1 <----> GigabitEthernet0/0/8/C*
+DUT1 <===> DUT4 [10.144.41.244:20672]
+  PORT1 <----> GigabitEthernet0/0/1*
+
+Alias: 
+[2026-05-18 17:38:11] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-18 17:38:14] [Device] [info] DUT1 ( DUT4 ) : 登录设备 DUT4_231609_41951236 成功！
+[2026-05-18 17:38:15] [Device] [info] DUT1 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-18 17:38:15] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "148.222.24.1/16 2003:67B8::1/64"
+[2026-05-18 17:38:33] [GENERAL] [info] Config IP address 148.222.24.1/16 on interface Vlan-Interface2007.
+[2026-05-18 17:38:34] [GENERAL] [info] Config IP address 2003:67B8::1/64 on interface Vlan-Interface2007.
+[2026-05-18 17:38:41] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-18 17:38:41] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-18 17:38:41] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "148.222.24.4/16 2003:67B8::4/64"
+[2026-05-18 17:38:41] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-18 17:38:41] [Device] [info] 设备版本信息:
+[2026-05-18 17:38:41] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-18 17:38:42] [Step] [info] Index: 1
+Description: 发ICMPv6 Echo Request单播报文，目的IP为(DUT1,PORT1)的接口IPv6地址
+[2026-05-18 17:38:51] [GENERAL] [info] Custom check arguments expr [ DUT1 getICMPv6Statistics -param "echo request" -direction 0 ] == 1 failed!
+[2026-05-18 17:38:51] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-18 17:38:57] [GENERAL] [info] Custom check arguments expr [ DUT1 getICMPv6Statistics -param "echo request" -direction 0 ] == 1 failed!
+[2026-05-18 17:38:57] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-18 17:39:03] [GENERAL] [info] Custom check arguments expr [ DUT1 getICMPv6Statistics -param "echo request" -direction 0 ] == 1 failed!
+[2026-05-18 17:39:03] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-18 17:39:08] [GENERAL] [info] Custom check arguments expr [ DUT1 getICMPv6Statistics -param "echo request" -direction 0 ] == 1 failed!
+[2026-05-18 17:39:08] [Check] [info] Index: 1.1
+Description: DUT1收到echo request报文
+Result: failed
+[2026-05-18 17:39:08] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "[ DUT1 GetBuffer 20 ] "
+[2026-05-18 17:39:08] [GENERAL] [info] 测试调试信息：           ratelimited             0           other errors             0         
+
+<H3C>
+
+<H3C>
+
+<H3C>dis ipv6 icmp statistics
+
+  Input: bad code                0           too short                0         
+
+         checksum error          0           bad length               0         
+
+         path MTU changed        0           destination unreachable  0         
+
+         too big                 0           parameter problem        0         
+
+         echo request            0           echo reply               0         
+
+         neighbor solicit        0           neighbor advertisement   0         
+
+         router solicit          0           router advertisement     0         
+
+         redirect                0           router renumbering       0         
+
+ output: parameter problem       0           echo request             0         
+
+         echo reply              0           unreachable no route     0         
+
+         unreachable admin       0           unreachable beyond scope 0         
+
+         unreachable address     0           unreachable no port      0         
+
+         too big                 0           time exceed transit      0         
+
+         time exceed reassembly  0           redirect                 0         
+
+         ratelimited             0           other errors             0         
+
+<H3C>
+[2026-05-18 17:39:08] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: dis ipv6 icmp statistics, screen: dis ipv6 icmp statistics  Input: bad code                0           too short                0                  checksum error          0           bad length               0                  path MTU changed        0           destination unreachable  0                  too big                 0           parameter problem        0                  echo request            0           echo reply               0                  neighbor solicit        0           neighbor advertisement   0                  router solicit          0           router advertisement     0                  redirect                0           router renumbering       0          output: parameter problem       0           echo request             0                  echo reply              0           unreachable no route     0                  unreachable admin       0           unreachable beyond scope 0                  unreachable address     0           unreachable no port      0                  too big                 0           time exceed transit      0                  time exceed reassembly  0           redirect                 0                  ratelimited             0           other errors             0         <H3C>}
+[2026-05-18 17:39:09] [Check] [info] Index: 1.2
+Description: DUT1回复echo reply报文
+Result: skip
+[2026-05-18 17:39:12] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:39:12] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:39:13] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 17:39:13] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:39:13] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:39:17] [GENERAL] [info] 
+[2026-05-18 17:39:17] [TestCase] [info] CHECK项执行时间: 18.352s
+[2026-05-18 17:39:17] [TestCase] [info] 测试结论: NG
+[2026-05-18 17:39:17] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-18 17:39:17] [TestCase] [info] 配置清除: Yes
+[2026-05-18 17:39:17] [TestCase] [info] 资源检查: Yes
+[2026-05-18 17:39:17] [Device] [info] 设备窗口日志:
+[2026-05-18 17:39:17] [Device] [info] DUT1: <a href="DUT4_231609_41951236_20260518173815.log" target="_blank">DUT4_231609_41951236_20260518173815</a><div>&nbsp;</div>
+[2026-05-18 17:39:17] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-AddressManagement_20.1.9.6.2.15.1_1_1_12_20260518173808.xml" target="_blank">TestMaster_IPv6-AddressManagement_20.1.9.6.2.15.1_1_1_12_20260518173808</a><div>&nbsp;</div>
+[2026-05-18 17:39:17] [GENERAL] [info] TestCase End

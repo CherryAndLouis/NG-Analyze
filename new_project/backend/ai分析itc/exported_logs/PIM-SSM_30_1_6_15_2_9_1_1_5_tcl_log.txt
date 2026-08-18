@@ -1,0 +1,570 @@
+[2026-05-20 23:49:59] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:49:59] [TestCase] [info] Index: 30.1.6.15.2.9_1
+Title: SSM支持NSR功能测试
+Level: 3
+Weight: 4
+Module: PIM-SSM
+Type: FUN
+Design: 1、先建立PIM-SSM路由表，再使能NSR，插入备板，验证PIM-SSM表项信息批备正确；   
+  2、倒换PIM进程，或主备板倒换，验证SSM表项可立即恢复，表项及出接口的运行时间持续增加，且流量转发无丢包；
+Author: linhui06683 2021.6.17   修改检查项check 1.1  2023-4-19   z12997 
+Limitation: 
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/599a8f5b/PIM-SSM_30.1.6.15_5.topo/231681/30.1.6.15_PIM-SSM/PIM-SSM_30.1.6.15.2.9_1_1_5.tcl
+[2026-05-20 23:49:59] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:49:59] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:49:59] [GENERAL] [info] Cannot find diagnosis file for current module "PIM-SSM",
+which is "/pim-ssm.dwf"!
+[2026-05-20 23:49:59] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:49:59] [GENERAL] [info] 逻辑设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-20 23:49:59] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device SMB TestInstrument DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 23:49:59] [GENERAL] [info] 逻辑连接设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-20 23:49:59] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 {PORT1 PORT2} SMB {PORT3 PORT1 PORT2} DUT1 {PORT3 PORT1 PORT2} DUT2 {PORT3 PORT2}
+[2026-05-20 23:49:59] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {} PORT2 {}} SMB {PORT2 {} PORT1 {} PORT3 {}} DUT1 {PORT2 {} PORT1 {} PORT3 {}} DUT2 {PORT3 {} PORT2 {}}
+[2026-05-20 23:49:59] [GENERAL] [info] 逻辑连接列表
+4 {DUT3 PORT2 SMB PORT3} 0 {DUT1 PORT2 DUT2 PORT3} 1 {DUT1 PORT1 DUT3 PORT1} 2 {DUT1 PORT3 SMB PORT2} 3 {DUT2 PORT2 SMB PORT1}
+[2026-05-20 23:49:59] [GENERAL] [info] 逻辑连接名称列表
+4 link5 0 link1 1 link2 2 link3 3 link4
+[2026-05-20 23:49:59] [GENERAL] [info] 逻辑连接限制列表
+0 {} 4 {} 1 {} 2 {} 3 {}
+[2026-05-20 23:49:59] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:49:59] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:49:59] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:49:59] [GENERAL] [info] TestCase map limit IntfType: ""
+[2026-05-20 23:49:59] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:49:59] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:49:59] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:49:59] [GENERAL] [info] topo_find called!
+[2026-05-20 23:49:59] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:50:02] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:50:02] [Topology] [info] Name: PIM-SSM_30.1.6.15_5
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+SMB  TestInstrument
+link1, DUT1 PORT2, DUT2 PORT3
+link2, DUT1 PORT1, DUT3 PORT1
+link3, DUT1 PORT3, SMB PORT2
+link4, DUT2 PORT2, SMB PORT1
+link5, DUT3 PORT2, SMB PORT3
+Picture: ./topos/PIM-SSM_30.1.6_20260520234959.png
+Map: DUT3 <===> DUT3 [10.141.187.213:20784]
+  PORT2 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+  PORT1 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/1)
+SMB <===> TestMaster_187_109 [10.141.187.109]
+  PORT3 <----> GigabitEthernet0/0/3/C
+  PORT2 <----> GigabitEthernet0/0/4/C
+  PORT1 <----> GigabitEthernet0/0/5/C
+DUT1 <===> DUT1 [10.141.187.213:20800,10.141.187.213:20801]
+  PORT2 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)
+  PORT1 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/1)
+  PORT3 <----> Vlan-Interface2005(Ten-GigabitEthernet2/0/2)
+DUT2 <===> DUT2 [10.141.187.213:20816]
+  PORT3 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/0)
+  PORT2 <----> Vlan-Interface2006(Ten-GigabitEthernet2/0/1)
+
+Alias: 
+[2026-05-20 23:50:02] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:50:05] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041662_2 成功！
+[2026-05-20 23:50:10] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041662 成功！
+[2026-05-20 23:50:11] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:50:11] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "146.208.179.1/16 2003:EF6E::1/64"
+[2026-05-20 23:50:11] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "215.134.27.0/16 24E1:7785:87FD:2E09:4636:C2D0:62EA:5B48/64"
+[2026-05-20 23:50:11] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "219.174.102.136/16 2373:7DDE:384C:198E:1678:E3FD:E1E9:8D12/64"
+[2026-05-20 23:50:27] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:50:29] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:50:30] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:50:30] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:50:30] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 23:50:34] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42041662 成功！
+[2026-05-20 23:50:35] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 23:50:35] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT2" has configured as "219.174.0.1/16 2373:7DDE:384C:198E::1/64"
+[2026-05-20 23:50:35] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "143.75.104.5/16 2003:1478::5/64"
+[2026-05-20 23:50:53] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 23:50:53] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-20 23:50:57] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231681_42041662 成功！
+[2026-05-20 23:50:58] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:50:58] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "215.134.0.1/16 24E1:7785:87FD:2E09::1/64"
+[2026-05-20 23:50:58] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "12.26.171.1/16 2003:5B7B::1/64"
+[2026-05-20 23:51:17] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-20 23:51:17] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-20 23:51:17] [GENERAL] [info] IP address of logic interface "PORT3" of device "SMB" has configured as "12.26.171.2/16 2003:5B7B::2/64"
+[2026-05-20 23:51:17] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "143.75.104.6/16 2003:1478::6/64"
+[2026-05-20 23:51:17] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "146.208.179.4/16 2003:EF6E::4/64"
+[2026-05-20 23:51:17] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-20 23:51:17] [Device] [info] 设备版本信息:
+[2026-05-20 23:51:17] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:52:15] [Step] [info] Index: 1
+Description: (测试用例步骤1)将DUT1的备用主控板拔出，配置DUT1、DUT2、RTA的三层组播基本功能，相连接口使能PIM SM，并配置单播路由使得全网路由可达。
+配置DUT1的PORT3和RTA的PORT2接口使能IGMPv3。SMB2和SMB3发送IGMPv3 IS_IN{S1,G1}点播加入SSM范围源组（7.0.0.5，232.0.0.1），SMB1发送对应组播数据，查看DUT1上的PIM路由表
+[2026-05-20 23:58:42] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -flag sg -gIP $groupIP -srIP $addr(SMB,PORT1) -downIntf outIntf -rtProtocol rtProtocol
+ regsub -all "Vlan-interface" $outIntf "Vlan-Interface" outIntf
+ expr [lsearch -nocase $outIntf $intf(DUT1,PORT1)] != -1 || [lsearch -nocase $outIntf $intf(DUT1,PORT3)] != -1 passed!
+[2026-05-20 23:58:42] [Check] [info] Index: 1.1
+Description: DUT1上建立PIM-SSM（S1,G1）表项，出接口为PORT1和PORT3
+Result: passed
+[2026-05-20 23:58:43] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -flag sg -gIP $groupIP -srIP $addr(SMB,PORT1) -downIntf outIntf -rtProtocol rtProtocol
+ regsub -all "Vlan-interface" $outIntf "Vlan-Interface" outIntf
+ expr [lsearch $rtProtocol "pim-ssm"] != -1 passed!
+[2026-05-20 23:58:43] [Check] [info] Index: 1.2
+Description: DUT1上建立PIM-SSM（S1,G1）表项出接口检查pim模式是否为ssm模式
+Result: passed
+[2026-05-20 23:58:43] [Step] [info] Index: 2
+Description: (测试用例步骤2)在DUT1上使能PIM NSR，插入备用主控板，查看备进程PIM路由表
+[2026-05-20 23:58:46] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>simware9 login DUT1_231681_42041662_2
+[2026-05-20 23:58:47] [Device] [info] DUT1 ( DUT1 ) : 备板重启成功
+[2026-05-20 23:58:48] [GENERAL] [info] Custom check arguments #获取备进程位置
+ DUT1 getPlacementProgramInfo -programName "pim" -placedAtLocation locat
+ set locat [split $locat /] 
+ set locatmain [lindex $locat 0]
+  if {$locatmain == $masterSlot} {
+  set locatback $standbySlot
+  } else {
+  set locatback $masterSlot
+  }
+ DUT1 getProbePimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -slot $locatback -rtProtocol rtProtocol
+ expr [lsearch $rtProtocol "pim-ssm"] != -1 passed!
+[2026-05-20 23:58:48] [Check] [info] Index: 2.1
+Description: 存在SSM表项（S1,G1）的备份信息
+Result: passed
+[2026-05-20 23:58:48] [Step] [info] Index: 3
+Description: (测试用例步骤3)重启DUT1的主控板进行主备板倒换，倒换后立即当前的PIM路由表
+[2026-05-20 23:58:54] [Device] [info] DUT1 ( DUT1 ) : 备板重启成功
+[2026-05-20 23:58:54] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 passed!
+[2026-05-20 23:58:54] [Check] [info] Index: 3.1
+Description: 主进程存在PIM-SSM（S1,G1）表项，表项的Protocol、Flags、下行口，表项和出接口的运行时间在倒换前基础上持续增加，没有从0开始
+Result: passed
+[2026-05-20 23:58:55] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfoFsm -source $addr(SMB,PORT1) -group $groupIP -joinPruneFsm JPflag_2 -assertFsm Aflag_2
+ expr [regexp -nocase $JPflag_1 $JPflag_2] && [regexp -nocase $Aflag_1 $Aflag_2] passed!
+[2026-05-20 23:58:55] [Check] [info] Index: 3.2
+Description: 接口J/P状态、Assert状态与倒换前一致
+Result: passed
+[2026-05-20 23:58:55] [Step] [info] Index: 4
+Description: (测试用例步骤4)等待备板起来后，再亲和力倒换PIM进程，倒换后立即查看当前主进程的PIM路由表
+[2026-05-20 23:59:04] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:04] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:59:10] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:10] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:59:15] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:15] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:59:20] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:20] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 23:59:25] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:25] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 23:59:31] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:31] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-20 23:59:36] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:36] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-20 23:59:41] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:41] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-20 23:59:47] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:47] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-20 23:59:52] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:52] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-20 23:59:57] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-20 23:59:57] [GENERAL] [info] 等待5 秒后,进行第11 次重复检查
+[2026-05-21 00:00:03] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:03] [GENERAL] [info] 等待5 秒后,进行第12 次重复检查
+[2026-05-21 00:00:08] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:08] [GENERAL] [info] 等待5 秒后,进行第13 次重复检查
+[2026-05-21 00:00:13] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:13] [GENERAL] [info] 等待5 秒后,进行第14 次重复检查
+[2026-05-21 00:00:19] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:19] [GENERAL] [info] 等待5 秒后,进行第15 次重复检查
+[2026-05-21 00:00:24] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:24] [GENERAL] [info] 等待5 秒后,进行第16 次重复检查
+[2026-05-21 00:00:29] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:29] [GENERAL] [info] 等待5 秒后,进行第17 次重复检查
+[2026-05-21 00:00:34] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:34] [GENERAL] [info] 等待5 秒后,进行第18 次重复检查
+[2026-05-21 00:00:40] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:40] [GENERAL] [info] 等待5 秒后,进行第19 次重复检查
+[2026-05-21 00:00:45] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:45] [GENERAL] [info] 等待5 秒后,进行第20 次重复检查
+[2026-05-21 00:00:50] [GENERAL] [info] Custom check arguments DUT1 getPimRtInfo -gIP $groupIP -srIP $addr(SMB,PORT1) -rtProtocol rtProtocol2 -rtF rtF2 -rtUptime rtUptime2 -intfUpTime intfUpTime2 -downIntf outIntf2 -sgTotal sgTotal
+ set count1 0
+ foreach rttime1 $rtUptime1 rttime2 $rtUptime2 {
+  if {[clock scan $rttime1] < [clock scan $rttime2]} {
+  incr count1
+  }
+ }
+ set count2 0
+ foreach intftime1 $intfUpTime1 intftime2 $intfUpTime2 {
+  if {[clock scan $intftime1] < [clock scan $intftime2]} {
+  incr count2
+  }
+ }
+ expr $sgTotal != 0 && [string equal -nocase $rtProtocol1 $rtProtocol2] && [string equal -nocase $outIntf1 $outIntf2]  && [string equal -nocase [lindex $rtF1 0] [lindex $rtF2 0]] && [string equal -nocase [lindex $rtF1 end] [lindex $rtF2 end]]  && $count1 == [llength $rtUptime1] && $count1 != 0 && $count2 == [llength $intfUpTime1] && $count2 != 0 failed!
+[2026-05-21 00:00:50] [Check] [info] Index: 4.1
+Description: 主进程存在PIM-SSM（S1,G1）表项，表项的Protocol、Flags、下行口，表项和出接口的运行时间在倒换前基础上持续增加，没有从0开始
+Result: failed
+[2026-05-21 00:00:50] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "倒换前主进程PIM路由表的Protocol为$rtProtocol1，Flags为$rtF1，下行口为$outIntf1，表项的运行时间为$rtUptime1，出接口的运行时间为$intfUpTime1，表项的运行时间的比较计数为$count1，表项的运行时间的比较计数为$count2
+  倒换后主进程PIM路由表的Protocol为$rtProtocol2，Flags为$rtF2，下行口为$outIntf2，（S,G1）表项数量为$sgTotal，表项的运行时间为$rtUptime2，出接口的运行时间为$intfUpTime2"
+[2026-05-21 00:00:50] [GENERAL] [info] 测试调试信息：  倒换前主进程PIM路由表的Protocol为pim-ssm，Flags为NIIF，下行口为Vlan-Interface2005，表项的运行时间为00:00:15，出接口的运行时间为00:00:15，表项的运行时间的比较计数为1，表项的运行时间的比较计数为2
+  倒换后主进程PIM路由表的Protocol为pim-ssm，Flags为{ACT 2MVPN}，下行口为Vlan-Interface2003 Vlan-Interface2005，（S,G1）表项数量为1，表项的运行时间为00:02:09，出接口的运行时间为00:01:40 00:02:09
+[2026-05-21 00:00:50] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(SMB,PORT1): 143.75.104.6
+groupIP: 232.0.0.1
+rtUptime1: 00:00:15
+rtUptime2: 00:02:09
+rttime1: 00:00:15
+rttime2: 00:02:09
+intfUpTime1: 00:00:15
+intfUpTime2: 00:01:40 00:02:09
+intftime1: 
+intftime2: 00:02:09
+sgTotal: 1
+rtProtocol1: pim-ssm
+rtProtocol2: pim-ssm
+outIntf1: Vlan-Interface2005
+outIntf2: Vlan-Interface2003 Vlan-Interface2005
+rtF1: NIIF
+rtF2: {ACT 2MVPN}
+count1: 1
+count2: 2
+[2026-05-21 00:00:50] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display pim routing-table, screen: display pim routing-table Total 0 (*, G) entries; 1 (S, G) entries (143.75.104.6, 232.0.0.1)     Protocol: pim-ssm, Flag: ACT 2MVPN      UpTime: 00:02:09     Upstream interface: Vlan-interface2001         Upstream neighbor: 219.174.0.1         RPF prime neighbor: 219.174.0.1     Downstream interface information:     Total number of downstream interfaces: 2         1: Vlan-interface2003              Protocol: pim-ssm, UpTime: 00:01:40, Expires: 00:02:50         2: Vlan-interface2005              Protocol: igmp, UpTime: 00:02:09, Expires: -[H3C]}
+[2026-05-21 00:00:50] [Check] [info] Index: 4.2
+Description: 接口J/P状态、Assert状态与倒换前一致
+Result: skip
+[2026-05-21 00:01:29] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:01:29] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:01:29] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:01:30] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 00:01:30] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:01:30] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:01:52] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:01:52] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:01:52] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:01:52] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:01:53] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-21 00:01:56] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-21 00:01:56] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-21 00:01:56] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 00:01:56] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-21 00:01:56] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:02:01] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:02:01] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:02:01] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:02:03] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 00:02:03] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:02:03] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:02:11] [GENERAL] [info] 
+[2026-05-21 00:02:11] [TestCase] [info] CHECK项执行时间: 109.1s
+[2026-05-21 00:02:11] [TestCase] [info] 测试结论: NG
+[2026-05-21 00:02:11] [TestCase] [info] ERROR: 0
+WARNING: 7
+NOTICE: 0
+[2026-05-21 00:02:11] [TestCase] [info] 配置清除: Yes
+[2026-05-21 00:02:11] [TestCase] [info] 资源检查: Yes
+[2026-05-21 00:02:11] [Device] [info] 设备窗口日志:
+[2026-05-21 00:02:11] [Device] [info] DUT3: <a href="DUT3_231681_42041662_20260520235058.log" target="_blank">DUT3_231681_42041662_20260520235058</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42041662_2_20260520235011.log" target="_blank">DUT1_231681_42041662_2_20260520235011</a><div>&nbsp;</div><a href="DUT1_231681_42041662_20260520235011.log" target="_blank">DUT1_231681_42041662_20260520235011</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231681_42041662_20260520235035.log" target="_blank">DUT2_231681_42041662_20260520235035</a><div>&nbsp;</div>
+[2026-05-21 00:02:11] [TestInstrument] [info] TestMaster: <a href="TestMaster_PIM-SSM_30.1.6.15.2.9_1_1_5_20260520234959.xml" target="_blank">TestMaster_PIM-SSM_30.1.6.15.2.9_1_1_5_20260520234959</a><div>&nbsp;</div>
+[2026-05-21 00:02:11] [GENERAL] [info] TestCase End

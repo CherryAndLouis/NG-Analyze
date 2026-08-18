@@ -1,0 +1,90 @@
+{
+  "domain": "VXLAN_EVPN",
+  "source_module": "EVPN VXLAN配置/配置VSI和VXLAN",
+  "example_name": "VSI和VXLAN基本配置",
+  "description": "验证（2-3步结构）VSI创建、VXLAN配置和隧道模式设置",
+  "reference": "test_json_all/ROUTE/EVPN VXLAN/EVPN VXLAN配置.json",
+  "test_case_template": {
+    "id": "TC_VXLAN_VSI_001",
+    "L6_name": [
+      "VSI和VXLAN基本功能验证"
+    ],
+    "description": "验证L2VPN启用、VSI创建、VXLAN配置和隧道转发模式",
+    "from_input": "开启L2VPN，创建VSI，配置VXLAN，设置隧道转发模式",
+    "test_background": {
+      "topology": {
+        "type": "Spine-Leaf",
+        "topo_file": "vxlan_vsi.topo",
+        "devices": [
+          "Spine1",
+          "Spine2",
+          "Leaf1",
+          "Leaf2"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "Leaf1",
+          "interface": "Vlan-interface1",
+          "ip": "N/A",
+          "peer_device": "Host",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "N/A"
+        },
+        {
+          "device": "Leaf1",
+          "interface": "Loopback0",
+          "ip": "1.1.1.1/32",
+          "peer_device": "Spine1",
+          "peer_interface": "Loopback0",
+          "peer_ip": "N/A"
+        }
+      ],
+      "base_config": {
+        "interface_config": "Leaf设备接口状态UP",
+        "underlay_config": "Underlay网络(IGP+BGP)配置完成，Loopback口路由可达"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】: 在Leaf1上配置VSI和VXLAN。命令：system-view -> l2vpn enable -> quit -> vsi vpna -> undo shutdown -> vxlan 10 -> quit。配置隧道转发模式。命令：system-view -> undo vxlan ip-forwarding",
+        "expected": "【步骤1验证】配置已生效验证：\n【表项验证】（1-3个display命令）：\n  1. display vxlan tunnel\n     期望：配置已生效\n     期望：状态正确\n\n  2. display interface brief\n     期望：接口状态为UP\n\n  3. display vxlan tunnel verbose\n     期望：详细配置信息正确"
+      },
+      {
+        "action": "步骤2【功能验证】:\n发送流量验证功能\n流量配置：\n  协议: TCP/UDP/ICMP\n  持续发送（FrameRate=100）\n\n验证功能正确性和流量转发",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：VSI状态验证\n  1. display l2vpn service vsi vpna verbose\n     期望：VSI vpna已创建\n     期望：VSI状态为Up\n     期望：VXLAN VNI为10\n\n  2. display vsi name vpna verbose\n     期望：VSI参数配置正确\n     期望：隧道转发模式正确\n\n  # 第3层：VXLAN隧道验证\n  3. display vxlan tunnel\n     期望：VXLAN隧道已建立\n     期望：隧道状态为Up\n\n  4. display vxlan tunnel verbose\n     期望：隧道参数配置正确\n\n【流量验证】：\n  5. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  6. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试功能边界场景\n配置：\n  修改关键参数到边界值\n\n验证边界场景下的功能行为",
+        "expected": "【步骤3验证】边界验证：\n【表项验证】：\n  1. display 相关命令\n     期望：边界值配置生效\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display l2vpn",
+        "display l2vpn service vsi vpna verbose",
+        "display vxlan tunnel",
+        "display vxlan tunnel verbose",
+        "display l2vpn vsi"
+      ],
+      "data_plane": [
+        "VXLAN隧道连通性测试",
+        "Host间通信测试",
+        "二层流量转发测试"
+      ],
+      "key_points": [
+        "L2VPN功能启用成功",
+        "VSI创建并处于Up状态",
+        "VXLAN配置正确",
+        "VXLAN隧道已建立",
+        "二层流量正常转发"
+      ]
+    },
+    "base_config_principles": [
+      "只包含Underlay网络配置(IGP路由可达)",
+      "只包含接口基本配置",
+      "不包含EVPN、BGP等其他协议(除非测试EVPN)",
+      "最小化配置：l2vpn enable + vsi + vxlan"
+    ]
+  }
+}

@@ -1,0 +1,772 @@
+{% extends "base.html" %}
+
+{% block title %}NG情况分析 - 测试脚本看板{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>NG情况分析</h1>
+    <div class="version-selector">
+        <label for="version-select">版本:</label>
+        <select id="version-select" onchange="changeVersion()">
+            <option value="V9">V9</option>
+        </select>
+    </div>
+</div>
+
+<div class="stats-summary">
+    <div class="stat-card">
+        <span class="stat-label">失败脚本总数</span>
+        <span class="stat-value" id="total-failed">0</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">高优分析</span>
+        <span class="stat-value" id="high-priority-count" style="color: #9c27b0;">0</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">待分析</span>
+        <span class="stat-value" id="pending-analysis" style="color: #ffc107;">0</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">已分析</span>
+        <span class="stat-value" id="analyzed-count" style="color: #17a2b8;">0</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">修复中</span>
+        <span class="stat-value" id="fixing-count" style="color: #ff9800;">0</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">已修复</span>
+        <span class="stat-value" id="fixed-count" style="color: #28a745;">0</span>
+    </div>
+</div>
+
+<!-- 执行质量统计 -->
+<div class="card">
+    <h2>执行质量分析</h2>
+    <div class="stats-summary" style="justify-content: flex-start;">
+        <div class="stat-card" onclick="viewScriptsByExecution('always_pass')" style="cursor: pointer;">
+            <span class="stat-label">全部通过</span>
+            <span class="stat-value" id="always-pass-scripts" style="color: #28a745;">0</span>
+        </div>
+        <div class="stat-card" onclick="viewScriptsByExecution('always_fail')" style="cursor: pointer;">
+            <span class="stat-label">全部失败</span>
+            <span class="stat-value" id="always-fail-scripts" style="color: #dc3545;">0</span>
+        </div>
+        <div class="stat-card" onclick="viewScriptsByExecution('high_fail_rate')" style="cursor: pointer;">
+            <span class="stat-label">高失败率</span>
+            <span class="stat-value" id="high-fail-rate-scripts" style="color: #ffc107;">0</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">平均通过率</span>
+            <span class="stat-value" id="avg-pass-rate">0%</span>
+        </div>
+        <div class="stat-card" onclick="viewScriptsByExecution('stable')" style="cursor: pointer;">
+            <span class="stat-label">稳定脚本</span>
+            <span class="stat-value" id="stable-scripts" style="color: #28a745;">0</span>
+        </div>
+        <div class="stat-card" onclick="viewScriptsByExecution('frequent_fail')" style="cursor: pointer;">
+            <span class="stat-label">频繁失败</span>
+            <span class="stat-value" id="frequent-fail-scripts" style="color: #dc3545;">0</span>
+        </div>
+        <div class="stat-card" onclick="viewScriptsByExecution('triple_fail')" style="cursor: pointer;">
+            <span class="stat-label">连续失败</span>
+            <span class="stat-value" id="triple-fail-scripts" style="color: #c62828;">0</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">AI分析率</span>
+            <span class="stat-value" id="ai-coverage-rate">0%</span>
+        </div>
+        <div class="stat-card" onclick="viewScriptsByNGStatus('unassigned')" style="cursor: pointer;">
+            <span class="stat-label">待指派</span>
+            <span class="stat-value" id="unassigned-scripts" style="color: #ffc107;">0</span>
+        </div>
+    </div>
+</div>
+
+<!-- 失败原因分类统计 -->
+<div class="card">
+    <h2>失败原因分类统计</h2>
+    <div id="category-stats" class="category-stats"></div>
+</div>
+
+<div class="card">
+    <!-- Tab 切换 -->
+    <div style="display: flex; gap: 0; border-bottom: 2px solid #dee2e6; margin-bottom: 16px;">
+        <button id="tab-high-priority" class="ng-tab" onclick="switchTab('high-priority')"
+            style="padding: 10px 24px; border: none; background: none; cursor: pointer; font-size: 0.95em; border-bottom: 3px solid transparent !important; color: #666 !important; transition: all 0.3s; position: relative;">
+            高优分析 <span id="tab-high-priority-count" style="background:#9c27b0;color:#fff;border-radius:10px;padding:1px 7px;font-size:0.82em;margin-left:4px;">0</span>
+        </button>
+        <button id="tab-pending" class="ng-tab active" onclick="switchTab('pending')"
+            style="padding: 10px 24px; border: none; background: none; cursor: pointer; font-size: 0.95em; border-bottom: 3px solid #ffc107; color: #333; font-weight: bold; transition: all 0.3s;">
+            待分析 <span id="tab-pending-count" style="background:#ffc107;color:#fff;border-radius:10px;padding:1px 7px;font-size:0.82em;margin-left:4px;">0</span>
+        </button>
+        <button id="tab-analyzed" class="ng-tab" onclick="switchTab('analyzed')"
+            style="padding: 10px 24px; border: none; background: none; cursor: pointer; font-size: 0.95em; border-bottom: 3px solid transparent; color: #666; transition: all 0.3s;">
+            已分析 <span id="tab-analyzed-count" style="background:#17a2b8;color:#fff;border-radius:10px;padding:1px 7px;font-size:0.82em;margin-left:4px;">0</span>
+        </button>
+        <button id="tab-fixing" class="ng-tab" onclick="switchTab('fixing')"
+            style="padding: 10px 24px; border: none; background: none; cursor: pointer; font-size: 0.95em; border-bottom: 3px solid transparent; color: #666; transition: all 0.3s;">
+            修复中 <span id="tab-fixing-count" style="background:#ff9800;color:#fff;border-radius:10px;padding:1px 7px;font-size:0.82em;margin-left:4px;">0</span>
+        </button>
+        <button id="tab-fixed" class="ng-tab" onclick="switchTab('fixed')"
+            style="padding: 10px 24px; border: none; background: none; cursor: pointer; font-size: 0.95em; border-bottom: 3px solid transparent; color: #666; transition: all 0.3s;">
+            已修复 <span id="tab-fixed-count" style="background:#28a745;color:#fff;border-radius:10px;padding:1px 7px;font-size:0.82em;margin-left:4px;">0</span>
+        </button>
+    </div>
+
+    <!-- 待分析视图 -->
+    <div id="view-pending">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h2 style="margin-top:0;">待分析脚本</h2>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="exportNGAnalysisExcel()" class="btn-export" style="padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px;">
+                    导出Excel
+                </button>
+                <button onclick="showImportModal()" class="btn-import" style="padding: 8px 16px; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px;">
+                    批量导入
+                </button>
+            </div>
+        </div>
+        <div class="filters" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <label>
+                脚本搜索:
+                <input type="text" id="script-search" placeholder="输入脚本名称搜索..." style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; width: 220px;">
+            </label>
+            <label>
+                失败原因:
+                <select id="category-filter" onchange="filterByCategory()">
+                    <option value="">全部</option>
+                </select>
+            </label>
+            <label>
+                所属小组:
+                <select id="team-filter" onchange="filterByTeam()">
+                    <option value="">全部小组</option>
+                </select>
+            </label>
+            <label>
+                不通过率:
+                <select id="fail-rate-filter" onchange="filterByFailRate()">
+                    <option value="">不限</option>
+                    <option value="30">≥ 30%</option>
+                    <option value="50">≥ 50%</option>
+                    <option value="80">≥ 80%</option>
+                    <option value="100">100%（全部失败）</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-responsive">
+            <table id="ng-table">
+                <thead>
+                    <tr>
+                        <th>脚本名称</th>
+                        <th>当前状态</th>
+                        <th>原因分类</th>
+                        <th>责任小组</th>
+                        <th>修改人</th>
+                        <th>分析人</th>
+                        <th>详细原因</th>
+                        <th>通过率</th>
+                        <th>最近3次</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="ng-tbody"></tbody>
+            </table>
+        </div>
+        <div id="ng-pagination"></div>
+    </div>
+
+    <!-- 高优分析视图 -->
+    <div id="view-high-priority" style="display:none;">
+        <h2 style="margin-top:0;">高优分析脚本 <span style="font-size:0.7em;color:#666;font-weight:normal;">（连续三次通过后一直失败）</span></h2>
+        <div class="filters" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px;">
+            <label>
+                脚本搜索:
+                <input type="text" id="high-priority-search" placeholder="输入脚本名称搜索..." oninput="filterHighPriorityBySearch()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; width: 220px;">
+            </label>
+            <label>
+                失败原因:
+                <select id="high-priority-category-filter" onchange="filterHighPriorityByCategory()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    <option value="">全部</option>
+                </select>
+            </label>
+            <label>
+                所属小组:
+                <select id="high-priority-team-filter" onchange="filterHighPriorityByTeam()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    <option value="">全部小组</option>
+                </select>
+            </label>
+            <label>
+                不通过率:
+                <select id="high-priority-fail-rate-filter" onchange="filterHighPriorityByFailRate()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    <option value="">不限</option>
+                    <option value="30">≥ 30%</option>
+                    <option value="50">≥ 50%</option>
+                    <option value="80">≥ 80%</option>
+                    <option value="100">100%（全部失败）</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-responsive">
+            <table id="high-priority-table">
+                <thead>
+                    <tr>
+                        <th>脚本名称</th>
+                        <th>所属小组</th>
+                        <th>失败原因</th>
+                        <th>通过率</th>
+                        <th>最近3次</th>
+                        <th>累计失败</th>
+                        <th>最后运行</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="high-priority-tbody"></tbody>
+            </table>
+        </div>
+        <div id="high-priority-pagination"></div>
+    </div>
+
+    <!-- 已分析视图 -->
+    <div id="view-analyzed" style="display:none;">
+        <h2 style="margin-top:0;">已分析记录</h2>
+        <div class="filters" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 15px;">
+            <label>
+                脚本搜索:
+                <input type="text" id="analyzed-script-search" placeholder="输入脚本名称..." oninput="onAnalyzedFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; width: 180px;">
+            </label>
+            <label>
+                修改人:
+                <div class="searchable-select" style="position: relative; display: inline-block;">
+                    <input type="text" id="analyzed-assignee-filter" placeholder="搜索修改人..." oninput="onAnalyzedAssigneeSearch(this.value)" onfocus="showAssigneeDropdown()" onblur="hideAssigneeDropdownDelayed()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; width: 150px;">
+                    <div id="analyzed-assignee-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: white; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 1000;"></div>
+                </div>
+            </label>
+            <label>
+                分析人:
+                <div class="searchable-select" style="position: relative; display: inline-block;">
+                    <input type="text" id="analyzed-analyst-filter" placeholder="搜索分析人..." oninput="onAnalyzedAnalystSearch(this.value)" onfocus="showAnalystDropdown()" onblur="hideAnalystDropdownDelayed()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; width: 150px;">
+                    <div id="analyzed-analyst-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: white; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 1000;"></div>
+                </div>
+            </label>
+            <label>
+                责任小组:
+                <select id="analyzed-team-filter" onchange="onAnalyzedFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; min-width: 150px;">
+                    <option value="">全部</option>
+                </select>
+            </label>
+            <label>
+                原因分类:
+                <select id="analyzed-category-filter" onchange="onAnalyzedFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; min-width: 150px;">
+                    <option value="">全部</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>脚本名称</th>
+                        <th>当前状态</th>
+                        <th>原因分类</th>
+                        <th>责任小组</th>
+                        <th>修改人</th>
+                        <th>分析人</th>
+                        <th>详细原因</th>
+                        <th>Gerrit评审</th>
+                        <th>分析时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="analyzed-tbody"></tbody>
+            </table>
+        </div>
+        <div id="analyzed-pagination" style="padding: 10px 0; text-align: center;"></div>
+    </div>
+
+    <!-- 修复中视图 -->
+    <div id="view-fixing" style="display:none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <div>
+                <h2 style="margin-top:0; margin-bottom:0;">修复中记录</h2>
+                <p style="color: #666; margin: 5px 0 0 0;">修复中：已提交Gerrit评审但尚未通过（评审中、itc执行失败、abandon等状态）</p>
+            </div>
+            <button class="btn" onclick="batchRefreshGerritStatus('fixing')" style="background: #17a2b8; color: #fff; padding: 6px 16px; border-radius: 4px; cursor: pointer; border: none;">批量刷新Gerrit状态</button>
+        </div>
+        <div class="filters" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 15px;">
+            <label>
+                脚本搜索:
+                <input type="text" id="fixing-script-search" placeholder="输入脚本名称..." oninput="onFixingFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; width: 180px;">
+            </label>
+            <label>
+                修复人:
+                <div class="searchable-select" style="position: relative; display: inline-block;">
+                    <input type="text" id="fixing-fixer-filter" placeholder="搜索修复人..." oninput="onFixingFixerSearch(this.value)" onfocus="showFixingFixerDropdown()" onblur="hideFixingFixerDropdownDelayed()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; width: 150px;">
+                    <div id="fixing-fixer-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: white; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 1000;"></div>
+                </div>
+            </label>
+            <label>
+                评审状态:
+                <select id="fixing-gerrit-status-filter" onchange="onFixingFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; min-width: 150px;">
+                    <option value="">全部</option>
+                    <option value="评审中">评审中</option>
+                    <option value="itc执行失败">itc执行失败</option>
+                    <option value="abandon">abandon</option>
+                </select>
+            </label>
+            <label>
+                修复类型:
+                <select id="fixing-fix-type-filter" onchange="onFixingFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; min-width: 150px;">
+                    <option value="">全部</option>
+                </select>
+            </label>
+            <label>
+                责任小组:
+                <select id="fixing-team-filter" onchange="onFixingFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; min-width: 150px;">
+                    <option value="">全部</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>脚本名称</th>
+                        <th>脚本状态</th>
+                        <th>修复类型</th>
+                        <th>责任小组</th>
+                        <th>修复人</th>
+                        <th>修复说明</th>
+                        <th>Gerrit评审</th>
+                        <th>修复时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="fixing-tbody"></tbody>
+            </table>
+        </div>
+        <div id="fixing-pagination" style="padding: 10px 0; text-align: center;"></div>
+    </div>
+
+    <!-- 已修复视图 -->
+    <div id="view-fixed" style="display:none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h2 style="margin-top:0; margin-bottom:0;">已修复记录</h2>
+        </div>
+        <div class="filters" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 15px;">
+            <label>
+                脚本搜索:
+                <input type="text" id="fixed-script-search" placeholder="输入脚本名称..." oninput="onFixedFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; width: 180px;">
+            </label>
+            <label>
+                修复人:
+                <div class="searchable-select" style="position: relative; display: inline-block;">
+                    <input type="text" id="fixed-fixer-filter" placeholder="搜索修复人..." oninput="onFixedFixerSearch(this.value)" onfocus="showFixerDropdown()" onblur="hideFixerDropdownDelayed()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; width: 150px;">
+                    <div id="fixed-fixer-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: white; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 1000;"></div>
+                </div>
+            </label>
+            <label>
+                评审状态:
+                <select id="fixed-gerrit-status-filter" onchange="onFixedFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; min-width: 150px;">
+                    <option value="">全部</option>
+                </select>
+            </label>
+            <label>
+                修复类型:
+                <select id="fixed-fix-type-filter" onchange="onFixedFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; min-width: 150px;">
+                    <option value="">全部</option>
+                </select>
+            </label>
+            <label>
+                责任小组:
+                <select id="fixed-team-filter" onchange="onFixedFilterChange()" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; min-width: 150px;">
+                    <option value="">全部</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>脚本名称</th>
+                        <th>脚本状态</th>
+                        <th>修复类型</th>
+                        <th>责任小组</th>
+                        <th>修复人</th>
+                        <th>修复说明</th>
+                        <th>Gerrit评审</th>
+                        <th>修复时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="fixed-tbody"></tbody>
+            </table>
+        </div>
+        <div id="fixed-pagination" style="padding: 10px 0; text-align: center;"></div>
+    </div>
+</div>
+
+<!-- 详情模态框 -->
+<div id="detail-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title"></h2>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<!-- 任务指派对话框 -->
+<div id="assignment-modal" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="close" onclick="closeAssignmentModal()">&times;</span>
+        <h2>指派任务</h2>
+        <form id="assignment-form" onsubmit="submitAssignment(event)">
+            <input type="hidden" id="assign-script-id">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">脚本名称:</label>
+                <input type="text" id="assign-script-name" readonly style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">处理人:</label>
+                <input type="text" id="assign-assignee" required placeholder="输入处理人姓名" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">优先级:</label>
+                <select id="assign-priority" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    <option value="high">高</option>
+                    <option value="medium" selected>中</option>
+                    <option value="low">低</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">问题描述:</label>
+                <textarea id="assign-problem" required rows="4" placeholder="请描述失败原因和需要处理的问题..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn-small" onclick="closeAssignmentModal()">取消</button>
+                <button type="submit" class="btn btn-primary">确认指派</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- AI分析模态框 -->
+<div id="ai-analysis-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAIAnalysisModal()">&times;</span>
+        <h2>AI分析</h2>
+        <div id="ai-analysis-content">
+            <p>正在分析脚本失败原因，请稍候...</p>
+            <div style="text-align: center; padding: 20px;">
+                <div style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NG分析弹窗 -->
+<div id="ng-analysis-modal" class="modal">
+    <div class="modal-content" style="max-width: 700px; overflow: visible;">
+        <span class="close" onclick="closeNGAnalysisModal()">&times;</span>
+        <h2>NG分析</h2>
+        <form id="ng-analysis-form" onsubmit="submitNGAnalysis(event)">
+            <input type="hidden" id="ng-script-id">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">脚本名称:</label>
+                <input type="text" id="ng-script-name" readonly style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">错误信息:</label>
+                <textarea id="ng-error-message" readonly rows="3" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5;"></textarea>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">原因分类: <span style="color: red;">*</span></label>
+                    <select id="ng-category" required onchange="toggleBugTicketInput()" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="">请选择分类</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">责任小组:</label>
+                    <input type="text" id="ng-team" placeholder="输入责任小组" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+            </div>
+            <div id="bug-ticket-container" style="margin-bottom: 15px; display: none;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">BUG问题单号: <span style="color: red;">*</span></label>
+                <input type="text" id="ng-bug-ticket" placeholder="请输入BUG问题单号" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <p style="font-size: 0.85em; color: #666; margin-top: 4px;">选择BUG原因分类时必须填写BUG问题单号</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修改人:</label>
+                    <div style="position: relative;" class="user-select-container">
+                        <input type="text" id="ng-assignee-search" placeholder="搜索并选择修改人" 
+                               autocomplete="off"
+                               oninput="filterUserList('ng-assignee')" 
+                               onfocus="showUserDropdown('ng-assignee')"
+                               style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <input type="hidden" id="ng-assignee" value="">
+                        <div id="ng-assignee-dropdown" class="user-dropdown" 
+                             style="display: none; position: absolute; top: 100%; left: 0; right: 0; 
+                                    background: white; border: 1px solid #ddd; border-radius: 4px; 
+                                    max-height: 200px; overflow-y: auto; z-index: 10000; box-shadow: 0 4px 12px rgba(0,0,0,0.2);"></div>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">分析人:</label>
+                    <input type="text" id="ng-analyst" placeholder="输入分析人" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">详细原因说明:</label>
+                <textarea id="ng-reason" rows="3" placeholder="请描述NG的详细原因..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">修改建议:</label>
+                <textarea id="ng-suggestion" rows="3" placeholder="请输入修改建议..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn-small" onclick="closeNGAnalysisModal()">取消</button>
+                <button type="submit" class="btn btn-primary">保存分析</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 修复完成弹窗 -->
+<div id="ng-fixed-modal" class="modal">
+    <div class="modal-content" style="max-width: 600px; overflow: visible;">
+        <span class="close" onclick="closeNGFixedModal()">&times;</span>
+        <h2>标记修复完成</h2>
+        <form id="ng-fixed-form" onsubmit="submitNGFixed(event)">
+            <input type="hidden" id="fix-script-id">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">脚本名称:</label>
+                <input type="text" id="fix-script-name" readonly style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复类型:</label>
+                <select id="fix-type" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onchange="toggleGerritInput()">
+                    <option value="script_fix">脚本修复</option>
+                    <option value="env_fix">环境修复</option>
+                    <option value="case_fix">用例修复</option>
+                    <option value="bug_fix">BUG修复</option>
+                    <option value="version_bug">版本BUG</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            <div id="bug-ticket-fix-container" style="margin-bottom: 15px; display: none;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">BUG问题单号: <span style="color: #dc3545;">*</span></label>
+                <input type="text" id="fix-bug-ticket" placeholder="请输入BUG问题单号" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <p style="font-size: 0.85em; color: #666; margin-top: 4px;">选择BUG修复时必须填写BUG问题单号</p>
+            </div>
+            <div id="gerrit-url-container" style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Gerrit评审链接: <span style="color: #dc3545;">*</span></label>
+                <input type="text" id="fix-gerrit-url" placeholder="http://10.99.72.149/c/Pre-archiving-cmwtest/+/xxxx" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <p style="font-size: 0.85em; color: #666; margin-top: 4px;">非环境问题必须填写Gerrit评审链接</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复人:</label>
+                    <div class="searchable-select" style="position: relative;">
+                        <input type="text" id="fix-fixer" placeholder="输入修复人..." oninput="onFixFixerSearch(this.value)" onfocus="showFixFixerDropdown()" onblur="hideFixFixerDropdownDelayed()" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <div id="fix-fixer-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: white; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 10000;"></div>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复小组:</label>
+                    <div class="searchable-select" style="position: relative;">
+                        <input type="text" id="fix-team" placeholder="输入修复小组..." oninput="onFixTeamSearch(this.value)" onfocus="showFixTeamDropdown()" onblur="hideFixTeamDropdownDelayed()" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <div id="fix-team-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: white; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 10000;"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复说明:</label>
+                <textarea id="fix-description" rows="4" placeholder="请描述修复内容..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn-small" onclick="closeNGFixedModal()">取消</button>
+                <button type="submit" class="btn btn-primary">确认修复</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/ng_analysis_extra.js?v={{ range(1, 999999) | random }}"></script>
+<script src="/static/js/ng_analysis.js?v={{ range(1, 999999) | random }}"></script>
+<script src="/static/js/searchable_dropdown.js?v={{ range(1, 999999) | random }}"></script>
+<script>
+// 页面加载完成后立即检查URL参数并更新高优分析tab样式
+(function() {
+    const params = new URLSearchParams(window.location.search);
+    const urlNgStatus = params.get('ng_status');
+    if (urlNgStatus === 'high_priority') {
+        // 立即更新样式
+        const btn = document.getElementById('tab-high-priority');
+        if (btn) {
+            btn.style.cssText = 'padding: 10px 24px; border: none; background: none; cursor: pointer; font-size: 0.95em; border-bottom: 3px solid #9c27b0 !important; color: #333 !important; font-weight: bold !important; transition: all 0.3s; position: relative;';
+        }
+        // 重置其他tab样式
+        const pendingBtn = document.getElementById('tab-pending');
+        if (pendingBtn) {
+            pendingBtn.style.cssText = 'padding: 10px 24px; border: none; background: none; cursor: pointer; font-size: 0.95em; border-bottom: 3px solid transparent !important; color: #666 !important; font-weight: normal !important; transition: all 0.3s;';
+            pendingBtn.classList.remove('active');
+        }
+    }
+})();
+</script>
+<script>
+// 修复弹窗模糊搜索
+let fixModalFixerTimer=null,fixModalTeamTimer=null;
+function onFixFixerSearch(k){const d=document.getElementById('fix-fixer-dropdown');if(!d||!fixedFilterOptions||!fixedFilterOptions.fixers)return;const f=fixedFilterOptions.fixers.filter(function(x){return x.toLowerCase().includes(k.toLowerCase())});if(f.length===0){d.style.display='none';return}d.innerHTML=f.map(function(x){return '<div style="padding:8px 12px;cursor:pointer;border-bottom:1px solid #eee" onmousedown="event.preventDefault();event.stopPropagation();selectFixModalFixer(this)" data-value="'+x+'">'+x+'</div>'}).join('');d.style.display='block'}
+function showFixFixerDropdown(){const d=document.getElementById('fix-fixer-dropdown');if(!d||!fixedFilterOptions||!fixedFilterOptions.fixers)return;d.innerHTML=fixedFilterOptions.fixers.slice(0,20).map(function(x){return '<div style="padding:8px 12px;cursor:pointer" onmousedown="event.preventDefault();event.stopPropagation();selectFixModalFixer(this)" data-value="'+x+'">'+x+'</div>'}).join('');d.style.display='block'}
+function hideFixFixerDropdownDelayed(){fixModalFixerTimer=setTimeout(function(){const d=document.getElementById('fix-fixer-dropdown');if(d)d.style.display='none'},200)}
+function selectFixModalFixer(el){const v=el.getAttribute('data-value');const i=document.getElementById('fix-fixer');const d=document.getElementById('fix-fixer-dropdown');if(i)i.value=v;if(d)d.style.display='none'}
+function onFixTeamSearch(k){const d=document.getElementById('fix-team-dropdown');if(!d||!fixedFilterOptions||!fixedFilterOptions.teams)return;const f=fixedFilterOptions.teams.filter(function(x){return x.toLowerCase().includes(k.toLowerCase())});if(f.length===0){d.style.display='none';return}d.innerHTML=f.map(function(x){return '<div style="padding:8px 12px;cursor:pointer;border-bottom:1px solid #eee" onmousedown="event.preventDefault();event.stopPropagation();selectFixModalTeam(this)" data-value="'+x+'">'+x+'</div>'}).join('');d.style.display='block'}
+function showFixTeamDropdown(){const d=document.getElementById('fix-team-dropdown');if(!d||!fixedFilterOptions||!fixedFilterOptions.teams)return;d.innerHTML=fixedFilterOptions.teams.slice(0,20).map(function(x){return '<div style="padding:8px 12px;cursor:pointer" onmousedown="event.preventDefault();event.stopPropagation();selectFixModalTeam(this)" data-value="'+x+'">'+x+'</div>'}).join('');d.style.display='block'}
+function hideFixTeamDropdownDelayed(){fixModalTeamTimer=setTimeout(function(){const d=document.getElementById('fix-team-dropdown');if(d)d.style.display='none'},200)}
+function selectFixModalTeam(el){const v=el.getAttribute('data-value');const i=document.getElementById('fix-team');const d=document.getElementById('fix-team-dropdown');if(i)i.value=v;if(d)d.style.display='none'}
+</script>
+
+<!-- 批量导入弹窗 -->
+<div id="import-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 24px; border-radius: 8px; width: 500px; max-width: 90%;">
+        <h3 style="margin: 0 0 16px 0;">批量导入NG分析</h3>
+        <div style="margin-bottom: 16px;">
+            <p style="margin: 0 0 8px 0; color: #666;">请上传已填写修改人信息的Excel文件：</p>
+            <input type="file" id="import-file" accept=".xlsx,.xls" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div id="import-progress" style="display: none; margin-bottom: 16px;">
+            <p style="margin: 0 0 8px 0;">正在导入...</p>
+            <div style="background: #f0f0f0; height: 20px; border-radius: 4px; overflow: hidden;">
+                <div id="import-progress-bar" style="background: #28a745; height: 100%; width: 0%; transition: width 0.3s;"></div>
+            </div>
+        </div>
+        <div id="import-result" style="display: none; margin-bottom: 16px; padding: 12px; border-radius: 4px;">
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button onclick="closeImportModal()" style="padding: 8px 16px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;">取消</button>
+            <button onclick="submitImport()" id="import-submit-btn" style="padding: 8px 16px; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer;">开始导入</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// 导出Excel功能
+function exportNGAnalysisExcel() {
+    const version = document.getElementById('version-select').value;
+    const search = document.getElementById('script-search').value;
+    const team = document.getElementById('team-filter').value;
+    const category = document.getElementById('category-filter').value;
+    const failRate = document.getElementById('fail-rate-filter').value;
+    
+    // 构建URL参数
+    let url = `/api/ng-analysis/export?version=${encodeURIComponent(version)}`;
+    if (search) url += `&search=${encodeURIComponent(search)}`;
+    if (team) url += `&team=${encodeURIComponent(team)}`;
+    if (category) url += `&category=${encodeURIComponent(category)}`;
+    if (failRate) url += `&min_fail_rate=${encodeURIComponent(failRate)}`;
+    url += '&exclude_analyzed=true';
+    
+    // 直接下载
+    window.location.href = url;
+}
+
+// 显示导入弹窗
+function showImportModal() {
+    document.getElementById('import-modal').style.display = 'block';
+    document.getElementById('import-file').value = '';
+    document.getElementById('import-progress').style.display = 'none';
+    document.getElementById('import-result').style.display = 'none';
+    document.getElementById('import-submit-btn').disabled = false;
+}
+
+// 关闭导入弹窗
+function closeImportModal() {
+    document.getElementById('import-modal').style.display = 'none';
+}
+
+// 提交导入
+function submitImport() {
+    const fileInput = document.getElementById('import-file');
+    if (!fileInput.files || fileInput.files.length === 0) {
+        alert('请选择要导入的Excel文件');
+        return;
+    }
+    
+    const file = fileInput.files[0];
+    const version = document.getElementById('version-select').value;
+    
+    // 显示进度
+    document.getElementById('import-progress').style.display = 'block';
+    document.getElementById('import-progress-bar').style.width = '30%';
+    document.getElementById('import-result').style.display = 'none';
+    document.getElementById('import-submit-btn').disabled = true;
+    
+    // 创建FormData
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('version', version);
+    
+    // 发送请求
+    fetch('/api/ng-analysis/batch-import', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('import-progress-bar').style.width = '100%';
+        setTimeout(() => {
+            document.getElementById('import-progress').style.display = 'none';
+            
+            const resultDiv = document.getElementById('import-result');
+            resultDiv.style.display = 'block';
+            
+            if (data.success) {
+                resultDiv.style.background = '#d4edda';
+                resultDiv.style.color = '#155724';
+                resultDiv.innerHTML = `
+                    <strong>导入成功!</strong><br>
+                    成功更新: ${data.updated_count} 条<br>
+                    失败: ${data.failed_count} 条
+                    ${data.errors && data.errors.length > 0 ? '<br><small>部分错误: ' + data.errors.slice(0, 3).map(e => '第' + e.row + '行: ' + e.error).join('; ') + '</small>' : ''}
+                `;
+                
+                // 刷新列表
+                setTimeout(() => {
+                    closeImportModal();
+                    loadNGAnalysis();
+                    loadNGStats();
+                }, 1500);
+            } else {
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.color = '#721c24';
+                resultDiv.innerHTML = `<strong>导入失败!</strong><br>${data.message}`;
+            }
+            
+            document.getElementById('import-submit-btn').disabled = false;
+        }, 500);
+    })
+    .catch(error => {
+        document.getElementById('import-progress').style.display = 'none';
+        const resultDiv = document.getElementById('import-result');
+        resultDiv.style.display = 'block';
+        resultDiv.style.background = '#f8d7da';
+        resultDiv.style.color = '#721c24';
+        resultDiv.innerHTML = `<strong>导入失败!</strong><br>网络错误: ${error}`;
+        document.getElementById('import-submit-btn').disabled = false;
+    });
+}
+</script>
+{% endblock %}

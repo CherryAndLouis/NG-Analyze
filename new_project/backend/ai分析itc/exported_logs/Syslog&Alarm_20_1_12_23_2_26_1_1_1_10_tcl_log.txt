@@ -1,0 +1,89 @@
+[2026-05-21 02:58:34] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:58:34] [TestCase] [info] Index: 20.1.12.23.2.26.1,20.1.12.23.2.26.2,20.1.12.23.2.26.3,20.1.12.23.2.26.4,20.1.12.23.2.26.5
+Title: logbuffer分级权限控制
+Level: 3
+Weight: 4
+Module: syslog
+Type: FUN
+Design: logbuffer分级权限控制
+Author: x01418 2023-01-17
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/fc0018b9/Syslog&Alarm_20.1.12.23_10.topo/231684/30.1.12.23_Syslog&Alarm/Syslog&Alarm_20.1.12.23.2.26.1_1_1_10.tcl
+[2026-05-21 02:58:34] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:58:34] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:58:34] [GENERAL] [info] Cannot find diagnosis file for current module "syslog",
+which is "/syslog.dwf"!
+[2026-05-21 02:58:34] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:58:34] [GENERAL] [info] 逻辑设备列表
+DUT HOST
+[2026-05-21 02:58:34] [GENERAL] [info] 逻辑设备类型列表
+DUT CmwV9Device HOST localhost
+[2026-05-21 02:58:34] [GENERAL] [info] 逻辑连接设备列表
+DUT HOST
+[2026-05-21 02:58:34] [GENERAL] [info] 逻辑连接设备接口列表
+DUT PORT1 HOST PORT1
+[2026-05-21 02:58:34] [GENERAL] [info] 逻辑连接接口地址列表
+DUT {PORT1 {}} HOST {PORT1 {}}
+[2026-05-21 02:58:34] [GENERAL] [info] 逻辑连接列表
+0 {HOST PORT1 DUT PORT1}
+[2026-05-21 02:58:34] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-21 02:58:34] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-21 02:58:34] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:58:34] [GENERAL] [info] topo_find called!
+[2026-05-21 02:58:34] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:58:36] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:58:36] [Topology] [info] Name: Syslog&Alarm_20.1.12.23_10.topo
+Description: DUT CmwV9Device
+HOST localhost
+link1, HOST PORT1,  DUT PORT1
+Picture: ./topos/Syslog&Alarm_20.1.12.23_10_20260521025834.png
+Map: DUT <===> DUT1 [10.144.42.27:20784]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+HOST <===> LocalHost_42_28_2
+  PORT1 <----> 0003
+
+Alias: 
+[2026-05-21 02:58:36] [GENERAL] [info] Initializing Local host "HOST" ......
+[2026-05-21 02:58:36] [GENERAL] [info] IP address of logic interface "PORT1" of device "HOST" has configured as "142.103.182.2/16 2003:3CA2::2/64"
+[2026-05-21 02:58:36] [GENERAL] [info] 初始化localhost设备类对象HOST(打开并设置活跃通道)
+[2026-05-21 02:58:36] [GENERAL] [info] Local host "HOST" has been initialized!
+[2026-05-21 02:58:36] [GENERAL] [info] Initializing device "DUT" ......
+[2026-05-21 02:58:40] [Device] [info] DUT ( DUT1 ) : 登录设备 DUT1_231684_42043656 成功！
+[2026-05-21 02:58:41] [Device] [info] DUT ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:58:41] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT" has configured as "142.103.182.1/16 2003:3CA2::1/64"
+[2026-05-21 02:58:54] [GENERAL] [info] Device "DUT" has been initialized!
+[2026-05-21 02:58:54] [Device] [info] 设备版本信息:
+[2026-05-21 02:58:54] [Device] [info] DUT: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:58:54] [Device] [warning] DUT ( DUT1 ) : 设备无法识别的命令：<H3C>end
+[2026-05-21 02:59:00] [Device] [warning] DUT ( DUT1 ) : 设备无法识别的命令：[H3C-luser-manage-test]undo save current-configuration interval
+[2026-05-21 02:59:00] [Device] [warning] DUT ( DUT1 ) : 设备无法识别的命令：[H3C-luser-manage-test]undo snmp-agent
+[2026-05-21 02:59:06] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231684/fc0018b9/Syslog&Alarm_20.1.12.23_10.topo/231684/30.1.12.23_Syslog&Alarm/Syslog&Alarm_20.1.12.23.2.26.1_1_1_10.tcl"! 
+can't read "addr(DUT,PORT0)": no such element in array
+[2026-05-21 02:59:06] [GENERAL] [warning] No Test STEP given in current script!
+[2026-05-21 02:59:11] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:59:11] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:59:11] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:59:12] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-21 02:59:12] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:59:12] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:59:14] [GENERAL] [warning] 逻辑设备DUT没有清除配置!
+[2026-05-21 02:59:14] [GENERAL] [info] Logic device "DUT":Added Configuration is "{telnet server enable} {line vty 0 63?authentication-mode none} {line vty 0 63?user-role network-admin} {line vty 0 63?idle-timeout 0 0} snmp-agent {snmp-agent local-engineid 800063A2802002B286818000000001} {role name test} {role name test?rule 2 permit read write file-path flash:/logfile} {role name test?rule 3 permit read write execute feature filesystem} {role name test?rule 4 permit read write execute feature device} {role name test?rule 5 permit write file-path flash:/write/} {role name test?rule 6 permit execute file-path flash:/execute/} {role name test?rule 13 permit read write execute feature syslog} {role name test?syslog policy deny} {role name test?syslog policy deny?permit syslog read level 4} {local-user test class manage} {local-user test class manage?password hash $h$6$KPj0ErL24W0+axaF$sdWolm0XplDmZSfb21IndZPWZnAfyxmpKZ53hyroq+4OSiuHG8Q4BPD8u6scaDK+AuNTtfXu8YG28llbXk9WCg==} {local-user test class manage?service-type telnet http https} {local-user test class manage?authorization-attribute user-role test} {local-user test class manage?authorization-attribute user-role network-operator} {netconf soap http enable} {netconf soap https enable} {netconf ssh server enable}".
+[2026-05-21 02:59:14] [GENERAL] [info] Logic device "DUT":Deleted Configuration is "".
+[2026-05-21 02:59:15] [TestCase] [info] 测试结论: ER
+[2026-05-21 02:59:15] [TestCase] [info] ERROR: 0
+WARNING: 6
+NOTICE: 0
+[2026-05-21 02:59:15] [TestCase] [info] 配置清除: No
+[2026-05-21 02:59:15] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:59:15] [Device] [info] 设备窗口日志:
+[2026-05-21 02:59:15] [Device] [info] DUT: <a href="DUT1_231684_42043656_20260521025841.log" target="_blank">DUT1_231684_42043656_20260521025841</a><div>&nbsp;</div>
+[2026-05-21 02:59:15] [TestInstrument] [info] TestMaster: <a href="TestMaster_Syslog&Alarm_20.1.12.23.2.26.1_1_1_10_20260521025834.xml" target="_blank">TestMaster_Syslog&Alarm_20.1.12.23.2.26.1_1_1_10_20260521025834</a><div>&nbsp;</div>
+[2026-05-21 02:59:15] [GENERAL] [info] TestCase End

@@ -1,0 +1,60 @@
+# =====================================================================
+# 原子动作：验证 OSPF 邻居状态
+# 描述：在指定接口上启用OSPF，并验证其是否与对端成功建立 Full 状态
+# =====================================================================
+
+# 1. 输入契约 (Schema 定义)
+schema:
+  name: verify_ospf_neighbor
+  parameters:
+    process_id:
+      type: int
+      required: true
+      description: "OSPF 进程号"
+    area_id:
+      type: string
+      required: true
+      default: "0.0.0.0"
+    interface_name:
+      type: string
+      required: true
+      description: "接口引用（从topox获取）"
+      default: "{gl.RT1.PORT1.intf}"    # ⭐ 使用topox中的物理接口
+    expected_state:
+      type: string
+      required: false
+      default: "Full"
+    timeout:
+      type: int
+      required: false
+      default: 10
+
+# 2. 执行步骤 (Tasks)
+tasks:
+  - name: "进入系统视图并配置 OSPF"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospf {{ process_id }}"
+      - "area {{ area_id }}"
+      - "quit"
+      - "interface {{ interface_name }}"
+      - "ospf enable {{ process_id }} area {{ area_id }}"
+      - "return"
+    # ⭐ 关键修改：验证紧跟在配置后面
+    verify:
+      - name: "检查 OSPF 邻居状态表"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospf peer interface {{ interface_name }}"
+        expect_match:
+          - "State\\s*:\\s*{{ expected_state }}"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+  - name: "等待协议报文交互"
+    action: wait
+    time: "{{ timeout }}"
+    # ⭐ 说明：wait类型的步骤通常不需要验证

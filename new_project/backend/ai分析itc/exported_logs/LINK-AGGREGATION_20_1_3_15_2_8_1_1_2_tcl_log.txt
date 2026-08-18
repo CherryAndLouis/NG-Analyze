@@ -1,0 +1,372 @@
+[2026-05-21 02:44:23] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:44:23] [TestCase] [info] Index: 20.1.3.15.2.a.1_1,20.1.3.15.2.a.2_1,20.1.3.15.2.a.3_1,20.1.3.15.2.a.4_1,20.1.3.15.2.a.5_1,20.1.3.15.2.a.6_1,20.1.3.15.2.a.7_1,20.1.3.15.2.a.8_1,
+Title: 聚合成员默认选中功能，聚合隔离功能，最大最小选中口功能，聚合验收down和up功能
+Level: 2
+Weight: 5
+Module: LINK-AGGREGATION
+Type: FUN
+Design: 聚合成员默认选中功能，聚合隔离功能，最大最小选中口功能，聚合验收down和up功能
+Author: wuling05771 2021.05.21
+Limitation: CmwV7Device
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/5e8187e1/LINK-AGGREGATION_20.1.3.15_2.topo/231684/30.1.3.15_LINK-AGGREGATION/LINK-AGGREGATION_20.1.3.15.2.8_1_1_2.tcl
+[2026-05-21 02:44:23] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:44:23] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:44:23] [GENERAL] [info] Cannot find diagnosis file for current module "LINK-AGGREGATION",
+which is "/link-aggregation.dwf"!
+[2026-05-21 02:44:23] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:44:23] [GENERAL] [info] 逻辑设备列表
+DUT1 DUT2
+[2026-05-21 02:44:23] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 02:44:23] [GENERAL] [info] 逻辑连接设备列表
+DUT1 DUT2
+[2026-05-21 02:44:23] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 {PORT1 PORT2} DUT2 {PORT1 PORT2}
+[2026-05-21 02:44:23] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {} PORT2 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-21 02:44:23] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT1 PORT2 DUT2 PORT2}
+[2026-05-21 02:44:23] [GENERAL] [info] 逻辑连接名称列表
+0 {} 1 {}
+[2026-05-21 02:44:23] [GENERAL] [info] 逻辑连接限制列表
+0 p2p 1 p2p
+[2026-05-21 02:44:23] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 02:44:23] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 02:44:23] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 02:44:23] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L2)} {DUT1 PORT2 Ethernet(L2)} {DUT2 PORT1 Ethernet(L2)} {DUT2 PORT2 Ethernet(L2)}"
+[2026-05-21 02:44:23] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 02:44:23] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 02:44:23] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:44:23] [GENERAL] [info] topo_find called!
+[2026-05-21 02:44:23] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:44:24] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:44:24] [Topology] [info] Name: LINK-AGGREGATION_20.1.3.15_2
+Description: DUT1		CmwV9Device
+DUT2		CmwV9Device
+DUT1 PORT1, DUT2 PORT1 ,p2p
+DUT1 PORT2, DUT2 PORT2 ,p2p
+Picture: ./topos/LINK-AGGREGATION_20.1.3_20260521024423.png
+Map: DUT1 <===> RT5 [10.144.42.53:20304]
+  PORT1 <----> Ten-GigabitEthernet2/0/1
+  PORT2 <----> Ten-GigabitEthernet2/0/2
+DUT2 <===> DUT1 [10.144.42.53:20336]
+  PORT1 <----> Ten-GigabitEthernet2/0/3
+  PORT2 <----> Ten-GigabitEthernet2/0/4
+
+Alias: 
+[2026-05-21 02:44:24] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:44:28] [Device] [info] DUT1 ( RT5 ) : 登录设备 RT5_231684_42044205 成功！
+[2026-05-21 02:44:29] [Device] [info] DUT1 ( RT5 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:44:29] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "217.186.0.1/16 3C49:5BE2:4984:DA01::1/64"
+[2026-05-21 02:44:29] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "215.220.0.1/16 22AE:1EB7:C39F:B92::1/64"
+[2026-05-21 02:44:53] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:44:53] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 02:44:57] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42044205 成功！
+[2026-05-21 02:44:58] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-21 02:44:58] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "217.186.65.66/16 3C49:5BE2:4984:DA01:A222:5CF3:9723:AB0C/64"
+[2026-05-21 02:44:58] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "215.220.60.88/16 22AE:1EB7:C39F:B92:F0AF:65EE:51E6:340D/64"
+[2026-05-21 02:45:22] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 02:45:22] [Device] [info] 设备版本信息:
+[2026-05-21 02:45:22] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:45:24] [Step] [info] Index: 1
+Description: DUT1上配置二层动态聚合口，只加入一个成员口聚合能正常选中
+[2026-05-21 02:45:26] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-21 02:45:27] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]link-aggregation mode  dynamic
+[2026-05-21 02:45:27] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]link-aggregation ignore  speed
+[2026-05-21 02:45:28] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/1]dis link-aggregation verbose  Bridge-Aggregation  1
+[2026-05-21 02:45:28] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis link-aggregation verbose  Bridge-Aggregation  1" -include "S&#92;&#92;s+32768"  -checkreturn Lagglog failed!
+[2026-05-21 02:45:28] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-21 02:45:31] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/1]dis link-aggregation verbose  Bridge-Aggregation  1
+[2026-05-21 02:45:31] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis link-aggregation verbose  Bridge-Aggregation  1" -include "S&#92;&#92;s+32768"  -checkreturn Lagglog failed!
+[2026-05-21 02:45:31] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-21 02:45:33] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/1]dis link-aggregation verbose  Bridge-Aggregation  1
+[2026-05-21 02:45:33] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis link-aggregation verbose  Bridge-Aggregation  1" -include "S&#92;&#92;s+32768"  -checkreturn Lagglog failed!
+[2026-05-21 02:45:33] [GENERAL] [info] 等待2 秒后,进行第3 次重复检查
+[2026-05-21 02:45:35] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/1]dis link-aggregation verbose  Bridge-Aggregation  1
+[2026-05-21 02:45:35] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis link-aggregation verbose  Bridge-Aggregation  1" -include "S&#92;&#92;s+32768"  -checkreturn Lagglog failed!
+[2026-05-21 02:45:35] [GENERAL] [info] 等待2 秒后,进行第4 次重复检查
+[2026-05-21 02:45:38] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/1]dis link-aggregation verbose  Bridge-Aggregation  1
+[2026-05-21 02:45:38] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis link-aggregation verbose  Bridge-Aggregation  1" -include "S&#92;&#92;s+32768"  -checkreturn Lagglog failed!
+[2026-05-21 02:45:38] [GENERAL] [info] 等待2 秒后,进行第5 次重复检查
+[2026-05-21 02:45:40] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/1]dis link-aggregation verbose  Bridge-Aggregation  1
+[2026-05-21 02:45:40] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis link-aggregation verbose  Bridge-Aggregation  1" -include "S&#92;&#92;s+32768"  -checkreturn Lagglog failed!
+[2026-05-21 02:45:40] [GENERAL] [info] 等待2 秒后,进行第6 次重复检查
+[2026-05-21 02:45:42] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/1]dis link-aggregation verbose  Bridge-Aggregation  1
+[2026-05-21 02:45:42] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis link-aggregation verbose  Bridge-Aggregation  1" -include "S&#92;&#92;s+32768"  -checkreturn Lagglog failed!
+[2026-05-21 02:45:42] [Check] [info] Index: 1.1
+Description: 二层聚合成员口Ten-GigabitEthernet2/0/1能正常选中
+Result: failed
+[2026-05-21 02:45:42] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "LINK-AGGREGATION表项信息为$Lagglog"
+[2026-05-21 02:45:42] [GENERAL] [info] 测试调试信息：  LINK-AGGREGATION表项信息为-1
+[2026-05-21 02:45:42] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: dis link-aggregation verbose  Bridge-Aggregation  1, screen: dis link-aggregation verbose  Bridge-Aggregation  1                                                            ^ % Wrong parameter found at '^' position.[H3C-Ten-GigabitEthernet2/0/1]}
+[2026-05-21 02:45:42] [Step] [info] Index: 2
+Description: 关闭聚合成员端口缺省选中功能，成员口无法选中
+[2026-05-21 02:45:44] [Check] [info] Index: 2.1
+Description: 二层聚合成员口Ten-GigabitEthernet2/0/1不选中
+Result: skip
+[2026-05-21 02:45:44] [Check] [info] Index: 2.2
+Description: 二层聚合成员口不选中原因显示正确
+Result: skip
+[2026-05-21 02:45:44] [Step] [info] Index: 3
+Description: 打开聚合成员端口缺省选中功能，成员口能选中
+[2026-05-21 02:45:45] [Check] [info] Index: 3.1
+Description: 二层聚合成员口Ten-GigabitEthernet2/0/1能正常选中
+Result: skip
+[2026-05-21 02:45:45] [Step] [info] Index: 4
+Description: 配置去配置聚合边缘端口，聚合成员口状态正确
+[2026-05-21 02:45:47] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]lacp edge-port
+[2026-05-21 02:45:47] [Check] [info] Index: 4.1
+Description: 配置聚合边缘端口，没有收到聚合报文，状态为I
+Result: skip
+[2026-05-21 02:45:49] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]undo lacp edge-port
+[2026-05-21 02:45:49] [Check] [info] Index: 4.2
+Description: 去配置聚合边缘端口，没有收到聚合报文，状态为S
+Result: skip
+[2026-05-21 02:45:49] [Step] [info] Index: 5
+Description: 两端同时配置二层动态聚合口，两端聚合能正常选中
+[2026-05-21 02:45:51] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]link-aggregation mode dynamic
+[2026-05-21 02:45:52] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]link-aggregation ignore  speed
+[2026-05-21 02:45:52] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-21 02:45:56] [Check] [info] Index: 5.1
+Description: 二层聚合能正常选中
+Result: skip
+[2026-05-21 02:45:56] [Step] [info] Index: 6
+Description: DUT2上二层聚合口vlan配置与成员口不一致，配置忽略vlan功能，两端聚合能正常选中
+[2026-05-21 02:45:56] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 6!No check of this step will be implement!
+[2026-05-21 02:45:56] [Step] [info] Index: 7
+Description: DUT2上Ten-GigabitEthernet2/0/3端口配置聚合优先级，两端聚合能正常选中
+[2026-05-21 02:45:58] [Check] [info] Index: 7.1
+Description: 成员口Ten-GigabitEthernet2/0/3能正常选中，优先级为0
+Result: skip
+[2026-05-21 02:46:00] [Check] [info] Index: 7.2
+Description: 成员口Ten-GigabitEthernet2/0/3能正常选中，优先级为32768
+Result: skip
+[2026-05-21 02:46:00] [Step] [info] Index: 8
+Description: 开启聚合流量隔离功能，本地成员口都不选中
+[2026-05-21 02:46:16] [GENERAL] [info] 02:46:16 : WAIT等待 30s...
+[2026-05-21 02:46:16] [Check] [info] Index: 8.1
+Description: DUT1上二层聚合都不能正常选中
+Result: skip
+[2026-05-21 02:46:16] [Check] [info] Index: 8.2
+Description: DUT1上二层聚合成员口不选中原因显示正确
+Result: skip
+[2026-05-21 02:46:16] [Step] [info] Index: 9
+Description: 关闭聚合流量隔离功能，本地成员口都选中
+[2026-05-21 02:46:48] [GENERAL] [info] 02:46:48 : WAIT等待 30s...
+[2026-05-21 02:46:48] [Check] [info] Index: 9.1
+Description: DUT1上二层聚合能正常选中
+Result: skip
+[2026-05-21 02:46:48] [Check] [info] Index: 9.2
+Description: DUT2上二层聚合能正常选中
+Result: skip
+[2026-05-21 02:46:48] [Step] [info] Index: 10
+Description: 修改聚合的工作模式为 lacp mode passive，成员口状态正确
+[2026-05-21 02:47:08] [Check] [info] Index: 10.1
+Description: 修改聚合的工作模式为 lacp mode passive,DUT1上二层聚合不能正常选中
+Result: skip
+[2026-05-21 02:47:08] [Check] [info] Index: 10.2
+Description: 修改聚合的工作模式为 lacp mode passive，DUT2上二层聚合不能正常选中
+Result: skip
+[2026-05-21 02:47:12] [Check] [info] Index: 10.3
+Description: 修改聚合的工作模式为 lacp mode active，DUT1上二层聚合能正常选中
+Result: skip
+[2026-05-21 02:47:12] [Check] [info] Index: 10.4
+Description: 修改聚合的工作模式为 lacp mode active，DUT2上二层聚合能正常选中
+Result: skip
+[2026-05-21 02:47:12] [Step] [info] Index: 11
+Description: 配置最大选中口数为1，其中有一个成员口无法选中
+[2026-05-21 02:47:14] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]link-aggregation selected-port  maximum 1
+[2026-05-21 02:47:14] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:47:14] [Check] [info] Index: 11.1
+Description: 配置最大选中口数为1，其中有一个成员口无法选中
+Result: skip
+[2026-05-21 02:47:14] [Check] [info] Index: 11.2
+Description: DUT1上二层聚合成员口不选中原因显示正确
+Result: skip
+[2026-05-21 02:47:14] [Step] [info] Index: 12
+Description: 配置最大选中口数为2，成员口都能选中
+[2026-05-21 02:47:16] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]link-aggregation selected-port  maximum 2
+[2026-05-21 02:47:16] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:47:16] [Check] [info] Index: 12.1
+Description: DUT2上二层聚合能正常选中
+Result: skip
+[2026-05-21 02:47:18] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]undo link-aggregation selected-port  maximum
+[2026-05-21 02:47:18] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:47:18] [Step] [info] Index: 13
+Description: 配置最小选中口数为3，成员口都不能选中
+[2026-05-21 02:47:20] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]link-aggregation selected-port  minimum  3
+[2026-05-21 02:47:20] [Check] [info] Index: 13.1
+Description: DUT1上二层聚合都不能正常选中
+Result: skip
+[2026-05-21 02:47:20] [Check] [info] Index: 13.2
+Description: DUT1上二层聚合成员口不选中原因显示正确
+Result: skip
+[2026-05-21 02:47:20] [Step] [info] Index: 14
+Description: 配置最小选中口数为1，成员口都能选中
+[2026-05-21 02:47:22] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]link-aggregation selected-port  minimum  1
+[2026-05-21 02:47:22] [Check] [info] Index: 14.1
+Description: DUT1上二层聚合都能正常选中
+Result: skip
+[2026-05-21 02:47:22] [Step] [info] Index: 15
+Description: 删除最小选中口配置，成员口都能选中
+[2026-05-21 02:47:24] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]undo link-aggregation selected-port  minimum
+[2026-05-21 02:47:25] [Check] [info] Index: 15.1
+Description: DUT1上二层聚合都能正常选中
+Result: skip
+[2026-05-21 02:47:25] [Step] [info] Index: 16
+Description: DUT1的聚合口1上配置延时down为20s，成员口down后，聚合口20s后才down
+[2026-05-21 02:47:29] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]link-delay down 20
+[2026-05-21 02:47:29] [GENERAL] [info] 02:47:29 : WAIT等待 2s...
+[2026-05-21 02:47:30] [Check] [info] Index: 16.1
+Description: DUT1上二层聚合不能正常选中
+Result: skip
+[2026-05-21 02:47:30] [Check] [info] Index: 16.2
+Description: DUT1上二层聚合没有立即down，还是UP状态
+Result: skip
+[2026-05-21 02:47:30] [GENERAL] [info] 02:47:30 : WAIT等待 20s...
+[2026-05-21 02:47:30] [Check] [info] Index: 16.3
+Description: 等待20S后，DUT1上聚合口down
+Result: skip
+[2026-05-21 02:47:30] [Step] [info] Index: 17
+Description: DUT1的聚合口1上配置延时UP为20s，成员口UP后，聚合口20s后才UP
+[2026-05-21 02:47:32] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]link-delay up 20
+[2026-05-21 02:47:33] [Check] [info] Index: 17.1
+Description: DUT1上二层聚合能正常选中
+Result: skip
+[2026-05-21 02:47:33] [Check] [info] Index: 17.2
+Description: DUT1上二层聚合没有立即UP，还是DOWN状态
+Result: skip
+[2026-05-21 02:47:33] [GENERAL] [info] 02:47:33 : WAIT等待 20s...
+[2026-05-21 02:47:33] [Check] [info] Index: 17.3
+Description: 等待20S后，DUT1上聚合口UP
+Result: skip
+[2026-05-21 02:47:33] [Step] [info] Index: 18
+Description: DUT1的聚合口1上配置延时UP为30s，成员口震荡后，定时器没超时，删除聚合口
+[2026-05-21 02:47:35] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]link-delay down 0
+[2026-05-21 02:47:37] [Check] [info] Index: 18.1
+Description: DUT1上二层聚合能正常选中
+Result: skip
+[2026-05-21 02:47:37] [Check] [info] Index: 18.2
+Description: DUT1上二层聚合没有立即UP，还是DOWN状态
+Result: skip
+[2026-05-21 02:47:37] [Device] [warning] DUT1 ( RT5 ) : 设备无法识别的命令：[H3C]undo interface Bridge-Aggregation1
+[2026-05-21 02:47:37] [Check] [info] Index: 18.3
+Description: 定时器没有超时前，删除聚合组,Ten-GigabitEthernet2/0/2物理口状态为UP
+Result: skip
+[2026-05-21 02:47:37] [Step] [info] Index: 19
+Description: 修改二层聚合口上的mac值，mac值修改成功
+[2026-05-21 02:47:39] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]mac-address 1-1-1
+[2026-05-21 02:47:39] [Check] [info] Index: 19.1
+Description: 显示二层聚合口信息，mac值修改成功为1-1-1
+Result: skip
+[2026-05-21 02:47:41] [Check] [info] Index: 19.2
+Description: 显示二层聚合口信息，mac值恢复为桥mac
+Result: skip
+[2026-05-21 02:47:42] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]undo interface Bridge-Aggregation  1
+[2026-05-21 02:47:42] [Step] [info] Index: 20
+Description: DUT1上创建三层聚合口，三层口加入聚合组，可以正常选中
+[2026-05-21 02:47:53] [Check] [info] Index: 20.1
+Description: 三层聚合口都能选中
+Result: skip
+[2026-05-21 02:47:53] [Step] [info] Index: 21
+Description: 三层聚合口配置ip地址，可以ping通
+[2026-05-21 02:47:56] [Check] [info] Index: 21.1
+Description: DUT1可以ping通DUT2
+Result: skip
+[2026-05-21 02:47:56] [Step] [info] Index: 22
+Description: 修改三层聚合口上的mtu值，可以ping通
+[2026-05-21 02:48:00] [Check] [info] Index: 22.1
+Description: 显示三层聚合口信息，MUT值为46
+Result: skip
+[2026-05-21 02:48:00] [Check] [info] Index: 22.2
+Description: 修改三层聚合口上的mtu值，DUT1可以ping通DUT2
+Result: skip
+[2026-05-21 02:48:00] [Step] [info] Index: 23
+Description: 修改三层聚合口上的bandwidth值，可以ping通
+[2026-05-21 02:48:03] [Check] [info] Index: 23.1
+Description: 显示三层聚合口信息，bandwidth值为1
+Result: skip
+[2026-05-21 02:48:03] [Check] [info] Index: 23.2
+Description: 修改三层聚合口上的bandwidth值，DUT1可以ping通DUT2
+Result: skip
+[2026-05-21 02:48:03] [Step] [info] Index: 24
+Description: 修改三层聚合口description，修改成功
+[2026-05-21 02:48:04] [Check] [info] Index: 24.1
+Description: 显示三层聚合口信息，description修改成功
+Result: skip
+[2026-05-21 02:48:06] [Check] [info] Index: 24.2
+Description: 显示三层聚合口信息，description恢复默认值
+Result: skip
+[2026-05-21 02:48:06] [Step] [info] Index: 25
+Description: 1:1主备模式静态聚合功能
+[2026-05-21 02:48:10] [Check] [info] Index: 25.1
+Description: 1:1主备模式静态聚合成员P角色选中状态为选中
+Result: skip
+[2026-05-21 02:48:10] [Check] [info] Index: 25.2
+Description: 1:1主备模式静态聚合成员S角色选中状态为非选中
+Result: skip
+[2026-05-21 02:48:11] [Check] [info] Index: 25.3
+Description: S角色端口的状态变成down
+Result: skip
+[2026-05-21 02:48:14] [Check] [info] Index: 25.4
+Description: shutdown Ten-GigabitEthernet2/0/2配置为主接口，备接口选中
+Result: skip
+[2026-05-21 02:48:17] [Check] [info] Index: 25.5
+Description: undo shutdown Ten-GigabitEthernet2/0/2配置为主接口，定时器超时前，S角色选中状态为选中
+Result: skip
+[2026-05-21 02:48:17] [GENERAL] [info] 02:48:17 : WAIT等待 3Os...
+[2026-05-21 02:48:17] [Check] [info] Index: 25.6
+Description: undo shutdown Ten-GigabitEthernet2/0/2配置为主接口，定时器超时后，P角色选中状态为选中
+Result: skip
+[2026-05-21 02:48:17] [Check] [info] Index: 25.7
+Description: undo shutdown Ten-GigabitEthernet2/0/2配置为主接口，定时器超时后，S角色选中状态为非选中
+Result: skip
+[2026-05-21 02:48:17] [Step] [info] Index: 26
+Description: 清除聚合报文统计信息
+[2026-05-21 02:48:18] [Check] [info] Index: 26.1
+Description: 显示聚合报文统计信息，Received报文不为0
+Result: skip
+[2026-05-21 02:48:18] [Check] [info] Index: 26.2
+Description: 显示聚合报文统计信息，Sent报文不为0
+Result: skip
+[2026-05-21 02:48:19] [Check] [info] Index: 26.3
+Description: 清除聚合报文统计信息后，显示聚合报文统计信息，Received报文为0
+Result: skip
+[2026-05-21 02:48:21] [Check] [info] Index: 26.4
+Description: 清除聚合报文统计信息后，显示聚合报文统计信息，Sent报文为0
+Result: skip
+[2026-05-21 02:48:35] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:35] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:35] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:48:36] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:48:36] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:48:36] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:48:42] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:42] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:42] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:48:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:48:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:48:43] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:48:49] [GENERAL] [info] 
+[2026-05-21 02:48:49] [TestCase] [info] CHECK项执行时间: 14.205s
+[2026-05-21 02:48:49] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:48:49] [TestCase] [info] ERROR: 0
+WARNING: 30
+NOTICE: 1
+[2026-05-21 02:48:49] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:48:49] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:48:49] [Device] [info] 设备窗口日志:
+[2026-05-21 02:48:49] [Device] [info] DUT1: <a href="RT5_231684_42044205_20260521024429.log" target="_blank">RT5_231684_42044205_20260521024429</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42044205_20260521024458.log" target="_blank">DUT1_231684_42044205_20260521024458</a><div>&nbsp;</div>
+[2026-05-21 02:48:49] [TestInstrument] [info] TestMaster: <a href="TestMaster_LINK-AGGREGATION_20.1.3.15.2.8_1_1_2_20260521024423.xml" target="_blank">TestMaster_LINK-AGGREGATION_20.1.3.15.2.8_1_1_2_20260521024423</a><div>&nbsp;</div>
+[2026-05-21 02:48:49] [GENERAL] [info] TestCase End

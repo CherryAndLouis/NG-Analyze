@@ -1,0 +1,859 @@
+[2026-05-20 23:53:03] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:53:03] [TestCase] [info] Index: 20.1.5.18.2.1.1,20.1.5.18.2.1.2,20.1.5.18.2.1.3,20.1.5.18.2.1.4,20.1.5.18.2.1.6,20.1.5.18.2.1.7,20.1.5.18.2.1.8,20.1.5.18.2.1.9,20.1.5.18.2.1.10,20.1.5.18.2.1.11,20.1.5.18.2.2.1,20.1.5.18.2.2.3,20.1.5.18.2.2.6
+Title: 检查GR结束后，数据库是否同步
+Level: 3
+Weight: 3
+Module: ISIS-GR
+Type: FUN
+Design: 2.1.1	检查GR完成后,数据库是否同步
+2.1.2	配置suppress-sa,SA/RR位置位情况
+2.1.3	更改graceful-restart interval,查看interval 是否生效
+2.1.4	检查GR过程中，ipv4数据包转发是否正常
+2.1.6	配置接口/区域/domain验证，检查GR情况
+2.1.7	网络类型为P2P时,GR过程中,LSDB是否同步
+2.1.8	GR过程中网络发生变化，GR设备主备倒换后是否能够正确更新LSDB
+2.1.9	新的TLV中Remaining Time参数的测试
+2.1.10	LSP分片扩展，大路由的情况下,GR测试
+2.1.11	ISIS支持keychain认证支持GR
+2.2.1	在SA置位期间,邻居设备是否向重起设备转发报文
+2.2.3	检查广播网中，被选举为临时DIS 的GR Helper　发送Hello RA置位后，是否同步LSDB
+2.2.6	更改Helper　LSDB，检查GR情况
+Author: wangpengyu YS1576 2020.2.13
+Limitation: 
+Version: 2.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/92155907/ISIS-GR_20.1.5.18_1.topo/231681/30.1.5.18_ISIS-GR/ISIS-GR_20.1.5.18.2.1_1.tcl
+[2026-05-20 23:53:03] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:53:03] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:53:03] [GENERAL] [info] Cannot find diagnosis file for current module "ISIS-GR",
+which is "/isis-gr.dwf"!
+[2026-05-20 23:53:03] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:53:03] [GENERAL] [info] 逻辑设备列表
+RTB RTC DUT RTA
+[2026-05-20 23:53:03] [GENERAL] [info] 逻辑设备类型列表
+RTB CmwV9Device RTC CmwV9Device DUT CmwV9Device RTA CmwV9Device
+[2026-05-20 23:53:03] [GENERAL] [info] 逻辑连接设备列表
+RTB RTC DUT RTA
+[2026-05-20 23:53:03] [GENERAL] [info] 逻辑连接设备接口列表
+RTB PORT2 RTC PORT3 DUT {PORT3 PORT1 PORT2} RTA PORT1
+[2026-05-20 23:53:03] [GENERAL] [info] 逻辑连接接口地址列表
+RTB {PORT2 {}} RTC {PORT3 {}} DUT {PORT1 {} PORT2 {} PORT3 {}} RTA {PORT1 {}}
+[2026-05-20 23:53:03] [GENERAL] [info] 逻辑连接列表
+0 {DUT PORT1 RTA PORT1} 1 {DUT PORT2 RTB PORT2} 2 {DUT PORT3 RTC PORT3}
+[2026-05-20 23:53:03] [GENERAL] [info] 逻辑连接名称列表
+0 link3 1 link4 2 link5
+[2026-05-20 23:53:03] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {}
+[2026-05-20 23:53:03] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:53:03] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:53:03] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:53:03] [GENERAL] [info] TestCase map limit IntfType: ""
+[2026-05-20 23:53:03] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:53:03] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:53:03] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:53:03] [GENERAL] [info] topo_find called!
+[2026-05-20 23:53:03] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:53:06] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:53:06] [Topology] [info] Name: ISIS-GR_20.1.5.18_1
+Description: DUT  CmwV9Device
+RTA  CmwV9Device
+RTB  CmwV9Device
+RTC  CmwV9Device
+link3, DUT PORT1, RTA PORT1
+link4, DUT PORT2, RTB PORT2
+link5, DUT PORT3, RTC PORT3
+Picture: ./topos/ISIS-GR_20.1.5_20260520235303.png
+Map: RTB <===> RTB [10.141.187.230:20160]
+  PORT2 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/0)
+RTC <===> RTA [10.141.187.230:20192]
+  PORT3 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)
+DUT <===> DUT [10.141.187.230:20176,10.141.187.230:20177]
+  PORT1 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/2)
+  PORT2 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/1)
+  PORT3 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+RTA <===> RTC [10.141.187.230:20144]
+  PORT1 <----> Vlan-Interface2005(Ten-GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-20 23:53:06] [GENERAL] [info] Initializing device "DUT" ......
+[2026-05-20 23:53:09] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231681_42041725_2 成功！
+[2026-05-20 23:53:14] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231681_42041725 成功！
+[2026-05-20 23:53:15] [Device] [info] DUT ( DUT ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 23:53:15] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT" has configured as "197.175.135.60/16 3132:F6FD:B7D7:2312:6AF4:1A61:DFD:9FF2/64"
+[2026-05-20 23:53:15] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT" has configured as "215.85.23.131/16 25A8:1BB5:8403:EAD8:A723:73AC:28CF:65EB/64"
+[2026-05-20 23:53:15] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT" has configured as "201.177.94.36/16 38BE:B682:4FD2:97:6A39:1F59:1F1D:9109/64"
+[2026-05-20 23:53:30] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:53:32] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:53:33] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:53:33] [GENERAL] [info] Device "DUT" has been initialized!
+[2026-05-20 23:53:33] [GENERAL] [info] Initializing device "RTA" ......
+[2026-05-20 23:53:36] [Device] [info] RTA ( RTC ) : 登录设备 RTC_231681_42041725 成功！
+[2026-05-20 23:53:38] [Device] [info] RTA ( RTC ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:53:38] [GENERAL] [info] IP address of logic interface "PORT1" of device "RTA" has configured as "215.85.0.1/16 25A8:1BB5:8403:EAD8::1/64"
+[2026-05-20 23:53:52] [GENERAL] [info] Device "RTA" has been initialized!
+[2026-05-20 23:53:52] [GENERAL] [info] Initializing device "RTB" ......
+[2026-05-20 23:53:55] [Device] [info] RTB ( RTB ) : 登录设备 RTB_231681_42041725 成功！
+[2026-05-20 23:53:56] [Device] [info] RTB ( RTB ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:53:56] [GENERAL] [info] IP address of logic interface "PORT2" of device "RTB" has configured as "201.177.0.1/16 38BE:B682:4FD2:97::1/64"
+[2026-05-20 23:54:10] [GENERAL] [info] Device "RTB" has been initialized!
+[2026-05-20 23:54:10] [GENERAL] [info] Initializing device "RTC" ......
+[2026-05-20 23:54:13] [Device] [info] RTC ( RTA ) : 登录设备 RTA_231681_42041725 成功！
+[2026-05-20 23:54:15] [Device] [info] RTC ( RTA ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-20 23:54:15] [GENERAL] [info] IP address of logic interface "PORT3" of device "RTC" has configured as "197.175.0.1/16 3132:F6FD:B7D7:2312::1/64"
+[2026-05-20 23:54:29] [GENERAL] [info] Device "RTC" has been initialized!
+[2026-05-20 23:54:29] [Device] [info] 设备版本信息:
+[2026-05-20 23:54:29] [Device] [info] DUT: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTA: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTB: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTC: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:54:29] [Step] [info] Index: 1
+Description: DUT,RTB,RTC,RTA建立isis邻居关系,DUT为restart。
+[2026-05-20 23:55:59] [GENERAL] [info] Custom check arguments DUT getISISPeerInfo -procID $isisPro1 -systemId systemID1 -state state1
+		    DUT getISISPeerInfo -procID $isisPro2 -systemId systemID2 -state state2
+		    DUT getISISPeerInfo -procID $isisPro3 -systemId systemID3 -state state3
+		    expr [string equal -nocase [lindex $state1 [lsearch $systemID1 $rtaSysId]] "Up" ]& [string equal -nocase [lindex $state2 [lsearch $systemID2 $rtbSysId]] "Up" ]& [string equal -nocase [lindex $state3 [lsearch $systemID3 $rtcSysId]] "Up" ] passed!
+[2026-05-20 23:55:59] [Check] [info] Index: 1.1
+Description: DUT上能查询到三个isis邻居正常up
+Result: passed
+[2026-05-20 23:56:00] [GENERAL] [info] Custom check arguments DUT getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID11
+		DUT getISISLsdbInfo -procID 2 -level 2 -LSPID LSPID12
+		DUT getISISLsdbInfo -procID 3 -level 2 -LSPID LSPID13
+		RTA getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID21
+		RTB getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID31
+		RTC getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID41
+		expr [lsearch $LSPID11 $rtaSysId.00-00] != -1 &[lsearch $LSPID12 $rtbSysId.00-00] != -1 &[lsearch $LSPID13 $rtcSysId.00-00] != -1 passed!
+[2026-05-20 23:56:00] [Check] [info] Index: 1.2
+Description: DUT上能查询lsdb同步正常,DUTisis 1 2 3 分别存在 RTA RTB RTC 的lsp信息
+Result: passed
+[2026-05-20 23:56:01] [GENERAL] [info] Custom check arguments DUT getISISGRStatusInfo -procID $isisPro3 -restartT1 restart1 -t1Count t1Ct -restartT2 restart2 -restartT3 restart3
+		expr [string equal -nocase $restart1 "10" ]
+		expr [string equal -nocase $t1Ct "5"]
+		expr [string equal -nocase $restart2 "100" ]
+		expr [string equal -nocase $restart3 "500" ] passed!
+[2026-05-20 23:56:01] [Check] [info] Index: 1.3
+Description: ISIS3了更改graceful-restart interval,查看interval 是否生效
+Result: passed
+[2026-05-20 23:56:05] [Step] [info] Index: 2
+Description: 对DUT进行主备倒换，观察DUT和RTA RTB RTC的路由信息
+[2026-05-20 23:56:06] [Device] [info] DUT ( DUT ) : 进行主备倒换
+[2026-05-20 23:56:10] [Device] [info] DUT ( DUT ) : 复位接口板:0
+[2026-05-20 23:56:36] [GENERAL] [info] 测试调试信息：  当前窗口 DUT_231681_42041725_2 为备用主控，需登陆后切换至主用主控
+[2026-05-20 23:57:18] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：drv_dev_bm_LCS_HandleRemove 4simware9 login DUT_231681_42041725_2
+[2026-05-21 00:00:49] [GENERAL] [info] 测试调试信息：  接口板复位正在进行 210 / 300
+[2026-05-21 00:01:55] [Device] [info] DUT ( DUT ) : 复位接口板成功
+[2026-05-21 00:01:56] [GENERAL] [info] Custom check arguments DUT getISISRouteInfo -procID 1 -level 2 -version 4 -destination destination1
+		DUT getISISRouteInfo -procID 2 -level 2 -version 4 -destination destination2
+		DUT getISISRouteInfo -procID 3 -level 2 -version 4 -destination destination3
+		
+		expr [ regexp -nocase $loopback_add2/$mask_32 $destination1 ]&[ regexp -nocase $loopback_add3/$mask_32 $destination2 ]&[ regexp -nocase $loopback_add4/$mask_32 $destination3 ] passed!
+[2026-05-21 00:01:56] [Check] [info] Index: 2.1
+Description: DUT1上能学到RTA RTB RTC通告的loopback的路由
+Result: passed
+[2026-05-21 00:01:57] [GENERAL] [info] Custom check arguments RTA getFIBInfo -dstEntry dstEntry1
+		expr [ regexp -nocase $loopback_add1/$mask_32 $dstEntry1 ] passed!
+[2026-05-21 00:01:57] [Check] [info] Index: 2.2
+Description: GR过程中 helper (RTA ) fib仍存在从DUT上通告的路由
+Result: passed
+[2026-05-21 00:03:10] [GENERAL] [info] Custom check arguments RTA chkPing -source $loopback_add2 -target $loopback_add3 passed!
+[2026-05-21 00:03:10] [Check] [info] Index: 2.3
+Description: DUTGR过程中 ,RTA ping RTB正常不丢包，源地址RTA  loopback1，目的地址RTB loopback2
+Result: passed
+[2026-05-21 00:03:10] [GENERAL] [info] Custom check arguments DUT getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID11
+		RTA getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID21
+		expr [lsearch $LSPID11 $rtaSysId.00-00] != -1 &[lsearch $LSPID21 $dutSysId1.00-00] != -1 passed!
+[2026-05-21 00:03:10] [Check] [info] Index: 2.4
+Description: DUTGR过程中 ,校验RTA DUT（p2p） ISIS1 lsdb同步
+Result: passed
+[2026-05-21 00:03:12] [GENERAL] [info] Custom check arguments RTC getISISLsdbInfo -procID 3 -level 1 -verboseF 1 -lspID 0000.0000.0003.00-00 -IPInternal IPInternal
+		expr [ regexp -nocase $loopback_add0 $IPInternal ] passed!
+[2026-05-21 00:03:12] [Check] [info] Index: 2.5
+Description: 关闭RTC isis接口 查看RTC 数据中仍保留DUT上路由信息loopback
+Result: passed
+[2026-05-21 00:03:17] [Step] [info] Index: 3
+Description: 对DUT进行主备倒换，观察DUT和RTA RTB RTC的路由信息
+[2026-05-21 00:03:18] [Device] [info] DUT ( DUT ) : 等待主备倒换完毕
+[2026-05-21 00:03:29] [GENERAL] [info] 测试调试信息：  倒换正在进行 11 / 800
+[2026-05-21 00:03:41] [GENERAL] [info] 测试调试信息：  倒换正在进行 23 / 800
+[2026-05-21 00:03:41] [Device] [info] DUT ( DUT ) : 主备倒换成功
+[2026-05-21 00:03:43] [GENERAL] [info] Custom check arguments DUT getISISPeerInfo -procID $isisPro1 -systemId systemID1 -state state1
+		    DUT getISISPeerInfo -procID $isisPro2 -systemId systemID2 -state state2
+		    DUT getISISPeerInfo -procID $isisPro3 -systemId systemID13 -state state3
+		    expr [string equal -nocase [lindex $state1 [lsearch $systemID1 $rtaSysId]] "Up" ]& [string equal -nocase [lindex $state2 [lsearch $systemID2 $rtbSysId]] "Up" ]& [string equal -nocase [lindex $state3 [lsearch $systemID3 $rtcSysId]] "Up" ] passed!
+[2026-05-21 00:03:43] [Check] [info] Index: 3.1
+Description: GR完成，DUT上能查询到三个isis邻居正常up
+Result: passed
+[2026-05-21 00:03:44] [GENERAL] [info] Custom check arguments DUT getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID11
+		DUT getISISLsdbInfo -procID 2 -level 2 -LSPID LSPID12
+		DUT getISISLsdbInfo -procID 3 -level 2 -LSPID LSPID13
+		RTA getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID21
+		RTB getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID31
+		RTC getISISLsdbInfo -procID 1 -level 2 -LSPID LSPID41
+		expr [lsearch $LSPID11 $rtaSysId.00-00] != -1 &[lsearch $LSPID12 $rtbSysId.00-00] != -1 &[lsearch $LSPID13 $rtcSysId.00-00] != -1 passed!
+[2026-05-21 00:03:44] [Check] [info] Index: 3.2
+Description: DUT上能查询lsdb同步正常
+Result: passed
+[2026-05-21 00:04:57] [GENERAL] [info] Custom check arguments RTA chkPing -source $loopback_add2 -target $loopback_add3 passed!
+[2026-05-21 00:04:57] [Check] [info] Index: 3.3
+Description: DUTGR完成 ,RTA ping RTB正常不丢包，源地址 loopback1，目的地址loopback2
+Result: passed
+[2026-05-21 00:05:01] [Step] [info] Index: 4
+Description: 对DUT进行整机重启查看RA/RR 置位状况
+[2026-05-21 00:05:19] [Device] [info] DUT ( DUT ) : 启动整机重启
+[2026-05-21 00:05:39] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:05:39] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 00:05:44] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:05:44] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 00:05:49] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:05:49] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 00:05:54] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:05:54] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 00:05:59] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:05:59] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 00:06:04] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:04] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 00:06:09] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:09] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-21 00:06:14] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:14] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-21 00:06:19] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:19] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-21 00:06:24] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:24] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-21 00:06:29] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:29] [GENERAL] [info] 等待5 秒后,进行第11 次重复检查
+[2026-05-21 00:06:34] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:34] [GENERAL] [info] 等待5 秒后,进行第12 次重复检查
+[2026-05-21 00:06:39] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:39] [GENERAL] [info] 等待5 秒后,进行第13 次重复检查
+[2026-05-21 00:06:44] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:44] [GENERAL] [info] 等待5 秒后,进行第14 次重复检查
+[2026-05-21 00:06:49] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:49] [GENERAL] [info] 等待5 秒后,进行第15 次重复检查
+[2026-05-21 00:06:54] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:54] [GENERAL] [info] 等待5 秒后,进行第16 次重复检查
+[2026-05-21 00:06:59] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:06:59] [GENERAL] [info] 等待5 秒后,进行第17 次重复检查
+[2026-05-21 00:07:04] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:07:04] [GENERAL] [info] 等待5 秒后,进行第18 次重复检查
+[2026-05-21 00:07:09] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:07:09] [GENERAL] [info] 等待5 秒后,进行第19 次重复检查
+[2026-05-21 00:07:14] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:07:14] [GENERAL] [info] 等待5 秒后,进行第20 次重复检查
+[2026-05-21 00:07:19] [GENERAL] [info] Custom check arguments set debuginfo1 [RTC GetBuffer]
+		       expr [regexp -nocase {d3  03 01 00} $debuginfo1]  ;#D3 03字段为协议规定值不会随环境变化而改变,由于设置了SA,RR字段与SA均置位，tlv字段应该为00000101 failed!
+[2026-05-21 00:07:19] [Check] [info] Index: 4.1
+Description: DUT发送的IIH报文Restart TLV中Flags字段的RR标志位置为1
+Result: failed
+[2026-05-21 00:07:19] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "$debuginfo1;IIH报文Restart TLV中Flags字段的RA标志位置不为1"
+[2026-05-21 00:07:19] [GENERAL] [info] 测试调试信息：  [H3C-Vlan-interface2001]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]info-center enable
+
+Information center is enabled.
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]end
+
+<H3C>debugging  isis  adj-packet  receive  verbose
+
+<H3C>
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]info-center timestamp date
+
+[H3C]
+
+<H3C>
+
+<H3C>terminal debugging
+
+The current terminal is enabled to display debugging logs.
+
+<H3C>
+
+<H3C>
+
+<H3C>terminal monitor
+
+The current terminal is enabled to display logs.
+
+<H3C>
+
+<H3C>
+
+<H3C>*May 20 16:17:02:633 2026 H3C ISIS/7/ISISDBG: 
+
+ISIS-3-ADJ: Receive a Lan L2 Hello packet from(0000.0000.0003) on circuit(Vlan-interface2001)
+
+
+
+*May 20 16:17:02:633 2026 H3C ISIS/7/ISISDBG: 
+
+ISIS-3-ADJ: 
+
+0000: 83 1b 01 06  10 01 00 00  02 00 00 00  00 00 03 01  
+
+0010: 4a 05 d9 7f  00 00 00 00  00 03 01 01  02 01 13 84  
+
+0020: 04 c5 af 87  3c 81 01 cc  0a 11 36 cc  03 cc e0 70  
+
+0030: 21 62 27 01  30 2c ff 82  e4 67 4b d3  03 00 00 00  
+
+0040: 06 06 00 73  fd dd 62 a2  08 ff 00 00  00 00 00 00  
+
+0050: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0060: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0070: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0080: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0090: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0100: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0110: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0120: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0130: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0140: 00 00 00 00  00 00 00 00  00 08 ff 00  00 00 00 00  
+
+0150: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0160: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0170: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0180: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0190: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0200: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0210: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0220: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0230: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0240: 00 00 00 00  00 00 00 00  00 00 08 ff  00 00 00 00  
+
+0250: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0260: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0270: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0280: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0290: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0300: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0310: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0320: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0330: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0340: 00 00 00 00  00 00 00 00  00 00 00 08  ff 00 00 00  
+
+0350: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0360: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0370: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0380: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0390: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0400: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0410: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0420: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0430: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0440: 00 00 00 00  00 00 00 00  00 00 00 00  08 ff 00 00  
+
+0450: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0460: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0470: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0480: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0490: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0500: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0510: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0520: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0530: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0540: 00 00 00 00  00 00 00 00  00 00 00 00  00 08 8a 00  
+
+0550: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0560: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0570: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0580: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0590: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+05a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+05b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+05c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+05d0: 00 00 00 00  00 00 00 00  00 
+
+
+
+*May 20 16:17:02:633 2026 H3C ISIS/7/ISISDBG: 
+
+ISIS-3-ADJ: Level-2 NBR(0000.0000.0003) two way pass.
+
+
+;IIH报文Restart TLV中Flags字段的RA标志位置不为1
+[2026-05-21 00:07:19] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+debuginfo1: [H3C-Vlan-interface2001]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]info-center enable
+
+Information center is enabled.
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]end
+
+<H3C>debugging  isis  adj-packet  receive  verbose
+
+<H3C>
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]info-center timestamp date
+
+[H3C]
+
+<H3C>
+
+<H3C>terminal debugging
+
+The current terminal is enabled to display debugging logs.
+
+<H3C>
+
+<H3C>
+
+<H3C>terminal monitor
+
+The current terminal is enabled to display logs.
+
+<H3C>
+
+<H3C>
+
+<H3C>*May 20 16:17:02:633 2026 H3C ISIS/7/ISISDBG: 
+
+ISIS-3-ADJ: Receive a Lan L2 Hello packet from(0000.0000.0003) on circuit(Vlan-interface2001)
+
+
+
+*May 20 16:17:02:633 2026 H3C ISIS/7/ISISDBG: 
+
+ISIS-3-ADJ: 
+
+0000: 83 1b 01 06  10 01 00 00  02 00 00 00  00 00 03 01  
+
+0010: 4a 05 d9 7f  00 00 00 00  00 03 01 01  02 01 13 84  
+
+0020: 04 c5 af 87  3c 81 01 cc  0a 11 36 cc  03 cc e0 70  
+
+0030: 21 62 27 01  30 2c ff 82  e4 67 4b d3  03 00 00 00  
+
+0040: 06 06 00 73  fd dd 62 a2  08 ff 00 00  00 00 00 00  
+
+0050: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0060: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0070: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0080: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0090: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+00f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0100: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0110: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0120: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0130: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0140: 00 00 00 00  00 00 00 00  00 08 ff 00  00 00 00 00  
+
+0150: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0160: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0170: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0180: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0190: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+01f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0200: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0210: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0220: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0230: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0240: 00 00 00 00  00 00 00 00  00 00 08 ff  00 00 00 00  
+
+0250: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0260: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0270: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0280: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0290: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+02f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0300: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0310: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0320: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0330: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0340: 00 00 00 00  00 00 00 00  00 00 00 08  ff 00 00 00  
+
+0350: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0360: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0370: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0380: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0390: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+03f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0400: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0410: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0420: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0430: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0440: 00 00 00 00  00 00 00 00  00 00 00 00  08 ff 00 00  
+
+0450: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0460: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0470: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0480: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0490: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04d0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04e0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+04f0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0500: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0510: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0520: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0530: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0540: 00 00 00 00  00 00 00 00  00 00 00 00  00 08 8a 00  
+
+0550: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0560: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0570: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0580: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+0590: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+05a0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+05b0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+05c0: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00  
+
+05d0: 00 00 00 00  00 00 00 00  00 
+
+
+
+*May 20 16:17:02:633 2026 H3C ISIS/7/ISISDBG: 
+
+ISIS-3-ADJ: Level-2 NBR(0000.0000.0003) two way pass.
+
+
+
+[2026-05-21 00:07:19] [Step] [info] Index: 5
+Description: reset isis DUT向helper发送GR holding time
+[2026-05-21 00:07:22] [Check] [info] Index: 5.1
+Description: DUT回应的IIH报文里面的restart TLV中remianing holding time值在310~330之间
+Result: skip
+[2026-05-21 00:10:05] [GENERAL] [info] 逻辑设备 RTB slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:10:05] [GENERAL] [info] 逻辑设备 RTB slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:10:05] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:10:06] [GENERAL] [info] 逻辑设备 RTB kernel信息无变化，通过检查。
+[2026-05-21 00:10:06] [GENERAL] [info] 逻辑设备 RTB kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:10:06] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:10:12] [GENERAL] [info] 逻辑设备 RTC slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:10:12] [GENERAL] [info] 逻辑设备 RTC slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:10:12] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:10:13] [GENERAL] [info] 逻辑设备 RTC kernel信息无变化，通过检查。
+[2026-05-21 00:10:13] [GENERAL] [info] 逻辑设备 RTC kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:10:13] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:10:50] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:10:50] [GENERAL] [info] 逻辑设备 DUT slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:10:50] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:10:50] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:10:54] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-21 00:10:54] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-21 00:10:54] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:10:59] [GENERAL] [info] 逻辑设备 RTA slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:10:59] [GENERAL] [info] 逻辑设备 RTA slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:10:59] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:11:00] [GENERAL] [info] 逻辑设备 RTA kernel信息无变化，通过检查。
+[2026-05-21 00:11:00] [GENERAL] [info] 逻辑设备 RTA kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:11:00] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:11:09] [GENERAL] [warning] 逻辑设备DUT没有清除配置!
+[2026-05-21 00:11:09] [GENERAL] [info] Logic device "DUT":Added Configuration is "{isis 1} {isis 1?graceful-restart} {isis 1?undo non-stop-routing} {isis 1?network-entity 11.0000.0000.0001.00} {isis 1?address-family ipv4 unicast} {isis 1?address-family ipv4 unicast?import-route isis 2} {isis 2} {isis 2?graceful-restart} {isis 2?undo non-stop-routing} {isis 2?is-level level-2} {isis 2?area-authentication-mode keychain 1} {isis 2?network-entity 12.0000.0000.0002.00} {isis 2?address-family ipv4 unicast} {isis 2?address-family ipv4 unicast?import-route isis 1} {isis 3} {isis 3?graceful-restart} {isis 3?graceful-restart t2 45} {isis 3?graceful-restart t3 330} {isis 3?graceful-restart suppress-sa} {isis 3?undo non-stop-routing} {isis 3?is-level level-2} {isis 3?network-entity 13.0000.0000.0003.00} {interface Vlan-interface2000?isis enable 3} {interface Vlan-interface2000?isis authentication-mode keychain 1} {interface Vlan-interface2000?isis timer hello 60} {interface Vlan-interface2000?isis dis-priority 127} {interface Vlan-interface2002?shutdown} {interface Vlan-interface2002?isis enable 2} {interface Vlan-interface2002?isis timer hello 1} {interface Vlan-interface2002?isis dis-priority 127} {interface Vlan-interface2004?shutdown} {interface Vlan-interface2004?isis enable 1} {interface Vlan-interface2004?isis authentication-mode simple cipher $c$3$N3P2c23zvQMuYqZqlgffUMskxw464tk= level-2} {interface Vlan-interface2004?isis timer hello 1} {interface Vlan-interface2004?isis dis-priority 127} {line aux 1} {line aux 1?user-role network-operator}".
+[2026-05-21 00:11:09] [GENERAL] [info] Logic device "DUT":Deleted Configuration is "{line aux 0} {line aux 0?user-role network-operator}".
+[2026-05-21 00:11:13] [GENERAL] [info] 
+[2026-05-21 00:11:13] [TestCase] [info] CHECK项执行时间: 253.269s
+[2026-05-21 00:11:13] [TestCase] [info] 测试结论: NG
+[2026-05-21 00:11:13] [TestCase] [info] ERROR: 0
+WARNING: 5
+NOTICE: 0
+[2026-05-21 00:11:13] [TestCase] [info] 配置清除: No
+[2026-05-21 00:11:13] [TestCase] [info] 资源检查: Yes
+[2026-05-21 00:11:13] [Device] [info] 设备窗口日志:
+[2026-05-21 00:11:13] [Device] [info] RTB: <a href="RTB_231681_42041725_20260520235356.log" target="_blank">RTB_231681_42041725_20260520235356</a><div>&nbsp;</div>
+RTC: <a href="RTA_231681_42041725_20260520235415.log" target="_blank">RTA_231681_42041725_20260520235415</a><div>&nbsp;</div>
+DUT: <a href="DUT_231681_42041725_2_20260520235315.log" target="_blank">DUT_231681_42041725_2_20260520235315</a><div>&nbsp;</div><a href="DUT_231681_42041725_20260520235315.log" target="_blank">DUT_231681_42041725_20260520235315</a><div>&nbsp;</div>
+RTA: <a href="RTC_231681_42041725_20260520235338.log" target="_blank">RTC_231681_42041725_20260520235338</a><div>&nbsp;</div>
+[2026-05-21 00:11:13] [TestInstrument] [info] TestMaster: <a href="TestMaster_ISIS-GR_20.1.5.18.2.1_1_20260520235303.xml" target="_blank">TestMaster_ISIS-GR_20.1.5.18.2.1_1_20260520235303</a><div>&nbsp;</div>
+[2026-05-21 00:11:13] [GENERAL] [info] TestCase End

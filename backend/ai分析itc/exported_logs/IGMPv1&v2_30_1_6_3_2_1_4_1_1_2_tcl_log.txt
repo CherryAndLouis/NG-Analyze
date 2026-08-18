@@ -1,0 +1,264 @@
+[2026-05-20 22:40:48] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:40:48] [TestCase] [info] Index: 30.1.6.03.2.1.4,30.1.6.03.2.1.5,30.1.6.03.7.1,30.1.6.03.7.2,30.1.6.03.4.3
+Title: IGMPv1&v2脚本整合1：配置三层组播基础组网，检查igmp组配置策略；切换成三层聚合口，正常加入igmp静态组
+Level: 3
+Weight: 5
+Module: STRUNK
+Type: FUN
+Design: 配置三层组播基础组网，检查igmp组配置策略；切换成三层聚合口，正常加入igmp静态组
+Author: limengzhuo 2022.7.20落地b75，B70落地20220726,20220729同步到v9
+Limitation: simwarev9集中式脚本-2023-2-6备注 z12997
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/fc9044ae/IGMPv1&v2_30.1.6.3_2.topo.MIRROR_3/231681/30.1.6.03_IGMPv1&v2/IGMPv1&v2_30.1.6.3.2.1.4_1_1_2.tcl
+[2026-05-20 22:40:48] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 22:40:48] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 22:40:48] [GENERAL] [info] Cannot find diagnosis file for current module "STRUNK",
+which is "/strunk.dwf"!
+[2026-05-20 22:40:48] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 22:40:48] [GENERAL] [info] 逻辑设备列表
+SMB DUT1 DUT2
+[2026-05-20 22:40:48] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 22:40:48] [GENERAL] [info] 逻辑连接设备列表
+SMB DUT1 DUT2
+[2026-05-20 22:40:48] [GENERAL] [info] 逻辑连接设备接口列表
+SMB {PORT1 PORT2} DUT1 {PORT3 PORT1 PORT2} DUT2 {PORT3 PORT1 PORT2}
+[2026-05-20 22:40:48] [GENERAL] [info] 逻辑连接接口地址列表
+SMB {PORT1 {} PORT2 {}} DUT1 {PORT2 {} PORT3 {} PORT1 {}} DUT2 {PORT1 {} PORT3 {} PORT2 {}}
+[2026-05-20 22:40:48] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT2 DUT2 PORT1} 1 {DUT1 PORT3 DUT2 PORT3} 2 {DUT1 PORT1 SMB PORT1} 3 {DUT2 PORT2 SMB PORT2}
+[2026-05-20 22:40:48] [GENERAL] [info] 逻辑连接名称列表
+0 Link1 1 Link2 2 Link3 3 Link4
+[2026-05-20 22:40:48] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {} 3 {}
+[2026-05-20 22:40:48] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 22:40:48] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 22:40:48] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 22:40:48] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT2 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT1 PORT3 Ethernet(L3)} {DUT2 PORT3 Ethernet(L3)} {DUT1 PORT1 Ethernet(L3)} {DUT2 PORT2 Ethernet(L3)}"
+[2026-05-20 22:40:48] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 22:40:48] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 22:40:48] [GENERAL] [info] topo_find calling......
+[2026-05-20 22:40:48] [GENERAL] [info] topo_find called!
+[2026-05-20 22:40:48] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 22:40:50] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 22:40:50] [Topology] [info] Name: igmpv1&v2_30.1.6.03_1.topo
+Description: DUT1        CmwV9Device
+DUT2 	    CmwV9Device
+SMB     TestInstrument
+Link1, DUT1 PORT2, DUT2 PORT1
+Link2, DUT1 PORT3, DUT2 PORT3
+Link3, DUT1 PORT1, SMB PORT1
+Link4, DUT2 PORT2, SMB PORT2
+Picture: ./topos/igmpv1&v2_30.1.6.03_1_20260520224048.png
+Map: SMB <===> TM_43_14 [10.144.43.14]
+  PORT1 <----> GigabitEthernet0/0/8/C*
+  PORT2 <----> GigabitEthernet0/0/9/C*
+DUT1 <===> DUT2 [10.144.43.12:20672]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT1 <----> GigabitEthernet2/0/2*
+DUT2 <===> DUT1 [10.144.43.12:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/2*
+
+Alias: 
+[2026-05-20 22:40:50] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 22:40:53] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231681_42041125 成功！
+[2026-05-20 22:40:54] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 22:40:54] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "215.133.0.1/16 3E27:88D0:DEEF:E2::1/64"
+[2026-05-20 22:40:54] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "143.122.43.1/16 2003:5E82::1/64"
+[2026-05-20 22:40:54] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "219.170.0.1/16 340B:3296:3146:F96E::1/64"
+[2026-05-20 22:41:10] [GENERAL] [info] Config IP address 215.133.0.1/16 on interface Vlan-Interface2003.
+[2026-05-20 22:41:10] [GENERAL] [info] Config IP address 3E27:88D0:DEEF:E2::1/64 on interface Vlan-Interface2003.
+[2026-05-20 22:41:12] [GENERAL] [info] Config IP address 143.122.43.1/16 on interface Vlan-Interface2005.
+[2026-05-20 22:41:13] [GENERAL] [info] Config IP address 2003:5E82::1/64 on interface Vlan-Interface2005.
+[2026-05-20 22:41:15] [GENERAL] [info] Config IP address 219.170.0.1/16 on interface Vlan-Interface2001.
+[2026-05-20 22:41:16] [GENERAL] [info] Config IP address 340B:3296:3146:F96E::1/64 on interface Vlan-Interface2001.
+[2026-05-20 22:41:23] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 22:41:23] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 22:41:26] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42041125 成功！
+[2026-05-20 22:41:28] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 22:41:28] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT2" has configured as "215.133.23.185/16 3E27:88D0:DEEF:E2:BCF5:13E3:F512:AC3A/64"
+[2026-05-20 22:41:28] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "219.170.17.236/16 340B:3296:3146:F96E:D17F:635A:3C6:19D1/64"
+[2026-05-20 22:41:28] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "142.132.3.1/16 2003:FF02::1/64"
+[2026-05-20 22:41:43] [GENERAL] [info] Config IP address 215.133.23.185/16 on interface Vlan-Interface2002.
+[2026-05-20 22:41:43] [GENERAL] [info] Config IP address 3E27:88D0:DEEF:E2:BCF5:13E3:F512:AC3A/64 on interface Vlan-Interface2002.
+[2026-05-20 22:41:45] [GENERAL] [info] Config IP address 219.170.17.236/16 on interface Vlan-Interface2000.
+[2026-05-20 22:41:46] [GENERAL] [info] Config IP address 340B:3296:3146:F96E:D17F:635A:3C6:19D1/64 on interface Vlan-Interface2000.
+[2026-05-20 22:41:48] [GENERAL] [info] Config IP address 142.132.3.1/16 on interface Vlan-Interface2004.
+[2026-05-20 22:41:49] [GENERAL] [info] Config IP address 2003:FF02::1/64 on interface Vlan-Interface2004.
+[2026-05-20 22:41:56] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 22:41:56] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-20 22:41:56] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "143.122.43.4/16 2003:5E82::4/64"
+[2026-05-20 22:41:56] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "142.132.3.2/16 2003:FF02::2/64"
+[2026-05-20 22:41:56] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-20 22:41:56] [Device] [info] 设备版本信息:
+[2026-05-20 22:41:56] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 22:41:56] [Step] [info] Index: 1
+Description: 1、配置三层组播基础组网
+[2026-05-20 22:44:38] [TestMaster] [warning] Wait for Send stop 120 timeout : 0/9
+[2026-05-20 22:45:38] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  pim routing-table " -include "SPT" -checkreturn flaglog1 &&  DUT1 CheckConfig -command "display  pim routing-table " -include "ACT" -checkreturn flaglog1 &&  DUT1 CheckConfig -command "display  pim routing-table " -include "225.0.0.1" -checkreturn flaglog1  &&  DUT1 CheckConfig -command "display  pim routing-table " -include "225.0.0.2" -checkreturn flaglog1  &&  DUT1 CheckConfig -command "display  pim routing-table " -include "Total 3 (*, G) entries; 3 (S, G) entries" -checkreturn flaglog1 passed!
+[2026-05-20 22:45:38] [Check] [info] Index: 1.1
+Description: 检查DUT1三层组播基础组网pim路由表项
+Result: passed
+[2026-05-20 22:45:38] [Step] [info] Index: 2
+Description: 2、配置DUT2igmp加入接口下发IGMP组配置策略
+[2026-05-20 22:45:43] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display acl all | include 2005" -include "Basic IPv4 ACL 2005, 1 rule," -checkreturn ACLlog2  &&  DUT2 CheckConfig -command "display acl all | include 2005" -include "permit source 225.0.0.0 0.0.0.1" -checkreturn ACLlog2  &&  DUT2 CheckConfig -command "display igmp group" -include "IGMP groups in total: 2" -checkreturn grouptotal2  &&  DUT2 CheckConfig -command "display igmp group" -include "225.0.0.1" -checkreturn grouplog2 passed!
+[2026-05-20 22:45:43] [Check] [info] Index: 2.1
+Description: DUT2igmp加入借口下发IGMP组basic组策略（group-policy）进行过滤ACL，加速匹配功能是否生效
+Result: passed
+[2026-05-20 22:46:47] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display igmp group" -include "225.0.0.1" -checkreturn groupaddresslog21  &&  DUT2 CheckConfig -command "display igmp group" -include "225.0.0.2" -checkreturn groupaddresslog22 passed!
+[2026-05-20 22:46:47] [Check] [info] Index: 2.2
+Description: DUT2检查igmp组播组是否恢复
+Result: passed
+[2026-05-20 22:46:51] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display this" -include "igmp group-policy 3005" -checkreturn grouppolicy2 passed!
+[2026-05-20 22:46:51] [Check] [info] Index: 2.3
+Description: DUT2检查高级ACL规则命令行下发配置到接口是否buildrun
+Result: passed
+[2026-05-20 22:47:52] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display igmp group" -include "IGMP groups in total: 1" -checkreturn grouplog2 &&  DUT2 CheckConfig -command "display igmp group" -include "225.0.0.1" -checkreturn  groupaddresslog2 passed!
+[2026-05-20 22:47:52] [Check] [info] Index: 2.4
+Description: DUT2检查高级ACL规则是否生效
+Result: passed
+[2026-05-20 22:47:55] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display this" -exclude "igmp group-policy 3005" -checkreturn nogrouppolicy2 passed!
+[2026-05-20 22:47:55] [Check] [info] Index: 2.5
+Description: DUT2检查高级ACL规则命令行下发去配置命令行是否buildrun
+Result: passed
+[2026-05-20 22:48:55] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display igmp group" -include "225.0.0.1" -checkreturn  groupaddresslog21 &&  DUT2 CheckConfig -command "display igmp group" -include "225.0.0.2" -checkreturn  groupaddresslog22 passed!
+[2026-05-20 22:48:55] [Check] [info] Index: 2.6
+Description: DUT2检查高级ACL去配置 是否生效
+Result: passed
+[2026-05-20 22:48:55] [Step] [info] Index: 3
+Description: 3、三层聚合口上能正常加igmp静态组，配置大量静态组加入，打入对应组播流，能正常转发(中间直连链路改用三层聚合口)
+[2026-05-20 22:49:42] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  pim  routing-table " -include "SPT" -checkreturn flaglog1 &&  DUT1 CheckConfig -command "display  pim  routing-table " -include "ACT" -checkreturn flaglog1 &&  DUT1 CheckConfig -command "display  pim  routing-table " -include "225.0.0.1" -checkreturn flaglog1  &&  DUT1 CheckConfig -command "display  pim  routing-table " -include "225.0.0.2" -checkreturn flaglog1  &&  DUT1 CheckConfig -command "display  pim  routing-table " -include "Total 3 (*, G) entries; 3 (S, G) entries" -checkreturn flaglog1 passed!
+[2026-05-20 22:49:42] [Check] [info] Index: 3.1
+Description: 检查DUT1三层组播基础组网支持中间链路三层聚合口的pim路由表项
+Result: passed
+[2026-05-20 22:49:50] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display  this" -include "igmp static-group 225.0.0.1" -checkreturn staticgrouplog passed!
+[2026-05-20 22:49:50] [Check] [info] Index: 3.2
+Description: 检查DUT2静态组加入命令行下发
+Result: passed
+[2026-05-20 22:49:50] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display igmp group static" -include "0.0.0.0" -checkreturn Sourceaddlog2 &&  DUT2 CheckConfig -command "display igmp group static" -include "Never" -checkreturn expireslog2 &&  DUT2 CheckConfig -command "display igmp group static" -include "225.0.0.1" -checkreturn groupaddlog2 passed!
+[2026-05-20 22:49:50] [Check] [info] Index: 3.3
+Description: 检查DUT2静态组加入表项
+Result: passed
+[2026-05-20 22:50:51] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display  pim  routing-table" -include "Flag: SPT ACT" -checkreturn flaglog2 &&  DUT2 CheckConfig -command "display  pim  routing-table " -include "225.0.0.1" -checkreturn tablelog21  &&  DUT2 CheckConfig -command "display  pim  routing-table " -include "225.0.0.2" -checkreturn tablelog22  &&  DUT2 CheckConfig -command "display  pim  routing-table " -include "Total 3 (*, G) entries; 3 (S, G) entries" -checkreturn totallog2 passed!
+[2026-05-20 22:50:51] [Check] [info] Index: 3.4
+Description: 检查DUT2三层组播基础组网pim路由表项无异常
+Result: passed
+[2026-05-20 22:51:50] [Device] [warning] DUT1 ( DUT2 ) : 设备无法返回用户视图:Now rolling back the running configuration. Please wait...
+[2026-05-20 23:02:23] [Device] [error] 设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041125 没有响应:
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]interface  Route-Aggregation 1
+
+[H3C-Route-Aggregation1]undo shutdown
+
+[H3C-Route-Aggregation1]
+
+[H3C-Route-Aggregation1]interface GigabitEthernet2/0/0
+
+[H3C-GigabitEthernet2/0/0]p l b
+
+The configuration of the interface will be restored to the default. Continue? [Y/N]:Y
+
+[H3C-GigabitEthernet2/0/0]port link-mode route
+
+The configuration of the interface will be restored to the default. Continue? [Y/N]:Y
+
+[H3C-GigabitEthernet2/0/0]Port link group 1
+
+[H3C-GigabitEthernet2/0/0]
+
+[H3C-GigabitEthernet2/0/0]int Route 1
+
+[H3C-Route-Aggregation1]link-aggregation mode dynamic
+
+[H3C-Route-Aggregation1]ip address 12.12.12.1 24
+
+[H3C-Route-Aggregation1]ospf 1 area 0
+
+[H3C-Route-Aggregation1]pim sm
+
+[H3C-Route-Aggregation1]quit
+
+[H3C]
+
+[H3C]display  pim  routing-table
+
+ Total 0 (*, G) entries; 2 (S, G) entries
+
+
+
+ (143.122.43.4, 225.0.0.1)
+
+     RP: 143.122.43.1 (local)
+
+     Protocol: pim-sm, Flag: SPT 2MSDP LOC ACT 2MVPN 
+
+     UpTime: 00:07:07
+
+     Upstream interface: GigabitEthernet2/0/2
+
+         Upstream neighbor: NULL
+
+         RPF prime neighbor: NULL
+
+     Downstream interface information: None
+
+
+
+ (143.122.43.4, 225.0.0.2)
+
+     RP: 143.122.43.1 (local)
+
+     Protocol: pim-sm, Flag: SPT 2MSDP LOC ACT 2MVPN 
+
+     UpTime: 00:07:07
+
+     Upstream interface: GigabitEthernet2/0/2
+
+         Upstream neighbor: NULL
+
+         RPF prime neighbor: NULL
+
+     Downstream interface information: None
+
+
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]configuration replace file flash:/DUT1.CFG
+
+Current configuration will be lost, save current configuration? [Y/N]:n
+
+Now rolling back the running configuration. Please wait...
+[2026-05-20 23:13:14] [Device] [error] 设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041125 没有响应:
+[2026-05-20 23:13:14] [GENERAL] [error] Error occured at <TESTCASE_END>,which usage is "<TESTCASE_END>"
+ ERROR :	设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041125 没有响应:
+[2026-05-20 23:13:14] [GENERAL] [info] POST http://127.0.0.1:3000/rdtestproxy/kong/RdTestiTCExecutorService/task/info/log 请求成功，耗时0.064s
+请求体：{"currentTaskId":"231681", "info":"执行机 LocalHost_43_13_2 ：执行拓扑 (ROUTE_MCAST)30.1.6.03_IGMPv1&v2/IGMPv1&v2_30.1.6.3_2.topo.MIRROR_3 ，测试集日志路径为：&#92;n<p><font color=&#92;&#92;&#92;"green&#92;&#92;&#92;"> D:&#92;&#92;RDTestClientData&#92;&#92;itc&#92;&#92;auto&#92;&#92;231681&#92;&#92;fc9044ae&#92;&#92;IGMPv1&v2_30.1.6.3_2.topo.MIRROR_3&#92;&#92;log&#92;&#92;temp_1779287951537_20260520223912.xml </font></p>&#92;n 错误信息为 执行机 LocalHost_43_13_2：执行脚本IGMPv1&v2_30.1.6.3.2.1.4_1_1_2.tcl过程中设备 DUT2 命令下发报错： ERROR :Error occured at <TESTCASE_END>,which usage is &#92;&#92;&#92;"<TESTCASE_END>&#92;&#92;&#92;"&#92;n ERROR :设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041125 没有响应:&#92;n", "level":2, "reporter":"LocalHost_43_13_2" }
+响应体："OK"
+[2026-05-20 23:13:14] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231681/fc9044ae/IGMPv1&v2_30.1.6.3_2.topo.MIRROR_3/231681/30.1.6.03_IGMPv1&v2/IGMPv1&v2_30.1.6.3.2.1.4_1_1_2.tcl"! 
+ ERROR :	Error occured at <TESTCASE_END>,which usage is "<TESTCASE_END>"
+ ERROR :	设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041125 没有响应:
+[2026-05-20 23:13:32] [Device] [warning] DUT1 ( DUT2 ) : 设备无法返回用户视图:
+[2026-05-20 23:24:03] [Device] [error] 设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041125 没有响应:
+[2026-05-20 23:34:55] [Device] [error] 设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041125 没有响应:
+[2026-05-20 23:34:55] [GENERAL] [warning] 执行DoTestCaseEnd出错: ERROR :	设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041125 没有响应:

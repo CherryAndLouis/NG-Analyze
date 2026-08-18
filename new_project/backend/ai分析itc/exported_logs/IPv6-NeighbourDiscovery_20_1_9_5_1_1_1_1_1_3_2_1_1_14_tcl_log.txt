@@ -1,0 +1,195 @@
+[2026-05-21 03:03:37] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:03:37] [TestCase] [info] Index: 1.1.1.1.1.3.2
+Title: ND/NDScanKeepaliveRate
+Level: 3
+Weight: 4
+Module: IPv6-NeighbourDiscovery
+Type: NETCONF
+Design: ND/NDScanKeepaliveRate
+Author: sunguirong 13074
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/4ef6d3e0/IPv6-NeighbourDiscovery_20.1.9.5_14.topo/231684/30.1.9.05_IPv6-NeighbourDiscovery/IPv6-NeighbourDiscovery_20.1.9.5.1.1.1.1.1.3.2_1_1_14.tcl
+[2026-05-21 03:03:37] [Topology] [info] Name: IPv6-NeighbourDiscovery_20.1.9.5_14
+Description: DUT1   CmwV9Device
+HOST   LocalHost 
+link1, DUT1 PORT1, HOST PORT1
+Picture: ./topos/IPv6-NeighbourDiscovery_20.1.9_20260521030206.png
+Map: HOST <===> LocalHost_186_147_1
+  PORT1 <----> 0003
+DUT1 <===> DUT3 [10.141.186.46:20528]
+  PORT1 <----> Vlan-Interface2004(GigabitEthernet2/0/1)
+
+Alias: 
+[2026-05-21 03:03:41] [Device] [info] DUT1 ( DUT3 ) : 登录设备 DUT3_231684_42045009 成功！
+[2026-05-21 03:03:42] [Device] [info] DUT1 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:03:42] [Device] [info] 设备版本信息:
+[2026-05-21 03:03:42] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:03:53] [Step] [info] Index: 1
+Description: 验证netconf get功能
+[2026-05-21 03:03:53] [GENERAL] [info] 03:03:53 : WAIT等待 3s...
+[2026-05-21 03:04:00] [GENERAL] [info] 03:04:00 : WAIT等待 3s...
+[2026-05-21 03:04:06] [GENERAL] [info] 03:04:06 : WAIT等待 3s...
+[2026-05-21 03:04:10] [GENERAL] [info] 03:04:10 : WAIT等待 3s...
+[2026-05-21 03:04:13] [GENERAL] [info] Custom check arguments set part_0 null
+            set part_1 50
+            #get类只校验默认值和合法值，若lst列表中出现$part_0，说明soap下发的报文没有携带过滤条件，所有列均为空下发。建议手工测试带过滤值。
+            #$part_1 $part_2 $part_3等 为下发报文中的过滤值，现将其提取并放入对应变量中，缺省校验最后一个列值，可以自行调整。
+            #因无法获知默认值情况，请修改以下 默认值 为实际默认值
+            set lst "$part_0 $part_1"
+            set i 0
+            set lenth [expr [llength $lst]-1]
+            
+            for { set i $i } { $i <= $lenth } { incr i } {
+                set pass [lindex $lst $i]
+                if {$i==0} {
+                    set getrpc "<rpc xmlns=&#92;"urn:ietf:params:xml:ns:netconf:base:1.0&#92;" xmlns:xc=&#92;"http://www.h3c.com/netconf/base:1.0&#92;" xmlns:xxx=&#92;"http://www.h3c.com/netconf/base:1.0&#92;" message-id=&#92;"100&#92;"><get><filter type=&#92;"subtree&#92;"><top xmlns=&#92;"http://www.h3c.com/netconf/data:1.0&#92;"><ND><NDScanKeepaliveRate><SendRatePPS/></NDScanKeepaliveRate></ND></top></filter></get></rpc>&#92;]&#92;]>&#92;]&#92;]>"
+                    tsend3  netconf "return&#92;n xml"
+                    <WAIT> 3
+                    tsend3  netconf -t 3000  $xmlhello
+                    <WAIT> 3
+                    tclear netconf
+                    tsend3  netconf -t 3000  $getrpc
+                    <WAIT> 3
+                    set res [tget netconf]
+                    
+                    #请将xxx替换为需要检查的内容，例如 <data></data>
+                    if {[string first "<SendRatePPS>48</SendRatePPS>" $res] != -1} {
+                        tsend3  netconf -t 1000 $xmlclose
+                        <WAIT> 3
+                        continue
+                    } else {
+                        tsend3  netconf -t 1000 $xmlclose
+                        <WAIT> 3
+                        puts "第$i 步检查失败，错误信息如下: $res"
+                        break
+                    }
+                }
+                if {$i==$lenth} {
+                    set getrpc "<rpc xmlns=&#92;"urn:ietf:params:xml:ns:netconf:base:1.0&#92;" xmlns:xc=&#92;"http://www.h3c.com/netconf/base:1.0&#92;" xmlns:xxx=&#92;"http://www.h3c.com/netconf/base:1.0&#92;" message-id=&#92;"100&#92;"><get><filter type=&#92;"subtree&#92;"><top xmlns=&#92;"http://www.h3c.com/netconf/data:1.0&#92;"><ND><NDScanKeepaliveRate><SendRatePPS>$pass</SendRatePPS></NDScanKeepaliveRate></ND></top></filter></get></rpc>&#92;]&#92;]>&#92;]&#92;]>"
+                    tsend3  netconf "return&#92;n xml"
+                    <WAIT> 3
+                    tsend3  netconf -t 3000  $xmlhello
+                    <WAIT> 3
+                    tclear netconf
+                    tsend3  netconf -t 3000  $getrpc
+                    <WAIT> 3
+                    set res [tget netconf]
+                    
+                    #请将xxx替换为需要检查的内容，例如 <data></data>
+                    if {[string first "<data></data>" $res] != -1} {
+                        tsend3  netconf -t 1000 $xmlclose
+                        <WAIT> 3
+                        continue
+                    } else {
+                        tsend3  netconf -t 1000 $xmlclose
+                        <WAIT> 3
+                        puts "第$i 步检查失败，错误信息如下: $res"
+                        break
+                    }
+                }
+            }
+            expr $i == [expr $lenth+1] failed!
+[2026-05-21 03:04:13] [Check] [info] Index: 1.1
+Description: get表操作
+Result: failed
+[2026-05-21 03:04:13] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+part_0: null
+part_1: 50
+part_2: aaa
+part_3: null
+lst: null 50
+i: 0
+lenth: 1
+xmlhello: <hello xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><capabilities><capability>urn:ietf:params:netconf:base:1.0</capability></capabilities></hello>&#92;]&#92;]&lt;&#92;]&#92;]&lt;
+getrpc: <rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:xc="http://www.h3c.com/netconf/base:1.0" xmlns:xxx="http://www.h3c.com/netconf/base:1.0" message-id="100"><get><filter type="subtree"><top xmlns="http://www.h3c.com/netconf/data:1.0"><ND><NDScanKeepaliveRate><SendRatePPS/></NDScanKeepaliveRate></ND></top></filter></get></rpc>&#92;]&#92;]&lt;&#92;]&#92;]&lt;
+res: 
+xmlclose: <rpc message-id="100" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><close-session/></rpc>&#92;]&#92;]&lt;&#92;]&#92;]&lt;
+pass: null
+[2026-05-21 03:04:13] [Step] [info] Index: 2
+Description: 验证netconf getbulk功能
+[2026-05-21 03:04:13] [Check] [info] Index: 2.1
+Description: get-bulk表操作
+Result: skip
+[2026-05-21 03:04:13] [Check] [info] Index: 2.1
+Description: get-bulk表操作
+Result: skip
+[2026-05-21 03:04:13] [Step] [info] Index: 3
+Description: 验证netconf create功能
+[2026-05-21 03:04:14] [Check] [info] Index: 3.1
+Description: create表操作
+Result: skip
+[2026-05-21 03:04:14] [Check] [info] Index: 3.1
+Description: create表操作
+Result: skip
+[2026-05-21 03:04:14] [Step] [info] Index: 4
+Description: 验证netconf getconfig功能
+[2026-05-21 03:04:14] [Check] [info] Index: 4.1
+Description: get-config表操作
+Result: skip
+[2026-05-21 03:04:14] [Check] [info] Index: 4.1
+Description: get-config表操作
+Result: skip
+[2026-05-21 03:04:14] [Step] [info] Index: 5
+Description: 验证netconf getbulkconfig功能
+[2026-05-21 03:04:14] [Check] [info] Index: 5.1
+Description: get-bulk-config表操作
+Result: skip
+[2026-05-21 03:04:14] [Check] [info] Index: 5.1
+Description: get-bulk-config表操作
+Result: skip
+[2026-05-21 03:04:14] [Step] [info] Index: 6
+Description: 验证netconf merge功能
+[2026-05-21 03:04:14] [Check] [info] Index: 6.1
+Description: merge表操作
+Result: skip
+[2026-05-21 03:04:14] [Check] [info] Index: 6.1
+Description: merge表操作
+Result: skip
+[2026-05-21 03:04:14] [Step] [info] Index: 7
+Description: 验证netconf delete功能
+[2026-05-21 03:04:15] [Check] [info] Index: 7.1
+Description: delete表操作
+Result: skip
+[2026-05-21 03:04:15] [Check] [info] Index: 7.1
+Description: delete表操作
+Result: skip
+[2026-05-21 03:04:15] [Step] [info] Index: 8
+Description: 验证netconf replace功能
+[2026-05-21 03:04:15] [Check] [info] Index: 8.1
+Description: replace表操作
+Result: skip
+[2026-05-21 03:04:15] [Check] [info] Index: 8.1
+Description: replace表操作
+Result: skip
+[2026-05-21 03:04:15] [Step] [info] Index: 9
+Description: 验证netconf remove功能
+[2026-05-21 03:04:15] [Check] [info] Index: 9.1
+Description: remove表操作
+Result: skip
+[2026-05-21 03:04:16] [Check] [info] Index: 9.1
+Description: remove表操作
+Result: skip
+[2026-05-21 03:04:24] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:04:24] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:04:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:04:26] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:04:26] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:04:26] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:04:28] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 03:04:28] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{telnet server enable} {undo password-recovery enable} {line vty 0 63?authentication-mode none} {line vty 0 63?user-role network-admin} {line vty 0 63?idle-timeout 0 0} {local-user test class manage} {local-user test class manage?password hash $h$6$WKphbgcGedPhrpFl$4FgXINCgdL+YH4VCPB445oIKvoSYaAeGSJ6L+2bV4eIYw1enPBqHl0JY8b7Vb4EkherjrqDnBB/XN9u66zfeQQ==} {local-user test class manage?service-type telnet http https ssh} {local-user test class manage?authorization-attribute user-role network-admin} {local-user test class manage?authorization-attribute user-role network-operator}".
+[2026-05-21 03:04:28] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-21 03:04:29] [GENERAL] [info] 
+[2026-05-21 03:04:29] [TestCase] [info] CHECK项执行时间: 20.282s
+[2026-05-21 03:04:29] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:04:29] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-21 03:04:29] [TestCase] [info] 配置清除: No
+[2026-05-21 03:04:29] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:04:29] [Device] [info] 设备窗口日志:
+[2026-05-21 03:04:29] [Device] [info] DUT1: <a href="DUT3_231684_42045009_20260521030337.log" target="_blank">DUT3_231684_42045009_20260521030337</a><div>&nbsp;</div>
+[2026-05-21 03:04:29] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-NeighbourDiscovery_20.1.9.5.1.1.1.1.1.3.2_1_1_14_20260521030337.xml" target="_blank">TestMaster_IPv6-NeighbourDiscovery_20.1.9.5.1.1.1.1.1.3.2_1_1_14_20260521030337</a><div>&nbsp;</div>
+[2026-05-21 03:04:29] [GENERAL] [info] TestCase End

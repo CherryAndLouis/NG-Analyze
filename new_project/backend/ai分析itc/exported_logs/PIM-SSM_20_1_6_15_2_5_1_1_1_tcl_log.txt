@@ -1,0 +1,495 @@
+[2026-05-20 22:46:05] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:46:05] [TestCase] [info] Index: 20.1.6.15.2.5
+Title: PIM SSM负载分担功能测试
+Level: 3
+Weight: 5
+Module: PIM-SSM
+Type: FUN
+Design: 验证： PIM SSM负载分担功能测试
+Author: houyinbing 2022-08-10       --------2023-4-19 修改打流方式可调规格 z12997 并同步b75测试套
+Limitation: 使用于ComwareV7设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/599a8f5b/PIM-SSM_20.1.6.15_1.topo.MIRROR_1/231681/30.1.6.15_PIM-SSM/PIM-SSM_20.1.6.15.2.5_1_1_1.tcl
+[2026-05-20 22:46:05] [Topology] [info] Name: PIM-SSM_20.1.6.15_1.topo
+Description: DUTA        CmwV9Device
+		DUTB 	    CmwV9Device
+		SMB         TestInstrument
+		
+		
+		Link1, DUTA PORT1, DUTB PORT1
+		Link2, DUTA PORT2, DUTB PORT2
+		Link3, DUTA PORT3, SMB PORT1
+		Link4, DUTB PORT3, SMB PORT2
+Picture: ./topos/PIM-SSM_20.1.6.15_1_20260520224155.png
+Map: DUTA <===> DUTB [10.141.187.204:20288]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Vlan-Interface2005(Ten-GigabitEthernet2/0/2)
+DUTB <===> DUTA [10.141.187.204:20272]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/2)
+SMB <===> TestMaster_187_60 [10.141.187.60]
+  PORT1 <----> GigabitEthernet0/0/6/C
+  PORT2 <----> GigabitEthernet0/0/5/C
+
+Alias: 
+[2026-05-20 22:46:09] [Device] [info] DUTA ( DUTB ) : 登录设备 DUTB_231681_42041210 成功！
+[2026-05-20 22:46:10] [Device] [info] DUTA ( DUTB ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 22:46:14] [Device] [info] DUTB ( DUTA ) : 登录设备 DUTA_231681_42041210 成功！
+[2026-05-20 22:46:15] [Device] [info] DUTB ( DUTA ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 22:46:15] [Device] [info] 设备版本信息:
+[2026-05-20 22:46:15] [Device] [info] DUTA: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUTB: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 22:46:21] [Device] [warning] DUTA ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-20 22:46:25] [Device] [warning] DUTA ( DUTB ) : 设备无法识别的命令：[H3C-Vlan-interface2005]port link-mode route
+[2026-05-20 22:46:32] [Device] [warning] DUTB ( DUTA ) : 设备无法识别的命令：[H3C]sys
+[2026-05-20 22:46:36] [Device] [warning] DUTB ( DUTA ) : 设备无法识别的命令：[H3C-Vlan-interface2004]port link-mode route
+[2026-05-20 22:46:46] [GENERAL] [info] 22:46:46 : WAIT等待 10s...
+[2026-05-20 22:46:59] [GENERAL] [info] 22:46:59 : WAIT等待 10s...
+[2026-05-20 22:47:11] [GENERAL] [info] 22:47:11 : WAIT等待 10s...
+[2026-05-20 22:47:24] [GENERAL] [info] 22:47:24 : WAIT等待 10s...
+[2026-05-20 22:47:34] [Step] [info] Index: 1
+Description: 步骤1: 1、配置到源有多条等价路由，默认情况下选择下一跳IP地址大的出接口作为RPF接口；
+[2026-05-20 22:47:57] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display pim routing-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Protocol: pim-ssm" -match newline|multimatch]==1 passed!
+[2026-05-20 22:47:57] [Check] [info] Index: 1.1
+Description: DUTB 检查命令行 display pim routing-table，预期结果正确
+Result: passed
+[2026-05-20 22:47:59] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast routing-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Upstream Interface" -match newline|multimatch]==1 passed!
+[2026-05-20 22:47:59] [Check] [info] Index: 1.2
+Description: DUTB 检查命令行 display multicast routing-table，预期结果正确
+Result: passed
+[2026-05-20 22:48:17] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast forwarding-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "List of 1 outgoing interfaces" -match newline|multimatch]==1 passed!
+[2026-05-20 22:48:17] [Check] [info] Index: 1.3
+Description: DUTB 检查命令行 display multicast forwarding-table，预期结果正确
+Result: passed
+[2026-05-20 22:48:18] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast rpf-info $addr(SMB,PORT1)"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Load splitting rule: disable" -match newline|multimatch]==1 passed!
+[2026-05-20 22:48:18] [Check] [info] Index: 1.4
+Description: DUTB 检查命令行 display multicast rpf-info 140.10.253.4，预期结果正确
+Result: passed
+[2026-05-20 22:48:36] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast forwarding-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Incoming interface: $intf(DUTB,PORT2)" -match newline|multimatch]==1 passed!
+[2026-05-20 22:48:36] [Check] [info] Index: 1.5
+Description: DUTB 检查命令行 display multicast forwarding-table，预期结果正确
+Result: passed
+[2026-05-20 22:48:38] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display pim routing-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "RPF prime neighbor: 12.12.12.1" -match newline|multimatch]==1 passed!
+[2026-05-20 22:48:38] [Check] [info] Index: 1.6
+Description: DUTB 检查命令行 display pim routing-table，预期结果正确
+Result: passed
+[2026-05-20 22:48:38] [Step] [info] Index: 2
+Description: 步骤2: 2、配置到源有多条等价路由，配置负载分担，组播流量能够分担到多条等价路径进行转发。
+
+[2026-05-20 22:48:40] [Device] [warning] DUTB ( DUTA ) : 设备无法识别的命令：[H3C]sys
+[2026-05-20 22:48:42] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast rpf-info $addr(SMB,PORT1)"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Load splitting rule: balance-ecmp" -match newline|multimatch]==1 passed!
+[2026-05-20 22:48:42] [Check] [info] Index: 2.1
+Description: DUTB 检查命令行 display multicast rpf-info 140.10.253.4，预期结果正确
+Result: passed
+[2026-05-20 22:48:44] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast routing-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Upstream Interface: $intf(DUTB,PORT1)" -match newline|multimatch]==1 failed!
+[2026-05-20 22:48:44] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-20 22:48:56] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast routing-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Upstream Interface: $intf(DUTB,PORT1)" -match newline|multimatch]==1 failed!
+[2026-05-20 22:48:56] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-20 22:49:09] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast routing-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Upstream Interface: $intf(DUTB,PORT1)" -match newline|multimatch]==1 failed!
+[2026-05-20 22:49:09] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-20 22:49:21] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast routing-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Upstream Interface: $intf(DUTB,PORT1)" -match newline|multimatch]==1 failed!
+[2026-05-20 22:49:21] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-20 22:49:33] [GENERAL] [info] Custom check arguments # 清除屏幕内容
+     DUTB ClearBuffer
+     DUTB Config "display multicast routing-table"
+     # 获取屏显内容
+     set buffer [DUTB GetBuffer] 
+     # 实际屏幕回显内容匹配到预期结果
+     expr [::check::check_text -search $buffer -expect "Upstream Interface: $intf(DUTB,PORT1)" -match newline|multimatch]==1 failed!
+[2026-05-20 22:49:33] [Check] [info] Index: 2.2
+Description: DUTB 检查命令行 display multicast routing-table，预期结果正确
+Result: failed
+[2026-05-20 22:49:33] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUTB 屏幕信息 $buffer"
+[2026-05-20 22:49:33] [GENERAL] [info] 测试调试信息：  DUTB 屏幕信息 [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display multicast routing-table
+
+ Total 10 entries
+
+
+
+ 00001. (140.10.253.4, 225.0.0.1)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00002. (140.10.253.4, 225.0.0.2)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00003. (140.10.253.4, 225.0.0.3)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00004. (140.10.253.4, 225.0.0.4)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00005. (140.10.253.4, 225.0.0.5)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00006. (140.10.253.4, 225.0.0.6)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00007. (140.10.253.4, 225.0.0.7)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00008. (140.10.253.4, 225.0.0.8)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00009. (140.10.253.4, 225.0.0.9)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00010. (140.10.253.4, 225.0.0.10)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+[H3C]
+[2026-05-20 22:49:33] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUTB,PORT1): GigabitEthernet2/0/0
+buffer: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display multicast routing-table
+
+ Total 10 entries
+
+
+
+ 00001. (140.10.253.4, 225.0.0.1)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00002. (140.10.253.4, 225.0.0.2)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00003. (140.10.253.4, 225.0.0.3)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00004. (140.10.253.4, 225.0.0.4)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00005. (140.10.253.4, 225.0.0.5)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00006. (140.10.253.4, 225.0.0.6)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00007. (140.10.253.4, 225.0.0.7)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00008. (140.10.253.4, 225.0.0.8)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00009. (140.10.253.4, 225.0.0.9)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+ 00010. (140.10.253.4, 225.0.0.10)
+
+       Uptime: 00:02:32
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2004 
+
+
+
+[H3C]
+[2026-05-20 22:49:33] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUTB cmd: # --------------- #, screen: [H3C]} {::DUTB cmd: # --------------- #, screen: [H3C]} {::DUTB cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUTB cmd: system-view, screen: <H3C>} {::DUTB cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUTB cmd: display multicast routing-table, screen: display multicast routing-table Total 10 entries 00001. (140.10.253.4, 225.0.0.1)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004  00002. (140.10.253.4, 225.0.0.2)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004  00003. (140.10.253.4, 225.0.0.3)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004  00004. (140.10.253.4, 225.0.0.4)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004  00005. (140.10.253.4, 225.0.0.5)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004  00006. (140.10.253.4, 225.0.0.6)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004  00007. (140.10.253.4, 225.0.0.7)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004  00008. (140.10.253.4, 225.0.0.8)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004  00009. (140.10.253.4, 225.0.0.9)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004  00010. (140.10.253.4, 225.0.0.10)       Uptime: 00:02:32       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2004 [H3C]}
+[2026-05-20 22:49:33] [Check] [info] Index: 2.3
+Description: DUTB 检查命令行 display multicast routing-table，预期结果正确
+Result: skip
+[2026-05-20 22:49:33] [Check] [info] Index: 2.4
+Description: DUTB 检查命令行 display multicast forwarding-table，预期结果正确
+Result: skip
+[2026-05-20 22:49:33] [Check] [info] Index: 2.5
+Description: DUTB 检查命令行 display multicast forwarding-table，预期结果正确
+Result: skip
+[2026-05-20 22:49:33] [Step] [info] Index: 3
+Description: 步骤3: 3、配置到源有多条等价路由，修改接口的带宽值，配置UCMP按带宽链路进行负载分担，组播流量可以根据接口带宽分担。
+[2026-05-20 22:49:34] [Device] [warning] DUTB ( DUTA ) : 设备无法识别的命令：[H3C]sys
+[2026-05-20 22:49:37] [Check] [info] Index: 3.1
+Description: DUTB 检查命令行 display multicast rpf-info 140.10.253.4，预期结果正确
+Result: skip
+[2026-05-20 22:49:37] [Check] [info] Index: 3.2
+Description: DUTB 检查命令行 display multicast routing-table，预期结果正确
+Result: skip
+[2026-05-20 22:49:37] [Check] [info] Index: 3.3
+Description: DUTB 检查命令行 display multicast forwarding-table，预期结果正确
+Result: skip
+[2026-05-20 22:49:38] [Device] [warning] DUTB ( DUTA ) : 设备无法识别的命令：[H3C]sys
+[2026-05-20 22:49:39] [Check] [info] Index: 3.4
+Description: DUTB 检查命令行 display multicast forwarding-table，预期结果正确
+Result: skip
+[2026-05-20 22:49:45] [Device] [warning] DUTA ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-20 22:49:52] [Device] [warning] DUTB ( DUTA ) : 设备无法识别的命令：[H3C]sys
+[2026-05-20 22:50:02] [GENERAL] [info] 逻辑设备 DUTA slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:50:02] [GENERAL] [info] 逻辑设备 DUTA slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:50:02] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:50:04] [GENERAL] [info] 逻辑设备 DUTA kernel信息无变化，通过检查。
+[2026-05-20 22:50:04] [GENERAL] [info] 逻辑设备 DUTA kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:50:04] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:50:09] [GENERAL] [info] 逻辑设备 DUTB slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:50:09] [GENERAL] [info] 逻辑设备 DUTB slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:50:09] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:50:10] [GENERAL] [info] 逻辑设备 DUTB kernel信息无变化，通过检查。
+[2026-05-20 22:50:10] [GENERAL] [info] 逻辑设备 DUTB kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:50:10] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:50:16] [GENERAL] [info] 
+[2026-05-20 22:50:16] [TestCase] [info] CHECK项执行时间: 95.734s
+[2026-05-20 22:50:16] [TestCase] [info] 测试结论: NG
+[2026-05-20 22:50:16] [TestCase] [info] ERROR: 0
+WARNING: 9
+NOTICE: 0
+[2026-05-20 22:50:16] [TestCase] [info] 配置清除: Yes
+[2026-05-20 22:50:16] [TestCase] [info] 资源检查: Yes
+[2026-05-20 22:50:16] [Device] [info] 设备窗口日志:
+[2026-05-20 22:50:16] [Device] [info] DUTA: <a href="DUTB_231681_42041210_20260520224605.log" target="_blank">DUTB_231681_42041210_20260520224605</a><div>&nbsp;</div>
+DUTB: <a href="DUTA_231681_42041210_20260520224610.log" target="_blank">DUTA_231681_42041210_20260520224610</a><div>&nbsp;</div>
+[2026-05-20 22:50:16] [TestInstrument] [info] TestMaster: <a href="TestMaster_PIM-SSM_20.1.6.15.2.5_1_1_1_20260520224605.xml" target="_blank">TestMaster_PIM-SSM_20.1.6.15.2.5_1_1_1_20260520224605</a><div>&nbsp;</div>
+[2026-05-20 22:50:16] [GENERAL] [info] TestCase End

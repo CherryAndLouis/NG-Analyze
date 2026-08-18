@@ -1,0 +1,652 @@
+---
+name: test-script-generate
+description: 编写用于新华三技术有限公司H3C网络设备自动化测试脚本。支持全库检索、迭代优化策略以及过程文档自动归档。
+---
+
+# SDD规范驱动测试脚本生成宪法 (Rev. 2025-12)
+
+**核心定位**：本宪法定义所有测试脚本生成任务的**强制三阶段框架**。全流程严格遵循"先规划后编码"原则。
+
+
+## 1. 三阶段工作流框架（强制顺序）
+
+**Phase 1: Specification** → 分析用户需求与用户提供的 `conftest.py`，通过**全库检索与迭代分析**，产出 `topoConfig.md`（拓扑与配置分析）+ `spec.md`（测试规范）。
+
+**Phase 2: Tasks** → 基于Phase 1的交付物，继续**全库检索**细节，产出 `tasks.md`（任务清单）。
+
+**Phase 3: Implemen·tation & Archiving** → 根据前两个阶段交付物完成编码，并**强制归档**过程文档。
+
+**强制交付顺序**：必须完成 `spec.md` 和 `tasks.md` 后，才能开始编码。编码完成后必须清理环境。
+
+---
+
+## 2. 工具使用与数据库检索标准（唯一真理源）
+
+必须通过以下工具检索云端知识库。
+**检索策略（强制）**：在每一阶段，必须**后台并行运行命令遍历所有 indexname**。初次检索后，必须阅读返回内容，提取更准确的专业术语或命令片段，优化检索词（Description）后进行**迭代检索**，直到获得足够精确的信息。
+**注意** ： 每轮内部的多个数据库检索命令后台并行执行。
+
+### 2.1 **design_ke库检索，存储用户历史测试经验，需要优先重点参考**: 需要配置时间段策略
+   ```bash
+   /opt/coder/venvs/comware-test/bin/python {当前skill路径}/script/data_search_h3c_example.py --description "IGMP snooping查询组" --indexname "design_ke"
+   ```
+
+### 2.2 **example_ke库检索，该库有测试用例的实现代码，包含部分背景配置代码**: DHCP中继测试用例，必须检索
+   ```bash
+   /opt/coder/venvs/comware-test/bin/python {当前skill路径}/script/data_search_h3c_example.py --description "DHCP中继" --indexname "example_ke"
+   ```
+
+### 2.3 **cmd_ke库检索，用于存储网络设备命令行**: 配置接口IP地址
+   ```bash
+   /opt/coder/venvs/comware-test/bin/python {当前skill路径}/script/data_search_h3c_example.py --description "ip address " --indexname "cmd_ke"
+
+   /opt/coder/venvs/comware-test/bin/python {当前skill路径}/script/data_search_h3c_example.py --description "配置接口IP地址" --indexname "cmd_ke"
+   ```
+
+### 2.4 **press_config_des库检索，存储标准化的配置步骤说明，提供详细的配置流程和参数说明。**: 需要配置时间段策略
+   ```bash
+   /opt/coder/venvs/comware-test/bin/python {当前skill路径}/script/data_search_h3c_example.py --description "时间段配置" --indexname "press_config_des"
+   ```
+
+### 2.5 **测试仪操作的三层检索架构（重要）**
+
+当需要生成测试仪（TC/TM/STM/SMB）相关代码时，必须遵循以下三层检索优先级：
+
+```
+优先级1: examples/ (本地高频示例，80%覆盖)
+    ├─ 快速加载（本地文件）
+    ├─ 低Token消耗
+    └─ 12个精选示例：基础流量、协议Router、用户模拟
+
+优先级2: 云端KE库 (Elasticsearch，70-80%覆盖)
+    ├─ design_ke（完整KE文档）
+    ├─ example_ke（实际测试代码）
+    └─ 检索方式：data_search_h3c_example.py
+
+优先级3: knowledge/ (本地兜底，20-30%覆盖)
+    ├─ PPPoE Client（云端缺失）
+    ├─ Router控制API（从云端提取）
+    └─ 只补充确认缺失的内容
+```
+
+#### 2.5.1 检索优先级逻辑
+
+**步骤1: 检索examples/目录**
+```bash
+# 检查是否有匹配的本地示例
+ls {skill路径}/examples/
+```
+
+**判断标准**:
+- ✅ 找到匹配 → 直接使用examples中的代码模板
+- ❌ 未找到 → 进入步骤2
+
+**步骤2: 检索云端KE库**
+```bash
+# 并行检索design_ke和example_ke
+/opt/coder/venvs/comware-test/bin/python {skill路径}/script/data_search_h3c_example.py \
+  --description "测试仪模拟BGP Router CreateRouter" --indexname "design_ke"
+
+/opt/coder/venvs/comware-test/bin/python {skill路径}/script/data_search_h3c_example.py \
+  --description "BGP Router 测试仪代码" --indexname "example_ke"
+```
+
+**关键词优化策略**:
+- 初次检索：使用协议名称 + "测试仪模拟"
+- 迭代检索：根据返回结果中的专业术语优化
+- 精确检索：使用具体API名称（如CreateRouter、SetSession）
+
+**判断标准**:
+- ✅ 找到完整KE文档或代码示例 → 使用云端内容
+- ❌ 多次检索仍找不到 → 进入步骤3
+
+**步骤3: 检索knowledge/目录**
+```bash
+# 检查本地knowledge目录是否有补充
+ls {skill路径}/knowledge/
+```
+
+**当前knowledge/内容**:
+- `pppoe_client_ke.md` - PPPoE Client完整KE（云端缺失）
+- `router_control_examples.md` - Router控制API（StartRouter/StopRouter）
+
+**判断标准**:
+- ✅ 找到匹配 → 使用knowledge中的内容
+- ❌ 未找到 → 记录缺失，建议后续补充
+
+#### 2.5.2 examples/目录说明
+
+**目录结构**:
+```
+.claude/skills/test-script-generate/examples/
+├── README.md                           # 目录说明
+├── basic_traffic_examples.md           # 基础流量（5个示例）
+├── protocol_router_examples.md         # 协议Router（3个示例）
+└── user_simulation_examples.md         # 用户模拟（4个示例）
+```
+
+**覆盖场景**:
+- **基础流量**: IPv4/IPv6流量发送、统计、VLAN
+- **协议Router**: BGP IPv4/IPv6、OSPFv3
+- **用户模拟**: DHCPv4/v6、802.1X、Portal
+
+**使用方式**:
+```python
+# 从examples中读取代码模板
+# 例如：BGP Router
+bgprouter1 = gl.TM.PORT1.CreateRouter(
+    RouterName="ebgp_v4",
+    RouterType='bgpv4router',
+    RouterId=gl.TM.PORT1.ip,
+    DeviceBlockType='ipv4'
+)
+```
+
+#### 2.5.3 knowledge/目录说明
+
+**目录结构**:
+```
+.claude/skills/test-script-generate/knowledge/
+├── README.md                       # 目录说明
+├── pppoe_client_ke.md             # PPPoE Client（云端缺失）
+└── router_control_examples.md     # Router控制API
+```
+
+**补充原则**:
+- ✅ 只补充确认云端缺失的内容
+- ✅ 每个文件<5KB
+- ✅ 总大小控制在50KB以内
+
+**使用场景**:
+- PPPoE Client相关测试用例
+- Router控制API（StartRouter/StopRouter/DestroyRouter）
+- 云端检索失败时的兜底方案
+
+#### 2.5.4 检索流程示例
+
+**示例1: 生成BGP Router代码**
+```python
+# 1. 先查examples/
+result = search_examples("BGP Router")
+# ✅ 找到 → 使用 protocol_router_examples.md 中的代码模板
+
+# 无需进入步骤2、3
+```
+
+**示例2: 生成PPPoE Client代码**
+```python
+# 1. 先查examples/
+result = search_examples("PPPoE")
+# ❌ 未找到
+
+# 2. 再查云端KE库
+result = search_cloud_ke("PPPoE Client CreateRouter")
+# ❌ design_ke只返回设备配置，无测试仪模拟代码
+
+# 3. 最后查knowledge/
+result = read_knowledge("pppoe_client_ke.md")
+# ✅ 找到 → 使用PPPpE Client完整KE
+```
+
+**示例3: 生成OSPFv3 Router代码**
+```python
+# 1. 先查examples/
+result = search_examples("OSPFv3")
+# ✅ 找到 → 使用 protocol_router_examples.md 中的代码模板
+
+# 无需进入步骤2、3
+```
+
+#### 2.5.5 迭代检索最佳实践
+
+**初试检索词**:
+- `"测试仪模拟 {协议名}"`
+- `"{协议名} Router CreateRouter"`
+- `"测试仪 {API名称}"`
+
+**迭代优化**:
+- 根据返回结果中的专业术语优化
+- 使用具体的API名称（如SetSession、Enable）
+- 结合设备类型（TM/TC/STM/SMB）
+
+**示例**:
+```bash
+# 第1轮：模糊检索
+--description "测试仪模拟OSPF Router"
+
+# 第2轮：精确检索（如果第1轮返回设备配置）
+--description "测试仪模拟OSPFv3方法KE CreateRouter SetSession"
+
+# 第3轮：代码示例检索
+--description "OSPFv3 Router 测试仪代码 example_ke"
+```
+
+#### 2.5.6 覆盖度统计
+
+| 测试仪类别 | examples | 云端KE库 | knowledge | 总覆盖 |
+|-----------|---------|----------|-----------|--------|
+| 基础流量 | 100% | - | - | 100% |
+| 协议Router | 75% | - | - | 75% |
+| 用户模拟 | 60% | - | 20% (PPPoE) | 80% |
+| Router控制 | - | - | 100% | 100% |
+| **总体** | **80%** | **70-80%** | **20-30%** | **100%** ✅ |
+
+**大小对比**:
+- 本地KE库: 264KB（29个文件）
+- examples + knowledge: 21.1KB（5个文件）
+- **减少92%** ✅
+
+#### 2.5.7 设备命名映射（重要）⭐
+
+**问题**: 不同工程的topox文件可能使用不同的测试仪设备名称，需要根据实际情况调整examples中的代码。
+
+**常见命名差异**:
+
+| examples/中使用 | topox中可能定义 | 说明 |
+|----------------|----------------|------|
+| `gl.TM.PORT1` | `<NAME>TM</NAME>` | 标准命名（推荐） |
+| `gl.TM.PORT1` | `<NAME>TestMaster1</NAME>` | 部分工程使用 |
+| `gl.TM.PORT1` | `<NAME>TestMaster</NAME>` | 另一种命名 |
+| `gl.TC.PORT1` | `<NAME>TC</NAME>` | TestCenter |
+| `gl.TC.PORT1` | `<NAME>TestCenter1</NAME>` | TestCenter变体 |
+| `gl.STM.PORT1` | `<NAME>STM</NAME>` | SMB测试仪 |
+| `gl.STM.PORT1` | `<NAME>SMB</NAME>` | SMB变体 |
+
+**设备命名映射规则**:
+
+**步骤1: 检查topox文件中的测试仪设备名称**
+```bash
+# 查看topox文件
+grep -A 3 "<TYPE>TestMaster</TYPE>" default.topox
+```
+
+**步骤2: 根据topox中的设备名称调整代码**
+```python
+# examples/中的代码（使用gl.TM）
+bgprouter1 = gl.TM.PORT1.CreateRouter(
+    RouterName="ebgp_v4",
+    RouterType='bgpv4router'
+)
+
+# 如果topox中设备名是TestMaster1，则替换为
+bgprouter1 = gl.TestMaster1.PORT1.CreateRouter(
+    RouterName="ebgp_v4",
+    RouterType='bgpv4router'
+)
+
+# 如果topox中设备名是TestMaster，则替换为
+bgprouter1 = gl.TestMaster.PORT1.CreateRouter(
+    RouterName="ebgp_v4",
+    RouterType='bgpv4router'
+)
+```
+
+**步骤3: 批量替换所有相关代码**
+- 将`gl.TM`替换为`gl.{topox中的设备名}`
+- 保持端口名称不变（PORT1、PORT2等）
+- 保持API调用不变（CreateRouter、SetSession等）
+
+**示例对比**:
+
+| 场景 | examples/代码 | topox设备名 | 实际使用 |
+|-----|-------------|-----------|---------|
+| BGP Router | `gl.TM.PORT1.CreateRouter(...)` | TM | `gl.TM.PORT1.CreateRouter(...)` ✅ |
+| BGP Router | `gl.TM.PORT1.CreateRouter(...)` | TestMaster1 | `gl.TestMaster1.PORT1.CreateRouter(...)` ✅ |
+| DHCP Client | `gl.TC.PORT1.CreateRouter(...)` | TC | `gl.TC.PORT1.CreateRouter(...)` ✅ |
+| DHCP Client | `gl.TC.PORT1.CreateRouter(...)` | TestCenter1 | `gl.TestCenter1.PORT1.CreateRouter(...)` ✅ |
+| PPPoE Client | `gl.STM.PORT1.CreateRouter(...)` | STM | `gl.STM.PORT1.CreateRouter(...)` ✅ |
+| PPPoE Client | `gl.STM.PORT1.CreateRouter(...)` | SMB | `gl.SMB.PORT1.CreateRouter(...)` ✅ |
+
+**注意事项**:
+1. **只替换设备名称，不修改端口名称** - PORT1、PORT2保持不变
+2. **只替换设备名称，不修改API调用** - CreateRouter、SetSession等保持不变
+3. **保持代码结构一致** - 只替换gl.{设备名}部分
+4. **验证topox文件** - 确保设备名称与topox完全一致
+
+**自动化替换建议**:
+```python
+# 伪代码示例
+topox_device_name = get_device_name_from_topox("TestMaster")  # 从topox读取
+example_code = load_example_code("bgp_router")  # 加载examples代码
+actual_code = example_code.replace("gl.TM", f"gl.{topox_device_name}")  # 替换设备名
+```
+
+**验证方法**:
+```bash
+# 生成代码后，验证设备名称是否与topox一致
+grep "gl\..*\.PORT" generated_script.py
+# 对比topox文件
+grep "<NAME>.*</NAME>" default.topox
+```
+
+## 3. 通用约束与原则
+
+### 3.1 代码生成原则
+- **单需求/测试点单脚本**：每个测试需求生成一个脚本文件。
+- **不生成空文件**：禁止生成无用的 `__init__.py`。
+- **头文件明确模块引入**：
+例如：
+  ```python
+  import pytest
+  from pytest_atf.atf_globalvar import globalVar as gl
+  from pytest_atf import *
+  from .conftest import *
+  ```
+
+### 3.2 资料引用规范
+所有设计与代码实现必须有据可查：
+- **环境背景**：参考用户提供的 `conftest.py`。
+- **业务逻辑**：来源 `design_ke` / `press_config_des`。
+- **代码参考**：来源 `example_ke`。
+- **具体命令**：来源 `cmd_ke`。
+
+### 3.3 设备与配置一致性
+- **命名一致**：脚本中的设备名（`gl.DUTx`）必须与 `.topox` 拓扑文件严格对应。
+- **配置优先**：**优先复用 目录下用户提供的配置**。
+- **清理强制**：所有 `teardown_class` 必须实现完整配置清除逻辑。
+
+### 3.4 **核心原则**：Flat is better than nested
+- **禁止二次封装**：严禁在脚本内定义非必要的 Helper Function。
+- **风格一致性**：代码结构必须严格对齐 `example_ke` 中检索到的范例。
+
+### 3.5 **目录访问黑名单（重要）**
+- **禁止读取**：**严禁** Agent 读取、检索或引用 `{当前文件夹}/templeate/` 目录及其子目录下的任何文件内容。该目录仅作为“黑洞”用于存放归档文件。
+
+---
+
+## 4. 拓扑与基础配置准备流程
+
+### 4.1 查找与评估阶段
+**交付物**: `topoConfig.md`
+
+**执行流程**:
+1. **检查用户输入**: 确认目录下是否存在用户提供的 `conftest.py` 和 `*.topox`。
+2. **全库迭代检索**: 即使是分析拓扑，也必须后台运行所有 6 个检索工具 (`background_ke` 至 `press_config_des`)。
+3. **迭代优化**: 如果初次检索返回的配置或背景不够匹配，根据返回内容中的关键词优化 `--description` 参数，再次检索。
+4. **评估匹配度**: 确认用户提供的文件是否满足当前测试需求。
+
+### 4.2 生成topoConfig.md
+**文档模板**:
+```markdown
+# 拓扑与基础配置说明
+
+## 1. 现有资源状态（必须检查）
+- conftest.py: [用户已提供/未提供]
+- topox文件: [用户已提供/未提供]
+
+## 2. 数据库检索与迭代记录 (强制记录)
+- 后台遍历索引: [必须包含全部4个索引名]
+- 迭代次数: [记录优化检索词的次数]
+- 最终使用的关键词: [关键词]
+- 关键参考来源: [example_ke/press_config_des等]
+
+## 3. 需求对齐分析
+- 用户提供的配置是否满足需求: [是/否]
+- 拓扑连接: [分析topox中的连接关系]
+
+## 4. 结论
+- 状态: "配置就绪" 或 "等待用户补充"
+- 警告: [若用户未上传conftest.py，此处必须警示]
+```
+
+---
+
+## 5. Phase 1: Specification（测试规范）
+
+### 5.1 拓扑与基础配置确认（⚠️ 独立任务）
+**执行动作**：
+1. 检查目录下的 `conftest.py` 和 `topox`。
+2. **全库检索**：后台运行 2.1 至 2.4 所有检索工具。
+3. **分析与迭代**：阅读返回的 JSON/文本，若发现不明确的术语，将其加入新检索词重新搜索。
+4. 产出 `topoConfig.md`。
+
+### 5.2 测试点分析与场景设计
+**执行动作**：
+1. 再次**全库检索**：重点关注 `design_ke` 和 `example_ke`，但必须同时查询 `cmd_ke`以验证可行性。
+2. 产出 `spec.md`，明确：
+   - **测试点英文缩写 (`test_abbr`)**：必须定义一个简洁的英文缩写（如 `vlan_iso`, `ospf_basic`），后续归档将使用此名称。
+   - **测试场景**: Given-When-Then 格式。
+   - **数据需求**: 输入数据与预期输出。
+   - **检索依据**: 标注每个场景主要参考的检索结果索引。
+
+---
+
+## 6. Phase 2: Tasks（任务清单）
+
+### 6.1 设计模板
+```python
+class Test[模块名][功能名]:
+    @classmethod
+    def setup_class(cls):
+        """
+        必须依赖用户提供的 conftest.py。
+        此处仅编写脚本特有的额外配置（如有），
+        严禁修改或重新生成 conftest.py 的内容。
+        """
+            
+    def test_step_1(self):
+        """基于 example_ke 与 cmd_ke 综合检索结果"""
+```
+
+### 6.2 任务拆解清单
+
+#### Task 0: 拓扑与配置确认
+- [ ] 确认 `conftest.py` 已由用户上传（**不生成**）。
+- [ ] 确认 `topox` 文件已存在。
+- [ ] 阅读 `conftest.py` 了解预置环境。
+
+#### Task 1: 深度代码调研（迭代检索）
+while True:
+  - [ ] **后台全库遍历**：后台运行全部 4 个索引检索。
+  - [ ] **迭代优化**：根据每次索引检索返回的内容，加深对业务的了解。然后变更搜索词，用具体的命令再次运行4个索引检索。
+  - [ ] **评估匹配度**：确认检索提示的知识是否满足当前测试需求。
+- 产出: `__reference_code__` 引用定义（记录在tasks.md中），必须包含经过验证的最佳匹配片段。
+
+#### Task 2: 编写setup/teardown
+- [ ] 编写测试类中的 `setup_class` (仅调用必要的configure，不生成fixture文件)。
+- [ ] 编写 `teardown_class` 清理逻辑。
+
+#### Task 3: 实现test_step
+- **文件**: `{当前文件夹}/test_case_序号.py`
+- **要求**: 
+  - 逻辑参考 `press_config_des`。
+  - 代码参考 `example_ke`。
+  - 命令参考 `cmd_ke`。
+  - **必须确认所有步骤都经过全库检索验证**。
+
+---
+
+## 7. Phase 3: Implementation & Archiving
+
+### 7.1 脚本实现
+
+#### ⚠️ 严格要求：test_case_*.py 必须是纯Python代码
+
+**禁止内容**（绝对不能出现在 test_case_*.py 文件中）：
+- ❌ Markdown格式：`# 标题`、`## 章节`、`- [x] 任务`、`- [ ] 待办`
+- ❌ Bash脚本：```bash ... ```、```shell ... ```
+- ❌ 任务清单：`## Task 0:`、`## Task 1:`、`- [ ] 检查`
+- ❌ 思考过程：`## 分析`、`## 推理`、`## 结论`
+- ❌ 归档脚本：`mkdir -p`、`mv`、`ls` 等bash命令
+- ❌ 文档内容：`## Phase 1:`、`## Phase 2:`、`## Phase 3:`
+
+**正确内容**（test_case_*.py 文件应该只包含）：
+- ✅ Python导入语句：`import pytest`、`from pytest_atf import *`
+- ✅ Python注释：`# 这是单行注释`（使用 # 开头）
+- ✅ Python类定义：`class TestXXX:`
+- ✅ Python函数定义：`def test_step_xxx(self):`
+- ✅ Python代码：所有合法的Python语句
+
+**正确的文件结构示例**：
+```python
+# ⭐ 导入语句（必须在最前面，任何代码之前）
+import pytest
+from pytest_atf import *
+from pytest_atf.atf_globalvar import globalVar as gl
+from atf_log.logger import logger
+from conftest import *
+
+# ⭐ 脚本对应用例的信息
+module = '模块名'
+case_no = 'TC001'
+author = '作者'
+
+# ⭐ 脚本标识
+pytestmark = [pytest.mark.FUN, pytest.mark.weight6]
+
+
+class TestClassName:
+    '''
+    测试标题：测试描述
+    '''
+
+    @classmethod
+    def setup_class(cls):
+        """初始化"""
+        pass
+
+    def test_step_1_xxx(self):
+        """测试步骤"""
+        pass
+
+    @classmethod
+    def teardown_class(cls):
+        """清理"""
+        pass
+```
+
+#### 编码流程
+
+严格按照 `tasks.md` 和检索到的参考代码进行编码。禁止臆造命令或配置流程。如果在编码过程中发现细节模糊：
+1. 暂停编码。
+2. 使用具体的模糊点（如报错信息、特定参数）作为 Description，再次对 **所有数据库** 进行后台检索。
+3. 根据新检索结果修正代码。
+
+#### 验证方法
+
+生成文件后，使用以下命令验证文件内容是否正确：
+
+**方法1：Python语法检查**
+```python
+import ast
+with open('test_case_0.py', 'r', encoding='utf-8') as f:
+    code = f.read()
+try:
+    ast.parse(code)
+    print("✅ 语法检查通过")
+except SyntaxError as e:
+    print(f"❌ 语法错误: {e}")
+    # 检查是否包含禁止内容
+    if '# 任务' in code or '## Task' in code:
+        print("❌ 错误：文件包含Markdown任务清单")
+    if '```bash' in code or '```shell' in code:
+        print("❌ 错误：文件包含Bash脚本")
+```
+
+**方法2：内容检查**
+```bash
+# 检查是否包含Markdown标题（第1-10行）
+head -10 test_case_0.py | grep -E "^#+ |^## |^- \[[ x]\]" && echo "❌ 包含Markdown格式" || echo "✅ 无Markdown格式"
+
+# 检查是否包含Bash代码块
+grep -n '```bash\|```shell' test_case_0.py && echo "❌ 包含Bash脚本" || echo "✅ 无Bash脚本"
+
+# 检查第1行是否是Python导入
+head -1 test_case_0.py | grep -E "^import |^from " && echo "✅ 第1行是Python导入" || echo "❌ 第1行不是Python导入"
+```
+
+**⚠️ 重要提醒**：
+- 如果文件包含任何禁止内容，**立即删除并重新生成**
+- 不要尝试修复包含Markdown或Bash的文件
+- 确保生成的文件可以被Python直接import和执行
+
+### 7.2 产物归档（强制执行）
+**触发条件**：测试脚本（`test_case_*.py`）生成完成。
+
+**执行动作**：
+1. 识别 `spec.md` 中定义的 **测试点英文缩写 (`test_abbr`)**。
+2. 创建归档目录：
+   ```bash
+   mkdir -p {当前文件夹}/templeate/{test_abbr}/
+   ```
+3. 移动过程文件：
+   ```bash
+   mv spec.md topoConfig.md tasks.md {当前文件夹}/templeate/{test_abbr}/
+   ```
+4. **验证**：确认当前目录下只剩下 `test_case_*.py`、`conftest.py` 和 `*.topox` 文件。
+
+---
+
+## 8. 工作流程约束总结
+
+### 执行顺序（强制）：
+1. **Phase 1**: 
+   - 检查用户上传文件。
+   - **后台遍历所有数据库**并进行**迭代检索**优化关键词。
+   - 产出 `topoConfig.md` + `spec.md`（含 `test_abbr` 定义）。
+
+2. **Phase 2**:
+   - **后台遍历所有数据库**，针对代码实现细节进行**迭代检索**。
+   - 产出 `tasks.md`。
+
+3. **Phase 3**:
+   - 参考检索结果完成编码。
+   - **执行归档操作**：将中间文件移入 `templeate` 目录。
+
+### 关键检查点：
+- ✅ 是否**没有**生成或修改 `conftest.py`？
+- ✅ 是否完全脱离了本地 `press/KE` 文件夹，仅使用工具检索？
+- ✅ **是否在每个阶段（Phase 1/2/3）都后台遍历了全部 4 个数据库索引？**
+- ✅ **是否执行了“检索-分析-优化关键词-再检索”的迭代过程？**
+- ✅ **是否在代码生成后将 spec/tasks/topoConfig 移动到了 `./templeate/{test_abbr}/`？**
+- ✅ **是否严守纪律，从未尝试读取 `./templeate/` 文件夹中的内容？**
+- ✅ **测试脚本名称是否是test_case_序号**？从0开始递增的。
+- ✅ 不要使用topox中不存在的设备名或者或者端口, 注意是大小问题和是否存在问题?
+      例如一下拓扑的设备名是dut1,端口名是port1。
+      ```xml
+          <LINK_LIST>
+          <LINK>
+            <NODE>
+            <DEVICE>dut1</DEVICE>
+            <PORT>
+                <NAME>port1</NAME>
+                <TYPE/>
+                <IPAddr/>
+                <IPv6Addr/>
+                <SLOT_TYPE/>
+                <TAG/>
+            </PORT>
+            </NODE>
+            <NODE>
+            <DEVICE>PC</DEVICE>
+            <PORT>
+                <NAME>port1</NAME>
+                <TYPE/>
+                <IPAddr/>
+                <IPv6Addr/>
+                <SLOT_TYPE/>
+                <TAG/>
+            </PORT>
+            </NODE>
+          </LINK>
+      </LINK_LIST>
+      ```
+- ✅ 不要使用atf_check和atf_assert，这种方式是违法的，对于H3C设备相关的检查只可以使用CheckCommand， 例如：
+   ```pythone
+   gl.DUT.CheckCommand('检查端口信息，预期链路状态UP，IP地址正确', 
+                  cmd=f'display interface Ethernet0/1',
+         expect=['Line protocol current state: UP', 'Internet Address is 11.91.255.79/24'],
+         is_strict=True, 
+                  relationship='and',
+         stop_max_attempt=3, wait_fixed=2)
+   ```
+- ✅ 接口使用注意实现事项：
+   - 端口名引用：    gl.dut.port1.intf    -----  永远不要用gl.dut.port1.name
+   - 端口ipv4地址掩码：     gl.dut.port1.mask
+   - 端口ipv4地址反掩码：   gl.dut.port1.hostmask
+   - 端口ipv6地址:         gl.dut.port1.ip6
+   - 端口ipv6地址掩码:      gl.dut.port1.mask6
+   - 端口ipv6地址掩码长度： gl.dut.port1.masklen6
+   - atf_logs(f'脚本记录', 'info')   -----  只支持info warn error 三个级别
+   - 等待时间:  atf_wait('等待原因描述', 5)   ----  单位为秒
+```

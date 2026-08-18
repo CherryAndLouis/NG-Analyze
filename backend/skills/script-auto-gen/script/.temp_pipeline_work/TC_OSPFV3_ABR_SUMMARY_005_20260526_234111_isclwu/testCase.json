@@ -1,0 +1,102 @@
+{
+  "module_name": "配置OSPFv3区域间路由聚合",
+  "test_background": {
+    "功能定义": "OSPFv3 ABR路由聚合功能，允许ABR将特定区域的详细IPv6路由聚合为一条聚合路由发布到其他区域，从而减小LSDB规模和路由表项数量。",
+    "测试价值": "验证ABR能否正确配置路由聚合，确认聚合路由生效且明细路由被抑制，同时验证聚合路由的Cost属性设置及流量转发可达性，确保网络规划最优。",
+    "验证逻辑": "a) DUT2在非骨干区域发布多条连续的IPv6详细路由 → b) DUT1作为ABR配置abr-summary命令进行路由聚合 → c) DUT3在骨干区域验证只学到聚合路由，未学到明细路由 → d) 在DUT3上执行ping测试验证聚合网段流量可达性。",
+    "topology": {
+      "type": "3设备线性组网",
+      "topo_file": "default.topo",
+      "devices": [
+        "DUT1 (H3C Switch, ABR, 连接Area 1和Area 0)",
+        "DUT2 (H3C Switch, Area 1 Internal Router)",
+        "DUT3 (H3C Switch, Area 0 Internal Router)"
+      ]
+    },
+    "interface_connectivity": [
+      {
+        "device": "DUT1",
+        "interface": "GigabitEthernet1/0/1",
+        "ipv6": "FC00:12::1/64",
+        "peer_device": "DUT2",
+        "peer_interface": "GigabitEthernet1/0/2",
+        "peer_ipv6": "FC00:12::2/64"
+      },
+      {
+        "device": "DUT1",
+        "interface": "GigabitEthernet1/0/2",
+        "ipv6": "FC00:13::1/64",
+        "peer_device": "DUT3",
+        "peer_interface": "GigabitEthernet1/0/1",
+        "peer_ipv6": "FC00:13::2/64"
+      }
+    ],
+    "base_config": {
+      "protocol_process": "DUT1/DUT2/DUT3: OSPFv3进程1, Router-ID 1.1.1.1/2.2.2.2/3.3.3.3",
+      "neighbor_status": "DUT1与DUT2建立OSPFv3邻居(Area 1)，DUT1与DUT3建立OSPFv3邻居(Area 0)，状态均为Full",
+      "route_advertisement": "DUT2引入直连路由FC00:21::/64和FC00:22::/64到OSPFv3 Area 1"
+    }
+  },
+  "test_cases": [
+    {
+      "id": "TC_OSPFV3_ABR_SUMMARY_005",
+      "description": "验证ABR路由聚合的删除与明细路由恢复功能",
+      "from_input": "功能描述：undo abr-summary命令用来取消ABR对指定网段的路由聚合，验证删除后明细路由是否恢复",
+      "steps": [
+        {
+          "action": "步骤1【配置下发】: 【1.1 配置聚合】在DUT1上配置聚合路由FC00:20::/32。命令：system-view -> ospfv3 1 -> area 1 -> abr-summary FC00:20:: 32\n【1.2 删除聚合】删除该聚合配置。命令：system-view -> ospfv3 1 -> area 1 -> undo abr-summary FC00:20:: 32",
+          "expected": "【步骤1验证】在DUT1上查看ABR聚合配置。命令：display ospfv3 1 area 1 abr-summary，输出显示不包含FC00:20::/32的聚合条目",
+          "expected_textfsm": {
+            "verification_type": "textfsm_structured",
+            "display_checks": [
+              {
+                "cmd": "display ospfv3 1 area 1 abr-summary",
+                "format_type": "key_value",
+                "not_expect_structure": [
+                  "Area: 1",
+                  "Prefix: FC00:20::/32"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "action": "步骤2【功能验证】: \n验证DUT3重新学习到Area 1的明细路由，不再学习聚合路由",
+          "expected": "【步骤2验证】多维度验证：\n【第3层：路由验证】\n  1. 在DUT3上执行：display ospfv3 1 routing | include FC00:20\n     期望：输出中不包含聚合路由FC00:20::/32\n  2. 在DUT3上执行：display ospfv3 1 routing\n     期望：输出中包含明细路由FC00:21::/64和FC00:22::/64（明细路由已恢复）\n\n【第5层：连通性验证】\n  3. 在DUT3上执行：ping ipv6 FC00:21::1\n     期望：收到响应包，丢包率 < 1%\n     证明：删除聚合后路由恢复，业务不受影响",
+          "expected_textfsm": {
+            "verification_type": "textfsm_structured",
+            "display_checks": [
+              {
+                "cmd": "display ospfv3 1 routing",
+                "format_type": "key_value",
+                "not_expect_structure": [
+                  "Destination: FC00:20::/32"
+                ]
+              },
+              {
+                "cmd": "display ospfv3 1 routing",
+                "format_type": "key_value",
+                "expect_structure": [
+                  "Destination: FC00:21::/64",
+                  "Type: I",
+                  "Interface: GigabitEthernet1/0/1",
+                  "Nexthop: FC00:13::1"
+                ]
+              },
+              {
+                "cmd": "display ospfv3 1 routing",
+                "format_type": "key_value",
+                "expect_structure": [
+                  "Destination: FC00:22::/64",
+                  "Type: I",
+                  "Interface: GigabitEthernet1/0/1",
+                  "Nexthop: FC00:13::1"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

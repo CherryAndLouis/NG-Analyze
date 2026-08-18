@@ -1,0 +1,463 @@
+{% extends "base.html" %}
+
+{% block title %}重跑任务详情 - 任务 #{{ task_id }}{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>重跑任务详情 <small style="color: #666; font-size: 0.6em;">任务 #{{ task_id }}</small></h1>
+    <a href="/rerun/tasks" class="btn" style="background: #6c757d; color: white; text-decoration: none;">← 返回列表</a>
+</div>
+
+<div id="loading" style="text-align: center; padding: 50px;">
+    <p>加载中...</p>
+</div>
+
+<div id="task-content" style="display: none;">
+    <!-- 任务概览卡片 -->
+    <div class="card" style="margin-bottom: 20px;">
+        <h2>任务概览</h2>
+        <div id="task-overview" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+            <!-- 动态填充 -->
+        </div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="card" style="margin-bottom: 20px;">
+        <h2>执行统计</h2>
+        <div id="task-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 15px;">
+            <!-- 动态填充 -->
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 15px;">
+            <span style="color: #666;">总体进度:</span>
+            <div style="flex: 1; background: #e0e0e0; height: 24px; border-radius: 12px; overflow: hidden;">
+                <div id="progress-bar" style="height: 100%; background: linear-gradient(90deg, #28a745 50%, #dc3545 50%); transition: width 0.3s; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;"></div>
+            </div>
+            <span id="progress-text" style="min-width: 80px; font-weight: bold;"></span>
+        </div>
+    </div>
+
+    <!-- 脚本列表 -->
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+            <h2 style="margin: 0;">脚本明细</h2>
+            <div id="filter-buttons" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <!-- 动态生成过滤按钮 -->
+            </div>
+        </div>
+        
+        <div id="scripts-container" style="overflow-x: auto;">
+            <table class="data-table" style="width: 100%; min-width: 800px;">
+                <thead>
+                    <tr>
+                        <th style="min-width: 250px;">脚本名称</th>
+                        <th style="min-width: 100px;">状态</th>
+                        <th style="min-width: 350px;">执行记录</th>
+                        <th style="min-width: 80px;">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="scripts-tbody">
+                    <!-- 动态填充 -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 分页控件 -->
+        <div id="pagination-container" class="pagination" style="display: none; margin-top: 20px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+            <div class="pagination-info" style="color: #666; font-size: 0.9em;">
+                共 <span id="total-count">0</span> 条记录，
+                第 <span id="current-page">1</span> / <span id="total-pages">1</span> 页
+            </div>
+            <div class="pagination-controls" style="display: flex; align-items: center; gap: 8px;">
+                <button id="prev-page" onclick="changePage(-1)" class="btn-small" style="padding: 6px 12px;" disabled>上一页</button>
+                <div id="page-numbers" style="display: flex; gap: 4px;"></div>
+                <button id="next-page" onclick="changePage(1)" class="btn-small" style="padding: 6px 12px;" disabled>下一页</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="error-message" style="display: none; text-align: center; padding: 50px; color: #dc3545;">
+    <p>加载失败</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const taskId = {{ task_id }};
+let allScripts = [];
+let currentFilter = 'all';
+let paginationState = {
+    currentPage: 1,
+    perPage: 30,
+    totalItems: 0,
+    totalPages: 1
+};
+
+// 状态映射 - ITC原始状态（直接使用ITC返回的status_name）
+const statusMap = {
+    'pending': { label: '待执行', color: '#ffc107', textColor: '#333' },
+    'running': { label: '执行中', color: '#17a2b8', textColor: '#fff' },
+    'OK': { label: 'OK', color: '#28a745', textColor: '#fff' },
+    'NG': { label: 'NG', color: '#dc3545', textColor: '#fff' },
+    'ERROR': { label: 'ERROR', color: '#dc3545', textColor: '#fff' },
+    'NOT TEST': { label: 'NOT TEST', color: '#ffc107', textColor: '#333' },
+    'NOT SUPPORT': { label: 'NOT SUPPORT', color: '#6c757d', textColor: '#fff' },
+    'NOTTEST': { label: 'NOTTEST', color: '#ffc107', textColor: '#333' },
+    'NOTSUPPORT': { label: 'NOTSUPPORT', color: '#6c757d', textColor: '#fff' },
+    'unknown': { label: '未知', color: '#6c757d', textColor: '#fff' }
+};
+
+// 获取脚本显示状态（优先使用itc_status_name）
+function getScriptStatus(script) {
+    return script.itc_status_name || script.status || 'unknown';
+}
+
+const taskTypeMap = {
+    'failed_scripts': '失败脚本重跑',
+    'specific_scripts': '指定脚本重跑',
+    'all_scripts': '全部脚本重跑',
+    'recent_ng_prev_ok': '近一次NG前三次OK',
+    'failed': '失败脚本重跑',
+    'not_executed': '未执行脚本重跑'
+};
+
+const taskStatusMap = {
+    'pending': '待执行',
+    'running': '运行中',
+    'completed': '已完成',
+    'failed': '失败',
+    'retry_pending': '等待重试',
+    'cancelled': '已取消'
+};
+
+function getStatusBadge(status) {
+    const cfg = statusMap[status] || { label: status || '-', color: '#6c757d', textColor: '#fff' };
+    return `<span style="background: ${cfg.color}; color: ${cfg.textColor}; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: 500; display: inline-block;">${cfg.label}</span>`;
+}
+
+function loadTaskDetail() {
+    fetch(`/api/task-management/rerun/tasks/${taskId}`)
+        .then(response => response.json())
+        .then(data => {
+            allScripts = data.scripts || [];
+            renderTaskOverview(data);
+            renderTaskStats(data);
+            renderFilterButtons();
+            renderScriptsTable();
+            
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('task-content').style.display = 'block';
+        })
+        .catch(error => {
+            console.error('加载任务详情失败:', error);
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error-message').style.display = 'block';
+        });
+}
+
+function renderTaskOverview(data) {
+    const overview = document.getElementById('task-overview');
+    overview.innerHTML = `
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+            <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">任务类型</div>
+            <div style="font-weight: bold; font-size: 1.1em;">${taskTypeMap[data.task_type] || data.task_type}</div>
+        </div>
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+            <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">任务状态</div>
+            <div style="font-weight: bold; font-size: 1.1em;">${taskStatusMap[data.status] || data.status}</div>
+        </div>
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+            <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">ITC任务ID</div>
+            <div style="font-weight: bold; font-size: 0.9em; word-break: break-all;">${data.itc_task_id || 'N/A'}</div>
+        </div>
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+            <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">重试次数</div>
+            <div style="font-weight: bold; font-size: 1.1em;">${data.retry_count || 0}</div>
+        </div>
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+            <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">创建时间</div>
+            <div style="font-weight: bold; font-size: 0.9em;">${new Date(data.created_at).toLocaleString('zh-CN')}</div>
+        </div>
+        ${data.completed_at ? `
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+            <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">完成时间</div>
+            <div style="font-weight: bold; font-size: 0.9em;">${new Date(data.completed_at).toLocaleString('zh-CN')}</div>
+        </div>
+        ` : ''}
+    `;
+}
+
+function renderTaskStats(data) {
+    const stats = document.getElementById('task-stats');
+    const total = data.total_scripts || 0;
+    const passed = data.passed_scripts || 0;
+    const failed = data.failed_scripts || 0;
+    const completed = data.completed_scripts || 0;
+    const pending = total - completed;
+    
+    stats.innerHTML = `
+        <div style="text-align: center; padding: 15px; background: #e3f2fd; border-radius: 8px;">
+            <div style="color: #1976d2; font-size: 0.9em; margin-bottom: 5px;">总脚本数</div>
+            <div style="font-weight: bold; font-size: 1.8em; color: #1976d2;">${total}</div>
+        </div>
+        <div style="text-align: center; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+            <div style="color: #388e3c; font-size: 0.9em; margin-bottom: 5px;">通过</div>
+            <div style="font-weight: bold; font-size: 1.8em; color: #28a745;">${passed}</div>
+        </div>
+        <div style="text-align: center; padding: 15px; background: #ffebee; border-radius: 8px;">
+            <div style="color: #d32f2f; font-size: 0.9em; margin-bottom: 5px;">失败</div>
+            <div style="font-weight: bold; font-size: 1.8em; color: #dc3545;">${failed}</div>
+        </div>
+        <div style="text-align: center; padding: 15px; background: ${pending > 0 ? '#fff3e0' : '#f5f5f5'}; border-radius: 8px;">
+            <div style="color: ${pending > 0 ? '#f57c00' : '#666'}; font-size: 0.9em; margin-bottom: 5px;">待执行</div>
+            <div style="font-weight: bold; font-size: 1.8em; color: ${pending > 0 ? '#ff9800' : '#999'};">${pending}</div>
+        </div>
+        <div style="text-align: center; padding: 15px; background: #f3e5f5; border-radius: 8px;">
+            <div style="color: #7b1fa2; font-size: 0.9em; margin-bottom: 5px;">已完成</div>
+            <div style="font-weight: bold; font-size: 1.8em; color: #9c27b0;">${completed}</div>
+        </div>
+    `;
+    
+    // 进度条
+    const progress = total > 0 ? Math.round((completed / total) * 100) : 0;
+    const passedPercent = completed > 0 ? (passed / completed * 100) : 0;
+    const progressBar = document.getElementById('progress-bar');
+    progressBar.style.width = `${progress}%`;
+    progressBar.style.background = `linear-gradient(90deg, #28a745 0%, #28a745 ${passedPercent}%, #dc3545 ${passedPercent}%, #dc3545 100%)`;
+    progressBar.textContent = progress > 5 ? `${progress}%` : '';
+    document.getElementById('progress-text').textContent = `${completed}/${total}`;
+}
+
+function renderFilterButtons() {
+    const container = document.getElementById('filter-buttons');
+
+    // 统计各状态数量（使用itc_status_name或status）
+    const statusCounts = {};
+    allScripts.forEach(s => {
+        const status = getScriptStatus(s);
+        statusCounts[status] = (statusCounts[status] || 0) + 1;
+    });
+
+    // 生成按钮
+    let buttonsHtml = `<button onclick="filterScripts('all')" class="btn-small ${currentFilter === 'all' ? 'active-filter' : ''}" id="filter-all" style="background: #007bff;">全部 (${allScripts.length})</button>`;
+
+    // 按状态分组显示按钮 - 使用ITC原始状态
+    const statusOrder = ['OK', 'NG', 'ERROR', 'NOT TEST', 'NOT SUPPORT', 'NOTTEST', 'NOTSUPPORT', 'pending', 'running', 'unknown'];
+    statusOrder.forEach(status => {
+        if (statusCounts[status]) {
+            const cfg = statusMap[status] || { color: '#6c757d', label: status };
+            buttonsHtml += `<button onclick="filterScripts('${status}')" class="btn-small ${currentFilter === status ? 'active-filter' : ''}" id="filter-${status}" style="background: ${cfg.color}; color: ${cfg.textColor || '#fff'};">${cfg.label} (${statusCounts[status]})</button>`;
+        }
+    });
+
+    container.innerHTML = buttonsHtml;
+}
+
+function filterScripts(status) {
+    currentFilter = status;
+    paginationState.currentPage = 1;
+    renderFilterButtons();
+    renderScriptsTable();
+}
+
+function changePage(delta) {
+    const newPage = paginationState.currentPage + delta;
+    if (newPage >= 1 && newPage <= paginationState.totalPages) {
+        paginationState.currentPage = newPage;
+        renderScriptsTable();
+    }
+}
+
+function goToPage(page) {
+    if (page >= 1 && page <= paginationState.totalPages) {
+        paginationState.currentPage = page;
+        renderScriptsTable();
+    }
+}
+
+function renderScriptsTable() {
+    const tbody = document.getElementById('scripts-tbody');
+    const paginationContainer = document.getElementById('pagination-container');
+
+    // 过滤脚本（使用itc_status_name或status）
+    let filteredScripts = allScripts;
+    if (currentFilter !== 'all') {
+        filteredScripts = allScripts.filter(s => getScriptStatus(s) === currentFilter);
+    }
+
+    // 更新分页状态
+    paginationState.totalItems = filteredScripts.length;
+    paginationState.totalPages = Math.ceil(filteredScripts.length / paginationState.perPage) || 1;
+
+    // 分页
+    const startIndex = (paginationState.currentPage - 1) * paginationState.perPage;
+    const endIndex = startIndex + paginationState.perPage;
+    const pagedScripts = filteredScripts.slice(startIndex, endIndex);
+
+    if (pagedScripts.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 30px; color: #999;">没有符合条件的脚本</td></tr>`;
+        paginationContainer.style.display = 'none';
+        return;
+    }
+
+    // 渲染分页控件
+    renderPagination();
+
+    tbody.innerHTML = pagedScripts.map(s => {
+        // 构建执行记录HTML
+        let executionsHtml = '<span style="color: #999;">无执行记录</span>';
+        if (s.executions && s.executions.length > 0) {
+            executionsHtml = s.executions.map(e => {
+                const execStatus = e.status || '-';
+                return `
+                    <div style="margin-bottom: 6px; padding: 8px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid ${statusMap[execStatus]?.color || '#999'};">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            ${getStatusBadge(execStatus)}
+                            <span style="color: #666; font-size: 0.85em;">${new Date(e.executed_at).toLocaleString('zh-CN')}</span>
+                            ${e.execution_time ? `<span style="color: #999; font-size: 0.85em;">(${e.execution_time}s)</span>` : ''}
+                        </div>
+                        ${e.error_message ? `<div style="color: #dc3545; margin-top: 4px; font-size: 0.85em; word-break: break-all;">${escapeHtml(e.error_message)}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        return `
+            <tr>
+                <td style="padding: 12px;">
+                    <div style="font-weight: 500; word-break: break-all; line-height: 1.4;">${escapeHtml(s.script_name || '-')}</div>
+                    <div style="color: #999; font-size: 0.8em; margin-top: 4px; word-break: break-all;">${escapeHtml(s.script_path || '')}</div>
+                </td>
+                <td style="padding: 12px;">${getStatusBadge(getScriptStatus(s))}</td>
+                <td style="padding: 12px; font-size: 0.9em;">${executionsHtml}</td>
+                <td style="padding: 12px;">
+                    <a href="/script/${s.script_id}" target="_blank" class="btn-small" style="text-decoration: none; white-space: nowrap;">查看脚本</a>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function renderPagination() {
+    const paginationContainer = document.getElementById('pagination-container');
+
+    if (paginationState.totalItems === 0) {
+        paginationContainer.style.display = 'none';
+        return;
+    }
+
+    paginationContainer.style.display = 'flex';
+
+    // 更新分页信息
+    document.getElementById('total-count').textContent = paginationState.totalItems;
+    document.getElementById('current-page').textContent = paginationState.currentPage;
+    document.getElementById('total-pages').textContent = paginationState.totalPages;
+
+    // 更新按钮状态
+    document.getElementById('prev-page').disabled = paginationState.currentPage <= 1;
+    document.getElementById('next-page').disabled = paginationState.currentPage >= paginationState.totalPages;
+
+    // 生成页码
+    const pageNumbers = document.getElementById('page-numbers');
+    pageNumbers.innerHTML = generatePageNumbers();
+}
+
+function generatePageNumbers() {
+    const current = paginationState.currentPage;
+    const total = paginationState.totalPages;
+    let html = '';
+
+    // 简化的页码显示：最多显示5个页码
+    let startPage = Math.max(1, current - 2);
+    let endPage = Math.min(total, startPage + 4);
+
+    if (endPage - startPage < 4) {
+        startPage = Math.max(1, endPage - 4);
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+        const activeClass = i === current ? 'active' : '';
+        html += `<button class="page-number ${activeClass}" onclick="goToPage(${i})">${i}</button>`;
+    }
+
+    return html;
+}
+
+// 页面加载时获取数据
+document.addEventListener('DOMContentLoaded', loadTaskDetail);
+</script>
+
+<style>
+.active-filter {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.btn-small {
+    transition: all 0.2s;
+}
+.btn-small:hover {
+    transform: scale(1.05);
+}
+.data-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid #dee2e6;
+}
+.data-table td {
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: top;
+}
+.data-table tr:hover {
+    background: #f8f9fa;
+}
+
+/* 分页样式 */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.page-number {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9em;
+}
+
+.page-number:hover {
+    background: #f5f5f5;
+}
+
+.page-number.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+@media (max-width: 768px) {
+    .pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,465 @@
+[2026-05-21 01:34:01] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:34:02] [TestCase] [info] Index: 20.1.10.1.2.2.5,20.1.10.1.2.2.6,20.1.10.1.2.2.7_1_1_3,20.1.10.1.2.2.8
+Title: 传输地址测试,LSR-ID的确定,Hello定时器测试,Keepalive定时器测试
+Level: 3
+Weight: 4
+Module: LDP
+Type: FUN
+Design: 如果Hello报文中携带传输地址TLV，则TCP连接使用此目的地址进行建立；如果Hello报文中不携带传输地址TLV，
+                           则TCP连接使用收到的Hello报文的源地址(也就是对端PEER的LSR-ID)作为目的地址进行建立。
+Author: guowei
+Limitation: 适用于Comware V7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/ca1a9c91/LDP_20.1.10.1_3.topo.MIRROR_3/231684/30.1.10.01_LDP/LDP_20.1.10.1.2.2.5_1_1_3_4_3.tcl
+[2026-05-21 01:34:02] [Topology] [info] Name: LDP_20.1.10.1_3.topo
+Description: DUT1 CmwV9Device
+
+	DUT2 CmwV9Device
+
+	DUT3 CmwV9Device
+
+
+	link1, DUT1 PORT1, DUT2 PORT2 ,P2P
+	link2, DUT2 PORT1, DUT3 PORT1
+	link3, DUT2 PORT3, DUT3 PORT3
+	link4, DUT1 PORT4, DUT3 PORT4
+Picture: ./topos/LDP_20.1.10.1_3_20260521012455.png
+Map: DUT1 <===> DUT2 [10.144.41.217:20432]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT4 <----> GigabitEthernet2/0/0*
+  loop0 <----> loopback0
+DUT2 <===> DUT3 [10.144.41.217:20400]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT1 <----> GigabitEthernet2/0/2*
+  PORT3 <----> Ten-GigabitEthernet2/0/3*
+  loop0 <----> loopback0
+DUT3 <===> DUT1 [10.144.41.217:20416]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Ten-GigabitEthernet2/0/4*
+  PORT4 <----> GigabitEthernet2/0/0*
+  loop0 <----> loopback0
+
+Alias: 
+[2026-05-21 01:34:05] [Device] [info] DUT3 ( DUT1 ) : 登录设备 DUT1_231684_42043995 成功！
+[2026-05-21 01:34:06] [Device] [info] DUT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:34:10] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42043995 成功！
+[2026-05-21 01:34:12] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 01:34:15] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231684_42043995 成功！
+[2026-05-21 01:34:16] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:34:16] [Device] [info] 设备版本信息:
+[2026-05-21 01:34:16] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:34:16] [TestCase] [info] Execute: <a href="LDP_20.1.10.1_SetupSuite_3_20260521012455.xml" target="_blank"> LDP_20.1.10.1_SetupSuite_3.tcl</a>
+Result: --
+[2026-05-21 01:34:18] [Step] [info] Index: 1
+Description: （测试用例步骤1-2）DUT1和DUT2建立基本LDP邻居关系，检查DUT1和DUT2的LDP session是否正常建立
+[2026-05-21 01:34:25] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && [regexp  "$DUT2_Lsr_id&#92;(:(&#92;&#92;d)+)? -> $DUT1_Lsr_id&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] == 1 passed!
+[2026-05-21 01:34:25] [Check] [info] Index: 1.1
+Description: DUT1上检查DUT2通过各自的LSR_ID建立的LDP session是否up
+Result: passed
+[2026-05-21 01:34:25] [Step] [info] Index: 2
+Description: （测试用例步骤3）修改DUT1 Port1 端口LDP传输地址为接口地址，检查DUT1是否通过Port1端口地址建立TCP连接
+[2026-05-21 01:34:29] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && [regexp  "$addr(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $DUT2_Lsr_id&#92;(:(&#92;&#92;d)+)?"   $tcpConnectInfo ] == 1 failed!
+[2026-05-21 01:34:29] [GENERAL] [info] 等待6 秒后,进行第1 次重复检查
+[2026-05-21 01:34:35] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && [regexp  "$addr(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $DUT2_Lsr_id&#92;(:(&#92;&#92;d)+)?"   $tcpConnectInfo ] == 1 passed!
+[2026-05-21 01:34:35] [Check] [info] Index: 2.1
+Description: DUT2上检查是否可以通过和DUT1接口地址建立LDP session
+Result: passed
+[2026-05-21 01:34:35] [Step] [info] Index: 3
+Description: （测试用例步骤4）修改DUT2 Port2 端口LDP传输地址为接口地址，验证DUT2是否通过Port2端口地址建立TCP连接
+[2026-05-21 01:34:39] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && ([regexp -nocase "$addr(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"   $tcpConnectInfo ] ||  [regexp -nocase "$addr(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?" $tcpConnectInfo ]) failed!
+[2026-05-21 01:34:39] [GENERAL] [info] 等待6 秒后,进行第1 次重复检查
+[2026-05-21 01:34:46] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && ([regexp -nocase "$addr(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"   $tcpConnectInfo ] ||  [regexp -nocase "$addr(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?" $tcpConnectInfo ]) passed!
+[2026-05-21 01:34:46] [Check] [info] Index: 3.1
+Description: DUT1上检查是否可以通过端口地址和DUT2的 Port2地址建立LDP session
+Result: passed
+[2026-05-21 01:34:46] [Step] [info] Index: 4
+Description: （测试用例步骤5）DUT1 Port1 端口去使能LDP传输地址能力，DUT2 Port2 端口去使能LDP传输地址能力
+[2026-05-21 01:34:54] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && [regexp -nocase "$DUT2_Lsr_id&#92;(:(&#92;&#92;d)+)? -> $DUT1_Lsr_id&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] failed!
+[2026-05-21 01:34:54] [GENERAL] [info] 等待6 秒后,进行第1 次重复检查
+[2026-05-21 01:35:00] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && [regexp -nocase "$DUT2_Lsr_id&#92;(:(&#92;&#92;d)+)? -> $DUT1_Lsr_id&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] passed!
+[2026-05-21 01:35:00] [Check] [info] Index: 4.1
+Description: DUT1上检查DUT2通过各自的LSR_ID建立的LDP session是否up
+Result: passed
+[2026-05-21 01:35:00] [Step] [info] Index: 5
+Description: （测试用例步骤6）DUT1上Port1的接口配置子地址，通过ospf发布，并配置以此地址作为LDP传输地址，验证DUT1通过该子地址建立TCP连接
+[2026-05-21 01:35:08] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$intf_sub_addr&#92;(:(&#92;&#92;d)+)? -> $addr(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ||  [regexp -nocase "$addr(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $intf_sub_addr&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:35:08] [GENERAL] [info] 等待6 秒后,进行第1 次重复检查
+[2026-05-21 01:35:14] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$intf_sub_addr&#92;(:(&#92;&#92;d)+)? -> $addr(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ||  [regexp -nocase "$addr(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $intf_sub_addr&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) passed!
+[2026-05-21 01:35:14] [Check] [info] Index: 5.1
+Description: DUT2上检查是否可以通过和DUT1接口地址建立LDP session
+Result: passed
+[2026-05-21 01:35:14] [Step] [info] Index: 6
+Description: （测试用例步骤7）修改DUT2 ETH2 端口LDP传输地址为ETH1接口地址，验证DUT2是否通过Port2端口地址建立TCP连接
+[2026-05-21 01:35:18] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$intf_sub_addr&#92;(:(&#92;&#92;d)+)? -> $addr(DUT2,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ||  [regexp -nocase "$addr(DUT2,PORT1)&#92;(:(&#92;&#92;d)+)? -> $intf_sub_addr&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:35:18] [GENERAL] [info] 等待6 秒后,进行第1 次重复检查
+[2026-05-21 01:35:24] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$intf_sub_addr&#92;(:(&#92;&#92;d)+)? -> $addr(DUT2,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ||  [regexp -nocase "$addr(DUT2,PORT1)&#92;(:(&#92;&#92;d)+)? -> $intf_sub_addr&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) passed!
+[2026-05-21 01:35:24] [Check] [info] Index: 6.1
+Description: DUT1上检查是否可以通过端口地址和DUT2的 Port1地址建立LDP session
+Result: passed
+[2026-05-21 01:35:24] [Step] [info] Index: 7
+Description: （测试用例步骤8）DUT2 Port1 端口使能LDP传输地址能力，DUT3 Port1 端口使能LDP传输地址能力，验证DUT2和DUT3通过直连端口地址建立TCP session
+[2026-05-21 01:35:35] [GENERAL] [info] Custom check arguments DUT2 getMplsLdpPeerInfo  -peerId $DUT3_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  ==1 && ( [regexp  "$addr(DUT3,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr(DUT2,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ==1 ||  [regexp -nocase "$addr(DUT2,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr(DUT3,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ==1  ) failed!
+[2026-05-21 01:35:35] [GENERAL] [info] 等待6 秒后,进行第1 次重复检查
+[2026-05-21 01:35:56] [GENERAL] [info] Custom check arguments DUT2 getMplsLdpPeerInfo  -peerId $DUT3_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+            expr [regexp -nocase "Operational" $ldp_session_status ]  ==1 && ( [regexp  "$addr(DUT3,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr(DUT2,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ==1 ||  [regexp -nocase "$addr(DUT2,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr(DUT3,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ==1  ) passed!
+[2026-05-21 01:35:56] [Check] [info] Index: 7.1
+Description: DUT2上检查与DUT3是否可以通过各自的接口地址建立LDP session
+Result: passed
+[2026-05-21 01:35:56] [Step] [info] Index: 8
+Description: （测试用例步骤9）在DUT1~DUT3上去使能LDPv4能力，相互之间使能OSPFv3协议，相互发布IPv6环回口地址，DUT1和DUT2之间配置LDPv6能力
+[2026-05-21 01:36:23] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status
+            expr [regexp -nocase "Operational" $ldp_session_status ] == 0 passed!
+[2026-05-21 01:36:23] [Check] [info] Index: 8.1
+Description: LDPv6会话无法建立
+Result: passed
+[2026-05-21 01:36:23] [Step] [info] Index: 9
+Description: （测试用例步骤10）在DUT1和DUT2的接口上配置传输地址为接口的IPv6地址
+[2026-05-21 01:36:43] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:36:43] [GENERAL] [info] 等待6 秒后,进行第1 次重复检查
+[2026-05-21 01:37:04] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:37:04] [GENERAL] [info] 等待6 秒后,进行第2 次重复检查
+[2026-05-21 01:37:26] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:37:26] [GENERAL] [info] 等待6 秒后,进行第3 次重复检查
+[2026-05-21 01:37:47] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:37:47] [GENERAL] [info] 等待6 秒后,进行第4 次重复检查
+[2026-05-21 01:38:09] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:38:09] [GENERAL] [info] 等待6 秒后,进行第5 次重复检查
+[2026-05-21 01:38:30] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:38:30] [GENERAL] [info] 等待6 秒后,进行第6 次重复检查
+[2026-05-21 01:38:51] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:38:51] [GENERAL] [info] 等待6 秒后,进行第7 次重复检查
+[2026-05-21 01:39:13] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:39:13] [GENERAL] [info] 等待6 秒后,进行第8 次重复检查
+[2026-05-21 01:39:34] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:39:34] [GENERAL] [info] 等待6 秒后,进行第9 次重复检查
+[2026-05-21 01:39:56] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:39:56] [GENERAL] [info] 等待6 秒后,进行第10 次重复检查
+[2026-05-21 01:40:17] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo  -peerId $DUT2_Lsr_id -status ldp_session_status -tcpConnectInfo tcpConnectInfo
+        expr [regexp -nocase "Operational" $ldp_session_status ]  && ( [regexp -nocase "$addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ]  || [regexp -nocase  "$addr6(DUT2,PORT2)&#92;(:(&#92;&#92;d)+)? -> $addr6(DUT1,PORT1)&#92;(:(&#92;&#92;d)+)?"  $tcpConnectInfo ] ) failed!
+[2026-05-21 01:40:17] [Check] [info] Index: 9.1
+Description: LDPv6会话建立成功，TCP连接使用IPv6接口地址连接
+Result: failed
+[2026-05-21 01:40:17] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO " The ldp peer $DUT2_Lsr_id 's status is $ldp_session_status,tcpConnectInfo is $tcpConnectInfo !   "
+[2026-05-21 01:40:17] [GENERAL] [info] 测试调试信息：   The ldp peer 2.2.2.2 's status is Operational,tcpConnectInfo is 3582:2272:4FC:35C1:7928:DC26:A22C:A290:11968 -> !
+[2026-05-21 01:40:17] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr6(DUT1,PORT1): 3582:2272:4FC:35C1:7928:DC26:A22C:A290
+addr6(DUT2,PORT2): 3582:2272:4FC:35C1::1
+DUT2_Lsr_id: 2.2.2.2
+ldp_session_status: Operational
+tcpConnectInfo: 3582:2272:4FC:35C1:7928:DC26:A22C:A290:11968 ->
+[2026-05-21 01:40:17] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display mpls ldp peer 2.2.2.2 verbose, screen: display mpls ldp peer 2.2.2.2 verboseVPN instance: public instance Peer LDP ID      : 2.2.2.2:0 Local LDP ID     : 1.1.1.1:0 TCP Connection   : 3582:2272:4FC:35C1:7928:DC26:A22C:A290:11968 ->                     3582:2272:4FC:35C1::1:646    Session State    : Operational        Session Role     : Active Session Up Time  : 0000:00:03 (DD:HH:MM) Max PDU Length   : 4096 bytes (Local: 4096 bytes, Peer: 4096 bytes) Keepalive Time     : 45 sec (Local: 45 sec, Peer: 45 sec) Keepalive Interval : 15 sec Msgs Sent/Rcvd   : 21/21 KA Sent/Rcvd     : 15/15 Label Adv Mode   : DU                 Graceful Restart : Off Reconnect Time   : 0 sec              Recovery Time    : 0 sec Loop Detection   : Off                Path Vector Limit: 0 mLDP P2MP        : Off                 Discovery Sources:   GigabitEthernet2/0/1(v6)     Hello Hold Time: 15 sec           Hello Interval   : 5000 ms Addresses received from peer:   221.53.0.1         2.2.2.2               FE80::B6C5:FFF:FE12:B65               3582:2272:4FC:35C1::1                [H3C-GigabitEthernet2/0/1]}
+[2026-05-21 01:40:17] [Step] [info] Index: 10
+Description: （测试用例步骤11）在DUT1接口上修改传输地址为IPv6环回口地址
+[2026-05-21 01:40:20] [Check] [info] Index: 10.1
+Description: TCP连接建立成功，其中DUT1使用IPv6环回口地址,DUT2使用IPv6接口地址
+Result: skip
+[2026-05-21 01:40:20] [Step] [info] Index: 11
+Description: （测试用例步骤12）在DUT2接口上修改传输地址为IPv6环回口地址
+[2026-05-21 01:40:23] [Check] [info] Index: 11.1
+Description: TCP连接建立成功，其中DUT1使用IPv6环回口地址,DUT2使用IPv6环回口地址
+Result: skip
+[2026-05-21 01:40:23] [Step] [info] Index: 12
+Description: （测试用例步骤13）在DUT1接口上去配置传输地址
+[2026-05-21 01:40:25] [Check] [info] Index: 12.1
+Description: LDPv6会话无法建立
+Result: skip
+[2026-05-21 01:40:25] [Step] [info] Index: 13
+Description: DUT1/DUT2建立基本LDP邻居关系，检查ldp session是否正常建立以及ldp peer信息是否为各自lsr id
+[2026-05-21 01:40:35] [Check] [info] Index: 13.1
+Description: 验证DUT1、DUT2之间LDP Session TCP连接可以成功建立
+Result: skip
+[2026-05-21 01:40:35] [Check] [info] Index: 13.2
+Description: 验证DUT1的LDP Session信息中LDP ID为DUT2LSR-ID
+Result: skip
+[2026-05-21 01:40:35] [Step] [info] Index: 14
+Description: 修改DUT1 LSR ID与DUT2的LSR ID相同，不reset mpls ldp，DUT1、DUT2之间LDP Session TCP连接可以成功建立
+[2026-05-21 01:40:38] [Check] [info] Index: 14.1
+Description: 验证DUT1、DUT2之间LDP Session TCP连接可以成功建立
+Result: skip
+[2026-05-21 01:40:38] [Check] [info] Index: 14.2
+Description: 验证DUT1的LDP Session信息中LDP ID为DUT2LSR-ID
+Result: skip
+[2026-05-21 01:40:38] [Step] [info] Index: 15
+Description: 修改DUT1 LSR ID与DUT2的LSR ID相同，然后在DUT1上reset mpls ldp，端口LDP传输地址为接口地址，一段时间后查看LDP PEER和LDP SESSION信息
+[2026-05-21 01:40:44] [Check] [info] Index: 15.1
+Description: 没有LDP PEER和LDP SESSION信息
+Result: skip
+[2026-05-21 01:40:44] [Step] [info] Index: 16
+Description: DUT1上不配置LSR-ID，LSM配置了LSR-ID，查看LDP选择LSM的LSR-ID作为LSR-ID
+[2026-05-21 01:40:49] [Check] [info] Index: 16.1
+Description: 通过display mpls ldp parameter 命令查看LDP选择LSM的LSR-ID作为LSR-ID
+Result: skip
+[2026-05-21 01:40:49] [Step] [info] Index: 17
+Description: DUT1上不配置LSR-ID，LSM配置了LSR-ID，查看LDP选择LSM的LSR-ID作为LSR-ID
+[2026-05-21 01:40:55] [Check] [info] Index: 17.1
+Description: 通过display mpls ldp parameter 命令查看LDP选择LSM的LSR-ID作为LSR-ID
+Result: skip
+[2026-05-21 01:41:00] [Step] [info] Index: 18
+Description:  STEP 1:DUT1与DUT2间配置基本LDP邻居，30秒后查看端口LDP信息，DUT1上显示配置hello时间为15s，协商的hello时间为15s
+[2026-05-21 01:41:01] [Check] [info] Index: 18.1
+Description: DUT1上验证与DUT2的mpls ldp session建立成功
+Result: skip
+[2026-05-21 01:41:01] [Check] [info] Index: 18.2
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:01] [Step] [info] Index: 19
+Description: STEP 2 :修改DUT1 ETH1端口hello时间为30s,DUT1上显示配置hello时间为30s，协商的hello时间为15s
+[2026-05-21 01:41:04] [Check] [info] Index: 19.1
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:04] [Check] [info] Index: 19.2
+Description: DUT2上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:04] [Step] [info] Index: 20
+Description: STEP 3 :修改DUT2 ETH2端口hello时间为40s,DUT1上显示配置hello时间为30s，协商的hello时间为30s；DUT2上显示配置hello时间为40s，协商的hello时间为30s
+[2026-05-21 01:41:08] [Check] [info] Index: 20.1
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:08] [Check] [info] Index: 20.2
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:08] [Step] [info] Index: 21
+Description: 修改DUT1 ETH1端口hello-interval为4秒
+[2026-05-21 01:41:10] [Check] [info] Index: 21.1
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:10] [Step] [info] Index: 22
+Description: 修改DUT1 ETH1端口hello-interval为11秒，DUT1上检查mpls ldp hello time的状态正确
+[2026-05-21 01:41:13] [Check] [info] Index: 22.1
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:13] [Step] [info] Index: 23
+Description: DUT1和DUT2 LDP SESSION建立成功后，打开DUT1 LDP EVENT DEBUG开关，取消DUT2 ETH2端口LDP能力，DUT1上与DUT2的mpls ldp session没有建立
+[2026-05-21 01:41:23] [GENERAL] [info] 01:41:23 : WAIT等待 10s...
+[2026-05-21 01:41:26] [Check] [info] Index: 23.1
+Description: DUT1上验证与DUT2的mpls ldp session没有建立
+Result: skip
+[2026-05-21 01:41:26] [Check] [info] Index: 23.2
+Description: SESSION DOWN掉，DUT1发送三次HELLO报文后没有收到对端HELLO消息，删除LDP PEER信息，DEBUG信息可以看到LDP disabled on interface
+Result: skip
+[2026-05-21 01:41:26] [Check] [info] Index: 23.2
+Description: SESSION DOWN掉，DUT1发送三次HELLO报文后没有收到对端HELLO消息，删除LDP PEER信息，DEBUG信息可以看到LDP disabled on interface
+Result: skip
+[2026-05-21 01:41:26] [Step] [info] Index: 24
+Description:  取消DUT2 ETH2端口LDP能力,可以看到peer被删掉，DUT1与DUT3之间建立扩展LDP邻居关系,DUT1上显示配置hello时间为45s，协商的hello时间为45s
+[2026-05-21 01:41:31] [Check] [info] Index: 24.1
+Description: DUT1上验证与DUT2的mpls ldp session没有建立
+Result: skip
+[2026-05-21 01:41:31] [Check] [info] Index: 24.2
+Description: DUT1上验证与DUT3的mpls ldp session建立成功
+Result: skip
+[2026-05-21 01:41:31] [Check] [info] Index: 24.3
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:31] [Step] [info] Index: 25
+Description: STEP 5:修改DUT1的hello时间为60s,DUT1上显示配置hello时间为60s，协商的hello时间为45s
+[2026-05-21 01:41:34] [Check] [info] Index: 25.1
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:34] [Check] [info] Index: 25.2
+Description: DUT3上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:34] [Step] [info] Index: 26
+Description:  修改DUT3的hello时间为80s,DUT1上显示配置hello时间为60s，协商的hello时间为60s；DUT3上显示配置hello时间为80s，协商的hello时间为60s
+[2026-05-21 01:41:36] [Check] [info] Index: 26.1
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:36] [Check] [info] Index: 26.2
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:36] [Step] [info] Index: 27
+Description: 修改DUT1 ETH1端口hello-interval为4秒,DUT1上的mpls ldp hello time的状态正确
+[2026-05-21 01:41:39] [Check] [info] Index: 27.1
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:39] [Step] [info] Index: 28
+Description: 修改DUT1 ETH1端口hello-interval为11秒，DUT1上检查mpls ldp hello time的状态正确
+[2026-05-21 01:41:42] [Check] [info] Index: 28.1
+Description: DUT1上检查mpls ldp hello time的状态
+Result: skip
+[2026-05-21 01:41:42] [Step] [info] Index: 29
+Description: DUT1和DUT3 扩展LDP SESSION建立成功后，打开DUT1 LDP EVENT DEBUG开关，取消DUT3扩展能力
+[2026-05-21 01:41:50] [GENERAL] [info] 01:41:50 : WAIT等待 10s...
+[2026-05-21 01:41:58] [Check] [info] Index: 29.1
+Description: DUT1上验证与DUT3的mpls ldp session没有建立
+Result: skip
+[2026-05-21 01:41:58] [Check] [info] Index: 29.2
+Description: SESSION DOWN掉，DUT1发送三次HELLO报文后没有收到对端HELLO消息，删除LDP PEER信息，DEBUG信息可以看到Targeted peer deleted
+Result: skip
+[2026-05-21 01:42:10] [Step] [info] Index: 30
+Description: DUT1与DUT2间配置基本LDP邻居，查看端口LDP信息,DUT1上显示配置KeepAlive时间为45s
+[2026-05-21 01:42:13] [Check] [info] Index: 30.1
+Description: DUT1上验证与DUT2的mpls ldp session建立成功
+Result: skip
+[2026-05-21 01:42:13] [Check] [info] Index: 30.2
+Description: DUT1上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:42:13] [Step] [info] Index: 31
+Description: 修改DUT1 ETH1端口keepalive时间为80s,DUT1上显示配置keepalive时间为80s，协商的keepalive时间为45s
+[2026-05-21 01:42:18] [Check] [info] Index: 31.1
+Description: Session UP/Down一次
+Result: skip
+[2026-05-21 01:42:18] [Check] [info] Index: 31.2
+Description: DUT1上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:42:18] [Check] [info] Index: 31.3
+Description: DUT2上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:42:18] [Step] [info] Index: 32
+Description: 修改DUT2 ETH2端口keepalive时间为100s,DUT1上显示配置keepalive时间为80s，协商的keepalive时间为80s；DUT2上显示配置keepalive时间为100s，协商的keepalive时间为100s
+[2026-05-21 01:42:23] [Check] [info] Index: 32.1
+Description: Session UP/Down一次
+Result: skip
+[2026-05-21 01:42:23] [Check] [info] Index: 32.2
+Description: DUT1上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:42:23] [Check] [info] Index: 32.3
+Description: DUT2上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:42:23] [Step] [info] Index: 33
+Description: 修改DUT1 ETH1端口keepalive-interval为20秒s,SESSION UP/DOWN一次，通过debug信息可以看到大约每隔20s 设备收发一次keepAlive消息
+[2026-05-21 01:42:29] [Check] [info] Index: 33.1
+Description: Session UP/Down一次
+Result: skip
+[2026-05-21 01:42:29] [Check] [info] Index: 33.2
+Description: DUT1上验证与DUT2的mpls ldp session建立成功
+Result: skip
+[2026-05-21 01:42:36] [GENERAL] [info] 01:42:36 : WAIT等待 20s...
+[2026-05-21 01:42:40] [Check] [info] Index: 33.3
+Description: 可以看到keepAlive的LOG信息
+Result: skip
+[2026-05-21 01:42:40] [Check] [info] Index: 33.3
+Description: 可以看到keepAlive的LOG信息
+Result: skip
+[2026-05-21 01:42:40] [Check] [info] Index: 33.4
+Description: DUT1上检查mpls ldp keepalive Interval的状态
+Result: skip
+[2026-05-21 01:42:40] [Step] [info] Index: 34
+Description: 修改DUT1 ETH1端口keepalive-interval为30秒,SESSION UP/DOWN一次，通过debug信息可以看到大约每隔26s 设备收发一次keepAlive消息
+[2026-05-21 01:42:45] [Check] [info] Index: 34.1
+Description: Session UP/Down一次
+Result: skip
+[2026-05-21 01:42:45] [Check] [info] Index: 34.2
+Description: DUT1上验证与DUT2的mpls ldp session建立成功
+Result: skip
+[2026-05-21 01:42:52] [GENERAL] [info] 01:42:52 : WAIT等待 40s...
+[2026-05-21 01:42:55] [Check] [info] Index: 34.3
+Description: 可以看到keepAlive的LOG信息
+Result: skip
+[2026-05-21 01:42:55] [Check] [info] Index: 34.3
+Description: 可以看到keepAlive的LOG信息
+Result: skip
+[2026-05-21 01:42:55] [Check] [info] Index: 34.4
+Description: DUT1上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:42:55] [Step] [info] Index: 35
+Description: 修改DUT1、DUT2端口keepalive时间为15s，DUT1 ETH1端口上设置防火墙，入方向阻断TCP报文,大约10秒后，Session down掉
+[2026-05-21 01:43:07] [Check] [info] Index: 35.1
+Description: DUT1上验证与DUT2的mpls ldp session没有建立成功
+Result: skip
+[2026-05-21 01:43:09] [Step] [info] Index: 36
+Description: 取消DUT2 ETH2端口LDP能力,可以看到peer被删掉，DUT1与DUT3之间建立扩展LDP邻居关系,DUT1上显示配置hello时间为15s，协商的hello时间为15s
+[2026-05-21 01:43:12] [Check] [info] Index: 36.1
+Description: DUT1上验证与DUT2的mpls ldp session建立成功
+Result: skip
+[2026-05-21 01:43:15] [Check] [info] Index: 36.2
+Description: DUT1上验证与DUT3的mpls ldp session建立成功
+Result: skip
+[2026-05-21 01:43:15] [Check] [info] Index: 36.3
+Description: DUT1上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:43:15] [Step] [info] Index: 37
+Description: 修改DUT1的keepalive时间为80s,DUT1上显示配置keepalive时间为80s，协商的keepalive时间为45s
+[2026-05-21 01:43:18] [Check] [info] Index: 37.1
+Description: DUT1上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:43:18] [Check] [info] Index: 37.2
+Description: DUT3上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:43:18] [Step] [info] Index: 38
+Description: 修改DUT2 ETH2端口keepalive时间为100s,DUT1上显示配置keepalive时间为80s，协商的keepalive时间为80s；DUT2上显示配置keepalive时间为100s，协商的keepalive时间为80s
+[2026-05-21 01:43:21] [Check] [info] Index: 38.1
+Description: DUT1上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:43:21] [Check] [info] Index: 38.2
+Description: DUT3上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:43:21] [Step] [info] Index: 39
+Description: 修改DUT1 ETH1端口keepalive-interval为20s,SESSION UP/DOWN一次，通过debug信息可以看到大约每隔20s 设备收发一次keepAlive消息
+[2026-05-21 01:43:24] [Check] [info] Index: 39.1
+Description: Session UP/Down一次
+Result: skip
+[2026-05-21 01:43:24] [Check] [info] Index: 39.2
+Description: DUT1上检查mpls ldp keepalive Interval的状态
+Result: skip
+[2026-05-21 01:43:24] [Step] [info] Index: 40
+Description: 修改DUT1 ETH1端口keepalive-interval为30秒,SESSION UP/DOWN一次，通过debug信息可以看到大约每隔26s 设备收发一次keepAlive消息
+[2026-05-21 01:43:27] [Check] [info] Index: 40.1
+Description: Session UP/Down一次
+Result: skip
+[2026-05-21 01:43:27] [Check] [info] Index: 40.2
+Description: DUT1上检查mpls ldp keepalive time的状态
+Result: skip
+[2026-05-21 01:45:06] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:45:06] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:45:06] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:45:08] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 01:45:08] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:45:08] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:45:13] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:45:13] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:45:13] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:45:14] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 01:45:14] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:45:14] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:45:18] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:45:18] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:45:18] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:45:20] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 01:45:20] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:45:20] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:45:30] [TestCase] [info] Execute: <a href="LDP_20.1.10.1_ClearSuite_3_20260521012837.xml" target="_blank"> LDP_20.1.10.1_ClearSuite_3.tcl</a>
+Result: --
+[2026-05-21 01:45:30] [GENERAL] [info] 
+[2026-05-21 01:45:30] [TestCase] [info] CHECK项执行时间: 285.692s
+[2026-05-21 01:45:30] [TestCase] [info] 测试结论: NG
+[2026-05-21 01:45:30] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 01:45:30] [TestCase] [info] 配置清除: Yes
+[2026-05-21 01:45:30] [TestCase] [info] 资源检查: Yes
+[2026-05-21 01:45:30] [Device] [info] 设备窗口日志:
+[2026-05-21 01:45:30] [Device] [info] DUT3: <a href="DUT1_231684_42043995_20260521013402.log" target="_blank">DUT1_231684_42043995_20260521013402</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231684_42043995_20260521013406.log" target="_blank">DUT2_231684_42043995_20260521013406</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231684_42043995_20260521013412.log" target="_blank">DUT3_231684_42043995_20260521013412</a><div>&nbsp;</div>
+[2026-05-21 01:45:30] [TestInstrument] [info] TestMaster: <a href="TestMaster_LDP_20.1.10.1.2.2.5_1_1_3_4_3_20260521013401.xml" target="_blank">TestMaster_LDP_20.1.10.1.2.2.5_1_1_3_4_3_20260521013401</a><div>&nbsp;</div>
+[2026-05-21 01:45:30] [GENERAL] [info] TestCase End

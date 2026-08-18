@@ -1,0 +1,233 @@
+[2026-05-20 22:56:02] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:56:02] [TestCase] [info] Index: 20.1.6.2.2.6.1,20.1.6.2.2.4.1,20.1.6.2.2.4.2,20.1.6.2.2.5.8,20.1.6.2.2.6.2,20.1.6.2.2.6.3,20.1.6.2.2.6.4,20.1.6.2.2.6.5
+Title: 路由器端口老化定时器测试
+Level: 2
+Weight: 3
+Module: IGMPv3-Snooping
+Type: FUN
+Design: 设置新的路由器端口老化计时器后，设备按照新的老化时间进行路由器端口更新。
+  收到上游路由器发送的PIM Hello报文后，按照Hello报文中的holdtime时间生效，配置值不生效
+Author: fengyang 10002 2013.11.08   ---修改check 11.1检查判断，去setup和clear   2023-3-31  z12997
+Limitation: 适用于Comware v75 Distribute
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/20b193c1/IGMPv3-Snooping_20.1.6.2_3.topo/231681/30.1.6.02_IGMPv3-Snooping/IGMPv3-Snooping_20.1.6.2.2.6.1_1_1_3.tcl
+[2026-05-20 22:56:02] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 22:56:02] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 22:56:02] [GENERAL] [info] Cannot find diagnosis file for current module "IGMPv3-Snooping",
+which is "/igmpv3-snooping.dwf"!
+[2026-05-20 22:56:02] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 22:56:02] [GENERAL] [info] 逻辑设备列表
+DUT SMB
+[2026-05-20 22:56:02] [GENERAL] [info] 逻辑设备类型列表
+DUT CmwV9Device SMB TestInstrument
+[2026-05-20 22:56:02] [GENERAL] [info] 逻辑连接设备列表
+DUT SMB
+[2026-05-20 22:56:02] [GENERAL] [info] 逻辑连接设备接口列表
+DUT PORT3 SMB PORT1
+[2026-05-20 22:56:02] [GENERAL] [info] 逻辑连接接口地址列表
+DUT {PORT3 {}} SMB {PORT1 {}}
+[2026-05-20 22:56:02] [GENERAL] [info] 逻辑连接列表
+0 {DUT PORT3 SMB PORT1}
+[2026-05-20 22:56:02] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-20 22:56:02] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-20 22:56:02] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 22:56:02] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 22:56:02] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 22:56:02] [GENERAL] [info] TestCase map limit IntfType: "{DUT PORT3 Ethernet(L2)}"
+[2026-05-20 22:56:02] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 22:56:02] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 22:56:02] [GENERAL] [info] topo_find calling......
+[2026-05-20 22:56:02] [GENERAL] [info] topo_find called!
+[2026-05-20 22:56:02] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 22:56:04] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 22:56:04] [Topology] [info] Name: IGMPv3-Snooping_20.1.6.2_3.topo
+Description: DUT   CmwV9Device
+SMB   TestInstrument
+link1, DUT PORT3, SMB PORT1
+Picture: ./topos/IGMPv3-Snooping_20.1.6.2_3_20260520225602.png
+Map: DUT <===> DUT1 [10.144.42.56:20304]
+  PORT3 <----> GigabitEthernet2/0/2
+SMB <===> TestMaster_42_67 [10.144.42.67]
+  PORT1 <----> GigabitEthernet0/0/2/C
+
+Alias: 
+[2026-05-20 22:56:04] [GENERAL] [info] Initializing device "DUT" ......
+[2026-05-20 22:56:07] [Device] [info] DUT ( DUT1 ) : 登录设备 DUT1_231681_42041597 成功！
+[2026-05-20 22:56:08] [Device] [info] DUT ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 22:56:08] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT" has configured as "149.89.88.1/16 2003:473::1/64"
+[2026-05-20 22:56:31] [GENERAL] [info] Device "DUT" has been initialized!
+[2026-05-20 22:56:31] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-20 22:56:31] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "149.89.88.4/16 2003:473::4/64"
+[2026-05-20 22:56:31] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-20 22:56:31] [Device] [info] 设备版本信息:
+[2026-05-20 22:56:31] [Device] [info] DUT: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 22:56:42] [Step] [info] Index: 1
+Description: 由配置router-aging-time，收到上游路由器发送的IGMPV3查询报文后，按照配置值生效
+[2026-05-20 22:56:49] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "sec": no such variable!
+[2026-05-20 22:56:49] [GENERAL] [info] Custom check arguments DUT getIgspRouterPortInfo -slotID $port3_slot_id -port dynports  -portState portState
+   regexp  -nocase {00:04:(&#92;d+)} $portState match sec
+   expr [lsearch $dynports "$l2intf(DUT,PORT3)"]!=-1 && [expr $sec<=20 && $sec>=10] == 1 failed!
+[2026-05-20 22:56:49] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-20 22:56:52] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "sec": no such variable!
+[2026-05-20 22:56:52] [GENERAL] [info] Custom check arguments DUT getIgspRouterPortInfo -slotID $port3_slot_id -port dynports  -portState portState
+   regexp  -nocase {00:04:(&#92;d+)} $portState match sec
+   expr [lsearch $dynports "$l2intf(DUT,PORT3)"]!=-1 && [expr $sec<=20 && $sec>=10] == 1 failed!
+[2026-05-20 22:56:52] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-20 22:56:56] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "sec": no such variable!
+[2026-05-20 22:56:56] [GENERAL] [info] Custom check arguments DUT getIgspRouterPortInfo -slotID $port3_slot_id -port dynports  -portState portState
+   regexp  -nocase {00:04:(&#92;d+)} $portState match sec
+   expr [lsearch $dynports "$l2intf(DUT,PORT3)"]!=-1 && [expr $sec<=20 && $sec>=10] == 1 failed!
+[2026-05-20 22:56:56] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-20 22:56:59] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "sec": no such variable!
+[2026-05-20 22:56:59] [GENERAL] [info] Custom check arguments DUT getIgspRouterPortInfo -slotID $port3_slot_id -port dynports  -portState portState
+   regexp  -nocase {00:04:(&#92;d+)} $portState match sec
+   expr [lsearch $dynports "$l2intf(DUT,PORT3)"]!=-1 && [expr $sec<=20 && $sec>=10] == 1 failed!
+[2026-05-20 22:56:59] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-20 22:57:02] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "sec": no such variable!
+[2026-05-20 22:57:02] [GENERAL] [info] Custom check arguments DUT getIgspRouterPortInfo -slotID $port3_slot_id -port dynports  -portState portState
+   regexp  -nocase {00:04:(&#92;d+)} $portState match sec
+   expr [lsearch $dynports "$l2intf(DUT,PORT3)"]!=-1 && [expr $sec<=20 && $sec>=10] == 1 failed!
+[2026-05-20 22:57:02] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-20 22:57:06] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "sec": no such variable!
+[2026-05-20 22:57:06] [GENERAL] [info] Custom check arguments DUT getIgspRouterPortInfo -slotID $port3_slot_id -port dynports  -portState portState
+   regexp  -nocase {00:04:(&#92;d+)} $portState match sec
+   expr [lsearch $dynports "$l2intf(DUT,PORT3)"]!=-1 && [expr $sec<=20 && $sec>=10] == 1 failed!
+[2026-05-20 22:57:06] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-20 22:57:09] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "sec": no such variable!
+[2026-05-20 22:57:09] [GENERAL] [info] Custom check arguments DUT getIgspRouterPortInfo -slotID $port3_slot_id -port dynports  -portState portState
+   regexp  -nocase {00:04:(&#92;d+)} $portState match sec
+   expr [lsearch $dynports "$l2intf(DUT,PORT3)"]!=-1 && [expr $sec<=20 && $sec>=10] == 1 failed!
+[2026-05-20 22:57:09] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-20 22:57:12] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "sec": no such variable!
+[2026-05-20 22:57:12] [GENERAL] [info] Custom check arguments DUT getIgspRouterPortInfo -slotID $port3_slot_id -port dynports  -portState portState
+   regexp  -nocase {00:04:(&#92;d+)} $portState match sec
+   expr [lsearch $dynports "$l2intf(DUT,PORT3)"]!=-1 && [expr $sec<=20 && $sec>=10] == 1 failed!
+[2026-05-20 22:57:12] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-20 22:57:15] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "sec": no such variable!
+[2026-05-20 22:57:15] [GENERAL] [info] Custom check arguments DUT getIgspRouterPortInfo -slotID $port3_slot_id -port dynports  -portState portState
+   regexp  -nocase {00:04:(&#92;d+)} $portState match sec
+   expr [lsearch $dynports "$l2intf(DUT,PORT3)"]!=-1 && [expr $sec<=20 && $sec>=10] == 1 failed!
+[2026-05-20 22:57:15] [Check] [info] Index: 1.1
+Description: DUT的IGMP-Snooping表项已将端口GigabitEthernet2/0/2添加到VLAN3100的动态路由器端口列表中,端口老化时间为260s
+Result: failed
+[2026-05-20 22:57:15] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUT上动态端口列表为: $dynports,端口老化时间为：$portState"
+[2026-05-20 22:57:15] [GENERAL] [info] 测试调试信息：  DUT上动态端口列表为: ,端口老化时间为：
+[2026-05-20 22:57:15] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+l2intf(DUT,PORT3): GigabitEthernet2/0/2
+port3_slot_id: 2
+portState: 
+dynports: 
+[2026-05-20 22:57:15] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT cmd: display igmp-snooping router-port slot 2, screen: display igmp-snooping router-port slot 2[H3C-igmp-snooping]}
+[2026-05-20 22:57:27] [Step] [info] Index: 2
+Description: 收到上游路由器发送的PIM Hello报文后，按照Hello报文中的holdtime时间生效，配置值不生效
+[2026-05-20 22:57:36] [Check] [info] Index: 2.1
+Description: DUT已将端口GigabitEthernet2/0/2)添加到VLAN3100的动态路由器端口列表中，路由器端口的实际老化时间为150s
+Result: skip
+[2026-05-20 22:57:36] [Step] [info] Index: 3
+Description: 已经建立了路由器端口，则看hold-time时间，如果大于路由器口定时器的时间，则更新定时器存在时间，如果小于路由器口存在时间，不更新定时器
+[2026-05-20 22:57:42] [Check] [info] Index: 3.1
+Description: 端口GigabitEthernet2/0/2已经被添加到vlan3100 的动态端口列表中，且路由器端口的实际老化时间未更新为10s
+Result: skip
+[2026-05-20 22:57:44] [Step] [info] Index: 4
+Description: 由于设备收到组播协议报文，触发重置老化计时器事件或者新建组播表项，则按照新的老化时间设定老化计时器时间
+[2026-05-20 22:57:52] [Check] [info] Index: 4.1
+Description: DUT的PORT3在VLAN3100的动态主机端口列表中,端口老化时间为260s
+Result: skip
+[2026-05-20 22:57:58] [GENERAL] [info] 22:57:58 : WAIT等待 20s...
+[2026-05-20 22:58:04] [Check] [info] Index: 4.2
+Description: DUT的PORT3在VLAN3100的动态主机端口列表中,端口老化时间为200s
+Result: skip
+[2026-05-20 22:58:05] [Step] [info] Index: 5
+Description: 由于设备收到组播协议报文，触发重置老化计时器事件或者新建组播表项，则按照新的老化时间设定老化计时器时间
+[2026-05-20 22:58:14] [Check] [info] Index: 5.1
+Description: DUT的PORT3在VLAN3100的动态主机端口列表中,端口老化时间为260s
+Result: skip
+[2026-05-20 22:58:17] [Check] [info] Index: 5.2
+Description: DUT的IGMP-Snooping表项主机端口的老化时间已降为为10s
+Result: skip
+[2026-05-20 22:58:17] [Check] [info] Index: 5.3
+Description: SMB端口Port1抓取的IGMPv3 Source-Specific Query报文中Max Response Time字段为5s
+Result: skip
+[2026-05-20 22:58:19] [Step] [info] Index: 6
+Description: 设置IGMP-Snooping版本为3
+[2026-05-20 22:58:26] [Check] [info] Index: 6.1
+Description: SMB端口Port1每125s接收到一个IGMPv2 General Query报文，缺省情况下报文的源地址为0.0.0.0，
+Result: skip
+[2026-05-20 22:58:26] [Check] [info] Index: 6.2
+Description: SMB端口Port1每30s接收到一个IGMPv2 General Query报文，缺省情况下报文的源地址为0.0.0.0，
+Result: skip
+[2026-05-20 22:58:28] [Step] [info] Index: 7
+Description: 设置IGMP-Snooping版本为3
+[2026-05-20 22:58:32] [Check] [info] Index: 7.1
+Description: SMB端口Port1每125s接收到一个IGMPv3 General Query报文，最大响应时间字段为10s
+Result: skip
+[2026-05-20 22:58:33] [Check] [info] Index: 7.2
+Description: SMB端口Port1每30s接收到一个IGMPv2 General Query报文，最大响应时间字段为3s
+Result: skip
+[2026-05-20 22:58:38] [TestMaster] [error] retrycount:1
+[2026-05-20 22:58:38] [TestMaster] [error] retryerror:error flushing "sock1128": socket is not connected
+[2026-05-20 22:58:38] [Step] [info] Index: 8
+Description: 使能igsp后，配置userprofile，DUT根据策略过滤IGMP Membership Report加入报文
+[2026-05-20 22:58:59] [CTestInstrumentPort] [info] Set packet of igmp:
+	01 00 5e 00 00 01 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 01 02 d0 cb 07 01 01 01 e1 00 00 01 16 00 08 fe e1 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 22:59:04] [CTestInstrumentPort] [info] Set packet of igmp:
+	01 00 5e 00 00 01 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 01 02 d0 cb 07 01 01 01 e1 00 00 01 16 00 08 fe e1 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 22:59:25] [Check] [info] Index: 8.1
+Description: 查看DUT的IGMP-Snooping表项,端口GigabitEthernet2/0/2被添加到VLAN3100的动态主机端口列表中
+Result: skip
+[2026-05-20 22:59:25] [Check] [info] Index: 8.2
+Description: 查看DUT的二层转发表项,端口GigabitEthernet2/0/2被添加到组225.0.0.1的主机端口列表中
+Result: skip
+[2026-05-20 22:59:25] [Check] [info] Index: 8.3
+Description: 查看DUT的二层转发表项,端口GigabitEthernet2/0/2被添加到组（1.1.1.1,226.0.0.1)的主机端口列表中
+Result: skip
+[2026-05-20 22:59:25] [Step] [info] Index: 9
+Description: 发送225.0.0.1组离开报文，表项删除
+[2026-05-20 22:59:25] [CTestInstrumentPort] [info] Set packet of igmp:
+	01 00 5e 00 00 01 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 01 02 d0 cb 07 01 01 01 e1 00 00 01 17 00 07 fe e1 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 22:59:31] [Check] [info] Index: 9.1
+Description: 查看DUT的IGMP-Snooping表项,不存在组225.0.0.1的端口GigabitEthernet2/0/2的动态主机端口
+Result: skip
+[2026-05-20 22:59:42] [Step] [info] Index: 10
+Description: 设置IGMP-Snooping版本为3
+[2026-05-20 22:59:54] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 10!No check of this step will be implement!
+[2026-05-20 22:59:54] [Step] [info] Index: 11
+Description: 验证当用户离开时，设备发送指定组查询报文
+[2026-05-20 22:59:55] [CTestInstrumentPort] [info] Set packet of igmp:
+	01 00 5e 01 00 01 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 01 02 cc ca 07 01 01 01 e5 01 00 01 16 00 04 fd e5 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:00:01] [Check] [info] Index: 11.1
+Description: DUT上创建源组地址为<0.0.0.0，229.1.0.1>表项,并将端口PORT3添加到其主机端口列表中
+Result: skip
+[2026-05-20 23:00:01] [CTestInstrumentPort] [info] Set packet of igmp:
+	01 00 5e 01 00 01 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 01 02 cc ca 07 01 01 01 e5 01 00 01 17 00 03 fd e5 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:00:07] [Check] [info] Index: 11.2
+Description: SMB端口Port1收到组229.1.0.1的特定组查询报文
+Result: skip
+[2026-05-20 23:00:10] [TestMaster] [error] httpfail
+[2026-05-20 23:00:22] [Device] [warning] DUT ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-20 23:00:30] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:00:30] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:00:30] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:00:31] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-20 23:00:31] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:00:31] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:00:34] [GENERAL] [info] 
+[2026-05-20 23:00:34] [TestCase] [info] CHECK项执行时间: 26.686s
+[2026-05-20 23:00:34] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:00:34] [TestCase] [info] ERROR: 1
+WARNING: 10
+NOTICE: 1
+[2026-05-20 23:00:34] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:00:34] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:00:34] [Device] [info] 设备窗口日志:
+[2026-05-20 23:00:34] [Device] [info] DUT: <a href="DUT1_231681_42041597_20260520225608.log" target="_blank">DUT1_231681_42041597_20260520225608</a><div>&nbsp;</div>
+[2026-05-20 23:00:34] [TestInstrument] [info] TestMaster: <a href="TestMaster_IGMPv3-Snooping_20.1.6.2.2.6.1_1_1_3_20260520225602.xml" target="_blank">TestMaster_IGMPv3-Snooping_20.1.6.2.2.6.1_1_1_3_20260520225602</a><div>&nbsp;</div>
+[2026-05-20 23:00:34] [GENERAL] [info] TestCase End

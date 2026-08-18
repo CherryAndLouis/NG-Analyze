@@ -1,0 +1,6 @@
+Empty assignee in Excel: 0
+Script not found: 39
+Matched scripts: 478
+Has NGAnalysis: 390
+No NGAnalysis: 88
+Updated: 0

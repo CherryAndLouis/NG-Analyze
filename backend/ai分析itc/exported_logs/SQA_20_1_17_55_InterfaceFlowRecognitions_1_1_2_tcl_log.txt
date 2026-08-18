@@ -1,0 +1,206 @@
+[2026-05-21 02:53:24] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:53:24] [TestCase] [info] Index: 20.1.17.55
+Title: SQA_20.1.17.55_InterfaceFlowRecognitions_1_1_2
+Level: 3
+Weight: 4
+Module: SQA
+Type: NETCONF
+Design: UCC/InterfaceFlowRecognitions自动化脚本
+Author: wujiawei 19425
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/14b28c23/SQA_20.1.17.55_2.topo/231684/30.1.17.55_SQA/SQA_20.1.17.55_InterfaceFlowRecognitions_1_1_2.tcl
+[2026-05-21 02:53:24] [Topology] [info] Name: SQA_20.1.17.55_2.topo
+Description: DUT1  CmwV9Device
+	  DUT2  CmwV9Device
+	  
+	  link1 ,DUT1 PORT1 ,DUT2 PORT1
+Picture: ./topos/SQA_20.1.17.55_2_20260521024201.png
+Map: DUT1 <===> DUT2 [10.141.187.114:20416]
+  PORT1 <----> Vlan-Interface2001(GigabitEthernet2/0/0)
+DUT2 <===> DUT1 [10.141.187.114:20400]
+  PORT1 <----> Vlan-Interface2000(GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-21 02:53:27] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42043569 成功！
+[2026-05-21 02:53:29] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:53:34] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42043569 成功！
+[2026-05-21 02:53:35] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:53:35] [Device] [info] 设备版本信息:
+[2026-05-21 02:53:35] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:53:50] [Step] [info] Index: 1
+Description: 验证netconf get功能
+[2026-05-21 03:03:34] [GENERAL] [warning] Cannot implement a customer defined check code: [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。
+Got unexpected socket error connecting to: 210.110.0.1:830: [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。!
+[2026-05-21 03:03:34] [GENERAL] [info] Custom check arguments #get类只校验默认值和合法值，若lst列表中出现$part_0，说明soap下发的报文没有携带过滤条件，所有列均为空下发。建议手工测试带过滤值。
+	#$part_1 $part_2 $part_3等 为下发报文中的过滤值，现将其提取并放入对应变量中，缺省校验最后一个列值，可以自行调整。
+	#因无法获知默认值情况，请修改以下 默认值 为实际默认值
+	set lst " 1 2"
+	set i 0
+	set lenth [expr [llength $lst]-1]
+
+	for { set i $i } { $i <= $lenth } { incr i } {
+		set pass [lindex $lst $i]
+		set getrpc "<rpc xmlns=&#92;"urn:ietf:params:xml:ns:netconf:base:1.0&#92;" xmlns:xc=&#92;"http://www.h3c.com/netconf/base:1.0&#92;" message-id=&#92;"101&#92;"><get><filter type=&#92;"subtree&#92;"><top xmlns=&#92;"http://www.h3c.com/netconf/data:1.0&#92;"><UCC><InterfaceFlowRecognitions><InterfaceFlowRecognition><IfName/><Enable/></InterfaceFlowRecognition></InterfaceFlowRecognitions></UCC></top></filter></get></rpc>&#92;]&#92;]>&#92;]&#92;]>"
+		regsub {<&#92;?xml[^<]*>} $getrpc "" getrpc
+		if {[regexp {<rpc([^<]*)>} $getrpc total match]} {
+			regsub {<rpc[^<]*>} $getrpc "" getrpc
+			regsub {</rpc[^<]*>} $getrpc "" getrpc
+			set getrpc [string trim $getrpc]
+			regsub { message-id&#92;s*=&#92;s*[^ ]+} $match "" match
+			regexp {<([^<]+)>} $getrpc t_total t_match
+			foreach ele $match {
+				if {[string first "$ele" $t_match]} {
+					append t_match " $ele"
+				}
+			}
+			regsub {<([^<]+)>} $getrpc "<$t_match>" getrpc
+		}
+		regsub {<} $getrpc {} getrpc
+		
+		if {$i==0} {
+			set res [exec $path/netconf_ssh_send_rpc.exe $host $port $username $password $getrpc $timeout]
+
+			#请将xxx替换为需要检查的内容，例如 <data></data>
+			if {[string first "false" $res] != -1} {
+				<WAIT> 3
+				continue
+			} else {
+				<WAIT> 3
+				puts "STEP1检查失败"
+				break
+			}
+		}
+		if {$i==1} {
+			set res [exec $path/netconf_ssh_send_rpc.exe $host $port $username $password $getrpc $timeout]
+
+			#请将xxx替换为需要检查的内容，例如 <data></data>
+			if {[string first "false" $res] != -1} {
+				<WAIT> 3
+				continue
+			} else {
+				<WAIT> 3
+				puts "STEP2检查失败"
+				break
+			}
+		}
+	}
+	expr $i == [expr $lenth+1] failed!
+[2026-05-21 03:03:34] [Check] [info] Index: 1.1
+Description: DUT1/2022-12-29 15-33-15.log get表操作
+Result: failed
+[2026-05-21 03:03:34] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+lst:  1 2
+i: 0
+lenth: 1
+getrpc: get xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:xc="http://www.h3c.com/netconf/base:1.0"><filter type="subtree"><top xmlns="http://www.h3c.com/netconf/data:1.0"><UCC><InterfaceFlowRecognitions><InterfaceFlowRecognition><IfName/><Enable/></InterfaceFlowRecognition></InterfaceFlowRecognitions></UCC></top></filter></get>
+match:  xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:xc="http://www.h3c.com/netconf/base:1.0"
+ele: xmlns:xc="http://www.h3c.com/netconf/base:1.0"
+t_match: get xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:xc="http://www.h3c.com/netconf/base:1.0"
+path: D:/RDTestClientData/Common/bin/../../Common/tools/tcl/lib/TclAtfLib/ProductLib/CmwV7Features/Netconf
+host: 210.110.0.1
+port: 830
+username: test
+password: test
+timeout: 5000
+[2026-05-21 03:03:34] [Step] [info] Index: 2
+Description: 验证netconf getconfig功能
+[2026-05-21 03:03:42] [Check] [info] Index: 2.1
+Description: DUT1/2022-12-29 15-33-15.log get-config表操作
+Result: skip
+[2026-05-21 03:03:42] [Check] [info] Index: 2.1
+Description: DUT1/2022-12-29 15-33-15.log get-config表操作
+Result: skip
+[2026-05-21 03:03:42] [Step] [info] Index: 3
+Description: 验证netconf get功能
+[2026-05-21 03:03:42] [Check] [info] Index: 3.1
+Description: DUT1/2022-12-29 15-33-15.log get表操作
+Result: skip
+[2026-05-21 03:03:42] [Check] [info] Index: 3.1
+Description: DUT1/2022-12-29 15-33-15.log get表操作
+Result: skip
+[2026-05-21 03:03:42] [Step] [info] Index: 4
+Description: 验证netconf getconfig功能
+[2026-05-21 03:03:43] [Check] [info] Index: 4.1
+Description: DUT1/2022-12-29 15-33-15.log get-config表操作
+Result: skip
+[2026-05-21 03:03:43] [Check] [info] Index: 4.1
+Description: DUT1/2022-12-29 15-33-15.log get-config表操作
+Result: skip
+[2026-05-21 03:03:43] [Step] [info] Index: 5
+Description: 验证netconf getbulk功能
+[2026-05-21 03:03:43] [Check] [info] Index: 5.1
+Description: DUT1/2022-12-29 15-33-15.log get-bulk表操作
+Result: skip
+[2026-05-21 03:03:43] [Check] [info] Index: 5.1
+Description: DUT1/2022-12-29 15-33-15.log get-bulk表操作
+Result: skip
+[2026-05-21 03:03:43] [Step] [info] Index: 6
+Description: 验证netconf merge功能
+[2026-05-21 03:03:44] [Check] [info] Index: 6.1
+Description: DUT1/2022-12-29 15-33-15.log merge表操作
+Result: skip
+[2026-05-21 03:03:44] [Check] [info] Index: 6.1
+Description: DUT1/2022-12-29 15-33-15.log merge表操作
+Result: skip
+[2026-05-21 03:03:44] [Step] [info] Index: 7
+Description: 验证netconf getconfig功能
+[2026-05-21 03:03:45] [Check] [info] Index: 7.1
+Description: DUT1/2022-12-29 15-33-15.log get-config表操作
+Result: skip
+[2026-05-21 03:03:45] [Check] [info] Index: 7.1
+Description: DUT1/2022-12-29 15-33-15.log get-config表操作
+Result: skip
+[2026-05-21 03:03:45] [Step] [info] Index: 8
+Description: 验证netconf create功能
+[2026-05-21 03:03:45] [Check] [info] Index: 8.1
+Description: DUT1/2022-12-29 15-33-15.log create表操作
+Result: skip
+[2026-05-21 03:03:45] [Check] [info] Index: 8.1
+Description: DUT1/2022-12-29 15-33-15.log create表操作
+Result: skip
+[2026-05-21 03:03:46] [Step] [info] Index: 9
+Description: 验证netconf replace功能
+[2026-05-21 03:03:55] [Check] [info] Index: 9.1
+Description: DUT1/2022-12-29 15-33-15.log replace表操作
+Result: skip
+[2026-05-21 03:03:55] [Check] [info] Index: 9.1
+Description: DUT1/2022-12-29 15-33-15.log replace表操作
+Result: skip
+[2026-05-21 03:03:55] [Step] [info] Index: 10
+Description: 验证netconf delete功能
+[2026-05-21 03:03:56] [Check] [info] Index: 10.1
+Description: DUT1/2022-12-29 15-33-15.log delete表操作
+Result: skip
+[2026-05-21 03:03:56] [Check] [info] Index: 10.1
+Description: DUT1/2022-12-29 15-33-15.log delete表操作
+Result: skip
+[2026-05-21 03:04:08] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:04:08] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:04:08] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:04:09] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:04:09] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:04:09] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:04:32] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:04:32] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:04:32] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:04:37] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:04:37] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:04:37] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:05:06] [GENERAL] [info] 
+[2026-05-21 03:05:06] [TestCase] [info] CHECK项执行时间: 583.564s
+[2026-05-21 03:05:06] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:05:06] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-21 03:05:06] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:05:06] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:05:06] [Device] [info] 设备窗口日志:
+[2026-05-21 03:05:10] [Device] [info] DUT1: <a href="DUT2_231684_42043569_20260521025324.log" target="_blank">DUT2_231684_42043569_20260521025324</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42043569_20260521025329.log" target="_blank">DUT1_231684_42043569_20260521025329</a><div>&nbsp;</div>
+[2026-05-21 03:05:11] [TestInstrument] [info] TestMaster: <a href="TestMaster_SQA_20.1.17.55_InterfaceFlowRecognitions_1_1_2_20260521025324.xml" target="_blank">TestMaster_SQA_20.1.17.55_InterfaceFlowRecognitions_1_1_2_20260521025324</a><div>&nbsp;</div>
+[2026-05-21 03:05:11] [GENERAL] [info] TestCase End

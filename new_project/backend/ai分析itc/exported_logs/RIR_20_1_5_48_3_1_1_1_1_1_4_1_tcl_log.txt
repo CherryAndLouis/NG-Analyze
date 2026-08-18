@@ -1,0 +1,205 @@
+[2026-05-21 02:44:16] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:44:17] [TestCase] [info] Index: 3.1.1.1.1.1.4,3.1.1.1.1.1.5
+Title: 【中低端路由器】【V9Trunk】【ADWAN-分支方案】【灵活拓扑】【RIR】请完善RIR逐包负载分担保序功能
+Level: 3
+Weight: 3
+Module: RIR
+Type: FUN
+Design: WAAS逐包保序功能测试
+Author: lijie28869 2023/8/15
+Limitation: 
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/df1295ef/RIR_20.1.5.48_1.topo/231684/20.1.5.48_RIR/RIR_20.1.5.48.3.1.1.1.1.1.4_1.tcl
+[2026-05-21 02:44:17] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:44:17] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:44:17] [GENERAL] [info] Cannot find diagnosis file for current module "RIR",
+which is "/rir.dwf"!
+[2026-05-21 02:44:17] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:44:17] [GENERAL] [info] 逻辑设备列表
+FTP_SERVER FTP_CLIENT RR CPE
+[2026-05-21 02:44:17] [GENERAL] [info] 逻辑设备类型列表
+FTP_SERVER CmwV9Device FTP_CLIENT CmwV9Device RR CmwV9Device CPE CmwV9Device
+[2026-05-21 02:44:17] [GENERAL] [info] 逻辑连接设备列表
+FTP_CLIENT FTP_SERVER RR CPE
+[2026-05-21 02:44:17] [GENERAL] [info] 逻辑连接设备接口列表
+FTP_CLIENT PORT4 FTP_SERVER PORT1 RR {PORT4 PORT2} CPE {PORT1 PORT2}
+[2026-05-21 02:44:17] [GENERAL] [info] 逻辑连接接口地址列表
+FTP_CLIENT {PORT4 {}} FTP_SERVER {PORT1 {}} RR {PORT2 {} PORT4 {}} CPE {PORT2 {} PORT1 {}}
+[2026-05-21 02:44:17] [GENERAL] [info] 逻辑连接列表
+0 {CPE PORT2 RR PORT2} 1 {CPE PORT1 FTP_SERVER PORT1} 2 {RR PORT4 FTP_CLIENT PORT4}
+[2026-05-21 02:44:17] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link3
+[2026-05-21 02:44:17] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {}
+[2026-05-21 02:44:17] [GENERAL] [info] TestCase map limit Device: "{CPE CPE} {RR RR} {FTP_SERVER FTP_SERVER} {FTP_CLIENT FTP_CLIENT}"
+[2026-05-21 02:44:17] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 02:44:17] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 02:44:17] [GENERAL] [info] TestCase map limit IntfType: "{CPE PORT1 Ethernet(L3)} {CPE PORT2 Ethernet(L3)} {RR PORT2 Ethernet(L3)} {RR PORT4 Ethernet(L3)} {FTP_SERVER PORT1 Ethernet(L3)} {FTP_CLIENT PORT4 Ethernet(L3)}"
+[2026-05-21 02:44:17] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 02:44:17] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 02:44:17] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:44:17] [GENERAL] [info] topo_find called!
+[2026-05-21 02:44:17] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:44:19] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:44:19] [Topology] [info] Name: RIR_20.1.5.48.2.2.6.12_1.topo
+Description: CPE           CmwV9Device
+RR            CmwV9Device
+FTP_CLIENT    CmwV9Device
+FTP_SERVER    CmwV9Device
+link1, CPE PORT2, RR PORT2
+link2, CPE PORT1, FTP_SERVER PORT1
+link3, RR PORT4,  FTP_CLIENT PORT4
+Picture: ./topos/RIR_20.1.5.48.2.2.6.12_1_20260521024417.png
+Map: FTP_SERVER <===> RTD [10.144.42.189:20176]
+  PORT1 <----> Ten-GigabitEthernet2/0/0*
+FTP_CLIENT <===> RTC [10.144.42.189:20144]
+  PORT4 <----> Ten-GigabitEthernet2/0/4*
+RR <===> RTB [10.144.42.189:20160]
+  PORT2 <----> Ten-GigabitEthernet2/0/0*
+  PORT4 <----> Ten-GigabitEthernet2/0/4*
+CPE <===> RTA [10.144.42.189:20192]
+  PORT2 <----> Ten-GigabitEthernet2/0/1*
+  PORT1 <----> Ten-GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 02:44:19] [GENERAL] [info] Initializing device "CPE" ......
+[2026-05-21 02:44:23] [Device] [info] CPE ( RTA ) : 登录设备 RTA_231684_42043809 成功！
+[2026-05-21 02:44:24] [Device] [info] CPE ( RTA ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:44:24] [GENERAL] [info] IP address of logic interface "PORT1" of device "CPE" has configured as "212.207.194.13/16 2CEF:5A2:4879:86AC:4665:D018:2E89:15F6/64"
+[2026-05-21 02:44:24] [GENERAL] [info] IP address of logic interface "PORT2" of device "CPE" has configured as "211.30.193.30/16 2010:C9C7:6478:6AC4:521C:666B:6DE7:95A4/64"
+[2026-05-21 02:44:44] [GENERAL] [info] Config IP address 212.207.194.13/16 on interface Vlan-Interface2000.
+[2026-05-21 02:44:44] [GENERAL] [info] Config IP address 2CEF:5A2:4879:86AC:4665:D018:2E89:15F6/64 on interface Vlan-Interface2000.
+[2026-05-21 02:44:47] [GENERAL] [info] Config IP address 211.30.193.30/16 on interface Vlan-Interface2002.
+[2026-05-21 02:44:48] [GENERAL] [info] Config IP address 2010:C9C7:6478:6AC4:521C:666B:6DE7:95A4/64 on interface Vlan-Interface2002.
+[2026-05-21 02:44:55] [GENERAL] [info] Device "CPE" has been initialized!
+[2026-05-21 02:44:55] [GENERAL] [info] Initializing device "FTP_CLIENT" ......
+[2026-05-21 02:44:59] [Device] [info] FTP_CLIENT ( RTC ) : 登录设备 RTC_231684_42043809 成功！
+[2026-05-21 02:45:00] [Device] [info] FTP_CLIENT ( RTC ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:45:00] [GENERAL] [info] IP address of logic interface "PORT4" of device "FTP_CLIENT" has configured as "220.21.0.1/16 2650:C684:D39A:B12A::1/64"
+[2026-05-21 02:45:18] [GENERAL] [info] Config IP address 220.21.0.1/16 on interface Vlan-Interface2023.
+[2026-05-21 02:45:19] [GENERAL] [info] Config IP address 2650:C684:D39A:B12A::1/64 on interface Vlan-Interface2023.
+[2026-05-21 02:45:27] [GENERAL] [info] Device "FTP_CLIENT" has been initialized!
+[2026-05-21 02:45:27] [GENERAL] [info] Initializing device "FTP_SERVER" ......
+[2026-05-21 02:45:30] [Device] [info] FTP_SERVER ( RTD ) : 登录设备 RTD_231684_42043809 成功！
+[2026-05-21 02:45:32] [Device] [info] FTP_SERVER ( RTD ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:45:32] [GENERAL] [info] IP address of logic interface "PORT1" of device "FTP_SERVER" has configured as "212.207.0.1/16 2CEF:5A2:4879:86AC::1/64"
+[2026-05-21 02:45:50] [GENERAL] [info] Config IP address 212.207.0.1/16 on interface Vlan-Interface2001.
+[2026-05-21 02:45:51] [GENERAL] [info] Config IP address 2CEF:5A2:4879:86AC::1/64 on interface Vlan-Interface2001.
+[2026-05-21 02:45:59] [GENERAL] [info] Device "FTP_SERVER" has been initialized!
+[2026-05-21 02:45:59] [GENERAL] [info] Initializing device "RR" ......
+[2026-05-21 02:46:02] [Device] [info] RR ( RTB ) : 登录设备 RTB_231684_42043809 成功！
+[2026-05-21 02:46:04] [Device] [info] RR ( RTB ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:46:04] [GENERAL] [info] IP address of logic interface "PORT4" of device "RR" has configured as "220.21.93.61/16 2650:C684:D39A:B12A:A3D:8FE:F98C:718F/64"
+[2026-05-21 02:46:04] [GENERAL] [info] IP address of logic interface "PORT2" of device "RR" has configured as "211.30.0.1/16 2010:C9C7:6478:6AC4::1/64"
+[2026-05-21 02:46:23] [GENERAL] [info] Config IP address 220.21.93.61/16 on interface Vlan-Interface2022.
+[2026-05-21 02:46:24] [GENERAL] [info] Config IP address 2650:C684:D39A:B12A:A3D:8FE:F98C:718F/64 on interface Vlan-Interface2022.
+[2026-05-21 02:46:26] [GENERAL] [info] Config IP address 211.30.0.1/16 on interface Vlan-Interface2003.
+[2026-05-21 02:46:27] [GENERAL] [info] Config IP address 2010:C9C7:6478:6AC4::1/64 on interface Vlan-Interface2003.
+[2026-05-21 02:46:51] [GENERAL] [info] Device "RR" has been initialized!
+[2026-05-21 02:46:51] [Device] [info] 设备版本信息:
+[2026-05-21 02:46:51] [Device] [info] CPE: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+FTP_CLIENT: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+FTP_SERVER: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RR: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:46:51] [Step] [info] Index: 1
+Description: 配置CPE、RR设备上的相关配置
+[2026-05-21 02:47:16] [Device] [warning] RR ( RTB ) : 设备无法识别的命令：[H3C-Tunnel1]y
+[2026-05-21 02:47:21] [Device] [warning] RR ( RTB ) : 设备无法识别的命令：[H3C-Tunnel2]y
+[2026-05-21 02:48:14] [Device] [warning] CPE ( RTA ) : 设备无法识别的命令：[H3C-Tunnel1]y
+[2026-05-21 02:48:19] [Device] [warning] CPE ( RTA ) : 设备无法识别的命令：[H3C-Tunnel2]y
+[2026-05-21 02:49:12] [GENERAL] [info] 02:49:12 : WAIT等待 5s...
+[2026-05-21 02:49:17] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 1!No check of this step will be implement!
+[2026-05-21 02:49:17] [Step] [info] Index: 2
+Description: WAAS保序开关测试
+[2026-05-21 02:49:19] [GENERAL] [info] Custom check arguments CPE CheckConfig -command "display  sdwan  tte  connection   reachable   count"  -include "Number of connections: 2" -checkreturn a1 passed!
+[2026-05-21 02:49:19] [Check] [info] Index: 2.1
+Description: sdwan双tte连接建立测试
+Result: passed
+[2026-05-21 02:49:19] [GENERAL] [info] Custom check arguments CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_active" -checkreturn a2 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_state2" -checkreturn a3 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_timeout" -checkreturn a4 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_timeoutConfig" -checkreturn a5 passed!
+[2026-05-21 02:49:19] [Check] [info] Index: 2.2
+Description: 使能逐包，waas保序打开测试
+Result: passed
+[2026-05-21 02:49:22] [GENERAL] [info] Custom check arguments CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_deactive" -checkreturn a6 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_state1" -checkreturn a7 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_timeoutConfig" -checkreturn a8 passed!
+[2026-05-21 02:49:22] [Check] [info] Index: 2.3
+Description: 去使能逐包，waas保序关闭测试
+Result: passed
+[2026-05-21 02:49:25] [GENERAL] [info] Custom check arguments CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_deactive" -checkreturn a5 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_state1" -checkreturn a6 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "$Waas_timeoutConfig" -checkreturn a7 passed!
+[2026-05-21 02:49:25] [Check] [info] Index: 2.4
+Description: 去使能逐包，waas保序关闭测试
+Result: passed
+[2026-05-21 02:49:27] [GENERAL] [info] 02:49:27 : WAIT等待 5s...
+[2026-05-21 02:49:32] [Step] [info] Index: 3
+Description: FTP ipv4 get文件测试
+[2026-05-21 02:50:52] [GENERAL] [info] Custom check arguments CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "Succeeded" -checkreturn a5 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -exclude "Packets with per-packet load balancing: 0" -checkreturn a6 failed!
+[2026-05-21 02:50:52] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:50:57] [GENERAL] [info] Custom check arguments CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "Succeeded" -checkreturn a5 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -exclude "Packets with per-packet load balancing: 0" -checkreturn a6 failed!
+[2026-05-21 02:50:57] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:51:02] [GENERAL] [info] Custom check arguments CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -include "Succeeded" -checkreturn a5 &&  CPE CheckConfig -command "display  system internal  rir statistics waas-order  slot  0"  -exclude "Packets with per-packet load balancing: 0" -checkreturn a6 failed!
+[2026-05-21 02:51:02] [Check] [info] Index: 3.1
+Description: 逐包统计生效测试
+Result: failed
+[2026-05-21 02:51:02] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "逐包统计生效测试失败"
+[2026-05-21 02:51:02] [GENERAL] [info] 测试调试信息：  逐包统计生效测试失败
+[2026-05-21 02:51:02] [DEVICE] [info] CHECK项下发的命令行及回显: {::CPE cmd: display  system internal  rir statistics waas-order  slot  0, screen: display  system internal  rir statistics waas-order  slot  0Slot 0:API statistics:---------------------------------------------------------------------------------API                Successes/Failures  Last success time        Last failure time        ---------------------------------------------------------------------------------Order activated            2/0         2026/05/20 18:57:46      N/A                      Order deactivated          1/0         2026/05/20 18:57:40      N/A                      Order timeout              0/1         N/A                      2026/05/20 18:57:07      Packet order preservation parameters:  State: Activated  Timeout: 20 msPer-packet load balancing statistics:  Packets without per-packet load balancing: 4  Packets with per-packet load balancing: 2[H3C]}
+[2026-05-21 02:51:04] [Check] [info] Index: 3.2
+Description: Waasorder统计清除测试
+Result: skip
+[2026-05-21 02:51:04] [Step] [info] Index: 4
+Description: FTP ipv6 get文件测试
+[2026-05-21 02:52:27] [Check] [info] Index: 4.1
+Description: v6流量逐包统计生效测试
+Result: skip
+[2026-05-21 02:52:28] [Check] [info] Index: 4.2
+Description: v6流量Waasorder统计清除测试
+Result: skip
+[2026-05-21 02:53:14] [GENERAL] [info] 逻辑设备 FTP_CLIENT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:14] [GENERAL] [info] 逻辑设备 FTP_CLIENT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:14] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:53:15] [GENERAL] [info] 逻辑设备 FTP_CLIENT kernel信息无变化，通过检查。
+[2026-05-21 02:53:15] [GENERAL] [info] 逻辑设备 FTP_CLIENT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:53:15] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:53:20] [GENERAL] [info] 逻辑设备 FTP_SERVER slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:20] [GENERAL] [info] 逻辑设备 FTP_SERVER slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:20] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:53:22] [GENERAL] [info] 逻辑设备 FTP_SERVER kernel信息无变化，通过检查。
+[2026-05-21 02:53:22] [GENERAL] [info] 逻辑设备 FTP_SERVER kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:53:22] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:53:43] [GENERAL] [info] 逻辑设备 RR slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:43] [GENERAL] [info] 逻辑设备 RR slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:43] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:53:44] [GENERAL] [info] 逻辑设备 RR kernel信息无变化，通过检查。
+[2026-05-21 02:53:44] [GENERAL] [info] 逻辑设备 RR kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:53:44] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:53:50] [GENERAL] [info] 逻辑设备 CPE slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:50] [GENERAL] [info] 逻辑设备 CPE slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:50] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:53:51] [GENERAL] [info] 逻辑设备 CPE kernel信息无变化，通过检查。
+[2026-05-21 02:53:51] [GENERAL] [info] 逻辑设备 CPE kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:53:51] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:54:05] [GENERAL] [info] 
+[2026-05-21 02:54:05] [TestCase] [info] CHECK项执行时间: 12.222s
+[2026-05-21 02:54:05] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:54:05] [TestCase] [info] ERROR: 0
+WARNING: 4
+NOTICE: 1
+[2026-05-21 02:54:05] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:54:05] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:54:05] [Device] [info] 设备窗口日志:
+[2026-05-21 02:54:05] [Device] [info] FTP_CLIENT: <a href="RTC_231684_42043809_20260521024500.log" target="_blank">RTC_231684_42043809_20260521024500</a><div>&nbsp;</div>
+FTP_SERVER: <a href="RTD_231684_42043809_20260521024532.log" target="_blank">RTD_231684_42043809_20260521024532</a><div>&nbsp;</div>
+RR: <a href="RTB_231684_42043809_20260521024604.log" target="_blank">RTB_231684_42043809_20260521024604</a><div>&nbsp;</div>
+CPE: <a href="RTA_231684_42043809_20260521024424.log" target="_blank">RTA_231684_42043809_20260521024424</a><div>&nbsp;</div>
+[2026-05-21 02:54:05] [TestInstrument] [info] TestMaster: <a href="TestMaster_RIR_20.1.5.48.3.1.1.1.1.1.4_1_20260521024416.xml" target="_blank">TestMaster_RIR_20.1.5.48.3.1.1.1.1.1.4_1_20260521024416</a><div>&nbsp;</div>
+[2026-05-21 02:54:05] [GENERAL] [info] TestCase End

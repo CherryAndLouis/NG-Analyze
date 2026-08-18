@@ -1,0 +1,607 @@
+[2026-05-20 23:19:11] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:19:11] [TestCase] [info] Index: 20.1.5.17.2.1.12
+Title: TOPO 4
+Level: 3
+Weight: 1
+Module: BGP-GR
+Type: FUN
+Design: 2.1.12 该测试项用于测试BGP进程重优化倒换情况下，BGP进行GR的处理
+Author: renlei rkf8869 2021.06.02
+Limitation: 适用于v7平台
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/960f0403/BGP-GR_20.1.5.17_4.topo/231681/30.1.5.17_BGP-GR/BGP-GR_20.1.5.17.2.1.6_1_1_4.tcl
+[2026-05-20 23:19:11] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:19:11] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:19:11] [GENERAL] [info] Cannot find diagnosis file for current module "BGP-GR",
+which is "/bgp-gr.dwf"!
+[2026-05-20 23:19:11] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:19:11] [GENERAL] [info] 逻辑设备列表
+DUT1 PC RT1 DUT2
+[2026-05-20 23:19:11] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device PC localhost RT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 23:19:11] [GENERAL] [info] 逻辑连接设备列表
+DUT1 PC RT1 DUT2
+[2026-05-20 23:19:11] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 PORT1 PC PORT0 RT1 {PORT3 PORT1} DUT2 {PORT3 PORT1}
+[2026-05-20 23:19:11] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {}} PC {PORT0 {}} RT1 {PORT1 {} PORT3 {}} DUT2 {PORT1 {} PORT3 {}}
+[2026-05-20 23:19:11] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT2 PORT3 RT1 PORT1} 2 {RT1 PORT3 PC PORT0}
+[2026-05-20 23:19:11] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link4
+[2026-05-20 23:19:11] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {}
+[2026-05-20 23:19:11] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:19:11] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:19:11] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:19:11] [GENERAL] [info] TestCase map limit IntfType: ""
+[2026-05-20 23:19:11] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:19:11] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:19:11] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:19:11] [GENERAL] [info] topo_find called!
+[2026-05-20 23:19:11] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:19:14] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:19:14] [Topology] [info] Name: BGP-GR_20.1.5.17_4
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+RT1  CmwV9Device
+PC   localhost
+link1, DUT1 PORT1, DUT2 PORT1
+link2, DUT2 PORT3, RT1 PORT1
+link4, RT1 PORT3, PC PORT0
+Picture: ./topos/BGP-GR_20.1.5_20260520231911.png
+Map: DUT1 <===> DUT1 [10.144.42.57:20912]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+PC <===> LocalHost_42_83_1
+  PORT0 <----> 0002
+RT1 <===> RT1 [10.144.42.57:20928]
+  PORT1 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/0)
+  PORT3 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/1)
+DUT2 <===> DUT2 [10.144.42.57:20944,10.144.42.57:20945]
+  PORT1 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)
+  PORT3 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/1)
+
+Alias: 
+[2026-05-20 23:19:14] [GENERAL] [info] Initializing Local host "PC" ......
+[2026-05-20 23:19:14] [GENERAL] [info] IP address of logic interface "PORT0" of device "PC" has configured as "147.35.13.2/16 2003:24E0::2/64"
+[2026-05-20 23:19:14] [GENERAL] [info] 初始化localhost设备类对象PC(打开并设置活跃通道)
+[2026-05-20 23:19:15] [GENERAL] [info] Local host "PC" has been initialized!
+[2026-05-20 23:19:15] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:19:18] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42042074 成功！
+[2026-05-20 23:19:20] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:19:20] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "202.250.185.116/16 3300:E568:F00E:C60A:623A:E9F3:4A38:9751/64"
+[2026-05-20 23:19:34] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:19:34] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 23:19:37] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42042074_2 成功！
+[2026-05-20 23:19:42] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42042074 成功！
+[2026-05-20 23:19:44] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 23:19:44] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT2" has configured as "194.96.109.132/16 26C5:4DEF:9EC:59A2:8526:823E:C672:93E8/64"
+[2026-05-20 23:19:44] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "202.250.0.1/16 3300:E568:F00E:C60A::1/64"
+[2026-05-20 23:19:58] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:20:00] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:20:01] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:20:01] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 23:20:01] [GENERAL] [info] Initializing device "RT1" ......
+[2026-05-20 23:20:04] [Device] [info] RT1 ( RT1 ) : 登录设备 RT1_231681_42042074 成功！
+[2026-05-20 23:20:06] [Device] [info] RT1 ( RT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:20:06] [GENERAL] [info] IP address of logic interface "PORT3" of device "RT1" has configured as "147.35.13.1/16 2003:24E0::1/64"
+[2026-05-20 23:20:06] [GENERAL] [info] IP address of logic interface "PORT1" of device "RT1" has configured as "194.96.0.1/16 26C5:4DEF:9EC:59A2::1/64"
+[2026-05-20 23:20:19] [GENERAL] [info] Device "RT1" has been initialized!
+[2026-05-20 23:20:19] [Device] [info] 设备版本信息:
+[2026-05-20 23:20:19] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:21:06] [Step] [info] Index: 1
+Description: DUT1和RT1发布与lo口的路由，从DUT1对DUT2进行ping操作，不丢包应有结果1；
+[2026-05-20 23:21:10] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerIPv4VerboseInfo -GRRestart GR1 -BGPtype t1 -curState cs1
+            DUT2 getBGPPeerIPv4VerboseInfo -GRRestart GR2 -BGPtype t2 -curState cs2
+            RT1 getBGPPeerIPv4VerboseInfo -GRRestart GR3 -BGPtype t3 -curState cs3
+            expr ([llength $GR1]==1) && ([llength $GR2]==2) && ([llength $GR3]==1) &&  [string equal -nocase "EBGP" $t1] && [string equal -nocase "EBGP EBGP" $t2] && [string equal -nocase "EBGP" $t3] &&  [string equal -nocase Established $cs1] && [string equal -nocase "Established Established" $cs2] &&  [string equal -nocase Established $cs3] passed!
+[2026-05-20 23:21:10] [Check] [info] Index: 1.1
+Description: 等待EBGP邻居建立，并且GR配置生效
+Result: passed
+[2026-05-20 23:21:10] [Check] [info] Index: 1.2
+Description: 等待DUT1学习到Lo0的路由
+Result: passed
+[2026-05-20 23:21:11] [Check] [info] Index: 1.3
+Description: 等待RT1学习到Lo0的路由
+Result: passed
+[2026-05-20 23:21:29] [GENERAL] [info] The check code custom given has a non-BOOL result ""!
+[2026-05-20 23:21:29] [GENERAL] [info] Custom check arguments set DUT1_buffer [ DUT1 GetBuffer ]			
+			if { [::check::check_text -search $DUT1_buffer -match multimatch|newline -expect "Request time out"] } {
+				return 1
+			} failed!
+[2026-05-20 23:21:29] [Check] [info] Index: 1.4
+Description: DUT1上ping不丢包
+Result: failed
+[2026-05-20 23:21:29] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO " DUT1上ping结果 DUT1_buffer:$DUT1_buffer"
+[2026-05-20 23:21:29] [GENERAL] [info] 测试调试信息：   DUT1上ping结果 DUT1_buffer:[H3C-bgp-default-ipv4]ping  -c 1000 2.2.2.2
+
+Ping 2.2.2.2 (2.2.2.2): 56 data bytes, press CTRL_C to break
+
+56 bytes from 2.2.2.2: icmp_seq=0 ttl=255 time=2.122 ms
+
+56 bytes from 2.2.2.2: icmp_seq=1 ttl=255 time=1.241 ms
+
+56 bytes from 2.2.2.2: icmp_seq=2 ttl=255 time=1.125 ms
+
+56 bytes from 2.2.2.2: icmp_seq=3 ttl=255 time=1.136 ms
+
+56 bytes from 2.2.2.2: icmp_seq=4 ttl=255 time=1.155 ms
+
+56 bytes from 2.2.2.2: icmp_seq=5 ttl=255 time=1.229 ms
+
+56 bytes from 2.2.2.2: icmp_seq=6 ttl=255 time=1.242 ms
+
+56 bytes from 2.2.2.2: icmp_seq=7 ttl=255 time=1.186 ms
+
+56 bytes from 2.2.2.2: icmp_seq=8 ttl=255 time=1.211 ms
+
+56 bytes from 2.2.2.2: icmp_seq=9 ttl=255 time=1.487 ms
+
+56 bytes from 2.2.2.2: icmp_seq=10 ttl=255 time=1.375 ms
+
+56 bytes from 2.2.2.2: icmp_seq=11 ttl=255 time=1.459 ms
+
+56 bytes from 2.2.2.2: icmp_seq=12 ttl=255 time=1.404 ms
+
+56 bytes from 2.2.2.2: icmp_seq=13 ttl=255 time=1.245 ms
+
+56 bytes from 2.2.2.2: icmp_seq=14 ttl=255 time=1.647 ms
+
+56 bytes from 2.2.2.2: icmp_seq=15 ttl=255 time=1.364 ms
+
+56 bytes from 2.2.2.2: icmp_seq=16 ttl=255 time=1.506 ms
+
+56 bytes from 2.2.2.2: icmp_seq=17 ttl=255 time=1.325 ms
+
+56 bytes from 2.2.2.2: icmp_seq=18 ttl=255 time=1.558 ms
+
+56 bytes from 2.2.2.2: icmp_seq=19 ttl=255 time=1.565 ms
+
+56 bytes from 2.2.2.2: icmp_seq=20 ttl=255 time=1.398 ms
+
+56 bytes from 2.2.2.2: icmp_seq=21 ttl=255 time=1.388 ms
+
+56 bytes from 2.2.2.2: icmp_seq=22 ttl=255 time=1.545 ms
+
+56 bytes from 2.2.2.2: icmp_seq=23 ttl=255 time=1.238 ms
+
+56 bytes from 2.2.2.2: icmp_seq=24 ttl=255 time=1.344 ms
+
+56 bytes from 2.2.2.2: icmp_seq=25 ttl=255 time=1.118 ms
+
+56 bytes from 2.2.2.2: icmp_seq=26 ttl=255 time=1.127 ms
+
+56 bytes from 2.2.2.2: icmp_seq=27 ttl=255 time=1.164 ms
+
+56 bytes from 2.2.2.2: icmp_seq=28 ttl=255 time=1.136 ms
+
+56 bytes from 2.2.2.2: icmp_seq=29 ttl=255 time=1.031 ms
+
+56 bytes from 2.2.2.2: icmp_seq=30 ttl=255 time=1.345 ms
+
+56 bytes from 2.2.2.2: icmp_seq=31 ttl=255 time=1.342 ms
+
+56 bytes from 2.2.2.2: icmp_seq=32 ttl=255 time=1.138 ms
+
+56 bytes from 2.2.2.2: icmp_seq=33 ttl=255 time=1.246 ms
+
+56 bytes from 2.2.2.2: icmp_seq=34 ttl=255 time=1.045 ms
+
+56 bytes from 2.2.2.2: icmp_seq=35 ttl=255 time=0.989 ms
+
+56 bytes from 2.2.2.2: icmp_seq=36 ttl=255 time=1.142 ms
+
+56 bytes from 2.2.2.2: icmp_seq=37 ttl=255 time=1.077 ms
+
+56 bytes from 2.2.2.2: icmp_seq=38 ttl=255 time=1.263 ms
+
+56 bytes from 2.2.2.2: icmp_seq=39 ttl=255 time=1.086 ms
+
+56 bytes from 2.2.2.2: icmp_seq=40 ttl=255 time=1.035 ms
+
+56 bytes from 2.2.2.2: icmp_seq=41 ttl=255 time=1.001 ms
+
+56 bytes from 2.2.2.2: icmp_seq=42 ttl=255 time=1.044 ms
+
+56 bytes from 2.2.2.2: icmp_seq=43 ttl=255 time=1.009 ms
+
+56 bytes from 2.2.2.2: icmp_seq=44 ttl=255 time=1.110 ms
+
+56 bytes from 2.2.2.2: icmp_seq=45 ttl=255 time=1.098 ms
+
+56 bytes from 2.2.2.2: icmp_seq=46 ttl=255 time=1.058 ms
+
+56 bytes from 2.2.2.2: icmp_seq=47 ttl=255 time=1.016 ms
+
+56 bytes from 2.2.2.2: icmp_seq=48 ttl=255 time=1.118 ms
+
+56 bytes from 2.2.2.2: icmp_seq=49 ttl=255 time=2.383 ms
+
+56 bytes from 2.2.2.2: icmp_seq=50 ttl=255 time=1.089 ms
+
+56 bytes from 2.2.2.2: icmp_seq=51 ttl=255 time=0.996 ms
+
+56 bytes from 2.2.2.2: icmp_seq=52 ttl=255 time=0.927 ms
+
+56 bytes from 2.2.2.2: icmp_seq=53 ttl=255 time=1.083 ms
+
+56 bytes from 2.2.2.2: icmp_seq=54 ttl=255 time=1.298 ms
+
+56 bytes from 2.2.2.2: icmp_seq=55 ttl=255 time=1.010 ms
+
+56 bytes from 2.2.2.2: icmp_seq=56 ttl=255 time=0.993 ms
+
+56 bytes from 2.2.2.2: icmp_seq=57 ttl=255 time=1.112 ms
+
+56 bytes from 2.2.2.2: icmp_seq=58 ttl=255 time=1.072 ms
+
+56 bytes from 2.2.2.2: icmp_seq=59 ttl=255 time=1.077 ms
+
+56 bytes from 2.2.2.2: icmp_seq=60 ttl=255 time=1.093 ms
+
+56 bytes from 2.2.2.2: icmp_seq=61 ttl=255 time=1.043 ms
+
+56 bytes from 2.2.2.2: icmp_seq=62 ttl=255 time=1.079 ms
+
+56 bytes from 2.2.2.2: icmp_seq=63 ttl=255 time=1.140 ms
+
+56 bytes from 2.2.2.2: icmp_seq=64 ttl=255 time=1.163 ms
+
+56 bytes from 2.2.2.2: icmp_seq=65 ttl=255 time=1.115 ms
+
+56 bytes from 2.2.2.2: icmp_seq=66 ttl=255 time=1.219 ms
+
+56 bytes from 2.2.2.2: icmp_seq=67 ttl=255 time=1.050 ms
+
+56 bytes from 2.2.2.2: icmp_seq=68 ttl=255 time=1.169 ms
+
+56 bytes from 2.2.2.2: icmp_seq=69 ttl=255 time=1.063 ms
+
+56 bytes from 2.2.2.2: icmp_seq=70 ttl=255 time=1.224 ms
+
+56 bytes from 2.2.2.2: icmp_seq=71 ttl=255 time=1.008 ms
+
+56 bytes from 2.2.2.2: icmp_seq=72 ttl=255 time=1.035 ms
+
+56 bytes from 2.2.2.2: icmp_seq=73 ttl=255 time=1.109 ms
+
+56 bytes from 2.2.2.2: icmp_seq=74 ttl=255 time=1.227 ms
+
+56 bytes from 2.2.2.2: icmp_seq=75 ttl=255 time=1.277 ms
+
+56 bytes from 2.2.2.2: icmp_seq=76 ttl=255 time=1.386 ms
+
+56 bytes from 2.2.2.2: icmp_seq=77 ttl=255 time=1.839 ms
+
+56 bytes from 2.2.2.2: icmp_seq=78 ttl=255 time=1.423 ms
+
+56 bytes from 2.2.2.2: icmp_seq=79 ttl=255 time=1.177 ms
+
+56 bytes from 2.2.2.2: icmp_seq=80 ttl=255 time=1.065 ms
+
+56 bytes from 2.2.2.2: icmp_seq=81 ttl=255 time=0.990 ms
+
+56 bytes from 2.2.2.2: icmp_seq=82 ttl=255 time=1.107 ms
+
+56 bytes from 2.2.2.2: icmp_seq=83 ttl=255 time=1.477 ms
+
+
+
+--- Ping statistics for 2.2.2.2 ---
+
+84 packet(s) transmitted, 84 packet(s) received, 0.0% packet loss
+
+round-trip min/avg/max/std-dev = 0.927/1.223/2.383/0.238 ms
+
+[H3C-bgp-default-ipv4]
+[2026-05-20 23:21:29] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+DUT1_buffer: [H3C-bgp-default-ipv4]ping  -c 1000 2.2.2.2
+
+Ping 2.2.2.2 (2.2.2.2): 56 data bytes, press CTRL_C to break
+
+56 bytes from 2.2.2.2: icmp_seq=0 ttl=255 time=2.122 ms
+
+56 bytes from 2.2.2.2: icmp_seq=1 ttl=255 time=1.241 ms
+
+56 bytes from 2.2.2.2: icmp_seq=2 ttl=255 time=1.125 ms
+
+56 bytes from 2.2.2.2: icmp_seq=3 ttl=255 time=1.136 ms
+
+56 bytes from 2.2.2.2: icmp_seq=4 ttl=255 time=1.155 ms
+
+56 bytes from 2.2.2.2: icmp_seq=5 ttl=255 time=1.229 ms
+
+56 bytes from 2.2.2.2: icmp_seq=6 ttl=255 time=1.242 ms
+
+56 bytes from 2.2.2.2: icmp_seq=7 ttl=255 time=1.186 ms
+
+56 bytes from 2.2.2.2: icmp_seq=8 ttl=255 time=1.211 ms
+
+56 bytes from 2.2.2.2: icmp_seq=9 ttl=255 time=1.487 ms
+
+56 bytes from 2.2.2.2: icmp_seq=10 ttl=255 time=1.375 ms
+
+56 bytes from 2.2.2.2: icmp_seq=11 ttl=255 time=1.459 ms
+
+56 bytes from 2.2.2.2: icmp_seq=12 ttl=255 time=1.404 ms
+
+56 bytes from 2.2.2.2: icmp_seq=13 ttl=255 time=1.245 ms
+
+56 bytes from 2.2.2.2: icmp_seq=14 ttl=255 time=1.647 ms
+
+56 bytes from 2.2.2.2: icmp_seq=15 ttl=255 time=1.364 ms
+
+56 bytes from 2.2.2.2: icmp_seq=16 ttl=255 time=1.506 ms
+
+56 bytes from 2.2.2.2: icmp_seq=17 ttl=255 time=1.325 ms
+
+56 bytes from 2.2.2.2: icmp_seq=18 ttl=255 time=1.558 ms
+
+56 bytes from 2.2.2.2: icmp_seq=19 ttl=255 time=1.565 ms
+
+56 bytes from 2.2.2.2: icmp_seq=20 ttl=255 time=1.398 ms
+
+56 bytes from 2.2.2.2: icmp_seq=21 ttl=255 time=1.388 ms
+
+56 bytes from 2.2.2.2: icmp_seq=22 ttl=255 time=1.545 ms
+
+56 bytes from 2.2.2.2: icmp_seq=23 ttl=255 time=1.238 ms
+
+56 bytes from 2.2.2.2: icmp_seq=24 ttl=255 time=1.344 ms
+
+56 bytes from 2.2.2.2: icmp_seq=25 ttl=255 time=1.118 ms
+
+56 bytes from 2.2.2.2: icmp_seq=26 ttl=255 time=1.127 ms
+
+56 bytes from 2.2.2.2: icmp_seq=27 ttl=255 time=1.164 ms
+
+56 bytes from 2.2.2.2: icmp_seq=28 ttl=255 time=1.136 ms
+
+56 bytes from 2.2.2.2: icmp_seq=29 ttl=255 time=1.031 ms
+
+56 bytes from 2.2.2.2: icmp_seq=30 ttl=255 time=1.345 ms
+
+56 bytes from 2.2.2.2: icmp_seq=31 ttl=255 time=1.342 ms
+
+56 bytes from 2.2.2.2: icmp_seq=32 ttl=255 time=1.138 ms
+
+56 bytes from 2.2.2.2: icmp_seq=33 ttl=255 time=1.246 ms
+
+56 bytes from 2.2.2.2: icmp_seq=34 ttl=255 time=1.045 ms
+
+56 bytes from 2.2.2.2: icmp_seq=35 ttl=255 time=0.989 ms
+
+56 bytes from 2.2.2.2: icmp_seq=36 ttl=255 time=1.142 ms
+
+56 bytes from 2.2.2.2: icmp_seq=37 ttl=255 time=1.077 ms
+
+56 bytes from 2.2.2.2: icmp_seq=38 ttl=255 time=1.263 ms
+
+56 bytes from 2.2.2.2: icmp_seq=39 ttl=255 time=1.086 ms
+
+56 bytes from 2.2.2.2: icmp_seq=40 ttl=255 time=1.035 ms
+
+56 bytes from 2.2.2.2: icmp_seq=41 ttl=255 time=1.001 ms
+
+56 bytes from 2.2.2.2: icmp_seq=42 ttl=255 time=1.044 ms
+
+56 bytes from 2.2.2.2: icmp_seq=43 ttl=255 time=1.009 ms
+
+56 bytes from 2.2.2.2: icmp_seq=44 ttl=255 time=1.110 ms
+
+56 bytes from 2.2.2.2: icmp_seq=45 ttl=255 time=1.098 ms
+
+56 bytes from 2.2.2.2: icmp_seq=46 ttl=255 time=1.058 ms
+
+56 bytes from 2.2.2.2: icmp_seq=47 ttl=255 time=1.016 ms
+
+56 bytes from 2.2.2.2: icmp_seq=48 ttl=255 time=1.118 ms
+
+56 bytes from 2.2.2.2: icmp_seq=49 ttl=255 time=2.383 ms
+
+56 bytes from 2.2.2.2: icmp_seq=50 ttl=255 time=1.089 ms
+
+56 bytes from 2.2.2.2: icmp_seq=51 ttl=255 time=0.996 ms
+
+56 bytes from 2.2.2.2: icmp_seq=52 ttl=255 time=0.927 ms
+
+56 bytes from 2.2.2.2: icmp_seq=53 ttl=255 time=1.083 ms
+
+56 bytes from 2.2.2.2: icmp_seq=54 ttl=255 time=1.298 ms
+
+56 bytes from 2.2.2.2: icmp_seq=55 ttl=255 time=1.010 ms
+
+56 bytes from 2.2.2.2: icmp_seq=56 ttl=255 time=0.993 ms
+
+56 bytes from 2.2.2.2: icmp_seq=57 ttl=255 time=1.112 ms
+
+56 bytes from 2.2.2.2: icmp_seq=58 ttl=255 time=1.072 ms
+
+56 bytes from 2.2.2.2: icmp_seq=59 ttl=255 time=1.077 ms
+
+56 bytes from 2.2.2.2: icmp_seq=60 ttl=255 time=1.093 ms
+
+56 bytes from 2.2.2.2: icmp_seq=61 ttl=255 time=1.043 ms
+
+56 bytes from 2.2.2.2: icmp_seq=62 ttl=255 time=1.079 ms
+
+56 bytes from 2.2.2.2: icmp_seq=63 ttl=255 time=1.140 ms
+
+56 bytes from 2.2.2.2: icmp_seq=64 ttl=255 time=1.163 ms
+
+56 bytes from 2.2.2.2: icmp_seq=65 ttl=255 time=1.115 ms
+
+56 bytes from 2.2.2.2: icmp_seq=66 ttl=255 time=1.219 ms
+
+56 bytes from 2.2.2.2: icmp_seq=67 ttl=255 time=1.050 ms
+
+56 bytes from 2.2.2.2: icmp_seq=68 ttl=255 time=1.169 ms
+
+56 bytes from 2.2.2.2: icmp_seq=69 ttl=255 time=1.063 ms
+
+56 bytes from 2.2.2.2: icmp_seq=70 ttl=255 time=1.224 ms
+
+56 bytes from 2.2.2.2: icmp_seq=71 ttl=255 time=1.008 ms
+
+56 bytes from 2.2.2.2: icmp_seq=72 ttl=255 time=1.035 ms
+
+56 bytes from 2.2.2.2: icmp_seq=73 ttl=255 time=1.109 ms
+
+56 bytes from 2.2.2.2: icmp_seq=74 ttl=255 time=1.227 ms
+
+56 bytes from 2.2.2.2: icmp_seq=75 ttl=255 time=1.277 ms
+
+56 bytes from 2.2.2.2: icmp_seq=76 ttl=255 time=1.386 ms
+
+56 bytes from 2.2.2.2: icmp_seq=77 ttl=255 time=1.839 ms
+
+56 bytes from 2.2.2.2: icmp_seq=78 ttl=255 time=1.423 ms
+
+56 bytes from 2.2.2.2: icmp_seq=79 ttl=255 time=1.177 ms
+
+56 bytes from 2.2.2.2: icmp_seq=80 ttl=255 time=1.065 ms
+
+56 bytes from 2.2.2.2: icmp_seq=81 ttl=255 time=0.990 ms
+
+56 bytes from 2.2.2.2: icmp_seq=82 ttl=255 time=1.107 ms
+
+56 bytes from 2.2.2.2: icmp_seq=83 ttl=255 time=1.477 ms
+
+
+
+--- Ping statistics for 2.2.2.2 ---
+
+84 packet(s) transmitted, 84 packet(s) received, 0.0% packet loss
+
+round-trip min/avg/max/std-dev = 0.927/1.223/2.383/0.238 ms
+
+[H3C-bgp-default-ipv4]
+[2026-05-20 23:21:29] [Step] [info] Index: 2
+Description: DUT2上反复使能去使能GR，最后配置使能GR，待邻居重建路由学习完成后，DUT2上BGP进程重优化进行倒换，检查Lo0端口的收发包情况，看到结果1；
+[2026-05-20 23:21:46] [Check] [info] Index: 2.1
+Description: 等待EBGP邻居建立
+Result: skip
+[2026-05-20 23:21:46] [Check] [info] Index: 2.2
+Description: 等待DUT1学习到Lo0的路由
+Result: skip
+[2026-05-20 23:21:46] [Check] [info] Index: 2.3
+Description: 等待RT1学习到Lo0的路由
+Result: skip
+[2026-05-20 23:22:08] [GENERAL] [info] 23:22:08 : WAIT等待 30s...
+[2026-05-20 23:22:09] [Check] [info] Index: 2.4
+Description: DUT1上ping不丢包
+Result: skip
+[2026-05-20 23:22:09] [Check] [info] Index: 2.4
+Description: DUT1上ping不丢包
+Result: skip
+[2026-05-20 23:22:09] [Step] [info] Index: 3
+Description: DUT2上BGP进程倒换作GR的过程中，DUT2上反复配置去配置向DUT1发布缺省路由，应有结果2；
+[2026-05-20 23:22:14] [Check] [info] Index: 3.1
+Description: 等待DUT2对等体的状态为Connect后，执行后续步骤
+Result: skip
+[2026-05-20 23:22:14] [GENERAL] [info] 23:22:14 : WAIT等待 10s...
+[2026-05-20 23:22:14] [Check] [info] Index: 3.2
+Description: DUT已经处于Established状态
+Result: skip
+[2026-05-20 23:22:14] [GENERAL] [info] 23:22:14 : WAIT等待 10s...
+[2026-05-20 23:22:40] [Check] [info] Index: 3.3
+Description: 检查bgp邻居established
+Result: skip
+[2026-05-20 23:22:55] [Check] [info] Index: 3.4
+Description: 检查DUT2上bgp GR结束
+Result: skip
+[2026-05-20 23:22:55] [Check] [info] Index: 3.5
+Description: 检查DUT1上是否存在缺省路由
+Result: skip
+[2026-05-20 23:23:05] [Step] [info] Index: 4
+Description: 组网中流量稳定转发情况下，DUT2上拔出接口板，再进行板级主备倒换，再插入接口板，应有结果3；
+[2026-05-20 23:24:08] [GENERAL] [info] 23:24:08 : WAIT等待 600s...
+[2026-05-20 23:25:38] [Check] [info] Index: 4.1
+Description: 等待EBGP邻居建立，并且GR配置生效
+Result: skip
+[2026-05-20 23:25:38] [Check] [info] Index: 4.2
+Description: 等待DUT1学习到Lo0的路由
+Result: skip
+[2026-05-20 23:25:38] [Check] [info] Index: 4.3
+Description: 等待RT1学习到Lo0的路由
+Result: skip
+[2026-05-20 23:26:36] [GENERAL] [info] 23:26:36 : WAIT等待 30s...
+[2026-05-20 23:26:36] [Check] [info] Index: 4.4
+Description: DUT1上ping不丢包
+Result: skip
+[2026-05-20 23:26:36] [Check] [info] Index: 4.4
+Description: DUT1上ping不丢包
+Result: skip
+[2026-05-20 23:26:50] [Device] [info] DUT1 ( DUT1 ) : after del {Vlan-Interface2000 PORT1}
+[2026-05-20 23:26:51] [Device] [info] DUT2 ( DUT2 ) : after del {Vlan-Interface2001 PORT1} {Vlan-Interface2002 PORT3}
+[2026-05-20 23:26:52] [Device] [info] RT1 ( RT1 ) : after del {Vlan-Interface2003 PORT1} {Vlan-Interface2004 PORT3}
+[2026-05-20 23:26:59] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:26:59] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:26:59] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:27:00] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:27:00] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:27:00] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:27:05] [GENERAL] [info] 逻辑设备 RT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:27:05] [GENERAL] [info] 逻辑设备 RT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:27:05] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:27:07] [GENERAL] [info] 逻辑设备 RT1 kernel信息无变化，通过检查。
+[2026-05-20 23:27:07] [GENERAL] [info] 逻辑设备 RT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:27:07] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:27:44] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:27:44] [GENERAL] [info] 逻辑设备 DUT2 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:27:44] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:27:45] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:27:47] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:27:47] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:27:47] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:27:49] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-20 23:27:49] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{undo info-center enable}".
+[2026-05-20 23:27:49] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-20 23:27:52] [GENERAL] [warning] 逻辑设备RT1没有清除配置!
+[2026-05-20 23:27:52] [GENERAL] [info] Logic device "RT1":Added Configuration is "{undo info-center enable}".
+[2026-05-20 23:27:52] [GENERAL] [info] Logic device "RT1":Deleted Configuration is "".
+[2026-05-20 23:27:55] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-20 23:27:55] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{line aux 0} {line aux 0?user-role network-operator} {line con 0 1} {line con 0 1?user-role network-admin} {undo info-center enable}".
+[2026-05-20 23:27:55] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "{line aux 1} {line aux 1?user-role network-operator} {line con 0 2} {line con 0 2?user-role network-admin}".
+[2026-05-20 23:27:56] [GENERAL] [info] 
+[2026-05-20 23:27:56] [TestCase] [info] CHECK项执行时间: 4.637s
+[2026-05-20 23:27:56] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:27:56] [TestCase] [info] ERROR: 0
+WARNING: 7
+NOTICE: 0
+[2026-05-20 23:27:56] [TestCase] [info] 配置清除: No
+[2026-05-20 23:27:56] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:27:56] [Device] [info] 设备窗口日志:
+[2026-05-20 23:27:56] [Device] [info] DUT1: <a href="DUT1_231681_42042074_20260520231920.log" target="_blank">DUT1_231681_42042074_20260520231920</a><div>&nbsp;</div>
+RT1: <a href="RT1_231681_42042074_20260520232006.log" target="_blank">RT1_231681_42042074_20260520232006</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231681_42042074_2_20260520231944.log" target="_blank">DUT2_231681_42042074_2_20260520231944</a><div>&nbsp;</div><a href="DUT2_231681_42042074_20260520231944.log" target="_blank">DUT2_231681_42042074_20260520231944</a><div>&nbsp;</div>
+[2026-05-20 23:27:56] [TestInstrument] [info] TestMaster: <a href="TestMaster_BGP-GR_20.1.5.17.2.1.6_1_1_4_20260520231911.xml" target="_blank">TestMaster_BGP-GR_20.1.5.17.2.1.6_1_1_4_20260520231911</a><div>&nbsp;</div>
+[2026-05-20 23:27:56] [GENERAL] [info] TestCase End

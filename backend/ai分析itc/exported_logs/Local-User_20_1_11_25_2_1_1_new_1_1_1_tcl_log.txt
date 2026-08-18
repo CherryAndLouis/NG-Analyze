@@ -1,0 +1,495 @@
+[2026-05-20 22:41:59] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:41:59] [TestCase] [info] Index: 20.1.11.25.2.1.1_1,20.1.11.25.2.1.2_1,20.1.11.25.2.3.1_1,20.1.11.25.2.3.2_1
+Title: 2.1.1 telnet无认证/2.1.2 telnet密码认证/2.3.1 terminal无认证/2.3.2 terminal密码认证
+Level: 3
+Weight: 3
+Module: Local-User
+Type: Function
+Design: none认证/密码认证时的telnet/terminal登录
+Author: liujuan 07254 2021.5.14修改
+Limitation: 
+Version: 1.1.1_V7_B70
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/660a5334/Local-User_20.1.11.25_1.topo/231681/30.1.11.25_Local-User/Local-User_20.1.11.25.2.1.1_new_1_1_1.tcl
+[2026-05-20 22:41:59] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 22:41:59] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 22:41:59] [GENERAL] [info] Cannot find diagnosis file for current module "Local-User",
+which is "/local-user.dwf"!
+[2026-05-20 22:41:59] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 22:41:59] [GENERAL] [info] 逻辑设备列表
+DUT0 DUT1 PC
+[2026-05-20 22:41:59] [GENERAL] [info] 逻辑设备类型列表
+DUT0 CmwV9Device DUT1 CmwV9Device PC LocalHost
+[2026-05-20 22:41:59] [GENERAL] [info] 逻辑连接设备列表
+DUT0 DUT1 PC
+[2026-05-20 22:41:59] [GENERAL] [info] 逻辑连接设备接口列表
+DUT0 PORT1 DUT1 {PORT1 PORT2} PC PORT1
+[2026-05-20 22:41:59] [GENERAL] [info] 逻辑连接接口地址列表
+DUT0 {PORT1 {}} DUT1 {PORT1 {} PORT2 {}} PC {PORT1 {}}
+[2026-05-20 22:41:59] [GENERAL] [info] 逻辑连接列表
+0 {DUT0 PORT1 DUT1 PORT1} 1 {DUT1 PORT2 PC PORT1}
+[2026-05-20 22:41:59] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-20 22:41:59] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-20 22:41:59] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 22:41:59] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 22:41:59] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 22:41:59] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT2 Ethernet(L2)}"
+[2026-05-20 22:41:59] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 22:41:59] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 22:41:59] [GENERAL] [info] topo_find calling......
+[2026-05-20 22:41:59] [GENERAL] [info] topo_find called!
+[2026-05-20 22:41:59] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 22:42:01] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 22:42:01] [Topology] [info] Name: Local-User_20.1.11.25_1.topo
+Description: DUT0     CmwV9Device
+DUT1     CmwV9Device
+PC	     LocalHost
+link1, DUT0 PORT1, DUT1 PORT1
+link2, DUT1 PORT2, PC PORT1
+Picture: ./topos/Local-User_20.1.11.25_1_20260520224159.png
+Map: DUT0 <===> DUT0 [10.144.43.12:20784]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+DUT1 <===> DUT1 [10.144.43.12:20800,10.144.43.12:20801]
+  PORT1 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)
+  PORT2 <----> GigabitEthernet2/0/1*
+PC <===> LocalHost_43_13_2
+  PORT1 <----> 0003*
+
+Alias: 
+[2026-05-20 22:42:01] [GENERAL] [info] Initializing Local host "PC" ......
+[2026-05-20 22:42:01] [GENERAL] [info] IP address of logic interface "PORT1" of device "PC" has configured as "145.2.101.2/16 2003:1502::2/64"
+[2026-05-20 22:42:01] [GENERAL] [info] 初始化localhost设备类对象PC(打开并设置活跃通道)
+[2026-05-20 22:42:01] [GENERAL] [info] Local host "PC" has been initialized!
+[2026-05-20 22:42:01] [GENERAL] [info] Initializing device "DUT0" ......
+[2026-05-20 22:42:04] [Device] [info] DUT0 ( DUT0 ) : 登录设备 DUT0_231681_42041055 成功！
+[2026-05-20 22:42:06] [Device] [info] DUT0 ( DUT0 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 22:42:06] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT0" has configured as "209.5.142.149/16 3ACA:4B5B:D506:E8ED:BEB:1B09:89CB:B046/64"
+[2026-05-20 22:42:17] [GENERAL] [info] Config IP address 209.5.142.149/16 on interface Vlan-Interface2000.
+[2026-05-20 22:42:17] [GENERAL] [info] Config IP address 3ACA:4B5B:D506:E8ED:BEB:1B09:89CB:B046/64 on interface Vlan-Interface2000.
+[2026-05-20 22:42:25] [GENERAL] [info] Device "DUT0" has been initialized!
+[2026-05-20 22:42:25] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 22:42:28] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041055_2 成功！
+[2026-05-20 22:42:33] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041055 成功！
+[2026-05-20 22:42:34] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 22:42:34] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "209.5.0.1/16 3ACA:4B5B:D506:E8ED::1/64"
+[2026-05-20 22:42:34] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "145.2.101.1/16 2003:1502::1/64"
+[2026-05-20 22:42:46] [GENERAL] [info] Config IP address 209.5.0.1/16 on interface Vlan-Interface2001.
+[2026-05-20 22:42:47] [GENERAL] [info] Config IP address 3ACA:4B5B:D506:E8ED::1/64 on interface Vlan-Interface2001.
+[2026-05-20 22:42:49] [GENERAL] [info] Config IP address 145.2.101.1/16 on interface Vlan-Interface2002.
+[2026-05-20 22:42:49] [GENERAL] [info] Config IP address 2003:1502::1/64 on interface Vlan-Interface2002.
+[2026-05-20 22:42:56] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 22:42:59] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 22:42:59] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 22:42:59] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 22:42:59] [Device] [info] 设备版本信息:
+[2026-05-20 22:42:59] [Device] [info] DUT0: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 22:43:02] [Step] [info] Index: 1
+Description: DUT1用户认证方式为不认证，telnet/terminal登陆
+[2026-05-20 22:43:03] [Device] [warning] DUT0 ( DUT0 ) : 设备无法识别的命令：<H3C>return
+[2026-05-20 22:43:05] [GENERAL] [info] Custom check arguments expr $result==1 passed!
+[2026-05-20 22:43:05] [Check] [info] Index: 1.1
+Description: VTY设置为none认证，用户不通过认证就可以telnet登录设备
+Result: passed
+[2026-05-20 22:43:37] [GENERAL] [info] Custom check arguments expr $result1==1 passed!
+[2026-05-20 22:43:37] [Check] [info] Index: 1.2
+Description: terminal通过none登陆成功
+Result: passed
+[2026-05-20 22:43:57] [GENERAL] [info] Custom check arguments [ string first "level-1 network-admin" $userInfo ]  != -1 passed!
+[2026-05-20 22:43:57] [Check] [info] Index: 1.3
+Description: terminal通过none登陆成功,具备level-1和network-admin两角色取并集的权限
+Result: passed
+[2026-05-20 22:44:01] [Step] [info] Index: 2
+Description: DUT1的telnet认证方式为明文密码，长度为最小长度/最大长度/普通长度，telnet登陆
+[2026-05-20 22:44:12] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> user Entry :   209.5.142.149 telnet not exists.
+[2026-05-20 22:44:12] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+{CON 0} {} {} {}
+{CON 1} {} {} {}
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 UIIntf {CON 0}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+1 UIIntf {CON 1}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+6 {} {{&#92;{CON 0}}
+6 {} {{&#92;{CON 1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 22:44:12] [GENERAL] [info] Custom check arguments $result_num != 1 passed!
+[2026-05-20 22:44:12] [Check] [info] Index: 2.1
+Description: 明文密码认证：输入密码错误, telnet登陆失败
+Result: passed
+[2026-05-20 22:44:18] [GENERAL] [info] Custom check arguments [ string first "level-0 network-operator" $userInfo2 ]  != -1 passed!
+[2026-05-20 22:44:18] [Check] [info] Index: 2.2
+Description: 明文密码认证：输入密码正确, telnet登陆成功，且用户角色为network-operator和level-0
+Result: passed
+[2026-05-20 22:44:28] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> user Entry :   209.5.142.149 telnet not exists.
+[2026-05-20 22:44:28] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+{CON 0} {} {} {}
+{CON 1} {} {} {}
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 UIIntf {CON 0}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+1 UIIntf {CON 1}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+6 {} {{&#92;{CON 0}}
+6 {} {{&#92;{CON 1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 22:44:28] [GENERAL] [info] Custom check arguments $result_num != 1 passed!
+[2026-05-20 22:44:28] [Check] [info] Index: 2.3
+Description: 明文密码认证：输入密码错误, telnet登陆失败
+Result: passed
+[2026-05-20 22:44:34] [GENERAL] [info] Custom check arguments [ string first "level-0 network-operator" $userInfo2 ]  != -1 passed!
+[2026-05-20 22:44:34] [Check] [info] Index: 2.4
+Description: 明文密码认证：输入密码正确, telnet登陆成功，且用户角色为network-operator和level-0
+Result: passed
+[2026-05-20 22:44:44] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> user Entry :   209.5.142.149 telnet not exists.
+[2026-05-20 22:44:44] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+{CON 0} {} {} {}
+{CON 1} {} {} {}
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 UIIntf {CON 0}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+1 UIIntf {CON 1}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+6 {} {{&#92;{CON 0}}
+6 {} {{&#92;{CON 1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 22:44:44] [GENERAL] [info] Custom check arguments $result_num != 1 passed!
+[2026-05-20 22:44:44] [Check] [info] Index: 2.5
+Description: 明文密码认证：输入密码错误, telnet登陆失败
+Result: passed
+[2026-05-20 22:44:50] [GENERAL] [info] Custom check arguments [ string first "level-0 network-operator" $userInfo2 ]  != -1 passed!
+[2026-05-20 22:44:50] [Check] [info] Index: 2.6
+Description: 明文密码认证：输入密码正确, telnet登陆成功，且用户角色为network-operator和level-0
+Result: passed
+[2026-05-20 22:44:50] [Step] [info] Index: 3
+Description: DUT1密码认证方式为密文密码，长度为最小长度/最大长度/普通长度，telnet登陆
+[2026-05-20 22:45:01] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> user Entry :   209.5.142.149 telnet not exists.
+[2026-05-20 22:45:01] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+{CON 0} {} {} {}
+{CON 1} {} {} {}
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 UIIntf {CON 0}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+1 UIIntf {CON 1}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+6 {} {{&#92;{CON 0}}
+6 {} {{&#92;{CON 1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 22:45:01] [GENERAL] [info] Custom check arguments $result_num != 1 passed!
+[2026-05-20 22:45:01] [Check] [info] Index: 3.1
+Description: 密文密码认证：输入密码错误, telnet登陆失败
+Result: passed
+[2026-05-20 22:45:04] [GENERAL] [info] Custom check arguments [ string first "level-0 network-operator" $userInfo2 ]  != -1 passed!
+[2026-05-20 22:45:04] [Check] [info] Index: 3.2
+Description: 密文密码认证：输入密码正确, telnet登陆成功，且户角色为network-operator和level-0
+Result: passed
+[2026-05-20 22:45:15] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> user Entry :   209.5.142.149 telnet not exists.
+[2026-05-20 22:45:15] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+{CON 0} {} {} {}
+{CON 1} {} {} {}
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 UIIntf {CON 0}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+1 UIIntf {CON 1}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+6 {} {{&#92;{CON 0}}
+6 {} {{&#92;{CON 1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 22:45:15] [GENERAL] [info] Custom check arguments $result_num != 1 passed!
+[2026-05-20 22:45:15] [Check] [info] Index: 3.3
+Description: 密文密码认证：输入密码错误, telnet登陆失败
+Result: passed
+[2026-05-20 22:45:18] [GENERAL] [info] Custom check arguments [ string first "level-0 network-operator" $userInfo2 ]  != -1 passed!
+[2026-05-20 22:45:18] [Check] [info] Index: 3.4
+Description: 密文密码认证：输入密码正确, telnet登陆成功，且户角色为network-operator和level-0
+Result: passed
+[2026-05-20 22:45:29] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> user Entry :   209.5.142.149 telnet not exists.
+[2026-05-20 22:45:29] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+{CON 0} {} {} {}
+{CON 1} {} {} {}
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 UIIntf {CON 0}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+1 UIIntf {CON 1}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+6 {} {{&#92;{CON 0}}
+6 {} {{&#92;{CON 1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 22:45:29] [GENERAL] [info] Custom check arguments $result_num != 1 passed!
+[2026-05-20 22:45:29] [Check] [info] Index: 3.5
+Description: 密文密码认证：输入密码错误, telnet登陆失败
+Result: passed
+[2026-05-20 22:45:32] [GENERAL] [info] Custom check arguments [ string first "level-0 network-operator" $userInfo2 ]  != -1 passed!
+[2026-05-20 22:45:32] [Check] [info] Index: 3.6
+Description: 密文密码认证：输入密码正确, telnet登陆成功，且户角色为network-operator和level-0
+Result: passed
+[2026-05-20 22:45:33] [Step] [info] Index: 4
+Description: 配置DUT1用户密码认证，不设置密码，telnet登陆失败
+[2026-05-20 22:45:39] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> user Entry :   209.5.142.149 telnet not exists.
+[2026-05-20 22:45:39] [Device] [warning] DUT1 ( DUT1 ) : CSecurityVPNFeature::chkUsersInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+{CON 0} {} {} {}
+{CON 1} {} {} {}
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 UIIntf {CON 0}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+1 UIIntf {CON 1}
+1 type {}
+1 IPAddr {}
+1 UserName {}
+6 {} {{&#92;{CON 0}}
+6 {} {{&#92;{CON 1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-20 22:45:39] [GENERAL] [info] Custom check arguments $result_num != 1 passed!
+[2026-05-20 22:45:39] [Check] [info] Index: 4.1
+Description: 不设置密码的密码认证, telnet登陆失败
+Result: passed
+[2026-05-20 22:45:41] [Step] [info] Index: 5
+Description: DUT1的terminal认证方式为明文密码，长度为最小长度/最大长度/普通长度，terminal登陆
+[2026-05-20 22:46:23] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>> Login Failed !!
+[2026-05-20 22:46:24] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>>  Cannot find login infomation---Password:
+[2026-05-20 22:46:24] [GENERAL] [info] Custom check arguments $re_login != 1 passed!
+[2026-05-20 22:46:24] [Check] [info] Index: 5.1
+Description: 明文密码认证：输入错误密码，terminal登陆失败
+Result: passed
+[2026-05-20 22:46:54] [GENERAL] [info] Custom check arguments expr [DUT1 executeTerminalLogout] == 1 passed!
+[2026-05-20 22:46:54] [Check] [info] Index: 5.2
+Description: logout成功
+Result: passed
+[2026-05-20 22:47:10] [GENERAL] [info] Custom check arguments $re_login == 1 && [ string first "level-15 network-admin" $userInfo ]  != -1 passed!
+[2026-05-20 22:47:10] [Check] [info] Index: 5.3
+Description: 明文密码认证：输入正确密码，terminal登陆成功，用户角色为network-admin和level-15
+Result: passed
+[2026-05-20 22:47:52] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>> Login Failed !!
+[2026-05-20 22:47:53] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>>  Cannot find login infomation---Password:
+[2026-05-20 22:47:53] [GENERAL] [info] Custom check arguments $re_login != 1 passed!
+[2026-05-20 22:47:53] [Check] [info] Index: 5.4
+Description: 明文密码认证：输入错误密码，terminal登陆失败
+Result: passed
+[2026-05-20 22:48:23] [GENERAL] [info] Custom check arguments expr [DUT1 executeTerminalLogout] == 1 passed!
+[2026-05-20 22:48:23] [Check] [info] Index: 5.5
+Description: logout成功
+Result: passed
+[2026-05-20 22:48:38] [GENERAL] [info] Custom check arguments $re_login == 1 && [ string first "level-15 network-admin" $userInfo ]  != -1 passed!
+[2026-05-20 22:48:38] [Check] [info] Index: 5.6
+Description: 明文密码认证：输入正确密码，terminal登陆成功，用户角色为network-admin和level-15
+Result: passed
+[2026-05-20 22:49:20] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>> Login Failed !!
+[2026-05-20 22:49:21] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>>  Cannot find login infomation---Password:
+[2026-05-20 22:49:21] [GENERAL] [info] Custom check arguments $re_login != 1 passed!
+[2026-05-20 22:49:21] [Check] [info] Index: 5.7
+Description: 明文密码认证：输入错误密码，terminal登陆失败
+Result: passed
+[2026-05-20 22:49:51] [GENERAL] [info] Custom check arguments expr [DUT1 executeTerminalLogout] == 1 passed!
+[2026-05-20 22:49:51] [Check] [info] Index: 5.8
+Description: logout成功
+Result: passed
+[2026-05-20 22:50:07] [GENERAL] [info] Custom check arguments $re_login == 1 && [ string first "level-15 network-admin" $userInfo ]  != -1 passed!
+[2026-05-20 22:50:07] [Check] [info] Index: 5.9
+Description: 明文密码认证：输入正确密码，terminal登陆成功，用户角色为network-admin和level-15
+Result: passed
+[2026-05-20 22:50:07] [Step] [info] Index: 6
+Description: DUT1密码认证方式为密文密码，长度为最小长度/最大长度/普通长度，terminal登陆
+[2026-05-20 22:50:52] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>> Login Failed !!
+[2026-05-20 22:50:53] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>>  Cannot find login infomation---Password:
+[2026-05-20 22:50:53] [GENERAL] [info] Custom check arguments $re_login != 1 passed!
+[2026-05-20 22:50:53] [Check] [info] Index: 6.1
+Description: 密文密码认证：输入错误密码，terminal登陆失败
+Result: passed
+[2026-05-20 22:51:23] [GENERAL] [info] Custom check arguments expr [DUT1 executeTerminalLogout] == 1 passed!
+[2026-05-20 22:51:23] [Check] [info] Index: 6.2
+Description: logout成功
+Result: passed
+[2026-05-20 22:51:36] [GENERAL] [info] Custom check arguments $re_login == 1 && [ string first "level-15 network-admin" $userInfo ]  != -1 passed!
+[2026-05-20 22:51:36] [Check] [info] Index: 6.3
+Description: 密文密码认证：输入正确密码，terminal登陆成功
+Result: passed
+[2026-05-20 22:52:20] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>> Login Failed !!
+[2026-05-20 22:52:21] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>>  Cannot find login infomation---Password:
+[2026-05-20 22:52:21] [GENERAL] [info] Custom check arguments $re_login != 1 passed!
+[2026-05-20 22:52:21] [Check] [info] Index: 6.4
+Description: 密文密码认证：输入错误密码，terminal登陆失败
+Result: passed
+[2026-05-20 22:52:52] [GENERAL] [info] Custom check arguments expr [DUT1 executeTerminalLogout] == 1 passed!
+[2026-05-20 22:52:52] [Check] [info] Index: 6.5
+Description: logout成功
+Result: passed
+[2026-05-20 22:53:04] [GENERAL] [info] Custom check arguments $re_login == 1 && [ string first "level-15 network-admin" $userInfo ]  != -1 passed!
+[2026-05-20 22:53:04] [Check] [info] Index: 6.6
+Description: 密文密码认证：输入正确密码，terminal登陆成功
+Result: passed
+[2026-05-20 22:53:49] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>> Login Failed !!
+[2026-05-20 22:53:50] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7SecurityVPNFeature::executeTerminalLogin >>>  Cannot find login infomation---Password:
+[2026-05-20 22:53:50] [GENERAL] [info] Custom check arguments $re_login != 1 passed!
+[2026-05-20 22:53:50] [Check] [info] Index: 6.7
+Description: 密文密码认证：输入错误密码，terminal登陆失败
+Result: passed
+[2026-05-20 22:54:20] [GENERAL] [info] Custom check arguments expr [DUT1 executeTerminalLogout] == 1 passed!
+[2026-05-20 22:54:20] [Check] [info] Index: 6.8
+Description: logout成功
+Result: passed
+[2026-05-20 22:54:32] [GENERAL] [info] Custom check arguments $re_login == 1 && [ string first "level-15 network-admin" $userInfo ]  != -1 passed!
+[2026-05-20 22:54:32] [Check] [info] Index: 6.9
+Description: 密文密码认证：输入正确密码，terminal登陆成功
+Result: passed
+[2026-05-20 23:05:09] [Device] [error] 设备 DUT0 下发命令时出现异常:控制台窗口 DUT0_231681_42041055 没有响应:
+<H3C>
+
+<H3C>
+
+<H3C>telnet 209.5.0.1
+
+TELNET is not a secure protocol, and it is recommended to use Stelnet.
+
+Trying 209.5.0.1 ...
+
+Press CTRL+K to abort
+
+Connected to 209.5.0.1 ...
+
+Password: 
+
+Password: 
+
+Password: 
+
+Login failed.
+
+^Z
+
+The connection was closed by the remote host!
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>telnet 209.5.0.1
+
+TELNET is not a secure protocol, and it is recommended to use Stelnet.
+
+Trying 209.5.0.1 ...
+
+Press CTRL+K to abort
+
+Connected to 209.5.0.1 ...
+
+Password: 
+
+******************************************************************************
+
+* Copyright (c) 2004-2026 New H3C Technologies Co., Ltd. All rights reserved.*
+
+* Without the owner's prior written consent,                                 *
+
+* no decompiling or reverse-engineering shall be allowed.                    *
+
+******************************************************************************
+
+
+
+<H3C>
+
+<H3C>
+
+<H3C>quit
+
+
+
+The connection was closed by the remote host!
+
+<H3C>! --------- STEP 4 ------------
+
+<H3C>
+
+<H3C>
+
+<H3C>telnet 209.5.0.1
+
+TELNET is not a secure protocol, and it is recommended to use Stelnet.
+
+Trying 209.5.0.1 ...
+
+Press CTRL+K to abort
+
+Connected to 209.5.0.1 ...
+
+Login failed.
+
+h
+
+^Z
+
+The connection was closed by the remote host!
+
+<H3C>
+
+<H3C>! --------- STEP 5 ------------
+
+<H3C>
+[2026-05-20 23:16:02] [Device] [error] 设备 DUT0 下发命令时出现异常:控制台窗口 DUT0_231681_42041055 没有响应:
+[2026-05-20 23:16:02] [GENERAL] [error] Error occured at <TESTCASE_END>,which usage is "<TESTCASE_END>"
+ ERROR :	设备 DUT0 下发命令时出现异常:控制台窗口 DUT0_231681_42041055 没有响应:
+[2026-05-20 23:16:02] [GENERAL] [info] POST http://127.0.0.1:3000/rdtestproxy/kong/RdTestiTCExecutorService/task/info/log 请求成功，耗时0.051s
+请求体：{"currentTaskId":"231681", "info":"执行机 LocalHost_43_13_2 ：执行拓扑 (LAN_ACCESS)30.1.11.25_Local-User/Local-User_20.1.11.25_1.topo ，测试集日志路径为：&#92;n<p><font color=&#92;&#92;&#92;"green&#92;&#92;&#92;"> D:&#92;&#92;RDTestClientData&#92;&#92;itc&#92;&#92;auto&#92;&#92;231681&#92;&#92;660a5334&#92;&#92;Local-User_20.1.11.25_1.topo&#92;&#92;log&#92;&#92;temp_1779288030347_20260520224031.xml </font></p>&#92;n 错误信息为 执行机 LocalHost_43_13_2：执行脚本Local-User_20.1.11.25.2.1.1_new_1_1_1.tcl过程中设备 DUT0 命令下发报错： ERROR :Error occured at <TESTCASE_END>,which usage is &#92;&#92;&#92;"<TESTCASE_END>&#92;&#92;&#92;"&#92;n ERROR :设备 DUT0 下发命令时出现异常:控制台窗口 DUT0_231681_42041055 没有响应:&#92;n", "level":2, "reporter":"LocalHost_43_13_2" }
+响应体："OK"
+[2026-05-20 23:16:02] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231681/660a5334/Local-User_20.1.11.25_1.topo/231681/30.1.11.25_Local-User/Local-User_20.1.11.25.2.1.1_new_1_1_1.tcl"! 
+ ERROR :	Error occured at <TESTCASE_END>,which usage is "<TESTCASE_END>"
+ ERROR :	设备 DUT0 下发命令时出现异常:控制台窗口 DUT0_231681_42041055 没有响应:
+[2026-05-20 23:16:20] [Device] [warning] DUT0 ( DUT0 ) : 设备无法返回用户视图:
+[2026-05-20 23:26:51] [Device] [error] 设备 DUT0 下发命令时出现异常:控制台窗口 DUT0_231681_42041055 没有响应:
+[2026-05-20 23:37:42] [Device] [error] 设备 DUT0 下发命令时出现异常:控制台窗口 DUT0_231681_42041055 没有响应:
+[2026-05-20 23:37:42] [GENERAL] [warning] 执行DoTestCaseEnd出错: ERROR :	设备 DUT0 下发命令时出现异常:控制台窗口 DUT0_231681_42041055 没有响应:

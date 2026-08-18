@@ -1,0 +1,1991 @@
+[2026-05-21 03:13:51] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:13:51] [TestCase] [info] Index: MAC-AddressManagement_20.1.3.3.2.4.2.1.1_1.tcl
+Title: mac-address multiport mac-address interface commit功能
+Level: 2
+Weight: 5
+Module: MAC-AddressManagement
+Type: FUN
+Design: 验证：mac-address multiport mac-address interface commit功能
+Author: p15630 2023-08-24
+Limitation: 使用于ComwareV9设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/5f4ed3f7/MAC-AddressManagement_20.1.3.3_4.topo/231684/30.1.3.03_MAC-AddressManagement/MAC-AddressManagement_20.1.3.3.1.21.1_4.tcl
+[2026-05-21 03:13:51] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 03:13:51] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 03:13:51] [GENERAL] [info] Cannot find diagnosis file for current module "MAC-AddressManagement",
+which is "/mac-addressmanagement.dwf"!
+[2026-05-21 03:13:51] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 03:13:51] [GENERAL] [info] 逻辑设备列表
+DUT1 PC DUT2
+[2026-05-21 03:13:51] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device PC localhost DUT2 CmwV9Device
+[2026-05-21 03:13:51] [GENERAL] [info] 逻辑连接设备列表
+DUT1 DUT2 PC
+[2026-05-21 03:13:51] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 {PORT1 PORT2} DUT2 PORT1 PC PORT1
+[2026-05-21 03:13:51] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {} PORT2 {}} DUT2 {PORT1 {}} PC {PORT1 {}}
+[2026-05-21 03:13:51] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 PC PORT1} 1 {DUT1 PORT2 DUT2 PORT1}
+[2026-05-21 03:13:51] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-21 03:13:51] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-21 03:13:51] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 03:13:51] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 03:13:51] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 03:13:51] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT2 Ethernet(L2)}"
+[2026-05-21 03:13:51] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 03:13:51] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 03:13:51] [GENERAL] [info] topo_find calling......
+[2026-05-21 03:13:51] [GENERAL] [info] topo_find called!
+[2026-05-21 03:13:51] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 03:13:53] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 03:13:53] [Topology] [info] Name: MAC-AddressManagement_30.1.3.3_4
+Description: DUT1   CmwV9Device
+DUT2   CmwV9Device
+PC	localhost
+link1, DUT1 PORT1, PC PORT1
+link2, DUT1 PORT2, DUT2 PORT1
+Picture: ./topos/MAC-AddressManagement_30.1.3_20260521031351.png
+Map: DUT1 <===> DUT1 [10.144.41.150:20528]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+  PORT2 <----> GigabitEthernet2/0/1*
+PC <===> LocalHost_41_151_3
+  PORT1 <----> 0004
+DUT2 <===> DUT2 [10.144.41.150:20544]
+  PORT1 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/0)*
+
+Alias: 
+[2026-05-21 03:13:53] [GENERAL] [info] Initializing Local host "PC" ......
+[2026-05-21 03:13:53] [GENERAL] [info] IP address of logic interface "PORT1" of device "PC" has configured as "145.194.201.2/16 2003:DD1E::2/64"
+[2026-05-21 03:13:53] [GENERAL] [info] 初始化localhost设备类对象PC(打开并设置活跃通道)
+[2026-05-21 03:13:53] [GENERAL] [info] Local host "PC" has been initialized!
+[2026-05-21 03:13:53] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 03:13:57] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044681 成功！
+[2026-05-21 03:13:58] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:13:58] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "145.194.201.1/16 2003:DD1E::1/64"
+[2026-05-21 03:13:58] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "203.99.181.112/16 32FF:1E65:D1AC:8CC5:CC4F:4DD2:A0E1:14CB/64"
+[2026-05-21 03:14:10] [GENERAL] [info] Config IP address 145.194.201.1/16 on interface Vlan-Interface2000.
+[2026-05-21 03:14:11] [GENERAL] [info] Config IP address 2003:DD1E::1/64 on interface Vlan-Interface2000.
+[2026-05-21 03:14:13] [GENERAL] [info] Config IP address 203.99.181.112/16 on interface Vlan-Interface2001.
+[2026-05-21 03:14:13] [GENERAL] [info] Config IP address 32FF:1E65:D1AC:8CC5:CC4F:4DD2:A0E1:14CB/64 on interface Vlan-Interface2001.
+[2026-05-21 03:14:20] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 03:14:20] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 03:14:24] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42044681 成功！
+[2026-05-21 03:14:25] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:14:25] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "203.99.0.1/16 32FF:1E65:D1AC:8CC5::1/64"
+[2026-05-21 03:14:36] [GENERAL] [info] Config IP address 203.99.0.1/16 on interface Vlan-Interface2002.
+[2026-05-21 03:14:37] [GENERAL] [info] Config IP address 32FF:1E65:D1AC:8CC5::1/64 on interface Vlan-Interface2002.
+[2026-05-21 03:14:44] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 03:14:44] [Device] [info] 设备版本信息:
+[2026-05-21 03:14:44] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 03:14:44] [Step] [info] Index: 1
+Description: 步骤1: 命令行：mac-address multiport mac-address interface peer-link，配置peer-link接口下发成功 
+[2026-05-21 03:14:51] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-21 03:14:51] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port trunk permit vlan all
+[2026-05-21 03:14:52] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port trunk pvid vlan 4094
+[2026-05-21 03:14:52] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port m-lag peer-link 1
+[2026-05-21 03:14:59] [GENERAL] [info] 03:14:59 : WAIT等待 20s...
+[2026-05-21 03:15:21] [GENERAL] [info] 03:15:21 : WAIT等待 1s...
+[2026-05-21 03:15:22] [GENERAL] [info] Custom check arguments # 清除屏幕
+		    DUT1 ClearBuffer
+	    set exp_str " + mac-address multiport 0000-0000-0001 interface peer-link vsi vpna"
+	    # 获取屏幕缓冲信息
+	    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:15:22] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 03:15:26] [GENERAL] [info] Custom check arguments # 清除屏幕
+		    DUT1 ClearBuffer
+	    set exp_str " + mac-address multiport 0000-0000-0001 interface peer-link vsi vpna"
+	    # 获取屏幕缓冲信息
+	    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:15:26] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 03:15:30] [GENERAL] [info] Custom check arguments # 清除屏幕
+		    DUT1 ClearBuffer
+	    set exp_str " + mac-address multiport 0000-0000-0001 interface peer-link vsi vpna"
+	    # 获取屏幕缓冲信息
+	    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:15:30] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 03:15:34] [GENERAL] [info] Custom check arguments # 清除屏幕
+		    DUT1 ClearBuffer
+	    set exp_str " + mac-address multiport 0000-0000-0001 interface peer-link vsi vpna"
+	    # 获取屏幕缓冲信息
+	    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:15:34] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 03:15:37] [GENERAL] [info] Custom check arguments # 清除屏幕
+		    DUT1 ClearBuffer
+	    set exp_str " + mac-address multiport 0000-0000-0001 interface peer-link vsi vpna"
+	    # 获取屏幕缓冲信息
+	    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:15:37] [Check] [info] Index: 1.1
+Description: 查看是否存在build run， 符合预期结果
+Result: failed
+[2026-05-21 03:15:37] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer&#92;nwhenfailedInfo:&#92;n$whenfailedInfo"
+[2026-05-21 03:15:37] [GENERAL] [info] 测试调试信息：  screenInfo:
+
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>undo terminal monitor
+
+The current terminal is disabled to display logs.
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]probe
+
+[H3C-probe]display system internal version
+
+H3C Simware64 SimwareV900R001B98D001
+
+Comware V900R001B98D001
+
+[H3C-probe]
+
+<H3C>
+
+<H3C>dir atfinitial*.cfg
+
+Directory of flash: (XFS)
+
+   0 -rw-        2384 May 20 2026 18:29:22   atfinitial.cfg
+
+
+
+
+
+8378368 KB total (8344960 KB free)
+
+
+
+<H3C>
+
+<H3C>more atfinitial.cfg | in system-working-mode
+
+ system-working-mode standard
+
+<H3C>display system-working-mode
+
+The current system working mode is standard.
+
+The system working mode for next startup is standard.
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]configuration replace file atfinitial.cfg
+
+Current configuration will be lost, save current configuration? [Y/N]:N
+
+Now rolling back the running configuration. Please wait...
+
+Running configuration successfully rolled back.
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]stp global enable
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]interface Ten-GigabitEthernet2/0/0
+
+[H3C-Ten-GigabitEthernet2/0/0]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/0]quit
+
+[H3C]interface GigabitEthernet2/0/1
+
+[H3C-GigabitEthernet2/0/1]undo port link-mode
+
+[H3C-GigabitEthernet2/0/1]quit
+
+[H3C]interface Ten-GigabitEthernet2/0/2
+
+[H3C-Ten-GigabitEthernet2/0/2]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/2]quit
+
+[H3C]interface Ten-GigabitEthernet2/0/3
+
+[H3C-Ten-GigabitEthernet2/0/3]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/3]quit
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2000
+
+[H3C-vlan2000]port Ten-GigabitEthernet2/0/0
+
+[H3C-vlan2000]interface Vlan-Interface2000
+
+[H3C-Vlan-interface2000]undo ip address
+
+[H3C-Vlan-interface2000]ip address 145.194.201.1 255.255.0.0
+
+[H3C-Vlan-interface2000]undo ipv6 address
+
+[H3C-Vlan-interface2000]ipv6 address 2003:DD1E::1 64
+
+[H3C-Vlan-interface2000]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2001
+
+[H3C-vlan2001]port GigabitEthernet2/0/1
+
+[H3C-vlan2001]interface Vlan-Interface2001
+
+[H3C-Vlan-interface2001]undo ip address
+
+[H3C-Vlan-interface2001]ip address 203.99.181.112 255.255.0.0
+
+[H3C-Vlan-interface2001]undo ipv6 address
+
+[H3C-Vlan-interface2001]ipv6 address 32FF:1E65:D1AC:8CC5:CC4F:4DD2:A0E1:14CB 64
+
+[H3C-Vlan-interface2001]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2003
+
+[H3C-vlan2003]port Ten-GigabitEthernet2/0/2
+
+[H3C-vlan2003]interface Vlan-Interface2003
+
+[H3C-Vlan-interface2003]undo ip address
+
+[H3C-Vlan-interface2003]ip address 222.28.47.73 255.255.0.0
+
+[H3C-Vlan-interface2003]undo ipv6 address
+
+[H3C-Vlan-interface2003]ipv6 address 310B:8250:5639:84B3:D773:A053:17B4:9F85 64
+
+[H3C-Vlan-interface2003]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2005
+
+[H3C-vlan2005]port Ten-GigabitEthernet2/0/3
+
+[H3C-vlan2005]interface Vlan-Interface2005
+
+[H3C-Vlan-interface2005]undo ip address
+
+[H3C-Vlan-interface2005]ip address 211.223.187.223 255.255.0.0
+
+[H3C-Vlan-interface2005]undo ipv6 address
+
+[H3C-Vlan-interface2005]ipv6 address 31BB:B5AA:8C71:D83A:CF29:CDA:BCB2:8B76 64
+
+[H3C-Vlan-interface2005]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]undo stp global enable
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]undo lldp global enable
+
+LLDP is not configured.
+
+[H3C]
+
+<H3C>
+
+<H3C>undo debugging all
+
+All possible debugging has been turned off.
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>system-view private
+
+System View: return to User View with Ctrl+Z.
+
+~[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]interface Ten-GigabitEthernet2/0/0
+
+[H3C-Ten-GigabitEthernet2/0/0]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/0]quit
+
+[H3C]interface GigabitEthernet2/0/1
+
+[H3C-GigabitEthernet2/0/1]port link-mode bridge
+
+[H3C-GigabitEthernet2/0/1]quit
+
+[H3C]interface Ten-GigabitEthernet2/0/2
+
+[H3C-Ten-GigabitEthernet2/0/2]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/2]quit
+
+[H3C]interface Ten-GigabitEthernet2/0/3
+
+[H3C-Ten-GigabitEthernet2/0/3]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/3]quit
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2000
+
+[H3C-vlan2000]port Ten-GigabitEthernet2/0/0
+
+[H3C-vlan2000]interface Vlan-Interface2000
+
+[H3C-Vlan-interface2000]undo shutdown
+
+[H3C-Vlan-interface2000]undo ip address
+
+[H3C-Vlan-interface2000]ip address 145.194.201.1 255.255.0.0
+
+[H3C-Vlan-interface2000]undo ipv6 address
+
+[H3C-Vlan-interface2000]ipv6 address 2003:DD1E::1 64
+
+[H3C-Vlan-interface2000]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2001
+
+[H3C-vlan2001]port GigabitEthernet2/0/1
+
+[H3C-vlan2001]interface Vlan-Interface2001
+
+[H3C-Vlan-interface2001]undo shutdown
+
+[H3C-Vlan-interface2001]undo ip address
+
+[H3C-Vlan-interface2001]ip address 203.99.181.112 255.255.0.0
+
+[H3C-Vlan-interface2001]undo ipv6 address
+
+[H3C-Vlan-interface2001]ipv6 address 32FF:1E65:D1AC:8CC5:CC4F:4DD2:A0E1:14CB 64
+
+[H3C-Vlan-interface2001]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]interface range Ten-GigabitEthernet2/0/0 Vlan-Interface2000 GigabitEthernet
+
+2/0/1 Vlan-Interface2001
+
+[H3C-if-range]undo shutdown
+
+[H3C-if-range]quit
+
+[H3C]
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>screen-length disable
+
+<H3C>display current-config
+
+#
+
+ version 9.1.098, Alpha 7170
+
+#
+
+ sysname H3C
+
+#
+
+wlan global-configuration
+
+#
+
+ system-working-mode standard
+
+ xbar load-balance
+
+ forward-flow-mode standard
+
+#
+
+vlan 1
+
+#
+
+vlan 2000 to 2001
+
+#
+
+vlan 2003
+
+#
+
+vlan 2005
+
+#
+
+interface NULL0
+
+#
+
+interface Vlan-interface2000
+
+ ip address 145.194.201.1 255.255.0.0
+
+ ipv6 address 2003:DD1E::1/64
+
+#
+
+interface Vlan-interface2001
+
+ ip address 203.99.181.112 255.255.0.0
+
+ ipv6 address 32FF:1E65:D1AC:8CC5:CC4F:4DD2:A0E1:14CB/64
+
+#
+
+interface Vlan-interface2003
+
+ shutdown
+
+ ip address 222.28.47.73 255.255.0.0
+
+ ipv6 address 310B:8250:5639:84B3:D773:A053:17B4:9F85/64
+
+#
+
+interface Vlan-interface2005
+
+ shutdown
+
+ ip address 211.223.187.223 255.255.0.0
+
+ ipv6 address 31BB:B5AA:8C71:D83A:CF29:CDA:BCB2:8B76/64
+
+#
+
+interface GigabitEthernet2/0/1
+
+ port link-mode bridge
+
+ port access vlan 2001
+
+ combo enable copper
+
+#
+
+interface M-GigabitEthernet0/0/0
+
+#
+
+interface Ten-GigabitEthernet2/0/0
+
+ port link-mode bridge
+
+ port access vlan 2000
+
+ combo enable copper
+
+#
+
+interface Ten-GigabitEthernet2/0/2
+
+ port link-mode bridge
+
+ port access vlan 2003
+
+ shutdown
+
+ combo enable copper
+
+#
+
+interface Ten-GigabitEthernet2/0/3
+
+ port link-mode bridge
+
+ port access vlan 2005
+
+ shutdown
+
+ combo enable copper
+
+#
+
+interface vSys-interface1
+
+#
+
+ scheduler logfile size 16
+
+#
+
+line class aux
+
+ user-role network-operator
+
+#
+
+line class console
+
+ user-role network-admin
+
+#
+
+line class vty
+
+ user-role network-operator
+
+#
+
+line aux 0
+
+ user-role network-operator
+
+#
+
+line con 0
+
+ user-role network-admin
+
+#
+
+line con 2
+
+ user-role network-admin
+
+#
+
+line vty 0 63
+
+ user-role network-operator
+
+#
+
+domain name system
+
+#
+
+ domain default enable system
+
+#
+
+role name level-0
+
+ description Predefined level-0 role
+
+#
+
+role name level-1
+
+ description Predefined level-1 role
+
+#
+
+role name level-2
+
+ description Predefined level-2 role
+
+#
+
+role name level-3
+
+ description Predefined level-3 role
+
+#
+
+role name level-4
+
+ description Predefined level-4 role
+
+#
+
+role name level-5
+
+ description Predefined level-5 role
+
+#
+
+role name level-6
+
+ description Predefined level-6 role
+
+#
+
+role name level-7
+
+ description Predefined level-7 role
+
+#
+
+role name level-8
+
+ description Predefined level-8 role
+
+#
+
+role name level-9
+
+ description Predefined level-9 role
+
+#
+
+role name level-10
+
+ description Predefined level-10 role
+
+#
+
+role name level-11
+
+ description Predefined level-11 role
+
+#
+
+role name level-12
+
+ description Predefined level-12 role
+
+#
+
+role name level-13
+
+ description Predefined level-13 role
+
+#
+
+role name level-14
+
+ description Predefined level-14 role
+
+#
+
+user-group system
+
+#
+
+ security-enhanced level 1
+
+#
+
+ ssl version gm-tls1.1 disable
+
+ undo ssl renegotiation disable
+
+ undo ssl version ssl3.0 disable
+
+ undo ssl version tls1.0 disable
+
+ undo ssl version tls1.1 disable
+
+ undo ssl version tls1.2 disable
+
+ undo ssl version tls1.3 disable
+
+#
+
+wlan ap-group default-group
+
+ vlan 1
+
+ radio 2.4g
+
+ radio 5g
+
+ radio 6g
+
+#
+
+wlan virtual-ap-group default-virtualapgroup
+
+#
+
+return
+
+<H3C>undo screen-length disable
+
+<H3C>
+
+<H3C>
+
+<H3C>#
+
+<H3C>
+
+<H3C>
+
+<H3C>dir slot?
+
+  slot0#flash:/  Device name
+
+  slot2#flash:/  Device name
+
+
+
+<H3C>dir slot0#flash:/core
+
+Directory of flash:/core
+
+The directory is empty.
+
+
+
+8378368 KB total (8344920 KB free)
+
+
+
+<H3C>dir slot2#flash:/core
+
+Directory of slot2#flash:/core
+
+The directory is empty.
+
+
+
+8378368 KB total (8345216 KB free)
+
+
+
+<H3C>
+
+<H3C>
+
+<H3C>display kernel exception 2
+
+No information to display.
+
+<H3C>display kernel deadloop 2
+
+No information to display.
+
+<H3C>display kernel starvation 2
+
+No information to display.
+
+<H3C>! --------- STEP 1 ------------
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]interface Tunnel1 mode vxlan
+
+[H3C-Tunnel1]source 1.1.1.1
+
+[H3C-Tunnel1]destination 2.2.2.2
+
+[H3C-Tunnel1]interface Tunnel2 mode vxlan
+
+[H3C-Tunnel2]source 1.1.1.1
+
+[H3C-Tunnel2]destination 2.2.2.2
+
+[H3C-Tunnel2]interface Bridge-Aggregation3
+
+Can not create this interface.
+
+[H3C]port link-type trunk
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]port trunk permit vlan all
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]port trunk pvid vlan 4094
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]port m-lag peer-link 1
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]l2vpn enable
+
+[H3C]vsi vpna
+
+[H3C-vsi-vpna]vxlan 10
+
+[H3C-vsi-vpna-vxlan-10]tunnel 1
+
+[H3C-vsi-vpna-vxlan-10]vsi vpnb
+
+[H3C-vsi-vpnb]vxlan 20
+
+[H3C-vsi-vpnb-vxlan-20]tunnel 1
+
+[H3C-vsi-vpnb-vxlan-20]interface GigabitEthernet2/0/1
+
+[H3C-GigabitEthernet2/0/1]port link-mode bridge
+
+[H3C-GigabitEthernet2/0/1]combo enable copper
+
+[H3C-GigabitEthernet2/0/1]service-instance 2000
+
+[H3C-GigabitEthernet2/0/1-srv2000]encapsulation untagged
+
+[H3C-GigabitEthernet2/0/1-srv2000]xconnect vsi vpna
+
+[H3C-GigabitEthernet2/0/1-srv2000]qu
+
+[H3C-GigabitEthernet2/0/1]qu
+
+[H3C]return
+
+<H3C>system-view  private
+
+System View: return to User View with Ctrl+Z.
+
+~[H3C]mac-address multiport 0000-0000-0001 interface peer-link vsi vpna
+
+The peer-link interface does not exist.
+
+~[H3C]dis target-configuration  diff
+
+~[H3C]commit
+
+No configuration changes to commit.
+
+~[H3C]
+whenfailedInfo:
+
+ + mac-address multiport 0000-0000-0001 interface peer-link vsi vpna
+[2026-05-21 03:15:37] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer: 
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>undo terminal monitor
+
+The current terminal is disabled to display logs.
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]probe
+
+[H3C-probe]display system internal version
+
+H3C Simware64 SimwareV900R001B98D001
+
+Comware V900R001B98D001
+
+[H3C-probe]
+
+<H3C>
+
+<H3C>dir atfinitial*.cfg
+
+Directory of flash: (XFS)
+
+   0 -rw-        2384 May 20 2026 18:29:22   atfinitial.cfg
+
+
+
+
+
+8378368 KB total (8344960 KB free)
+
+
+
+<H3C>
+
+<H3C>more atfinitial.cfg | in system-working-mode
+
+ system-working-mode standard
+
+<H3C>display system-working-mode
+
+The current system working mode is standard.
+
+The system working mode for next startup is standard.
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]configuration replace file atfinitial.cfg
+
+Current configuration will be lost, save current configuration? [Y/N]:N
+
+Now rolling back the running configuration. Please wait...
+
+Running configuration successfully rolled back.
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]stp global enable
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]interface Ten-GigabitEthernet2/0/0
+
+[H3C-Ten-GigabitEthernet2/0/0]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/0]quit
+
+[H3C]interface GigabitEthernet2/0/1
+
+[H3C-GigabitEthernet2/0/1]undo port link-mode
+
+[H3C-GigabitEthernet2/0/1]quit
+
+[H3C]interface Ten-GigabitEthernet2/0/2
+
+[H3C-Ten-GigabitEthernet2/0/2]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/2]quit
+
+[H3C]interface Ten-GigabitEthernet2/0/3
+
+[H3C-Ten-GigabitEthernet2/0/3]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/3]quit
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2000
+
+[H3C-vlan2000]port Ten-GigabitEthernet2/0/0
+
+[H3C-vlan2000]interface Vlan-Interface2000
+
+[H3C-Vlan-interface2000]undo ip address
+
+[H3C-Vlan-interface2000]ip address 145.194.201.1 255.255.0.0
+
+[H3C-Vlan-interface2000]undo ipv6 address
+
+[H3C-Vlan-interface2000]ipv6 address 2003:DD1E::1 64
+
+[H3C-Vlan-interface2000]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2001
+
+[H3C-vlan2001]port GigabitEthernet2/0/1
+
+[H3C-vlan2001]interface Vlan-Interface2001
+
+[H3C-Vlan-interface2001]undo ip address
+
+[H3C-Vlan-interface2001]ip address 203.99.181.112 255.255.0.0
+
+[H3C-Vlan-interface2001]undo ipv6 address
+
+[H3C-Vlan-interface2001]ipv6 address 32FF:1E65:D1AC:8CC5:CC4F:4DD2:A0E1:14CB 64
+
+[H3C-Vlan-interface2001]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2003
+
+[H3C-vlan2003]port Ten-GigabitEthernet2/0/2
+
+[H3C-vlan2003]interface Vlan-Interface2003
+
+[H3C-Vlan-interface2003]undo ip address
+
+[H3C-Vlan-interface2003]ip address 222.28.47.73 255.255.0.0
+
+[H3C-Vlan-interface2003]undo ipv6 address
+
+[H3C-Vlan-interface2003]ipv6 address 310B:8250:5639:84B3:D773:A053:17B4:9F85 64
+
+[H3C-Vlan-interface2003]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2005
+
+[H3C-vlan2005]port Ten-GigabitEthernet2/0/3
+
+[H3C-vlan2005]interface Vlan-Interface2005
+
+[H3C-Vlan-interface2005]undo ip address
+
+[H3C-Vlan-interface2005]ip address 211.223.187.223 255.255.0.0
+
+[H3C-Vlan-interface2005]undo ipv6 address
+
+[H3C-Vlan-interface2005]ipv6 address 31BB:B5AA:8C71:D83A:CF29:CDA:BCB2:8B76 64
+
+[H3C-Vlan-interface2005]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]undo stp global enable
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]undo lldp global enable
+
+LLDP is not configured.
+
+[H3C]
+
+<H3C>
+
+<H3C>undo debugging all
+
+All possible debugging has been turned off.
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>system-view private
+
+System View: return to User View with Ctrl+Z.
+
+~[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]interface Ten-GigabitEthernet2/0/0
+
+[H3C-Ten-GigabitEthernet2/0/0]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/0]quit
+
+[H3C]interface GigabitEthernet2/0/1
+
+[H3C-GigabitEthernet2/0/1]port link-mode bridge
+
+[H3C-GigabitEthernet2/0/1]quit
+
+[H3C]interface Ten-GigabitEthernet2/0/2
+
+[H3C-Ten-GigabitEthernet2/0/2]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/2]quit
+
+[H3C]interface Ten-GigabitEthernet2/0/3
+
+[H3C-Ten-GigabitEthernet2/0/3]undo port link-mode
+
+[H3C-Ten-GigabitEthernet2/0/3]quit
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2000
+
+[H3C-vlan2000]port Ten-GigabitEthernet2/0/0
+
+[H3C-vlan2000]interface Vlan-Interface2000
+
+[H3C-Vlan-interface2000]undo shutdown
+
+[H3C-Vlan-interface2000]undo ip address
+
+[H3C-Vlan-interface2000]ip address 145.194.201.1 255.255.0.0
+
+[H3C-Vlan-interface2000]undo ipv6 address
+
+[H3C-Vlan-interface2000]ipv6 address 2003:DD1E::1 64
+
+[H3C-Vlan-interface2000]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]vlan 2001
+
+[H3C-vlan2001]port GigabitEthernet2/0/1
+
+[H3C-vlan2001]interface Vlan-Interface2001
+
+[H3C-Vlan-interface2001]undo shutdown
+
+[H3C-Vlan-interface2001]undo ip address
+
+[H3C-Vlan-interface2001]ip address 203.99.181.112 255.255.0.0
+
+[H3C-Vlan-interface2001]undo ipv6 address
+
+[H3C-Vlan-interface2001]ipv6 address 32FF:1E65:D1AC:8CC5:CC4F:4DD2:A0E1:14CB 64
+
+[H3C-Vlan-interface2001]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]interface range Ten-GigabitEthernet2/0/0 Vlan-Interface2000 GigabitEthernet
+
+2/0/1 Vlan-Interface2001
+
+[H3C-if-range]undo shutdown
+
+[H3C-if-range]quit
+
+[H3C]
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>screen-length disable
+
+<H3C>display current-config
+
+#
+
+ version 9.1.098, Alpha 7170
+
+#
+
+ sysname H3C
+
+#
+
+wlan global-configuration
+
+#
+
+ system-working-mode standard
+
+ xbar load-balance
+
+ forward-flow-mode standard
+
+#
+
+vlan 1
+
+#
+
+vlan 2000 to 2001
+
+#
+
+vlan 2003
+
+#
+
+vlan 2005
+
+#
+
+interface NULL0
+
+#
+
+interface Vlan-interface2000
+
+ ip address 145.194.201.1 255.255.0.0
+
+ ipv6 address 2003:DD1E::1/64
+
+#
+
+interface Vlan-interface2001
+
+ ip address 203.99.181.112 255.255.0.0
+
+ ipv6 address 32FF:1E65:D1AC:8CC5:CC4F:4DD2:A0E1:14CB/64
+
+#
+
+interface Vlan-interface2003
+
+ shutdown
+
+ ip address 222.28.47.73 255.255.0.0
+
+ ipv6 address 310B:8250:5639:84B3:D773:A053:17B4:9F85/64
+
+#
+
+interface Vlan-interface2005
+
+ shutdown
+
+ ip address 211.223.187.223 255.255.0.0
+
+ ipv6 address 31BB:B5AA:8C71:D83A:CF29:CDA:BCB2:8B76/64
+
+#
+
+interface GigabitEthernet2/0/1
+
+ port link-mode bridge
+
+ port access vlan 2001
+
+ combo enable copper
+
+#
+
+interface M-GigabitEthernet0/0/0
+
+#
+
+interface Ten-GigabitEthernet2/0/0
+
+ port link-mode bridge
+
+ port access vlan 2000
+
+ combo enable copper
+
+#
+
+interface Ten-GigabitEthernet2/0/2
+
+ port link-mode bridge
+
+ port access vlan 2003
+
+ shutdown
+
+ combo enable copper
+
+#
+
+interface Ten-GigabitEthernet2/0/3
+
+ port link-mode bridge
+
+ port access vlan 2005
+
+ shutdown
+
+ combo enable copper
+
+#
+
+interface vSys-interface1
+
+#
+
+ scheduler logfile size 16
+
+#
+
+line class aux
+
+ user-role network-operator
+
+#
+
+line class console
+
+ user-role network-admin
+
+#
+
+line class vty
+
+ user-role network-operator
+
+#
+
+line aux 0
+
+ user-role network-operator
+
+#
+
+line con 0
+
+ user-role network-admin
+
+#
+
+line con 2
+
+ user-role network-admin
+
+#
+
+line vty 0 63
+
+ user-role network-operator
+
+#
+
+domain name system
+
+#
+
+ domain default enable system
+
+#
+
+role name level-0
+
+ description Predefined level-0 role
+
+#
+
+role name level-1
+
+ description Predefined level-1 role
+
+#
+
+role name level-2
+
+ description Predefined level-2 role
+
+#
+
+role name level-3
+
+ description Predefined level-3 role
+
+#
+
+role name level-4
+
+ description Predefined level-4 role
+
+#
+
+role name level-5
+
+ description Predefined level-5 role
+
+#
+
+role name level-6
+
+ description Predefined level-6 role
+
+#
+
+role name level-7
+
+ description Predefined level-7 role
+
+#
+
+role name level-8
+
+ description Predefined level-8 role
+
+#
+
+role name level-9
+
+ description Predefined level-9 role
+
+#
+
+role name level-10
+
+ description Predefined level-10 role
+
+#
+
+role name level-11
+
+ description Predefined level-11 role
+
+#
+
+role name level-12
+
+ description Predefined level-12 role
+
+#
+
+role name level-13
+
+ description Predefined level-13 role
+
+#
+
+role name level-14
+
+ description Predefined level-14 role
+
+#
+
+user-group system
+
+#
+
+ security-enhanced level 1
+
+#
+
+ ssl version gm-tls1.1 disable
+
+ undo ssl renegotiation disable
+
+ undo ssl version ssl3.0 disable
+
+ undo ssl version tls1.0 disable
+
+ undo ssl version tls1.1 disable
+
+ undo ssl version tls1.2 disable
+
+ undo ssl version tls1.3 disable
+
+#
+
+wlan ap-group default-group
+
+ vlan 1
+
+ radio 2.4g
+
+ radio 5g
+
+ radio 6g
+
+#
+
+wlan virtual-ap-group default-virtualapgroup
+
+#
+
+return
+
+<H3C>undo screen-length disable
+
+<H3C>
+
+<H3C>
+
+<H3C>#
+
+<H3C>
+
+<H3C>
+
+<H3C>dir slot?
+
+  slot0#flash:/  Device name
+
+  slot2#flash:/  Device name
+
+
+
+<H3C>dir slot0#flash:/core
+
+Directory of flash:/core
+
+The directory is empty.
+
+
+
+8378368 KB total (8344920 KB free)
+
+
+
+<H3C>dir slot2#flash:/core
+
+Directory of slot2#flash:/core
+
+The directory is empty.
+
+
+
+8378368 KB total (8345216 KB free)
+
+
+
+<H3C>
+
+<H3C>
+
+<H3C>display kernel exception 2
+
+No information to display.
+
+<H3C>display kernel deadloop 2
+
+No information to display.
+
+<H3C>display kernel starvation 2
+
+No information to display.
+
+<H3C>! --------- STEP 1 ------------
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]interface Tunnel1 mode vxlan
+
+[H3C-Tunnel1]source 1.1.1.1
+
+[H3C-Tunnel1]destination 2.2.2.2
+
+[H3C-Tunnel1]interface Tunnel2 mode vxlan
+
+[H3C-Tunnel2]source 1.1.1.1
+
+[H3C-Tunnel2]destination 2.2.2.2
+
+[H3C-Tunnel2]interface Bridge-Aggregation3
+
+Can not create this interface.
+
+[H3C]port link-type trunk
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]port trunk permit vlan all
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]port trunk pvid vlan 4094
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]port m-lag peer-link 1
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]l2vpn enable
+
+[H3C]vsi vpna
+
+[H3C-vsi-vpna]vxlan 10
+
+[H3C-vsi-vpna-vxlan-10]tunnel 1
+
+[H3C-vsi-vpna-vxlan-10]vsi vpnb
+
+[H3C-vsi-vpnb]vxlan 20
+
+[H3C-vsi-vpnb-vxlan-20]tunnel 1
+
+[H3C-vsi-vpnb-vxlan-20]interface GigabitEthernet2/0/1
+
+[H3C-GigabitEthernet2/0/1]port link-mode bridge
+
+[H3C-GigabitEthernet2/0/1]combo enable copper
+
+[H3C-GigabitEthernet2/0/1]service-instance 2000
+
+[H3C-GigabitEthernet2/0/1-srv2000]encapsulation untagged
+
+[H3C-GigabitEthernet2/0/1-srv2000]xconnect vsi vpna
+
+[H3C-GigabitEthernet2/0/1-srv2000]qu
+
+[H3C-GigabitEthernet2/0/1]qu
+
+[H3C]return
+
+<H3C>system-view  private
+
+System View: return to User View with Ctrl+Z.
+
+~[H3C]mac-address multiport 0000-0000-0001 interface peer-link vsi vpna
+
+The peer-link interface does not exist.
+
+~[H3C]dis target-configuration  diff
+
+~[H3C]commit
+
+No configuration changes to commit.
+
+~[H3C]
+exp_str:  + mac-address multiport 0000-0000-0001 interface peer-link vsi vpna
+[2026-05-21 03:15:37] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: # --------------- #, screen: ~[H3C]} {::DUT1 cmd: # --------------- #, screen: ~[H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #~[H3C]}
+[2026-05-21 03:15:40] [GENERAL] [info] 03:15:40 : WAIT等待 1s...
+[2026-05-21 03:15:40] [Check] [info] Index: 1.2
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:15:41] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：~[H3C]system-view  private
+[2026-05-21 03:15:43] [GENERAL] [info] 03:15:43 : WAIT等待 1s...
+[2026-05-21 03:15:43] [Check] [info] Index: 1.3
+Description: undo mac-address multiport 0000-0000-0001 interface peer-link vsi vpna
+Result: skip
+[2026-05-21 03:15:46] [GENERAL] [info] 03:15:46 : WAIT等待 1s...
+[2026-05-21 03:15:46] [Check] [info] Index: 1.4
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:15:47] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo  port m-lag peer-link
+[2026-05-21 03:15:47] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]qu
+[2026-05-21 03:15:47] [GENERAL] [info] 03:15:47 : WAIT等待 10s...
+[2026-05-21 03:15:49] [GENERAL] [info] 03:15:49 : WAIT等待 1s...
+[2026-05-21 03:15:49] [Check] [info] Index: 1.5
+Description: 去配置peer-link接口后，下发配置，检查报错信息是否一致
+Result: skip
+[2026-05-21 03:15:53] [GENERAL] [info] 03:15:53 : WAIT等待 1s...
+[2026-05-21 03:15:53] [Check] [info] Index: 1.6
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:15:56] [GENERAL] [info] 03:15:56 : WAIT等待 1s...
+[2026-05-21 03:15:56] [Check] [info] Index: 1.7
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:15:59] [GENERAL] [info] 03:15:59 : WAIT等待 1s...
+[2026-05-21 03:15:59] [Check] [info] Index: 1.8
+Description: 反向配置，dis target diff符合预期结果
+Result: skip
+[2026-05-21 03:16:02] [GENERAL] [info] 03:16:02 : WAIT等待 1s...
+[2026-05-21 03:16:02] [Check] [info] Index: 1.9
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:16:04] [GENERAL] [info] 03:16:04 : WAIT等待 1s...
+[2026-05-21 03:16:04] [Check] [info] Index: 1.10
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:16:07] [GENERAL] [info] 03:16:07 : WAIT等待 1s...
+[2026-05-21 03:16:07] [Check] [info] Index: 1.11
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:16:11] [GENERAL] [info] 03:16:11 : WAIT等待 1s...
+[2026-05-21 03:16:11] [Check] [info] Index: 1.12
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:16:14] [GENERAL] [info] 03:16:14 : WAIT等待 1s...
+[2026-05-21 03:16:14] [Check] [info] Index: 1.13
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:16:17] [GENERAL] [info] 03:16:17 : WAIT等待 1s...
+[2026-05-21 03:16:17] [Check] [info] Index: 1.14
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:16:20] [GENERAL] [info] 03:16:20 : WAIT等待 1s...
+[2026-05-21 03:16:20] [Check] [info] Index: 1.15
+Description: 查看是否存在build run， 符合预期结果
+Result: skip
+[2026-05-21 03:16:22] [GENERAL] [info] 03:16:22 : WAIT等待 1s...
+[2026-05-21 03:16:22] [Check] [info] Index: 1.16
+Description: 配置tunnel口不绑定在vsi vpna内，报错信息tunnel口不属于该vsi
+Result: skip
+[2026-05-21 03:16:25] [GENERAL] [info] 03:16:25 : WAIT等待 1s...
+[2026-05-21 03:16:25] [Check] [info] Index: 1.17
+Description: 配置不存在的vsi，报错信息正确
+Result: skip
+[2026-05-21 03:16:28] [GENERAL] [info] 03:16:28 : WAIT等待 1s...
+[2026-05-21 03:16:28] [Check] [info] Index: 1.18
+Description: 配置mac地址为组播地址，下发失败，报错信息为不可用的mac
+Result: skip
+[2026-05-21 03:16:31] [GENERAL] [info] 03:16:31 : WAIT等待 1s...
+[2026-05-21 03:16:31] [Check] [info] Index: 1.19
+Description: 配置mac地址为全0地址，下发失败，报错信息为不可用的mac
+Result: skip
+[2026-05-21 03:16:34] [GENERAL] [info] 03:16:34 : WAIT等待 1s...
+[2026-05-21 03:16:34] [Check] [info] Index: 1.20
+Description: 配置mac地址为广播地址，下发失败，报错信息为不可用的mac
+Result: skip
+[2026-05-21 03:16:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo interface Bridge-Aggregation3
+[2026-05-21 03:16:49] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:16:49] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:16:49] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:16:50] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:16:50] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:16:50] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:16:54] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:16:54] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:16:54] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:16:55] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:16:55] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:16:55] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:17:01] [GENERAL] [info] 
+[2026-05-21 03:17:01] [TestCase] [info] CHECK项执行时间: 15.89s
+[2026-05-21 03:17:01] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:17:01] [TestCase] [info] ERROR: 0
+WARNING: 8
+NOTICE: 0
+[2026-05-21 03:17:01] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:17:01] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:17:01] [Device] [info] 设备窗口日志:
+[2026-05-21 03:17:01] [Device] [info] DUT1: <a href="DUT1_231684_42044681_20260521031358.log" target="_blank">DUT1_231684_42044681_20260521031358</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42044681_20260521031425.log" target="_blank">DUT2_231684_42044681_20260521031425</a><div>&nbsp;</div>
+[2026-05-21 03:17:01] [TestInstrument] [info] TestMaster: <a href="TestMaster_MAC-AddressManagement_20.1.3.3.1.21.1_4_20260521031351.xml" target="_blank">TestMaster_MAC-AddressManagement_20.1.3.3.1.21.1_4_20260521031351</a><div>&nbsp;</div>
+[2026-05-21 03:17:01] [GENERAL] [info] TestCase End

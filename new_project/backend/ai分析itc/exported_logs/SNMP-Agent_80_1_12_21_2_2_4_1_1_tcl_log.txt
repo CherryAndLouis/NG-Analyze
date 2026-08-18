@@ -1,0 +1,127 @@
+[2026-05-18 16:36:46] [GENERAL] [info] TestCase Begin
+[2026-05-18 16:36:46] [TestCase] [info] Index: 80.1.12.21.2.2_4
+Title: SNMPv2c版本下Agent正确响应Set报文（绑定单个/多个变量/创建行的Set报文）
+Level: 3
+Weight: 5
+Module: SNMP-Agent
+Type: FUN
+Design: 该测试项实现了SNMPv2c协议的Set请求绑定单个/多个变量。它可以测试设备Agent响应SNMPv2版本下的Set请求的正确性
+Author: Mu Shengdi 2011.08.15
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/30c753df/SNMP-Agent_20.1.12.21_1.topo.MIRROR_2/231609/30.1.12.21_SNMP-Agent/SNMP-Agent_80.1.12.21.2.2_4_1_1.tcl
+[2026-05-18 16:36:46] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-18 16:36:46] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-18 16:36:46] [GENERAL] [info] Cannot find diagnosis file for current module "SNMP-Agent",
+which is "/snmp-agent.dwf"!
+[2026-05-18 16:36:46] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-18 16:36:46] [GENERAL] [info] 逻辑设备列表
+HOST DUT1
+[2026-05-18 16:36:46] [GENERAL] [info] 逻辑设备类型列表
+HOST localhost DUT1 CmwV9Device
+[2026-05-18 16:36:46] [GENERAL] [info] 逻辑连接设备列表
+HOST DUT1
+[2026-05-18 16:36:46] [GENERAL] [info] 逻辑连接设备接口列表
+HOST PORT1 DUT1 PORT1
+[2026-05-18 16:36:46] [GENERAL] [info] 逻辑连接接口地址列表
+HOST {PORT1 {}} DUT1 {PORT1 {}}
+[2026-05-18 16:36:46] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 HOST PORT1}
+[2026-05-18 16:36:46] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-18 16:36:46] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-18 16:36:46] [GENERAL] [info] topo_find calling......
+[2026-05-18 16:36:46] [GENERAL] [info] topo_find called!
+[2026-05-18 16:36:46] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-18 16:36:48] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-18 16:36:48] [Topology] [info] Name: SNMP-Agent_20.1.12.21_1.topo
+Description: DUT1 CmwV9Device
+HOST localhost
+link1, DUT1 PORT1,  HOST PORT1
+Picture: ./topos/SNMP-Agent_20.1.12.21_1_20260518163646.png
+Map: HOST <===> LocalHost_187_55_3
+  PORT1 <----> 0005
+DUT1 <===> DUT1 [10.141.187.21:20784]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet0/0/0)
+
+Alias: 
+[2026-05-18 16:36:48] [GENERAL] [info] Initializing Local host "HOST" ......
+[2026-05-18 16:36:48] [GENERAL] [info] IP address of logic interface "PORT1" of device "HOST" has configured as "144.165.123.2/16 2003:F032::2/64"
+[2026-05-18 16:36:48] [GENERAL] [info] 初始化localhost设备类对象HOST(打开并设置活跃通道)
+[2026-05-18 16:36:48] [GENERAL] [info] Local host "HOST" has been initialized!
+[2026-05-18 16:36:48] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-18 16:36:56] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231609_41952855 成功！
+[2026-05-18 16:36:57] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 16:36:57] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "144.165.123.1/16 2003:F032::1/64"
+[2026-05-18 16:37:10] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-18 16:37:10] [Device] [info] 设备版本信息:
+[2026-05-18 16:37:10] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-18 16:37:12] [Step] [info] Index: 1
+Description: 步骤1,配置snmp版本v2c，团体的读写访问权限。使用HOST作为NMS。通过命令构造设备所支持的SNMPV2c报文，向设备发送。执行绑定单个变量。
+[2026-05-18 16:37:48] [GENERAL] [info] Custom check arguments $Status==0 && [string equal -nocase $Value1 [DUT1 getSysName]] failed!
+[2026-05-18 16:37:48] [Check] [info] Index: 1.1
+Description: SetRequest正确执行,即有返回的包，且包的状态为NO ERROR (0)
+Result: failed
+[2026-05-18 16:37:48] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "errorstatus=$Status"
+[2026-05-18 16:37:48] [GENERAL] [info] 测试调试信息：  errorstatus=0
+[2026-05-18 16:37:48] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+Status: 0
+Value1: NE08
+[2026-05-18 16:37:48] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: disp current-configuration | include sysname, screen: disp current-configuration | include sysname sysname H3C[H3C]} {::DUT1 cmd: disp current-configuration | include sysname, screen: disp current-configuration | include sysname sysname H3C[H3C]}
+[2026-05-18 16:37:48] [Step] [info] Index: 2
+Description: 步骤2,再使用get方法取到设置后的值
+[2026-05-18 16:38:22] [Check] [info] Index: 2.1
+Description: 设置后的值能正确取出，取出的值与在设备上显示的值一致
+Result: skip
+[2026-05-18 16:38:22] [Check] [info] Index: 2.1
+Description: 设置后的值能正确取出，取出的值与在设备上显示的值一致
+Result: skip
+[2026-05-18 16:38:22] [Step] [info] Index: 3
+Description: 步骤3，执行绑定多个变量的如下脚本
+[2026-05-18 16:38:58] [Check] [info] Index: 3.1
+Description: 正确设置sysName,sysLocation值，与在设备上显示的值一致。
+Result: skip
+[2026-05-18 16:38:58] [Check] [info] Index: 3.1
+Description: 正确设置sysName,sysLocation值，与在设备上显示的值一致。
+Result: skip
+[2026-05-18 16:38:58] [Check] [info] Index: 3.2
+Description: SetRequest正确执行,即有返回的包且包的状态为NO ERROR (0)
+Result: skip
+[2026-05-18 16:38:58] [Check] [info] Index: 3.2
+Description: SetRequest正确执行,即有返回的包且包的状态为NO ERROR (0)
+Result: skip
+[2026-05-18 16:38:58] [Step] [info] Index: 4
+Description: 步骤4，再使用get方法取到设置后的值
+[2026-05-18 16:39:33] [Check] [info] Index: 4.1
+Description: 正确返回sysName,sysLocation值，与在设备上显示或通过display snmp-agent sys-info命令查看的值一致。
+Result: skip
+[2026-05-18 16:39:33] [Check] [info] Index: 4.1
+Description: 正确返回sysName,sysLocation值，与在设备上显示或通过display snmp-agent sys-info命令查看的值一致。
+Result: skip
+[2026-05-18 16:39:44] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:39:44] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:39:45] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 16:39:45] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:39:45] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:39:47] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-18 16:39:47] [GENERAL] [info] Logic device "DUT1":Added Configuration is "".
+[2026-05-18 16:39:47] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{undo info-center enable} snmp-agent {snmp-agent local-engineid 800063A28000AAA1883B4E00000001} {snmp-agent community read read} {snmp-agent community write write} {snmp-agent sys-info version v2c}".
+[2026-05-18 16:39:48] [GENERAL] [info] 
+[2026-05-18 16:39:48] [TestCase] [info] CHECK项执行时间: 0.99s
+[2026-05-18 16:39:48] [TestCase] [info] 测试结论: NG
+[2026-05-18 16:39:48] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-18 16:39:48] [TestCase] [info] 配置清除: No
+[2026-05-18 16:39:48] [TestCase] [info] 资源检查: Yes
+[2026-05-18 16:39:48] [Device] [info] 设备窗口日志:
+[2026-05-18 16:39:48] [Device] [info] DUT1: <a href="DUT1_231609_41952855_20260518163657.log" target="_blank">DUT1_231609_41952855_20260518163657</a><div>&nbsp;</div>
+[2026-05-18 16:39:48] [TestInstrument] [info] TestMaster: <a href="TestMaster_SNMP-Agent_80.1.12.21.2.2_4_1_1_20260518163646.xml" target="_blank">TestMaster_SNMP-Agent_80.1.12.21.2.2_4_1_1_20260518163646</a><div>&nbsp;</div>
+[2026-05-18 16:39:48] [GENERAL] [info] TestCase End

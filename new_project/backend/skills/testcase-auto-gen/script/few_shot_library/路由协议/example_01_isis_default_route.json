@@ -1,0 +1,84 @@
+{
+  "domain": "路由协议",
+  "source_module": "IS-IS配置/配置IS-IS发布缺省路由",
+  "example_name": "IS-IS发布缺省路由",
+  "description": "验证（2-3步结构）IS-IS发布缺省路由功能，包括tag参数设置",
+  "reference": "test_json_all/ROUTE/ISIS_SRP/IS-IS配置.json",
+  "test_case_template": {
+    "id": "TC_ISIS_DEFAULT_ROUTE_001",
+    "L6_name": [
+      "IS-IS发布缺省路由tag参数功能验证"
+    ],
+    "description": "验证default-route-advertise tag参数的设置",
+    "from_input": "配置命令参数：tag tag-value",
+    "test_background": {
+      "topology": {
+        "type": "线性组网",
+        "topo_file": "isis_default_route.topo",
+        "devices": [
+          "DUT1",
+          "DUT2"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "DUT1",
+          "interface": "G1/0/1",
+          "ip": "10.1.1.1/24",
+          "peer_device": "DUT2",
+          "peer_interface": "G1/0/2",
+          "peer_ip": "10.1.1.2/24"
+        }
+      ],
+      "base_config": {
+        "isis_process": "DUT1/DUT2: isis 100, NET=49.0001.0000.0000.000X.00 (DUT1为0001, DUT2为0002), is-level=level-2",
+        "interface_isis": "DUT1 G1/0/1: isis enable 100 (UP); DUT2 G1/0/2: isis enable 100 (UP)",
+        "neighbor_status": "DUT1与DUT2已建立Level-2级别的IS-IS邻接关系(UP)"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】: 在DUT1上配置带Tag的缺省路由发布。命令：system-view -> isis 100 -> address-family ipv4 -> default-route-advertise tag 100",
+        "expected": "【步骤1验证】配置已生效验证（第1层：配置验证）：\n【表项验证】：\n  1. display isis 100\n     期望：IS-IS进程100已启动\n     期望：IS-IS Level为Level-2\n     期望：状态为Running\n\n  2. display isis interface\n     期望：G1/0/1接口已使能IS-IS\n     期望：接口状态为Up\n\n  3. display interface brief\n     期望：接口状态为UP"
+      },
+      {
+        "action": "步骤2【功能验证】:\n发送流量验证功能\n流量配置：\n  协议: TCP/UDP/ICMP\n  持续发送（FrameRate=100）\n\n验证功能正确性和流量转发",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：协议状态验证\n  1. display isis peer\n     期望：存在IS-IS邻居\n     期望：邻居System ID正确\n     期望：邻居状态为Up\n\n  # 第3层：路由验证\n  2. display isis route ipv4  # 协议路由验证\n     期望：存在IS-IS路由条目\n     期望：包含缺省路由0.0.0.0/0\n     期望：Tag值为100\n\n  3. display ip routing-table  # 路由验证\n     期望：存在到0.0.0.0/0的路由\n     期望：路由协议为IS-IS\n     期望：Tag值正确\n\n  # 第4层：FIB验证\n  4. display fib 0.0.0.0 0  # FIB验证\n     期望：缺省路由已下发到FIB\n     期望：FIB下一跳正确\n\n  # 其他验证\n  5. display isis lsdb local verbose\n     期望：存在缺省路由LSP\n     期望：Tag值为100\n\n【流量验证】：\n  6. 发送L3业务流验证路由真正可用\n     测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 1000帧\n\n     测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 1000帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试功能边界场景\n配置：\n  修改关键参数到边界值\n\n验证边界场景下的功能行为",
+        "expected": "【步骤3验证】边界验证：\n【表项验证】：\n  1. display 相关命令\n     期望：边界值配置生效\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display isis 100",
+        "display isis peer",
+        "display isis route ipv4",
+        "display ip routing-table",
+        "display fib",
+        "display isis lsdb local verbose"
+      ],
+      "data_plane": [
+        "ICMP ping测试",
+        "流量转发测试",
+        "缺省路由收敛测试"
+      ],
+      "key_points": [
+        "IS-IS进程启动成功",
+        "IS-IS邻居建立成功（Up状态）",
+        "IS-IS路由学习成功",
+        "缺省路由发布成功",
+        "路由已下发到RIB",
+        "路由已下发到FIB",
+        "Tag值正确设置",
+        "流量正常转发"
+      ]
+    },
+    "base_config_principles": [
+      "只包含IS-IS相关配置",
+      "不包含BGP、OSPF等其他路由协议",
+      "最小化配置：isis process + interface isis enable"
+    ]
+  }
+}

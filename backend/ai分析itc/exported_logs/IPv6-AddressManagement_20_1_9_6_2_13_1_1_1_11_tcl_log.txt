@@ -1,0 +1,248 @@
+[2026-05-18 17:18:30] [GENERAL] [info] TestCase Begin
+[2026-05-18 17:18:30] [TestCase] [info] Index: 20.1.9.6.2.14.2_1_1_11
+Title: vrrp ipv6主备组网模式切换测试
+Level: 2
+Weight: 5
+Module: IPv6-AddressManagement
+Type: FUN
+Design: vrrp ipv6主备组网模式切换测试
+Author: zhangpengfei 29622 2022-10-20
+Limitation: CmwV9Device
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/b6b91319/IPv6-AddressManagement_20.1.9.6_11.topo/231609/30.1.9.06_IPv6-AddressManagement/IPv6-AddressManagement_20.1.9.6.2.13.1_1_1_11.tcl
+[2026-05-18 17:18:30] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-18 17:18:30] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-18 17:18:30] [GENERAL] [info] Cannot find diagnosis file for current module "IPv6-AddressManagement",
+which is "/ipv6-addressmanagement.dwf"!
+[2026-05-18 17:18:30] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-18 17:18:30] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT1 DUT2
+[2026-05-18 17:18:30] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-18 17:18:30] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT1 DUT2
+[2026-05-18 17:18:30] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 {PORT3 PORT2} DUT1 {PORT1 PORT2} DUT2 {PORT1 PORT2}
+[2026-05-18 17:18:30] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT2 {} PORT3 {}} DUT1 {PORT1 {} PORT2 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-18 17:18:30] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT1 PORT2 DUT3 PORT2} 2 {DUT2 PORT2 DUT3 PORT3}
+[2026-05-18 17:18:30] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link3
+[2026-05-18 17:18:30] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {}
+[2026-05-18 17:18:30] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-18 17:18:30] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-18 17:18:30] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-18 17:18:30] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)} {DUT1 PORT2 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT2 PORT2 Ethernet(L3)} {DUT3 PORT2 Ethernet(L3)} {DUT3 PORT3 Ethernet(L3)}"
+[2026-05-18 17:18:30] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-18 17:18:30] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-18 17:18:30] [GENERAL] [info] topo_find calling......
+[2026-05-18 17:18:30] [GENERAL] [info] topo_find called!
+[2026-05-18 17:18:30] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-18 17:18:32] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-18 17:18:32] [Topology] [info] Name: IPv6-AddressManagement_20.1.9.6_11.topo
+Description: DUT1        CmwV9Device
+DUT2 	    CmwV9Device
+DUT3 	    CmwV9Device
+link1, DUT1 PORT1, DUT2 PORT1
+link2, DUT1 PORT2, DUT3 PORT2
+link3, DUT2 PORT2, DUT3 PORT3
+Picture: ./topos/IPv6-AddressManagement_20.1.9.6_11_20260518171830.png
+Map: DUT3 <===> DUT3 [10.144.42.53:20656]
+  PORT2 <----> GigabitEthernet0/0/0
+  PORT3 <----> Ten-GigabitEthernet0/0/1
+DUT1 <===> DUT2 [10.144.42.53:20688]
+  PORT1 <----> GigabitEthernet0/0/0
+  PORT2 <----> GigabitEthernet0/0/1
+DUT2 <===> DUT1 [10.144.42.53:20672]
+  PORT1 <----> GigabitEthernet0/0/0
+  PORT2 <----> Ten-GigabitEthernet0/0/3
+
+Alias: 
+[2026-05-18 17:18:32] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-18 17:18:36] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231609_41952583 成功！
+[2026-05-18 17:18:37] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-18 17:18:37] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "202.145.2.196/16 3032:9544:7B8F:134E:D3FF:C8BD:FD69:9C76/64"
+[2026-05-18 17:18:37] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "208.239.250.98/16 2168:77D8:8773:68D:1FF0:1207:D278:7619/64"
+[2026-05-18 17:18:57] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-18 17:18:57] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-18 17:19:00] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231609_41952583 成功！
+[2026-05-18 17:19:01] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-18 17:19:01] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "202.145.0.1/16 3032:9544:7B8F:134E::1/64"
+[2026-05-18 17:19:01] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "217.53.254.52/16 3416:313B:879B:CBBA:A04F:7153:C9AD:832B/64"
+[2026-05-18 17:19:21] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-18 17:19:21] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-18 17:19:24] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231609_41952583 成功！
+[2026-05-18 17:19:26] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 17:19:26] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT3" has configured as "217.53.0.1/16 3416:313B:879B:CBBA::1/64"
+[2026-05-18 17:19:26] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "208.239.0.1/16 2168:77D8:8773:68D::1/64"
+[2026-05-18 17:19:45] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-18 17:19:45] [Device] [info] 设备版本信息:
+[2026-05-18 17:19:45] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-18 17:20:03] [Step] [info] Index: 1
+Description: STEP1: vrrp组网成功，检查主设备上vrrp状态，角色是否正常
+[2026-05-18 17:20:06] [GENERAL] [info] Custom check arguments set str [DUT1 Send "display vrrp ipv6 verbose"]
+	       expr [regexp "Up" $str] passed!
+[2026-05-18 17:20:06] [Check] [info] Index: 1.1
+Description: 主设备vrrp状态正常
+Result: passed
+[2026-05-18 17:20:06] [GENERAL] [info] Custom check arguments set str [DUT1 Send "display vrrp ipv6 verbose"]
+	       expr [regexp "State        : Master" $str] passed!
+[2026-05-18 17:20:06] [Check] [info] Index: 1.2
+Description: 主设备角色正常
+Result: passed
+[2026-05-18 17:20:06] [Step] [info] Index: 2
+Description: STEP2: vrrp组网成功，检查备设备上vrrp状态，角色是否正常
+[2026-05-18 17:20:07] [GENERAL] [info] Custom check arguments set str [DUT2 Send "display vrrp ipv6 verbose"]
+	       expr [regexp "Up" $str] passed!
+[2026-05-18 17:20:07] [Check] [info] Index: 2.1
+Description: 备设备vrrp状态正常
+Result: passed
+[2026-05-18 17:20:07] [GENERAL] [info] Custom check arguments set str [DUT2 Send "display vrrp ipv6 verbose"]
+	       expr [regexp "State        : Backup" $str] passed!
+[2026-05-18 17:20:07] [Check] [info] Index: 2.2
+Description: 备设备角色正常
+Result: passed
+[2026-05-18 17:20:07] [Step] [info] Index: 3
+Description: STEP3: vrrp组网成功，查看netstream验证报文是否正常
+[2026-05-18 17:20:18] [GENERAL] [info] Custom check arguments set str [DUT1 Send "display ipv6 netstream cache"]
+	       expr [regexp "33::10" $str] failed!
+[2026-05-18 17:20:18] [GENERAL] [info] 等待20 秒后,进行第1 次重复检查
+[2026-05-18 17:20:38] [GENERAL] [info] Custom check arguments set str [DUT1 Send "display ipv6 netstream cache"]
+	       expr [regexp "33::10" $str] failed!
+[2026-05-18 17:20:38] [GENERAL] [info] 等待20 秒后,进行第2 次重复检查
+[2026-05-18 17:20:59] [GENERAL] [info] Custom check arguments set str [DUT1 Send "display ipv6 netstream cache"]
+	       expr [regexp "33::10" $str] failed!
+[2026-05-18 17:20:59] [Check] [info] Index: 3.1
+Description: 主设备查看netstream验证报文正常
+Result: failed
+[2026-05-18 17:20:59] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "主设备查看netstream验证报文"
+[2026-05-18 17:20:59] [GENERAL] [info] 测试调试信息：  主设备查看netstream验证报文
+[2026-05-18 17:20:59] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+str: IPv6 NetStream cache information:
+
+  Active flow timeout               : 30 min
+
+  Inactive flow timeout             : 100 sec
+
+  Max number of entries             : 1024
+
+  IPv6 active flow entries          : 6
+
+  MPLS active flow entries          : 0
+
+  IPL2 active flow entries          : 0
+
+  IPv6 flow entries counted         : 1
+
+  MPLS flow entries counted         : 0
+
+  IPL2 flow entries counted         : 0
+
+  Last statistics resetting time    : 05/18/2026 at 08:33:14
+
+
+
+IPv6 packet size distribution (54 packets in total):
+
+ 1-32   64   96  128  160  192  224  256  288  320  352  384  416  448  480
+
+ .000 .000 .907 .092 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000
+
+
+
+  512  544  576 1024 1536 2048 2560 3072 3584 4096 4608 >4608
+
+ .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000
+
+
+
+ Protocol          Total   Packets     Flows   Packets  Active(sec)  Idle(sec)
+
+                   Flows   /sec        /sec    /flow    /flow        /flow
+
+------------------------------------------------------------------------------
+
+ IP-other              1         0         0         3            2          0
+
+               
+
+Type DstIP(Port)        SrcIP(Port)        Pro TC  FlowLbl If(Direct)  Pkts
+
+     DstMAC(VLAN)       SrcMAC(VLAN)
+
+     TopLblType(IP/MASK)Lbl-Exp-S-List
+
+------------------------------------------------------------------------------
+[2026-05-18 17:20:59] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ipv6 netstream cache, screen: display ipv6 netstream cacheIPv6 NetStream cache information:  Active flow timeout               : 30 min  Inactive flow timeout             : 100 sec  Max number of entries             : 1024  IPv6 active flow entries          : 6  MPLS active flow entries          : 0  IPL2 active flow entries          : 0  IPv6 flow entries counted         : 1  MPLS flow entries counted         : 0  IPL2 flow entries counted         : 0  Last statistics resetting time    : 05/18/2026 at 08:33:14IPv6 packet size distribution (54 packets in total): 1-32   64   96  128  160  192  224  256  288  320  352  384  416  448  480 .000 .000 .907 .092 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000  512  544  576 1024 1536 2048 2560 3072 3584 4096 4608 >4608 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 Protocol          Total   Packets     Flows   Packets  Active(sec)  Idle(sec)                   Flows   /sec        /sec    /flow    /flow        /flow------------------------------------------------------------------------------ IP-other              1         0         0         3            2          0               Type DstIP(Port)        SrcIP(Port)        Pro TC  FlowLbl If(Direct)  Pkts     DstMAC(VLAN)       SrcMAC(VLAN)     TopLblType(IP/MASK)Lbl-Exp-S-List------------------------------------------------------------------------------[H3C]}
+[2026-05-18 17:20:59] [Check] [info] Index: 3.2
+Description: 备设备查看netstream验证报正常
+Result: skip
+[2026-05-18 17:20:59] [Step] [info] Index: 4
+Description: STEP4: vrrp接口进行shutdown、undo shutdown操作后。检查主备状态角色是否切换成功
+[2026-05-18 17:21:03] [Check] [info] Index: 4.1
+Description: 备机切换主机成功
+Result: skip
+[2026-05-18 17:21:03] [Step] [info] Index: 5
+Description: STE55: vrrp组网成功，主备机角色切换后，查看netstream验证报文是否正常
+[2026-05-18 17:21:09] [Check] [info] Index: 5.1
+Description: 主设备查看netstream验证报文正常
+Result: skip
+[2026-05-18 17:21:09] [Check] [info] Index: 5.2
+Description: 备设备查看netstream验证报正常
+Result: skip
+[2026-05-18 17:21:09] [Step] [info] Index: 6
+Description: STEP6: vrrp接口进行shutdown、undo shutdown操作后。检查主备状态角色是否切换成功
+[2026-05-18 17:21:12] [Check] [info] Index: 6.1
+Description: 主机恢复正常
+Result: skip
+[2026-05-18 17:21:12] [Step] [info] Index: 7
+Description: STE57: vrrp组网成功，主备机角色切换后，查看netstream验证报文是否正常
+[2026-05-18 17:21:18] [Check] [info] Index: 7.1
+Description: 主设备查看netstream验证报文正常
+Result: skip
+[2026-05-18 17:21:18] [Check] [info] Index: 7.2
+Description: 备设备查看netstream验证报正常
+Result: skip
+[2026-05-18 17:21:34] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:21:34] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:21:35] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-18 17:21:35] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:21:35] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:21:41] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:21:41] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:21:43] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 17:21:43] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:21:43] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:21:49] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:21:49] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:21:50] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-18 17:21:50] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:21:50] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:21:59] [GENERAL] [info] 
+[2026-05-18 17:21:59] [TestCase] [info] CHECK项执行时间: 42.858s
+[2026-05-18 17:21:59] [TestCase] [info] 测试结论: NG
+[2026-05-18 17:21:59] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-18 17:21:59] [TestCase] [info] 配置清除: Yes
+[2026-05-18 17:21:59] [TestCase] [info] 资源检查: Yes
+[2026-05-18 17:21:59] [Device] [info] 设备窗口日志:
+[2026-05-18 17:21:59] [Device] [info] DUT3: <a href="DUT3_231609_41952583_20260518171926.log" target="_blank">DUT3_231609_41952583_20260518171926</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231609_41952583_20260518171837.log" target="_blank">DUT2_231609_41952583_20260518171837</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231609_41952583_20260518171901.log" target="_blank">DUT1_231609_41952583_20260518171901</a><div>&nbsp;</div>
+[2026-05-18 17:21:59] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-AddressManagement_20.1.9.6.2.13.1_1_1_11_20260518171830.xml" target="_blank">TestMaster_IPv6-AddressManagement_20.1.9.6.2.13.1_1_1_11_20260518171830</a><div>&nbsp;</div>
+[2026-05-18 17:21:59] [GENERAL] [info] TestCase End

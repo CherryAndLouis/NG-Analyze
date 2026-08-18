@@ -1,0 +1,385 @@
+[2026-05-18 16:20:22] [GENERAL] [info] TestCase Begin
+[2026-05-18 16:20:22] [TestCase] [info] Index: 20.1.12.21.2.30.1,20.1.12.21.2.30.2,20.1.12.21.2.30.3,20.1.12.21.2.30.4,20.1.12.21.2.29
+Title: 用户黑名单功能，地址黑名单功能
+Level: 3
+Weight: 3
+Module: SNMP-Agent
+Type: FUNCTION
+Design: 2.30	SNMP用户黑名单功能	
+                       1）2.30.1	用户黑名单使能
+                       1 使能用户黑名单功能snmp-agent denylist user enable，默认某用户在5min内认证5次失败，则对该用户锁定10min
+                       2 在未使能用户黑名单功能时，配置用户黑名单锁定机制或锁定时间的功能，用户黑名单功能不生效
+                       3 进入用户黑名单或者退出用户黑名单会产生相应的log，并且通过命令行display snmp-agent usm-user可以查看进入黑名单的用户以及对应的锁定时间等信息
+                       2）2.30.2	用户黑名单机制	
+                       1 设置用户黑名单的锁定机制snmp-agent denylist user authfailure 3 period 5，用户在5min内触发3次失败连接，则锁定该用户10min
+                       2 如果设置为0，表示对用户连续认证失败次数无限制
+                       3）2.30.3	用户黑名单锁定时间	
+                       1 设置用户黑名单的锁定时间snmp-agent denylist user timeout，在锁定时间内该用户无法访问设备
+                       4）2.30.4	激活用户黑名单	
+                       1 通过命令行snmp-agent denylist user activate，可以对在黑名单中的用户进行激活，打印解锁log，并刷新display snmp-agent usm-user中记录
+                       
+                       2.29 SNMP地址黑名单功能
+                       
+Author: w11295 2021/10/25
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/30c753df/SNMP-Agent_20.1.12.21_1.topo.MIRROR_2/231609/30.1.12.21_SNMP-Agent/SNMP-Agent_20.1.12.21.2.30_1_1_1.tcl
+[2026-05-18 16:20:22] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-18 16:20:22] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-18 16:20:22] [GENERAL] [info] Cannot find diagnosis file for current module "SNMP-Agent",
+which is "/snmp-agent.dwf"!
+[2026-05-18 16:20:22] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-18 16:20:22] [GENERAL] [info] 逻辑设备列表
+HOST DUT1
+[2026-05-18 16:20:22] [GENERAL] [info] 逻辑设备类型列表
+HOST localhost DUT1 CmwV9Device
+[2026-05-18 16:20:22] [GENERAL] [info] 逻辑连接设备列表
+HOST DUT1
+[2026-05-18 16:20:22] [GENERAL] [info] 逻辑连接设备接口列表
+HOST PORT1 DUT1 PORT1
+[2026-05-18 16:20:22] [GENERAL] [info] 逻辑连接接口地址列表
+HOST {PORT1 {}} DUT1 {PORT1 {}}
+[2026-05-18 16:20:22] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 HOST PORT1}
+[2026-05-18 16:20:22] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-18 16:20:22] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-18 16:20:22] [GENERAL] [info] topo_find calling......
+[2026-05-18 16:20:22] [GENERAL] [info] topo_find called!
+[2026-05-18 16:20:22] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-18 16:20:24] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-18 16:20:24] [Topology] [info] Name: SNMP-Agent_20.1.12.21_1.topo
+Description: DUT1 CmwV9Device
+HOST localhost
+link1, DUT1 PORT1,  HOST PORT1
+Picture: ./topos/SNMP-Agent_20.1.12.21_1_20260518162022.png
+Map: HOST <===> LocalHost_187_55_3
+  PORT1 <----> 0005
+DUT1 <===> DUT1 [10.141.187.21:20784]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet0/0/0)
+
+Alias: 
+[2026-05-18 16:20:24] [GENERAL] [info] Initializing Local host "HOST" ......
+[2026-05-18 16:20:24] [GENERAL] [info] IP address of logic interface "PORT1" of device "HOST" has configured as "144.165.123.2/16 2003:F032::2/64"
+[2026-05-18 16:20:24] [GENERAL] [info] 初始化localhost设备类对象HOST(打开并设置活跃通道)
+[2026-05-18 16:20:25] [GENERAL] [info] Local host "HOST" has been initialized!
+[2026-05-18 16:20:25] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-18 16:20:28] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231609_41952855 成功！
+[2026-05-18 16:20:29] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 16:20:29] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "144.165.123.1/16 2003:F032::1/64"
+[2026-05-18 16:20:42] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-18 16:20:42] [Device] [info] 设备版本信息:
+[2026-05-18 16:20:42] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-18 16:20:49] [Step] [info] Index: 1
+Description: 20.1.12.21.2.30.1 步骤0：确认HOST与接口之间可以PING通，确保SNMP可以连接设备
+[2026-05-18 16:21:02] [Device] [warning] DUT1 ( DUT1 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (100)!
+[2026-05-18 16:21:02] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping 144.165.123.2
+
+Ping 144.165.123.2 (144.165.123.2): 56 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 144.165.123.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-18 16:21:02] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target $addr(HOST,PORT1) -passRate 100] == 1 failed!
+[2026-05-18 16:21:02] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-18 16:21:25] [Device] [warning] DUT1 ( DUT1 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (100)!
+[2026-05-18 16:21:25] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping 144.165.123.2
+
+Ping 144.165.123.2 (144.165.123.2): 56 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 144.165.123.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-18 16:21:25] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target $addr(HOST,PORT1) -passRate 100] == 1 failed!
+[2026-05-18 16:21:25] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-18 16:21:48] [Device] [warning] DUT1 ( DUT1 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (100)!
+[2026-05-18 16:21:48] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping 144.165.123.2
+
+Ping 144.165.123.2 (144.165.123.2): 56 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 144.165.123.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-18 16:21:48] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target $addr(HOST,PORT1) -passRate 100] == 1 failed!
+[2026-05-18 16:21:48] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-18 16:22:10] [Device] [warning] DUT1 ( DUT1 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (100)!
+[2026-05-18 16:22:10] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping 144.165.123.2
+
+Ping 144.165.123.2 (144.165.123.2): 56 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 144.165.123.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-18 16:22:10] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target $addr(HOST,PORT1) -passRate 100] == 1 failed!
+[2026-05-18 16:22:10] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-18 16:22:33] [Device] [warning] DUT1 ( DUT1 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (100)!
+[2026-05-18 16:22:33] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping 144.165.123.2
+
+Ping 144.165.123.2 (144.165.123.2): 56 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 144.165.123.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-18 16:22:33] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target $addr(HOST,PORT1) -passRate 100] == 1 failed!
+[2026-05-18 16:22:33] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-18 16:22:55] [Device] [warning] DUT1 ( DUT1 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (100)!
+[2026-05-18 16:22:55] [Device] [warning] DUT1 ( DUT1 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C>
+
+<H3C>
+
+<H3C>ping 144.165.123.2
+
+Ping 144.165.123.2 (144.165.123.2): 56 data bytes, press CTRL_C to break
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+Request time out
+
+
+
+--- Ping statistics for 144.165.123.2 ---
+
+5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>!
+[2026-05-18 16:22:55] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target $addr(HOST,PORT1) -passRate 100] == 1 failed!
+[2026-05-18 16:22:55] [Check] [info] Index: 1.1
+Description: 检查可以Ping通，确保SNMP可以连接设备
+Result: failed
+[2026-05-18 16:22:55] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "HOST与设备无法PING通"
+[2026-05-18 16:22:55] [GENERAL] [info] 测试调试信息：  HOST与设备无法PING通
+[2026-05-18 16:22:55] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(HOST,PORT1): 144.165.123.2
+[2026-05-18 16:22:55] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: # --------------- #, screen: <H3C>} {::DUT1 cmd: # --------------- #, screen: <H3C>} {::DUT1 cmd: # --------------- #, screen: # --------------- #<H3C>} {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: ping 144.165.123.2, screen: ping 144.165.123.2Ping 144.165.123.2 (144.165.123.2): 56 data bytes, press CTRL_C to breakRequest time outRequest time outRequest time outRequest time outRequest time out--- Ping statistics for 144.165.123.2 ---5 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss<H3C>}
+[2026-05-18 16:22:55] [Step] [info] Index: 2
+Description: 20.1.12.21.2.30.1 步骤1,配置snmpv3用户，使用正确的用户名和认证加密密码，能获取到正确的sysName
+[2026-05-18 16:23:00] [Check] [info] Index: 2.1
+Description: 都能正确返回sysName的值
+Result: skip
+[2026-05-18 16:23:00] [Step] [info] Index: 3
+Description: 20.1.12.21.2.30.1 步骤2,未使能用户黑名单功能时，连续触发5次失败登录，打印登录失败的日志，但是未触发用户黑名单
+[2026-05-18 16:23:02] [Check] [info] Index: 3.1
+Description: 打印登录失败的日志
+Result: skip
+[2026-05-18 16:23:02] [Check] [info] Index: 3.2
+Description: 查看denylist用户user3没有被锁定
+Result: skip
+[2026-05-18 16:23:02] [Step] [info] Index: 4
+Description: 20.1.12.21.2.30.1 步骤3,使能用户黑名单功能时，连续触发5次失败登录，打印登录失败的日志，并触发用户黑名单
+[2026-05-18 16:23:34] [GENERAL] [info] 16:23:34 : WAIT等待 3s...
+[2026-05-18 16:23:34] [Check] [info] Index: 4.1
+Description: 打印用户黑名单日志
+Result: skip
+[2026-05-18 16:23:34] [Check] [info] Index: 4.2
+Description: 查看denylist用户user3已经被锁定
+Result: skip
+[2026-05-18 16:23:34] [Step] [info] Index: 5
+Description: 20.1.12.21.2.30.1 步骤4,去使能用户黑名单功能，用户黑名单立即释放
+[2026-05-18 16:23:36] [Check] [info] Index: 5.1
+Description: 打印用户已退出黑名单
+Result: skip
+[2026-05-18 16:23:36] [Check] [info] Index: 5.2
+Description: 查看denylist用户user3已经被释放
+Result: skip
+[2026-05-18 16:23:36] [Step] [info] Index: 6
+Description: 20.1.12.21.2.30.2 步骤1,设置用户黑名单的锁定机制snmp-agent denylist user authfailure 3 period 5，用户在5min内触发3次失败连接，则锁定该用户10min
+[2026-05-18 16:23:52] [Check] [info] Index: 6.1
+Description: 用户在5min内触发2次失败连接，不会打印用户进入黑名单
+Result: skip
+[2026-05-18 16:23:58] [Check] [info] Index: 6.2
+Description: 再一次对指定OID进行get操作，触发用户黑名单
+Result: skip
+[2026-05-18 16:23:59] [Check] [info] Index: 6.3
+Description: 查看denylist用户user3已经被锁定
+Result: skip
+[2026-05-18 16:23:59] [Check] [info] Index: 6.4
+Description: 查看denylist用户被锁定时间约为10min
+Result: skip
+[2026-05-18 16:23:59] [Step] [info] Index: 7
+Description: 20.1.12.21.2.30.2 步骤2,激活用户黑名单
+[2026-05-18 16:24:00] [Check] [info] Index: 7.1
+Description: 打印用户已退出黑名单
+Result: skip
+[2026-05-18 16:24:00] [Check] [info] Index: 7.2
+Description: 查看denylist用户user3已经被释放
+Result: skip
+[2026-05-18 16:24:01] [Step] [info] Index: 8
+Description: 20.1.12.21.2.30.2 步骤3,设置认证失败次数为0，则无论触发多少次认证失败，都不会触发用户黑名单
+[2026-05-18 16:24:15] [Check] [info] Index: 8.1
+Description: 不会打印用户加入黑名单信息
+Result: skip
+[2026-05-18 16:24:15] [Step] [info] Index: 9
+Description: 20.1.12.21.2.30.3 步骤1,设置timeout时间为1min，触发用户黑名单后，查看当前用户锁定剩余时间符合预期
+[2026-05-18 16:24:24] [Check] [info] Index: 9.1
+Description: 设备打印用户加入黑名单信息
+Result: skip
+[2026-05-18 16:24:25] [Check] [info] Index: 9.2
+Description: 查看denylist用户user3已经被锁定
+Result: skip
+[2026-05-18 16:24:25] [Check] [info] Index: 9.3
+Description: 查看denylist用户被锁定时间约为10min
+Result: skip
+[2026-05-18 16:24:25] [Step] [info] Index: 10
+Description: 20.1.12.21.2.30.3 步骤2,设置timeout时间为1000min，触发用户黑名单后，查看当前用户锁定剩余时间符合预期
+[2026-05-18 16:24:35] [Check] [info] Index: 10.1
+Description: 设备打印用户加入黑名单信息
+Result: skip
+[2026-05-18 16:24:35] [Check] [info] Index: 10.2
+Description: 查看denylist用户user3已经被锁定
+Result: skip
+[2026-05-18 16:24:35] [Check] [info] Index: 10.3
+Description: 查看denylist用户被锁定时间约为1000min
+Result: skip
+[2026-05-18 16:24:38] [Step] [info] Index: 11
+Description: 20.1.12.21.2.29 步骤1，使能地址黑名单后，SNMPV3用户user3使用错误认证密码和加密密码登录
+[2026-05-18 16:24:47] [Check] [info] Index: 11.1
+Description: 设备打印加入ip黑名单信息
+Result: skip
+[2026-05-18 16:24:47] [GENERAL] [info] 16:24:47 : WAIT等待 8s...
+[2026-05-18 16:24:47] [Check] [info] Index: 11.2
+Description: 8s后，设备打印退出ip黑名单信息
+Result: skip
+[2026-05-18 16:24:50] [Step] [info] Index: 12
+Description: 20.1.12.21.2.29 步骤2，使能地址黑名单后，SNMPV1用户使用错误认证密码和加密密码登录
+[2026-05-18 16:24:52] [Check] [info] Index: 12.1
+Description: 设备打印加入ip黑名单信息
+Result: skip
+[2026-05-18 16:24:52] [GENERAL] [info] 16:24:52 : WAIT等待 16s...
+[2026-05-18 16:24:52] [Check] [info] Index: 12.2
+Description: 8s后，设备打印退出ip黑名单信息
+Result: skip
+[2026-05-18 16:24:53] [Step] [info] Index: 13
+Description: 20.1.12.21.2.29 步骤3，使能地址黑名单后，SNMPV2用户使用错误认证密码和加密密码登录
+[2026-05-18 16:24:55] [Check] [info] Index: 13.1
+Description: 设备打印加入ip黑名单信息
+Result: skip
+[2026-05-18 16:24:55] [GENERAL] [info] 16:24:55 : WAIT等待 32s...
+[2026-05-18 16:24:55] [Check] [info] Index: 13.2
+Description: 8s后，设备打印退出ip黑名单信息
+Result: skip
+[2026-05-18 16:25:02] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:25:02] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:25:04] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 16:25:04] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:25:04] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:25:06] [GENERAL] [info] 
+[2026-05-18 16:25:06] [TestCase] [info] CHECK项执行时间: 125.703s
+[2026-05-18 16:25:06] [TestCase] [info] 测试结论: NG
+[2026-05-18 16:25:06] [TestCase] [info] ERROR: 0
+WARNING: 12
+NOTICE: 0
+[2026-05-18 16:25:06] [TestCase] [info] 配置清除: Yes
+[2026-05-18 16:25:06] [TestCase] [info] 资源检查: Yes
+[2026-05-18 16:25:06] [Device] [info] 设备窗口日志:
+[2026-05-18 16:25:06] [Device] [info] DUT1: <a href="DUT1_231609_41952855_20260518162029.log" target="_blank">DUT1_231609_41952855_20260518162029</a><div>&nbsp;</div>
+[2026-05-18 16:25:06] [TestInstrument] [info] TestMaster: <a href="TestMaster_SNMP-Agent_20.1.12.21.2.30_1_1_1_20260518162022.xml" target="_blank">TestMaster_SNMP-Agent_20.1.12.21.2.30_1_1_1_20260518162022</a><div>&nbsp;</div>
+[2026-05-18 16:25:06] [GENERAL] [info] TestCase End

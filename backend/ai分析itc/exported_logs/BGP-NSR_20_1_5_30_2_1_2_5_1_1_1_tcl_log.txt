@@ -1,0 +1,274 @@
+[2026-05-20 22:54:25] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:54:25] [TestCase] [info] Index: 20.1.5.30.2.1.2.5_1
+Title: BGP支持多进程NSR
+Level: 3
+Weight: 3
+Module: BGP-NSR
+Type: FUN
+Design: 2.1.2.5 BGP支持多进程NSR 
+Author: qianxin kf2985 2015.9.24
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/9eb4a02e/BGP-NSR_20.1.5.30_1.topo/231681/30.1.5.30_BGP-NSR/BGP-NSR_20.1.5.30.2.1.2.5_1_1_1.tcl
+[2026-05-20 22:54:25] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 22:54:25] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 22:54:25] [GENERAL] [info] Cannot find diagnosis file for current module "BGP-NSR",
+which is "/bgp-nsr.dwf"!
+[2026-05-20 22:54:25] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 22:54:25] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT1 DUT2
+[2026-05-20 22:54:25] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 22:54:25] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT1 DUT2
+[2026-05-20 22:54:25] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 PORT1 DUT1 PORT2 DUT2 {PORT1 PORT2}
+[2026-05-20 22:54:25] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {}} DUT1 {PORT2 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-20 22:54:25] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT2 DUT2 PORT1} 1 {DUT2 PORT2 DUT3 PORT1}
+[2026-05-20 22:54:25] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-20 22:54:25] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-20 22:54:25] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 22:54:25] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 22:54:25] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 22:54:25] [GENERAL] [info] TestCase map limit IntfType: ""
+[2026-05-20 22:54:25] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 22:54:25] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 22:54:25] [GENERAL] [info] topo_find calling......
+[2026-05-20 22:54:25] [GENERAL] [info] topo_find called!
+[2026-05-20 22:54:25] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 22:54:27] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 22:54:27] [Topology] [info] Name: BGP-NSR_20.1.5.30_1.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+link1, DUT1 PORT2, DUT2 PORT1
+link2, DUT2 PORT2, DUT3 PORT1
+Picture: ./topos/BGP-NSR_20.1.5.30_1_20260520225425.png
+Map: DUT3 <===> RTA [10.144.42.20:20544]
+  PORT1 <----> Vlan-Interface2001(GigabitEthernet2/0/0)
+DUT1 <===> DUT2 [10.144.42.20:20560]
+  PORT2 <----> Vlan-Interface2005(Ten-GigabitEthernet2/0/1)
+DUT2 <===> DUT1 [10.144.42.20:20528,10.144.42.20:20529]
+  PORT1 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/1)
+  PORT2 <----> Vlan-Interface2000(GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-20 22:54:27] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 22:54:30] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231681_42040933 成功！
+[2026-05-20 22:54:32] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 22:54:32] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "215.239.0.1/16 3595:4718:3920:68D2::1/64"
+[2026-05-20 22:54:45] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 22:54:45] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 22:54:49] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42040933_2 成功！
+[2026-05-20 22:54:54] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42040933 成功！
+[2026-05-20 22:54:55] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 22:54:55] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "215.239.241.64/16 3595:4718:3920:68D2:8C00:995A:ADA6:A313/64"
+[2026-05-20 22:54:55] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "220.163.82.49/16 396E:5664:4BB6:5AEB:2ED7:FE46:E236:9D88/64"
+[2026-05-20 22:55:10] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 22:55:13] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 22:55:13] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 22:55:13] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 22:55:13] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-20 22:55:17] [Device] [info] DUT3 ( RTA ) : 登录设备 RTA_231681_42040933 成功！
+[2026-05-20 22:55:18] [Device] [info] DUT3 ( RTA ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 22:55:18] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "220.163.0.1/16 396E:5664:4BB6:5AEB::1/64"
+[2026-05-20 22:55:33] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-20 22:55:33] [Device] [info] 设备版本信息:
+[2026-05-20 22:55:33] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 22:55:33] [Step] [info] Index: 1
+Description: 2.1.2.5 BGP支持多进程NSR 
+[2026-05-20 22:56:17] [GENERAL] [info] Custom check arguments DUT2 getProcessInfo -processName bgpd -jid jid
+            expr [llength $jid] == 2 passed!
+[2026-05-20 22:56:17] [Check] [info] Index: 1.1
+Description: 在DUT2上配置bgp 100 instance aaa 和bgp 200 instance bbb ,通过display process name bgpd查看，DUT2上有两个bgp进程，查看bgp进程,有两个
+Result: passed
+[2026-05-20 22:56:21] [GENERAL] [info] Custom check arguments set returnValue [DUT2 addBGPIpv4AddressFamily -procID $bgpProc2 -instance $bgpName2]
+            expr $returnValue == 1 passed!
+[2026-05-20 22:56:21] [Check] [info] Index: 1.2
+Description: 在instance-name为 bbb 的BGP进程上配置ipv4单播地址族，提示已存在,检查在实例名为: bbb 的bgp进程上配置ipv4单播地址族失败
+Result: passed
+[2026-05-20 22:56:40] [GENERAL] [info] Custom check arguments DUT1 getBGPPeerBriefInfo -state state
+            expr [string equal -nocase Established $state] passed!
+[2026-05-20 22:56:40] [Check] [info] Index: 1.3
+Description: DUT2上 aaa 的bgp进程和DUT1上bgp 100 建立EBGP邻居,DUT2上 bbb 的bgp进程和DUT3上 bgp 300 建立EBGP邻居,邻居建立成功,检查BGP邻居建立
+Result: passed
+[2026-05-20 22:56:41] [GENERAL] [info] Custom check arguments DUT3 getBGPPeerBriefInfo -state state
+            expr [string equal -nocase Established $state] passed!
+[2026-05-20 22:56:41] [Check] [info] Index: 1.4
+Description: 检查BGP邻居建立
+Result: passed
+[2026-05-20 22:56:46] [Device] [warning] DUT1 ( DUT2 ) : CNetworkManagementFeature::chkPing >>> Ping packet are passed less than expected (100)!
+[2026-05-20 22:56:46] [Device] [warning] DUT1 ( DUT2 ) : CCmwV7NetworkManagementFeature::chkPing >>> some specified check does not match,the original result information is:
+<H3C-bgp-default-ipv4>
+
+<H3C>
+
+<H3C>ping -c 5 3.3.3.3
+
+Ping 3.3.3.3 (3.3.3.3): 56 data bytes, press CTRL_C to break
+
+Request time out
+
+56 bytes from 3.3.3.3: icmp_seq=1 ttl=254 time=2.036 ms
+
+56 bytes from 3.3.3.3: icmp_seq=2 ttl=254 time=2.161 ms
+
+56 bytes from 3.3.3.3: icmp_seq=3 ttl=254 time=1.777 ms
+
+56 bytes from 3.3.3.3: icmp_seq=4 ttl=254 time=1.943 ms
+
+
+
+--- Ping statistics for 3.3.3.3 ---
+
+5 packet(s) transmitted, 4 packet(s) received, 20.0% packet loss
+
+round-trip min/avg/max/std-dev = 1.777/1.979/2.161/0.140 ms
+
+<H3C>!
+[2026-05-20 22:56:46] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target $dut3LoopIp   -cnt  5] == 1 failed!
+[2026-05-20 22:56:46] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:56:53] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target $dut3LoopIp   -cnt  5] == 1 passed!
+[2026-05-20 22:56:53] [Check] [info] Index: 1.5
+Description: DUT1使用loopback地址可以ping通DUT3的loopback
+Result: passed
+[2026-05-20 22:56:55] [GENERAL] [info] Custom check arguments DUT2 getBGPNSRStatusInfo -instance $bgpName1 -bgpNSRState bgpNSRState -prfStandBySlot slot
+            expr [string equal -nocase $bgpNSRState ready] && ![string equal -nocase $slot "" ] passed!
+[2026-05-20 22:56:55] [Check] [info] Index: 1.6
+Description: DUT2上instance name为 aaa 的BGP进程开启nsr,并查看该BGP进程的NSR状态和在备板的BGP路由备份信息，DUT2上instance-name为 aaa 的BGP NSR处于ready状态，同时还有相应的备份路由信息，检查bgp nsr 状态为ready
+Result: passed
+[2026-05-20 22:56:55] [Device] [error] DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !
+[2026-05-20 22:56:55] [GENERAL] [warning] Cannot implement a customer defined check code:  ERROR :	DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !!
+[2026-05-20 22:56:55] [GENERAL] [info] Custom check arguments DUT2 getBGPRTEntry -IPaddr $dut3LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth1
+            DUT2 getBGPRTEntry -IPaddr $dut1LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth2
+            expr [string equal -nocase $onxth1 $addr(DUT3,PORT1)] && [string equal -nocase $onxth2 $addr(DUT1,PORT2)] failed!
+[2026-05-20 22:56:55] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:57:00] [Device] [error] DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !
+[2026-05-20 22:57:00] [GENERAL] [warning] Cannot implement a customer defined check code:  ERROR :	DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !!
+[2026-05-20 22:57:00] [GENERAL] [info] Custom check arguments DUT2 getBGPRTEntry -IPaddr $dut3LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth1
+            DUT2 getBGPRTEntry -IPaddr $dut1LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth2
+            expr [string equal -nocase $onxth1 $addr(DUT3,PORT1)] && [string equal -nocase $onxth2 $addr(DUT1,PORT2)] failed!
+[2026-05-20 22:57:00] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 22:57:05] [Device] [error] DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !
+[2026-05-20 22:57:05] [GENERAL] [warning] Cannot implement a customer defined check code:  ERROR :	DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !!
+[2026-05-20 22:57:05] [GENERAL] [info] Custom check arguments DUT2 getBGPRTEntry -IPaddr $dut3LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth1
+            DUT2 getBGPRTEntry -IPaddr $dut1LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth2
+            expr [string equal -nocase $onxth1 $addr(DUT3,PORT1)] && [string equal -nocase $onxth2 $addr(DUT1,PORT2)] failed!
+[2026-05-20 22:57:05] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 22:57:10] [Device] [error] DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !
+[2026-05-20 22:57:10] [GENERAL] [warning] Cannot implement a customer defined check code:  ERROR :	DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !!
+[2026-05-20 22:57:10] [GENERAL] [info] Custom check arguments DUT2 getBGPRTEntry -IPaddr $dut3LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth1
+            DUT2 getBGPRTEntry -IPaddr $dut1LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth2
+            expr [string equal -nocase $onxth1 $addr(DUT3,PORT1)] && [string equal -nocase $onxth2 $addr(DUT1,PORT2)] failed!
+[2026-05-20 22:57:10] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 22:57:15] [Device] [error] DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !
+[2026-05-20 22:57:15] [GENERAL] [warning] Cannot implement a customer defined check code:  ERROR :	DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !!
+[2026-05-20 22:57:15] [GENERAL] [info] Custom check arguments DUT2 getBGPRTEntry -IPaddr $dut3LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth1
+            DUT2 getBGPRTEntry -IPaddr $dut1LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth2
+            expr [string equal -nocase $onxth1 $addr(DUT3,PORT1)] && [string equal -nocase $onxth2 $addr(DUT1,PORT2)] failed!
+[2026-05-20 22:57:15] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 22:57:20] [Device] [error] DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !
+[2026-05-20 22:57:20] [GENERAL] [warning] Cannot implement a customer defined check code:  ERROR :	DUT2 ( DUT1 ) : CCmwV7IPRoutingFeature::getBGPRTEntry >>>initParam Error : Expect integer in ' standBySlot ' , but got ' {{Ready 1}} ' !!
+[2026-05-20 22:57:20] [GENERAL] [info] Custom check arguments DUT2 getBGPRTEntry -IPaddr $dut3LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth1
+            DUT2 getBGPRTEntry -IPaddr $dut1LoopIp -instance $bgpName1 -standBySlot $slot -Original_Nexthop onxth2
+            expr [string equal -nocase $onxth1 $addr(DUT3,PORT1)] && [string equal -nocase $onxth2 $addr(DUT1,PORT2)] failed!
+[2026-05-20 22:57:20] [Check] [info] Index: 1.7
+Description: 检查bgp备板路由
+Result: failed
+[2026-05-20 22:57:20] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "BGP 路由 $dut3LoopIp 的下一跳地址: $onxth1 , $dut1LoopIp 的下一跳地址: $onxth2 "
+[2026-05-20 22:57:20] [GENERAL] [warning] Invalid whenfailed code given in current testcase will be ignored,
+ which is "PUTSINFO "BGP 路由 $dut3LoopIp 的下一跳地址: $onxth1 , $dut1LoopIp 的下一跳地址: $onxth2 ""! 
+WhenFailed 执行报错信息为:can't read "onxth1": no such variable
+[2026-05-20 22:57:20] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(DUT3,PORT1): 220.163.0.1
+addr(DUT1,PORT2): 215.239.0.1
+dut3LoopIp: 3.3.3.3
+bgpName1: aaa
+slot: {{Ready 1}}
+dut1LoopIp: 1.1.1.1
+[2026-05-20 22:57:44] [Check] [info] Index: 1.8
+Description: 检查DUT1上bgp邻居未中断
+Result: skip
+[2026-05-20 22:57:44] [Check] [info] Index: 1.9
+Description: 检查DUT3上bgp邻居未中断
+Result: skip
+[2026-05-20 22:57:46] [Check] [info] Index: 1.10
+Description: DUT2主备倒换期间DUT1 ping不丢包
+Result: skip
+[2026-05-20 22:57:46] [Check] [info] Index: 1.10
+Description: DUT2主备倒换期间DUT1 ping不丢包
+Result: skip
+[2026-05-20 22:58:05] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:58:05] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:58:05] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:58:07] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 22:58:07] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:58:07] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:58:12] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:58:12] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:58:12] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:58:13] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 22:58:13] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:58:13] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:58:21] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:58:21] [GENERAL] [info] 逻辑设备 DUT2 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:58:21] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:58:21] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:58:22] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 22:58:24] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 22:58:25] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 22:58:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 22:58:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 22:58:25] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:58:27] [GENERAL] [warning] 逻辑设备DUT3没有清除配置!
+[2026-05-20 22:58:27] [GENERAL] [info] Logic device "DUT3":Added Configuration is "{undo info-center enable}".
+[2026-05-20 22:58:27] [GENERAL] [info] Logic device "DUT3":Deleted Configuration is "".
+[2026-05-20 22:58:30] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-20 22:58:30] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{undo info-center enable}".
+[2026-05-20 22:58:30] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-20 22:58:34] [GENERAL] [info] 
+[2026-05-20 22:58:34] [TestCase] [info] CHECK项执行时间: 56.993s
+[2026-05-20 22:58:34] [TestCase] [info] 测试结论: NG
+[2026-05-20 22:58:34] [TestCase] [info] ERROR: 6
+WARNING: 17
+NOTICE: 0
+[2026-05-20 22:58:34] [TestCase] [info] 配置清除: No
+[2026-05-20 22:58:34] [TestCase] [info] 资源检查: Yes
+[2026-05-20 22:58:34] [Device] [info] 设备窗口日志:
+[2026-05-20 22:58:34] [Device] [info] DUT3: <a href="RTA_231681_42040933_20260520225518.log" target="_blank">RTA_231681_42040933_20260520225518</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231681_42040933_20260520225432.log" target="_blank">DUT2_231681_42040933_20260520225432</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231681_42040933_2_20260520225455.log" target="_blank">DUT1_231681_42040933_2_20260520225455</a><div>&nbsp;</div><a href="DUT1_231681_42040933_20260520225455.log" target="_blank">DUT1_231681_42040933_20260520225455</a><div>&nbsp;</div>
+[2026-05-20 22:58:34] [TestInstrument] [info] TestMaster: <a href="TestMaster_BGP-NSR_20.1.5.30.2.1.2.5_1_1_1_20260520225425.xml" target="_blank">TestMaster_BGP-NSR_20.1.5.30.2.1.2.5_1_1_1_20260520225425</a><div>&nbsp;</div>
+[2026-05-20 22:58:34] [GENERAL] [info] TestCase End

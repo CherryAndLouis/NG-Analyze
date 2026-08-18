@@ -1,0 +1,126 @@
+[2026-05-21 02:21:01] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:21:01] [TestCase] [info] Index: 80.1.11.31.2.5
+Title: 验证NAT的FTP ALG功能
+Level: 3
+Weight: 4
+Module: NAT
+Type: Function
+Design: 该测试项用于验证NAT的FTP ALG功能
+Author: xiatian 2012.8.29weiwei kf9811 2023-6/6 V9补齐V7
+Limitation: 无
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/84493c04/NAT_80.1.11.31_3.topo/231684/80.1.11.31/NAT_80.1.11.31.2.5_1_1_3.tcl
+[2026-05-21 02:21:01] [Topology] [info] Name: NAT_80.1.11.31_1
+Description: DUT	    CmwV9Device 
+		DUT2	    CmwV9Device
+		DUT3         CmwV9Device
+		
+		Link1, DUT PORT1, DUT2 PORT1, P2P
+		Link2, DUT PORT2, DUT3 PORT2, P2P
+Picture: ./topos/NAT_80.1.11_20260521020930.png
+Map: DUT <===> DUT1 [10.144.43.77:20928]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> Ten-GigabitEthernet2/0/3*
+DUT2 <===> DUT2 [10.144.43.77:20944]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT3 <===> DUT3 [10.144.43.77:20912]
+  PORT2 <----> Ten-GigabitEthernet2/0/2*
+
+Alias: 
+[2026-05-21 02:21:04] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231684_42044473 成功！
+[2026-05-21 02:21:06] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:21:09] [Device] [info] DUT ( DUT1 ) : 登录设备 DUT1_231684_42044473 成功！
+[2026-05-21 02:21:11] [Device] [info] DUT ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:21:14] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42044473 成功！
+[2026-05-21 02:21:15] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:21:15] [Device] [info] 设备版本信息:
+[2026-05-21 02:21:15] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:21:15] [TestCase] [info] Execute: <a href="NAT_80.1.11.31_setup_3_20260521020929.xml" target="_blank"> NAT_80.1.11.31_setup_3.tcl</a>
+Result: --
+[2026-05-21 02:21:18] [GENERAL] [info] 02:21:18 : WAIT等待 2s...
+[2026-05-21 02:21:33] [Step] [info] Index: 1
+Description: STEP1: 验证内网主机通过NAT对外网主机进行FTP访问时，FTP连接正常，文件操作正常
+[2026-05-21 02:22:12] [GENERAL] [info] Custom check arguments #DUT2 FTP 登陆RT2
+            set result [DUT2 executeFtpLogin -target $addr(DUT3,PORT2) -username hello -pwd 12345abcde ]
+            DUT2 setFtpPassiveModeState	-state disable
+            #执行upload,dir,download,ls操作
+            set result2 [DUT2 getFtpDirInfo -fileN filelist]
+            set result3 [DUT2 executeFtpDownload -file "test.cfg"]
+            
+            expr $result && $result2 && $result3 passed!
+[2026-05-21 02:22:12] [Check] [info] Index: 1.1
+Description: FTP操作都能正常执行
+Result: passed
+[2026-05-21 02:22:12] [GENERAL] [info] Custom check arguments set debuginfo [DUT GetBuffer]
+            expr [::check::check_text -search $debuginfo -expect "ALG payload was translated" -match exact|multimatch|fullmatch] == 1 failed!
+[2026-05-21 02:22:12] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:22:17] [GENERAL] [info] Custom check arguments set debuginfo [DUT GetBuffer]
+            expr [::check::check_text -search $debuginfo -expect "ALG payload was translated" -match exact|multimatch|fullmatch] == 1 failed!
+[2026-05-21 02:22:17] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:22:22] [GENERAL] [info] Custom check arguments set debuginfo [DUT GetBuffer]
+            expr [::check::check_text -search $debuginfo -expect "ALG payload was translated" -match exact|multimatch|fullmatch] == 1 failed!
+[2026-05-21 02:22:22] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:22:27] [GENERAL] [info] Custom check arguments set debuginfo [DUT GetBuffer]
+            expr [::check::check_text -search $debuginfo -expect "ALG payload was translated" -match exact|multimatch|fullmatch] == 1 failed!
+[2026-05-21 02:22:27] [Check] [info] Index: 1.2
+Description: DUT上的调试信息显示DUT对报文进行了正确的ALG转换
+Result: failed
+[2026-05-21 02:22:27] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "$debuginfo"
+[2026-05-21 02:22:27] [GENERAL] [info] 测试调试信息：  <H3C>
+[2026-05-21 02:22:27] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+debuginfo: <H3C>
+[2026-05-21 02:22:32] [GENERAL] [info] 02:22:32 : WAIT等待 2s...
+[2026-05-21 02:22:41] [Step] [info] Index: 2
+Description: STEP2: 验证外网主机通过NAT对内网主机进行FTP访问时，FTP连接正常，文件操作正常
+[2026-05-21 02:22:45] [Check] [info] Index: 2.1
+Description: FTP操作都能正常执行
+Result: skip
+[2026-05-21 02:22:45] [Check] [info] Index: 2.1
+Description: FTP操作都能正常执行
+Result: skip
+[2026-05-21 02:22:45] [Check] [info] Index: 2.2
+Description: DUT上的调试信息显示DUT对报文进行了正确的ALG转换
+Result: skip
+[2026-05-21 02:22:47] [Device] [warning] DUT2 ( DUT2 ) : CCmwV7NetworkManagementFeature::quitFtpView >>> Current View mismatched !
+[2026-05-21 02:22:49] [GENERAL] [info] 02:22:49 : WAIT等待 2s...
+[2026-05-21 02:23:11] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:23:11] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:23:11] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:23:12] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:23:12] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:23:12] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:23:33] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:23:33] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:23:33] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:23:34] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-21 02:23:34] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:23:34] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:23:38] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:23:38] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:23:38] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:23:40] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:23:40] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:23:40] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:23:48] [TestCase] [info] Execute: <a href="NAT_80.1.11.31_clear_3_20260521021201.xml" target="_blank"> NAT_80.1.11.31_clear_3.tcl</a>
+Result: --
+[2026-05-21 02:23:48] [GENERAL] [info] 
+[2026-05-21 02:23:48] [TestCase] [info] CHECK项执行时间: 48.835s
+[2026-05-21 02:23:48] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:23:48] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-21 02:23:48] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:23:48] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:23:48] [Device] [info] 设备窗口日志:
+[2026-05-21 02:23:48] [Device] [info] DUT3: <a href="DUT3_231684_42044473_20260521022101.log" target="_blank">DUT3_231684_42044473_20260521022101</a><div>&nbsp;</div>
+DUT: <a href="DUT1_231684_42044473_20260521022106.log" target="_blank">DUT1_231684_42044473_20260521022106</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42044473_20260521022111.log" target="_blank">DUT2_231684_42044473_20260521022111</a><div>&nbsp;</div>
+[2026-05-21 02:23:48] [TestInstrument] [info] TestMaster: <a href="TestMaster_NAT_80.1.11.31.2.5_1_1_3_20260521022101.xml" target="_blank">TestMaster_NAT_80.1.11.31.2.5_1_1_3_20260521022101</a><div>&nbsp;</div>
+[2026-05-21 02:23:48] [GENERAL] [info] TestCase End

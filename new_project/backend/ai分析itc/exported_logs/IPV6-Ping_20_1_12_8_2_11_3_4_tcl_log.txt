@@ -1,0 +1,330 @@
+[2026-05-21 03:31:26] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:31:26] [TestCase] [info] Index: 20.1.12.8.2.11.3
+Title: EVPN L3VPN over SRv6 BE场景中的SRv6网络切片 IPV6-ping基本功能测试
+Level: 3
+Weight: 1
+Module: ipv6-PING
+Type: Function
+Design: EVPN L3VPN over SRv6 BE场景中的SRv6网络切片 IPV6-ping基本功能测试
+			测试要点：
+			采用HBH方式在网络切片报文中封装Slice ID，且为End类型SRv6 SID：
+			1、通过命令ping ipv6-sid 200::1 network-slice 10，指定network-slice ID与出接口的网络切片通道ID不一致，且不指定force-match-slice，检测SRv6转发路径的连通性，丢包率0%
+			2、通过命令ping ipv6-sid 100::1 network-slice 1 force-match-slice，指定network-slice ID与出接口的网络切片通道ID一致，且指定force-match-slice，检测SRv6转发路径的连通性，丢包率0%
+			3、通过命令ping ipv6-sid 100::1 network-slice 0 force-match-slice，指定network-slice ID与出接口的网络切片通道ID不一致，且指定force-match-slice，检测SRv6转发路径的连通性，丢包率100%
+			4、通过命令ping ipv6-sid 200::1 network-slice 4294967295，指定network-slice ID为最大值4294967295与出接口的网络切片通道ID不一致，且不指定force-match-slice，检测SRv6转发路径的连通性，丢包率0%
+			采用源地址方式在网络切片报文中封装Slice ID，且为End类型SRv6 SID：
+			5、通过命令ping ipv6-sid 200::1 network-slice 10，指定network-slice ID与出接口的网络切片通道ID不一致，且不指定force-match-slice，检测SRv6转发路径的连通性，丢包率0%
+			6、通过命令ping ipv6-sid 100::1 network-slice 1 force-match-slice，指定network-slice ID与出接口的网络切片通道ID一致，且指定force-match-slice，检测SRv6转发路径的连通性，丢包率0%
+			7、通过命令ping ipv6-sid 100::1 network-slice 0 force-match-slice，指定network-slice ID与出接口的网络切片通道ID不一致，且指定force-match-slice，检测SRv6转发路径的连通性，丢包率100%
+			8、源地址切片方式指定network-slice的值为4294967295，通过ping ipv6-sid命令检测SRv6转发路径的连通性
+	
+Author: wangjunjie wys1027 2023/07/24
+Limitation: CmwV9Device
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/3d55efb1/IPV6-Ping_20.1.12.7_4.topo/231684/30.1.12.08_IPv6-Ping/IPV6-Ping_20.1.12.8.2.11.3_4.tcl
+[2026-05-21 03:31:26] [Topology] [info] Name: IPV6-Ping_20.1.12.7_4.topo
+Description: DUT1   CmwV9Device
+	DUT2   CmwV9Device
+	DUT3   CmwV9Device
+	DUT4   CmwV9Device
+	DUT5   CmwV9Device
+	
+	Link1, DUT1 PORT1, DUT2 PORT1, P2P
+	Link2, DUT2 PORT2, DUT3 PORT2, P2P
+	Link3, DUT3 PORT3, DUT4 PORT3, P2P
+	Link5, DUT1 PORT5, DUT5 PORT5, P2P
+Picture: ./topos/IPV6-Ping_20.1.12.7_4_20260521032357.png
+Map: DUT1 <===> DUT5 [10.141.186.50:20688]
+  PORT1 <----> Ten-GigabitEthernet2/0/9*
+  PORT5 <----> Ten-GigabitEthernet2/0/3*
+DUT2 <===> DUT4 [10.141.186.50:20672]
+  PORT1 <----> Ten-GigabitEthernet2/0/9*
+  PORT2 <----> Ten-GigabitEthernet2/0/1*
+DUT3 <===> DUT1 [10.141.186.50:20704]
+  PORT2 <----> Ten-GigabitEthernet2/0/7*
+  PORT3 <----> Ten-GigabitEthernet2/0/4*
+DUT4 <===> DUT3 [10.141.186.50:20656]
+  PORT3 <----> Ten-GigabitEthernet2/0/2*
+DUT5 <===> DUT2 [10.141.186.50:20720]
+  PORT5 <----> Ten-GigabitEthernet2/0/9*
+
+Alias: 
+[2026-05-21 03:31:30] [Device] [info] DUT3 ( DUT1 ) : 登录设备 DUT1_231684_42044558 成功！
+[2026-05-21 03:31:31] [Device] [info] DUT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 03:31:35] [Device] [info] DUT4 ( DUT3 ) : 登录设备 DUT3_231684_42044558 成功！
+[2026-05-21 03:31:36] [Device] [info] DUT4 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:31:39] [Device] [info] DUT5 ( DUT2 ) : 登录设备 DUT2_231684_42044558 成功！
+[2026-05-21 03:31:41] [Device] [info] DUT5 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-21 03:31:44] [Device] [info] DUT1 ( DUT5 ) : 登录设备 DUT5_231684_42044558 成功！
+[2026-05-21 03:31:45] [Device] [info] DUT1 ( DUT5 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 03:31:49] [Device] [info] DUT2 ( DUT4 ) : 登录设备 DUT4_231684_42044558 成功！
+[2026-05-21 03:31:50] [Device] [info] DUT2 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:31:50] [Device] [info] 设备版本信息:
+[2026-05-21 03:31:50] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT5: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:33:44] [Step] [info] Index: 1
+Description: 测试步骤1：在PE和P设备上配置IPv6 IS-IS，实现骨干网PE和P的互通
+[2026-05-21 03:33:46] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display isis peer"]
+		set cmdReturn2 [DUT3 Send "display isis peer"]
+		expr [regexp "State: Up" $cmdReturn1] && [regexp "State: Up" $cmdReturn2] passed!
+[2026-05-21 03:33:46] [Check] [info] Index: 1.1
+Description: 配置完成后，PE 1、P、PE 2之间应能建立IPv6 IS-IS邻居，执行display isis peer命令可以看到邻居达到Up状态
+Result: passed
+[2026-05-21 03:33:46] [Step] [info] Index: 2
+Description: 在PE设备上配置VPN实例，将CE接入PE
+[2026-05-21 03:33:47] [GENERAL] [info] Custom check arguments set cmdReturn1 [DUT1 Send "display ip vpn-instance"]
+		set cmdReturn2 [DUT3 Send "display ip vpn-instance"]
+		    expr [regexp "vpn1&#92;&#92;s+100:1" $cmdReturn1] && [regexp "vpn1&#92;&#92;s+100:1" $cmdReturn2] passed!
+[2026-05-21 03:33:47] [Check] [info] Index: 2.1
+Description: 配置完成后，在PE设备上执行display ip vpn-instance命令可以看到VPN实例的配置情况。各PE能ping通自己接入的CE。
+Result: passed
+[2026-05-21 03:33:47] [Step] [info] Index: 3
+Description: 测试步骤3：在PE与CE之间建立EBGP对等体，引入VPN路由
+[2026-05-21 03:33:49] [GENERAL] [info] 03:33:49 : WAIT等待 10s...
+[2026-05-21 03:33:59] [GENERAL] [info] Custom check arguments set info_str1 [DUT1 Send "display bgp peer ipv4 vpn-instance vpn1"]
+		set info_str2 [DUT3 Send "display bgp peer ipv4 vpn-instance vpn1"]
+		expr [regexp "$addr(DUT5,PORT5)&#92;&#92;s+65410.*?Established" $info_str1] && [regexp "$addr(DUT4,PORT3)&#92;&#92;s+65411.*?Established" $info_str2] passed!
+[2026-05-21 03:33:59] [Check] [info] Index: 3.1
+Description: 配置完成后，在PE设备上执行display bgp peer ipv4 vpn-instance命令，可以看到PE与CE之间的BGP对等体关系已建立，并达到Established状态。
+Result: passed
+[2026-05-21 03:33:59] [Step] [info] Index: 4
+Description: 测试步骤4：在PE之间建立MP-IBGP对等体
+[2026-05-21 03:34:00] [GENERAL] [info] 03:34:00 : WAIT等待 10s...
+[2026-05-21 03:34:11] [GENERAL] [info] Custom check arguments set info_str1 [DUT1 Send "display bgp peer l2vpn evpn"]
+		set info_str2 [DUT3 Send "display bgp peer l2vpn evpn"]  
+		expr [regexp "1::1&#92;&#92;s+100.*?Established" $info_str1] && [regexp "3::3&#92;&#92;s+100.*?Established" $info_str2] passed!
+[2026-05-21 03:34:11] [Check] [info] Index: 4.1
+Description: 配置完成后，在PE设备上执行display bgp peer vpnv4命令，可以看到PE之间的BGP对等体关系已建立，并达到Established状态
+Result: passed
+[2026-05-21 03:34:11] [Step] [info] Index: 5
+Description: 测试步骤5：在PE设备上执行display ip routing-table vpn-instance命令，可以看到去往对端CE的路由，并且路由下一跳值为End.DT4 SID的Locator
+[2026-05-21 03:34:13] [GENERAL] [info] Custom check arguments set info_str1 [DUT1 Send "display ip routing-table vpn-instance vpn1"]
+		set info_str2 [DUT3 Send "display ip routing-table vpn-instance vpn1"]  
+		expr [regexp -nocase "2.2.2.2/32&#92;&#92;s+BGP&#92;&#92;s+255&#92;&#92;s+0&#92;&#92;s+200::&#92;&#92;s+$int0" $info_str1] && [regexp -nocase "1.1.1.1/32&#92;&#92;s+BGP&#92;&#92;s+255&#92;&#92;s+0&#92;&#92;s+100::&#92;&#92;s+$int1" $info_str2] failed!
+[2026-05-21 03:34:13] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:34:19] [GENERAL] [info] Custom check arguments set info_str1 [DUT1 Send "display ip routing-table vpn-instance vpn1"]
+		set info_str2 [DUT3 Send "display ip routing-table vpn-instance vpn1"]  
+		expr [regexp -nocase "2.2.2.2/32&#92;&#92;s+BGP&#92;&#92;s+255&#92;&#92;s+0&#92;&#92;s+200::&#92;&#92;s+$int0" $info_str1] && [regexp -nocase "1.1.1.1/32&#92;&#92;s+BGP&#92;&#92;s+255&#92;&#92;s+0&#92;&#92;s+100::&#92;&#92;s+$int1" $info_str2] failed!
+[2026-05-21 03:34:19] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:34:24] [GENERAL] [info] Custom check arguments set info_str1 [DUT1 Send "display ip routing-table vpn-instance vpn1"]
+		set info_str2 [DUT3 Send "display ip routing-table vpn-instance vpn1"]  
+		expr [regexp -nocase "2.2.2.2/32&#92;&#92;s+BGP&#92;&#92;s+255&#92;&#92;s+0&#92;&#92;s+200::&#92;&#92;s+$int0" $info_str1] && [regexp -nocase "1.1.1.1/32&#92;&#92;s+BGP&#92;&#92;s+255&#92;&#92;s+0&#92;&#92;s+100::&#92;&#92;s+$int1" $info_str2] failed!
+[2026-05-21 03:34:24] [Check] [info] Index: 5.1
+Description: 在PE设备上执行display ip routing-table vpn-instance命令，可以看到去往对端CE的路由，并且路由下一跳值为End.DT4 SID的Locator
+Result: failed
+[2026-05-21 03:34:24] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "在PE设备上执行display ip routing-table vpn-instance命令结果:&#92;n DUT1:&#92;n $info_str1 &#92;n  DUT3:&#92;n $info_str2 &#92;n"
+[2026-05-21 03:34:24] [GENERAL] [info] 测试调试信息：  在PE设备上执行display ip routing-table vpn-instance命令结果:
+ DUT1:
+ 
+Destinations : 10       Routes : 10
+
+
+
+Flags:  B:Black hole route  D:Download to fib  E:ECMP backup route  R:Relay
+
+        T:To vpn-instance
+
+
+
+Destination/Mask   Proto   Pre Cost        Flags   NextHop         Interface
+
+0.0.0.0/32         Direct  0   0           D       127.0.0.1       InLoop0
+
+1.1.1.1/32         BGP     255 0           DR      206.121.250.50  XGE2/0/3
+
+2.2.2.2/32         BGP     255 0           DR      200::105        SRv6 BE(XGE2/0/9)
+
+127.0.0.0/8        Direct  0   0           D       127.0.0.1       InLoop0
+
+127.0.0.1/32       Direct  0   0           D       127.0.0.1       InLoop0
+
+127.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0
+
+206.121.0.0/16     Direct  0   0           D       206.121.0.1     XGE2/0/3
+
+206.121.0.1/32     Direct  0   0           D       127.0.0.1       XGE2/0/3
+
+206.121.255.255/32 Direct  0   0           D       206.121.0.1     XGE2/0/3
+
+255.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0 
+  DUT3:
+ 
+Destinations : 10       Routes : 10
+
+
+
+Flags:  B:Black hole route  D:Download to fib  E:ECMP backup route  R:Relay
+
+        T:To vpn-instance
+
+
+
+Destination/Mask   Proto   Pre Cost        Flags   NextHop         Interface
+
+0.0.0.0/32         Direct  0   0           D       127.0.0.1       InLoop0
+
+1.1.1.1/32         BGP     255 0           DR      100::105        SRv6 BE(XGE2/0/7)
+
+2.2.2.2/32         BGP     255 0           DR      208.223.0.1     XGE2/0/4
+
+127.0.0.0/8        Direct  0   0           D       127.0.0.1       InLoop0
+
+127.0.0.1/32       Direct  0   0           D       127.0.0.1       InLoop0
+
+127.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0
+
+208.223.0.0/16     Direct  0   0           D       208.223.230.124 XGE2/0/4
+
+208.223.230.124/32 Direct  0   0           D       127.0.0.1       XGE2/0/4
+
+208.223.255.255/32 Direct  0   0           D       208.223.230.124 XGE2/0/4
+
+255.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0
+[2026-05-21 03:34:24] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+int0: XGE2/0/9
+info_str1: 
+Destinations : 10       Routes : 10
+
+
+
+Flags:  B:Black hole route  D:Download to fib  E:ECMP backup route  R:Relay
+
+        T:To vpn-instance
+
+
+
+Destination/Mask   Proto   Pre Cost        Flags   NextHop         Interface
+
+0.0.0.0/32         Direct  0   0           D       127.0.0.1       InLoop0
+
+1.1.1.1/32         BGP     255 0           DR      206.121.250.50  XGE2/0/3
+
+2.2.2.2/32         BGP     255 0           DR      200::105        SRv6 BE(XGE2/0/9)
+
+127.0.0.0/8        Direct  0   0           D       127.0.0.1       InLoop0
+
+127.0.0.1/32       Direct  0   0           D       127.0.0.1       InLoop0
+
+127.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0
+
+206.121.0.0/16     Direct  0   0           D       206.121.0.1     XGE2/0/3
+
+206.121.0.1/32     Direct  0   0           D       127.0.0.1       XGE2/0/3
+
+206.121.255.255/32 Direct  0   0           D       206.121.0.1     XGE2/0/3
+
+255.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0
+int1: XGE2/0/7
+info_str2: 
+Destinations : 10       Routes : 10
+
+
+
+Flags:  B:Black hole route  D:Download to fib  E:ECMP backup route  R:Relay
+
+        T:To vpn-instance
+
+
+
+Destination/Mask   Proto   Pre Cost        Flags   NextHop         Interface
+
+0.0.0.0/32         Direct  0   0           D       127.0.0.1       InLoop0
+
+1.1.1.1/32         BGP     255 0           DR      100::105        SRv6 BE(XGE2/0/7)
+
+2.2.2.2/32         BGP     255 0           DR      208.223.0.1     XGE2/0/4
+
+127.0.0.0/8        Direct  0   0           D       127.0.0.1       InLoop0
+
+127.0.0.1/32       Direct  0   0           D       127.0.0.1       InLoop0
+
+127.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0
+
+208.223.0.0/16     Direct  0   0           D       208.223.230.124 XGE2/0/4
+
+208.223.230.124/32 Direct  0   0           D       127.0.0.1       XGE2/0/4
+
+208.223.255.255/32 Direct  0   0           D       208.223.230.124 XGE2/0/4
+
+255.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0
+[2026-05-21 03:34:24] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ip routing-table vpn-instance vpn1, screen: display ip routing-table vpn-instance vpn1Destinations : 10       Routes : 10Flags:  B:Black hole route  D:Download to fib  E:ECMP backup route  R:Relay        T:To vpn-instanceDestination/Mask   Proto   Pre Cost        Flags   NextHop         Interface0.0.0.0/32         Direct  0   0           D       127.0.0.1       InLoop01.1.1.1/32         BGP     255 0           DR      206.121.250.50  XGE2/0/32.2.2.2/32         BGP     255 0           DR      200::105        SRv6 BE(XGE2/0/9)127.0.0.0/8        Direct  0   0           D       127.0.0.1       InLoop0127.0.0.1/32       Direct  0   0           D       127.0.0.1       InLoop0127.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0206.121.0.0/16     Direct  0   0           D       206.121.0.1     XGE2/0/3206.121.0.1/32     Direct  0   0           D       127.0.0.1       XGE2/0/3206.121.255.255/32 Direct  0   0           D       206.121.0.1     XGE2/0/3255.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0<H3C>}
+
+{::DUT3 cmd: display ip routing-table vpn-instance vpn1, screen: display ip routing-table vpn-instance vpn1Destinations : 10       Routes : 10Flags:  B:Black hole route  D:Download to fib  E:ECMP backup route  R:Relay        T:To vpn-instanceDestination/Mask   Proto   Pre Cost        Flags   NextHop         Interface0.0.0.0/32         Direct  0   0           D       127.0.0.1       InLoop01.1.1.1/32         BGP     255 0           DR      100::105        SRv6 BE(XGE2/0/7)2.2.2.2/32         BGP     255 0           DR      208.223.0.1     XGE2/0/4127.0.0.0/8        Direct  0   0           D       127.0.0.1       InLoop0127.0.0.1/32       Direct  0   0           D       127.0.0.1       InLoop0127.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0208.223.0.0/16     Direct  0   0           D       208.223.230.124 XGE2/0/4208.223.230.124/32 Direct  0   0           D       127.0.0.1       XGE2/0/4208.223.255.255/32 Direct  0   0           D       208.223.230.124 XGE2/0/4255.255.255.255/32 Direct  0   0           D       127.0.0.1       InLoop0<H3C>}
+[2026-05-21 03:34:24] [Step] [info] Index: 6
+Description: 测试步骤6：采用HBH方式在网络切片报文中封装Slice ID，且为End类型SRv6 SID
+[2026-05-21 03:34:28] [GENERAL] [info] 03:34:28 : WAIT等待 5s...
+[2026-05-21 03:34:28] [Check] [info] Index: 6.1
+Description: 指定network-slice ID与出接口的网络切片通道ID不一致，且不指定force-match-slice，检测SRv6转发路径的连通性
+Result: skip
+[2026-05-21 03:34:30] [GENERAL] [info] 03:34:30 : WAIT等待 5s...
+[2026-05-21 03:34:30] [Check] [info] Index: 6.2
+Description: 指定network-slice ID与出接口的主接口网络切片通道ID一致，且指定force-match-slice，检测SRv6转发路径的连通性
+Result: skip
+[2026-05-21 03:34:33] [GENERAL] [info] 03:34:33 : WAIT等待 5s...
+[2026-05-21 03:34:33] [Check] [info] Index: 6.3
+Description: 指定network-slice ID与出接口的子接口网络切片通道ID一致，且指定force-match-slice，检测SRv6转发路径的连通性
+Result: skip
+[2026-05-21 03:34:35] [GENERAL] [info] 03:34:35 : WAIT等待 5s...
+[2026-05-21 03:34:35] [Check] [info] Index: 6.4
+Description: 指定network-slice ID与出接口的子接口网络切片通道ID一致，且指定force-match-slice，检测SRv6转发路径的连通性
+Result: skip
+[2026-05-21 03:34:38] [GENERAL] [info] 03:34:38 : WAIT等待 5s...
+[2026-05-21 03:34:38] [Check] [info] Index: 6.5
+Description: 指定network-slice ID为最大值4294967295与出接口的网络切片通道ID不一致，且不指定force-match-slice，检测SRv6转发路径的连通性
+Result: skip
+[2026-05-21 03:35:16] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:16] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:16] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:35:17] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 03:35:17] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:35:17] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:35:21] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:21] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:21] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:35:22] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 03:35:22] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:35:22] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:35:26] [GENERAL] [info] 逻辑设备 DUT5 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:26] [GENERAL] [info] 逻辑设备 DUT5 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:26] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:35:27] [GENERAL] [info] 逻辑设备 DUT5 kernel信息无变化，通过检查。
+[2026-05-21 03:35:27] [GENERAL] [info] 逻辑设备 DUT5 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:35:27] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:35:33] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:33] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:33] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:35:35] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:35:35] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:35:35] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:35:38] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:38] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:35:38] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:35:40] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:35:40] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:35:40] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:35:55] [GENERAL] [info] 
+[2026-05-21 03:35:55] [TestCase] [info] CHECK项执行时间: 14.001s
+[2026-05-21 03:35:55] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:35:55] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 03:35:55] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:35:55] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:35:55] [Device] [info] 设备窗口日志:
+[2026-05-21 03:35:55] [Device] [info] DUT3: <a href="DUT1_231684_42044558_20260521033126.log" target="_blank">DUT1_231684_42044558_20260521033126</a><div>&nbsp;</div>
+DUT4: <a href="DUT3_231684_42044558_20260521033131.log" target="_blank">DUT3_231684_42044558_20260521033131</a><div>&nbsp;</div>
+DUT5: <a href="DUT2_231684_42044558_20260521033136.log" target="_blank">DUT2_231684_42044558_20260521033136</a><div>&nbsp;</div>
+DUT1: <a href="DUT5_231684_42044558_20260521033141.log" target="_blank">DUT5_231684_42044558_20260521033141</a><div>&nbsp;</div>
+DUT2: <a href="DUT4_231684_42044558_20260521033145.log" target="_blank">DUT4_231684_42044558_20260521033145</a><div>&nbsp;</div>
+[2026-05-21 03:35:55] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPV6-Ping_20.1.12.8.2.11.3_4_20260521033126.xml" target="_blank">TestMaster_IPV6-Ping_20.1.12.8.2.11.3_4_20260521033126</a><div>&nbsp;</div>
+[2026-05-21 03:35:55] [GENERAL] [info] TestCase End

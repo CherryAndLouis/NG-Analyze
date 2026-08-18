@@ -1,0 +1,361 @@
+[2026-05-21 03:32:36] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:32:36] [TestCase] [info] Index: 20.1.9.8.2.1.1.2_2
+Title: IPv6 to IPv4目的地址NAT64前缀转换测试
+Level: 3
+Weight: 5
+Module: AFT
+Type: FUN
+Design: 如果IPV6侧发起的首报文目的地址符合NAT64前缀地址格式，则可以直接从该IPV6地址中提取ipv4地址完成转换，且只转地址，不转端口
+Author: gaoyingpeng 17230
+Limitation: 适用于ComwareV7设备
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/55b76886/AFT_20.1.9.8_2.topo/231684/30.1.9.08_AFT/AFT_20.1.9.8.2.1.1.2_1_1_2.tcl
+[2026-05-21 03:32:36] [Topology] [info] Name: AFT_20.1.9.8_2
+Description: DUT CmwV9Device
+	SMB  TestInstrument
+	
+	link1, DUT PORT3,SMB PORT3,p2p
+	link2, DUT PORT4,SMB PORT4,p2p
+Picture: ./topos/AFT_20.1.9_20260521033146.png
+Map: DUT <===> DUT [10.144.41.226:20784]
+  PORT3 <----> GigabitEthernet2/0/0*
+  PORT4 <----> GigabitEthernet2/0/1*
+SMB <===> TestMaster_41_228 [10.144.41.228]
+  PORT3 <----> GigabitEthernet0/0/3/C*
+  PORT4 <----> GigabitEthernet0/0/4/C*
+
+Alias: 
+[2026-05-21 03:32:40] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231684_42045222 成功！
+[2026-05-21 03:32:41] [Device] [info] DUT ( DUT ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:32:42] [Device] [info] 设备版本信息:
+[2026-05-21 03:32:42] [Device] [info] DUT: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:32:42] [Device] [info] 接口状态信息:
+[2026-05-21 03:32:42] [Device] [info] DUT: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+GE2/0/0                           UP   UP       144.62.224.1      
+
+GE2/0/1                           UP   UP       148.251.244.1     
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+Vlan2000                          DOWN DOWN     --                
+
+Vlan2001                          DOWN DOWN     --                
+
+vSys1                             UP   UP(s)    --                
+
+
+[2026-05-21 03:32:42] [TestCase] [info] Execute: <a href="AFT_20.1.9.8_setup_2_20260521033146.xml" target="_blank"> AFT_20.1.9.8_Setup_2.tcl</a>
+Result: --
+[2026-05-21 03:33:02] [Step] [info] Index: 1
+Description: 步骤0
+[2026-05-21 03:33:02] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -TmtPkt tmtpkt1
+            SMB.PORT4 GetPortInfo -RcvPkt rcvpkt2
+            expr $rcvpkt2>=$tmtpkt1 passed!
+[2026-05-21 03:33:02] [Check] [info] Index: 1.1
+Description: 流量能通
+Result: passed
+[2026-05-21 03:33:12] [Step] [info] Index: 2
+Description: 步骤1，使用SMB构造IPv6报文，目的地址分别使用长度为32、40、48、56、64、96位的NAT64前缀，从SMB P3发送匹配AFT配置的UDP报文转换后的目的地址为SMB P4，
+        可以看到SMB P4可以正确收到所有报文，DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:33:27] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -TmtPkt tmtpkt1
+            SMB.PORT4 GetPortInfo -RcvTrig rcvpkt2
+            expr abs($tmtpkt1-$pktcnt)<=6 && abs($rcvpkt2-$pktcnt)<=6 passed!
+[2026-05-21 03:33:27] [Check] [info] Index: 2.1
+Description: 报文被DUT转换
+Result: passed
+[2026-05-21 03:33:29] [GENERAL] [info] Custom check arguments DUT getAftAddrMappingInfo -ipv6SrcIP srcAddr6 -ipv6DesIP desAddr6
+            DUT getAftAddrMappingInfo -ipv4SrcIP srcAddr4 -ipv4DesIP desAddr4
+            expr [string equal -nocase $srcAddr6 $addr6(SMB,PORT3)] && [string equal -nocase $desAddr6 $ipv6addr2] &&  [string equal -nocase $srcAddr4 $ipv4addr2] && [string equal -nocase $desAddr4 $addr(SMB,PORT4)] passed!
+[2026-05-21 03:33:29] [Check] [info] Index: 2.2
+Description: 查看AFT转换表项信息正确
+Result: passed
+[2026-05-21 03:33:29] [GENERAL] [info] Custom check arguments #获取SMB4所抓报文
+            set chk_pkt [SMB.PORT4 ReturnCapturePkt 0]
+            set str1 [lrange $chk_pkt 34 35]
+            set str2 [lrange $chk_pkt 36 37]
+            set Sport [join $str1 {}]
+            set Dport [join $str2 {}]
+            expr [string equal -nocase $Dport  $DestPort ] && [string equal -nocase $Sport  $SrcPort ] passed!
+[2026-05-21 03:33:29] [Check] [info] Index: 2.3
+Description: 查看报文，未对报文端口进行转换
+Result: passed
+[2026-05-21 03:33:29] [Step] [info] Index: 3
+Description: 步骤2，使用SMB构造IPv4报文，从SMB P4发送，反向匹配步骤2生成的会话,SMB P3可以正确收到所有报文，IPv4报文能够匹配步骤2生成的会话被正确转换为IPv6报文，各字段转换准确无误，会话反向报文统计计数加一
+[2026-05-21 03:33:46] [GENERAL] [info] Custom check arguments #发送流量
+            SMB.PORT4 Run
+            SMB.PORT4 WaitFor_TxStop
+            SMB.PORT3 GetPortInfo -RcvTrig rcvpkt2
+            SMB.PORT4 GetPortInfo -TmtPkt tmtpkt1
+            expr abs($tmtpkt1-$pktcnt)<=10 && abs($rcvpkt2-$pktcnt)<=10 passed!
+[2026-05-21 03:33:46] [Check] [info] Index: 3.1
+Description: DUT对报文源、目的地址进行了转换
+Result: passed
+[2026-05-21 03:33:48] [GENERAL] [info] Custom check arguments DUT getAftAddrMappingInfo -ipv6SrcIP srcAddr6 -ipv6DesIP desAddr6
+            DUT getAftAddrMappingInfo -ipv4SrcIP srcAddr4 -ipv4DesIP desAddr4
+            expr [string equal -nocase $srcAddr6 $ipv6addr2] && [string equal -nocase $desAddr6 $addr6(SMB,PORT3)] &&  [string equal -nocase $srcAddr4 $addr(SMB,PORT4)] && [string equal -nocase $desAddr4 $ipv4addr2] passed!
+[2026-05-21 03:33:48] [Check] [info] Index: 3.2
+Description: 检查AFT转换表项信息正确
+Result: passed
+[2026-05-21 03:33:49] [GENERAL] [info] Custom check arguments DUT getSessionStatistics -slotNum 0 -rcvUDPPkt rcvPktCnt
+            set rcvPktCnt1 [lindex $rcvPktCnt 0]
+            expr abs($rcvPktCnt1-2*$pktcnt)<2 failed!
+[2026-05-21 03:33:49] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 03:33:59] [GENERAL] [info] Custom check arguments DUT getSessionStatistics -slotNum 0 -rcvUDPPkt rcvPktCnt
+            set rcvPktCnt1 [lindex $rcvPktCnt 0]
+            expr abs($rcvPktCnt1-2*$pktcnt)<2 failed!
+[2026-05-21 03:33:59] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 03:34:10] [GENERAL] [info] Custom check arguments DUT getSessionStatistics -slotNum 0 -rcvUDPPkt rcvPktCnt
+            set rcvPktCnt1 [lindex $rcvPktCnt 0]
+            expr abs($rcvPktCnt1-2*$pktcnt)<2 failed!
+[2026-05-21 03:34:10] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 03:34:21] [GENERAL] [info] Custom check arguments DUT getSessionStatistics -slotNum 0 -rcvUDPPkt rcvPktCnt
+            set rcvPktCnt1 [lindex $rcvPktCnt 0]
+            expr abs($rcvPktCnt1-2*$pktcnt)<2 failed!
+[2026-05-21 03:34:21] [Check] [info] Index: 3.3
+Description: 会话反向报文统计正确
+Result: failed
+[2026-05-21 03:34:21] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "rcvUDPPkt:$rcvPktCnt $rcvPktCnt1"
+[2026-05-21 03:34:21] [GENERAL] [info] 测试调试信息：  rcvUDPPkt:0 0
+[2026-05-21 03:34:21] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+rcvPktCnt: 0
+rcvPktCnt1: 0
+pktcnt: 100
+[2026-05-21 03:34:21] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT cmd: display session statistics slot 0, screen: display session statistics slot 0CPU 0 on slot 0:Current sessions: 0          TCP sessions:                    0          UDP sessions:                    0         ICMP sessions:                    0       ICMPv6 sessions:                    0     UDP-Lite sessions:                    0         SCTP sessions:                    0         DCCP sessions:                    0        RAWIP sessions:                    0History average sessions per second:      Past hour: 0      Past 24 hours: 0      Past 30 days: 0History average session establishment rate:      Past hour: 0/s      Past 24 hours: 0/s      Past 30 days: 0/sCurrent relation-table entries: 0Session establishment rate: 0/s          TCP:                   0/s          UDP:                   0/s         ICMP:                   0/s       ICMPv6:                   0/s     UDP-Lite:                   0/s         SCTP:                   0/s         DCCP:                   0/s        RAWIP:                   0/sReceived TCP      :                   0 packets                    0 bytesReceived UDP      :                   0 packets                    0 bytesReceived ICMP     :                   0 packets                    0 bytesReceived ICMPv6   :                   0 packets                    0 bytesReceived UDP-Lite :                   0 packets                    0 bytesReceived SCTP     :                   0 packets                    0 bytesReceived DCCP     :                   0 packets                    0 bytesReceived RAWIP    :                   0 packets                    0 bytes[H3C]}
+[2026-05-21 03:34:24] [Step] [info] Index: 4
+Description: 步骤3，使用SMB构造IPv6报文，源地址使用长度为96位的General前缀，从SMB PORT3发送匹配AFT配置的UDP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:34:38] [Check] [info] Index: 4.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:34:38] [Check] [info] Index: 4.2
+Description: 抓包查看报文，未对源目的端口进行转换
+Result: skip
+[2026-05-21 03:34:38] [Check] [info] Index: 4.3
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:34:38] [Step] [info] Index: 5
+Description: 步骤4，使用SMB构造IPv4报文，从SMB PORT4发送，反向匹配步骤3生成的会话，SMB PORT3可以正确收到所有报文，IPv4报文能够匹配步骤3生成的会话被正确转换为IPv6报文， 各字段转换准确无误，会话反向报文统计计数增加对应的报文数目。
+[2026-05-21 03:34:41] [Check] [info] Index: 5.1
+Description: DUT对报文源、目的地址按照步骤3生成的会话进行了转换
+Result: skip
+[2026-05-21 03:34:41] [Check] [info] Index: 5.2
+Description: 会话反向报文统计正确
+Result: skip
+[2026-05-21 03:34:41] [Step] [info] Index: 6
+Description: 步骤5，使用SMB构造IPv6报文，源地址使用长度为96位的General前缀，从SMB PORT3发送匹配AFT配置的RAWIP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:35:00] [Check] [info] Index: 6.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:35:00] [Check] [info] Index: 6.2
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:35:00] [Step] [info] Index: 7
+Description: 步骤6，使用SMB构造IPv4报文，从SMB PORT4发送，反向匹配步骤3生成的会话，SMB PORT3可以正确收到所有报文，IPv4报文能够匹配步骤3生成的会话被正确转换为IPv6报文， 各字段转换准确无误，会话反向报文统计计数增加对应的报文数目。
+[2026-05-21 03:35:17] [Check] [info] Index: 7.1
+Description: DUT对报文源、目的地址按照步骤3生成的会话进行了转换
+Result: skip
+[2026-05-21 03:35:17] [Check] [info] Index: 7.2
+Description: 会话反向报文统计正确
+Result: skip
+[2026-05-21 03:35:21] [Step] [info] Index: 8
+Description: 步骤7，使用SMB构造IPv6报文，目的地址使用其他长度（除32位）的ivi前缀或不符合IVI格式的IPv6报文，从SMB PORT3发送匹配AFT配置的UDP、RAWIP等报文， 目的地址为SMB PORT4，报文不转换，查不到相关AFT转换表项
+[2026-05-21 03:35:37] [Check] [info] Index: 8.1
+Description: 报文不被DUT转换
+Result: skip
+[2026-05-21 03:35:37] [Check] [info] Index: 8.2
+Description: 检查AFT转换表项不存在
+Result: skip
+[2026-05-21 03:35:37] [Step] [info] Index: 9
+Description: 步骤8，使用SMB构造IPv6报文，源地址使用长度为32位的ivi前缀，从SMB PORT3发送匹配AFT配置的UDP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:35:51] [Check] [info] Index: 9.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:35:51] [Check] [info] Index: 9.2
+Description: 抓包查看报文，未对源目的端口进行转换
+Result: skip
+[2026-05-21 03:35:51] [Check] [info] Index: 9.3
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:35:51] [Step] [info] Index: 10
+Description: 步骤9，使用SMB构造IPv4报文，从SMB PORT4发送，反向匹配步骤3生成的会话，SMB PORT3可以正确收到所有报文，IPv4报文能够匹配步骤3生成的会话被正确转换为IPv6报文， 各字段转换准确无误，会话反向报文统计计数增加对应的报文数目。
+[2026-05-21 03:35:52] [Check] [info] Index: 10.1
+Description: DUT对报文源、目的地址按照步骤3生成的会话进行了转换
+Result: skip
+[2026-05-21 03:35:52] [Check] [info] Index: 10.2
+Description: 会话反向报文统计正确
+Result: skip
+[2026-05-21 03:35:52] [Step] [info] Index: 11
+Description: 步骤10，使用SMB构造IPv6报文，源地址使用长度为32位的ivi前缀，从SMB PORT3发送匹配AFT配置的RAWIP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:36:09] [Check] [info] Index: 11.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:36:09] [Check] [info] Index: 11.2
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:36:09] [Step] [info] Index: 12
+Description: 步骤11，使用SMB构造IPv4报文，从SMB PORT4发送，反向匹配步骤3生成的会话，SMB PORT3可以正确收到所有报文，IPv4报文能够匹配步骤3生成的会话被正确转换为IPv6报文， 各字段转换准确无误，会话反向报文统计计数增加对应的报文数目。
+[2026-05-21 03:36:25] [Check] [info] Index: 12.1
+Description: DUT对报文源、目的地址按照步骤3生成的会话进行了转换
+Result: skip
+[2026-05-21 03:36:25] [Check] [info] Index: 12.2
+Description: 会话反向报文统计正确
+Result: skip
+[2026-05-21 03:36:31] [Step] [info] Index: 13
+Description: 步骤12，使用SMB构造IPv6报文，从SMB PORT3发送匹配AFT配置的UDP、RAWIP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文，/
+        DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:36:46] [Check] [info] Index: 13.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:36:46] [Check] [info] Index: 13.2
+Description: 抓包查看报文，未对源目的端口进行转换
+Result: skip
+[2026-05-21 03:36:46] [Check] [info] Index: 13.3
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:37:03] [Check] [info] Index: 13.4
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:37:03] [Check] [info] Index: 13.5
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:37:10] [Step] [info] Index: 14
+Description: 步骤13，使用SMB构造IPv6报文，从SMB P3发送匹配AFT配置的UDP报文，转换后的目的地址为SMB P4，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:37:26] [Check] [info] Index: 14.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:37:26] [Check] [info] Index: 14.2
+Description: 抓包查看报文，未对源目的端口进行转换
+Result: skip
+[2026-05-21 03:37:26] [Check] [info] Index: 14.3
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:37:26] [Step] [info] Index: 15
+Description: 步骤14，使用SMB构造IPv6报文，源地址使用长度为32位的ivi前缀，从SMB PORT3发送匹配AFT配置的RAWIP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:37:40] [Check] [info] Index: 15.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:37:41] [Check] [info] Index: 15.2
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:37:46] [Step] [info] Index: 16
+Description: 步骤15，使用SMB构造IPv4报文，从SMB PORT3发送匹配AFT配置的UDP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:38:02] [Check] [info] Index: 16.1
+Description: SMB PORT4正确收到所有报文，DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:38:02] [Check] [info] Index: 16.2
+Description: 抓包查看报文，未对源目的端口进行转换
+Result: skip
+[2026-05-21 03:38:02] [Check] [info] Index: 16.3
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:38:02] [Step] [info] Index: 17
+Description: 步骤16，使用SMB构造IPv6报文，从SMB PORT4发送，反向匹配步骤2生成的会话，SMB PORT3可以正确收到所有报文，IPv4报文能够匹配步骤2生成的会话被正确转换为IPv4报文， 各字段转换准确无误，会话反向报文统计计数增加对应的报文数目。
+[2026-05-21 03:38:17] [Check] [info] Index: 17.1
+Description: DUT对报文源、目的地址按照步骤2生成的会话进行了转换
+Result: skip
+[2026-05-21 03:38:17] [Check] [info] Index: 17.2
+Description: 会话反向报文统计正确
+Result: skip
+[2026-05-21 03:38:17] [Step] [info] Index: 18
+Description: 步骤17，使用SMB构造IPv4报文，从SMB PORT3发送匹配AFT配置的RAWIP等报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:38:34] [Check] [info] Index: 18.1
+Description: SMB PORT4正确收到所有报文，DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:38:34] [Check] [info] Index: 18.2
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:38:34] [Step] [info] Index: 19
+Description: 步骤18，使用SMB构造IPv6报文，从SMB PORT4发送，反向匹配步骤2生成的会话，SMB PORT3可以正确收到所有报文，IPv4报文能够匹配步骤2生成的会话被正确转换为IPv4报文， 各字段转换准确无误，会话反向报文统计计数增加对应的报文数目。
+[2026-05-21 03:38:49] [Check] [info] Index: 19.1
+Description: DUT对报文源、目的地址按照步骤2生成的会话进行了转换
+Result: skip
+[2026-05-21 03:38:49] [Check] [info] Index: 19.2
+Description: 会话反向报文统计正确
+Result: skip
+[2026-05-21 03:38:55] [Step] [info] Index: 20
+Description: 步骤19，使用SMB构造IPv4报文，从SMB P3发送匹配AFT配置的UDP报文，转换后的目的地址为SMB P4，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:38:57] [Check] [info] Index: 20.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:38:57] [Check] [info] Index: 20.2
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:38:57] [Step] [info] Index: 21
+Description: 步骤20，使用SMB构造IPv4报文，从SMB P3发送匹配AFT配置的RAWIP报文，转换后的目的地址为SMB P4，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:39:11] [Check] [info] Index: 21.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:39:11] [Check] [info] Index: 21.2
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:39:16] [Step] [info] Index: 22
+Description: 步骤21，使用SMB构造IPv4 UDP报文，从SMB PORT3发送匹配AFT配置的UDP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:39:30] [Check] [info] Index: 22.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:39:30] [Check] [info] Index: 22.2
+Description: 抓包查看报文，未对源目的端口进行转换
+Result: skip
+[2026-05-21 03:39:30] [Check] [info] Index: 22.3
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:39:30] [Step] [info] Index: 23
+Description: 步骤22，使用SMB构造IPv4报文，从SMB PORT3发送匹配AFT配置的RAWIP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:39:46] [Check] [info] Index: 23.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:39:46] [Check] [info] Index: 23.2
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:39:51] [Step] [info] Index: 24
+Description: 步骤23，使用SMB构造IPv4 UDP报文，从SMB PORT3发送匹配AFT配置的UDP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:39:52] [Check] [info] Index: 24.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:39:52] [Check] [info] Index: 24.2
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:39:52] [Step] [info] Index: 25
+Description: 步骤24，使用SMB构造IPv4报文，从SMB PORT3发送匹配AFT配置的RAWIP报文，转换后的目的地址为SMB PORT4，SMB PORT4可以正确收到所有报文， DUT使用AFT配置中的地址，对报文源、目的地址进行了转换，抓包查看报文，未对报文端口进行转换，报文校验和无误，可以查看到相关静态AFT转换表项
+[2026-05-21 03:40:08] [Check] [info] Index: 25.1
+Description: DUT对报文源、目的地址进行了转换
+Result: skip
+[2026-05-21 03:40:08] [Check] [info] Index: 25.2
+Description: 检查AFT转换表项信息正确
+Result: skip
+[2026-05-21 03:40:18] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:40:18] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:40:18] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:40:19] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-21 03:40:19] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:40:19] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:40:22] [TestCase] [info] Execute: <a href="AFT_20.1.9.8_Clear_2_20260521033228.xml" target="_blank"> AFT_20.1.9.8_Clear_2.tcl</a>
+Result: --
+[2026-05-21 03:40:22] [GENERAL] [info] 
+[2026-05-21 03:40:22] [TestCase] [info] CHECK项执行时间: 49.402s
+[2026-05-21 03:40:22] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:40:22] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 03:40:22] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:40:22] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:40:22] [Device] [info] 设备窗口日志:
+[2026-05-21 03:40:22] [Device] [info] DUT: <a href="DUT_231684_42045222_20260521033236.log" target="_blank">DUT_231684_42045222_20260521033236</a><div>&nbsp;</div>
+[2026-05-21 03:40:22] [TestInstrument] [info] TestMaster: <a href="TestMaster_AFT_20.1.9.8.2.1.1.2_1_1_2_20260521033236.xml" target="_blank">TestMaster_AFT_20.1.9.8.2.1.1.2_1_1_2_20260521033236</a><div>&nbsp;</div>
+[2026-05-21 03:40:22] [GENERAL] [info] TestCase End

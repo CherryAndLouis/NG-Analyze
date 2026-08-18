@@ -1,0 +1,22 @@
+{
+  "rack_list": [
+      {
+        "lab": "Comware平台测试_合肥_V9LAB",
+        "rack": ["nm18663", "nm18679"]
+        }
+  ],
+  "dut_list": [
+    {
+      "is_dut": "true",  
+      "type": "simware9",   
+      "version": "V9", 
+      "need_update": "False",  
+      "version_path": "" 
+    }
+  ],
+  "script_type": "ACT",
+  "version": "V9",
+  "product_info": "simware9",
+  "email_list": "17392@h3c.com",
+  "username": "l17392"
+}

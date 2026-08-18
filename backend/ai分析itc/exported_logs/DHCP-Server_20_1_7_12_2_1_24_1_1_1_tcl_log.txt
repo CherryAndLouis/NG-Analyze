@@ -1,0 +1,197 @@
+[2026-05-21 02:02:06] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:02:07] [TestCase] [info] Index: 20.1.7.12.2.2.7,20.1.7.12.2.2.4,20.1.7.11.2.13,20.1.7.12.2.3.1,20.1.7.12.2.12,20.1.7.12.2.13,20.1.7.11.2.7,20.1.7.11.2.9,20.1.7.11.2.10
+Title: 支持地址池配置从网段
+Level: 3
+Weight: 3
+Module: DHCP-Server
+Type: FUNCTION
+Design: 一个地址池下可以且只能配置一个主网段可以配置多个从网段，当主网段没有可用的租约时可以分配从网段的地址,地址池中不能同时存在class range/address range配置和从网段配置
+Author: 朱尧贞 2012-12-05 modify by yueyunhao ys3834 for Wirelss modify by zhoutianyi 07536 2023/11/28
+Limitation: CCmwV7
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/e3899ed4/DHCP-Server_20.1.7.12_1.topo/231684/30.1.7.12_DHCP-Server/DHCP-Server_20.1.7.12.2.1.24_1_1_1.tcl
+[2026-05-21 02:02:07] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:02:07] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:02:07] [GENERAL] [info] Cannot find diagnosis file for current module "DHCP-Server",
+which is "/dhcp-server.dwf"!
+[2026-05-21 02:02:07] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:02:07] [GENERAL] [info] 逻辑设备列表
+DUT1 DUT2
+[2026-05-21 02:02:07] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 02:02:07] [GENERAL] [info] 逻辑连接设备列表
+DUT1 DUT2
+[2026-05-21 02:02:07] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 PORT3 DUT2 PORT1
+[2026-05-21 02:02:07] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT3 {}} DUT2 {PORT1 {}}
+[2026-05-21 02:02:07] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT3 DUT2 PORT1}
+[2026-05-21 02:02:07] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-21 02:02:07] [GENERAL] [info] 逻辑连接限制列表
+0 p2p
+[2026-05-21 02:02:07] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 02:02:07] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 02:02:07] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 02:02:07] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT3 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)}"
+[2026-05-21 02:02:07] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 02:02:07] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 02:02:07] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:02:07] [GENERAL] [info] topo_find called!
+[2026-05-21 02:02:07] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:02:09] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:02:09] [Topology] [info] Name: DHCP-Server_20.1.7.12_1.topo
+Description: DUT1          CmwV9Device
+DUT2        CmwV9Device
+link1, DUT1 PORT3, DUT2 PORT1, p2p
+Picture: ./topos/DHCP-Server_20.1.7.12_1_20260521020207.png
+Map: DUT1 <===> DUT2 [10.137.39.36:20160]
+  PORT3 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT1 [10.137.39.36:20144]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 02:02:09] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:02:12] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42044168 成功！
+[2026-05-21 02:02:14] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:02:14] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "196.208.0.1/16 3C0A:9651:246E:47B7::1/64"
+[2026-05-21 02:02:27] [GENERAL] [info] Config IP address 196.208.0.1/16 on interface Vlan-Interface2001.
+[2026-05-21 02:02:28] [GENERAL] [info] Config IP address 3C0A:9651:246E:47B7::1/64 on interface Vlan-Interface2001.
+[2026-05-21 02:02:35] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:02:35] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 02:02:38] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42044168 成功！
+[2026-05-21 02:02:40] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:02:40] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "196.208.27.16/16 3C0A:9651:246E:47B7:ECC5:20DD:77D4:959B/64"
+[2026-05-21 02:02:52] [GENERAL] [info] Config IP address 196.208.27.16/16 on interface Vlan-Interface2000.
+[2026-05-21 02:02:53] [GENERAL] [info] Config IP address 3C0A:9651:246E:47B7:ECC5:20DD:77D4:959B/64 on interface Vlan-Interface2000.
+[2026-05-21 02:03:00] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 02:03:00] [Device] [info] 设备版本信息:
+[2026-05-21 02:03:00] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:03:04] [Step] [info] Index: 1
+Description: STEP123:DUT1建绑定地址池test1,绑定一地址,如:120.0.0.200和任意MAC或者CLIENT ID,CLIENT动态获取地址
+[2026-05-21 02:03:10] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-dhcp-pool-test2]static-bind ip-address 131.0.0.200 mask 255.255.255.0 client-identifier 3032-3033-2d30-3230-332d-3035-3036-4574-6865-726e-6574-3123-31
+[2026-05-21 02:03:10] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setDhcpServerIpPoolStaticBind >> Command has been executed failed !
+[2026-05-21 02:03:14] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+               #取该地址的网段
+               set client_p1_network [::ipaddress::rtEntry_network $priIP]
+               #取该地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+               #取该地址条目的地址
+               set client_p1_address [::ipaddress::rtEntry_address $priIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:03:14] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:03:25] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP priIP
+               #取该地址的网段
+               set client_p1_network [::ipaddress::rtEntry_network $priIP]
+               #取该地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+               #取该地址条目的地址
+               set client_p1_address [::ipaddress::rtEntry_address $priIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 02:03:25] [Check] [info] Index: 1.1
+Description: Client获取到地址池的地址
+Result: passed
+[2026-05-21 02:03:25] [Check] [info] Index: 1.2
+Description: 该地址不是131.0.0.200
+Result: passed
+[2026-05-21 02:03:25] [Step] [info] Index: 2
+Description: STEP4:查看DUT1上的地址绑定信息
+[2026-05-21 02:03:25] [GENERAL] [info] Custom check arguments expr [DUT1 chkDhcpServerIpInUse -ip $client_p1_address]==1 passed!
+[2026-05-21 02:03:25] [Check] [info] Index: 2.1
+Description: 地址绑定信息中,有Client已获取IP地址的信息
+Result: passed
+[2026-05-21 02:03:26] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> dhcp ip-in-use entry "131.0.0.200  NOT " not found!
+[2026-05-21 02:03:26] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> DHCP server used ip info is:
+[2026-05-21 02:03:26] [GENERAL] [info] Custom check arguments expr [DUT1 chkDhcpServerIpInUse -ip $static_address -expire "NOT Used"]==1 failed!
+[2026-05-21 02:03:26] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:03:31] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> dhcp ip-in-use entry "131.0.0.200  NOT " not found!
+[2026-05-21 02:03:31] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> DHCP server used ip info is:
+[2026-05-21 02:03:31] [GENERAL] [info] Custom check arguments expr [DUT1 chkDhcpServerIpInUse -ip $static_address -expire "NOT Used"]==1 failed!
+[2026-05-21 02:03:31] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:03:36] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> dhcp ip-in-use entry "131.0.0.200  NOT " not found!
+[2026-05-21 02:03:36] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> DHCP server used ip info is:
+[2026-05-21 02:03:36] [GENERAL] [info] Custom check arguments expr [DUT1 chkDhcpServerIpInUse -ip $static_address -expire "NOT Used"]==1 failed!
+[2026-05-21 02:03:36] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:03:42] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> dhcp ip-in-use entry "131.0.0.200  NOT " not found!
+[2026-05-21 02:03:42] [Device] [notice] DUT1 ( DUT2 ) : CIPApplicationFeature::chkDhcpServerIpInUse >>> DHCP server used ip info is:
+[2026-05-21 02:03:42] [GENERAL] [info] Custom check arguments expr [DUT1 chkDhcpServerIpInUse -ip $static_address -expire "NOT Used"]==1 failed!
+[2026-05-21 02:03:42] [Check] [info] Index: 2.2
+Description: 地址绑定信息中,有静态绑定IP地址,且租期为NOT Used
+Result: failed
+[2026-05-21 02:03:42] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "static_address:$static_address"
+[2026-05-21 02:03:42] [GENERAL] [info] 测试调试信息：  static_address:131.0.0.200
+[2026-05-21 02:03:42] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+static_address: 131.0.0.200
+[2026-05-21 02:03:42] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display dhcp server ip-in-use, screen: display dhcp server ip-in-useIP address       Client-identifier/    Lease expiration      Type                 Hardware address131.0.0.2        0031-3265-662e-3864-  May 21 02:05:01 2026  Auto(C)                             3766-2e62-3463-342d-                                                            4745-322f-302f-30                                              [H3C-dhcp-pool-test2]}
+[2026-05-21 02:03:42] [Step] [info] Index: 3
+Description: STEP56:在test1下绑定IP地址120.0.0.200和Client的Client ID,CLIENT释放地址再次重新获取
+[2026-05-21 02:03:44] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-dhcp-pool-test2]static-bind ip-address 131.0.0.200 mask 255.255.255.0 client-identifier 0031-3265-662e-3864-3766-2e62-3463-342d-4745-322f-302f-30
+[2026-05-21 02:03:44] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setDhcpServerIpPoolStaticBind >> Command has been executed failed !
+[2026-05-21 02:03:47] [Check] [info] Index: 3.1
+Description: Client获取到静态绑定地址120.0.0.200
+Result: skip
+[2026-05-21 02:03:47] [Step] [info] Index: 4
+Description: STEP7:将地址120.0.0.200放入禁止分配地址列表，同时在地址池test1下修改静态绑定关系，将IP地址120.0.0.200绑定到另外一个MAC地址或者Client ID，使Client1重新申请地址
+[2026-05-21 02:03:51] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-dhcp-pool-test2]static-bind ip-address 131.0.0.200 mask 255.255.255.0 client-identifier 3032-3033-2d30-3230-332d-3035-3036-4574-6865-726e-6574-3123-31
+[2026-05-21 02:03:51] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setDhcpServerIpPoolStaticBind >> Command has been executed failed !
+[2026-05-21 02:03:53] [Check] [info] Index: 4.1
+Description: Client成功获取到地址池的地址
+Result: skip
+[2026-05-21 02:04:02] [Step] [info] Index: 5
+Description: STEP12345:配置DHCP―Server,建绑定地址池和全局地址池,并保留一段IP,在绑定池绑定一个IP和CLIENT接口的clientID,该地址在保留地址范围内,Client动态申请地址
+[2026-05-21 02:04:10] [Check] [info] Index: 5.1
+Description: CLIENT能够动态获取IP地址
+Result: skip
+[2026-05-21 02:04:10] [GENERAL] [error] Error occured in step 5 with description "STEP12345:配置DHCP―Server,建绑定地址池和全局地址池,并保留一段IP,在绑定池绑定一个IP和CLIENT接口的clientID,该地址在保留地址范围内,Client动态申请地址"!
+can't read "addrIP": no such variable
+The code of step 5 is invalid!
+[2026-05-21 02:04:10] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 5 with description "STEP12345:配置DHCP―Server,建绑定地址池和全局地址池,并保留一段IP,在绑定池绑定一个IP和CLIENT接口的clientID,该地址在保留地址范围内,Client动态申请地址"!
+can't read "addrIP": no such variable
+The code of step 5 is invalid!
+[2026-05-21 02:04:10] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231684/e3899ed4/DHCP-Server_20.1.7.12_1.topo/231684/30.1.7.12_DHCP-Server/DHCP-Server_20.1.7.12.2.1.24_1_1_1.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 5 with description "STEP12345:配置DHCP―Server,建绑定地址池和全局地址池,并保留一段IP,在绑定池绑定一个IP和CLIENT接口的clientID,该地址在保留地址范围内,Client动态申请地址"!
+can't read "addrIP": no such variable
+The code of step 5 is invalid!
+[2026-05-21 02:04:16] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:04:16] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:04:16] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:04:17] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:04:17] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:04:17] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:04:23] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:04:23] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:04:23] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:04:24] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:04:24] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:04:24] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:04:26] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 02:04:26] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{dhcp enable} {dhcp server forbidden-ip 131.0.0.1 131.0.0.20} {dhcp server ip-pool test1} {dhcp server ip-pool test1?gateway-list 131.0.0.1} {dhcp server ip-pool test1?network 131.0.0.0 mask 255.255.255.0} {dhcp server ip-pool test1?dns-list 131.0.0.250} {dhcp server ip-pool test1?domain-name h3c.com.cn} {dhcp server ip-pool test1?expired day 0 hour 0 minute 8} {interface GigabitEthernet2/0/0?ip address 131.0.0.1 255.255.255.0}".
+[2026-05-21 02:04:26] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{interface GigabitEthernet2/0/0?ip address 196.208.0.1 255.255.0.0}".
+[2026-05-21 02:04:29] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-21 02:04:29] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{dhcp enable} {interface GigabitEthernet2/0/0?ip address dhcp-alloc}".
+[2026-05-21 02:04:29] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "{interface GigabitEthernet2/0/0?ip address 196.208.27.16 255.255.0.0}".
+[2026-05-21 02:04:30] [TestCase] [info] 测试结论: ER
+[2026-05-21 02:04:30] [TestCase] [info] ERROR: 2
+WARNING: 9
+NOTICE: 8
+[2026-05-21 02:04:30] [TestCase] [info] 配置清除: No
+[2026-05-21 02:04:30] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:04:30] [Device] [info] 设备窗口日志:
+[2026-05-21 02:04:30] [Device] [info] DUT1: <a href="DUT2_231684_42044168_20260521020214.log" target="_blank">DUT2_231684_42044168_20260521020214</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42044168_20260521020240.log" target="_blank">DUT1_231684_42044168_20260521020240</a><div>&nbsp;</div>
+[2026-05-21 02:04:30] [TestInstrument] [info] TestMaster: <a href="TestMaster_DHCP-Server_20.1.7.12.2.1.24_1_1_1_20260521020206.xml" target="_blank">TestMaster_DHCP-Server_20.1.7.12.2.1.24_1_1_1_20260521020206</a><div>&nbsp;</div>
+[2026-05-21 02:04:30] [GENERAL] [info] TestCase End

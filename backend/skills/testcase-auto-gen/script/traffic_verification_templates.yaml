@@ -1,0 +1,1292 @@
+# traffic_verification_templates.yaml
+# 流量验证模板库 - 按领域组织
+# 创建日期: 2024-04-13
+# 目的: 为测试用例生成提供流量验证指导，增强业务验证能力
+# 版本: 1.0-MVP (包含4个核心领域)
+
+templates:
+  # ============================================
+  # 路由协议类 (P0优先级)
+  # ============================================
+  bgp:
+    principle: "BGP验证通过配置检查（display命令）+ 流量测试验证路由学习与转发。协议仿真使用H3C设备对仿（DUT1/DUT2），测试仪只用于L23流量验证"
+
+    # 测试仪接口映射（只用流量，不使用协议仿真）
+    tester_interfaces:
+      hlapi: []  # ⚠️ 不使用HLAPI协议仿真，BGP协议使用H3C设备对仿
+      l23_traffic:
+        - "CreateStreamBlock(name='traffic_test')"
+        - "ConfigureStream(srcIp, dstIp, protocol='ICMP', srcMac, dstMac)"
+        - "SetRate(pps=1000)"
+        - "RunTraffic()"
+        - "CheckPortStats(rx_pkts, tx_pkts, drop_rate, latency)"
+
+    # 验证场景（完整覆盖）
+    verification_scenarios:
+      # 场景1：基本路由学习与转发
+      - scenario: "BGP基本路由学习与流量转发验证"
+        complexity: "basic"
+        description: "验证BGP邻居建立、路由学习和流量转发（使用H3C设备对仿BGP协议）"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display bgp peer"
+            expected: "邻居状态为Established"
+          - step: 2  # ⭐ 直接流量验证（不使用协议仿真）
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "发送流量验证BGP路由可达性"
+            command: "从测试仪Port1发送1000个ICMP请求包到对端H3C设备发布的BGP路由网段（如10.20.1.0/24）"
+            expected_criteria: "接收≥1000个响应包，丢包率<1%，平均延迟<10ms"
+
+      # 场景2：BGP路由聚合验证
+      - scenario: "BGP路由聚合与流量转发验证"
+        complexity: "medium"
+        description: "验证路由聚合功能及聚合后的流量转发"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display bgp routing-table"
+            expected: "显示聚合路由和明细路由"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "验证聚合路由的流量转发"
+            command: "从测试仪Port1发送ICMP流量到聚合路由网段（如10.20.0.0/16）"
+            expected_criteria: "流量正确转发到聚合路由网段，丢包率<1%"
+
+      # 场景3：BGP收敛时间测试
+      - scenario: "BGP协议收敛与流量恢复验证"
+        complexity: "advanced"
+        description: "测试BGP邻居down/up后的路由收敛时间和流量恢复"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "reset bgp all"
+            expected: "BGP邻居断开并重新建立"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "测量收敛期间的流量丢失"
+            command: "在BGP邻居复位期间持续发送流量，测量流量中断时间"
+            expected_criteria: "收敛时间<30秒，收敛后流量恢复正常，丢包率<5%"
+
+      # 场景4：BGP直连路由验证（⭐ 新增）
+      - scenario: "BGP直连路由验证"
+        complexity: "basic"
+        description: "验证3设备拓扑中，BGP路由的下一跳通过直连路由可达，确保流量转发正常"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display ip routing-table protocol direct"
+            expected: "显示直连路由表项，包含BGP下一跳网段"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "验证BGP路由流量通过直连路由转发"
+            command: "从测试仪Port1发送ICMP流量到BGP路由网段，验证流量能通过直连路由到达BGP下一跳"
+            expected_criteria: "直连路由存在，BGP路由下一跳可达，流量转发正常，丢包率<1%"
+
+    # 测试仪配置要求
+    tester_config_requirements:
+      required: true
+      min_ports: 2  # ✅ L3双向流量验证需要至少2个端口（1个发包+1个收包）
+      recommended_ports: 2
+      port_types: ["L23流量接口"]
+      port_description: "路由协议L3流量验证需要双向测试：1个端口发送流量到DUT，1个端口接收从DUT转发的流量"
+      protocol_emulation:
+        bgp:
+          required: false  # ⚠️ 不需要测试仪协议仿真，使用H3C设备对仿
+          note: "BGP协议使用H3C设备对仿（DUT1/DUT2建立BGP邻居），测试仪只用于L23流量验证"
+          traffic_only: true
+
+    # expected字段模板
+    expected_templates:
+      - category: "路由可达性验证"
+        template: "从{port_id}发送{packet_count}个ICMP请求包到{destination_network}，期望接收≥{expected_count}个响应包，丢包率<{max_loss}%，平均延迟<{max_delay}ms"
+        example: "从Port1发送1000个ICMP请求包到10.10.1.0/24，期望接收1000个响应包，丢包率<1%，平均延迟<5ms"
+
+      - category: "协议状态验证"
+        template: "在{device}上查看BGP邻居。命令：display bgp peer，输出显示与{peer_ip}建立BGP邻居关系，状态为{expected_state}"
+        example: "在DUT1上查看BGP邻居。命令：display bgp peer，输出显示与Tester1(10.1.1.2)建立BGP邻居关系，状态为Established"
+
+      - category: "路由表验证"
+        template: "在{device}上查看BGP路由表。命令：display bgp routing-table，输出显示学到{route_count}条路由，包含{specific_route}"
+        example: "在DUT1上查看BGP路由表。命令：display bgp routing-table，输出显示学到2条路由：10.10.1.0/24和10.10.2.0/24"
+
+  # ============================================
+  ospf:
+    principle: "OSPF验证通过配置检查（display命令）+ 流量测试验证区域隔离、虚连接和流量转发。协议仿真使用H3C设备对仿（DUT1/DUT2），测试仪只用于L23流量验证"
+
+    tester_interfaces:
+      hlapi: []  # ⚠️ 不使用HLAPI协议仿真，OSPF协议使用H3C设备对仿
+      l23_traffic:
+        - "CreateStreamBlock(name='ospf_traffic')"
+        - "ConfigureStream(protocol='ICMP', srcIp, dstIp, srcMac, dstMac)"
+        - "SetRate(pps=1000)"
+        - "RunTraffic()"
+        - "CheckPortStats(rx_pkts, tx_pkts, drop_rate)"
+
+    verification_scenarios:
+      # 场景1：OSPF基本路由学习与转发
+      - scenario: "OSPF基本路由学习与流量转发验证"
+        complexity: "basic"
+        description: "验证OSPF邻居建立、区域间路由学习和流量转发（使用H3C设备对仿OSPF协议）"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display ospf peer"
+            expected: "邻居状态为Full"
+          - step: 2  # ⭐ 直接流量验证
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "发送流量验证OSPF路由可达性"
+            command: "从测试仪Port1发送1000个ICMP请求包到对端H3C设备发布的OSPF路由网段（如192.168.1.0/24）"
+            expected_criteria: "接收≥1000个响应包，丢包率<1%，平均延迟<10ms"
+
+      # 场景2：OSPF区域隔离验证
+      - scenario: "OSPF区域隔离与跨区域流量转发验证"
+        complexity: "medium"
+        description: "验证OSPF区域隔离机制和跨区域流量转发"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display ospf routing verbose"
+            expected: "显示区域间路由（Type-3 LSA）"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "验证跨区域流量转发（Area 0 -> Area 1）"
+            command: "从测试仪Port1发送流量到Area 1的网段，验证跨区域转发"
+            expected_criteria: "跨区域流量正常转发，丢包率<1%"
+
+      # 场景3：OSPF虚连接验证
+      - scenario: "OSPF虚连接与流量转发验证"
+        complexity: "advanced"
+        description: "验证OSPF虚连接建立和通过虚连接的流量转发"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display ospf vlink"
+            expected: "虚连接状态为Up"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "验证通过虚连接的流量转发"
+            command: "从测试仪Port1发送流量到通过虚连接连接的区域，验证流量能通过虚连接转发"
+            expected_criteria: "虚连接建立成功，流量正常转发，丢包率<1%"
+
+      # 场景4：OSPF直连路由验证（⭐ 新增）
+      - scenario: "OSPF直连路由验证"
+        complexity: "basic"
+        description: "验证3设备拓扑中，OSPF路由的下一跳通过直连路由可达，确保流量转发正常"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display ip routing-table protocol direct"
+            expected: "显示直连路由表项，包含OSPF下一跳网段"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "验证OSPF路由流量通过直连路由转发"
+            command: "从测试仪Port1发送ICMP流量到OSPF路由网段，验证流量能通过直连路由到达OSPF下一跳"
+            expected_criteria: "直连路由存在，OSPF路由下一跳可达，流量转发正常，丢包率<1%"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2  # ✅ L3双向流量验证需要至少2个端口（1个发包+1个收包）
+      recommended_ports: 3
+      port_types: ["L23流量接口"]
+      port_description: "路由协议L3流量验证需要双向测试：1个端口发送流量到DUT，1个端口接收从DUT转发的流量"
+      protocol_emulation:
+        ospf:
+          required: false  # ⚠️ 不需要测试仪协议仿真，使用H3C设备对仿
+          note: "OSPF协议使用H3C设备对仿（DUT1/DUT2建立OSPF邻居），测试仪只用于L23流量验证"
+          traffic_only: true
+
+    expected_templates:
+      - category: "路由可达性验证"
+        template: "从{port_id}发送{packet_count}个ICMP请求包到{destination_network}，验证OSPF路由可达性"
+        example: "从Port1发送1000个ICMP请求包到192.168.1.0/24，验证通过OSPF学到的路由可达"
+
+  # ============================================
+  # IP服务类 (P0优先级)
+  # ============================================
+  nat:
+    principle: "NAT验证通过流量测试+ 抓包验证源NAT/目的NAT/PAT转换"
+
+    tester_interfaces:
+      hlapi: []  # NAT主要依赖L23流量接口
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "ConfigureStream(srcIp, dstIp, protocol='TCP')"
+        - "SetRate(pps=1000)"
+        - "RunTraffic()"
+        - "CheckPortStats()"
+        - "StartCapture(portId)"  # 抓包验证
+        - "StopCapture()"
+
+    verification_scenarios:
+      # 场景1：NAT源地址转换（Easy IP）
+      - scenario: "NAT源地址转换验证（Easy IP）"
+        complexity: "basic"
+        description: "验证内网IP通过NAT访问外网时源地址被正确转换"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display nat session"
+            expected: "存在NAT会话表项"
+          - step: 2  # ⭐ 重点
+            type: "流量验证+抓包"
+            interface: "L23_Traffic"
+            action: "从内网端口发送流量，在外网端口抓包验证源IP转换"
+            command: "从Port1（内网）发送1000个TCP包（源IP 192.168.1.100），在Port2（外网）启动抓包"
+            expected_criteria: "Port2抓包显示源IP已转换为200.1.1.10（NAT地址池），端口号被PAT转换"
+
+      # 场景2：NAT目的地址转换（DNAT）
+      - scenario: "NAT目的地址转换验证（Server负载均衡）"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "流量验证"
+            action: "验证目的地址转换和服务器负载分担"
+            expected_criteria: "流量分发到多个内部服务器"
+
+      # 场景3：NAT地址池耗尽验证
+      - scenario: "NAT地址池耗尽与并发连接验证"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "流量验证"
+            action: "大量并发连接验证地址池耗尽处理"
+            expected_criteria: "地址池耗尽时有正确的错误处理或日志"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2  # 至少需要内网和外网两个端口
+      recommended_ports: 3
+      port_types: ["L23流量接口"]
+      protocol_emulation: {}  # NAT不需要协议仿真
+      special_requirements:
+        - "需要抓包功能验证地址转换"
+        - "需要区分内网和外网端口"
+
+    expected_templates:
+      - category: "NAT转换验证（抓包）"
+        template: "从{inner_port}发送{packet_count}个{protocol}包（源IP {src_ip}），在{outer_port}启动抓包，期望抓包显示源IP已转换为{nat_ip}，{pat_description}"
+        example: "从Port1发送100个TCP包（源IP 192.168.1.100），在Port2启动抓包，期望抓包显示源IP已转换为200.1.1.10（NAT地址池），端口号被PAT转换为不同的源端口"
+
+      - category: "NAT会话表验证"
+        template: "在{device}上查看NAT会话表。命令：display nat session，输出显示存在{session_count}个NAT会话，源IP{src_ip}已转换为{nat_ip}"
+        example: "在DUT1上查看NAT会话表。命令：display nat session，输出显示存在10个NAT会话，源IP 192.168.1.100已转换为200.1.1.10"
+
+  # ============================================
+  dhcp:
+    principle: "DHCP验证通过协议仿真+ 抓包验证地址分配、续租和Option 82"
+
+    tester_interfaces:
+      hlapi:
+        - "CreateDhcpClient(interface)"
+        - "ConfigureDhcpClient(option82)"
+        - "StartDhcpClient()"
+        - "RenewDhcpLease()"
+        - "ReleaseDhcpAddress()"
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "ConfigureStream(protocol='DHCP')"
+        - "SetRate(pps=100)"
+        - "RunTraffic()"
+        - "CheckPortStats()"
+        - "StartCapture()"
+        - "StopCapture()"
+
+    verification_scenarios:
+      # 场景1：DHCP地址分配
+      - scenario: "DHCP地址分配验证"
+        complexity: "basic"
+        description: "验证DHCP Server正确分配IP地址给客户端"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            interface: "HLAPI_DHCP"
+            action: "启动DHCP Client，请求IP地址"
+          - step: 2
+            type: "配置验证"
+            command: "display dhcp server ip-in-use"
+            expected: "显示分配的IP地址"
+          - step: 3  # ⭐ 重点
+            type: "协议验证+抓包"
+            action: "抓包验证DHCP 4步交互（DISCOVER-OFFER-REQUEST-ACK）"
+            command: "在测试仪端口抓包，验证完整DHCP交互过程"
+            expected_criteria: "抓包显示完整的DISCOVER->OFFER->REQUEST->ACK交互，分配的IP地址在指定地址池范围内"
+
+      # 场景2：DHCP续租验证
+      - scenario: "DHCP租期续约验证"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            action: "等待租期一半时间后自动续租"
+          - step: 2
+            type: "抓包验证"
+            action: "验证DHCP REQUEST续租报文"
+            expected_criteria: "续租成功，租期延长"
+
+      # 场景3：DHCP Option 82验证
+      - scenario: "DHCP Option 82验证"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "协议仿真+抓包"
+            action: "验证DHCP报文中包含正确的Option 82信息"
+            expected_criteria: "Option 82包含Circuit ID和Remote ID，与配置一致"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 1
+      recommended_ports: 2
+      port_types: ["L23流量接口"]
+      protocol_emulation:
+        dhcp:
+          required: true
+          min_clients: 1
+          recommended_clients: 10
+          parameters:
+            - client_mac
+            - option82_enable
+            - requested_ip
+
+    expected_templates:
+      - category: "DHCP地址分配验证"
+        template: "启动DHCP Client（MAC {mac}），请求IP地址；在{port_id}抓包验证DHCP交互；期望：完整DISCOVER->OFFER->REQUEST->ACK交互，分配IP {expected_ip}，租期{lease_time}秒"
+        example: "启动DHCP Client（MAC 00:11:22:33:44:55），请求IP地址；在Port1抓包验证DHCP交互；期望：完整DISCOVER->OFFER->REQUEST->ACK交互，分配IP 192.168.1.100，租期86400秒"
+
+      - category: "DHCP会话表验证"
+        template: "在{device}上查看DHCP地址分配表。命令：display dhcp server ip-in-use，输出显示IP {ip}已分配给MAC {mac}"
+        example: "在DUT1上查看DHCP地址分配表。命令：display dhcp server ip-in-use，输出显示IP 192.168.1.100已分配给MAC 00:11:22:33:44:55"
+
+  # ============================================
+  # P0-P1 领域
+  # ============================================
+  arp:
+    principle: "ARP验证通过流量测试+ 抓包验证地址解析、动态学习和老化"
+
+    tester_interfaces:
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "ConfigureStream(protocol='ARP', srcMac, dstMac)"
+        - "SetRate(pps=100)"
+        - "RunTraffic()"
+        - "StartCapture()"
+        - "StopCapture()"
+
+    verification_scenarios:
+      # 场景1：ARP动态学习
+      - scenario: "ARP动态地址学习验证"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "流量验证"
+            action: "从Port1发送ARP请求报文"
+            expected_criteria: "DUT1学习到ARP表项"
+          - step: 2
+            type: "配置验证"
+            command: "display arp"
+          - step: 3
+            type: "流量验证"
+            action: "发送ICMP流量验证ARP解析成功"
+            expected_criteria: "ICMP流量正常转发，丢包率<1%"
+
+      # 场景2：ARP表项老化
+      - scenario: "ARP表项老化验证"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display arp"
+          - step: 2
+            type: "流量验证"
+            action: "等待老化时间后验证表项清除"
+            expected_criteria: "ARP表项已老化删除"
+
+      # 场景3：ARP冲突检测
+      - scenario: "ARP冲突检测验证"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "流量验证"
+            action: "发送ARP冲突报文"
+            expected_criteria: "DUT1检测到ARP冲突并记录日志"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 1
+      recommended_ports: 2
+      port_types: ["L23流量接口"]
+      protocol_emulation: {}
+
+    expected_templates:
+      - category: "ARP学习验证"
+        template: "从{port_id}发送ARP请求报文（源IP {src_ip}，源MAC {src_mac}），在{device}上查看ARP表。命令：display arp，输出显示包含{src_ip} -> {src_mac}的ARP表项"
+        example: "从Port1发送ARP请求报文（源IP 10.1.1.100，源MAC 00:11:22:33:44:55），在DUT1上查看ARP表。命令：display arp，输出显示包含10.1.1.100 -> 00:11:22:33:44:55的ARP表项"
+
+  nqa:
+    principle: "NQA验证使用NQA Client进行网络质量分析，不需要外部测试仪。验证重点：配置检查、测试结果查看、统计数据验证"
+
+    # NQA不需要测试仪接口
+    tester_interfaces:
+      l23_traffic: []  # ⚠️ 不使用测试仪，使用NQA Client
+
+    verification_scenarios:
+      # 场景1：NQA服务器配置验证
+      - scenario: "NQA服务器配置验证"
+        complexity: "basic"
+        description: "验证NQA服务器功能配置和监听服务"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display nqa server"
+            expected: "显示NQA服务器配置，包括监听IP和端口"
+          - step: 2
+            type: "结果验证"
+            action: "查看NQA测试结果"
+            command: "display nqa result"
+            expected: "显示测试完成状态和测试数据"
+          - step: 3
+            type: "统计分析"
+            command: "display nqa statistics"
+            expected: "显示NQA统计信息（测试次数、成功率等）"
+
+      # 场景2：NQA客户端测试验证
+      - scenario: "NQA客户端测试验证"
+        complexity: "basic"
+        description: "验证NQA客户端测试功能（ICMP/TCP/UDP等）"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display nqa agent"
+            expected: "显示NQA客户端配置和测试例"
+          - step: 2
+            type: "结果验证"
+            action: "查看NQA统计信息"
+            command: "display nqa statistics"
+            expected: "显示测试统计信息（丢包率、延迟等）"
+          - step: 3
+            type: "结果验证"
+            command: "display nqa history"
+            expected: "显示历史测试记录"
+
+      # 场景3：NQA ICMP测试验证
+      - scenario: "NQA ICMP测试验证"
+        complexity: "medium"
+        description: "验证NQA ICMP测试功能"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display nqa agent test-type icmp"
+            expected: "显示ICMP测试例配置"
+          - step: 2
+            type: "结果验证"
+            action: "执行NQA ICMP测试并查看结果"
+            command: "display nqa result"
+            expected: "显示ICMP测试结果（往返时间、成功率）"
+          - step: 3
+            type: "统计分析"
+            command: "display nqa statistics"
+            expected: "显示统计数据（平均延迟、最大延迟、丢包率）"
+
+    # NQA明确不需要测试仪
+    tester_config_requirements:
+      required: false  # ⚠️ NQA使用NQA Client，不需要外部测试仪
+      min_ports: 0
+      recommended_ports: 0
+      port_types: []
+      protocol_emulation: {}
+      description: "NQA使用设备内置的NQA Client功能，不需要外部测试仪。通过display nqa命令查看测试结果和统计数据。"
+
+    expected_templates:
+      - category: "NQA服务器配置验证"
+        template: "在{device}上查看NQA服务器配置。命令：display nqa server，输出显示监听IP为{listen_ip}，监听端口为{port}"
+        example: "在DUT1上查看NQA服务器配置。命令：display nqa server，输出显示监听IP为10.1.1.1，监听端口为9000"
+
+      - category: "NQA测试结果验证"
+        template: "在{device}上查看NQA测试结果。命令：display nqa result，输出显示测试状态为{status}，往返时间为{rtt}ms"
+        example: "在DUT1上查看NQA测试结果。命令：display nqa result，输出显示测试状态为completed，往返时间为5ms"
+
+  acl:
+    principle: "ACL验证通过流量测试+ 抓包验证permit/deny规则和流量过滤"
+
+    tester_interfaces:
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "ConfigureStream(protocol='TCP/UDP/ICMP', srcIp, dstIp, srcPort, dstPort)"
+        - "SetRate(pps=1000)"
+        - "RunTraffic()"
+        - "CheckPortStats(rx_pkts, tx_pkts, drop_pkts)"
+
+    verification_scenarios:
+      # 场景1：基本permit/deny
+      - scenario: "ACL基本permit/deny验证"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display acl all"
+          - step: 2
+            type: "流量验证"
+            action: "发送匹配permit规则的流量"
+            expected_criteria: "流量通过，丢包率<1%"
+          - step: 3
+            type: "流量验证"
+            action: "发送匹配deny规则的流量"
+            expected_criteria: "流量被丢弃，丢包率100%"
+
+      # 场景2：ACL规则匹配顺序
+      - scenario: "ACL规则匹配顺序验证"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display acl"
+          - step: 2
+            type: "流量验证"
+            action: "发送流量验证规则按顺序匹配"
+            expected_criteria: "流量匹配第一个符合条件的规则"
+
+      # 场景3：ACL计数器统计
+      - scenario: "ACL规则计数器验证"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "流量验证"
+            action: "发送流量通过ACL规则"
+          - step: 2
+            type: "配置验证"
+            command: "display acl statistics"
+            expected_criteria: "ACL计数器正确统计匹配的报文数"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 1
+      recommended_ports: 2
+      port_types: ["L23流量接口"]
+      protocol_emulation: {}
+
+    expected_templates:
+      - category: "ACL过滤验证"
+        template: "从{port_id}发送{packet_count}个{protocol}包（源IP {src_ip}，目的端口{dst_port}），在{device}上查看ACL统计。命令：display acl statistics，输出显示规则{rule_id}匹配{expected_count}个包"
+        example: "从Port1发送1000个TCP包（源IP 192.168.1.100，目的端口80），在DUT1上查看ACL统计。命令：display acl statistics，输出显示规则2000匹配1000个包，permit规则生效"
+
+  isis:
+    principle: "IS-IS验证通过配置检查（display命令）+ 流量测试验证路由学习和Level配置。协议仿真使用H3C设备对仿（DUT1/DUT2），测试仪只用于L23流量验证"
+
+    tester_interfaces:
+      hlapi: []  # ⚠️ 不使用HLAPI协议仿真，IS-IS协议使用H3C设备对仿
+      l23_traffic:
+        - "CreateStreamBlock(name='isis_traffic')"
+        - "ConfigureStream(protocol='ICMP', srcIp, dstIp, srcMac, dstMac)"
+        - "SetRate(pps=1000)"
+        - "RunTraffic()"
+        - "CheckPortStats(rx_pkts, tx_pkts, drop_rate)"
+
+    verification_scenarios:
+      # 场景1：IS-IS基本路由学习与转发
+      - scenario: "IS-IS基本路由学习与流量转发验证"
+        complexity: "basic"
+        description: "验证IS-IS邻居建立、Level路由学习和流量转发（使用H3C设备对仿IS-IS协议）"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display isis peer"
+            expected: "IS-IS邻居状态为Up"
+          - step: 2  # ⭐ 直接流量验证
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "发送流量验证IS-IS路由可达性"
+            command: "从测试仪Port1发送1000个ICMP请求包到对端H3C设备发布的IS-IS路由网段（如10.1.0.0/24）"
+            expected_criteria: "接收≥1000个响应包，丢包率<1%，平均延迟<10ms"
+
+      # 场景2：IS-IS Level路由泄露验证
+      - scenario: "IS-IS Level路由泄露与跨Level流量转发验证"
+        complexity: "medium"
+        description: "验证IS-IS Level 1和Level 2之间的路由泄露和流量转发"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display isis route"
+            expected: "显示Level间路由泄露"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "验证跨Level流量转发"
+            command: "从测试仪Port1发送流量到不同Level的网段，验证跨Level流量能正常转发"
+            expected_criteria: "Level间路由泄露生效，跨Level流量正常转发，丢包率<1%"
+
+      # 场景3：IS-IS路由聚合验证
+      - scenario: "IS-IS路由聚合与流量转发验证"
+        complexity: "advanced"
+        description: "验证IS-IS路由聚合功能和聚合后的流量转发"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display isis lsdb"
+            expected: "显示聚合路由信息"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "验证聚合路由流量转发"
+            command: "从测试仪Port1发送流量到聚合路由网段，验证聚合路由生效"
+            expected_criteria: "聚合路由生效，流量正常转发，丢包率<1%"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2  # ✅ L3双向流量验证需要至少2个端口（1个发包+1个收包）
+      recommended_ports: 2
+      port_types: ["L23流量接口"]
+      port_description: "路由协议L3流量验证需要双向测试：1个端口发送流量到DUT，1个端口接收从DUT转发的流量"
+      protocol_emulation:
+        isis:
+          required: false  # ⚠️ 不需要测试仪协议仿真，使用H3C设备对仿
+          note: "IS-IS协议使用H3C设备对仿（DUT1/DUT2建立IS-IS邻居），测试仪只用于L23流量验证"
+          traffic_only: true
+
+    expected_templates:
+      - category: "IS-IS路由验证"
+        template: "在{device}上查看IS-IS路由表。命令：display isis route，输出显示学到{route_count}条IS-IS路由"
+        example: "在DUT1上查看IS-IS路由表。命令：display isis route，输出显示学到5条IS-IS路由，包含10.1.0.0/24和10.2.0.0/24"
+
+  rip:
+    principle: "RIP验证通过配置检查（display命令）+ 流量测试验证路由学习和收敛。协议仿真使用H3C设备对仿（DUT1/DUT2），测试仪只用于L23流量验证"
+
+    tester_interfaces:
+      hlapi: []  # ⚠️ 不使用HLAPI协议仿真，RIP协议使用H3C设备对仿
+      l23_traffic:
+        - "CreateStreamBlock(name='rip_traffic')"
+        - "ConfigureStream(protocol='ICMP', srcIp, dstIp, srcMac, dstMac)"
+        - "SetRate(pps=1000)"
+        - "RunTraffic()"
+        - "CheckPortStats(rx_pkts, tx_pkts, drop_rate)"
+
+    verification_scenarios:
+      # 场景1：RIP基本路由学习与转发
+      - scenario: "RIP基本路由学习与流量转发验证"
+        complexity: "basic"
+        description: "验证RIP邻居建立、路由学习和流量转发（使用H3C设备对仿RIP协议）"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display rip interface"
+            expected: "RIP接口状态为Up"
+          - step: 2  # ⭐ 直接流量验证
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "发送流量验证RIP路由可达性"
+            command: "从测试仪Port1发送1000个ICMP请求包到对端H3C设备发布的RIP路由网段（如172.16.1.0/24）"
+            expected_criteria: "接收≥1000个响应包，丢包率<1%，平均延迟<10ms"
+
+      # 场景2：RIP版本兼容性验证
+      - scenario: "RIPv1与RIPv2兼容性验证"
+        complexity: "medium"
+        description: "验证RIPv1和RIPv2混合组网时的路由学习和流量转发"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display rip routing-table"
+            expected: "显示RIPv1和RIPv2路由"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "验证跨版本路由可达"
+            command: "从测试仪Port1发送流量到RIPv1和RIPv2发布的路由网段，验证跨版本流量能正常转发"
+            expected_criteria: "RIPv1和RIPv2路由相互学习，跨版本流量正常转发，丢包率<1%"
+
+      # 场景3：RIP协议收敛时间验证
+      - scenario: "RIP协议收敛时间与流量恢复验证"
+        complexity: "advanced"
+        description: "测试RIP接口down/up后的路由收敛时间和流量恢复"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display rip database"
+            expected: "显示RIP路由数据库"
+          - step: 2
+            type: "流量验证"
+            interface: "L23_Traffic"
+            action: "测量收敛期间的流量丢失"
+            command: "在RIP接口复位期间持续发送流量，测量流量中断和恢复时间"
+            expected_criteria: "收敛时间<180秒（默认更新间隔），收敛后流量恢复正常，丢包率<5%"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2  # ✅ L3双向流量验证需要至少2个端口（1个发包+1个收包）
+      recommended_ports: 2
+      port_types: ["L23流量接口"]
+      port_description: "路由协议L3流量验证需要双向测试：1个端口发送流量到DUT，1个端口接收从DUT转发的流量"
+      protocol_emulation:
+        rip:
+          required: false  # ⚠️ 不需要测试仪协议仿真，使用H3C设备对仿
+          note: "RIP协议使用H3C设备对仿（DUT1/DUT2建立RIP邻居），测试仪只用于L23流量验证"
+          traffic_only: true
+
+    expected_templates:
+      - category: "RIP路由验证"
+        template: "在{device}上查看RIP路由表。命令：display rip routing-table，输出显示学到{route_count}条RIP路由，度量值{metric}"
+        example: "在DUT1上查看RIP路由表。命令：display rip routing-table，输出显示学到3条RIP路由，度量值均为1跳"
+
+  # ============================================
+  # P1 领域
+  # ============================================
+  mpls:
+    principle: "MPLS验证通过流量测试+ 抓包验证标签压入、弹出和交换"
+
+    tester_interfaces:
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "ConfigureStreamWithMPLS(label_count, label_stack)"
+        - "RunTraffic()"
+        - "CheckPortStats()"
+        - "StartCapture()"
+
+    verification_scenarios:
+      # 场景1：MPLS标签压入/弹出
+      - scenario: "MPLS标签压入和弹出验证"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display mpls l2vpn"
+          - step: 2  # ⭐ 重点
+            type: "流量验证+抓包"
+            action: "发送IP流量，在入口抓包验证标签压入，出口抓包验证标签弹出"
+            expected_criteria: "入口抓包显示MPLS标签{label}已压入，出口抓包显示标签已弹出，恢复为IP包"
+
+      # 场景2：MPLS标签交换
+      - scenario: "MPLS标签交换验证"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "流量验证"
+            action: "发送流量通过MPLS域，验证标签交换"
+            expected_criteria: "中间节点标签正确交换，流量正常转发"
+
+      # 场景3：MPLS QoS
+      - scenario: "MPLS QoS标记验证"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "流量验证"
+            action: "发送不同优先级的流量，验证EXP标记"
+            expected_criteria: "MPLS EXP标记正确映射到队列，QoS生效"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2
+      recommended_ports: 3
+      port_types: ["L23流量接口"]
+      protocol_emulation: {}
+      special_requirements:
+        - "需要MPLS流量接口支持标签栈"
+        - "需要抓包验证MPLS标签"
+
+    expected_templates:
+      - category: "MPLS标签验证（抓包）"
+        template: "从{ingress_port}发送{packet_count}个IP包，在{ingress_port}抓包显示标签{label}已压入，在{egress_port}抓包显示标签已弹出；期望：标签操作正确，流量正常转发，丢包率<1%"
+        example: "从Port1发送1000个IP包，在Port1抓包显示标签100已压入，在Port2抓包显示标签已弹出，恢复为原始IP包；期望：标签压入/弹出操作正确，流量正常转发"
+
+  qos:
+    principle: "QoS验证通过流量测试+ 队列统计验证优先级、带宽限制和队列调度"
+
+    tester_interfaces:
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "CreateMultipleStreams(dscp_values, priorities)"
+        - "SetRate(pps=10000)"
+        - "RunTraffic()"
+        - "CheckPortStats(queue_stats)"
+        - "CheckQueueStatistics()"
+
+    verification_scenarios:
+      # 场景1：优先级队列
+      - scenario: "QoS优先级队列验证"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display qos queue statistics"
+          - step: 2  # ⭐ 重点
+            type: "流量验证"
+            action: "同时发送高优先级和低优先级流量，验证队列调度"
+            expected_criteria: "高优先级流量优先转发，丢包率<1%；低优先级流量在拥塞时被丢弃"
+
+      # 场景2：带宽限制
+      - scenario: "QoS带宽限制（CAR/限速）验证"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "display qos car"
+          - step: 2
+            type: "流量验证"
+            action: "发送超过限速带宽的流量"
+            expected_criteria: "流量被限制在{bandwidth}Mbps，超出部分被丢弃或缓存"
+
+      # 场景3：拥塞管理
+      - scenario: "QoS拥塞管理验证"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "流量验证"
+            action: "制造拥塞场景，验证队列调度算法（SP/WRR/DRR）"
+            expected_criteria: "队列调度按配置执行，高优先级队列优先服务"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 1
+      recommended_ports: 2
+      port_types: ["L23流量接口"]
+      protocol_emulation: {}
+      special_requirements:
+        - "需要支持DSCP/EXP标记"
+        - "需要支持多流并发测试"
+
+    expected_templates:
+      - category: "QoS优先级验证"
+        template: "从{port_id}同时发送高优先级（{high_pri}）和低优先级（{low_pri}）流量，在{device}上查看队列统计。命令：display qos queue statistics，输出显示高优先级队列转发率≥99%，低优先级队列在拥塞时有丢包"
+        example: "从Port1同时发送EF（高优先级）和AF11（低优先级）流量，在DUT1上查看队列统计。命令：display qos queue statistics，输出显示EF队列转发率99.5%，AF11队列转发率60%（拥塞时被限速）"
+
+  # ============================================
+  # P2 领域
+  # ============================================
+  ipsec:
+    principle: "IPsec验证通过流量测试+ 抓包验证加密/解密和隧道建立"
+
+    tester_interfaces:
+      hlapi:
+        - "CreateIpsecTunnel(tunnel_type, encryption_algo)"
+        - "ConfigureIpsecProposal(encryption, authentication)"
+        - "EstablishIpsecSa()"
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "ConfigureEncryptedTraffic(ipsec_tunnel)"
+        - "RunTraffic()"
+        - "StartCapture()"
+
+    verification_scenarios:
+      # 场景1：IPsec隧道建立
+      - scenario: "IPsec隧道建立验证"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            interface: "HLAPI_IPsec"
+          - step: 2
+            type: "配置验证"
+            command: "display ipsec sa"
+          - step: 3
+            type: "流量验证"
+            action: "通过IPsec隧道发送流量"
+            expected_criteria: "隧道建立成功，流量正常转发，丢包率<1%"
+
+      # 场景2：IPsec加密/解密验证
+      - scenario: "IPsec加密解密验证（抓包）"
+        complexity: "medium"
+        steps:
+          - step: 1  # ⭐ 重点
+            type: "流量验证+抓包"
+            action: "在IPsec隧道入口抓包验证加密，出口抓包验证解密"
+            expected_criteria: "入口抓包显示ESP报文（加密），出口抓包显示原始IP报文（解密）"
+
+      # 场景3：IPsec隧道重协商
+      - scenario: "IPsec SA重协商验证"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            action: "触发SA重协商（ Lifetime到期或手动reset）"
+          - step: 2
+            type: "流量验证"
+            action: "验证重协商期间流量"
+            expected_criteria: "SA重协商成功，流量中断时间<5秒"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2
+      recommended_ports: 2
+      port_types: ["L23流量接口"]
+      protocol_emulation:
+        ipsec:
+          required: true
+          min_tunnels: 1
+          parameters:
+            - tunnel_type
+            - encryption_algo
+            - authentication_algo
+
+    expected_templates:
+      - category: "IPsec隧道验证"
+        template: "在{device}上查看IPsec SA。命令：display ipsec sa，输出显示隧道{tunnel_id}的SA已建立，加密算法{algo}；从{port_id}发送流量通过隧道，期望丢包率<1%"
+        example: "在DUT1上查看IPsec SA。命令：display ipsec sa，输出显示隧道10的SA已建立，加密算法AES-256；从Port1发送1000个包通过隧道，期望接收1000个响应包"
+
+  srmpls_te:
+    principle: "SR-MPLS TE验证通过流量测试+ 抓包验证SR路径和流量工程"
+
+    tester_interfaces:
+      hlapi:
+        - "CreateSrPolicy(policy_name, color, endpoint)"
+        - "AddCandidatePath(segment_list)"
+        - "BindSid(sid)"
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "ConfigureWithSrPolicy(sid)"
+        - "RunTraffic()"
+        - "CheckPortStats()"
+
+    verification_scenarios:
+      # 场景1：SR Policy建立
+      - scenario: "SR-MPLS TE Policy建立验证"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            interface: "HLAPI_SR_Policy"
+          - step: 2
+            type: "配置验证"
+            command: "display segment-routing traffic-eng policy"
+          - step: 3
+            type: "流量验证"
+            action: "发送流量通过SR Policy"
+            expected_criteria: "流量沿SR路径转发，丢包率<1%"
+
+      # 场景2：SR路径显式路由
+      - scenario: "SR路径显式路由验证"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "流量验证+抓包"
+            action: "发送流量沿显式Segment List，抓包验证标签栈"
+            expected_criteria: "抓包显示完整的Segment List标签栈，流量按指定路径转发"
+
+      # 场景3：SR TE流量切换
+      - scenario: "SR TE故障切换验证"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            action: "模拟主路径故障，触发SR TE重路由"
+          - step: 2
+            type: "流量验证"
+            action: "验证备用路径流量转发"
+            expected_criteria: "流量在50ms内切换到备用路径，丢包率<1%"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2
+      recommended_ports: 3
+      port_types: ["L23流量接口"]
+      protocol_emulation:
+        srmpls_te:
+          required: true
+          min_policies: 1
+          parameters:
+            - policy_name
+            - color
+            - endpoint
+            - segment_list
+
+    expected_templates:
+      - category: "SR-MPLS TE验证"
+        template: "在{device}上查看SR Policy。命令：display segment-routing traffic-eng policy，输出显示Policy {policy}状态为Up；从{port_id}发送流量沿Policy转发，期望流量按指定路径转发，丢包率<1%"
+        example: "在DUT1上查看SR Policy。命令：display segment-routing traffic-eng policy，输出显示Policy test_color100状态为Up；从Port1发送1000个包，期望沿指定路径转发，丢包率<1%"
+
+  srv6_te:
+    principle: "SRv6 TE验证通过流量测试+ 抓包验证SRv6 SID和路径"
+
+    tester_interfaces:
+      hlapi:
+        - "CreateSrV6Policy(policy_name, color, endpoint)"
+        - "AddSrV6Sid(sid_list)"
+        - "ConfigureLocator(locator)"
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "ConfigureIPv6StreamWithSRv6(sid)"
+        - "RunTraffic()"
+        - "StartCapture()"
+
+    verification_scenarios:
+      # 场景1：SRv6 Policy建立
+      - scenario: "SRv6 TE Policy建立验证"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            interface: "HLAPI_SRv6"
+          - step: 2
+            type: "配置验证"
+            command: "display segment-routing ipv6 traffic-eng policy"
+          - step: 3
+            type: "流量验证"
+            action: "发送IPv6流量通过SRv6 Policy"
+            expected_criteria: "流量沿SRv6路径转发，丢包率<1%"
+
+      # 场景2：SRv6 SID栈验证
+      - scenario: "SRv6 SID栈验证（抓包）"
+        complexity: "medium"
+        steps:
+          - step: 1  # ⭐ 重点
+            type: "流量验证+抓包"
+            action: "发送流量，抓包验证SRv6 SID栈"
+            expected_criteria: "抓包显示完整的SRH（Segment Routing Header），包含所有SID"
+
+      # 场景3：SRv6 TE流量工程
+      - scenario: "SRv6 TE流量调度验证"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            action: "配置多条SRv6 Policy，验证流量按Color分流"
+          - step: 2
+            type: "流量验证"
+            action: "发送不同Color的流量"
+            expected_criteria: "流量按Color分流到对应Policy，负载均衡"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2
+      recommended_ports: 3
+      port_types: ["L23流量接口（支持IPv6）"]
+      protocol_emulation:
+        srv6_te:
+          required: true
+          min_policies: 1
+          parameters:
+            - policy_name
+            - color
+            - endpoint
+            - sid_list
+
+    expected_templates:
+      - category: "SRv6 TE验证"
+        template: "在{device}上查看SRv6 Policy。命令：display segment-routing ipv6 traffic-eng policy，输出显示Policy {policy}状态为Up；从{port_id}发送IPv6流量，期望沿SRv6路径转发，丢包率<1%"
+        example: "在DUT1上查看SRv6 Policy。命令：display segment-routing ipv6 traffic-eng policy，输出显示Policy color100状态为Up；从Port1发送1000个IPv6包，期望沿SRv6 SID栈转发，丢包率<1%"
+
+  performance:
+    principle: "性能测试验证通过RFC2544标准测试吞吐量、延迟、丢包率和背靠背"
+
+    tester_interfaces:
+      l23_traffic:
+        - "CreateRfc2544Test()"
+        - "ConfigureThroughputTest(frame_sizes)"
+        - "ConfigureLatencyTest()"
+        - "ConfigureBackToBackTest()"
+        - "RunRfc2544Test()"
+
+    verification_scenarios:
+      # 场景1：RFC2544吞吐量测试
+      - scenario: "RFC2544吞吐量测试"
+        complexity: "basic"
+        steps:
+          - step: 1  # ⭐ 重点
+            type: "性能测试"
+            action: "执行RFC2544吞吐量测试（64/128/256/512/1024/1280/1518字节帧）"
+            expected_criteria: "64字节帧吞吐量≥95%线速，1518字节帧吞吐量≥99%线速"
+
+      # 场景2：RFC2544延迟测试
+      - scenario: "RFC2544延迟测试"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "性能测试"
+            action: "在不同负载下测试延迟（10%/50%/90%吞吐量）"
+            expected_criteria: "90%负载时，64字节帧延迟<10μs，1518字节帧延迟<50μs"
+
+      # 场景3：RFC2544丢包率测试
+      - scenario: "RFC2544丢包率测试"
+        complexity: "medium"
+        steps:
+          - step: 1
+            type: "性能测试"
+            action: "在不同负载下测试丢包率"
+            expected_criteria: "负载<95%时丢包率<0.1%，负载>98%时丢包率逐渐增加"
+
+      # 场景4：背靠背测试
+      - scenario: "RFC2544背靠背测试"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "性能测试"
+            action: "测试设备最大缓存能力（burst流量）"
+            expected_criteria: "背靠背帧数≥设备缓存规格"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2
+      recommended_ports: 2
+      port_types: ["L23流量接口（需支持RFC2544）"]
+      protocol_emulation: {}
+      special_requirements:
+        - "需要测试仪支持RFC2544标准"
+        - "需要支持多种帧长测试"
+
+    expected_templates:
+      - category: "RFC2544吞吐量验证"
+        template: "执行RFC2544吞吐量测试（{frame_sizes}字节帧），测试时长{duration}秒；期望：{frame_size}字节帧吞吐量≥{expected_throughput}线速，丢包率<{max_loss}%"
+        example: "执行RFC2544吞吐量测试（64/128/256/512/1024/1518字节帧），测试时长60秒；期望：64字节帧吞吐量≥95%线速，1518字节帧吞吐量≥99%线速，丢包率<0.1%"
+
+  convergence:
+    principle: "收敛时间测试验证协议邻居down/up后的路由收敛和流量恢复时间"
+
+    tester_interfaces:
+      hlapi:
+        - "CreateProtocolRouter(type)"
+        - "FlapProtocol(port)"
+      l23_traffic:
+        - "CreateStreamBlock()"
+        - "ConfigureContinousTraffic()"
+        - "MonitorTrafficLoss(convergence_time)"
+
+    verification_scenarios:
+      # 场景1：BGP收敛时间
+      - scenario: "BGP协议收敛时间测试"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            action: "Flap BGP邻居（down后up）"
+          - step: 2  # ⭐ 重点
+            type: "流量验证"
+            action: "监控收敛期间的流量丢失"
+            expected_criteria: "BGP收敛时间<30秒，收敛期间流量丢失<10包"
+
+      # 场景2：OSPF收敛时间
+      - scenario: "OSPF协议收敛时间测试"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            action: "Flap OSPF邻居或接口"
+          - step: 2
+            type: "流量验证"
+            action: "监控收敛期间的流量丢失"
+            expected_criteria: "OSPF收敛时间<10秒，收敛期间流量丢失<5包"
+
+      # 场景3：FRR快速重路由
+      - scenario: "FRR快速重路由验证"
+        complexity: "advanced"
+        steps:
+          - step: 1
+            type: "协议仿真"
+            action: "触发主链路故障，验证FRR切换"
+          - step: 2
+            type: "流量验证"
+            action: "监控流量切换时间"
+            expected_criteria: "FRR切换时间<50ms，流量丢失<1包"
+
+    tester_config_requirements:
+      required: true
+      min_ports: 2
+      recommended_ports: 3
+      port_types: ["L23流量接口"]
+      protocol_emulation:
+        bgp:
+          required: true  # 根据实际测试协议配置
+        ospf:
+          required: true
+      special_requirements:
+        - "需要持续流量监控"
+        - "需要精确计时（毫秒级）"
+
+    expected_templates:
+      - category: "收敛时间验证"
+        template: "触发{protocol}邻居Flap，监控收敛期间的流量；期望：收敛时间<{max_time}秒，收敛期间流量丢失<{max_loss}包，收敛后流量恢复正常"
+        example: "触发BGP邻居Flap（shutdown接口后undo shutdown），监控收敛期间的流量；期望：BGP收敛时间<30秒，收敛期间流量丢失<10包，收敛后ICMP流量恢复正常，丢包率<1%"
+
+  # ============================================
+  # 默认模板（当无法识别验证领域时使用）
+  # ============================================
+  default:
+    principle: "基础验证：配置验证+ 基础连通性测试（如果适用）"
+
+    verification_scenarios:
+      - scenario: "基础配置验证"
+        complexity: "basic"
+        steps:
+          - step: 1
+            type: "配置验证"
+            command: "根据功能使用相应的display命令"
+          - step: 2
+            type: "基础连通性"
+            action: "如果适用，验证基本的连通性"
+            expected_criteria: "配置生效，功能正常"
+
+    tester_config_requirements:
+      required: false
+      min_ports: 0
+      port_types: []
+      protocol_emulation: {}
+
+    expected_templates:
+      - category: "基础配置验证"
+        template: "在{device}上查看{feature}配置。命令：display {command}，输出显示配置已生效"
+        example: "在DUT1上查看接口配置。命令：display interface，输出显示接口状态为UP"
+
+# ============================================
+# 全局配置
+# ============================================
+global_settings:
+  # 验证方法分层
+  verification_layers:
+    - layer: "配置验证"
+      description: "使用display命令检查配置和表项"
+      examples: ["display bgp peer", "display ospf routing", "display nat session"]
+      priority: "必须"
+
+    - layer: "协议验证"
+      description: "使用测试仪协议仿真验证协议交互"
+      examples: ["BGP/OSPF/DHCP协议仿真", "协议状态检查", "协议报文交互"]
+      priority: "推荐"
+
+    - layer: "业务验证"
+      description: "使用实际流量验证功能效果"
+      examples: ["ICMP/TCP流量测试", "抓包验证地址转换", "路由可达性测试"]
+      priority: "强烈推荐"
+
+  # expected字段编写规范
+  expected_field_guidelines:
+    principle: "expected字段必须包含可执行的验证步骤和明确的成功标准"
+    structure:
+      - part: "验证方法"
+        description: "明确说明如何验证（display命令/测试仪/抓包）"
+      - part: "验证对象"
+        description: "明确验证什么（路由状态/NAT转换/DHCP分配等）"
+      - part: "成功标准"
+        description: "量化指标（丢包率<1%、延迟<10ms、状态=Established等）"
+    anti_patterns:
+      - "避免使用'配置成功'、'功能正常'等模糊描述"
+      - "避免没有具体验证步骤的expected"
+      - "避免缺少量化指标的expected（如果适用）"
+
+  # 测试仪配置模板
+  tester_config_template: |
+    tester_config:
+      tester_type: "Spirent TestCenter"  # 或 "IXIA"、"Keysight"
+      tester_ports:
+        - port_id: "Port1"
+          port_type: "L23流量接口"
+          connection:
+            target_device: "DUT1"
+            target_interface: "G1/0/1"
+          ip_address: "10.1.1.1/24"  # 如果需要
+      protocol_emulation:
+        bgp:  # 根据实际协议配置
+          peers:
+            - port: "Port1"
+              as_number: 200
+              peer_ip: "10.1.1.2"
+              router_id: "2.2.2.2"
+              advertised_routes: ["10.10.1.0/24", "10.10.2.0/24"]
+      traffic_config:  # 如果需要流量测试
+        - stream_id: "Stream1"
+          port: "Port1"
+          protocol: "ICMP"
+          rate_pps: 1000
+          packet_count: 1000

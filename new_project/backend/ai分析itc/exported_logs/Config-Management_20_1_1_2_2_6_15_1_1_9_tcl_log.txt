@@ -1,0 +1,259 @@
+[2026-05-21 01:55:31] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:55:31] [TestCase] [info] Index: 20.1.1.2.2.6.15.1,20.1.1.2.2.6.15.2,20.1.1.2.2.6.15.3,20.1.1.2.2.6.15.4,20.1.1.2.2.6.15.5
+Title: 配置文件备份功能
+Level: 3
+Weight: 5
+Module: Config-management
+Type: Function
+Design: 1 配置文件备份路径和前缀功能测试 20.1.1.2.2.6.15.1
+                           2 自动备份当前配置文件20.1.1.2.2.6.15.2
+                           3 手工备份当前配置文件 20.1.1.2.2.15.3
+                           4 设置备份配置文件数目上线 20.1.1.2.2.15.4
+                           5 显示备份配置文件信息 20.1.1.2.2.15.5(已包含在上面步骤中)
+Author: wangyazhi 11295 2021.8.9
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/93da3742/Config-management_20.1.1.2_9.topo/231684/30.1.1.02_Config-management/Config-Management_20.1.1.2.2.6.15_1_1_9.tcl
+[2026-05-21 01:55:31] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 01:55:31] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 01:55:31] [GENERAL] [info] Cannot find diagnosis file for current module "Config-management",
+which is "/config-management.dwf"!
+[2026-05-21 01:55:31] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 01:55:31] [GENERAL] [info] 逻辑设备列表
+DUT1 DUT2
+[2026-05-21 01:55:31] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 01:55:31] [GENERAL] [info] 逻辑连接设备列表
+DUT1 DUT2
+[2026-05-21 01:55:31] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 PORT1 DUT2 PORT1
+[2026-05-21 01:55:31] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {}} DUT2 {PORT1 {}}
+[2026-05-21 01:55:31] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1}
+[2026-05-21 01:55:31] [GENERAL] [info] 逻辑连接名称列表
+0 {}
+[2026-05-21 01:55:31] [GENERAL] [info] 逻辑连接限制列表
+0 p2p
+[2026-05-21 01:55:31] [GENERAL] [info] topo_find calling......
+[2026-05-21 01:55:31] [GENERAL] [info] topo_find called!
+[2026-05-21 01:55:31] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 01:55:33] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 01:55:33] [Topology] [info] Name: Config-management_20.1.1.2_9.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT1 PORT1, DUT2 PORT1 , p2p
+Picture: ./topos/Config-management_20.1.1.2_9_20260521015531.png
+Map: DUT1 <===> DUT1 [10.141.186.19:20912]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+DUT2 <===> DUT2 [10.141.186.19:20928]
+  PORT1 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-21 01:55:33] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 01:55:36] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044048 成功！
+[2026-05-21 01:55:38] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:55:38] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "203.13.117.162/16 2305:8BAE:24E3:2D4F:CE14:66A5:7D63:4767/64"
+[2026-05-21 01:55:51] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 01:55:51] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 01:55:54] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42044048 成功！
+[2026-05-21 01:55:55] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:55:55] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "203.13.0.1/16 2305:8BAE:24E3:2D4F::1/64"
+[2026-05-21 01:56:09] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 01:56:09] [Device] [info] 设备版本信息:
+[2026-05-21 01:56:09] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 01:56:12] [Step] [info] Index: 1
+Description: 20.1.1.2.2.6.15.1 指定文件本地备份路径不带存储介质名，可以正确设置
+[2026-05-21 01:56:14] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display archive configuration" -include "Location: $pwdInfoStr/test" -checkreturn info &&  DUT1 CheckConfig -command "display archive configuration" -include "Filename prefix: prefix" -checkreturn info passed!
+[2026-05-21 01:56:14] [Check] [info] Index: 1.1
+Description: 指定文件本地备份路径不带存储介质名，可以正确设置
+Result: passed
+[2026-05-21 01:56:14] [Step] [info] Index: 2
+Description: 20.1.1.2.2.6.15.1 指定文件本地备份路径带存储介质名，可以正确设置
+[2026-05-21 01:56:16] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display archive configuration" -include "Location: $pwdInfoStr/test" -checkreturn info &&  DUT1 CheckConfig -command "display archive configuration" -include "Filename prefix: prefixa" -checkreturn info passed!
+[2026-05-21 01:56:16] [Check] [info] Index: 2.1
+Description: 指定文件本地备份路径不带存储介质名，可以正确设置
+Result: passed
+[2026-05-21 01:56:16] [Step] [info] Index: 3
+Description: 20.1.1.2.2.6.15.1 配置备份配置文件的文件名前缀，长度为30，且包含字母、数字、“_”和“-”，可以正确设置
+[2026-05-21 01:56:17] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display archive configuration" -include "Location: $pwdInfoStr/test" -checkreturn info &&  DUT1 CheckConfig -command "display archive configuration" -include "Filename prefix: $string2" -checkreturn info passed!
+[2026-05-21 01:56:17] [Check] [info] Index: 3.1
+Description: 配置备份配置文件的文件名前缀，长度为30，且包含字母、数字、“_”和“-”，可以正确设置
+Result: passed
+[2026-05-21 01:56:19] [Step] [info] Index: 4
+Description: 20.1.1.2.2.6.15.2 在未指定备份配置文件路径时，配置备份配置文件间隔时间，提示需要先配置备份配置文件路径
+[2026-05-21 01:56:21] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]archive  configuration interval 10
+[2026-05-21 01:56:21] [GENERAL] [info] Custom check arguments expr [string first $string3 $screenInfo ] != -1 || [string first $string33 $screenInfo ] != -1 || [string first $string333 $screenInfo ] != -1 failed!
+[2026-05-21 01:56:21] [Check] [info] Index: 4.1
+Description: 检查主用主控板已存在下次启动配置文件
+Result: failed
+[2026-05-21 01:56:21] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "$screenInfo"
+[2026-05-21 01:56:21] [GENERAL] [info] 测试调试信息：  <H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]archive  configuration interval 10
+
+                            ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]
+[2026-05-21 01:56:21] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+string3: Please specify a local or remote archive directory and filename prefix first
+screenInfo: <H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]archive  configuration interval 10
+
+                            ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]
+string33: Please first configure the location and filename prefix for the archive files
+string333: Please configure the location and filename prefix for the archive files first
+[2026-05-21 01:56:21] [Step] [info] Index: 5
+Description: 20.1.1.2.2.6.15.2 通过配置备份配置文件间隔时间为最大值，开启自动备份配置文件功能
+[2026-05-21 01:56:24] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]archive  configuration interval 525600
+[2026-05-21 01:56:24] [Check] [info] Index: 5.1
+Description: 提示配置成功
+Result: skip
+[2026-05-21 01:56:24] [Check] [info] Index: 5.1
+Description: 提示配置成功
+Result: skip
+[2026-05-21 01:56:24] [Check] [info] Index: 5.2
+Description: display命令查看配置成功
+Result: skip
+[2026-05-21 01:56:24] [Check] [info] Index: 5.2
+Description: display命令查看配置成功
+Result: skip
+[2026-05-21 01:56:24] [Step] [info] Index: 6
+Description: 20.1.1.2.2.6.15.2 通过配置备份配置文件间隔时间为最小值，开启自动备份配置文件功能
+[2026-05-21 01:56:27] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]archive  configuration interval 10
+[2026-05-21 01:56:27] [Check] [info] Index: 6.1
+Description: 提示配置成功
+Result: skip
+[2026-05-21 01:56:27] [Check] [info] Index: 6.1
+Description: 提示配置成功
+Result: skip
+[2026-05-21 01:56:27] [Check] [info] Index: 6.2
+Description: display命令查看配置成功
+Result: skip
+[2026-05-21 01:56:27] [Check] [info] Index: 6.2
+Description: display命令查看配置成功
+Result: skip
+[2026-05-21 01:56:27] [Step] [info] Index: 7
+Description: 20.1.1.2.2.6.15.2 等待10分钟，查看产生的备份配置文件
+[2026-05-21 01:56:28] [GENERAL] [info] 01:56:28 : WAIT等待 500s...
+[2026-05-21 01:56:28] [Check] [info] Index: 7.1
+Description: 产生新的备份配置文件
+Result: skip
+[2026-05-21 01:56:29] [Step] [info] Index: 8
+Description: 20.1.1.2.2.6.15.2 去配置文件备份路径和前缀时，该功能也去使能
+[2026-05-21 01:56:30] [Check] [info] Index: 8.1
+Description: 去配置文件备份路径和前缀时，该功能也去使能
+Result: skip
+[2026-05-21 01:56:30] [Check] [info] Index: 8.1
+Description: 去配置文件备份路径和前缀时，该功能也去使能
+Result: skip
+[2026-05-21 01:56:30] [Step] [info] Index: 9
+Description: 20.1.1.2.2.15.3  在未指定备份配置文件路径时，手工备份配置文件，提示需要先配置备份配置文件路径
+[2026-05-21 01:56:32] [Check] [info] Index: 9.1
+Description: 检查主用主控板已存在下次启动配置文件
+Result: skip
+[2026-05-21 01:56:32] [Check] [info] Index: 9.1
+Description: 检查主用主控板已存在下次启动配置文件
+Result: skip
+[2026-05-21 01:56:32] [Step] [info] Index: 10
+Description: 20.1.1.2.2.15.3  指定备份配置文件路径后，手工备份配置文件，能备份成功
+[2026-05-21 01:56:35] [Check] [info] Index: 10.1
+Description: 手工备份配置文件，能备份成功
+Result: skip
+[2026-05-21 01:56:35] [Check] [info] Index: 10.1
+Description: 手工备份配置文件，能备份成功
+Result: skip
+[2026-05-21 01:56:36] [Check] [info] Index: 10.2
+Description: 查看指定文件目录下文件已生成
+Result: skip
+[2026-05-21 01:56:36] [Check] [info] Index: 10.2
+Description: 查看指定文件目录下文件已生成
+Result: skip
+[2026-05-21 01:56:37] [Step] [info] Index: 11
+Description: 20.1.1.2.2.15.4  在未配置备份配置文件路径时，配置备份配置文件数目上线，提示需要先配置备份配置文件路径
+[2026-05-21 01:56:39] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]archive configuration max 10
+[2026-05-21 01:56:39] [Check] [info] Index: 11.1
+Description: 检查主用主控板已存在下次启动配置文件
+Result: skip
+[2026-05-21 01:56:39] [Check] [info] Index: 11.1
+Description: 检查主用主控板已存在下次启动配置文件
+Result: skip
+[2026-05-21 01:56:39] [Step] [info] Index: 12
+Description: 20.1.1.2.2.15.4  设置备份配置文件数目上线分别为最大值和最小值，可以设置成功
+[2026-05-21 01:56:40] [Check] [info] Index: 12.1
+Description: 设置备份配置文件数目上线分别为最大值，可以设置成功
+Result: skip
+[2026-05-21 01:56:40] [Check] [info] Index: 12.1
+Description: 设置备份配置文件数目上线分别为最大值，可以设置成功
+Result: skip
+[2026-05-21 01:56:40] [Check] [info] Index: 12.2
+Description: 设置备份配置文件数目上线分别为最小值，可以设置成功
+Result: skip
+[2026-05-21 01:56:40] [Check] [info] Index: 12.2
+Description: 设置备份配置文件数目上线分别为最小值，可以设置成功
+Result: skip
+[2026-05-21 01:56:40] [Step] [info] Index: 13
+Description: 20.1.1.2.2.15.4  当备份配置文件数目到达上限后，下次备份配置文件（包括自动和手动两种触发方式）时，将删除保存时间最早的备份文件，以保存新的备份配置文件
+[2026-05-21 01:56:41] [Check] [info] Index: 13.1
+Description: 手工备份配置文件，文件删除最早的备份文件
+Result: skip
+[2026-05-21 01:56:41] [Check] [info] Index: 13.1
+Description: 手工备份配置文件，文件删除最早的备份文件
+Result: skip
+[2026-05-21 01:56:41] [Step] [info] Index: 14
+Description: 20.1.1.2.2.15.4  去配置备份配置文件数目，备份配置文件的最大数目也会恢复到缺省情况
+[2026-05-21 01:56:42] [Check] [info] Index: 14.1
+Description: 去配置备份配置文件数目，备份配置文件的最大数目也会恢复到缺省情况
+Result: skip
+[2026-05-21 01:56:42] [Check] [info] Index: 14.1
+Description: 去配置备份配置文件数目，备份配置文件的最大数目也会恢复到缺省情况
+Result: skip
+[2026-05-21 01:56:49] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:56:49] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:56:49] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:56:50] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 01:56:50] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:56:50] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:56:54] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:56:54] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:56:54] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:56:55] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 01:56:55] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:56:55] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:57:01] [GENERAL] [info] 
+[2026-05-21 01:57:01] [TestCase] [info] CHECK项执行时间: 0.956s
+[2026-05-21 01:57:01] [TestCase] [info] 测试结论: NG
+[2026-05-21 01:57:01] [TestCase] [info] ERROR: 0
+WARNING: 4
+NOTICE: 0
+[2026-05-21 01:57:01] [TestCase] [info] 配置清除: Yes
+[2026-05-21 01:57:01] [TestCase] [info] 资源检查: Yes
+[2026-05-21 01:57:01] [Device] [info] 设备窗口日志:
+[2026-05-21 01:57:01] [Device] [info] DUT1: <a href="DUT1_231684_42044048_20260521015538.log" target="_blank">DUT1_231684_42044048_20260521015538</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42044048_20260521015555.log" target="_blank">DUT2_231684_42044048_20260521015555</a><div>&nbsp;</div>
+[2026-05-21 01:57:01] [TestInstrument] [info] TestMaster: <a href="TestMaster_Config-Management_20.1.1.2.2.6.15_1_1_9_20260521015531.xml" target="_blank">TestMaster_Config-Management_20.1.1.2.2.6.15_1_1_9_20260521015531</a><div>&nbsp;</div>
+[2026-05-21 01:57:01] [GENERAL] [info] TestCase End

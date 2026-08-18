@@ -1,0 +1,308 @@
+# =====================================================================
+# 原子动作：验证 IPv4 IS-IS Level-2 路由聚合基本功能（summary命令）
+# 描述：在DUT2上配置IS-IS IPv4路由聚合，验证DUT1学习到聚合路由
+#       而非明细路由，并通过测试仪发送流量验证转发正常
+# =====================================================================
+
+# 1. 输入契约 (Schema 定义)
+schema:
+  name: verify_isis_summary_route_aggregation
+  parameters:
+    isis_process_id:
+      type: int
+      required: true
+      description: "IS-IS进程号"
+      default: 1
+    dut1_interconnect_intf:
+      type: string
+      required: true
+      description: "DUT1与DUT2互联接口（从topox获取）"
+      default: "{gl.DUT1.PORT1.intf}"
+    dut1_tester_intf:
+      type: string
+      required: true
+      description: "DUT1连接测试仪接口（从topox获取）"
+      default: "{gl.DUT1.PORT2.intf}"
+    dut2_interconnect_intf:
+      type: string
+      required: true
+      description: "DUT2与DUT1互联接口（从topox获取）"
+      default: "{gl.DUT2.PORT1.intf}"
+    dut2_tester_intf:
+      type: string
+      required: true
+      description: "DUT2连接测试仪接口（从topox获取）"
+      default: "{gl.DUT2.PORT2.intf}"
+    summary_ip:
+      type: string
+      required: true
+      description: "聚合路由的目的IP地址"
+      default: "10.2.0.0"
+    summary_mask:
+      type: string
+      required: true
+      description: "聚合路由的网络掩码"
+      default: "255.255.0.0"
+    summary_level:
+      type: string
+      required: true
+      description: "聚合路由级别"
+      default: "level-2"
+    dut1_interconnect_ip:
+      type: string
+      required: true
+      description: "DUT1互联接口IP地址"
+      default: "10.1.1.1"
+    dut1_interconnect_mask:
+      type: string
+      required: true
+      description: "DUT1互联接口掩码"
+      default: "24"
+    dut2_interconnect_ip:
+      type: string
+      required: true
+      description: "DUT2互联接口IP地址"
+      default: "10.1.1.2"
+    dut2_interconnect_mask:
+      type: string
+      required: true
+      description: "DUT2互联接口掩码"
+      default: "24"
+    dut1_tester_ip:
+      type: string
+      required: true
+      description: "DUT1连接测试仪接口IP"
+      default: "10.3.1.1"
+    dut1_tester_mask:
+      type: string
+      required: true
+      description: "DUT1连接测试仪接口掩码"
+      default: "24"
+    dut2_tester_ip:
+      type: string
+      required: true
+      description: "DUT2连接测试仪接口IP"
+      default: "10.2.1.1"
+    dut2_tester_mask:
+      type: string
+      required: true
+      description: "DUT2连接测试仪接口掩码"
+      default: "24"
+    dut1_net:
+      type: string
+      required: true
+      description: "DUT1的IS-IS NET地址"
+      default: "49.0001.0000.0000.0001.00"
+    dut2_net:
+      type: string
+      required: true
+      description: "DUT2的IS-IS NET地址"
+      default: "49.0001.0000.0000.0002.00"
+    traffic_src_ip:
+      type: string
+      required: true
+      description: "测试流量源IP地址"
+      default: "10.3.1.2"
+    traffic_dst_ip:
+      type: string
+      required: true
+      description: "测试流量目的IP地址（聚合网段内）"
+      default: "10.2.1.1"
+
+# 2. 测试背景
+test_background:
+  topology: "双归互联组网：DUT1与DUT2直连，DUT1/DUT2分别连接测试仪"
+  devices:
+    - DUT1
+    - DUT2
+    - TestMaster1
+  interface_connectivity:
+    - device: "DUT1"
+      interface: "{{ dut1_interconnect_intf }}"
+      ip: "{{ dut1_interconnect_ip }}/{{ dut1_interconnect_mask }}"
+      peer_device: "DUT2"
+      peer_interface: "{{ dut2_interconnect_intf }}"
+      peer_ip: "{{ dut2_interconnect_ip }}/{{ dut2_interconnect_mask }}"
+    - device: "DUT2"
+      interface: "{{ dut2_tester_intf }}"
+      ip: "{{ dut2_tester_ip }}/{{ dut2_tester_mask }}"
+      peer_device: "TestMaster1"
+      peer_interface: "PORT2"
+      peer_ip: "N/A"
+    - device: "DUT1"
+      interface: "{{ dut1_tester_intf }}"
+      ip: "{{ dut1_tester_ip }}/{{ dut1_tester_mask }}"
+      peer_device: "TestMaster1"
+      peer_interface: "PORT1"
+      peer_ip: "N/A"
+  base_config:
+    isis_process: "DUT1/DUT2: IS-IS进程1，Level-1-2，NET {{ dut1_net }}/{{ dut2_net }}"
+    interface_config: "DUT1/DUT2: 互联接口使能IS-IS；DUT1接口{{ dut1_tester_intf }}配置IP {{ dut1_tester_ip }}/{{ dut1_tester_mask }}；DUT2接口{{ dut2_tester_intf }}配置IP {{ dut2_tester_ip }}/{{ dut2_tester_mask }}"
+    route_advertisement: "DUT2引入直连路由10.2.0.0/16，并在IS-IS中发布"
+  neighbor_status:
+    description: "预期邻居状态验证（用于生成conftest.py）"
+    expected:
+      - name: "验证DUT1与DUT2的IS-IS邻居状态为Up"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display isis peer"
+        expect_match:
+          - "State\\s*:\\s*Up"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+# 3. 执行步骤 (Tasks)
+tasks:
+  # === 步骤1：在DUT2上配置IS-IS IPv4路由聚合 ===
+  - name: "DUT2配置IS-IS IPv4路由聚合"
+    description: "在DUT2上进入IS-IS进程1的IPv4地址族视图，配置summary 10.2.0.0 255.255.0.0 level-2聚合路由。预期：配置成功，无报错"
+    action: send_cmd
+    device: "DUT2"
+    commands:
+      - "system-view"
+      - "isis {{ isis_process_id }}"
+      - "address-family ipv4"
+      - "summary {{ summary_ip }} {{ summary_mask }} {{ summary_level }}"
+      - "return"
+    verify:
+      - name: "验证DUT2 IS-IS配置中包含summary命令"
+        action: check_cmd
+        device: "DUT2"
+        cmd: "display current-configuration configuration isis"
+        expect_match:
+          - "summary {{ summary_ip }} {{ summary_mask }} {{ summary_level }}"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+  # === 步骤1补充：验证DUT1与DUT2的IS-IS邻居状态 ===
+  - name: "验证DUT1 IS-IS邻居状态"
+    description: "在DUT1上查看IS-IS邻居信息，验证DUT1与DUT2邻居状态为Up。预期：State显示为Up"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "display isis peer"
+    verify:
+      - name: "检查DUT1与DUT2的IS-IS邻居状态为Up"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display isis peer"
+        expect_match:
+          - "State\\s*:\\s*Up"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+  # === 步骤2：验证DUT1学习到聚合路由 ===
+  - name: "验证DUT1 IS-IS路由表中存在聚合路由"
+    description: "在DUT1上查看IS-IS IPv4路由表，验证存在10.2.0.0/16聚合路由，且不包含10.2.1.0/24明细路由"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "display isis route ipv4"
+    verify:
+      - name: "验证IS-IS路由表中存在10.2.0.0/16聚合路由"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display isis route ipv4"
+        expect_match:
+          - "10\\.2\\.0\\.0/16"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+      - name: "验证IS-IS路由表中不包含10.2.1.0/24明细路由（已被聚合）"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display isis route ipv4"
+        expect_match: []
+        not_expect_match:
+          - "10\\.2\\.1\\.0/24"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+  # === 步骤2补充：验证RIB中的ISIS路由 ===
+  - name: "验证DUT1 RIB中存在ISIS聚合路由"
+    description: "在DUT1上查看IP路由表中ISIS协议路由，验证RIB中存在10.2.0.0/16路由"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "display ip routing-table protocol isis"
+    verify:
+      - name: "验证RIB中存在10.2.0.0/16 ISIS路由"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ip routing-table protocol isis"
+        expect_match:
+          - "10\\.2\\.0\\.0/16"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+  # === 步骤2补充：验证FIB表项 ===
+  - name: "验证DUT1 FIB中存在聚合路由表项"
+    description: "在DUT1上查看FIB表项，验证存在10.2.0.0/16 FIB表项，出接口为互联接口"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "display fib {{ summary_ip }} 16"
+    verify:
+      - name: "验证FIB中存在10.2.0.0/16表项"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display fib {{ summary_ip }} 16"
+        expect_match:
+          - "10\\.2\\.0\\.0/16"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+  # === 步骤2流量验证：测试仪发送ICMP流量 ===
+  - name: "测试仪PORT1发送ICMP流量"
+    description: "测试仪PORT1发送ICMP流量，源IP为10.3.1.2，目的IP为10.2.1.1（聚合网段内地址），验证流量正常转发"
+    action: send_cmd
+    device: "TestMaster1"
+    commands:
+      - "_testmaster_config: port=PORT1, stream=icmp_traffic, src_ip={{ traffic_src_ip }}, dst_ip={{ traffic_dst_ip }}, rate=1000pps, frame_size=128"
+      - "_testmaster_start: port=PORT1"
+    verify:
+      - name: "验证测试仪PORT1发包统计"
+        action: check_cmd
+        device: "TestMaster1"
+        cmd: "_testmaster_stats: port=PORT1, tx_frames"
+        expect_match:
+          - "TxFrameCount\\s*>=\\s*1000"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+      - name: "验证测试仪PORT2收包统计"
+        action: check_cmd
+        device: "TestMaster1"
+        cmd: "_testmaster_stats: port=PORT2, rx_frames"
+        expect_match:
+          - "RxFrameCount\\s*>=\\s*1000"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+# 4. 清理步骤 (Teardown)
+teardown:
+  - name: "DUT2删除IS-IS路由聚合配置"
+    description: "在DUT2上删除summary聚合路由配置，恢复初始状态"
+    action: send_cmd
+    device: "DUT2"
+    commands:
+      - "system-view"
+      - "isis {{ isis_process_id }}"
+      - "address-family ipv4"
+      - "undo summary {{ summary_ip }} {{ summary_mask }} {{ summary_level }}"
+      - "return"
+
+  - name: "停止测试仪流量"
+    description: "停止测试仪所有端口流量发送"
+    action: send_cmd
+    device: "TestMaster1"
+    commands:
+      - "_testmaster_stop: port=PORT1"
+      - "_testmaster_stop: port=PORT2"

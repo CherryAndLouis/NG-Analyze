@@ -1,0 +1,78 @@
+{
+  "domain": "接口管理",
+  "source_module": "以太网接口配置/以太网接口通用配置/配置以太网接口的速率和双工",
+  "example_name": "以太网接口速率与双工配置",
+  "description": "验证以太网接口速率和双工模式配置（2-3步结构）",
+  "reference": "test_json_all/SUPPORT/以太网接口配置.json",
+  "test_case_template": {
+    "id": "TC_INTERFACE_SPEED_001",
+    "L6_name": [
+      "以太网接口速率与双工配置验证"
+    ],
+    "description": "验证以太网接口速率、双工模式和自协商配置",
+    "from_input": "配置以太网接口速率、双工模式和自协商功能",
+    "test_background": {
+      "topology": {
+        "type": "点对点",
+        "topo_file": "interface_speed.topo",
+        "devices": [
+          "DUT1",
+          "DUT2"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "DUT1",
+          "interface": "G1/0/1",
+          "ip": "N/A",
+          "peer_device": "DUT2",
+          "peer_interface": "G1/0/2",
+          "peer_ip": "N/A"
+        }
+      ],
+      "base_config": {
+        "interface_status": "DUT1 G1/0/1和DUT2 G1/0/2物理连接正常"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】:\n在DUT1和DUT2上配置接口速率和双工模式\nDUT1命令：\n  system-view\n  interface gigabitethernet 1/0/1\n  speed 1000\n  duplex full\n  undo shutdown\n\nDUT2命令：\n  system-view\n  interface gigabitethernet 1/0/2\n  speed 1000\n  duplex full\n  undo shutdown",
+        "expected": "【步骤1验证】配置已生效验证：\n【表项验证】（1-3个display命令）：\n  1. display interface gigabitethernet 1/0/1\n     期望：接口线路状态为UP\n     期望：接口速率为1000Mbps\n     期望：双工模式为Full-duplex\n\n  2. display interface gigabitethernet 1/0/1 verbose\n     期望：Speed: 1000Mbps\n     期望：Duplex: Full\n     期望：物理链路状态为UP\n\n  3. display link-status interface gigabitethernet 1/0/1\n     期望：链路状态为UP\n     期望：协商方式为Manual config"
+      },
+      {
+        "action": "步骤2【功能验证】:\n在DUT1和DUT2之间发送流量，验证接口配置生效\n流量配置：\n  源IP: 192.168.1.1（DUT1）\n  目的IP: 192.168.2.1（DUT2）\n  协议: ICMP（ping）和TCP流量\n  持续发送（FrameRate=1000）\n\n验证接口统计信息和流量转发",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：接口速率和双工验证\n  1. display interface gigabitethernet 1/0/1 verbose\n     期望：Speed: 1000Mbps（实际工作速率）\n     期望：Duplex: Full（实际工作双工）\n     期望：Negotiation mode: Manual config\n\n  2. display link-status interface gigabitethernet 1/0/1\n     期望：链路状态为UP\n     期望：协商方式为Manual config\n\n  # 第3层：接口流量统计验证\n  3. display interface gigabitethernet 1/0/1\n     期望：接口状态为UP\n     期望：Input rate: > 0 bits/sec\n     期望：Output rate: > 0 bits/sec\n     期望：Input packets: > 0\n     期望：Output packets: > 0\n\n  # 第4层：接口错误统计验证\n  4. display interface gigabitethernet 1/0/1 verbose\n     期望：CRC: 0（无错误）\n     期望：Giants: 0\n     期望：Runts: 0\n\n【流量验证】：\n  5. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  6. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试接口自协商功能\n配置：\n  在DUT1上修改接口为自协商模式\n  system-view\n  interface gigabitethernet 1/0/1\n  speed auto\n  duplex auto\n\n  在DUT2上保持1000M/Full配置\n\n验证接口自协商结果和流量转发",
+        "expected": "【步骤3验证】自协商验证：\n【表项验证】：\n  1. display interface gigabitethernet 1/0/1 verbose\n     期望：Speed: 1000Mbps（自协商结果）\n     期望：Duplex: Full（自协商结果）\n     期望：Negotiation mode: Auto\n\n  2. display link-status interface gigabitethernet 1/0/1\n     期望：链路状态为UP\n     期望：协商方式为Auto-negotiation\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display interface gigabitethernet 1/0/1",
+        "display interface gigabitethernet 1/0/1 verbose",
+        "display link-status interface gigabitethernet 1/0/1"
+      ],
+      "data_plane": [
+        "ICMP ping测试",
+        "TCP流量测试",
+        "吞吐率测试",
+        "自协商测试"
+      ],
+      "key_points": [
+        "接口速率配置正确",
+        "双工模式配置正确",
+        "接口状态为UP",
+        "流量正常转发",
+        "无CRC错误",
+        "自协商功能正常"
+      ]
+    },
+    "base_config_principles": [
+      "只包含物理连接配置",
+      "不包含IP地址、路由等三层配置(除非测试)",
+      "最小化配置：物理连接 + 接口存在"
+    ]
+  }
+}

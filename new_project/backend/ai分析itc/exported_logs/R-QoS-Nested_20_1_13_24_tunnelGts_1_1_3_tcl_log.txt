@@ -1,0 +1,370 @@
+[2026-05-20 22:56:05] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:56:05] [TestCase] [info] Index: 20.1.13.24.2.2.4_3,20.1.13.24.2.2.5_3,20.1.13.24.2.2.6_3,20.1.13.24.2.2.7_3
+Title: Tunnel口下发嵌套MQC，父策略配置gts，子策略行为下分别配置ef队列、af队列、af+ef队列、car测试
+Level: 3
+Weight: 5
+Module: R-QoS-Nested
+Type: FUN
+Design: 覆盖用例2.2.4、2.2.5、2.2.6和2.2.7，在Tunnel口进行测试，父策略配置gts，子策略行为下分别配置ef队列、af队列、af+ef队列、car测试
+	1、父策略配置gts，子策略配置队列或car，策略应用在出方向，同时打入符合流量，占用带宽比例或限速准确。
+                      2、从测试仪接收端查看报文，计算每秒应通过报文数和测试仪接收速率比较，误差不应超过5%。
+                      3、同时测试绝对值形式和百分比两种方式配置，功能正确。
+                      （本脚本在Tunnel下应用嵌套策略）
+                      2023-3-16 92150落地V9分布式simware，适配修改
+Author: liangyujie 07805 2021-7-15
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/91655691/R-QoS-Nested_20.1.13.24_3.topo/231681/30.1.13.24_R-QoS-Nested/R-QoS-Nested_20.1.13.24_tunnelGts_1_1_3.tcl
+[2026-05-20 22:56:05] [Topology] [info] Name: R-QoS-Nested_20.1.13.24_3.topo
+Description: DUT1     CmwV9Device
+DUT2     CmwV9Device
+SMB      TestInstrument
+
+DUT1 PORT2, DUT2 PORT2
+
+DUT1 PORT1, SMB PORT1
+DUT2 PORT1, SMB PORT2
+Picture: ./topos/R-QoS-Nested_20.1.13.24_3_20260520224600.png
+Map: DUT1 <===> DUT1 [10.144.42.91:20144]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT1 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/1)
+  TE0 <----> Tunnel0
+DUT2 <===> DUT2 [10.144.42.91:20160]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT1 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/1)
+  TE0 <----> Tunnel0
+SMB <===> TestMaster_42_98 [10.144.42.98]
+  PORT1 <----> GigabitEthernet0/0/10/C
+  PORT2 <----> GigabitEthernet0/0/2/C
+
+Alias: 
+[2026-05-20 22:56:08] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041392 成功！
+[2026-05-20 22:56:10] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 22:56:13] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42041392 成功！
+[2026-05-20 22:56:15] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 22:56:15] [Device] [info] 设备版本信息:
+[2026-05-20 22:56:15] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 22:56:15] [TestCase] [info] Execute: <a href="R-QoS-Nested_20.1.13.24_setup_3_20260520224600.xml" target="_blank"> R-QoS-Nested_20.1.13.24_setup_3.tcl</a>
+Result: --
+[2026-05-20 22:56:15] [GENERAL] [info] 测试调试信息：  链路最大转发速率maxSpeed的值为2000.0 （单位Kbps），
+其他根据maxSpeed的大小而设置取值的变量分别为：
+ gtsCir_k : 4 
+ Bandwidth_k : 0 
+ afBandwidth_k : 1 
+ pktLenS : 60 
+ pktLen : 400 
+ pktLenL : 800 
+ rate1_K : 0 
+ rate2_K : 0 
+ rateAf1_K : 0 
+ rateAf2_K : 1 
+ rate3_K : 4 
+ rate1_P : 0 
+ rate2_P : 0 
+ rateAf1_P : 0 
+ rateAf2_P : 0 
+ rate3_P : 1 
+ carCir_k : 8 
+ carPir_k : 8 
+ rate_K : 9 
+ rate_P : 1
+[2026-05-20 22:56:16] [Step] [info] Index: 1
+Description: 2.2.4，GTS+EF，覆盖绝对值和百分比两种情况，流量速率小于/等于EF带宽
+	1、在DUT1父策略行为下配置gts，子策略behavior下配置ef，在DUT1和DUT2连接的出接口上出方向应用该嵌套策略。
+    测试仪器发送符合嵌套策略匹配规则的报文流（流量小于/等于EF带宽，报文长度为小包、大包、分片报文），以及其他不符合匹配规则的
+    报文作为背景流（总流量大于gts的cir），从连接DUT1的SMB.PORT1发送至连接DUT2的SMB.PORT2接收。在DUT1上查看QoS接口统计信息，
+	可以看到EF队列中有报文统计，但没有丢包统计
+	2、观察测试仪SMB.PORT2的报文接收情况，SMB.PORT1发送的符合规则的报文SMB.PORT2全部能收到
+[2026-05-20 22:56:24] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-behavior-children1]queue ef bandwidth 0
+[2026-05-20 22:56:24] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setTrafficBehaviorEfQueue >> Command has been executed failed !
+[2026-05-20 22:56:28] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-behavior-parent]gts cir 4
+[2026-05-20 22:56:28] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setTrafficBehaviorGts >> Command has been executed failed !
+[2026-05-20 22:56:38] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "_@_> 0 && == 0"!
+[2026-05-20 22:56:38] [GENERAL] [info] Custom check arguments DUT1 getQosPolicyIntfInfo -intf $intf(DUT1,TE$tunnelID) -direction outbound -behavior behavior_List -matchedBehPkts mbPkts_List -discardedPkts dPkts_List
+            
+            #查找指定流行为的信息（QoS策略名称、类名称、流行为区分大小写，即比如策略p1和P1是两个不同的策略，因此此处直接lsearch）
+            #外层default类对应的流行为、以及流行为$behavior_P 不一定有显示匹配报文计数、丢弃报文计数（根据配置显示），因此lindex时要计算两个列表的长度差
+            set index [lsearch $behavior_List $behavior_C1]
+            set mbPkts [lindex $mbPkts_List [expr $index -([llength $behavior_List]-[llength $mbPkts_List]) ]]            
+            set dPkts [lindex $dPkts_List [expr $index - ([llength $behavior_List]-[llength $dPkts_List]) ]]
+
+            expr $mbPkts > 0  &&  $dPkts == 0 failed!
+[2026-05-20 22:56:38] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:56:44] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "_@_> 0 && == 0"!
+[2026-05-20 22:56:44] [GENERAL] [info] Custom check arguments DUT1 getQosPolicyIntfInfo -intf $intf(DUT1,TE$tunnelID) -direction outbound -behavior behavior_List -matchedBehPkts mbPkts_List -discardedPkts dPkts_List
+            
+            #查找指定流行为的信息（QoS策略名称、类名称、流行为区分大小写，即比如策略p1和P1是两个不同的策略，因此此处直接lsearch）
+            #外层default类对应的流行为、以及流行为$behavior_P 不一定有显示匹配报文计数、丢弃报文计数（根据配置显示），因此lindex时要计算两个列表的长度差
+            set index [lsearch $behavior_List $behavior_C1]
+            set mbPkts [lindex $mbPkts_List [expr $index -([llength $behavior_List]-[llength $mbPkts_List]) ]]            
+            set dPkts [lindex $dPkts_List [expr $index - ([llength $behavior_List]-[llength $dPkts_List]) ]]
+
+            expr $mbPkts > 0  &&  $dPkts == 0 failed!
+[2026-05-20 22:56:44] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 22:56:51] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "_@_> 0 && == 0"!
+[2026-05-20 22:56:51] [GENERAL] [info] Custom check arguments DUT1 getQosPolicyIntfInfo -intf $intf(DUT1,TE$tunnelID) -direction outbound -behavior behavior_List -matchedBehPkts mbPkts_List -discardedPkts dPkts_List
+            
+            #查找指定流行为的信息（QoS策略名称、类名称、流行为区分大小写，即比如策略p1和P1是两个不同的策略，因此此处直接lsearch）
+            #外层default类对应的流行为、以及流行为$behavior_P 不一定有显示匹配报文计数、丢弃报文计数（根据配置显示），因此lindex时要计算两个列表的长度差
+            set index [lsearch $behavior_List $behavior_C1]
+            set mbPkts [lindex $mbPkts_List [expr $index -([llength $behavior_List]-[llength $mbPkts_List]) ]]            
+            set dPkts [lindex $dPkts_List [expr $index - ([llength $behavior_List]-[llength $dPkts_List]) ]]
+
+            expr $mbPkts > 0  &&  $dPkts == 0 failed!
+[2026-05-20 22:56:51] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 22:56:58] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "_@_> 0 && == 0"!
+[2026-05-20 22:56:58] [GENERAL] [info] Custom check arguments DUT1 getQosPolicyIntfInfo -intf $intf(DUT1,TE$tunnelID) -direction outbound -behavior behavior_List -matchedBehPkts mbPkts_List -discardedPkts dPkts_List
+            
+            #查找指定流行为的信息（QoS策略名称、类名称、流行为区分大小写，即比如策略p1和P1是两个不同的策略，因此此处直接lsearch）
+            #外层default类对应的流行为、以及流行为$behavior_P 不一定有显示匹配报文计数、丢弃报文计数（根据配置显示），因此lindex时要计算两个列表的长度差
+            set index [lsearch $behavior_List $behavior_C1]
+            set mbPkts [lindex $mbPkts_List [expr $index -([llength $behavior_List]-[llength $mbPkts_List]) ]]            
+            set dPkts [lindex $dPkts_List [expr $index - ([llength $behavior_List]-[llength $dPkts_List]) ]]
+
+            expr $mbPkts > 0  &&  $dPkts == 0 failed!
+[2026-05-20 22:56:58] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 22:57:04] [GENERAL] [warning] Cannot implement a customer defined check code: missing operand at _@_
+in expression "_@_> 0 && == 0"!
+[2026-05-20 22:57:04] [GENERAL] [info] Custom check arguments DUT1 getQosPolicyIntfInfo -intf $intf(DUT1,TE$tunnelID) -direction outbound -behavior behavior_List -matchedBehPkts mbPkts_List -discardedPkts dPkts_List
+            
+            #查找指定流行为的信息（QoS策略名称、类名称、流行为区分大小写，即比如策略p1和P1是两个不同的策略，因此此处直接lsearch）
+            #外层default类对应的流行为、以及流行为$behavior_P 不一定有显示匹配报文计数、丢弃报文计数（根据配置显示），因此lindex时要计算两个列表的长度差
+            set index [lsearch $behavior_List $behavior_C1]
+            set mbPkts [lindex $mbPkts_List [expr $index -([llength $behavior_List]-[llength $mbPkts_List]) ]]            
+            set dPkts [lindex $dPkts_List [expr $index - ([llength $behavior_List]-[llength $dPkts_List]) ]]
+
+            expr $mbPkts > 0  &&  $dPkts == 0 failed!
+[2026-05-20 22:57:04] [Check] [info] Index: 1.1
+Description: GTS+EF，绝对值形式 ，流量速率小于/等于EF或AF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到流行为children1 的EF或AF队列中匹配报文计数大于0，丢弃报文计数为0
+Result: failed
+[2026-05-20 22:57:04] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "流行为$behavior_C1 的EF或AF队列中匹配报文计数为$mbPkts ，丢弃报文计数为 $dPkts ，
+        原始显示信息中，流行为有 $behavior_List ，匹配报文计数分别为 $mbPkts_List ，丢弃报文计数分别为 $dPkts_List"
+[2026-05-20 22:57:04] [GENERAL] [info] 测试调试信息：  流行为children1 的EF或AF队列中匹配报文计数为 ，丢弃报文计数为  ，
+        原始显示信息中，流行为有 be parent be children1 ，匹配报文计数分别为  ，丢弃报文计数分别为
+[2026-05-20 22:57:04] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+tunnelID: 0
+behavior_P: parent
+behavior_List: be parent be children1
+behavior_C1: children1
+mbPkts_List: 
+index: 3
+dPkts_List: 
+mbPkts: 
+dPkts: 
+[2026-05-20 22:57:04] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: system-view, screen: [H3C]} {::DUT1 cmd: display qos policy interface Tunnel0 outbound, screen: display qos policy interface Tunnel0 outboundInterface: Tunnel0  Direction: Outbound  Policy: parent   Classifier: default-class     Matched : 0 (Packets) 0 (Bytes)     5-minute statistics:      Forwarded: 0/0 (pps/bps)      Dropped  : 0/0 (pps/bps)     Operator: AND     Rule(s) :      If-match any     Behavior: be      -none-   Classifier: parent     Matched : 1462809 (Packets) 277770466 (Bytes)     5-minute statistics:      Forwarded: 0/0 (pps/bps)      Dropped  : 0/0 (pps/bps)     Operator: AND     Rule(s) :      If-match any     Behavior: parent      Nest Policy: children        Classifier: default-class               Matched : 13 (Packets) 5018 (Bytes)          5-minute statistics:           Forwarded: 0/0 (pps/bps)           Dropped  : 0/0 (pps/bps)          Operator: AND          Rule(s) :           If-match any          Behavior: be           -none-        Classifier: children1               Matched : 1463854 (Packets) 277968736 (Bytes)          5-minute statistics:           Forwarded: 0/0 (pps/bps)           Dropped  : 0/0 (pps/bps)          Operator: AND          Rule(s) :           If-match acl 3001          Behavior: children1           -none-[H3C]}
+[2026-05-20 22:57:05] [Check] [info] Index: 1.2
+Description: GTS+EF，绝对值形式 ，流量速率小于/等于EF或AF带宽，SMB.PORT2能收到SMB.PORT1发送的所有符合规则的流量，接收速率等于SMB.PORT1发送速率0 pps
+        （Trig条件：ip-precedence为0 -- 即Tos为0 、目的IP为143.218.52.4 ）
+Result: skip
+[2026-05-20 22:57:12] [Check] [info] Index: 1.3
+Description: GTS+EF，百分比形式 ，流量速率小于/等于EF或AF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到流行为children1 的EF或AF队列中匹配报文计数大于0，丢弃报文计数为0
+Result: skip
+[2026-05-20 22:57:13] [Check] [info] Index: 1.4
+Description: GTS+EF，百分比形式 ，流量速率小于/等于EF或AF带宽，SMB.PORT2能收到SMB.PORT1发送的所有符合规则的流量，接收速率等于SMB.PORT1发送速率0 pps
+        （Trig条件：ip-precedence为0 -- 即Tos为0 、目的IP为143.218.52.4 ）
+Result: skip
+[2026-05-20 22:57:16] [Step] [info] Index: 2
+Description: 2.2.5，GTS+AF，覆盖绝对值和百分比两种情况，流量速率小于/等于AF带宽
+	1、在DUT1父策略行为下配置gts，子策略behavior下配置af，在DUT1和DUT2连接的出接口上出方向应用该嵌套策略。
+	测试仪器发送符合嵌套策略匹配规则的报文流（流量小于/等于AF带宽，报文长度为小包、大包、分片报文），以及其他不符合匹配规则的
+	报文作为背景流（总流量大于gts的cir），从连接DUT1的SMB.PORT1发送至连接DUT2的SMB.PORT2接收。在DUT1上查看QoS接口统计信息，
+	可以看到AF队列中有报文统计，但没有丢包统计
+	2、观察测试仪SMB.PORT2的报文接收情况，SMB.PORT1发送的符合规则的报文SMB.PORT2全部能收到
+[2026-05-20 22:57:17] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-behavior-children1]queue af bandwidth 0
+[2026-05-20 22:57:17] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setTrafficBehaviorAfQueue >> Command has been executed failed !
+[2026-05-20 22:57:19] [Check] [info] Index: 2.1
+Description: GTS+AF，绝对值形式 ，流量速率小于/等于EF或AF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到流行为children1 的EF或AF队列中匹配报文计数大于0，丢弃报文计数为0
+Result: skip
+[2026-05-20 22:57:20] [Check] [info] Index: 2.2
+Description: GTS+AF，绝对值形式 ，流量速率小于/等于EF或AF带宽，SMB.PORT2能收到SMB.PORT1发送的所有符合规则的流量，接收速率等于SMB.PORT1发送速率0 pps
+        （Trig条件：ip-precedence为0 -- 即Tos为0 、目的IP为143.218.52.4 ）
+Result: skip
+[2026-05-20 22:57:25] [Check] [info] Index: 2.3
+Description: GTS+AF，百分比形式 ，流量速率小于/等于EF或AF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到流行为children1 的EF或AF队列中匹配报文计数大于0，丢弃报文计数为0
+Result: skip
+[2026-05-20 22:57:26] [Check] [info] Index: 2.4
+Description: GTS+AF，百分比形式 ，流量速率小于/等于EF或AF带宽，SMB.PORT2能收到SMB.PORT1发送的所有符合规则的流量，接收速率等于SMB.PORT1发送速率0 pps
+        （Trig条件：ip-precedence为0 -- 即Tos为0 、目的IP为143.218.52.4 ）
+Result: skip
+[2026-05-20 22:57:28] [Step] [info] Index: 3
+Description: 2.2.5，GTS+AF，覆盖绝对值和百分比两种情况，流量速率大于AF带宽，打入流量速率大于AF带宽，观察测试仪SMB.PORT2的报文接收情况，SMB.PORT2的接收到符合规则的报文速率为配置的AF带宽值（上下浮动±5%)
+[2026-05-20 22:57:35] [Check] [info] Index: 3.1
+Description: GTS+AF，百分比形式 ，流量速率大于EF或AF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到流行为children1 的EF或AF队列中匹配报文计数大于0，丢弃报文计数大于0
+Result: skip
+[2026-05-20 22:57:35] [Check] [info] Index: 3.2
+Description: GTS+AF，百分比形式 ，流量速率大于EF或AF带宽，SMB.PORT2能收到SMB.PORT1发送的符合规则的流量，接收速率为配置的EF带宽值0 Kbps
+Result: skip
+[2026-05-20 22:57:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-behavior-children1]queue af bandwidth 0
+[2026-05-20 22:57:38] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setTrafficBehaviorAfQueue >> Command has been executed failed !
+[2026-05-20 22:57:40] [Check] [info] Index: 3.3
+Description: GTS+AF，绝对值形式 ，流量速率大于EF或AF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到流行为children1 的EF或AF队列中匹配报文计数大于0，丢弃报文计数大于0
+Result: skip
+[2026-05-20 22:57:40] [Check] [info] Index: 3.4
+Description: GTS+AF，绝对值形式 ，流量速率大于EF或AF带宽，SMB.PORT2能收到SMB.PORT1发送的符合规则的流量，接收速率为配置的EF带宽值0 Kbps
+Result: skip
+[2026-05-20 22:57:43] [Step] [info] Index: 4
+Description: 2.2.4，GTS+EF，覆盖绝对值和百分比两种情况，流量速率大于EF带宽，观察测试仪SMB.PORT2的报文接收情况，SMB.PORT2的接收到符合规则的报文速率为配置的EF带宽值（上下浮动±5%)
+[2026-05-20 22:57:44] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-behavior-children1]queue ef bandwidth 0
+[2026-05-20 22:57:44] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setTrafficBehaviorEfQueue >> Command has been executed failed !
+[2026-05-20 22:57:48] [Check] [info] Index: 4.1
+Description: GTS+EF，绝对值形式 ，流量速率大于EF或AF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到流行为children1 的EF或AF队列中匹配报文计数大于0，丢弃报文计数大于0
+Result: skip
+[2026-05-20 22:57:48] [Check] [info] Index: 4.2
+Description: GTS+EF，绝对值形式 ，流量速率大于EF或AF带宽，SMB.PORT2能收到SMB.PORT1发送的符合规则的流量，接收速率为配置的EF带宽值0 Kbps
+Result: skip
+[2026-05-20 22:57:56] [Check] [info] Index: 4.3
+Description: GTS+EF，百分比形式 ，流量速率大于EF或AF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到流行为children1 的EF或AF队列中匹配报文计数大于0，丢弃报文计数大于0
+Result: skip
+[2026-05-20 22:57:56] [Check] [info] Index: 4.4
+Description: GTS+EF，百分比形式 ，流量速率大于EF或AF带宽，SMB.PORT2能收到SMB.PORT1发送的符合规则的流量，接收速率为配置的EF带宽值0 Kbps
+Result: skip
+[2026-05-20 22:57:57] [Step] [info] Index: 5
+Description: 2.2.6，GTS+EF&AF，覆盖绝对值和百分比两种情况，流量速率分别小于/等于AF带宽和EF带宽
+	1、在DUT1父策略行为下配置gts，子策略behavior下配置ef和af，在DUT1和DUT2连接的出接口上出方向应用该嵌套策略。
+	测试仪器发送符合嵌套策略匹配AF和EF规则的报文流（流量分别小于/等于AF带宽和EF带宽，报文长度为小包、大包、分片报文），以及其他不符合匹配规则的
+	报文作为背景流（总流量大于gts的cir），从连接DUT1的SMB.PORT1发送至连接DUT2的SMB.PORT2接收。在DUT1上查看QoS接口统计信息，可以看到EF和AF队列中有报文统计，但没有丢包统计
+	2、观察测试仪SMB.PORT2的报文接收情况，SMB.PORT1发送的符合规则的AF和EF报文SMB.PORT2全部能收到
+[2026-05-20 22:58:07] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-behavior-children1]queue ef bandwidth 0
+[2026-05-20 22:58:07] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setTrafficBehaviorEfQueue >> Command has been executed failed !
+[2026-05-20 22:58:11] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-behavior-children2]queue af bandwidth 1
+[2026-05-20 22:58:11] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setTrafficBehaviorAfQueue >> Command has been executed failed !
+[2026-05-20 22:58:20] [Check] [info] Index: 5.1
+Description: GTS+EF&AF，绝对值形式 ，流量速率分别小于/等于AF带宽和EF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到
+	    流行为children1 的EF队列中匹配报文计数大于0，丢弃报文计数为0，流行为children2 的AF队列中匹配报文计数大于0，丢弃报文计数为0
+Result: skip
+[2026-05-20 22:58:21] [Check] [info] Index: 5.2
+Description: GTS+EF&AF，绝对值形式 ，流量速率分别小于/等于AF带宽和EF带宽，SMB.PORT2能收到SMB.PORT1发送的所有符合流分类children1 规则（EF）的流量，接收速率等于SMB.PORT1发送该类流量的速率0 pps
+	    （Trig条件：DSCP优先级为46 -- 即Tos为184 、目的IP为143.218.52.4 ）
+Result: skip
+[2026-05-20 22:58:22] [Check] [info] Index: 5.3
+Description: GTS+EF&AF，绝对值形式 ，流量速率分别小于/等于AF带宽和EF带宽，SMB.PORT2能收到SMB.PORT1发送的所有符合流分类children2 规则（AF）的流量，接收速率等于SMB.PORT1发送该类流量的速率0 pps
+	    （Trig条件：DSCP优先级为10 -- 即Tos为40 、目的IP为143.218.52.4 ）
+Result: skip
+[2026-05-20 22:58:31] [Check] [info] Index: 5.4
+Description: GTS+EF&AF，百分比形式 ，流量速率分别小于/等于AF带宽和EF带宽，DUT1上display qos policy interface Tunnel0 outbound可看到
+	    流行为children1 的EF队列中匹配报文计数大于0，丢弃报文计数为0，流行为children2 的AF队列中匹配报文计数大于0，丢弃报文计数为0
+Result: skip
+[2026-05-20 22:58:33] [Check] [info] Index: 5.5
+Description: GTS+EF&AF，百分比形式 ，流量速率分别小于/等于AF带宽和EF带宽，SMB.PORT2能收到SMB.PORT1发送的所有符合流分类children1 规则（EF）的流量，接收速率等于SMB.PORT1发送该类流量的速率0 pps
+	    （Trig条件：DSCP优先级为46 -- 即Tos为184 、目的IP为143.218.52.4 ）
+Result: skip
+[2026-05-20 22:58:34] [Check] [info] Index: 5.6
+Description: GTS+EF&AF，百分比形式 ，流量速率分别小于/等于AF带宽和EF带宽，SMB.PORT2能收到SMB.PORT1发送的所有符合流分类children2 规则（AF）的流量，接收速率等于SMB.PORT1发送该类流量的速率0 pps
+	    （Trig条件：DSCP优先级为10 -- 即Tos为40 、目的IP为143.218.52.4 ）
+Result: skip
+[2026-05-20 22:58:35] [Step] [info] Index: 6
+Description: 2.2.6，GTS+EF&AF，覆盖绝对值和百分比两种情况，流量速率大于AF带宽
+	1、调整测试仪器发送符合规则的报文流量大于AF带宽，观察测试仪SMB.PORT2端口的报文接收情况，可以发现SMB.PORT2符合AF和EF队列的报文接收速率小于发送速率，说明有一部分报文被丢弃
+	2、带流量情况下，将DUT1出方向嵌套策略删除，再从接收端SMB.PORT2查看接收统计，可以发现SMB.PORT2符合AF和EF队列的报文接收速率小于发送速率，说明有一部分报文被丢弃
+[2026-05-20 22:58:40] [Check] [info] Index: 6.1
+Description: GTS+EF&AF，百分比形式 ，流量速率大于AF带宽，SMB.PORT2能收到SMB.PORT1发送的符合流分类children1 规则（EF）、流分类children2 规则（AF）的流量，
+	    但总接收速率小于SMB.PORT1发送这两类流量的总速率0 pps
+	    （Trig条件：DSCP优先级为46 或10 -- 即Tos为184 或40 ）
+Result: skip
+[2026-05-20 22:58:43] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-Tunnel0]qos lr outbound  cir 4
+[2026-05-20 22:58:43] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addIntfQosLr >> Command has been executed failed !
+[2026-05-20 22:58:45] [Check] [info] Index: 6.2
+Description: GTS+EF&AF，百分比形式 ，流量速率大于AF带宽，取消接口嵌套策略配置LR，SMB.PORT2能收到SMB.PORT1发送的符合流分类children1 规则（EF）、流分类children2 规则（AF）的流量，
+	    但总接收速率小于SMB.PORT1发送这两类流量的总速率0 pps
+	    （Trig条件：DSCP优先级为46 或10 -- 即Tos为184 或40 ）
+Result: skip
+[2026-05-20 22:58:53] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-behavior-children1]queue ef bandwidth 0
+[2026-05-20 22:58:53] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setTrafficBehaviorEfQueue >> Command has been executed failed !
+[2026-05-20 22:58:55] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-behavior-children2]queue af bandwidth 1
+[2026-05-20 22:58:55] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setTrafficBehaviorAfQueue >> Command has been executed failed !
+[2026-05-20 22:58:57] [Check] [info] Index: 6.3
+Description: GTS+EF&AF，绝对值形式 ，流量速率大于AF带宽，SMB.PORT2能收到SMB.PORT1发送的符合流分类children1 规则（EF）、流分类children2 规则（AF）的流量，
+	    但总接收速率小于SMB.PORT1发送这两类流量的总速率0 pps
+	    （Trig条件：DSCP优先级为46 或10 -- 即Tos为184 或40 ）
+Result: skip
+[2026-05-20 22:59:00] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-Tunnel0]qos lr outbound  cir 4
+[2026-05-20 22:59:00] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addIntfQosLr >> Command has been executed failed !
+[2026-05-20 22:59:01] [Check] [info] Index: 6.4
+Description: GTS+EF&AF，绝对值形式 ，流量速率大于AF带宽，取消接口嵌套策略配置LR，SMB.PORT2能收到SMB.PORT1发送的符合流分类children1 规则（EF）、流分类children2 规则（AF）的流量，
+	    但总接收速率小于SMB.PORT1发送这两类流量的总速率0 pps
+	    （Trig条件：DSCP优先级为46 或10 -- 即Tos为184 或40 ）
+Result: skip
+[2026-05-20 22:59:04] [Step] [info] Index: 7
+Description: 2.2.6，GTS+EF&AF，覆盖绝对值和百分比两种情况，流量速率大于配置值
+	1、重新应用上述策略，更改测试仪符合EF和AF的流量大小，将流量都加大到比配置值大，从接收端SMB.PORT2查看接收统计，SMB.PORT2的接收到符合AF和EF规则的报文速率，为配置的AF和EF带宽值（上下浮动±5%)
+[2026-05-20 22:59:12] [Check] [info] Index: 7.1
+Description: GTS+EF&AF，绝对值形式 ，流量速率大于配置值，DUT1上display qos policy interface Tunnel0 outbound可看到
+	    流行为children1 的EF队列中匹配报文计数大于0，丢弃报文计数大于0，流行为children2 的AF队列中匹配报文计数大于0，丢弃报文计数大于0
+Result: skip
+[2026-05-20 22:59:12] [Check] [info] Index: 7.2
+Description: GTS+EF&AF，绝对值形式 ，流量速率大于配置值，SMB.PORT2能收到SMB.PORT1发送的符合流分类children1 规则（EF）的流量，接收速率为配置的EF带宽值0 Kbps
+Result: skip
+[2026-05-20 22:59:12] [Check] [info] Index: 7.3
+Description: GTS+EF&AF，绝对值形式 ，流量速率大于配置值，SMB.PORT2能收到SMB.PORT1发送的符合流分类children2 规则（AF）的流量，接收速率为配置的AF带宽值1 Kbps
+Result: skip
+[2026-05-20 22:59:21] [Check] [info] Index: 7.4
+Description: GTS+EF&AF，百分比形式 ，流量速率大于配置值，DUT1上display qos policy interface Tunnel0 outbound可看到
+	    流行为children1 的EF队列中匹配报文计数大于0，丢弃报文计数大于0，流行为children2 的AF队列中匹配报文计数大于0，丢弃报文计数大于0
+Result: skip
+[2026-05-20 22:59:21] [Check] [info] Index: 7.5
+Description: GTS+EF&AF，百分比形式 ，流量速率大于配置值，SMB.PORT2能收到SMB.PORT1发送的符合流分类children1 规则（EF）的流量，接收速率为配置的EF带宽值0 Kbps
+Result: skip
+[2026-05-20 22:59:21] [Check] [info] Index: 7.6
+Description: GTS+EF&AF，百分比形式 ，流量速率大于配置值，SMB.PORT2能收到SMB.PORT1发送的符合流分类children2 规则（AF）的流量，接收速率为配置的AF带宽值1 Kbps
+Result: skip
+[2026-05-20 22:59:23] [Step] [info] Index: 8
+Description: 2.2.7，gts+car，不配置pir的情况下
+		1、在DUT1父策略行为下配置gts，子策略behavior下配置car，且gts的cir比car的cir小，在DUT1和DUT2连接的出接口上出方向应用该嵌套策略。
+		测试仪器发送符合嵌套策略的报文流（报文长度为小包、大包、分片报文），从连接DUT1的SMB.PORT1发送至连接DUT2的SMB.PORT2接收。
+		在DUT1上查看QoS接口统计信息，可以看到子策略流行为car有绿色和红色报文统计（若配置pir还会有黄色报文统计），父策略gts有Passed/ Discarded/ Delayed报文统计
+		2、观察测试仪SMB.PORT2的报文接收情况，SMB.PORT2的接收到的报文速率，为父策略gts的cir值（上下浮动±5%)
+[2026-05-20 22:59:36] [Check] [info] Index: 8.1
+Description: gts+car，不配置pir，DUT1上display qos policy interface Tunnel0 outbound可看到
+		    子策略流行为car绿色、红色报文统计大于0，黄色报文统计为0，父策略gts有Passed、Discarded、Delayed报文统计大于0
+Result: skip
+[2026-05-20 22:59:36] [Check] [info] Index: 8.2
+Description: gts+car，不配置pir，SMB.PORT2能收到SMB.PORT1发送的流量，接收速率为父策略gts的cir值4 Kbps
+Result: skip
+[2026-05-20 22:59:36] [Step] [info] Index: 9
+Description: 2.2.7，gts+car，配置pir的情况下
+		1、修改子策略流行为car带上pir参数，测试仪器发送符合嵌套策略的报文流（报文长度为小包、大包、分片报文），从连接DUT1的SMB.PORT1发送至连接DUT2的SMB.PORT2接收。
+		在DUT1上查看QoS接口统计信息，可以看到子策略流行为car有绿色、黄色、红色报文统计（若配置pir还会有黄色报文统计），父策略gts有Passed/ Discarded/ Delayed报文统计
+			    2、观察测试仪SMB.PORT2的报文接收情况，有结果2，即SMB.PORT2的接收到的报文速率，为父策略gts的cir值（上下浮动±5%)
+[2026-05-20 22:59:40] [Check] [info] Index: 9.1
+Description: gts+car，配置pir，DUT1上display qos policy interface Tunnel0 outbound可看到
+		    子策略流行为car绿色、黄色、红色报文统计大于0，父策略gts有Passed、Discarded、Delayed报文统计大于0
+Result: skip
+[2026-05-20 22:59:40] [Check] [info] Index: 9.2
+Description: gts+car，配置pir，SMB.PORT2能收到SMB.PORT1发送的流量，接收速率为父策略gts的cir值4 Kbps
+Result: skip
+[2026-05-20 23:00:02] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:00:02] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:00:02] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:00:04] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:00:04] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:00:04] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:00:08] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:00:08] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:00:08] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:00:09] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:00:09] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:00:09] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:00:15] [TestCase] [info] Execute: <a href="R-QoS-Nested_20.1.13.24_clear_3_20260520224800.xml" target="_blank"> R-QoS-Nested_20.1.13.24_clear_3.tcl</a>
+Result: --
+[2026-05-20 23:00:15] [GENERAL] [info] 
+[2026-05-20 23:00:15] [TestCase] [info] CHECK项执行时间: 28.197s
+[2026-05-20 23:00:15] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:00:15] [TestCase] [info] ERROR: 0
+WARNING: 27
+NOTICE: 0
+[2026-05-20 23:00:15] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:00:15] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:00:15] [Device] [info] 设备窗口日志:
+[2026-05-20 23:00:15] [Device] [info] DUT1: <a href="DUT1_231681_42041392_20260520225605.log" target="_blank">DUT1_231681_42041392_20260520225605</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231681_42041392_20260520225610.log" target="_blank">DUT2_231681_42041392_20260520225610</a><div>&nbsp;</div>
+[2026-05-20 23:00:15] [TestInstrument] [info] TestMaster: <a href="TestMaster_R-QoS-Nested_20.1.13.24_tunnelGts_1_1_3_20260520225605.xml" target="_blank">TestMaster_R-QoS-Nested_20.1.13.24_tunnelGts_1_1_3_20260520225605</a><div>&nbsp;</div>
+[2026-05-20 23:00:15] [GENERAL] [info] TestCase End

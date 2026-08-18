@@ -1,0 +1,267 @@
+[2026-05-20 08:20:31] [GENERAL] [info] TestCase Begin
+[2026-05-20 08:20:32] [TestCase] [info] Index: 1.1.1_1
+Title: SRv6 POLICY支持up-delay功能
+Level: 3
+Weight: 3
+Module: IGP
+Type: FUN
+Design: SRv6 POLICY支持up-delay功能
+Author: yhn 22681 2021/8/27
+Limitation: 
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/4ae5ee56/SRv6-TE-Policy_2.39_9.topo/231609/30.1.5.49_SRv6-TE-Policy/SRv6-TE-Policy_30.1.5.49_2.39_9.tcl
+[2026-05-20 08:20:32] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 08:20:32] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 08:20:32] [GENERAL] [info] Cannot find diagnosis file for current module "IGP",
+which is "/igp.dwf"!
+[2026-05-20 08:20:32] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 08:20:32] [GENERAL] [info] 逻辑设备列表
+DUT1 RTA
+[2026-05-20 08:20:32] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device RTA CmwV9Device
+[2026-05-20 08:20:32] [GENERAL] [info] 逻辑连接设备列表
+DUT1 RTA
+[2026-05-20 08:20:32] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 PORT1 RTA PORT1
+[2026-05-20 08:20:32] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {}} RTA {PORT1 {}}
+[2026-05-20 08:20:32] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 RTA PORT1}
+[2026-05-20 08:20:32] [GENERAL] [info] 逻辑连接名称列表
+0 LINK1
+[2026-05-20 08:20:32] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-20 08:20:32] [GENERAL] [info] topo_find calling......
+[2026-05-20 08:20:32] [GENERAL] [info] topo_find called!
+[2026-05-20 08:20:32] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 08:20:35] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 08:20:35] [Topology] [info] Name: SRV6-TE-Policy_2.39_9.topo
+Description: DUT1       CmwV9Device
+RTA        CmwV9Device
+LINK1, DUT1  PORT1, RTA  PORT1
+Picture: ./topos/SRV6-TE-Policy_2.39_9_20260520082032.png
+Map: DUT1 <===> RTA [10.144.42.33:20800]
+  PORT1 <----> Vlan-Interface2001(Ten-GigabitEthernet0/0/0)
+RTA <===> DUT1 [10.144.42.33:20784]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet0/0/0)
+
+Alias: 
+[2026-05-20 08:20:35] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 08:20:39] [Device] [info] DUT1 ( RTA ) : 登录设备 RTA_231609_42024555 成功！
+[2026-05-20 08:20:40] [Device] [info] DUT1 ( RTA ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 08:20:40] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "218.182.0.1/16 26FB:A06B:BB51:E7AC::1/64"
+[2026-05-20 08:20:54] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 08:20:54] [GENERAL] [info] Initializing device "RTA" ......
+[2026-05-20 08:20:58] [Device] [info] RTA ( DUT1 ) : 登录设备 DUT1_231609_42024555 成功！
+[2026-05-20 08:20:59] [Device] [info] RTA ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 08:20:59] [GENERAL] [info] IP address of logic interface "PORT1" of device "RTA" has configured as "218.182.254.78/16 26FB:A06B:BB51:E7AC:CE9D:13BF:229F:CF13/64"
+[2026-05-20 08:21:13] [GENERAL] [info] Device "RTA" has been initialized!
+[2026-05-20 08:21:13] [Device] [info] 设备版本信息:
+[2026-05-20 08:21:13] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTA: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 08:21:40] [Step] [info] Index: 1
+Description: 步骤1：DUT1、RTA建立ISIS邻居关系Up，DUT1上SRv6 Policy 状态Up
+[2026-05-20 08:21:42] [GENERAL] [info] Custom check arguments set res1 [DUT1 chkISISPeerVerboseInfo -procID $isisProcID "-systemId $SysId2 -state up -adjProtocol IPv6 -type L2"]			
+				expr $res1 == 1 passed!
+[2026-05-20 08:21:42] [Check] [info] Index: 1.1
+Description: 在DUT1设备上查看DUT1与RTA邻居建立正确
+Result: passed
+[2026-05-20 08:21:44] [GENERAL] [info] Custom check arguments DUT1 getSRv6TEPolicyInfo -policyName policy_1 -Status status1 -SegListState segListState1
+				DUT1 getSRv6TEPolicyInfo -policyName policy_2 -Status status2 -SegListState segListState2
+				#expr [string equal -nocase $status1 "Up"] == 1 && [string equal -nocase "Up" $segListState1] == 1 && [string equal -nocase $status2 "Up"] == 1 && [string equal -nocase "Up" $segListState2] == 1
+				expr  [string equal -nocase "Up" $segListState1] == 1  && [string equal -nocase "Up" $segListState2] == 1 failed!
+[2026-05-20 08:21:44] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-20 08:21:50] [GENERAL] [info] Custom check arguments DUT1 getSRv6TEPolicyInfo -policyName policy_1 -Status status1 -SegListState segListState1
+				DUT1 getSRv6TEPolicyInfo -policyName policy_2 -Status status2 -SegListState segListState2
+				#expr [string equal -nocase $status1 "Up"] == 1 && [string equal -nocase "Up" $segListState1] == 1 && [string equal -nocase $status2 "Up"] == 1 && [string equal -nocase "Up" $segListState2] == 1
+				expr  [string equal -nocase "Up" $segListState1] == 1  && [string equal -nocase "Up" $segListState2] == 1 passed!
+[2026-05-20 08:21:50] [Check] [info] Index: 1.2
+Description: policy状态：在DUT1查看policy与segList状态都为UP
+Result: passed
+[2026-05-20 08:21:50] [Step] [info] Index: 2
+Description: 步骤2：DUT不使能bfd，检查updelay功能生效
+[2026-05-20 08:21:52] [GENERAL] [info] 08:21:52 : WAIT等待 10s...
+[2026-05-20 08:22:04] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+				DUT1 Config " display segment-routing ipv6 te forwarding policy name policy_1 "
+				set forwarding_index ""
+				set remaining_time 0
+				set upFlag 0
+				set msg_1 [DUT1 GetBuffer]
+				if {[regexp -line { Forwarding index: (&#92;d+).*?} $msg_1 result temp_1]} {
+					set forwarding_index $temp_1			
+				} 		
+				if { [regexp -line {Delay timer type: LSP} $msg_1] && [regexp -line "Delay time: $updelay_time" $msg_1] && [regexp -line {Remaining time: (&#92;d+)} $msg_1 result temp_2] } {
+					set remaining_time $temp_2
+					set upFlag 1
+				} 
+				expr $upFlag==1 passed!
+[2026-05-20 08:22:04] [Check] [info] Index: 2.1
+Description: 检查updelay功能是否启动
+Result: passed
+[2026-05-20 08:23:25] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+				DUT1 Config " display segment-routing ipv6 te forwarding policy name policy_1 "
+				set over_flag 0
+				set msg_2 [DUT1 GetBuffer]
+				if { [regexp -line {Delay timer type: LSP} $msg_2] == 0  &&  [regexp -line "Delay time: $updelay_time" $msg_2] == 0 &&  [regexp -line {Remaining time: (&#92;d+)} $msg_2 ] == 0 } {
+					set over_flag 1
+				} 
+				expr $over_flag==1 passed!
+[2026-05-20 08:23:25] [Check] [info] Index: 2.2
+Description: 检查updelay功能是否结束
+Result: passed
+[2026-05-20 08:23:27] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+				DUT1 Config " display segment-routing ipv6 forwarding "
+				set fwd_flag 0
+				set msg_3 [DUT1 GetBuffer]
+				if { [regexp -line "$forwarding_index    SRv6Policy    TA " $msg_3] } {
+					set fwd_flag 1
+				} 
+				expr $fwd_flag==1 passed!
+[2026-05-20 08:23:27] [Check] [info] Index: 2.3
+Description: 检查updelay结束后正常下发转发表
+Result: passed
+[2026-05-20 08:23:28] [Step] [info] Index: 3
+Description: 步骤3：使能sbfd，检查updelay功能生效
+[2026-05-20 08:23:30] [GENERAL] [info] 08:23:30 : WAIT等待 10s...
+[2026-05-20 08:23:42] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+				DUT1 Config " display segment-routing ipv6 te forwarding policy name policy_2 "
+				set forwarding_index ""
+				set remaining_time 0
+				set flag 0
+				set msg_1 [DUT1 GetBuffer]
+				if {[regexp -line { Forwarding index: (&#92;d+).*?} $msg_1 result temp_1]} {
+					set forwarding_index $temp_1
+				} 		
+				if  { [regexp -line {Delay timer type: SBFD} $msg_1] && [regexp -line "Delay time: $updelay_time" $msg_1] && [regexp -line {Remaining time: (&#92;d+)} $msg_1 result temp_2] } {
+					set remaining_time $temp_2
+					set flag 1
+				}
+				expr $flag==1 failed!
+[2026-05-20 08:23:42] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-20 08:23:47] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+				DUT1 Config " display segment-routing ipv6 te forwarding policy name policy_2 "
+				set forwarding_index ""
+				set remaining_time 0
+				set flag 0
+				set msg_1 [DUT1 GetBuffer]
+				if {[regexp -line { Forwarding index: (&#92;d+).*?} $msg_1 result temp_1]} {
+					set forwarding_index $temp_1
+				} 		
+				if  { [regexp -line {Delay timer type: SBFD} $msg_1] && [regexp -line "Delay time: $updelay_time" $msg_1] && [regexp -line {Remaining time: (&#92;d+)} $msg_1 result temp_2] } {
+					set remaining_time $temp_2
+					set flag 1
+				}
+				expr $flag==1 failed!
+[2026-05-20 08:23:47] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-20 08:23:51] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+				DUT1 Config " display segment-routing ipv6 te forwarding policy name policy_2 "
+				set forwarding_index ""
+				set remaining_time 0
+				set flag 0
+				set msg_1 [DUT1 GetBuffer]
+				if {[regexp -line { Forwarding index: (&#92;d+).*?} $msg_1 result temp_1]} {
+					set forwarding_index $temp_1
+				} 		
+				if  { [regexp -line {Delay timer type: SBFD} $msg_1] && [regexp -line "Delay time: $updelay_time" $msg_1] && [regexp -line {Remaining time: (&#92;d+)} $msg_1 result temp_2] } {
+					set remaining_time $temp_2
+					set flag 1
+				}
+				expr $flag==1 failed!
+[2026-05-20 08:23:51] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-20 08:23:56] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+				DUT1 Config " display segment-routing ipv6 te forwarding policy name policy_2 "
+				set forwarding_index ""
+				set remaining_time 0
+				set flag 0
+				set msg_1 [DUT1 GetBuffer]
+				if {[regexp -line { Forwarding index: (&#92;d+).*?} $msg_1 result temp_1]} {
+					set forwarding_index $temp_1
+				} 		
+				if  { [regexp -line {Delay timer type: SBFD} $msg_1] && [regexp -line "Delay time: $updelay_time" $msg_1] && [regexp -line {Remaining time: (&#92;d+)} $msg_1 result temp_2] } {
+					set remaining_time $temp_2
+					set flag 1
+				}
+				expr $flag==1 failed!
+[2026-05-20 08:23:56] [Check] [info] Index: 3.1
+Description: 检查updelay功能是否启动
+Result: failed
+[2026-05-20 08:23:56] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "updelay功能不正确，请检查配置！"
+[2026-05-20 08:23:56] [GENERAL] [info] 测试调试信息：  updelay功能不正确，请检查配置！
+[2026-05-20 08:23:56] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+msg_1: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display segment-routing ipv6 te forwarding policy name policy_2
+
+Total forwarding entries: 1   
+
+
+
+Policy name/ID: policy_2/1
+
+ Forwarding index: 2151677954
+
+ SRv6 binding SID: 100::1:0:7
+
+ Main path:
+
+   SegList Name/ID: seglist_1/1
+
+     Seglist forwarding index: 2150629378
+
+     Weight: 1
+
+     Outgoing forwarding index: 2149580802
+
+       Interface: Vlan2001
+
+       Nexthop: FE80::24A:E3FF:FE3C:9E0D
+
+       Discriminator: 10
+
+[H3C]
+temp_1: 2151677954
+updelay_time: 90000
+temp_2: 78082
+flag: 0
+[2026-05-20 08:23:56] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd:  display segment-routing ipv6 te forwarding policy name policy_2 , screen: display segment-routing ipv6 te forwarding policy name policy_2Total forwarding entries: 1   Policy name/ID: policy_2/1 Forwarding index: 2151677954 SRv6 binding SID: 100::1:0:7 Main path:   SegList Name/ID: seglist_1/1     Seglist forwarding index: 2150629378     Weight: 1     Outgoing forwarding index: 2149580802       Interface: Vlan2001       Nexthop: FE80::24A:E3FF:FE3C:9E0D       Discriminator: 10[H3C]}
+[2026-05-20 08:23:56] [Check] [info] Index: 3.2
+Description: 检查updelay功能是否结束
+Result: skip
+[2026-05-20 08:23:56] [Check] [info] Index: 3.3
+Description: 检查updelay结束后是否下发转发
+Result: skip
+[2026-05-20 08:24:08] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 08:24:08] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 08:24:10] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 08:24:10] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 08:24:10] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 08:24:31] [GENERAL] [info] 逻辑设备 RTA slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 08:24:31] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 08:24:32] [GENERAL] [info] 逻辑设备 RTA kernel信息无变化，通过检查。
+[2026-05-20 08:24:32] [GENERAL] [info] 逻辑设备 RTA kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 08:24:32] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 08:24:38] [GENERAL] [info] 
+[2026-05-20 08:24:38] [TestCase] [info] CHECK项执行时间: 30.96s
+[2026-05-20 08:24:38] [TestCase] [info] 测试结论: NG
+[2026-05-20 08:24:38] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 08:24:38] [TestCase] [info] 配置清除: Yes
+[2026-05-20 08:24:38] [TestCase] [info] 资源检查: Yes
+[2026-05-20 08:24:38] [Device] [info] 设备窗口日志:
+[2026-05-20 08:24:38] [Device] [info] DUT1: <a href="RTA_231609_42024555_20260520082040.log" target="_blank">RTA_231609_42024555_20260520082040</a><div>&nbsp;</div>
+RTA: <a href="DUT1_231609_42024555_20260520082059.log" target="_blank">DUT1_231609_42024555_20260520082059</a><div>&nbsp;</div>
+[2026-05-20 08:24:38] [TestInstrument] [info] TestMaster: <a href="TestMaster_SRv6-TE-Policy_30.1.5.49_2.39_9_20260520082031.xml" target="_blank">TestMaster_SRv6-TE-Policy_30.1.5.49_2.39_9_20260520082031</a><div>&nbsp;</div>
+[2026-05-20 08:24:38] [GENERAL] [info] TestCase End

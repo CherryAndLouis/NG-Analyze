@@ -1,0 +1,46 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_003",
+  "description": "验证ABR路由聚合的not-advertise参数（抑制路由发布）",
+  "conversion_timestamp": "2026-05-26T19:01:33",
+  "total_rounds": 1,
+  "final_quality_score": 1.00,
+  "target_quality_score": 0.90,
+  "early_termination": true,
+  "early_termination_reason": "Round 1质量分数1.00 >= 目标0.90",
+  "output_files": {
+    "final_yaml": "test_case.yaml",
+    "rounds": [
+      "rounds/yaml_round_1.yaml",
+      "rounds/reflection_1.md"
+    ],
+    "auxiliary": [
+      "rounds/device_name_mapping.json",
+      "rounds/extracted_commands.json"
+    ]
+  },
+  "cmd_ke_searches": [
+    "display ospfv3 abr-summary",
+    "ospfv3 abr-summary not-advertise",
+    "display ospfv3 routing",
+    "display ipv6 routing-table",
+    "ospfv3 area abr-summary not-advertise",
+    "ping ipv6"
+  ],
+  "protocol_version": "OSPFv3",
+  "device_mapping": {
+    "DUT1": "DUT1 (ABR, Router ID 1.1.1.1)",
+    "DUT2": "DUT2 (Area 1 Internal, Router ID 2.2.2.2)",
+    "DUT3": "DUT3 (Area 0 Internal, Router ID 3.3.3.3)"
+  },
+  "neighbor_status_format": "structured",
+  "expected_textfsm_processed": true,
+  "quality_breakdown": {
+    "yaml_format": 0.30,
+    "schema_completeness": 0.20,
+    "tasks_coverage": 0.25,
+    "verify_sufficiency": 0.10,
+    "description_completeness": 0.10,
+    "neighbor_status": 0.05,
+    "total": 1.00
+  }
+}

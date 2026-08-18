@@ -1,0 +1,51 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_006",
+  "description": "验证ABR路由聚合Cost参数边界值（最大值）",
+  "conversion_time": "2026-05-27",
+  "total_rounds": 2,
+  "best_round": 2,
+  "final_quality_score": 1.00,
+  "quality_target": 0.90,
+  "target_met": true,
+  "rounds": {
+    "round_1": {
+      "quality_score": 1.00,
+      "file": "rounds/yaml_round_1.yaml",
+      "reflection": "rounds/reflection_1.md",
+      "improvements": ["初始生成，所有检查项通过"]
+    },
+    "round_2": {
+      "quality_score": 1.00,
+      "file": "rounds/yaml_round_2.yaml",
+      "reflection": "rounds/reflection_2.md",
+      "improvements": ["description使用多行字符串格式增强可读性", "补充更详细的拓扑描述", "verify description增加更多上下文说明"]
+    }
+  },
+  "cmd_ke_searches": [
+    "ospfv3 abr-summary",
+    "display ospfv3 routing",
+    "display ospfv3 peer",
+    "ospfv3 cost",
+    "abr-summary cost",
+    "ospfv3 area",
+    "ping ipv6"
+  ],
+  "output_files": [
+    "test_case.yaml",
+    "rounds/yaml_round_1.yaml",
+    "rounds/yaml_round_2.yaml",
+    "rounds/reflection_1.md",
+    "rounds/reflection_2.md",
+    "rounds/logs/cmd_ke_abr_summary.log",
+    "rounds/logs/cmd_ke_routing.log",
+    "rounds/logs/cmd_ke_peer.log",
+    "rounds/logs/cmd_ke_cost.log",
+    "rounds/logs/cmd_ke_abr_summary_config.log",
+    "rounds/logs/cmd_ke_area.log",
+    "rounds/logs/cmd_ke_ping.log"
+  ],
+  "neighbor_status_format": "structured",
+  "expected_textfsm_processed": true,
+  "protocol_version": "OSPFv3",
+  "devices": ["DUT1", "DUT2", "DUT3"]
+}

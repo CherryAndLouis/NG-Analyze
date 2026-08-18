@@ -1,0 +1,209 @@
+[2026-05-21 02:55:46] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:55:46] [TestCase] [info] Index: 1.1.1.1.2.2.1,1.1.1.1.2.2.2,1.1.1.2.2.11
+Title: V9静态白名单测试 
+Level: 3
+Weight: 3
+Module: ACL
+Type: Function
+Design: acl静态白名单测试
+Author: wujiawei 19425 2023-10-12
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/477bbe16/ACL_20.1.11.1_6.topo/231684/30.1.11.01_ACL/ACL_20.1.11.1_1.1.1.1.2.2.1_6.tcl
+[2026-05-21 02:55:46] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:55:46] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:55:46] [GENERAL] [info] Cannot find diagnosis file for current module "ACL",
+which is "/acl.dwf"!
+[2026-05-21 02:55:46] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:55:46] [GENERAL] [info] 逻辑设备列表
+DUT RT
+[2026-05-21 02:55:46] [GENERAL] [info] 逻辑设备类型列表
+DUT CmwV9Device RT CmwV9Device
+[2026-05-21 02:55:46] [GENERAL] [info] 逻辑连接设备列表
+DUT RT
+[2026-05-21 02:55:46] [GENERAL] [info] 逻辑连接设备接口列表
+DUT PORT1 RT PORT1
+[2026-05-21 02:55:46] [GENERAL] [info] 逻辑连接接口地址列表
+DUT {PORT1 {}} RT {PORT1 {}}
+[2026-05-21 02:55:46] [GENERAL] [info] 逻辑连接列表
+0 {DUT PORT1 RT PORT1}
+[2026-05-21 02:55:46] [GENERAL] [info] 逻辑连接名称列表
+0 {}
+[2026-05-21 02:55:46] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-21 02:55:46] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:55:46] [GENERAL] [info] topo_find called!
+[2026-05-21 02:55:46] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:55:49] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:55:49] [Topology] [info] Name: ACL_20.1.11.1_6.topo
+Description: DUT CmwV9Device
+RT CmwV9Device
+DUT PORT1, RT PORT1
+Picture: ./topos/ACL_20.1.11.1_6_20260521025546.png
+Map: DUT <===> DUT3 [10.144.42.188:20528]
+  PORT1 <----> Vlan-Interface2048(Ten-GigabitEthernet2/0/9)
+RT <===> RT2 [10.144.42.188:20544]
+  PORT1 <----> Vlan-Interface2049(Ten-GigabitEthernet2/0/6)
+
+Alias: 
+[2026-05-21 02:55:49] [GENERAL] [info] Initializing device "DUT" ......
+[2026-05-21 02:55:52] [Device] [info] DUT ( DUT3 ) : 登录设备 DUT3_231684_42044949 成功！
+[2026-05-21 02:55:54] [Device] [info] DUT ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:55:54] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT" has configured as "214.217.88.145/16 2AED:5353:9AD8:3B7F:FF9D:6B08:E4A1:7A19/64"
+[2026-05-21 02:56:08] [GENERAL] [info] Device "DUT" has been initialized!
+[2026-05-21 02:56:08] [GENERAL] [info] Initializing device "RT" ......
+[2026-05-21 02:56:11] [Device] [info] RT ( RT2 ) : 登录设备 RT2_231684_42044949 成功！
+[2026-05-21 02:56:12] [Device] [info] RT ( RT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:56:12] [GENERAL] [info] IP address of logic interface "PORT1" of device "RT" has configured as "214.217.0.1/16 2AED:5353:9AD8:3B7F::1/64"
+[2026-05-21 02:56:26] [GENERAL] [info] Device "RT" has been initialized!
+[2026-05-21 02:56:26] [Device] [info] 设备版本信息:
+[2026-05-21 02:56:26] [Device] [info] DUT: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:56:26] [Step] [info] Index: 1
+Description: acl静态白名单测试
+[2026-05-21 02:56:29] [GENERAL] [info] Custom check arguments DUT Config "acl whitelist 3000
+          "
+	     set str1 [ DUT GetBuffer ]
+	     expr [regexp -nocase "The ACL doesn't exist." $str1] passed!
+[2026-05-21 02:56:29] [Check] [info] Index: 1.1
+Description: 配置不存在的acl静态白名单提示失败
+Result: passed
+[2026-05-21 02:56:29] [Device] [warning] DUT ( DUT3 ) : 设备无法识别的命令：[H3C]dis acl whitelist
+[2026-05-21 02:56:29] [GENERAL] [info] Custom check arguments DUT CheckConfig -command "dis acl whitelist" -checkreturn strunklog1
+		       expr ![::check::check_text -search $strunklog1 -match multimatch|newline -expect "Whitelist"]  && ![::check::check_text -search $strunklog1 -match multimatch|newline -expect "static"] passed!
+[2026-05-21 02:56:29] [Check] [info] Index: 1.2
+Description: 显示ACL白名单包含的ACL规则信息
+Result: passed
+[2026-05-21 02:56:30] [GENERAL] [info] Custom check arguments DUT CheckConfig -command "display  current-configuration | include wh" -include "acl whitelist 3000" -checkreturn a] passed!
+[2026-05-21 02:56:30] [Check] [info] Index: 1.3
+Description: 查看静态白名单配置
+Result: passed
+[2026-05-21 02:56:32] [Device] [warning] DUT ( DUT3 ) : 设备无法识别的命令：[H3C-acl-ipv4-adv-3000]dis acl whitelist
+[2026-05-21 02:56:32] [GENERAL] [info] Custom check arguments DUT CheckConfig -command "dis acl whitelist" -checkreturn strunklog1
+		       expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "rule 0 permit ip source 2.2.2.2 0"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "static"] failed!
+[2026-05-21 02:56:32] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:56:37] [Device] [warning] DUT ( DUT3 ) : 设备无法识别的命令：[H3C-acl-ipv4-adv-3000]dis acl whitelist
+[2026-05-21 02:56:37] [GENERAL] [info] Custom check arguments DUT CheckConfig -command "dis acl whitelist" -checkreturn strunklog1
+		       expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "rule 0 permit ip source 2.2.2.2 0"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "static"] failed!
+[2026-05-21 02:56:37] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:56:42] [Device] [warning] DUT ( DUT3 ) : 设备无法识别的命令：[H3C-acl-ipv4-adv-3000]dis acl whitelist
+[2026-05-21 02:56:42] [GENERAL] [info] Custom check arguments DUT CheckConfig -command "dis acl whitelist" -checkreturn strunklog1
+		       expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "rule 0 permit ip source 2.2.2.2 0"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "static"] failed!
+[2026-05-21 02:56:42] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:56:48] [Device] [warning] DUT ( DUT3 ) : 设备无法识别的命令：[H3C-acl-ipv4-adv-3000]dis acl whitelist
+[2026-05-21 02:56:48] [GENERAL] [info] Custom check arguments DUT CheckConfig -command "dis acl whitelist" -checkreturn strunklog1
+		       expr [::check::check_text -search $strunklog1 -match multimatch|newline -expect "rule 0 permit ip source 2.2.2.2 0"]  && [::check::check_text -search $strunklog1 -match multimatch|newline -expect "static"] failed!
+[2026-05-21 02:56:48] [Check] [info] Index: 1.4
+Description: 显示ACL白名单包含的ACL规则信息
+Result: failed
+[2026-05-21 02:56:48] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "ACL白名单下check信息为$strunklog1"
+[2026-05-21 02:56:48] [GENERAL] [info] 测试调试信息：  ACL白名单下check信息为-1
+[2026-05-21 02:56:48] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+strunklog1: -1
+[2026-05-21 02:56:48] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT cmd: dis acl whitelist, screen: dis acl whitelist                                         ^ % Incomplete command found at '^' position.[H3C-acl-ipv4-adv-3000]}
+[2026-05-21 02:56:49] [Check] [info] Index: 1.5
+Description: 显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:56:50] [Check] [info] Index: 1.6
+Description: 查看静态白名单配置
+Result: skip
+[2026-05-21 02:56:52] [Check] [info] Index: 1.7
+Description: 显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:56:54] [Check] [info] Index: 1.8
+Description: 删除静态白名单
+Result: skip
+[2026-05-21 02:56:55] [Check] [info] Index: 1.9
+Description: 查看静态白名单配置
+Result: skip
+[2026-05-21 02:56:55] [Check] [info] Index: 1.10
+Description: 配置不存在的name类型acl静态白名单提示失败
+Result: skip
+[2026-05-21 02:56:55] [Check] [info] Index: 1.10
+Description: 配置不存在的name类型acl静态白名单提示失败
+Result: skip
+[2026-05-21 02:56:55] [Check] [info] Index: 1.11
+Description: 显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:56:56] [Check] [info] Index: 1.12
+Description: 查看静态白名单配置
+Result: skip
+[2026-05-21 02:56:58] [Check] [info] Index: 1.13
+Description: 显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:57:00] [Check] [info] Index: 1.14
+Description: 显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:57:01] [Check] [info] Index: 1.15
+Description: 查看静态白名单配置
+Result: skip
+[2026-05-21 02:57:02] [Check] [info] Index: 1.16
+Description: 显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:57:04] [Check] [info] Index: 1.17
+Description: 删除静态白名单
+Result: skip
+[2026-05-21 02:57:05] [Check] [info] Index: 1.18
+Description: 查看静态白名单配置
+Result: skip
+[2026-05-21 02:57:05] [Step] [info] Index: 2
+Description: 2.6.4，acl静态白名单与vpn组合测试
+[2026-05-21 02:57:08] [Check] [info] Index: 2.1
+Description: 不存在的vpn，不显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:57:08] [Check] [info] Index: 2.2
+Description: 查看静态白名单配置
+Result: skip
+[2026-05-21 02:57:11] [Check] [info] Index: 2.3
+Description: 创建vpn，显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:57:12] [Check] [info] Index: 2.4
+Description: 删除vpn，不显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:57:12] [Step] [info] Index: 3
+Description: 2.6.4，acl静态白名单与time-range组合测试
+[2026-05-21 02:57:15] [Check] [info] Index: 3.1
+Description: time-range在inactive的情况下，不显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:57:16] [Check] [info] Index: 3.2
+Description: 查看静态白名单配置
+Result: skip
+[2026-05-21 02:57:19] [Check] [info] Index: 3.3
+Description: time-range生效后，显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:57:21] [Check] [info] Index: 3.4
+Description: 动态修改time-range不生效，不显示ACL白名单包含的ACL规则信息
+Result: skip
+[2026-05-21 02:57:30] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:30] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:30] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:57:32] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-21 02:57:32] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:57:32] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:57:36] [GENERAL] [info] 逻辑设备 RT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:36] [GENERAL] [info] 逻辑设备 RT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:36] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:57:37] [GENERAL] [info] 逻辑设备 RT kernel信息无变化，通过检查。
+[2026-05-21 02:57:37] [GENERAL] [info] 逻辑设备 RT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:57:37] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:57:43] [GENERAL] [info] 
+[2026-05-21 02:57:43] [TestCase] [info] CHECK项执行时间: 18.502s
+[2026-05-21 02:57:43] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:57:43] [TestCase] [info] ERROR: 0
+WARNING: 5
+NOTICE: 0
+[2026-05-21 02:57:43] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:57:43] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:57:43] [Device] [info] 设备窗口日志:
+[2026-05-21 02:57:43] [Device] [info] DUT: <a href="DUT3_231684_42044949_20260521025554.log" target="_blank">DUT3_231684_42044949_20260521025554</a><div>&nbsp;</div>
+RT: <a href="RT2_231684_42044949_20260521025612.log" target="_blank">RT2_231684_42044949_20260521025612</a><div>&nbsp;</div>
+[2026-05-21 02:57:43] [TestInstrument] [info] TestMaster: <a href="TestMaster_ACL_20.1.11.1_1.1.1.1.2.2.1_6_20260521025546.xml" target="_blank">TestMaster_ACL_20.1.11.1_1.1.1.1.2.2.1_6_20260521025546</a><div>&nbsp;</div>
+[2026-05-21 02:57:43] [GENERAL] [info] TestCase End

@@ -1,0 +1,459 @@
+[2026-05-21 03:18:50] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:18:50] [TestCase] [info] Index: 20.1.7.14.3.2
+Title: 测试Option82的配置circuit ID和Remote ID内容的功能
+Level: 3
+Weight: 3
+Module: DHCP-Relay
+Type: FUN
+Design: 根据option82各个策略的实现，测试 Relay上起用option82的replace策略时，对报文的ascii转换处理
+Author: by liuzhenqi 2021.08.13
+Limitation: CmwV7Device
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/b5e71fb9/DHCP-Relay_20.1.7.14_32.topo/231684/30.1.7.14_DHCP-Relay/DHCP-Relay_20.1.7.14.3.2_1_1_32.tcl
+[2026-05-21 03:18:50] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 03:18:50] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 03:18:50] [GENERAL] [info] Cannot find diagnosis file for current module "DHCP-Relay",
+which is "/dhcp-relay.dwf"!
+[2026-05-21 03:18:50] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 03:18:50] [GENERAL] [info] 逻辑设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-21 03:18:50] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device SMB TestInstrument DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 03:18:50] [GENERAL] [info] 逻辑连接设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-21 03:18:50] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 PORT1 SMB PORT1 DUT1 PORT1 DUT2 {PORT3 PORT1 PORT2}
+[2026-05-21 03:18:50] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {}} SMB {PORT1 {}} DUT1 {PORT1 {}} DUT2 {PORT1 {} PORT2 {} PORT3 {}}
+[2026-05-21 03:18:50] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT2 PORT2 DUT3 PORT1} 2 {DUT2 PORT3 SMB PORT1}
+[2026-05-21 03:18:50] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link3
+[2026-05-21 03:18:50] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {}
+[2026-05-21 03:18:50] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 03:18:50] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 03:18:50] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 03:18:50] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT3 PORT1 Ethernet(L3)} {DUT2 PORT2 Ethernet(L3)} {DUT2 PORT3 Ethernet(L3)}"
+[2026-05-21 03:18:50] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 03:18:50] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 03:18:50] [GENERAL] [info] topo_find calling......
+[2026-05-21 03:18:50] [GENERAL] [info] topo_find called!
+[2026-05-21 03:18:50] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 03:18:52] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 03:18:52] [Topology] [info] Name: DHCP-Relay_20.1.7.14_32
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+SMB TestInstrument
+link1, DUT1 PORT1 ,  DUT2 PORT1
+link2, DUT2 PORT2 ,  DUT3 PORT1
+link3, DUT2 PORT3 ,  SMB PORT1
+Picture: ./topos/DHCP-Relay_20.1.7_20260521031850.png
+Map: DUT3 <===> DUT3 [10.141.186.21:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+SMB <===> TM_186_238 [10.141.186.238]
+  PORT1 <----> GigabitEthernet0/0/1/C*
+DUT1 <===> DUT1 [10.141.186.21:20672]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT2 [10.141.186.21:20688]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> GigabitEthernet2/0/2*
+
+Alias: 
+[2026-05-21 03:18:52] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 03:18:56] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42046009 成功！
+[2026-05-21 03:18:57] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:18:57] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "207.249.37.55/16 2495:65CB:2D86:5A7E:C1D1:B6C4:3A1E:5B50/64"
+[2026-05-21 03:19:12] [GENERAL] [info] Config IP address 207.249.37.55/16 on interface Vlan-Interface2000.
+[2026-05-21 03:19:12] [GENERAL] [info] Config IP address 2495:65CB:2D86:5A7E:C1D1:B6C4:3A1E:5B50/64 on interface Vlan-Interface2000.
+[2026-05-21 03:19:19] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 03:19:19] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 03:19:23] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42046009 成功！
+[2026-05-21 03:19:24] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 03:19:24] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT2" has configured as "145.252.159.1/16 2003:D0E9::1/64"
+[2026-05-21 03:19:24] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "207.249.0.1/16 2495:65CB:2D86:5A7E::1/64"
+[2026-05-21 03:19:24] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "203.162.25.146/16 28B3:6089:74:91F4:4999:4541:E22D:D420/64"
+[2026-05-21 03:19:42] [GENERAL] [info] Config IP address 145.252.159.1/16 on interface Vlan-Interface2004.
+[2026-05-21 03:19:42] [GENERAL] [info] Config IP address 2003:D0E9::1/64 on interface Vlan-Interface2004.
+[2026-05-21 03:19:45] [GENERAL] [info] Config IP address 207.249.0.1/16 on interface Vlan-Interface2001.
+[2026-05-21 03:19:46] [GENERAL] [info] Config IP address 2495:65CB:2D86:5A7E::1/64 on interface Vlan-Interface2001.
+[2026-05-21 03:19:49] [GENERAL] [info] Config IP address 203.162.25.146/16 on interface Vlan-Interface2002.
+[2026-05-21 03:19:49] [GENERAL] [info] Config IP address 28B3:6089:74:91F4:4999:4541:E22D:D420/64 on interface Vlan-Interface2002.
+[2026-05-21 03:20:13] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 03:20:13] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 03:20:16] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231684_42046009 成功！
+[2026-05-21 03:20:18] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:20:18] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "203.162.0.1/16 28B3:6089:74:91F4::1/64"
+[2026-05-21 03:20:32] [GENERAL] [info] Config IP address 203.162.0.1/16 on interface Vlan-Interface2003.
+[2026-05-21 03:20:33] [GENERAL] [info] Config IP address 28B3:6089:74:91F4::1/64 on interface Vlan-Interface2003.
+[2026-05-21 03:20:40] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 03:20:40] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-21 03:20:40] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "145.252.159.2/16 2003:D0E9::2/64"
+[2026-05-21 03:20:40] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-21 03:20:40] [Device] [info] 设备版本信息:
+[2026-05-21 03:20:40] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 03:20:52] [TestMaster] [error] httpfail
+[2026-05-21 03:20:53] [TestMaster] [error] httpfail
+[2026-05-21 03:20:57] [GENERAL] [info] 03:20:57 : WAIT等待 15s...
+[2026-05-21 03:21:12] [Step] [info] Index: 1
+Description: DUT3上对PORT1执行shut /undo shutdown操作，同时SMB抓取报文，30秒后，查看DUT3上PORT1的地址获取情况，DUT3上PORT1的获得IP地址，与203.162.0.0/16 同网段
+[2026-05-21 03:21:13] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+		DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP priIP1 
+		#取地址所在的网段
+		set client_p1_network [::ipaddress::rtEntry_network $priIP1]
+		expr [string equal $client_p1_network $poolNetwork] passed!
+[2026-05-21 03:21:13] [Check] [info] Index: 1.1
+Description: DUT3上PORT1的获得IP地址，与203.162.0.0/16 同网段
+Result: passed
+[2026-05-21 03:21:14] [GENERAL] [info] Custom check arguments tsend3 $teminalName2 -r chkRelaySrvAddr -s "<" -t 1000 "display dhcp relay server-address interface $l3intf(DUT2,PORT2)"
+				#IP地址处理函数，在给定字符串中寻找第一个IP地址的位置
+				::ipaddress::find_first_ip_address  $chkRelaySrvAddr addrIP5
+				
+				expr [string equal -nocase $addrIP5 $addr(DUT1,PORT1)] passed!
+[2026-05-21 03:21:14] [Check] [info] Index: 1.2
+Description: 检查接口上指定的DHCP服务器地址信息
+Result: passed
+[2026-05-21 03:21:14] [Step] [info] Index: 2
+Description: SMB上停止抓报文，查看DISCOVER 、OFFER、 REQUEST 、ACK报文，SMB上抓取到的DISCOVER 、OFFER、 REQUEST 、ACK报文可以看到82选项，该选项包含2部分内容，
+		agent circuit ID 和 agent  remote ID，agent circuit ID指接口索引，agent  remoteI ID指接口的MAC地址。
+		可以看到接口索引信息以及接口的MAC地址是DUT2配置了Relay的ETH2的MAC地址，都是以缺省的HEX方式显示。
+[2026-05-21 03:21:15] [GENERAL] [info] Custom check arguments #返回整个报文中所有值为52的索引列表
+				set indexList [lsearch -all -start 282 $DiscoverPkt $option82Type]
+				set 52Listlen [llength $indexList]
+				puts $52Listlen
+				if {$52Listlen == 1} {
+					puts indexList:$indexList
+				#遍历每一个52的索引进行判断是否是option82字段
+				set CurrentIndex $indexList
+				#返回option82字段长度
+				set option82Len [lindex $DiscoverPkt [expr $CurrentIndex+1]]
+					puts option82Len:$option82Len
+				#返回option82 Circuit字段长度
+				set op82CircuitLen [lindex $DiscoverPkt [expr $CurrentIndex+3]]
+					puts op82CircuitLen:$op82CircuitLen
+				#返回option82 Remote字段长度
+				set op82RemoteLen [lindex $DiscoverPkt [expr $CurrentIndex+3+0x$op82CircuitLen+2]]
+					
+				puts op82RemoteLen:$op82RemoteLen
+					#判断是否为option82字段:option82分为2部分，3个长度，计算3个长度的值是否符合运算即可判断是否为option82字段
+				if {[expr 0x$option82Len==0x$op82CircuitLen+0x$op82RemoteLen+4]} {
+				#返回option82整个字段内容(此处的17表示为：type+3个length+52)
+				set option82 [lrange $DiscoverPkt $CurrentIndex [expr $CurrentIndex+0x$op82CircuitLen+0x$op82RemoteLen+5]]
+					puts option82:$option82
+				
+				
+				} else {
+					break
+				}
+					
+				}
+				if {$52Listlen > 1} { 
+					for {set i 0} {$i < $52Listlen} {incr i} {
+						
+						set CurrentIndex [lindex $indexList $i]
+						puts $CurrentIndex
+						#返回option82字段长度
+						set option82Len [lindex $DiscoverPkt [expr $CurrentIndex+1]]
+							puts option82Len:$option82Len
+						#返回option82 Circuit字段长度
+						set op82CircuitLen [lindex $DiscoverPkt [expr $CurrentIndex+3]]
+							puts op82CircuitLen:$op82CircuitLen
+						#返回option82 Remote字段长度
+						set op82RemoteLen [lindex $DiscoverPkt [expr $CurrentIndex+3+0x$op82CircuitLen+2]]
+							
+						puts op82RemoteLen:$op82RemoteLen
+							#判断是否为option82字段:option82分为2部分，3个长度，计算3个长度的值是否符合运算即可判断是否为option82字段
+						if {[expr 0x$option82Len==0x$op82CircuitLen+0x$op82RemoteLen+4]} {
+						#返回option82整个字段内容(此处的17表示为：type+3个length+52)
+						set option82 [lrange $DiscoverPkt $CurrentIndex [expr $CurrentIndex+0x$op82CircuitLen+0x$op82RemoteLen+5]]
+							puts option82:$option82
+						
+						
+						} else {
+							continue
+						}
+						
+					}
+				}
+					
+					regexp -nocase $dut2_port2_mac_add $option82 passed!
+[2026-05-21 03:21:15] [Check] [info] Index: 2.1
+Description: SMB上抓取到的DISCOVER报文可以看到82选项，该选项包含2部分内容，
+				agent circuit ID 和 agent  remote ID，agent circuit ID指接口索引，agent  remoteI ID指接口的MAC地址。
+				可以看到接口索引信息以及接口的MAC地址是DUT2配置了Relay的ETH2的MAC地址，都是以缺省的HEX方式显示。
+Result: passed
+[2026-05-21 03:21:15] [GENERAL] [info] Custom check arguments #返回整个报文中所有值为52的索引列表
+				set indexList [lsearch -all -start 282 $OfferPkt $option82Type]
+				set 52Listlen [llength $indexList]
+				puts $52Listlen
+				if {$52Listlen == 1} {
+					puts indexList:$indexList
+				#遍历每一个52的索引进行判断是否是option82字段
+				set CurrentIndex $indexList
+				#返回option82字段长度
+				set option82Len [lindex $OfferPkt [expr $CurrentIndex+1]]
+					puts option82Len:$option82Len
+				#返回option82 Circuit字段长度
+				set op82CircuitLen [lindex $OfferPkt [expr $CurrentIndex+3]]
+					puts op82CircuitLen:$op82CircuitLen
+				#返回option82 Remote字段长度
+				set op82RemoteLen [lindex $OfferPkt [expr $CurrentIndex+3+0x$op82CircuitLen+2]]
+					
+				puts op82RemoteLen:$op82RemoteLen
+					#判断是否为option82字段:option82分为2部分，3个长度，计算3个长度的值是否符合运算即可判断是否为option82字段
+				if {[expr 0x$option82Len==0x$op82CircuitLen+0x$op82RemoteLen+4]} {
+				#返回option82整个字段内容(此处的17表示为：type+3个length+52)
+				set option82 [lrange $OfferPkt $CurrentIndex [expr $CurrentIndex+0x$op82CircuitLen+0x$op82RemoteLen+5]]
+					puts option82:$option82
+				
+				
+				} else {
+					break
+				}
+					
+				}
+				if {$52Listlen > 1} { 
+					for {set i 0} {$i < $52Listlen} {incr i} {
+						
+						set CurrentIndex [lindex $indexList $i]
+						puts $CurrentIndex
+						#返回option82字段长度
+						set option82Len [lindex $OfferPkt [expr $CurrentIndex+1]]
+							puts option82Len:$option82Len
+						#返回option82 Circuit字段长度
+						set op82CircuitLen [lindex $OfferPkt [expr $CurrentIndex+3]]
+							puts op82CircuitLen:$op82CircuitLen
+						#返回option82 Remote字段长度
+						set op82RemoteLen [lindex $OfferPkt [expr $CurrentIndex+3+0x$op82CircuitLen+2]]
+							
+						puts op82RemoteLen:$op82RemoteLen
+							#判断是否为option82字段:option82分为2部分，3个长度，计算3个长度的值是否符合运算即可判断是否为option82字段
+						if {[expr 0x$option82Len==0x$op82CircuitLen+0x$op82RemoteLen+4]} {
+						#返回option82整个字段内容(此处的17表示为：type+3个length+52)
+						set option82 [lrange $OfferPkt $CurrentIndex [expr $CurrentIndex+0x$op82CircuitLen+0x$op82RemoteLen+5]]
+							puts option82:$option82
+						
+						
+						} else {
+							continue
+						}
+						
+					}
+				}
+					
+					regexp -nocase $dut2_port2_mac_add $option82 passed!
+[2026-05-21 03:21:15] [Check] [info] Index: 2.2
+Description: SMB上抓取到的OFFER报文可以看到82选项，该选项包含2部分内容，
+				agent circuit ID 和 agent  remote ID，agent circuit ID指接口索引，agent  remoteI ID指接口的MAC地址。
+				可以看到接口索引信息以及接口的MAC地址是DUT2配置了Relay的ETH2的MAC地址，都是以缺省的HEX方式显示。
+Result: passed
+[2026-05-21 03:21:15] [GENERAL] [info] Custom check arguments #返回整个报文中所有值为52的索引列表
+				set indexList [lsearch -all -start 282 $RequestPkt $option82Type]
+				set 52Listlen [llength $indexList]
+				puts $52Listlen
+				if {$52Listlen == 1} {
+					puts indexList:$indexList
+				#遍历每一个52的索引进行判断是否是option82字段
+				set CurrentIndex $indexList
+				#返回option82字段长度
+				set option82Len [lindex $RequestPkt [expr $CurrentIndex+1]]
+					puts option82Len:$option82Len
+				#返回option82 Circuit字段长度
+				set op82CircuitLen [lindex $RequestPkt [expr $CurrentIndex+3]]
+					puts op82CircuitLen:$op82CircuitLen
+				#返回option82 Remote字段长度
+				set op82RemoteLen [lindex $RequestPkt [expr $CurrentIndex+3+0x$op82CircuitLen+2]]
+					
+				puts op82RemoteLen:$op82RemoteLen
+					#判断是否为option82字段:option82分为2部分，3个长度，计算3个长度的值是否符合运算即可判断是否为option82字段
+				if {[expr 0x$option82Len==0x$op82CircuitLen+0x$op82RemoteLen+4]} {
+				#返回option82整个字段内容(此处的17表示为：type+3个length+52)
+				set option82 [lrange $RequestPkt $CurrentIndex [expr $CurrentIndex+0x$op82CircuitLen+0x$op82RemoteLen+5]]
+					puts option82:$option82
+				
+				
+				} else {
+					break
+				}
+					
+				}
+				if {$52Listlen > 1} { 
+					for {set i 0} {$i < $52Listlen} {incr i} {
+						
+						set CurrentIndex [lindex $indexList $i]
+						puts $CurrentIndex
+						#返回option82字段长度
+						set option82Len [lindex $RequestPkt [expr $CurrentIndex+1]]
+							puts option82Len:$option82Len
+						#返回option82 Circuit字段长度
+						set op82CircuitLen [lindex $RequestPkt [expr $CurrentIndex+3]]
+							puts op82CircuitLen:$op82CircuitLen
+						#返回option82 Remote字段长度
+						set op82RemoteLen [lindex $RequestPkt [expr $CurrentIndex+3+0x$op82CircuitLen+2]]
+							
+						puts op82RemoteLen:$op82RemoteLen
+							#判断是否为option82字段:option82分为2部分，3个长度，计算3个长度的值是否符合运算即可判断是否为option82字段
+						if {[expr 0x$option82Len==0x$op82CircuitLen+0x$op82RemoteLen+4]} {
+						#返回option82整个字段内容(此处的17表示为：type+3个length+52)
+						set option82 [lrange $RequestPkt $CurrentIndex [expr $CurrentIndex+0x$op82CircuitLen+0x$op82RemoteLen+5]]
+							puts option82:$option82
+						
+						
+						} else {
+							continue
+						}
+						
+					}
+				}
+					
+					regexp -nocase $dut2_port2_mac_add $option82 passed!
+[2026-05-21 03:21:15] [Check] [info] Index: 2.3
+Description: SMB上抓取到的REQUEST报文可以看到82选项，该选项包含2部分内容，
+				agent circuit ID 和 agent  remote ID，agent circuit ID指接口索引，agent  remoteI ID指接口的MAC地址。
+				可以看到接口索引信息以及接口的MAC地址是DUT2配置了Relay的ETH2的MAC地址，都是以缺省的HEX方式显示。
+Result: passed
+[2026-05-21 03:21:15] [GENERAL] [info] Custom check arguments #返回整个报文中所有值为52的索引列表
+				set indexList [lsearch -all -start 282 $ACKPkt $option82Type]
+				set 52Listlen [llength $indexList]
+				puts $52Listlen
+				if {$52Listlen == 1} {
+					puts indexList:$indexList
+				#遍历每一个52的索引进行判断是否是option82字段
+				set CurrentIndex $indexList
+				#返回option82字段长度
+				set option82Len [lindex $ACKPkt [expr $CurrentIndex+1]]
+					puts option82Len:$option82Len
+				#返回option82 Circuit字段长度
+				set op82CircuitLen [lindex $ACKPkt [expr $CurrentIndex+3]]
+					puts op82CircuitLen:$op82CircuitLen
+				#返回option82 Remote字段长度
+				set op82RemoteLen [lindex $ACKPkt [expr $CurrentIndex+3+0x$op82CircuitLen+2]]
+					
+				puts op82RemoteLen:$op82RemoteLen
+					#判断是否为option82字段:option82分为2部分，3个长度，计算3个长度的值是否符合运算即可判断是否为option82字段
+				if {[expr 0x$option82Len==0x$op82CircuitLen+0x$op82RemoteLen+4]} {
+				#返回option82整个字段内容(此处的17表示为：type+3个length+52)
+				set option82 [lrange $ACKPkt $CurrentIndex [expr $CurrentIndex+0x$op82CircuitLen+0x$op82RemoteLen+5]]
+					puts option82:$option82
+				
+				
+				} else {
+					break
+				}
+					
+				}
+				if {$52Listlen > 1} { 
+					for {set i 0} {$i < $52Listlen} {incr i} {
+						
+						set CurrentIndex [lindex $indexList $i]
+						puts $CurrentIndex
+						#返回option82字段长度
+						set option82Len [lindex $ACKPkt [expr $CurrentIndex+1]]
+							puts option82Len:$option82Len
+						#返回option82 Circuit字段长度
+						set op82CircuitLen [lindex $ACKPkt [expr $CurrentIndex+3]]
+							puts op82CircuitLen:$op82CircuitLen
+						#返回option82 Remote字段长度
+						set op82RemoteLen [lindex $ACKPkt [expr $CurrentIndex+3+0x$op82CircuitLen+2]]
+							
+						puts op82RemoteLen:$op82RemoteLen
+							#判断是否为option82字段:option82分为2部分，3个长度，计算3个长度的值是否符合运算即可判断是否为option82字段
+						if {[expr 0x$option82Len==0x$op82CircuitLen+0x$op82RemoteLen+4]} {
+						#返回option82整个字段内容(此处的17表示为：type+3个length+52)
+						set option82 [lrange $ACKPkt $CurrentIndex [expr $CurrentIndex+0x$op82CircuitLen+0x$op82RemoteLen+5]]
+							puts option82:$option82
+						
+						
+						} else {
+							continue
+						}
+						
+					}
+				}
+					
+					regexp -nocase $dut2_port2_mac_add $option82 passed!
+[2026-05-21 03:21:15] [Check] [info] Index: 2.4
+Description: SMB上抓取到的REQUEST报文可以看到82选项，该选项包含2部分内容，
+				agent circuit ID 和 agent  remote ID，agent circuit ID指接口索引，agent  remoteI ID指接口的MAC地址。
+				可以看到接口索引信息以及接口的MAC地址是DUT2配置了Relay的ETH2的MAC地址，都是以缺省的HEX方式显示。
+Result: passed
+[2026-05-21 03:21:15] [Step] [info] Index: 3
+Description: 在DUT2上指定以ASCII格式填充Option 82的Circuit ID和Remote ID子选项，DUT4上对ETH1执行shut /undo shut操作，同时PC1上起用Netwizard在Client上获得地址的时候抓取报文，30秒后，PC1上停止抓报文，查看DISCOVER 、OFFER、 REQUEST 、ACK报文，
+PC1上抓取到的DISCOVER、OFFER、REQUEST、ACK报文可以看到82选项，可以看到接口索引信息以及接口的MAC地址是DUT2配置了Relay的ETH2的MAC地址，都是以ASCII方式显示。
+[2026-05-21 03:21:19] [GENERAL] [info] 03:21:19 : WAIT等待 5s...
+[2026-05-21 03:21:26] [GENERAL] [info] 03:21:26 : WAIT等待 15s...
+[2026-05-21 03:21:42] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+				DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP priIP1 
+				#取地址所在的网段
+				set client_p1_network [::ipaddress::rtEntry_network $priIP1]
+				expr [string equal $client_p1_network $poolNetwork] passed!
+[2026-05-21 03:21:42] [Check] [info] Index: 3.1
+Description: DUT3上PORT1的获得IP地址，与203.162.0.0/16 同网段
+Result: passed
+[2026-05-21 03:21:42] [GENERAL] [error] Error occured in step 3 with description "在DUT2上指定以ASCII格式填充Option 82的Circuit ID和Remote ID子选项，DUT4上对ETH1执行shut /undo shut操作，同时PC1上起用Netwizard在Client上获得地址的时候抓取报文，30秒后，PC1上停止抓报文，查看DISCOVER 、OFFER、 REQUEST 、ACK报文，
+PC1上抓取到的DISCOVER、OFFER、REQUEST、ACK报文可以看到82选项，可以看到接口索引信息以及接口的MAC地址是DUT2配置了Relay的ETH2的MAC地址，都是以ASCII方式显示。"!
+can't read "relayIntfIndex_hex": no such variable
+The code of step 3 is invalid!
+[2026-05-21 03:21:42] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 3 with description "在DUT2上指定以ASCII格式填充Option 82的Circuit ID和Remote ID子选项，DUT4上对ETH1执行shut /undo shut操作，同时PC1上起用Netwizard在Client上获得地址的时候抓取报文，30秒后，PC1上停止抓报文，查看DISCOVER 、OFFER、 REQUEST 、ACK报文，
+PC1上抓取到的DISCOVER、OFFER、REQUEST、ACK报文可以看到82选项，可以看到接口索引信息以及接口的MAC地址是DUT2配置了Relay的ETH2的MAC地址，都是以ASCII方式显示。"!
+can't read "relayIntfIndex_hex": no such variable
+The code of step 3 is invalid!
+[2026-05-21 03:21:42] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231684/b5e71fb9/DHCP-Relay_20.1.7.14_32.topo/231684/30.1.7.14_DHCP-Relay/DHCP-Relay_20.1.7.14.3.2_1_1_32.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 3 with description "在DUT2上指定以ASCII格式填充Option 82的Circuit ID和Remote ID子选项，DUT4上对ETH1执行shut /undo shut操作，同时PC1上起用Netwizard在Client上获得地址的时候抓取报文，30秒后，PC1上停止抓报文，查看DISCOVER 、OFFER、 REQUEST 、ACK报文，
+PC1上抓取到的DISCOVER、OFFER、REQUEST、ACK报文可以看到82选项，可以看到接口索引信息以及接口的MAC地址是DUT2配置了Relay的ETH2的MAC地址，都是以ASCII方式显示。"!
+can't read "relayIntfIndex_hex": no such variable
+The code of step 3 is invalid!
+[2026-05-21 03:21:48] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:21:48] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:21:48] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:21:49] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 03:21:49] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:21:49] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:21:55] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:21:55] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:21:55] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:21:56] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:21:56] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:21:56] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:22:02] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:22:02] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:22:02] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:22:04] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:22:04] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:22:04] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:22:06] [GENERAL] [warning] 逻辑设备DUT3没有清除配置!
+[2026-05-21 03:22:06] [GENERAL] [info] Logic device "DUT3":Added Configuration is "{interface GigabitEthernet2/0/0?ip address dhcp-alloc}".
+[2026-05-21 03:22:06] [GENERAL] [info] Logic device "DUT3":Deleted Configuration is "{interface GigabitEthernet2/0/0?ip address 203.162.0.1 255.255.0.0}".
+[2026-05-21 03:22:09] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 03:22:09] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{dhcp enable} {dhcp server ip-pool 1} {dhcp server ip-pool 1?gateway-list 203.162.25.146} {dhcp server ip-pool 1?network 203.162.0.0 mask 255.255.0.0} {dhcp server ip-pool 1?dns-list 1.1.1.1} {dhcp server ip-pool 1?domain-name mm.com} {dhcp server ip-pool 1?nbns-list 1.1.1.1} {ip route-static 203.162.0.0 16 207.249.0.1}".
+[2026-05-21 03:22:09] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-21 03:22:12] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-21 03:22:12] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{dhcp enable} {mirroring-group 1 local} {interface GigabitEthernet2/0/0?mirroring-group 1 mirroring-port both} {interface GigabitEthernet2/0/1?dhcp select relay} {interface GigabitEthernet2/0/1?dhcp relay information circuit-id normal format ascii} {interface GigabitEthernet2/0/1?dhcp relay information enable} {interface GigabitEthernet2/0/1?dhcp relay information remote-id normal format ascii} {interface GigabitEthernet2/0/1?dhcp relay server-address 207.249.37.55} {interface GigabitEthernet2/0/2?mirroring-group 1 monitor-port}".
+[2026-05-21 03:22:12] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "".
+[2026-05-21 03:22:12] [TestCase] [info] 测试结论: ER
+[2026-05-21 03:22:12] [TestCase] [info] ERROR: 4
+WARNING: 4
+NOTICE: 0
+[2026-05-21 03:22:12] [TestCase] [info] 配置清除: No
+[2026-05-21 03:22:12] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:22:12] [Device] [info] 设备窗口日志:
+[2026-05-21 03:22:12] [Device] [info] DUT3: <a href="DUT3_231684_42046009_20260521032018.log" target="_blank">DUT3_231684_42046009_20260521032018</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42046009_20260521031857.log" target="_blank">DUT1_231684_42046009_20260521031857</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42046009_20260521031924.log" target="_blank">DUT2_231684_42046009_20260521031924</a><div>&nbsp;</div>
+[2026-05-21 03:22:12] [TestInstrument] [info] TestMaster: <a href="TestMaster_DHCP-Relay_20.1.7.14.3.2_1_1_32_20260521031850.xml" target="_blank">TestMaster_DHCP-Relay_20.1.7.14.3.2_1_1_32_20260521031850</a><div>&nbsp;</div>
+[2026-05-21 03:22:12] [GENERAL] [info] TestCase End

@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+
+{% block title %}脚本列表{% endblock %}
+
+{% block content %}
+<style>
+/* 脚本列表页局部样式：表格宽度=容器宽度（百分比列宽总和=100%），单元格内容超出省略号 */
+#scriptsTable {
+    width: 100% !important;
+    min-width: 0 !important;  /* 强制覆盖 style.css 中可能被缓存的 min-width */
+    max-width: 100% !important;  /* 不超过容器宽度，杜绝横拉条 */
+    table-layout: fixed !important;
+}
+#scriptsTable th,
+#scriptsTable td {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    word-break: break-all !important;
+    min-width: 0 !important;  /* 让单元格可压缩到比内容更窄，由 ellipsis 截断 */
+}
+#scriptsTable td[style*="text-align: center"] {
+    text-align: center;
+}
+/* 操作按钮列：允许内容换行/撑不下时自动收缩 */
+#scriptsTable td:last-child {
+    white-space: normal !important;
+    overflow: visible !important;
+}
+#scriptsTable td:last-child > div {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    justify-content: center;
+}
+#scriptsTable td:last-child > div > * {
+    white-space: nowrap;
+}
+/* 重跑按钮容器：宽度自适应不撞大列 */
+#scriptsTable .rerun-toggle-container,
+#scriptsTable .rerun-toggle-container > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+#scriptsTable .rerun-toggle {
+    font-size: 0.7em !important;
+    padding: 2px 4px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+}
+/* 维护人 span 不撞大列 */
+.assignee-display {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+</style>
+<div class="page-container">
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>脚本列表</h2>
+        <button id="exportBtn" class="btn btn-success" onclick="exportToExcel()" style="padding: 8px 16px;">
+            <i class="fa fa-download" style="margin-right: 5px;"></i>导出Excel
+        </button>
+    </div>
+    
+    <!-- 筛选条件 -->
+    <div class="filters-container">
+        <div class="filter-group">
+            <label class="filter-label">脚本搜索:</label>
+            <input type="text" id="scriptSearch" class="filter-select" placeholder="输入脚本名称搜索..." style="width: 100%;">
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">版本:</label>
+            <select id="versionFilter" class="filter-select" style="width: 80px;">
+                <option value="V9">V9</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">状态:</label>
+            <select id="statusFilter" class="filter-select" style="width: 120px;">
+                <option value="">全部</option>
+                <option value="OK">OK</option>
+                <option value="NG">NG</option>
+                <option value="ERROR">ERROR</option>
+                <option value="NOT TEST">NOT TEST</option>
+                <option value="NOT SUPPORT">NOT SUPPORT</option>
+                <option value="never_run">从未执行</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">小组:</label>
+            <select id="teamFilter" class="filter-select" style="width: 120px;">
+                <option value="">全部</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">执行类型:</label>
+            <select id="executionTypeFilter" class="filter-select" style="width: 130px;">
+                <option value="">全部</option>
+                <option value="always_pass">全部通过</option>
+                <option value="always_fail">全部失败</option>
+                <option value="high_fail_rate">高失败率</option>
+                <option value="stable">稳定脚本</option>
+                <option value="frequent_fail">频繁失败</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">NG分析状态:</label>
+            <select id="ngAnalysisStatusFilter" class="filter-select" style="width: 100px;">
+                <option value="">全部</option>
+                <option value="待分析">待分析</option>
+                <option value="已分析">已分析</option>
+                <option value="修复中">修复中</option>
+                <option value="已修复">已修复</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">维护人:</label>
+            <select id="assigneeFilter" class="filter-select" style="width: 120px;">
+                <option value="">全部</option>
+                <option value="__unassigned__">未指派</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">失败分类:</label>
+            <select id="failureCategoryFilter" class="filter-select" style="width: 150px;">
+                <option value="">全部</option>
+                <option value="device_mapping_mismatch">设备映射不一致</option>
+                <option value="physical_connection_down">物理连接问题</option>
+                <option value="testmaster_api_failed">测试仪器API失败</option>
+                <option value="testmaster_packet_failed">测试仪器收发包错误</option>
+                <option value="testmaster_port_reservation_failed">测试仪器端口预留失败</option>
+                <option value="freeradius_ssh_failed">freeradius SSH连接失败</option>
+                <option value="freeradius_service_failed">freeradius服务启动失败</option>
+                <option value="dialout_data_send_failed">dialout上送数据失败</option>
+                <option value="collector_open_failed">采集器打开失败</option>
+                <option value="bfd_routing_neighbor_failed">BFD路由邻居建立失败</option>
+                <option value="bfd_ce_unreachable">BFD CE间不通</option>
+                <option value="netconf_create_object_failed">netconf创建对象失败</option>
+                <option value="netconf_auth_failed">netconf认证失败</option>
+                <option value="connection_timeout">连接超时</option>
+                <option value="file_not_found">文件不存在</option>
+                <option value="type_error">TypeError参数类型错误</option>
+                <option value="type_compare_error">类型比较错误</option>
+                <option value="framework_limitation">框架限制</option>
+                <option value="framework_bug">框架BUG</option>
+                <option value="unbound_local_error">变量未定义错误</option>
+                <option value="framework_exception">框架异常</option>
+                <option value="runtime_error">运行时错误</option>
+                <option value="device_call_error">设备调用错误</option>
+                <option value="device_attr_error">设备属性访问错误</option>
+                <option value="expect_string_design">Expect字符串设计不合理</option>
+                <option value="wait_time_insufficient">等待时间不足</option>
+                <option value="string_format_mismatch">字符串格式不匹配</option>
+                <option value="strict_match_failure">严格连续字符串匹配失败</option>
+                <option value="command_interface_hardcoded">命令行不支持-接口名称被固化</option>
+                <option value="command_not_supported">命令行不支持</option>
+                <option value="checkcommand_failed">CheckCommand检查失败</option>
+                <option value="index_error">索引越界错误</option>
+                <option value="assertion_failed">断言失败</option>
+                <option value="value_error">值错误</option>
+                <option value="key_error">键错误</option>
+                <option value="software_bug">软件功能缺陷</option>
+                <option value="unknown">未知问题</option>
+                <option value="未分类">未分类</option>
+            </select>
+        </div>
+    </div>
+    
+    <!-- 脚本列表 -->
+    <div class="scripts-content">
+        <div id="loadingIndicator" class="text-center" style="display: none;">
+            <div class="spinner-border" role="status">
+                <span class="sr-only">加载中...</span>
+            </div>
+        </div>
+        <div id="errorMessage" class="alert alert-danger" style="display: none;"></div>
+        <div class="table-container" style="overflow-x: auto; width: 100%;">
+            <table class="table table-striped table-hover table-compact" id="scriptsTable" style="table-layout: fixed; width: 100%;">
+            <thead>
+                <tr>
+                    <th style="width: 16%;">脚本名称</th>
+                    <th style="width: 6%;">小组</th>
+                    <th style="width: 5%;">状态</th>
+                    <th style="width: 6%;">NG分析</th>
+                    <th style="width: 7%;">责任人</th>
+                    <th style="width: 6%;">修复方式</th>
+                    <th style="width: 7%;">维护人</th>
+                    <th style="width: 9%;">失败分类</th>
+                    <th style="width: 4%;">次数</th>
+                    <th style="width: 5%;">重跑</th>
+                    <th style="width: 10%;">执行时间</th>
+                    <th style="width: 9%;">首次失败</th>
+                    <th style="width: 10%;">操作</th>
+                </tr>
+            </thead>
+            <tbody id="scriptsTableBody">
+            </tbody>
+            </table>
+        </div>
+        
+        <!-- 分页 -->
+        <nav id="paginationNav" style="display: none;">
+            <ul class="pagination justify-content-center" id="pagination">
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- NG分析弹窗 -->
+<div id="ng-analysis-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 700px;">
+        <span class="close" onclick="closeNGAnalysisModal()">&times;</span>
+        <h2>NG分析</h2>
+        <form id="ng-analysis-form" onsubmit="submitNGAnalysis(event)">
+            <input type="hidden" id="ng-script-id">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">脚本名称:</label>
+                <input type="text" id="ng-script-name" readonly style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5;">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">原因分类: <span style="color: red;">*</span></label>
+                    <select id="ng-category" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="">请选择分类</option>
+                        <option value="assertion_error">断言失败</option>
+                        <option value="timeout">超时</option>
+                        <option value="connection_error">连接错误</option>
+                        <option value="environment_error">环境问题</option>
+                        <option value="data_error">数据问题</option>
+                        <option value="script_error">脚本错误</option>
+                        <option value="configuration_error">配置错误</option>
+                        <option value="resource_error">资源不足</option>
+                        <option value="unknown">未知错误</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">责任小组:</label>
+                    <input type="text" id="ng-team" placeholder="输入责任小组" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修改人:</label>
+                    <div style="position: relative;" class="user-select-container">
+                        <input type="text" id="ng-assignee-search" placeholder="搜索并选择修改人" 
+                               autocomplete="off"
+                               oninput="filterUserList('ng-assignee')" 
+                               onfocus="showUserDropdown('ng-assignee')"
+                               style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <input type="hidden" id="ng-assignee" value="">
+                        <div id="ng-assignee-dropdown" class="user-dropdown" 
+                             style="display: none; position: absolute; top: 100%; left: 0; right: 0; 
+                                    background: white; border: 1px solid #ddd; border-top: none; 
+                                    max-height: 200px; overflow-y: auto; z-index: 1000;"></div>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">分析人:</label>
+                    <input type="text" id="ng-analyst" placeholder="输入分析人" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">详细原因说明:</label>
+                <textarea id="ng-reason" rows="3" placeholder="请描述NG的详细原因..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">修改建议:</label>
+                <textarea id="ng-suggestion" rows="3" placeholder="请输入修改建议..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn" onclick="closeNGAnalysisModal()" style="background: #999;">取消</button>
+                <button type="submit" class="btn" style="background: #17a2b8;">保存分析</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 修复完成弹窗 -->
+<div id="ng-fixed-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="close" onclick="closeNGFixedModal()">&times;</span>
+        <h2>标记修复完成</h2>
+        <form id="ng-fixed-form" onsubmit="submitNGFixed(event)">
+            <input type="hidden" id="fix-script-id">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">脚本名称:</label>
+                <input type="text" id="fix-script-name" readonly style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复类型:</label>
+                <select id="fix-type" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onchange="toggleGerritInput()">
+                    <option value="script_fix">脚本修复</option>
+                    <option value="env_fix">环境修复</option>
+                    <option value="case_fix">用例修复</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            <div id="gerrit-url-container" style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Gerrit评审链接: <span style="color: #dc3545;">*</span></label>
+                <input type="text" id="fix-gerrit-url" placeholder="http://10.99.72.149/c/Pre-archiving-cmwtest/+/xxxx" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <p style="font-size: 0.85em; color: #666; margin-top: 4px;">非环境问题必须填写Gerrit评审链接</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复人:</label>
+                    <input type="text" id="fix-fixer" placeholder="输入修复人" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复小组:</label>
+                    <input type="text" id="fix-team" placeholder="输入修复小组" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复说明:</label>
+                <textarea id="fix-description" rows="4" placeholder="请描述修复内容..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn" onclick="closeNGFixedModal()" style="background: #999;">取消</button>
+                <button type="submit" class="btn" style="background: #28a745;">确认修复</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/scripts.js') }}?v=20260814003"></script>
+{% endblock %}

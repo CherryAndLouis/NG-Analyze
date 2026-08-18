@@ -1,0 +1,188 @@
+[2026-05-20 23:01:13] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:01:13] [TestCase] [info] Index: 20.1.11.34.2.2.3_2
+Title: IPsec sa 空闲超时功能正常
+Level: 3
+Weight: 3
+Module: IPSecv3-IKEv2
+Type: Function
+Design: IPv6-IPSec 遍历idle-time时间取值，sa idle-time生效
+Author: 41877
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/c3d694ab/IPSecv3-IKEv2_20.1.11.34_12.topo/231681/30.1.11.34_IPsecv3-IKEv2/IPSecv3-IKEv2_20.1.11.34.2.2.3.2_2_1_12.tcl
+[2026-05-20 23:01:13] [Topology] [info] Name: IPSecv3-IKEv2_20.1.11.34_12.topo
+Description: DUT1    CmwV9Device
+DUT2    CmwV9Device
+
+
+link1,DUT1 PORT1 ,DUT2 PORT1
+Picture: ./topos/IPSecv3-IKEv2_20.1.11.34_12_20260520223829.png
+Map: DUT1 <===> DUT2 [10.144.42.21:20672]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT1 [10.144.42.21:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-20 23:01:16] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231681_42041383 成功！
+[2026-05-20 23:01:17] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:01:21] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42041383 成功！
+[2026-05-20 23:01:22] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:01:22] [Device] [info] 设备版本信息:
+[2026-05-20 23:01:22] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:01:22] [Step] [info] Index: 1
+Description: STEP1:使用ipv6地址，IKEv2协商成功,报文正常加解密
+[2026-05-20 23:02:30] [Device] [info] DUT1 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 23:02:30] [Check] [info] Index: 1.1
+Description: DUT1与DUT2可以ping通
+Result: passed
+[2026-05-20 23:02:32] [Step] [info] Index: 2
+Description: 配置全局Idle-time值，两端正常协商IPSec SA，隧道空闲时间idle-time后，IPSec SA被删除，对端相应IPSecSa删除
+[2026-05-20 23:02:42] [GENERAL] [info] Custom check arguments #获取IPSec SA的tunnelID信息
+	DUT1 getIPSecSaInfo -tunnelID tunnelID
+	expr [string length $tunnelID]!=0 passed!
+[2026-05-20 23:02:42] [Check] [info] Index: 2.1
+Description: 正常协商生成IPSec
+Result: passed
+[2026-05-20 23:02:50] [GENERAL] [info] 23:02:50 : WAIT等待 60s...
+[2026-05-20 23:03:50] [GENERAL] [info] Custom check arguments #获取IPSec Sa信息
+	DUT1 getIPSecSaInfo -tunnelID tunnelID
+	
+	expr [string length $tunnelID]==0 passed!
+[2026-05-20 23:03:50] [Check] [info] Index: 2.2
+Description: 隧道空闲时间达到idle-time配置值后，本端IPSec Sa被删除
+Result: passed
+[2026-05-20 23:03:50] [GENERAL] [info] Custom check arguments #获取IPSec Sa信息
+	
+	DUT2 getIPSecSaInfo -tunnelID tunnelID2
+	expr [string length $tunnelID2]==0 passed!
+[2026-05-20 23:03:50] [Check] [info] Index: 2.3
+Description: 隧道空闲时间达到idle-time配置值后，对端IPSec Sa被删除
+Result: passed
+[2026-05-20 23:03:50] [Step] [info] Index: 3
+Description: 配置全局Idle-time值，第一次流量通过后，隧道空闲时间内有流量通过，IPSec Sa不会被删除
+[2026-05-20 23:04:00] [GENERAL] [info] Custom check arguments #获取IPSec SA的tunnelID信息
+	DUT1 getIPSecSaInfo -tunnelID tunnelID
+	DUT2 getIPSecSaInfo -tunnelID tunnelID2
+	expr [string length $tunnelID]!=0 && [string length $tunnelID2]!=0 passed!
+[2026-05-20 23:04:00] [Check] [info] Index: 3.1
+Description: 正常协商生成IPSec
+Result: passed
+[2026-05-20 23:04:00] [GENERAL] [info] 23:04:00 : WAIT等待 30s...
+[2026-05-20 23:04:33] [GENERAL] [info] 23:04:33 : WAIT等待 30s...
+[2026-05-20 23:05:05] [GENERAL] [info] Custom check arguments #获取IPSec Sa信息
+       DUT1 getIPSecSaInfo -tunnelID tunnelID
+       DUT2 getIPSecSaInfo -tunnelID tunnelID2
+      expr [string length $tunnelID]!=0 && [string length $tunnelID2]!=0 passed!
+[2026-05-20 23:05:05] [Check] [info] Index: 3.2
+Description: 第一次流量通过后，隧道空闲时间内有流量通过，IPSec Sa不会被删除
+Result: passed
+[2026-05-20 23:05:05] [Step] [info] Index: 4
+Description: 配置IPSec策略下Idle-time值，隧道空闲时间达到idle-time时，IPSec Sa以及对端IPSec Sa删除
+[2026-05-20 23:05:16] [GENERAL] [info] Custom check arguments #获取IPSec SA的tunnelID信息
+	expr [string length $tunnelID]!=0 passed!
+[2026-05-20 23:05:16] [Check] [info] Index: 4.1
+Description: 正常协商生成IPSec
+Result: passed
+[2026-05-20 23:05:23] [GENERAL] [info] 23:05:23 : WAIT等待 60s...
+[2026-05-20 23:06:24] [GENERAL] [info] Custom check arguments #获取IPSec Sa信息
+	DUT1 getIPSecSaInfo -tunnelID tunnelID
+	
+	expr [string length $tunnelID]==0 failed!
+[2026-05-20 23:06:24] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:06:31] [GENERAL] [info] Custom check arguments #获取IPSec Sa信息
+	DUT1 getIPSecSaInfo -tunnelID tunnelID
+	
+	expr [string length $tunnelID]==0 failed!
+[2026-05-20 23:06:31] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:06:37] [GENERAL] [info] Custom check arguments #获取IPSec Sa信息
+	DUT1 getIPSecSaInfo -tunnelID tunnelID
+	
+	expr [string length $tunnelID]==0 failed!
+[2026-05-20 23:06:37] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:06:43] [GENERAL] [info] Custom check arguments #获取IPSec Sa信息
+	DUT1 getIPSecSaInfo -tunnelID tunnelID
+	
+	expr [string length $tunnelID]==0 failed!
+[2026-05-20 23:06:43] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 23:06:49] [GENERAL] [info] Custom check arguments #获取IPSec Sa信息
+	DUT1 getIPSecSaInfo -tunnelID tunnelID
+	
+	expr [string length $tunnelID]==0 failed!
+[2026-05-20 23:06:49] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 23:06:55] [GENERAL] [info] Custom check arguments #获取IPSec Sa信息
+	DUT1 getIPSecSaInfo -tunnelID tunnelID
+	
+	expr [string length $tunnelID]==0 failed!
+[2026-05-20 23:06:55] [Check] [info] Index: 4.2
+Description: 隧道空闲时间达到idle-time配置值后，本端IPSec Sa被删除
+Result: failed
+[2026-05-20 23:06:55] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "IPSec Sa still exist tunnelID：$tunnelID"
+[2026-05-20 23:06:55] [GENERAL] [info] 测试调试信息：  IPSec Sa still exist tunnelID：0
+[2026-05-20 23:06:55] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+tunnelID: 0
+[2026-05-20 23:06:55] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ipsec sa, screen: display ipsec sa-----------------------------------------Interface: GigabitEthernet2/0/0-----------------------------------------  -----------------------------  IPsec policy: ipn  Sequence number: 100  Alias: ipn-100  Mode: ISAKMP  -----------------------------    Tunnel id: 0    Encapsulation mode: transport    Perfect Forward Secrecy:     Inside VPN:     Extended Sequence Numbers enable: N    Traffic Flow Confidentiality enable: N    Transmitting entity: Initiator    Path MTU: 1440    Tunnel:        local  address/port: 2083:1A2E:8F85:A4B0::1/500        remote address/port: 2083:1A2E:8F85:A4B0:E50F:D7A5:72A3:C7C7/500    Flow:        sour addr: 2083:1A2E:8F85:A4B0::/64  port: 0  protocol: ipv6        dest addr: 2083:1A2E:8F85:A4B0::/64  port: 0  protocol: ipv6    [Inbound AH SAs]      SPI: 1743691694 (0x67ee9fae)      Connection ID: 150323855362      Transform set: AH-MD5      SA idle time: 60      SA duration (kilobytes/sec): 1843200/3600      SA remaining duration (kilobytes/sec): 1843198/3506      Max received sequence-number: 10      Anti-replay check enable: Y      Anti-replay window size: 64      UDP encapsulation used for NAT traversal: N      Status: Active    [Inbound ESP SAs]      SPI: 3504641227 (0xd0e494cb)      Connection ID: 167503724547      Transform set: ESP-ENCRYPT-3DES-CBC ESP-AUTH-SHA1      SA idle time: 60      SA duration (kilobytes/sec): 1843200/3600      SA remaining duration (kilobytes/sec): 1843199/3506      Max received sequence-number: 10      Anti-replay check enable: Y      Anti-replay window size: 64      UDP encapsulation used for NAT traversal: N      Status: Active    [Outbound AH SAs]      SPI: 3866417341 (0xe674d8bd)      Connection ID: 150323855361      Transform set: AH-MD5      SA idle time: 60      SA duration (kilobytes/sec): 1843200/3600      SA remaining duration (kilobytes/sec): 1843199/3506      Max sent sequence-number: 10      UDP encapsulation used for NAT traversal: N      Status: Active    [Outbound ESP SAs]      SPI: 1410609351 (0x541430c7)      Connection ID: 150323855360      Transform set: ESP-ENCRYPT-3DES-CBC ESP-AUTH-SHA1      SA idle time: 60      SA duration (kilobytes/sec): 1843200/3600      SA remaining duration (kilobytes/sec): 1843199/3506      Max sent sequence-number: 10      UDP encapsulation used for NAT traversal: N      Status: Active<H3C>}
+[2026-05-20 23:06:55] [Check] [info] Index: 4.3
+Description: 隧道空闲时间达到idle-time配置值后，对端IPSec Sa被删除
+Result: skip
+[2026-05-20 23:06:55] [Step] [info] Index: 5
+Description: 配置IPSec策略下Idle-time值，第一次流量通过后，隧道空闲时间内有流量通过，IPSec Sa不会被删除
+[2026-05-20 23:07:03] [Check] [info] Index: 5.1
+Description: 正常协商生成IPSec
+Result: skip
+[2026-05-20 23:07:03] [GENERAL] [info] 23:07:03 : WAIT等待 30s...
+[2026-05-20 23:07:06] [GENERAL] [info] 23:07:06 : WAIT等待 30s...
+[2026-05-20 23:07:06] [Check] [info] Index: 5.2
+Description: 第一次流量通过后，隧道空闲时间内有流量通过，IPSec Sa不会被删除
+Result: skip
+[2026-05-20 23:07:06] [Step] [info] Index: 6
+Description: 配置IPSec策略模版下Idle-time值，隧道空闲时间达到idle-time时，IPSec Sa以及对端IPSec Sa删除
+[2026-05-20 23:07:16] [Check] [info] Index: 6.1
+Description: 正常协商生成IPSec
+Result: skip
+[2026-05-20 23:07:24] [GENERAL] [info] 23:07:24 : WAIT等待 60s...
+[2026-05-20 23:07:24] [Check] [info] Index: 6.2
+Description: 隧道空闲时间达到idle-time配置值后，对等IPSec Sa被删除
+Result: skip
+[2026-05-20 23:07:24] [Check] [info] Index: 6.3
+Description: 隧道空闲时间达到idle-time配置值后，本端IPSec Sa被删除
+Result: skip
+[2026-05-20 23:07:24] [Step] [info] Index: 7
+Description: 配置IPSec策略模版下Idle-time值，第一次流量通过后，隧道空闲时间内有流量通过，IPSec Sa不会被删除
+[2026-05-20 23:07:32] [Check] [info] Index: 7.1
+Description: 正常协商生成IPSec
+Result: skip
+[2026-05-20 23:07:32] [GENERAL] [info] 23:07:32 : WAIT等待 30s...
+[2026-05-20 23:07:35] [GENERAL] [info] 23:07:35 : WAIT等待 30s...
+[2026-05-20 23:07:35] [Check] [info] Index: 7.2
+Description: 第一次流量通过后，隧道空闲时间内有流量通过，IPSec Sa不会被删除
+Result: skip
+[2026-05-20 23:07:56] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:07:56] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:07:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:07:57] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:07:57] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:07:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:08:03] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:08:03] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:08:03] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:08:04] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:08:04] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:08:04] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:08:10] [GENERAL] [info] 
+[2026-05-20 23:08:10] [TestCase] [info] CHECK项执行时间: 40.839s
+[2026-05-20 23:08:10] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:08:10] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 23:08:10] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:08:10] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:08:10] [Device] [info] 设备窗口日志:
+[2026-05-20 23:08:10] [Device] [info] DUT1: <a href="DUT2_231681_42041383_20260520230113.log" target="_blank">DUT2_231681_42041383_20260520230113</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231681_42041383_20260520230117.log" target="_blank">DUT1_231681_42041383_20260520230117</a><div>&nbsp;</div>
+[2026-05-20 23:08:10] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPSecv3-IKEv2_20.1.11.34.2.2.3.2_2_1_12_20260520230113.xml" target="_blank">TestMaster_IPSecv3-IKEv2_20.1.11.34.2.2.3.2_2_1_12_20260520230113</a><div>&nbsp;</div>
+[2026-05-20 23:08:10] [GENERAL] [info] TestCase End

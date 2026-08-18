@@ -1,0 +1,75 @@
+[2026-05-18 16:35:08] [GENERAL] [info] TestCase Begin
+[2026-05-18 16:35:08] [TestCase] [info] Index: 80.1.12.21.2.2_3
+Title: SNMPv2c版本下Agent正确响应GetBulk报文
+Level: 3
+Weight: 5
+Module: SNMP-Agent
+Type: FUN
+Design: 通过向设备Agent发送各种SNMPv2c的GetBulk报文，看设备是否能正确返回
+Author: Mu Shengdi 2011.08.15
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/30c753df/SNMP-Agent_20.1.12.21_1.topo.MIRROR_2/231609/30.1.12.21_SNMP-Agent/SNMP-Agent_80.1.12.21.2.2_3_1_1.tcl
+[2026-05-18 16:35:08] [Topology] [info] Name: SNMP-Agent_20.1.12.21_1.topo
+Description: DUT1 CmwV9Device  
+	HOST localhost
+link1, DUT1 PORT1,  HOST PORT1
+Picture: ./topos/SNMP-Agent_20.1.12.21_1_20260518162022.png
+Map: HOST <===> LocalHost_187_55_3
+  PORT1 <----> 0005
+DUT1 <===> DUT1 [10.141.187.21:20784]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet0/0/0)
+
+Alias: 
+[2026-05-18 16:35:12] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231609_41952855 成功！
+[2026-05-18 16:35:13] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 16:35:13] [Device] [info] 设备版本信息:
+[2026-05-18 16:35:13] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-18 16:35:14] [Step] [info] Index: 1
+Description: 步骤1,配置snmp版本v2c，团体的读写访问权限。使用HOST作为NMS。通过GetBulk在表中选取OID为oid: 1.3.6.1.2.1.1.3.0，删除其他OID，设置nonrepeaters值为1 ，max-repetitions值为2。
+[2026-05-18 16:35:52] [GENERAL] [info] Custom check arguments expr [string equal -nocase $Contact $Contact1]==1 failed!
+[2026-05-18 16:35:52] [Check] [info] Index: 1.1
+Description: 能正确返回sysContact的值，取出的值与在设备上执行display snmp-agent sys-info Contact命令后显示的值一致
+Result: failed
+[2026-05-18 16:35:52] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "sysContact=$Contact"
+[2026-05-18 16:35:52] [GENERAL] [info] 测试调试信息：  sysContact=
+[2026-05-18 16:35:52] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+Contact: 
+Contact1: New H3C Technologies Co., Ltd.
+[2026-05-18 16:35:52] [Step] [info] Index: 2
+Description: 步骤2，通过SNMPTester GetBulk system节点，设置nonrepeaters值为0 ，max-repetitions值为7
+[2026-05-18 16:36:26] [GENERAL] [info] 16:36:26 : WAIT等待 10s...
+[2026-05-18 16:36:26] [GENERAL] [error] Error occured in step 2 with description "步骤2，通过SNMPTester GetBulk system节点，设置nonrepeaters值为0 ，max-repetitions值为7"!
+0
+The code of step 2 is invalid!
+[2026-05-18 16:36:26] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 2 with description "步骤2，通过SNMPTester GetBulk system节点，设置nonrepeaters值为0 ，max-repetitions值为7"!
+0
+The code of step 2 is invalid!
+[2026-05-18 16:36:26] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231609/30c753df/SNMP-Agent_20.1.12.21_1.topo.MIRROR_2/231609/30.1.12.21_SNMP-Agent/SNMP-Agent_80.1.12.21.2.2_3_1_1.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 2 with description "步骤2，通过SNMPTester GetBulk system节点，设置nonrepeaters值为0 ，max-repetitions值为7"!
+0
+The code of step 2 is invalid!
+[2026-05-18 16:36:26] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 2!No check of this step will be implement!
+[2026-05-18 16:36:31] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:36:31] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:36:32] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 16:36:32] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:36:32] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:36:34] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-18 16:36:34] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{undo info-center enable} snmp-agent {snmp-agent local-engineid 800063A28000AAA1883B4E00000001} {snmp-agent community read read} {snmp-agent community write write} {snmp-agent sys-info version v2c}".
+[2026-05-18 16:36:34] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-18 16:36:35] [TestCase] [info] 测试结论: ER
+[2026-05-18 16:36:35] [TestCase] [info] ERROR: 2
+WARNING: 2
+NOTICE: 1
+[2026-05-18 16:36:35] [TestCase] [info] 配置清除: No
+[2026-05-18 16:36:35] [TestCase] [info] 资源检查: Yes
+[2026-05-18 16:36:35] [Device] [info] 设备窗口日志:
+[2026-05-18 16:36:35] [Device] [info] DUT1: <a href="DUT1_231609_41952855_20260518163508.log" target="_blank">DUT1_231609_41952855_20260518163508</a><div>&nbsp;</div>
+[2026-05-18 16:36:35] [TestInstrument] [info] TestMaster: <a href="TestMaster_SNMP-Agent_80.1.12.21.2.2_3_1_1_20260518163508.xml" target="_blank">TestMaster_SNMP-Agent_80.1.12.21.2.2_3_1_1_20260518163508</a><div>&nbsp;</div>
+[2026-05-18 16:36:35] [GENERAL] [info] TestCase End

@@ -1,0 +1,54 @@
+2026-07-29 12:00:00,015 - ai_analysis - INFO - 开始AI分析批次任务: version=CR脚本, batch_size=500
+2026-07-29 12:00:00,017 - ai_analysis - INFO - 开始AI分析批次任务: version=V9, batch_size=500
+2026-07-29 12:00:00,018 - ai_analysis - INFO - 开始AI分析批次任务: version=VPP, batch_size=500
+2026-07-29 12:00:03,257 - ai_analysis - INFO - 从ITC API获取日志: test_IPV6_PIM-SMv2_20_1_6_14_T127_P163673_1_1_3.py
+2026-07-29 12:00:03,479 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPV6_PIM-SMv2_20_1_6_14_T127_P163673_1_1_3.py
+2026-07-29 12:00:03,525 - ai_analysis - INFO - 从ITC API获取日志: test_BGP_40_1_1_99_T85_P49090_1_0_1.py
+2026-07-29 12:00:03,610 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BGP_40_1_1_99_T85_P49090_1_0_1.py
+2026-07-29 12:00:03,613 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133300_1_1_1.py
+2026-07-29 12:00:03,685 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133300_1_1_1.py
+2026-07-29 12:06:56,920 - ai_analysis - WARNING - AI分析返回失败: test_IPV6_PIM-SMv2_20_1_6_14_T127_P163673_1_1_3.py
+2026-07-29 12:06:56,952 - ai_analysis - INFO - 从ITC API获取日志: MAC-Authentication_20.1.11.16.2.2.1_new_1_1_1.tcl
+2026-07-29 12:06:56,952 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: MAC-Authentication_20.1.11.16.2.2.1_new_1_1_1.tcl
+2026-07-29 12:06:57,144 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133300_1_1_1.py
+2026-07-29 12:06:57,176 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133306_1_1_1.py
+2026-07-29 12:06:57,248 - ai_analysis - WARNING - AI分析返回失败: test_BGP_40_1_1_99_T85_P49090_1_0_1.py
+2026-07-29 12:06:57,265 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133306_1_1_1.py
+2026-07-29 12:06:57,281 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_40_01_02_01_T85_P49180_1_0_1.py
+2026-07-29 12:06:57,359 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_40_01_02_01_T85_P49180_1_0_1.py
+2026-07-29 12:13:50,394 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133306_1_1_1.py
+2026-07-29 12:13:50,425 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133351_1_1_1.py
+2026-07-29 12:13:50,507 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133351_1_1_1.py
+2026-07-29 12:13:50,630 - ai_analysis - WARNING - AI分析返回失败: MAC-Authentication_20.1.11.16.2.2.1_new_1_1_1.tcl
+2026-07-29 12:13:50,661 - ai_analysis - INFO - 从ITC API获取日志: test_AAA_T85_P48214_7.py
+2026-07-29 12:13:50,732 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_AAA_T85_P48214_7.py
+2026-07-29 12:13:50,744 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_40_01_02_01_T85_P49180_1_0_1.py
+2026-07-29 12:13:50,776 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_40_01_02_01_T85_P47834_3_0_5.py
+2026-07-29 12:13:50,959 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_40_01_02_01_T85_P47834_3_0_5.py
+2026-07-29 12:20:44,090 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133351_1_1_1.py
+2026-07-29 12:20:44,125 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133396_1_1_1.py
+2026-07-29 12:20:44,216 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133396_1_1_1.py
+2026-07-29 12:20:44,313 - ai_analysis - WARNING - AI分析返回失败: test_AAA_T85_P48214_7.py
+2026-07-29 12:20:44,350 - ai_analysis - INFO - 从ITC API获取日志: NetStream_20.1.13.36.2.11.4_1_1_2.tcl
+2026-07-29 12:20:44,663 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NetStream_20.1.13.36.2.11.4_1_1_2.tcl
+2026-07-29 12:20:44,775 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_40_01_02_01_T85_P47834_3_0_5.py
+2026-07-29 12:20:44,809 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_40_01_02_01_T85_P49974_3_0_6.py
+2026-07-29 12:20:44,965 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_40_01_02_01_T85_P49974_3_0_6.py
+2026-07-29 12:27:36,979 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133396_1_1_1.py
+2026-07-29 12:27:37,011 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133399_1_1_1.py
+2026-07-29 12:27:37,110 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133399_1_1_1.py
+2026-07-29 12:27:38,058 - ai_analysis - WARNING - AI分析返回失败: NetStream_20.1.13.36.2.11.4_1_1_2.tcl
+2026-07-29 12:27:38,089 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P46498_1_5_1.py
+2026-07-29 12:27:38,174 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P46498_1_5_1.py
+2026-07-29 12:27:38,435 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_40_01_02_01_T85_P49974_3_0_6.py
+2026-07-29 12:27:38,469 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_40_01_02_01_T85_P49987_3_0_6.py
+2026-07-29 12:27:38,621 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_40_01_02_01_T85_P49987_3_0_6.py
+2026-07-29 12:34:29,882 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133399_1_1_1.py
+2026-07-29 12:34:29,913 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133403_1_1_1.py
+2026-07-29 12:34:29,991 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133403_1_1_1.py
+2026-07-29 12:34:31,084 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P46498_1_5_1.py
+2026-07-29 12:34:31,150 - ai_analysis - INFO - 从ITC API获取日志: DHCP-Relay_20.1.7.14.2.19_1_1_9.tcl
+2026-07-29 12:34:31,331 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: DHCP-Relay_20.1.7.14.2.19_1_1_9.tcl
+2026-07-29 12:34:31,761 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_40_01_02_01_T85_P49987_3_0_6.py
+2026-07-29 12:34:31,794 - ai_analysis - INFO - 从ITC API获取日志: test_AAA_Radius_T85_P44972_1_1_1.py
+2026-07-29 12:34:31,982 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_AAA_Radius_T85_P44972_1_1_1.py

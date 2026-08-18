@@ -1,0 +1,172 @@
+[2026-05-21 02:14:37] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:14:37] [TestCase] [info] Index: 20.1.5.1.2.25.2
+Title: cross_vpn路由配置测试
+Level: 3
+Weight: 1
+Module: BGP
+Type: FUN
+Design: 1
+Author: shanhaiyang 28685 2022-01-06
+Limitation: 适用于CCmwV9
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/7922054d/Static-Route_20.1.5.1_10.topo/231684/30.1.5.01_Static-Route/Static-Route_20.1.5.1.2.25.2_1_1_10.tcl
+[2026-05-21 02:14:37] [Topology] [info] Name: Static-Route_20.1.5.1_10.topo
+Description: DUT1  CmwV9Device
+	  DUT2  CmwV9Device
+	  DUT3  CmwV9Device
+	  
+	  link1, DUT3 PORT1, DUT1 PORT2,P2P
+	  link2, DUT1 PORT1, DUT2 PORT1,P2P
+Picture: ./topos/Static-Route_20.1.5.1_10_20260521021023.png
+Map: DUT1 <===> DUT2 [10.141.187.230:20192]
+  PORT2 <----> Ten-GigabitEthernet2/0/7*
+  PORT1 <----> Ten-GigabitEthernet2/0/4*
+DUT2 <===> DUT3 [10.141.187.230:20144]
+  PORT1 <----> Ten-GigabitEthernet2/0/4*
+DUT3 <===> RTN [10.141.187.230:20160]
+  PORT1 <----> Ten-GigabitEthernet2/0/5*
+
+Alias: 
+[2026-05-21 02:14:41] [Device] [info] DUT3 ( RTN ) : 登录设备 RTN_231684_42043690 成功！
+[2026-05-21 02:14:42] [Device] [info] DUT3 ( RTN ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:14:46] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42043690 成功！
+[2026-05-21 02:14:47] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:14:50] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231684_42043690 成功！
+[2026-05-21 02:14:52] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:14:52] [Device] [info] 设备版本信息:
+[2026-05-21 02:14:52] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:14:57] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:15:00] [Device] [warning] DUT3 ( RTN ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:15:00] [Step] [info] Index: 1
+Description: 配置普通私网和vsys私网
+[2026-05-21 02:15:05] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    dis current-configuration | inc route-static"]
+		expr [string first "ip route-static 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa" $buffer] && [string first "ip route-static 1.1.2.0 24 vpn-instance 2 1.2.3.4 track 1 preference 100 tag 1 description aaa" $buffer] != -1 passed!
+[2026-05-21 02:15:05] [Check] [info] Index: 1.1
+Description: 检查公网转发普通私网配置成功
+Result: passed
+[2026-05-21 02:15:06] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa"]
+		expr [string first "For communication between vSystems, you must specify the VPN instance of a vSystem as the destination VPN instance" $buffer] != -1 passed!
+[2026-05-21 02:15:06] [Check] [info] Index: 1.2
+Description: 检查vsys私网转发普通私网配置提示错误
+Result: passed
+[2026-05-21 02:15:07] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    dis current-configuration | inc route-static"]
+		expr [string first "ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa" $buffer] == -1 passed!
+[2026-05-21 02:15:07] [Check] [info] Index: 1.3
+Description: 检查vsys私网转发普通私网配置失败
+Result: passed
+[2026-05-21 02:15:10] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    dis current-configuration | inc route-static"]
+		expr [string first "ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 2 track 1 preference 100 tag 1 description aaa" $buffer] != -1 passed!
+[2026-05-21 02:15:10] [Check] [info] Index: 1.4
+Description: 检查普通私网转发普通私网配置成功
+Result: passed
+[2026-05-21 02:15:13] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "			    
+			    dis current-configuration | inc route-static"]		
+		expr [string first "ip route-static vpn-instance 1 1.1.1.0 24 public track 1 preference 100 tag 1 description aaa" $buffer] != -1 passed!
+[2026-05-21 02:15:13] [Check] [info] Index: 1.5
+Description: 检查普通私网转发公网配置成功
+Result: passed
+[2026-05-21 02:15:13] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa"]
+		expr [string first "For communication between vSystems, you must specify the VPN instance of a vSystem as the source VPN instance" $buffer] != -1 passed!
+[2026-05-21 02:15:13] [Check] [info] Index: 1.6
+Description: 检查普通私网转发vsys私网提示错误信息
+Result: passed
+[2026-05-21 02:15:16] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     dis current-configuration | inc route-static"]
+		 expr [string first "ip route-static vpn-instance 1 group group1 vpn-instance 2 track 1 preference 100 tag 1 description aaa" $buffer] != -1 passed!
+[2026-05-21 02:15:16] [Check] [info] Index: 1.7
+Description: 检查cross_vpn路由支持group
+Result: passed
+[2026-05-21 02:15:17] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!
+[2026-05-21 02:15:17] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:15:27] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!
+[2026-05-21 02:15:27] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:15:38] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!
+[2026-05-21 02:15:38] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:15:48] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!
+[2026-05-21 02:15:48] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-21 02:15:59] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!
+[2026-05-21 02:15:59] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-21 02:16:10] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!
+[2026-05-21 02:16:10] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-21 02:16:20] [GENERAL] [info] Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!
+[2026-05-21 02:16:20] [Check] [info] Index: 1.8
+Description: 检查cross_vpn路由源VPN和目的VPN相同提示错误
+Result: failed
+[2026-05-21 02:16:20] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer"
+[2026-05-21 02:16:20] [GENERAL] [info] 测试调试信息：  screenInfo:
+Source and destination VPN instances can't be the same one if no next hop is specified.
+[2026-05-21 02:16:20] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer: Source and destination VPN instances can't be the same one if no next hop is specified.
+[2026-05-21 02:16:20] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd:      ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa, screen: [H3C]} {::DUT1 cmd:      ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa, screen: ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaaSource and destination VPN instances can't be the same one if no next hop is specified.[H3C]}
+[2026-05-21 02:16:55] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:55] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:55] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:16:56] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:16:56] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:16:56] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:17:01] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:17:01] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:17:01] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:17:03] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:17:03] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:17:03] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:17:08] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:17:08] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:17:08] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:17:09] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:17:09] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:17:09] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:17:19] [GENERAL] [info] 
+[2026-05-21 02:17:19] [TestCase] [info] CHECK项执行时间: 71.757s
+[2026-05-21 02:17:19] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:17:19] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 0
+[2026-05-21 02:17:19] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:17:19] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:17:19] [Device] [info] 设备窗口日志:
+[2026-05-21 02:17:19] [Device] [info] DUT3: <a href="RTN_231684_42043690_20260521021437.log" target="_blank">RTN_231684_42043690_20260521021437</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231684_42043690_20260521021442.log" target="_blank">DUT2_231684_42043690_20260521021442</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231684_42043690_20260521021447.log" target="_blank">DUT3_231684_42043690_20260521021447</a><div>&nbsp;</div>
+[2026-05-21 02:17:19] [TestInstrument] [info] TestMaster: <a href="TestMaster_Static-Route_20.1.5.1.2.25.2_1_1_10_20260521021437.xml" target="_blank">TestMaster_Static-Route_20.1.5.1.2.25.2_1_1_10_20260521021437</a><div>&nbsp;</div>
+[2026-05-21 02:17:19] [GENERAL] [info] TestCase End

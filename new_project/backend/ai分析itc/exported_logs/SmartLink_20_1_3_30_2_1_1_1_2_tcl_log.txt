@@ -1,0 +1,1428 @@
+[2026-05-20 23:52:47] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:52:47] [TestCase] [info] Index: 20.1.3.30.2.1_1,20.1.3.30.2.2_1
+Title: Smart Link冗余链路阻塞功能
+Level: 2
+Weight: 5
+Module: SmartLink
+Type: FUN
+Design: 该测试项用于测试Smart Link组中Active端口的转发功能，Active端口可以正常转发流量，Standby端口被阻塞不能够转发报文，这样阻塞环境中的环路。
+Author: wuling05771 2014.03.20
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/b69187ec/SmartLink_20.1.3.30_2.topo/231681/30.1.3.30_SmartLink/SmartLink_20.1.3.30.2.1_1_1_2.tcl
+[2026-05-20 23:52:47] [Topology] [info] Name: SmartLink_20.1.3.30_2
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+DUT4 CmwV9Device  
+SMB  TestInstrument
+
+DUT1 PORT1, DUT3 PORT1, P2P
+DUT1 PORT2, DUT4 PORT1, P2P
+DUT2 PORT1, DUT3 PORT2, P2P
+DUT2 PORT2, DUT4 PORT2, P2P
+DUT3 PORT5, DUT4 PORT5, P2P
+
+DUT1 PORT3, SMB PORT2, P2P
+DUT2 PORT3, SMB PORT3, P2P
+DUT3 PORT4, SMB PORT1, P2P
+DUT4 PORT4, SMB PORT4, P2P
+Picture: ./topos/SmartLink_20.1.3_20260520235016.png
+Map: DUT1 <===> DUT1 [10.141.187.236:20944]
+  PORT1 <----> Vlan-Interface2002*
+  PORT2 <----> Vlan-Interface2000*
+  PORT3 <----> Vlan-Interface2010*
+DUT2 <===> DUT2 [10.141.187.236:20960]
+  PORT1 <----> Vlan-Interface2006*
+  PORT2 <----> Vlan-Interface2004*
+  PORT3 <----> Vlan-Interface2011*
+DUT3 <===> DUT4 [10.141.187.236:20928]
+  PORT1 <----> Vlan-Interface2003*
+  PORT2 <----> Vlan-Interface2007*
+  PORT5 <----> Vlan-Interface2009*
+  PORT4 <----> Vlan-Interface2013*
+DUT4 <===> DUT3 [10.141.187.236:20912]
+  PORT1 <----> Vlan-Interface2001*
+  PORT2 <----> Vlan-Interface2005*
+  PORT5 <----> Vlan-Interface2008*
+  PORT4 <----> Vlan-Interface2012*
+SMB <===> TestMaster_187_103 [10.141.187.103]
+  PORT2 <----> GigabitEthernet0/0/7/C*
+  PORT3 <----> GigabitEthernet0/0/8/C*
+  PORT1 <----> GigabitEthernet0/0/1/C*
+  PORT4 <----> GigabitEthernet0/0/9/C*
+
+Alias: 
+[2026-05-20 23:52:51] [Device] [info] DUT3 ( DUT4 ) : 登录设备 DUT4_231681_42042326 成功！
+[2026-05-20 23:52:52] [Device] [info] DUT3 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:52:57] [Device] [info] DUT4 ( DUT3 ) : 登录设备 DUT3_231681_42042326 成功！
+[2026-05-20 23:52:58] [Device] [info] DUT4 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:53:03] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42042326 成功！
+[2026-05-20 23:53:04] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:53:09] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42042326 成功！
+[2026-05-20 23:53:10] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 23:53:11] [Device] [info] 设备版本信息:
+[2026-05-20 23:53:11] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:53:11] [Device] [info] 接口状态信息:
+[2026-05-20 23:53:11] [Device] [info] DUT3: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+XGE2/0/0                          UP   10G       F(a)   A    1    
+
+XGE2/0/1                          UP   10G       F(a)   A    1    
+
+XGE2/0/2                          UP   10G       F(a)   A    1    
+
+XGE2/0/3                          UP   10G       F(a)   A    1    
+
+XGE2/0/4                          ADM  10G       A      A    1    
+
+XGE2/0/5                          ADM  10G       A      A    1    
+
+XGE2/0/6                          ADM  10G       A      A    1    
+
+XGE2/0/7                          ADM  10G       A      A    1    
+
+XGE2/0/8                          ADM  10G       A      A    1    
+
+XGE2/0/9                          ADM  10G       A      A    1    
+
+
+DUT4: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+XGE2/0/0                          UP   10G       F(a)   A    1    
+
+XGE2/0/1                          UP   10G       F(a)   A    1    
+
+XGE2/0/2                          UP   10G       F(a)   A    1    
+
+XGE2/0/3                          UP   10G       F(a)   A    1    
+
+XGE2/0/4                          ADM  10G       A      A    1    
+
+XGE2/0/5                          ADM  10G       A      A    1    
+
+XGE2/0/6                          ADM  10G       A      A    1    
+
+XGE2/0/7                          ADM  10G       A      A    1    
+
+XGE2/0/8                          ADM  10G       A      A    1    
+
+XGE2/0/9                          ADM  10G       A      A    1    
+
+
+DUT1: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+XGE2/0/0                          UP   10G       F(a)   A    1    
+
+XGE2/0/1                          UP   10G       F(a)   A    1    
+
+XGE2/0/2                          UP   10G       F(a)   A    1    
+
+XGE2/0/3                          ADM  10G       A      A    1    
+
+XGE2/0/4                          ADM  10G       A      A    1    
+
+XGE2/0/5                          ADM  10G       A      A    1    
+
+XGE2/0/6                          ADM  10G       A      A    1    
+
+XGE2/0/7                          ADM  10G       A      A    1    
+
+XGE2/0/8                          ADM  10G       A      A    1    
+
+XGE2/0/9                          ADM  10G       A      A    1    
+
+
+DUT2: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+XGE2/0/0                          UP   10G       F(a)   A    1    
+
+XGE2/0/1                          UP   10G       F(a)   A    1    
+
+XGE2/0/2                          UP   10G       F(a)   A    1    
+
+XGE2/0/3                          ADM  10G       A      A    1    
+
+XGE2/0/4                          ADM  10G       A      A    1    
+
+XGE2/0/5                          ADM  10G       A      A    1    
+
+XGE2/0/6                          ADM  10G       A      A    1    
+
+XGE2/0/7                          ADM  10G       A      A    1    
+
+XGE2/0/8                          ADM  10G       A      A    1    
+
+XGE2/0/9                          ADM  10G       A      A    1    
+
+
+[2026-05-20 23:53:11] [TestCase] [info] Execute: <a href="SmartLink_20.1.3.30_setup_2_20260520235016.xml" target="_blank"> SmartLink_20.1.3.30_setup_2.tcl</a>
+Result: --
+[2026-05-20 23:53:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:35] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:35] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:37] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:37] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:37] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:37] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:39] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:39] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:39] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:39] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:40] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:40] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:41] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:41] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:42] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:42] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:44] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:44] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:46] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:46] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:48] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:48] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:49] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:49] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:50] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:50] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:51] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:51] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:51] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:51] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:53] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:53] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:53] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:53] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:55] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:53:55] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:55] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:53:55] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:53:56] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:53:57] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:53:58] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:53:58] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:00] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:00] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:01] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:01] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:03] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:03] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:04] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:04] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:06] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:06] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:07] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:07] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:09] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:10] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:12] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:14] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:15] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:17] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:18] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:20] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:21] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:21] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:23] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:23] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:24] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:24] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:26] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3003 3004 3005
+[2026-05-20 23:54:26] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:27] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:27] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:29] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:29] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:30] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:30] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:32] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port trunk permit vlan  1
+[2026-05-20 23:54:32] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::removeIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:54:33] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:54:33] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:54:34] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port link-type access
+[2026-05-20 23:54:34] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:54:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port access vlan 3003
+[2026-05-20 23:54:35] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfAccessVlan >> Command has been executed failed !
+[2026-05-20 23:54:37] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo stp enable
+[2026-05-20 23:54:37] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setStpIntfState >> Command has been executed failed !
+[2026-05-20 23:54:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo stp enable
+[2026-05-20 23:54:38] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setStpIntfState >> Command has been executed failed !
+[2026-05-20 23:54:40] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo stp enable
+[2026-05-20 23:54:40] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setStpIntfState >> Command has been executed failed !
+[2026-05-20 23:54:41] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo stp enable
+[2026-05-20 23:54:41] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setStpIntfState >> Command has been executed failed !
+[2026-05-20 23:54:43] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:54:43] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:54:44] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:54:44] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:54:50] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-smlk-group1]port Vlan-Interface2002 primary
+[2026-05-20 23:54:50] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setSmartLinkPort >> Command has been executed failed !
+[2026-05-20 23:54:50] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-smlk-group1]port Vlan-Interface2000 secondary
+[2026-05-20 23:54:50] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setSmartLinkPort >> Command has been executed failed !
+[2026-05-20 23:54:53] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:54:53] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:54:55] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:54:55] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:55:00] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-smlk-group1]port Vlan-Interface2006 primary
+[2026-05-20 23:55:00] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setSmartLinkPort >> Command has been executed failed !
+[2026-05-20 23:55:01] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-smlk-group1]port Vlan-Interface2004 secondary
+[2026-05-20 23:55:01] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setSmartLinkPort >> Command has been executed failed !
+[2026-05-20 23:55:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]smart-link flush enable control-vlan 3004 3005
+[2026-05-20 23:55:04] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-20 23:55:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]smart-link flush enable control-vlan 3004 3005
+[2026-05-20 23:55:06] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-20 23:55:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]smart-link flush enable control-vlan 3004 3005
+[2026-05-20 23:55:07] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-20 23:55:09] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]smart-link flush enable control-vlan 3004 3005
+[2026-05-20 23:55:09] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-20 23:55:11] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]smart-link flush enable control-vlan 3004 3005
+[2026-05-20 23:55:11] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-20 23:55:12] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]smart-link flush enable control-vlan 3004 3005
+[2026-05-20 23:55:12] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-20 23:55:14] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:55:14] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:55:15] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:55:15] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:55:17] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:55:17] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:55:18] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:55:18] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:55:21] [Step] [info] Index: 1
+Description: SMB的PORT2打入10M二层单播流量和二层广播流量，可以看到预期结果1，即SMB1和SMB4可以全部收到SMB2发送的流量，没有丢包，
+[2026-05-20 23:55:25] [GENERAL] [info] Custom check arguments #获取SMB.PORT1上二层单播流量的接收速率（pps）
+            SMB.PORT1 GetPortInfo -RcvTrigRate rcvTrigRate                     
+            expr abs($rcvTrigRate  - $frameRate10) < $Err * $frameRate10 failed!
+[2026-05-20 23:55:25] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:55:30] [GENERAL] [info] Custom check arguments #获取SMB.PORT1上二层单播流量的接收速率（pps）
+            SMB.PORT1 GetPortInfo -RcvTrigRate rcvTrigRate                     
+            expr abs($rcvTrigRate  - $frameRate10) < $Err * $frameRate10 failed!
+[2026-05-20 23:55:30] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:55:35] [GENERAL] [info] Custom check arguments #获取SMB.PORT1上二层单播流量的接收速率（pps）
+            SMB.PORT1 GetPortInfo -RcvTrigRate rcvTrigRate                     
+            expr abs($rcvTrigRate  - $frameRate10) < $Err * $frameRate10 failed!
+[2026-05-20 23:55:35] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:55:40] [GENERAL] [info] Custom check arguments #获取SMB.PORT1上二层单播流量的接收速率（pps）
+            SMB.PORT1 GetPortInfo -RcvTrigRate rcvTrigRate                     
+            expr abs($rcvTrigRate  - $frameRate10) < $Err * $frameRate10 failed!
+[2026-05-20 23:55:40] [Check] [info] Index: 1.1
+Description: SMB.PORT1可以收到SMB.PORT2发送的二层单播流量，没有丢包，接收速率为500 pps
+Result: failed
+[2026-05-20 23:55:40] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "SMB.PORT1接收SMB.PORT2发送的二层单播流量的速率为$rcvTrigRate pps"
+[2026-05-20 23:55:40] [GENERAL] [info] 测试调试信息：  SMB.PORT1接收SMB.PORT2发送的二层单播流量的速率为0 pps
+[2026-05-20 23:55:40] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+rcvTrigRate: 0
+frameRate10: 500
+Err: 0.05
+[2026-05-20 23:55:42] [Check] [info] Index: 1.2
+Description: SMB.PORT1可以收到SMB.PORT2发送的广播单播流量，没有丢包，接收速率为500 pps
+Result: skip
+[2026-05-20 23:55:42] [Step] [info] Index: 2
+Description: SMB2停止打入流量，可以看到预期结果3，即SMB.PORT1都不能收到报文，环境中没有环路存在。
+[2026-05-20 23:55:46] [GENERAL] [info] 23:55:46 : WAIT等待 10s...
+[2026-05-20 23:55:46] [Check] [info] Index: 2.1
+Description: SMB.PORT1不能收到报文，环境中没有环路存在
+Result: skip
+[2026-05-20 23:55:46] [Check] [info] Index: 2.1
+Description: SMB.PORT1不能收到报文，环境中没有环路存在
+Result: skip
+[2026-05-20 23:55:46] [Check] [info] Index: 2.2
+Description: SMB.PORT4不能收到报文，环境中没有环路存在
+Result: skip
+[2026-05-20 23:55:46] [Check] [info] Index: 2.2
+Description: SMB.PORT4不能收到报文，环境中没有环路存在
+Result: skip
+[2026-05-20 23:55:47] [Step] [info] Index: 3
+Description: SMB.PORT1构造LACP协议报文发送，SMB.PORT4不能够收到SMB.PORT1发送的LACP协议报文。
+[2026-05-20 23:55:52] [GENERAL] [info] 23:55:52 : WAIT等待 2s...
+[2026-05-20 23:55:52] [Check] [info] Index: 3.1
+Description: SMB.PORT4不能够收到SMB.PORT1发送的LACP协议报文
+Result: skip
+[2026-05-20 23:55:52] [Check] [info] Index: 3.1
+Description: SMB.PORT4不能够收到SMB.PORT1发送的LACP协议报文
+Result: skip
+[2026-05-20 23:55:56] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/0]display current-configuration interface Vlan-Interface2002
+[2026-05-20 23:55:58] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:55:58] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:55:58] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:55:58] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:55:58] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]display current-configuration interface Vlan-Interface2000
+[2026-05-20 23:56:00] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:56:00] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:00] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:56:00] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:01] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port trunk permit vlan all
+[2026-05-20 23:56:01] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addRemoveTrunkPortInVlan >> Command has been executed failed !
+[2026-05-20 23:56:02] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port trunk permit vlan all
+[2026-05-20 23:56:02] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addRemoveTrunkPortInVlan >> Command has been executed failed !
+[2026-05-20 23:56:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]display current-configuration interface Vlan-Interface2003
+[2026-05-20 23:56:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:56:04] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:56:04] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]display current-configuration interface Vlan-Interface2009
+[2026-05-20 23:56:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:56:06] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:56:06] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port trunk permit vlan all
+[2026-05-20 23:56:07] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::addRemoveTrunkPortInVlan >> Command has been executed failed !
+[2026-05-20 23:56:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]port trunk permit vlan all
+[2026-05-20 23:56:08] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::addRemoveTrunkPortInVlan >> Command has been executed failed !
+[2026-05-20 23:56:08] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]display current-configuration interface Vlan-Interface2001
+[2026-05-20 23:56:09] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:56:09] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:10] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:56:10] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:10] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]display current-configuration interface Vlan-Interface2008
+[2026-05-20 23:56:12] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:56:12] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:12] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:56:12] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::::CPhysicalLayerFeature::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:56:13] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port trunk permit vlan all
+[2026-05-20 23:56:13] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::addRemoveTrunkPortInVlan >> Command has been executed failed !
+[2026-05-20 23:56:13] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]port trunk permit vlan all
+[2026-05-20 23:56:13] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::addRemoveTrunkPortInVlan >> Command has been executed failed !
+[2026-05-20 23:56:24] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]cfd mep 1001 service-instance 1 outbound
+[2026-05-20 23:56:24] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setCfdMep >> Command has been executed failed !
+[2026-05-20 23:56:26] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]cfd cc service-instance 1 mep 1001 enable
+[2026-05-20 23:56:26] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setCfdCcState >> Command has been executed failed !
+[2026-05-20 23:56:31] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]cfd mep 1002 service-instance 1 outbound
+[2026-05-20 23:56:31] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setCfdMep >> Command has been executed failed !
+[2026-05-20 23:56:33] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]cfd cc service-instance 1 mep 1002 enable
+[2026-05-20 23:56:33] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setCfdCcState >> Command has been executed failed !
+[2026-05-20 23:56:33] [GENERAL] [info] 23:56:33 : WAIT等待 5s...
+[2026-05-20 23:56:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]cfd mep 2001 service-instance 2 outbound
+[2026-05-20 23:56:38] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setCfdMep >> Command has been executed failed !
+[2026-05-20 23:56:40] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]cfd cc service-instance 2 mep 2001 enable
+[2026-05-20 23:56:40] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setCfdCcState >> Command has been executed failed !
+[2026-05-20 23:56:45] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]cfd mep 2002 service-instance 2 outbound
+[2026-05-20 23:56:45] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setCfdMep >> Command has been executed failed !
+[2026-05-20 23:56:47] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]cfd cc service-instance 2 mep 2002 enable
+[2026-05-20 23:56:47] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::setCfdCcState >> Command has been executed failed !
+[2026-05-20 23:56:47] [GENERAL] [info] 23:56:47 : WAIT等待 5s...
+[2026-05-20 23:56:49] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port smart-link group 1 track 1
+[2026-05-20 23:56:49] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfSmartLinkGroupTrack >> Command has been executed failed !
+[2026-05-20 23:56:52] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port smart-link group 1 track 2
+[2026-05-20 23:56:52] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfSmartLinkGroupTrack >> Command has been executed failed !
+[2026-05-20 23:56:52] [Check] [info] Index: 3.2
+Description: 主端口配置CFD CC检测，验证主端口CFD连接是否正确
+Result: skip
+[2026-05-20 23:56:52] [Check] [info] Index: 3.3
+Description: 从端口配置CFD CC检测，验证主CFD连接是否正确
+Result: skip
+[2026-05-20 23:56:52] [Check] [info] Index: 3.4
+Description: 创建完整的SMLK组，验证主从端口状态是否正确
+Result: skip
+[2026-05-20 23:56:52] [Step] [info] Index: 4
+Description: 中间链路故障，主从链路切换
+[2026-05-20 23:56:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-20 23:56:56] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:56:56] [GENERAL] [info] 23:56:56 : WAIT等待 5s...
+[2026-05-20 23:56:56] [Check] [info] Index: 4.1
+Description: 链路切换后，主从端口状态是否正确
+Result: skip
+[2026-05-20 23:56:56] [Step] [info] Index: 5
+Description: 中间链路恢复，主链路重新抢占
+[2026-05-20 23:57:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:57:00] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-20 23:57:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:57:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:58:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-20 23:59:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:00:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:01:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:02:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:42] [Device] [warning] DUT3 ( DUT4 ) : 查询端口状态失败---端口状态等待UP超时
+[2026-05-21 00:03:42] [Check] [info] Index: 5.1
+Description: 主链路恢复，主端口抢占是否成功
+Result: skip
+[2026-05-21 00:03:42] [Step] [info] Index: 6
+Description: 全局去使能CFD，联动失效，链路未切换
+[2026-05-21 00:03:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-21 00:03:45] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-21 00:03:45] [GENERAL] [info] 00:03:45 : WAIT等待 5s...
+[2026-05-21 00:03:46] [Check] [info] Index: 6.1
+Description: 全局CFD去使能，TRACK联动失效，远端主链路故障，主从链路是否未切换
+Result: skip
+[2026-05-21 00:03:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-21 00:03:47] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-21 00:03:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:03:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:04:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:05:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:06:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:07:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:08:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:09:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:29] [Device] [warning] DUT3 ( DUT4 ) : 查询端口状态失败---端口状态等待UP超时
+[2026-05-21 00:10:30] [Step] [info] Index: 7
+Description: DUT1删除mep，联动失效，链路未切换
+[2026-05-21 00:10:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-21 00:10:33] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-21 00:10:33] [GENERAL] [info] 00:10:33 : WAIT等待 5s...
+[2026-05-21 00:10:33] [Check] [info] Index: 7.1
+Description: DUT1删除MEP，TRACK联动失效，远端主链路故障，主从链路是否未切换
+Result: skip
+[2026-05-21 00:10:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-21 00:10:35] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-21 00:10:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:10:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:11:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:12:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:13:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:14:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:15:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:16:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:16] [Device] [warning] DUT3 ( DUT4 ) : 查询端口状态失败---端口状态等待UP超时
+[2026-05-21 00:17:18] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]cfd mep 1001 service-instance 1 outbound
+[2026-05-21 00:17:18] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setCfdMep >> Command has been executed failed !
+[2026-05-21 00:17:19] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]cfd cc service-instance 1 mep 1001 enable
+[2026-05-21 00:17:19] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setCfdCcState >> Command has been executed failed !
+[2026-05-21 00:17:19] [Step] [info] Index: 8
+Description: 删除TRACK项，联动失效，链路未切换
+[2026-05-21 00:17:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]shutdown
+[2026-05-21 00:17:23] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-21 00:17:23] [GENERAL] [info] 00:17:23 : WAIT等待 5s...
+[2026-05-21 00:17:23] [Check] [info] Index: 8.1
+Description: DUT1删除TRACK项，TRACK联动失效，远端主链路故障，主从链路是否未切换
+Result: skip
+[2026-05-21 00:17:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-21 00:17:24] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::setIntfState >> Command has been executed failed !
+[2026-05-21 00:17:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:17:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:18:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:19:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:20:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:10] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:12] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:17] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:19] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:28] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:37] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:42] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:44] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:51] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:53] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:21:58] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:00] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:07] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:09] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:14] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:16] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:21] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:23] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:25] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:30] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:32] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:34] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:39] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:41] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:46] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:48] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:50] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:55] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:57] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:22:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:02] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:04] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:06] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:08] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:11] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:13] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:15] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:18] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:20] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:22] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:24] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:31] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:38] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:40] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:43] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:45] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:47] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:49] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:52] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:54] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:56] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:23:59] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:24:01] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:24:03] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:24:05] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]dis inter Vlan-Interface2009
+[2026-05-21 00:24:05] [Device] [warning] DUT3 ( DUT4 ) : 查询端口状态失败---端口状态等待UP超时
+[2026-05-21 00:24:11] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-smlk-group1]undo port Vlan-Interface2002
+[2026-05-21 00:24:11] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeSmartLinkPort >> Command has been executed failed !
+[2026-05-21 00:24:12] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-smlk-group1]undo port Vlan-Interface2000
+[2026-05-21 00:24:12] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeSmartLinkPort >> Command has been executed failed !
+[2026-05-21 00:24:17] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-smlk-group1]undo port Vlan-Interface2006
+[2026-05-21 00:24:17] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::removeSmartLinkPort >> Command has been executed failed !
+[2026-05-21 00:24:18] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-smlk-group1]undo port Vlan-Interface2004
+[2026-05-21 00:24:18] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::removeSmartLinkPort >> Command has been executed failed !
+[2026-05-21 00:24:22] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-mst-region]display current-configuration interface Vlan-Interface2002
+[2026-05-21 00:24:22] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-mst-region]display current-configuration interface Vlan-Interface2000
+[2026-05-21 00:24:22] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-mst-region]display current-configuration interface Vlan-Interface2010
+[2026-05-21 00:24:24] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-vlan1]port Vlan-Interface2002 Vlan-Interface2000 Vlan-Interface2010
+[2026-05-21 00:24:24] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addRemoveAccessPortInVlan >> Command has been executed failed !
+[2026-05-21 00:24:24] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-mst-region]display current-configuration interface Vlan-Interface2006
+[2026-05-21 00:24:24] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-mst-region]display current-configuration interface Vlan-Interface2004
+[2026-05-21 00:24:26] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-vlan1]port Vlan-Interface2006 Vlan-Interface2004
+[2026-05-21 00:24:26] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::addRemoveAccessPortInVlan >> Command has been executed failed !
+[2026-05-21 00:24:26] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]display current-configuration interface Vlan-Interface2003
+[2026-05-21 00:24:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]display current-configuration interface Vlan-Interface2007
+[2026-05-21 00:24:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]display current-configuration interface Vlan-Interface2013
+[2026-05-21 00:24:27] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]display current-configuration interface Vlan-Interface2009
+[2026-05-21 00:24:29] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C-vlan1]port Vlan-Interface2003 Vlan-Interface2007 Vlan-Interface2013 Vlan-Interface2009
+[2026-05-21 00:24:29] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::addRemoveAccessPortInVlan >> Command has been executed failed !
+[2026-05-21 00:24:29] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：<H3C>display current-configuration interface Vlan-Interface2001
+[2026-05-21 00:24:29] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：<H3C>display current-configuration interface Vlan-Interface2005
+[2026-05-21 00:24:30] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：<H3C>display current-configuration interface Vlan-Interface2012
+[2026-05-21 00:24:30] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：<H3C>display current-configuration interface Vlan-Interface2008
+[2026-05-21 00:24:31] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C-vlan1]port Vlan-Interface2001 Vlan-Interface2005 Vlan-Interface2012 Vlan-Interface2008
+[2026-05-21 00:24:31] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::addRemoveAccessPortInVlan >> Command has been executed failed !
+[2026-05-21 00:24:33] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo smart-link flush enable control-vlan 3004 3005
+[2026-05-21 00:24:33] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::removeIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-21 00:24:35] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo smart-link flush enable control-vlan 3004 3005
+[2026-05-21 00:24:35] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::removeIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-21 00:24:36] [Device] [warning] DUT3 ( DUT4 ) : 设备无法识别的命令：[H3C]undo smart-link flush enable control-vlan 3004 3005
+[2026-05-21 00:24:36] [Device] [warning] DUT3 ( DUT4 ) : CCmwDevice::removeIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-21 00:24:38] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo smart-link flush enable control-vlan 3004 3005
+[2026-05-21 00:24:38] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::removeIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-21 00:24:39] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo smart-link flush enable control-vlan 3004 3005
+[2026-05-21 00:24:39] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::removeIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-21 00:24:41] [Device] [warning] DUT4 ( DUT3 ) : 设备无法识别的命令：[H3C]undo smart-link flush enable control-vlan 3004 3005
+[2026-05-21 00:24:41] [Device] [warning] DUT4 ( DUT3 ) : CCmwDevice::removeIntfSmartLinkFlushVlan >> Command has been executed failed !
+[2026-05-21 00:24:42] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]stp enable
+[2026-05-21 00:24:42] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setStpIntfState >> Command has been executed failed !
+[2026-05-21 00:24:44] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]stp enable
+[2026-05-21 00:24:44] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setStpIntfState >> Command has been executed failed !
+[2026-05-21 00:24:45] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]stp enable
+[2026-05-21 00:24:46] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setStpIntfState >> Command has been executed failed !
+[2026-05-21 00:24:47] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]stp enable
+[2026-05-21 00:24:47] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setStpIntfState >> Command has been executed failed !
+[2026-05-21 00:25:39] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:25:39] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:25:39] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:25:41] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 00:25:41] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:25:41] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:25:46] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:25:46] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:25:46] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:25:48] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 00:25:48] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:25:48] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:25:54] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:25:54] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:25:54] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:25:55] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 00:25:55] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:25:55] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:26:01] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:26:01] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:26:01] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:26:03] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 00:26:03] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:26:03] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:26:06] [GENERAL] [warning] 逻辑设备DUT3没有清除配置!
+[2026-05-21 00:26:06] [GENERAL] [info] Logic device "DUT3":Added Configuration is "".
+[2026-05-21 00:26:06] [GENERAL] [info] Logic device "DUT3":Deleted Configuration is "{vlan 3001 to 3005}".
+[2026-05-21 00:26:09] [GENERAL] [warning] 逻辑设备DUT4没有清除配置!
+[2026-05-21 00:26:09] [GENERAL] [info] Logic device "DUT4":Added Configuration is "".
+[2026-05-21 00:26:09] [GENERAL] [info] Logic device "DUT4":Deleted Configuration is "{vlan 3001 to 3005}".
+[2026-05-21 00:26:13] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 00:26:13] [GENERAL] [info] Logic device "DUT1":Added Configuration is "".
+[2026-05-21 00:26:13] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{vlan 3001 to 3005}".
+[2026-05-21 00:26:17] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-21 00:26:17] [GENERAL] [info] Logic device "DUT2":Added Configuration is "".
+[2026-05-21 00:26:17] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "{vlan 3001 to 3005}".
+[2026-05-21 00:26:18] [GENERAL] [info] 
+[2026-05-21 00:26:18] [TestCase] [info] CHECK项执行时间: 15.42s
+[2026-05-21 00:26:18] [TestCase] [info] 测试结论: NG
+[2026-05-21 00:26:18] [TestCase] [info] ERROR: 0
+WARNING: 995
+NOTICE: 0
+[2026-05-21 00:26:18] [TestCase] [info] 配置清除: No
+[2026-05-21 00:26:18] [TestCase] [info] 资源检查: Yes
+[2026-05-21 00:26:18] [Device] [info] 设备窗口日志:
+[2026-05-21 00:26:18] [Device] [info] DUT3: <a href="DUT4_231681_42042326_20260520235247.log" target="_blank">DUT4_231681_42042326_20260520235247</a><div>&nbsp;</div>
+DUT4: <a href="DUT3_231681_42042326_20260520235253.log" target="_blank">DUT3_231681_42042326_20260520235253</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42042326_20260520235259.log" target="_blank">DUT1_231681_42042326_20260520235259</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231681_42042326_20260520235305.log" target="_blank">DUT2_231681_42042326_20260520235305</a><div>&nbsp;</div>
+[2026-05-21 00:26:18] [TestInstrument] [info] TestMaster: <a href="TestMaster_SmartLink_20.1.3.30.2.1_1_1_2_20260520235247.xml" target="_blank">TestMaster_SmartLink_20.1.3.30.2.1_1_1_2_20260520235247</a><div>&nbsp;</div>
+[2026-05-21 00:26:18] [GENERAL] [info] TestCase End

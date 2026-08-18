@@ -1,0 +1,1049 @@
+[2026-05-21 00:35:43] [GENERAL] [info] TestCase Begin
+[2026-05-21 00:35:43] [TestCase] [info] Index: 20.1.11.23.2.2.1.1_1,20.1.11.23.2.2.1.2_1,20.1.11.23.2.2.1.3_1,20.1.11.23.2.2.1.4_1,20.1.11.23.2.2.1.5_1,20.1.11.23.2.2.1.7_1,20.1.11.23.2.2.1.8_1,20.1.11.23.2.2.1.9_1
+Title: 用例2.2.1.1 主认证授权/计费服务器有效性；用例2.2.1.2 从认证/计费服务器有效性；2.2.1.3 主备服务器切换；
+	                   2.2.1.4 源地址功能；2.2.1.5 域名格式；2.2.1.7 应答超时和重传；2.2.1.8 实时计费；2.2.1.9 停止计费缓存
+Level: 3
+Weight: 3
+Module: AAA-Radius
+Type: FUN
+Design: 用例2.2.1.1 主认证授权/计费服务器有效性；用例2.2.1.2 从认证/计费服务器有效性；2.2.1.3 主备服务器切换；2.2.1.4 源地址功能；2.2.1.5 域名格式；2.2.1.7 应答超时和重传；2.2.1.8 实时计费；2.2.1.9 停止计费缓存
+Author: liujuan 07254 2021.06.16；weiwei kf9811 2023/4/27 modified
+Limitation: 
+Version: 2.1_V7_B70
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/2953a8ce/AAA-Radius_20.1.11.23_1.topo/231681/30.1.11.23_AAA-Radius/AAA-Radius_20.1.11.23.2.2.1.1_new_1_1_1.tcl
+[2026-05-21 00:35:43] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 00:35:43] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 00:35:43] [GENERAL] [info] Cannot find diagnosis file for current module "AAA-Radius",
+which is "/aaa-radius.dwf"!
+[2026-05-21 00:35:43] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 00:35:43] [GENERAL] [info] 逻辑设备列表
+DUT3 PCS2 SMB DUT1 PCS1
+[2026-05-21 00:35:43] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device PCS2 GeneralServer SMB TestInstrument DUT1 CmwV9Device PCS1 SpecialServer
+[2026-05-21 00:35:43] [GENERAL] [info] 逻辑连接设备列表
+PCS2 DUT3 SMB DUT1 PCS1
+[2026-05-21 00:35:43] [GENERAL] [info] 逻辑连接设备接口列表
+PCS2 PORT1 DUT3 {PORT1 PORT2} SMB {PORT1 PORT2} DUT1 {PORT3 PORT4 PORT1} PCS1 PORT1
+[2026-05-21 00:35:43] [GENERAL] [info] 逻辑连接接口地址列表
+PCS2 {PORT1 {}} DUT3 {PORT2 {} PORT1 {}} SMB {PORT1 {} PORT2 {}} DUT1 {PORT1 {} PORT3 {} PORT4 {}} PCS1 {PORT1 {}}
+[2026-05-21 00:35:43] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 SMB PORT1} 1 {DUT3 PORT2 SMB PORT2} 2 {DUT1 PORT3 PCS1 PORT1 PCS2 PORT1} 3 {DUT1 PORT4 DUT3 PORT1}
+[2026-05-21 00:35:43] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link3 3 link4
+[2026-05-21 00:35:43] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {} 3 {}
+[2026-05-21 00:35:43] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 00:35:43] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 00:35:43] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 00:35:43] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)} {DUT3 PORT2 Ethernet(L3)} {DUT1 PORT3 Ethernet(L3)} {DUT1 PORT4 Ethernet(L3)} {DUT3 PORT1 Ethernet(L3)}"
+[2026-05-21 00:35:43] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 00:35:43] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 00:35:43] [GENERAL] [info] topo_find calling......
+[2026-05-21 00:35:43] [GENERAL] [info] topo_find called!
+[2026-05-21 00:35:43] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 00:35:46] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 00:35:46] [Topology] [info] Name: AAA-Radius_20.1.11.23_1.topo
+Description: DUT1 CmwV9Device
+DUT3 CmwV9Device
+SMB  TestInstrument
+PCS1  SpecialServer
+PCS2  GeneralServer
+link1, DUT1 PORT1, SMB PORT1
+link2, DUT3 PORT2, SMB PORT2
+link3, DUT1 PORT3, PCS1 PORT1, PCS2 PORT1
+link4, DUT1 PORT4, DUT3 PORT1
+Picture: ./topos/AAA-Radius_20.1.11.23_1_20260521003543.png
+Map: DUT3 <===> DUT3 [10.141.187.230:20272]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT1 <----> GigabitEthernet2/0/1*
+PCS2 <===> GENServer
+  PORT1 <----> 0000*
+SMB <===> TestMaster_187_232 [10.141.187.232]
+  PORT1 <----> GigabitEthernet0/0/1/C*
+  PORT2 <----> GigabitEthernet0/0/9/C*
+DUT1 <===> DUT1 [10.141.187.230:20288,10.141.187.230:20289]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT4 <----> GigabitEthernet2/0/2*
+PCS1 <===> SPEServer
+  PORT1 <----> 0000*
+
+Alias: 
+[2026-05-21 00:35:46] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 00:35:49] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42042329 成功！
+[2026-05-21 00:35:54] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42042329_2 成功！
+[2026-05-21 00:35:55] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 00:35:55] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "142.137.84.1/16 2003:3A31::1/64"
+[2026-05-21 00:35:55] [GENERAL] [info] IP address of logic interface "PORT4" of device "DUT1" has configured as "216.202.174.85/16 20DD:D388:D883:ACBA:8FB6:A474:C63:BBDC/64"
+[2026-05-21 00:35:55] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "19.62.159.1/16 2003:6382::1/64"
+[2026-05-21 00:36:14] [GENERAL] [info] Config IP address 142.137.84.1/16 on interface Vlan-Interface2002.
+[2026-05-21 00:36:14] [GENERAL] [info] Config IP address 2003:3A31::1/64 on interface Vlan-Interface2002.
+[2026-05-21 00:36:17] [GENERAL] [info] Config IP address 216.202.174.85/16 on interface Vlan-Interface2003.
+[2026-05-21 00:36:17] [GENERAL] [info] Config IP address 20DD:D388:D883:ACBA:8FB6:A474:C63:BBDC/64 on interface Vlan-Interface2003.
+[2026-05-21 00:36:19] [GENERAL] [info] Config IP address 19.62.159.1/16 on interface Vlan-Interface2000.
+[2026-05-21 00:36:20] [GENERAL] [info] Config IP address 2003:6382::1/64 on interface Vlan-Interface2000.
+[2026-05-21 00:36:28] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-21 00:36:30] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-21 00:36:31] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-21 00:36:31] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 00:36:31] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 00:36:34] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231681_42042329 成功！
+[2026-05-21 00:36:36] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 00:36:36] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "216.202.0.1/16 20DD:D388:D883:ACBA::1/64"
+[2026-05-21 00:36:36] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "146.232.183.3/16 2003:23D0::3/64"
+[2026-05-21 00:36:50] [GENERAL] [info] Config IP address 216.202.0.1/16 on interface Vlan-Interface2004.
+[2026-05-21 00:36:50] [GENERAL] [info] Config IP address 20DD:D388:D883:ACBA::1/64 on interface Vlan-Interface2004.
+[2026-05-21 00:36:53] [GENERAL] [info] Config IP address 146.232.183.3/16 on interface Vlan-Interface2001.
+[2026-05-21 00:36:53] [GENERAL] [info] Config IP address 2003:23D0::3/64 on interface Vlan-Interface2001.
+[2026-05-21 00:37:00] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 00:37:00] [GENERAL] [info] Initializing Remote host "PCS1" ......
+[2026-05-21 00:37:00] [GENERAL] [info] IP address of logic interface "PORT1" of device "PCS1" has configured as "142.137.84.6/16 2003:3A31::6/64"
+[2026-05-21 00:37:00] [GENERAL] [info] PC Server "PCS1" has been initialized!
+[2026-05-21 00:37:00] [GENERAL] [info] Initializing Remote host "PCS2" ......
+[2026-05-21 00:37:00] [GENERAL] [info] IP address of logic interface "PORT1" of device "PCS2" has configured as "142.137.84.7/16 2003:3A31::7/64"
+[2026-05-21 00:37:00] [GENERAL] [info] PC Server "PCS2" has been initialized!
+[2026-05-21 00:37:00] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-21 00:37:00] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "19.62.159.2/16 2003:6382::2/64"
+[2026-05-21 00:37:00] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "146.232.183.4/16 2003:23D0::4/64"
+[2026-05-21 00:37:00] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-21 00:37:00] [Device] [info] 设备版本信息:
+[2026-05-21 00:37:00] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 00:37:06] [Step] [info] Index: 1
+Description: 用例2.2.1.1：主认证授权/计费服务器有效性验证
+[2026-05-21 00:37:10] [GENERAL] [info] 00:37:10 : WAIT等待 1s...
+[2026-05-21 00:37:11] [GENERAL] [info] 00:37:11 : WAIT等待 1s...
+[2026-05-21 00:37:12] [GENERAL] [info] 00:37:12 : WAIT等待 5s...
+[2026-05-21 00:37:17] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+            set ret [DUT1 GetBuffer]
+            set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+            set serip [lindex $a 1]
+            set serport [lindex $a 2]
+            set vpninst [lindex $a 3]
+			#认证授权端口号为1812，计费端口号才是1813
+            expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 1812] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:37:17] [Check] [info] Index: 1.1
+Description: Debug显示先向radius方案rad中的主服务器进行认证请求
+Result: passed
+[2026-05-21 00:37:20] [GENERAL] [info] 00:37:20 : WAIT等待 1s...
+[2026-05-21 00:37:21] [GENERAL] [info] 00:37:21 : WAIT等待 1s...
+[2026-05-21 00:37:22] [GENERAL] [info] 00:37:22 : WAIT等待 1s...
+[2026-05-21 00:37:23] [GENERAL] [info] 00:37:23 : WAIT等待 5s...
+[2026-05-21 00:37:29] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+            set ret [DUT1 GetBuffer]
+            set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+            set serip [lindex $a 1]
+            set serport [lindex $a 2]
+            set vpninst [lindex $a 3]
+
+            expr [regexp -nocase $serip 2.2.2.2] && [regexp -nocase $serport 1812] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:37:29] [Check] [info] Index: 1.2
+Description: 修改主服务器地址，设备先向主服务器发送认证请求
+Result: passed
+[2026-05-21 00:37:31] [GENERAL] [info] 00:37:31 : WAIT等待 1s...
+[2026-05-21 00:37:32] [GENERAL] [info] 00:37:32 : WAIT等待 1s...
+[2026-05-21 00:37:33] [GENERAL] [info] 00:37:33 : WAIT等待 1s...
+[2026-05-21 00:37:35] [GENERAL] [info] 00:37:35 : WAIT等待 5s...
+[2026-05-21 00:37:40] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+            set ret [DUT1 GetBuffer]
+            set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+            set serip [lindex $a 1]
+            set serport [lindex $a 2]
+            set vpninst [lindex $a 3]
+
+            expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:37:40] [Check] [info] Index: 1.3
+Description: 修改主服务器端口号，设备先向主服务器发送认证请求
+Result: passed
+[2026-05-21 00:37:42] [GENERAL] [info] 00:37:42 : WAIT等待 1s...
+[2026-05-21 00:37:43] [GENERAL] [info] 00:37:43 : WAIT等待 1s...
+[2026-05-21 00:37:44] [GENERAL] [info] 00:37:44 : WAIT等待 1s...
+[2026-05-21 00:37:46] [GENERAL] [info] 00:37:46 : WAIT等待 5s...
+[2026-05-21 00:37:51] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+            set ret [DUT1 GetBuffer]
+            set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+            set serip [lindex $a 1]
+            set serport [lindex $a 2]
+            set vpninst [lindex $a 3]
+
+            expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:37:51] [Check] [info] Index: 1.4
+Description: 修改主服务器的key，设备先向主服务器发送认证请求
+Result: passed
+[2026-05-21 00:37:55] [GENERAL] [info] 00:37:55 : WAIT等待 1s...
+[2026-05-21 00:37:56] [GENERAL] [info] 00:37:56 : WAIT等待 1s...
+[2026-05-21 00:37:58] [GENERAL] [info] 00:37:58 : WAIT等待 1s...
+[2026-05-21 00:37:59] [GENERAL] [info] 00:37:59 : WAIT等待 5s...
+[2026-05-21 00:38:04] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+            set ret [DUT1 GetBuffer]
+            set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+            set serip [lindex $a 1]
+            set serport [lindex $a 2]
+            set vpninst [lindex $a 3]
+
+            expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst test] passed!
+[2026-05-21 00:38:04] [Check] [info] Index: 1.5
+Description: 修改主服务器的vpn实例，设备先向主服务器发送认证请求
+Result: passed
+[2026-05-21 00:38:07] [GENERAL] [info] 00:38:07 : WAIT等待 1s...
+[2026-05-21 00:38:08] [GENERAL] [info] 00:38:08 : WAIT等待 1s...
+[2026-05-21 00:38:09] [GENERAL] [info] 00:38:09 : WAIT等待 1s...
+[2026-05-21 00:38:10] [GENERAL] [info] 00:38:10 : WAIT等待 5s...
+[2026-05-21 00:38:15] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+            set ret [DUT1 GetBuffer]
+            set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+            set serip [lindex $a 1]
+            set serport [lindex $a 2]
+            set vpninst [lindex $a 3]
+            expr [regexp -nocase $serip 2.2.2.2] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst test] passed!
+[2026-05-21 00:38:15] [Check] [info] Index: 1.6
+Description: 增加备认证服务器，设备先向主服务器发送认证请求
+Result: passed
+[2026-05-21 00:38:19] [GENERAL] [info] 00:38:19 : WAIT等待 1s...
+[2026-05-21 00:38:21] [GENERAL] [info] 00:38:21 : WAIT等待 1s...
+[2026-05-21 00:38:22] [GENERAL] [info] 00:38:22 : WAIT等待 5s...
+[2026-05-21 00:38:27] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+		set ret [DUT1 GetBuffer]
+		set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+		set serip [lindex $a 1]
+		set serport [lindex $a 2]
+		set vpninst [lindex $a 3]
+			    #认证授权端口号为1812，计费端口号才是1813
+		expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 1813] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:38:27] [Check] [info] Index: 1.7
+Description: Debug显示先向radius方案rad中的主计费服务器进行计费请求
+Result: passed
+[2026-05-21 00:38:30] [GENERAL] [info] 00:38:30 : WAIT等待 1s...
+[2026-05-21 00:38:31] [GENERAL] [info] 00:38:31 : WAIT等待 1s...
+[2026-05-21 00:38:32] [GENERAL] [info] 00:38:32 : WAIT等待 5s...
+[2026-05-21 00:38:37] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+		set ret [DUT1 GetBuffer]
+		set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+		set serip [lindex $a 1]
+		set serport [lindex $a 2]
+		set vpninst [lindex $a 3]
+
+		expr [regexp -nocase $serip 2.2.2.2] && [regexp -nocase $serport 1813] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:38:37] [Check] [info] Index: 1.8
+Description: 修改主计费服务器的地址，印设备先向主计费服务器发送计费请求
+Result: passed
+[2026-05-21 00:38:40] [GENERAL] [info] 00:38:40 : WAIT等待 1s...
+[2026-05-21 00:38:41] [GENERAL] [info] 00:38:41 : WAIT等待 1s...
+[2026-05-21 00:38:42] [GENERAL] [info] 00:38:42 : WAIT等待 1s...
+[2026-05-21 00:38:43] [GENERAL] [info] 00:38:43 : WAIT等待 5s...
+[2026-05-21 00:38:49] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+		set ret [DUT1 GetBuffer]
+		set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+		set serip [lindex $a 1]
+		set serport [lindex $a 2]
+		set vpninst [lindex $a 3]
+
+		expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:38:49] [Check] [info] Index: 1.9
+Description: 修改主计费服务器的端口号，设备先向主计费服务器发送计费请求
+Result: passed
+[2026-05-21 00:38:51] [GENERAL] [info] 00:38:51 : WAIT等待 1s...
+[2026-05-21 00:38:53] [GENERAL] [info] 00:38:53 : WAIT等待 1s...
+[2026-05-21 00:38:54] [GENERAL] [info] 00:38:54 : WAIT等待 1s...
+[2026-05-21 00:38:55] [GENERAL] [info] 00:38:55 : WAIT等待 5s...
+[2026-05-21 00:39:00] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+		set ret [DUT1 GetBuffer]
+		set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+		set serip [lindex $a 1]
+		set serport [lindex $a 2]
+		set vpninst [lindex $a 3]
+
+		expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:39:00] [Check] [info] Index: 1.10
+Description: 修改主计费服务器的key，设备先向主计费服务器发送计费请求
+Result: passed
+[2026-05-21 00:39:03] [GENERAL] [info] 00:39:03 : WAIT等待 1s...
+[2026-05-21 00:39:04] [GENERAL] [info] 00:39:04 : WAIT等待 1s...
+[2026-05-21 00:39:05] [GENERAL] [info] 00:39:05 : WAIT等待 1s...
+[2026-05-21 00:39:07] [GENERAL] [info] 00:39:07 : WAIT等待 5s...
+[2026-05-21 00:39:12] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+		set ret [DUT1 GetBuffer]
+		set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+		set serip [lindex $a 1]
+		set serport [lindex $a 2]
+		set vpninst [lindex $a 3]
+
+		expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst test] passed!
+[2026-05-21 00:39:12] [Check] [info] Index: 1.11
+Description: 修改主计费服务器的vpn实例，设备先向主计费服务器发送计费请求
+Result: passed
+[2026-05-21 00:39:14] [GENERAL] [info] 00:39:14 : WAIT等待 1s...
+[2026-05-21 00:39:16] [GENERAL] [info] 00:39:16 : WAIT等待 1s...
+[2026-05-21 00:39:17] [GENERAL] [info] 00:39:17 : WAIT等待 5s...
+[2026-05-21 00:39:22] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+		set ret [DUT1 GetBuffer]
+		set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+		set serip [lindex $a 1]
+		set serport [lindex $a 2]
+		set vpninst [lindex $a 3]
+		expr [regexp -nocase $serip 2.2.2.2] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst test] passed!
+[2026-05-21 00:39:22] [Check] [info] Index: 1.12
+Description: 增加备计费服务器，设备先向主计费服务器发送计费请求
+Result: passed
+[2026-05-21 00:39:22] [Step] [info] Index: 2
+Description: 用例2.2.1.2：从认证授权/计费服务器有效性验证
+[2026-05-21 00:39:27] [GENERAL] [info] 00:39:27 : WAIT等待 1s...
+[2026-05-21 00:39:28] [GENERAL] [info] 00:39:28 : WAIT等待 1s...
+[2026-05-21 00:39:29] [GENERAL] [info] 00:39:29 : WAIT等待 5s...
+[2026-05-21 00:39:34] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	set ret [DUT1 GetBuffer]
+	set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	set serip [lindex $a 1]
+	set serport [lindex $a 2]
+	set vpninst [lindex $a 3]
+		    #认证授权端口号为1812，计费端口号才是1813
+	expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 1812] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:39:34] [Check] [info] Index: 2.1
+Description: Debug显示向radius方案rad中的备认证服务器进行认证请求
+Result: passed
+[2026-05-21 00:39:38] [GENERAL] [info] 00:39:38 : WAIT等待 1s...
+[2026-05-21 00:39:39] [GENERAL] [info] 00:39:39 : WAIT等待 1s...
+[2026-05-21 00:39:40] [GENERAL] [info] 00:39:40 : WAIT等待 1s...
+[2026-05-21 00:39:41] [GENERAL] [info] 00:39:41 : WAIT等待 5s...
+[2026-05-21 00:39:46] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	set ret [DUT1 GetBuffer]
+	set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	set serip [lindex $a 1]
+	set serport [lindex $a 2]
+	set vpninst [lindex $a 3]
+
+	expr [regexp -nocase $serip 2.2.2.2] && [regexp -nocase $serport 1812] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:39:46] [Check] [info] Index: 2.2
+Description: 修改备认证服务器地址，设备先向从备服务器发送认证请求
+Result: passed
+[2026-05-21 00:39:49] [GENERAL] [info] 00:39:49 : WAIT等待 1s...
+[2026-05-21 00:39:50] [GENERAL] [info] 00:39:50 : WAIT等待 1s...
+[2026-05-21 00:39:52] [GENERAL] [info] 00:39:52 : WAIT等待 1s...
+[2026-05-21 00:39:53] [GENERAL] [info] 00:39:53 : WAIT等待 5s...
+[2026-05-21 00:39:58] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	set ret [DUT1 GetBuffer]
+	set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	set serip [lindex $a 1]
+	set serport [lindex $a 2]
+	set vpninst [lindex $a 3]
+
+	expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:39:58] [Check] [info] Index: 2.3
+Description: 修改备认证服务器的端口号，设备先向从备认证服务器发送认证请求
+Result: passed
+[2026-05-21 00:40:00] [GENERAL] [info] 00:40:00 : WAIT等待 1s...
+[2026-05-21 00:40:02] [GENERAL] [info] 00:40:02 : WAIT等待 1s...
+[2026-05-21 00:40:03] [GENERAL] [info] 00:40:03 : WAIT等待 1s...
+[2026-05-21 00:40:04] [GENERAL] [info] 00:40:04 : WAIT等待 5s...
+[2026-05-21 00:40:09] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	set ret [DUT1 GetBuffer]
+	set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	set serip [lindex $a 1]
+	set serport [lindex $a 2]
+	set vpninst [lindex $a 3]
+
+	expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:40:09] [Check] [info] Index: 2.4
+Description: 修改备认证服务器的key，设备先向从备服务器发送认证请求
+Result: passed
+[2026-05-21 00:40:12] [GENERAL] [info] 00:40:12 : WAIT等待 1s...
+[2026-05-21 00:40:13] [GENERAL] [info] 00:40:13 : WAIT等待 1s...
+[2026-05-21 00:40:14] [GENERAL] [info] 00:40:14 : WAIT等待 1s...
+[2026-05-21 00:40:16] [GENERAL] [info] 00:40:16 : WAIT等待 5s...
+[2026-05-21 00:40:21] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	set ret [DUT1 GetBuffer]
+	set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	set serip [lindex $a 1]
+	set serport [lindex $a 2]
+	set vpninst [lindex $a 3]
+
+	expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst test] passed!
+[2026-05-21 00:40:21] [Check] [info] Index: 2.5
+Description: 修改备服务器的vpn实例，设备先向从备服务器发送认证请求
+Result: passed
+[2026-05-21 00:40:24] [GENERAL] [info] 00:40:24 : WAIT等待 1s...
+[2026-05-21 00:40:26] [GENERAL] [info] 00:40:26 : WAIT等待 1s...
+[2026-05-21 00:40:27] [GENERAL] [info] 00:40:27 : WAIT等待 5s...
+[2026-05-21 00:40:32] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	    set ret [DUT1 GetBuffer]
+	    set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	    set serip [lindex $a 1]
+	    set serport [lindex $a 2]
+	    set vpninst [lindex $a 3]
+			#认证授权端口号为1812，计费端口号才是1813
+	    expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 1813] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:40:32] [Check] [info] Index: 2.6
+Description: Debug显示向radius方案rad中的备计费服务器进行计费请求
+Result: passed
+[2026-05-21 00:40:35] [GENERAL] [info] 00:40:35 : WAIT等待 1s...
+[2026-05-21 00:40:36] [GENERAL] [info] 00:40:36 : WAIT等待 1s...
+[2026-05-21 00:40:38] [GENERAL] [info] 00:40:38 : WAIT等待 1s...
+[2026-05-21 00:40:39] [GENERAL] [info] 00:40:39 : WAIT等待 5s...
+[2026-05-21 00:40:44] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	    set ret [DUT1 GetBuffer]
+	    set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	    set serip [lindex $a 1]
+	    set serport [lindex $a 2]
+	    set vpninst [lindex $a 3]
+
+	    expr [regexp -nocase $serip 2.2.2.2] && [regexp -nocase $serport 1813] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:40:44] [Check] [info] Index: 2.7
+Description: 修改备计费服务器地址，设备先向备计费服务器发送计费请求
+Result: passed
+[2026-05-21 00:40:47] [GENERAL] [info] 00:40:47 : WAIT等待 1s...
+[2026-05-21 00:40:48] [GENERAL] [info] 00:40:48 : WAIT等待 1s...
+[2026-05-21 00:40:49] [GENERAL] [info] 00:40:49 : WAIT等待 1s...
+[2026-05-21 00:40:51] [GENERAL] [info] 00:40:51 : WAIT等待 5s...
+[2026-05-21 00:40:56] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	    set ret [DUT1 GetBuffer]
+	    set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	    set serip [lindex $a 1]
+	    set serport [lindex $a 2]
+	    set vpninst [lindex $a 3]
+
+	    expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:40:56] [Check] [info] Index: 2.8
+Description: 修改备计费服务器的端口号，设备先向备计费服务器发送计费请求
+Result: passed
+[2026-05-21 00:40:58] [GENERAL] [info] 00:40:58 : WAIT等待 1s...
+[2026-05-21 00:40:59] [GENERAL] [info] 00:40:59 : WAIT等待 1s...
+[2026-05-21 00:41:00] [GENERAL] [info] 00:41:00 : WAIT等待 1s...
+[2026-05-21 00:41:02] [GENERAL] [info] 00:41:02 : WAIT等待 5s...
+[2026-05-21 00:41:07] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	    set ret [DUT1 GetBuffer]
+	    set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	    set serip [lindex $a 1]
+	    set serport [lindex $a 2]
+	    set vpninst [lindex $a 3]
+
+	    expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst public] passed!
+[2026-05-21 00:41:07] [Check] [info] Index: 2.9
+Description: 修改备计费服务器的key，设备先向备计费服务器发送计费请求
+Result: passed
+[2026-05-21 00:41:10] [GENERAL] [info] 00:41:10 : WAIT等待 1s...
+[2026-05-21 00:41:11] [GENERAL] [info] 00:41:11 : WAIT等待 1s...
+[2026-05-21 00:41:12] [GENERAL] [info] 00:41:12 : WAIT等待 1s...
+[2026-05-21 00:41:13] [GENERAL] [info] 00:41:13 : WAIT等待 5s...
+[2026-05-21 00:41:18] [GENERAL] [info] Custom check arguments #取Debug信息的地址、端口、VPN实例信息
+	    set ret [DUT1 GetBuffer]
+	    set a [regexp -all -inline {Created request packet successfully,&#92;s+dstIP: (&#92;d+.&#92;d+.&#92;d+.&#92;d+), dstPort: (&#92;d+), VPN instance: --&#92;((&#92;S+)&#92;)} $ret]
+	    set serip [lindex $a 1]
+	    set serport [lindex $a 2]
+	    set vpninst [lindex $a 3]
+
+	    expr [regexp -nocase $serip $radius_ip] && [regexp -nocase $serport 2222] && [regexp -nocase $vpninst test] passed!
+[2026-05-21 00:41:18] [Check] [info] Index: 2.10
+Description: 修改备计费服务器的vpn实例，设备先向备计费服务器发送计费请求
+Result: passed
+[2026-05-21 00:41:18] [Step] [info] Index: 3
+Description: 用例2.2.1.3：主备认证、计费服务器的切换；用例2.2.1.7：服务器应答超时和重传
+[2026-05-21 00:41:35] [GENERAL] [info] 00:41:35 : WAIT等待 20s...
+[2026-05-21 00:41:55] [GENERAL] [info] Custom check arguments regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;r|&#92;n} $debuginfo1 "" debuginfo1
+		    expr [ string first $check_string1 $debuginfo1 ]  != -1 && [ string first $check_string2 $debuginfo1 ]  != -1 && [ string first $check_string2 $debuginfo1 ]  != -1 && [ string first $check_string2 $debuginfo1 ] != -1 passed!
+[2026-05-21 00:41:55] [Check] [info] Index: 3.1
+Description: 首先向主服务器发送认证请求报文,使用的地址是142.137.84.7，重传3次数后转备服务器
+Result: passed
+[2026-05-21 00:42:05] [GENERAL] [info] Custom check arguments DUT1 getClockInfo -time time2
+	    set sec_time2 [ clock scan $time2 ]
+	    set a [expr $sec_time2-$sec_time1 ]
+
+
+		DUT1 Send -nowait "reset acl counter all
+		display radius scheme A"
+
+	    #使用telnet触发认证
+#	    DUT3 executeTelnetLogin -target $addr(DUT1,PORT4) -username $username_with_domain -password $userpassword
+		DUT3 Send -nowait "
+		telnet $addr(DUT1,PORT4)"
+		after 1000
+		DUT3 Send -nowait "$username"
+		after 1000
+		DUT3 Send -nowait "$userpassword"
+		after 1000
+#		DUT3 Send -nowait "&#92;013"
+	    #获得acl统计
+	    DUT1 getACLInfo -aclNum 3000 -ruleMatchNum matchStr
+#tpause 3.3
+
+		DUT3 Send -nowait "quit"
+	expr ($matchStr == 0) passed!
+[2026-05-21 00:42:05] [Check] [info] Index: 3.2
+Description: 主认证服务器静默时间内，只向从服务器发送认证请求报文,使用的地址是142.137.84.6
+Result: passed
+[2026-05-21 00:42:13] [GENERAL] [info] Custom check arguments DUT1 getClockInfo -time time2
+	    set sec_time2 [ clock scan $time2 ]
+	    set a [expr $sec_time2-$sec_time1 ]
+
+
+		DUT1 Send -nowait "reset acl counter all
+		display radius scheme A"
+
+	    #使用telnet触发认证
+#	    DUT3 executeTelnetLogin -target $addr(DUT1,PORT4) -username $username_with_domain -password $userpassword
+		DUT3 Send -nowait "
+		telnet $addr(DUT1,PORT4)"
+		after 1000
+		DUT3 Send -nowait "$username"
+		after 1000
+		DUT3 Send -nowait "$userpassword"
+		after 1000
+#		DUT3 Send -nowait "&#92;013"
+	    #获得acl统计
+	    DUT1 getACLInfo -aclNum 3000 -ruleMatchNum matchStr
+#tpause 3.3
+
+		DUT3 Send -nowait "quit"
+	expr ($matchStr == 0) passed!
+[2026-05-21 00:42:13] [Check] [info] Index: 3.3
+Description: 主认证服务器静默时间内，只向从服务器发送认证请求报文,使用的地址是142.137.84.6
+Result: passed
+[2026-05-21 00:42:23] [GENERAL] [info] Custom check arguments DUT1 getClockInfo -time time2
+	    set sec_time2 [ clock scan $time2 ]
+	    set a [expr $sec_time2-$sec_time1 ]
+
+
+		DUT1 Send -nowait "reset acl counter all
+		display radius scheme A"
+
+	    #使用telnet触发认证
+#	    DUT3 executeTelnetLogin -target $addr(DUT1,PORT4) -username $username_with_domain -password $userpassword
+		DUT3 Send -nowait "
+		telnet $addr(DUT1,PORT4)"
+		after 1000
+		DUT3 Send -nowait "$username"
+		after 1000
+		DUT3 Send -nowait "$userpassword"
+		after 1000
+#		DUT3 Send -nowait "&#92;013"
+	    #获得acl统计
+	    DUT1 getACLInfo -aclNum 3000 -ruleMatchNum matchStr
+#tpause 3.3
+
+		DUT3 Send -nowait "quit"
+	expr ($matchStr == 0) passed!
+[2026-05-21 00:42:23] [Check] [info] Index: 3.4
+Description: 主认证服务器静默时间内，只向从服务器发送认证请求报文,使用的地址是142.137.84.6
+Result: passed
+[2026-05-21 00:42:30] [GENERAL] [info] Custom check arguments DUT1 getClockInfo -time time2
+	    set sec_time2 [ clock scan $time2 ]
+	    set a [expr $sec_time2-$sec_time1 ]
+
+
+		DUT1 Send -nowait "reset acl counter all
+		display radius scheme A"
+
+	    #使用telnet触发认证
+#	    DUT3 executeTelnetLogin -target $addr(DUT1,PORT4) -username $username_with_domain -password $userpassword
+		DUT3 Send -nowait "
+		telnet $addr(DUT1,PORT4)"
+		after 1000
+		DUT3 Send -nowait "$username"
+		after 1000
+		DUT3 Send -nowait "$userpassword"
+		after 1000
+#		DUT3 Send -nowait "&#92;013"
+	    #获得acl统计
+	    DUT1 getACLInfo -aclNum 3000 -ruleMatchNum matchStr
+#tpause 3.3
+
+		DUT3 Send -nowait "quit"
+	expr ($matchStr == 0) passed!
+[2026-05-21 00:42:30] [Check] [info] Index: 3.5
+Description: 主认证服务器静默时间内，只向从服务器发送认证请求报文,使用的地址是142.137.84.6
+Result: passed
+[2026-05-21 00:42:40] [GENERAL] [info] Custom check arguments DUT1 getClockInfo -time time2
+	    set sec_time2 [ clock scan $time2 ]
+	    set a [expr $sec_time2-$sec_time1 ]
+
+
+		DUT1 Send -nowait "reset acl counter all
+		display radius scheme A"
+
+	    #使用telnet触发认证
+#	    DUT3 executeTelnetLogin -target $addr(DUT1,PORT4) -username $username_with_domain -password $userpassword
+		DUT3 Send -nowait "
+		telnet $addr(DUT1,PORT4)"
+		after 1000
+		DUT3 Send -nowait "$username"
+		after 1000
+		DUT3 Send -nowait "$userpassword"
+		after 1000
+#		DUT3 Send -nowait "&#92;013"
+	    #获得acl统计
+	    DUT1 getACLInfo -aclNum 3000 -ruleMatchNum matchStr
+#tpause 3.3
+
+		DUT3 Send -nowait "quit"
+	expr ($matchStr == 0) passed!
+[2026-05-21 00:42:40] [Check] [info] Index: 3.6
+Description: 主认证服务器静默时间内，只向从服务器发送认证请求报文,使用的地址是142.137.84.6
+Result: passed
+[2026-05-21 00:42:40] [Step] [info] Index: 4
+Description: 用例2.2.1.4：接入设备源地址功能验证
+[2026-05-21 00:42:48] [GENERAL] [info] 00:42:48 : WAIT等待 1s...
+[2026-05-21 00:42:50] [GENERAL] [info] 00:42:50 : WAIT等待 1s...
+[2026-05-21 00:42:51] [GENERAL] [info] 00:42:51 : WAIT等待 1s...
+[2026-05-21 00:42:52] [GENERAL] [info] 00:42:52 : WAIT等待 10s...
+[2026-05-21 00:43:02] [GENERAL] [info] Custom check arguments #		#B75上验证：
+#		expr  [string first "NAS-IP-Address=131.1.1.1" $info1] != -1 && [string first " NAS-IP          : 131.1.1.1" $info1] != -1
+		#B70上验证：
+		expr  [string first "NAS-IP-Address=131.1.1.1" $info1] != -1 passed!
+[2026-05-21 00:43:02] [Check] [info] Index: 4.1
+Description: radius方案下配置nas-ip，radius报文的源IP和nas-ip为方案下配置的nas-ip
+Result: passed
+[2026-05-21 00:43:04] [GENERAL] [info] 00:43:04 : WAIT等待 5s...
+[2026-05-21 00:43:11] [GENERAL] [info] 00:43:11 : WAIT等待 1s...
+[2026-05-21 00:43:12] [GENERAL] [info] 00:43:12 : WAIT等待 1s...
+[2026-05-21 00:43:13] [GENERAL] [info] 00:43:13 : WAIT等待 1s...
+[2026-05-21 00:43:14] [GENERAL] [info] 00:43:14 : WAIT等待 20s...
+[2026-05-21 00:43:34] [GENERAL] [info] Custom check arguments #		expr  [string first "NAS-IP-Address=132.2.2.2" $info2] != -1 && [string first " NAS-IP          : 132.2.2.2" $info2] != -1
+		#B70上验证：
+		expr  [string first "NAS-IP-Address=132.2.2.2" $info2] != -1 passed!
+[2026-05-21 00:43:34] [Check] [info] Index: 4.2
+Description: radius方案下不配置nas-ip，全局配置nas-ip，radius报文的源IP和nas-ip为全局下配置的nas-ip
+Result: passed
+[2026-05-21 00:43:36] [GENERAL] [info] 00:43:36 : WAIT等待 2s...
+[2026-05-21 00:43:39] [GENERAL] [info] 00:43:39 : WAIT等待 1s...
+[2026-05-21 00:43:41] [GENERAL] [info] 00:43:41 : WAIT等待 1s...
+[2026-05-21 00:43:42] [GENERAL] [info] 00:43:42 : WAIT等待 1s...
+[2026-05-21 00:43:43] [GENERAL] [info] 00:43:43 : WAIT等待 10s...
+[2026-05-21 00:43:53] [GENERAL] [info] Custom check arguments #		#B75上验证：
+#		expr  [string first "NAS-IP-Address=131.1.1.1" $info3] != -1 && [string first " NAS-IP          : 131.1.1.1" $info3] != -1
+		#B70上验证：
+		expr  [string first "NAS-IP-Address=131.1.1.1" $info3] != -1 passed!
+[2026-05-21 00:43:53] [Check] [info] Index: 4.3
+Description: radius方案和全局配置nas-ip，radius报文的源IP和nas-ip为方案下配置的nas-ip优先生效
+Result: passed
+[2026-05-21 00:43:53] [Step] [info] Index: 5
+Description: STEP 5:用例2.2.1.5：radius用户名的域名格式验证
+[2026-05-21 00:43:59] [GENERAL] [info] 00:43:59 : WAIT等待 1s...
+[2026-05-21 00:44:01] [GENERAL] [info] 00:44:01 : WAIT等待 1s...
+[2026-05-21 00:44:02] [GENERAL] [info] 00:44:02 : WAIT等待 10s...
+[2026-05-21 00:44:12] [GENERAL] [info] Custom check arguments expr  [string first "User-Name=&#92;"test1&#92;"" $dut1_debuginfo] == -1 && [string first "User-Name=&#92;"test1@dm1&#92;"" $dut1_debuginfo] != -1 passed!
+[2026-05-21 00:44:12] [Check] [info] Index: 5.1
+Description: radius方案配置用户名携带域名：用户带域名认证,认证请求的debug中用户名包含域名
+Result: passed
+[2026-05-21 00:44:14] [GENERAL] [info] 00:44:14 : WAIT等待 1s...
+[2026-05-21 00:44:15] [GENERAL] [info] 00:44:15 : WAIT等待 1s...
+[2026-05-21 00:44:16] [GENERAL] [info] 00:44:16 : WAIT等待 5s...
+[2026-05-21 00:44:22] [GENERAL] [info] Custom check arguments expr  [string first "User-Name=&#92;"test1&#92;"" $dut1_debuginfo] == -1 && [string first "User-Name=&#92;"test1@dm1&#92;"" $dut1_debuginfo] != -1 failed!
+[2026-05-21 00:44:22] [Check] [info] Index: 5.2
+Description: radius方案配置用户名携带域名：用户不带域名认证,认证请求的debug中用户名包含域名
+Result: failed
+[2026-05-21 00:44:22] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "debug信息：$dut1_debuginfo"
+[2026-05-21 00:44:22] [GENERAL] [info] 测试调试信息：  debug信息：<H3C>t m
+
+The current terminal is enabled to display logs.
+
+<H3C>*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: PAM_RADIUS: Processing RADIUS authentication.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: PAM_RADIUS: Sent authentication request successfully.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Processing AAA request data.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Got request data successfully, primitive: authentication.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Getting RADIUS server info.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Getting RADIUS server info.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Got RADIUS server info successfully.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Sent request packet and create request context successfully.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Created request context successfully.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Created request packet successfully, dstIP: 142.137.84.6, dstPort: 1812, VPN instance: --(public), socketFd: 142, pktID: 9.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Added packet socketfd to epoll successfully, socketFd: 142.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: 
+
+Mapped PAM item to RADIUS attribute successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Got RADIUS username format successfully, format: 1.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Added attribute user-name successfully, user-name: quit@dm1.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Filled RADIUS attributes in packet successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: 
+
+Composed request packet successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: 
+
+Created response timeout timer successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: 
+
+Sent request packet successfully, dst-IP: 142.137.84.6, code: 1, length: 202.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/PACKET: 
+
+    User-Name="quit@dm1"
+
+    NAS-Identifier="H3C"
+
+    NAS-Port-Type=Virtual
+
+    Acct-Session-Id="0000000105201655440000000108000001742"
+
+    Calling-Station-Id="216.202.0.1"
+
+    Framed-IP-Address=216.202.0.1
+
+    User-Password=******
+
+    Service-Type=Login-User
+
+    H3C-MAC-Proxy-Authenticator=******
+
+    NAS-IP-Address=142.137.84.1
+
+    H3c-Product-Id="H3C Simware64"
+
+    H3c-Nas-Startup-Timestamp=1779295333
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/PACKET: 
+
+ 01 09 00 ca 66 24 9a e9 eb 84 f8 4b 03 5c 0e 28 
+
+ 2f b6 c1 12 01 0a 71 75 69 74 40 64 6d 31 20 05 
+
+ 48 33 43 3d 06 00 00 00 05 2c 27 30 30 30 30 30 
+
+ 30 30 31 30 35 32 30 31 36 35 35 34 34 30 30 30 
+
+ 30 30 30 30 31 30 38 30 30 30 30 30 31 37 34 32 
+
+ 1f 0d 32 31 36 2e 32 30 32 2e 30 2e 31 08 06 d8 
+
+ ca 00 01 02 22 63 a8 6b 7b 28 55 92 c9 73 91 0c 
+
+ 3e cd a9 cf 56 d4 58 b6 79 4f 7b db 5a 9b 2f b8 
+
+ e2 d8 c1 62 09 06 06 00 00 00 01 1a 18 00 00 63 
+
+ a2 96 12 5f fe 44 15 4d 21 b2 fb 42 a7 22 0c fd 
+
+ 9b e1 67 04 06 8e 89 54 01 1a 15 00 00 63 a2 ff 
+
+ 0f 48 33 43 20 53 69 6d 77 61 72 65 36 34 1a 0c 
+
+ 00 00 63 a2 3b 06 6a 0d e4 65 
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Sent request packet and create request context successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Added request context to global table successfully.
+
+*May 20 16:55:47:987 2026 H3C RADIUS/7/EVENT: Response timed out.
+
+*May 20 16:55:47:987 2026 H3C RADIUS/7/EVENT: Found request context, dstIP: 142.137.84.6; dstPort: 1812; VPN instance: --(public); socketfd: 142; pktID:9.
+
+*May 20 16:55:47:987 2026 H3C RADIUS/7/EVENT: Retransmitting request packet, currentTries: 2, maxTries: 3.
+
+*May 20 16:55:50:988 2026 H3C RADIUS/7/EVENT: Response timed out.
+
+*May 20 16:55:50:988 2026 H3C RADIUS/7/EVENT: Found request context, dstIP: 142.137.84.6; dstPort: 1812; VPN instance: --(public); socketfd: 142; pktID:9.
+
+*May 20 16:55:50:988 2026 H3C RADIUS/7/EVENT: Retransmitting request packet, currentTries: 3, maxTries: 3.
+
+u t m
+
+The current terminal is disabled to display logs.
+
+<H3C>
+[2026-05-21 00:44:22] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+dut1_debuginfo: <H3C>t m
+
+The current terminal is enabled to display logs.
+
+<H3C>*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: PAM_RADIUS: Processing RADIUS authentication.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: PAM_RADIUS: Sent authentication request successfully.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Processing AAA request data.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Got request data successfully, primitive: authentication.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Getting RADIUS server info.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Getting RADIUS server info.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Got RADIUS server info successfully.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Sent request packet and create request context successfully.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Created request context successfully.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Created request packet successfully, dstIP: 142.137.84.6, dstPort: 1812, VPN instance: --(public), socketFd: 142, pktID: 9.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: Added packet socketfd to epoll successfully, socketFd: 142.
+
+*May 20 16:55:44:977 2026 H3C RADIUS/7/EVENT: 
+
+Mapped PAM item to RADIUS attribute successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Got RADIUS username format successfully, format: 1.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Added attribute user-name successfully, user-name: quit@dm1.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Filled RADIUS attributes in packet successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: 
+
+Composed request packet successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: 
+
+Created response timeout timer successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: 
+
+Sent request packet successfully, dst-IP: 142.137.84.6, code: 1, length: 202.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/PACKET: 
+
+    User-Name="quit@dm1"
+
+    NAS-Identifier="H3C"
+
+    NAS-Port-Type=Virtual
+
+    Acct-Session-Id="0000000105201655440000000108000001742"
+
+    Calling-Station-Id="216.202.0.1"
+
+    Framed-IP-Address=216.202.0.1
+
+    User-Password=******
+
+    Service-Type=Login-User
+
+    H3C-MAC-Proxy-Authenticator=******
+
+    NAS-IP-Address=142.137.84.1
+
+    H3c-Product-Id="H3C Simware64"
+
+    H3c-Nas-Startup-Timestamp=1779295333
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/PACKET: 
+
+ 01 09 00 ca 66 24 9a e9 eb 84 f8 4b 03 5c 0e 28 
+
+ 2f b6 c1 12 01 0a 71 75 69 74 40 64 6d 31 20 05 
+
+ 48 33 43 3d 06 00 00 00 05 2c 27 30 30 30 30 30 
+
+ 30 30 31 30 35 32 30 31 36 35 35 34 34 30 30 30 
+
+ 30 30 30 30 31 30 38 30 30 30 30 30 31 37 34 32 
+
+ 1f 0d 32 31 36 2e 32 30 32 2e 30 2e 31 08 06 d8 
+
+ ca 00 01 02 22 63 a8 6b 7b 28 55 92 c9 73 91 0c 
+
+ 3e cd a9 cf 56 d4 58 b6 79 4f 7b db 5a 9b 2f b8 
+
+ e2 d8 c1 62 09 06 06 00 00 00 01 1a 18 00 00 63 
+
+ a2 96 12 5f fe 44 15 4d 21 b2 fb 42 a7 22 0c fd 
+
+ 9b e1 67 04 06 8e 89 54 01 1a 15 00 00 63 a2 ff 
+
+ 0f 48 33 43 20 53 69 6d 77 61 72 65 36 34 1a 0c 
+
+ 00 00 63 a2 3b 06 6a 0d e4 65 
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Sent request packet and create request context successfully.
+
+*May 20 16:55:44:978 2026 H3C RADIUS/7/EVENT: Added request context to global table successfully.
+
+*May 20 16:55:47:987 2026 H3C RADIUS/7/EVENT: Response timed out.
+
+*May 20 16:55:47:987 2026 H3C RADIUS/7/EVENT: Found request context, dstIP: 142.137.84.6; dstPort: 1812; VPN instance: --(public); socketfd: 142; pktID:9.
+
+*May 20 16:55:47:987 2026 H3C RADIUS/7/EVENT: Retransmitting request packet, currentTries: 2, maxTries: 3.
+
+*May 20 16:55:50:988 2026 H3C RADIUS/7/EVENT: Response timed out.
+
+*May 20 16:55:50:988 2026 H3C RADIUS/7/EVENT: Found request context, dstIP: 142.137.84.6; dstPort: 1812; VPN instance: --(public); socketfd: 142; pktID:9.
+
+*May 20 16:55:50:988 2026 H3C RADIUS/7/EVENT: Retransmitting request packet, currentTries: 3, maxTries: 3.
+
+u t m
+
+The current terminal is disabled to display logs.
+
+<H3C>
+[2026-05-21 00:44:25] [GENERAL] [info] 00:44:25 : WAIT等待 1s...
+[2026-05-21 00:44:25] [GENERAL] [info] 00:44:25 : WAIT等待 1s...
+[2026-05-21 00:44:25] [GENERAL] [info] 00:44:25 : WAIT等待 5s...
+[2026-05-21 00:44:25] [Check] [info] Index: 5.3
+Description: radius方案配置用户名不携带域名：用户带域名认证，请求的debug中用户名不包含域名
+Result: skip
+[2026-05-21 00:44:25] [Check] [info] Index: 5.3
+Description: radius方案配置用户名不携带域名：用户带域名认证，请求的debug中用户名不包含域名
+Result: skip
+[2026-05-21 00:44:26] [GENERAL] [info] 00:44:26 : WAIT等待 1s...
+[2026-05-21 00:44:26] [GENERAL] [info] 00:44:26 : WAIT等待 1s...
+[2026-05-21 00:44:27] [GENERAL] [info] 00:44:27 : WAIT等待 5s...
+[2026-05-21 00:44:27] [Check] [info] Index: 5.4
+Description: radius方案配置用户名不携带域名：用户不带域名认证,认证请求的debug中用户名不包含域名
+Result: skip
+[2026-05-21 00:44:27] [Check] [info] Index: 5.4
+Description: radius方案配置用户名不携带域名：用户不带域名认证,认证请求的debug中用户名不包含域名
+Result: skip
+[2026-05-21 00:44:30] [GENERAL] [info] 00:44:30 : WAIT等待 1s...
+[2026-05-21 00:44:30] [GENERAL] [info] 00:44:30 : WAIT等待 1s...
+[2026-05-21 00:44:30] [GENERAL] [info] 00:44:30 : WAIT等待 5s...
+[2026-05-21 00:44:31] [Check] [info] Index: 5.5
+Description: radius方案配置用户名保持用户输入格式：用户带域名认证,认证请求的debug中用户名包含域名
+Result: skip
+[2026-05-21 00:44:31] [Check] [info] Index: 5.5
+Description: radius方案配置用户名保持用户输入格式：用户带域名认证,认证请求的debug中用户名包含域名
+Result: skip
+[2026-05-21 00:44:32] [GENERAL] [info] 00:44:32 : WAIT等待 1s...
+[2026-05-21 00:44:32] [GENERAL] [info] 00:44:32 : WAIT等待 1s...
+[2026-05-21 00:44:33] [GENERAL] [info] 00:44:33 : WAIT等待 5s...
+[2026-05-21 00:44:33] [Check] [info] Index: 5.6
+Description: radius方案配置用户名保持用户输入格式：用户不带域名认证,认证请求的debug中用户名不包含域名
+Result: skip
+[2026-05-21 00:44:33] [Check] [info] Index: 5.6
+Description: radius方案配置用户名保持用户输入格式：用户不带域名认证,认证请求的debug中用户名不包含域名
+Result: skip
+[2026-05-21 00:44:33] [Step] [info] Index: 6
+Description: STEP 6:用例2.2.1.8 实时计费功能；2.2.1.9 停止计费缓存功能
+[2026-05-21 00:44:49] [GENERAL] [info] 00:44:49 : WAIT等待 5s...
+[2026-05-21 00:44:51] [GENERAL] [info] 00:44:51 : WAIT等待 80s...
+[2026-05-21 00:44:51] [Check] [info] Index: 6.1
+Description: mac认证用户上线后向radius计费服务器发送实时计费请求报文
+Result: skip
+[2026-05-21 00:44:51] [Check] [info] Index: 6.1
+Description: mac认证用户上线后向radius计费服务器发送实时计费请求报文
+Result: skip
+[2026-05-21 00:44:52] [GENERAL] [info] 00:44:52 : WAIT等待 3s...
+[2026-05-21 00:44:53] [GENERAL] [info] 00:44:53 : WAIT等待 5s...
+[2026-05-21 00:44:56] [GENERAL] [info] 00:44:56 : WAIT等待 125s...
+[2026-05-21 00:44:56] [Check] [info] Index: 6.2
+Description: mac认证用户向radius计费服务器发送实时计费请求报文一直无响应，将发送停止计费报文让用户下线
+Result: skip
+[2026-05-21 00:44:56] [Check] [info] Index: 6.2
+Description: mac认证用户向radius计费服务器发送实时计费请求报文一直无响应，将发送停止计费报文让用户下线
+Result: skip
+[2026-05-21 00:44:56] [GENERAL] [info] 00:44:56 : WAIT等待 1s...
+[2026-05-21 00:44:57] [GENERAL] [info] 00:44:57 : WAIT等待 80s...
+[2026-05-21 00:44:58] [Check] [info] Index: 6.3
+Description: 停止计费报文发送失败，列入停止计费缓存；发送设置次数后将删除缓存
+Result: skip
+[2026-05-21 00:44:58] [Check] [info] Index: 6.3
+Description: 停止计费报文发送失败，列入停止计费缓存；发送设置次数后将删除缓存
+Result: skip
+[2026-05-21 00:44:58] [GENERAL] [info] 00:44:58 : WAIT等待 5s...
+[2026-05-21 00:45:01] [GENERAL] [info] 00:45:01 : WAIT等待 5s...
+[2026-05-21 00:45:01] [Check] [info] Index: 6.4
+Description: 配置计费失败上线成功，用户在开始计费失败时仍然能成功上线；用户下线时不会发送停止计费报文
+Result: skip
+[2026-05-21 00:45:01] [Check] [info] Index: 6.4
+Description: 配置计费失败上线成功，用户在开始计费失败时仍然能成功上线；用户下线时不会发送停止计费报文
+Result: skip
+[2026-05-21 00:45:03] [GENERAL] [info] 00:45:03 : WAIT等待 3s...
+[2026-05-21 00:45:04] [Check] [info] Index: 6.5
+Description: 配置计费失败上线失败，用户在开始计费失败时不能上线成功
+Result: skip
+[2026-05-21 00:45:07] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]state primary authentication active
+[2026-05-21 00:45:07] [GENERAL] [info] 00:45:07 : WAIT等待 10s...
+[2026-05-21 00:45:07] [GENERAL] [info] 00:45:07 : WAIT等待 5s...
+[2026-05-21 00:45:08] [GENERAL] [info] 00:45:08 : WAIT等待 100s...
+[2026-05-21 00:45:10] [GENERAL] [info] 00:45:10 : WAIT等待 5s...
+[2026-05-21 00:45:12] [Check] [info] Index: 6.6
+Description: 停止计费报文缓存发送成功，清除停止计费缓存
+Result: skip
+[2026-05-21 00:45:12] [Check] [info] Index: 6.6
+Description: 停止计费报文缓存发送成功，清除停止计费缓存
+Result: skip
+[2026-05-21 00:45:12] [GENERAL] [info] 00:45:12 : WAIT等待 5s...
+[2026-05-21 00:45:14] [GENERAL] [info] 00:45:14 : WAIT等待 15s...
+[2026-05-21 00:45:16] [Check] [info] Index: 6.7
+Description: 手工清除停止计费报文缓存成功
+Result: skip
+[2026-05-21 00:45:16] [Check] [info] Index: 6.7
+Description: 手工清除停止计费报文缓存成功
+Result: skip
+[2026-05-21 00:45:16] [Step] [info] Index: 7
+Description: 主备倒换后radius基本功能
+[2026-05-21 00:45:21] [GENERAL] [info] 00:45:21 : WAIT等待 5s...
+[2026-05-21 00:45:22] [GENERAL] [info] 00:45:22 : WAIT等待 3s...
+[2026-05-21 00:45:22] [Check] [info] Index: 7.1
+Description: mac认证radius认证授权计费上线成功
+Result: skip
+[2026-05-21 00:45:22] [Check] [info] Index: 7.1
+Description: mac认证radius认证授权计费上线成功
+Result: skip
+[2026-05-21 00:45:23] [GENERAL] [info] 00:45:23 : WAIT等待 3s...
+[2026-05-21 00:45:25] [GENERAL] [info] 00:45:25 : WAIT等待 5s...
+[2026-05-21 00:45:26] [GENERAL] [info] 00:45:26 : WAIT等待 3s...
+[2026-05-21 00:45:26] [Check] [info] Index: 7.2
+Description: 主备倒换后，mac认证用户不掉线，且在此radius认证授权计费仍然可以上线成功
+Result: skip
+[2026-05-21 00:45:26] [Check] [info] Index: 7.2
+Description: 主备倒换后，mac认证用户不掉线，且在此radius认证授权计费仍然可以上线成功
+Result: skip
+[2026-05-21 00:45:57] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:45:57] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:45:57] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:45:58] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 00:45:58] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:45:58] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:46:34] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:46:34] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:46:34] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:46:34] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:46:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-21 00:46:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-21 00:46:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-21 00:46:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 00:46:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-21 00:46:38] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:46:43] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 00:46:43] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{telnet server enable} {acl advanced 3000} {acl advanced 3000?rule 5 deny tcp destination 9.0.1.116 0} {role default-role enable network-admin}".
+[2026-05-21 00:46:43] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{interface GigabitEthernet2/0/2?ip address 216.202.174.85 255.255.0.0} {interface GigabitEthernet2/0/2?ipv6 address 20DD:D388:D883:ACBA:8FB6:A474:C63:BBDC/64}".
+[2026-05-21 00:46:44] [GENERAL] [info] 
+[2026-05-21 00:46:44] [TestCase] [info] CHECK项执行时间: 42.195s
+[2026-05-21 00:46:44] [TestCase] [info] 测试结论: NG
+[2026-05-21 00:46:44] [TestCase] [info] ERROR: 0
+WARNING: 8
+NOTICE: 0
+[2026-05-21 00:46:44] [TestCase] [info] 配置清除: No
+[2026-05-21 00:46:44] [TestCase] [info] 资源检查: Yes
+[2026-05-21 00:46:44] [Device] [info] 设备窗口日志:
+[2026-05-21 00:46:44] [Device] [info] DUT3: <a href="DUT3_231681_42042329_20260521003636.log" target="_blank">DUT3_231681_42042329_20260521003636</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42042329_20260521003555.log" target="_blank">DUT1_231681_42042329_20260521003555</a><div>&nbsp;</div><a href="DUT1_231681_42042329_2_20260521003555.log" target="_blank">DUT1_231681_42042329_2_20260521003555</a><div>&nbsp;</div>
+[2026-05-21 00:46:44] [TestInstrument] [info] TestMaster: <a href="TestMaster_AAA-Radius_20.1.11.23.2.2.1.1_new_1_1_1_20260521003543.xml" target="_blank">TestMaster_AAA-Radius_20.1.11.23.2.2.1.1_new_1_1_1_20260521003543</a><div>&nbsp;</div>
+[2026-05-21 00:46:44] [GENERAL] [info] TestCase End

@@ -1,0 +1,470 @@
+{% extends "base.html" %}
+
+{% block title %}系统规范 - COMWARE平台自动化{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="home-header">
+        <h1>COMWARE平台自动化规范</h1>
+        <p class="subtitle">自动化测试脚本管理与规范指南</p>
+    </div>
+
+    <!-- 核心统计卡片 -->
+    <div class="stats-grid">
+        <div class="stat-card-home" onclick="location.href='/dashboard'">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info">
+                <h3>测试看板</h3>
+                <p>查看脚本执行状态统计</p>
+            </div>
+        </div>
+        <div class="stat-card-home" onclick="location.href='/ng_analysis'">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-info">
+                <h3>NG分析</h3>
+                <p>分析失败脚本原因</p>
+            </div>
+        </div>
+        <div class="stat-card-home" onclick="location.href='/task_management'">
+            <div class="stat-icon">📋</div>
+            <div class="stat-info">
+                <h3>任务管理</h3>
+                <p>管理指派与跟踪任务</p>
+            </div>
+        </div>
+        <div class="stat-card-home" onclick="location.href='/rerun_tasks'">
+            <div class="stat-icon">🔄</div>
+            <div class="stat-info">
+                <h3>重跑任务</h3>
+                <p>自动化重跑策略执行</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 规范文档区域 -->
+    <div class="rules-section">
+        <div class="rules-card">
+            <div class="rules-header">
+                <span class="rules-icon">🔧</span>
+                <h2>自动化建设</h2>
+            </div>
+            
+            <div class="rules-content">
+                <h3>FLAKY应对</h3>
+                <p class="rules-desc">flaky通常指不稳定的测试用例，这些测试有时能通过，有时会失败，但代码本身并没有问题。业界通用的是对脚本分类分级处理和重试机制。</p>
+                
+                <div class="rules-subsection">
+                    <h4>脚本分级</h4>
+                    <ul class="rules-list">
+                        <li><span class="rule-level level-flaky">FLAKY</span> 标记flaky脚本，在功能无变化的情况下多次运行，存在成功与失败共存的情况</li>
+                        <li><span class="rule-level level-stable">稳定</span> 脚本长期运行均正常</li>
+                        <li><span class="rule-level level-exit">待退出</span> 脚本质量差、功能不可测、功能不再测试的脚本经评审之后可以退出</li>
+                    </ul>
+                </div>
+                
+                <div class="rules-subsection">
+                    <h4>脚本管理原则</h4>
+                    <ul class="rules-list numbered">
+                        <li><span class="rule-num">1</span> 脚本<strong>连续3次NG</strong>或<strong>连续10次OK之后NG</strong>则触发分析</li>
+                        <li><span class="rule-num">2</span> 正式库环境的脚本应该是能够满足<strong>每日都能运行</strong>的脚本</li>
+                        <li><span class="rule-num">3</span> 脚本标记/属性：脚本附件属性标记是否flaky脚本，分布式/集中式等【属性评审增加】</li>
+                        <li><span class="rule-num">4</span> 脚本与规格建立关联关系</li>
+                        <li><span class="rule-num">5</span> 偶发的与设备连接失败（TCP，NETCONF，GRPC）等不触发业务部NG分析，自动化管理者进行监控与分析</li>
+                        <li><span class="rule-num">6</span> TCL脚本策略：TCL脚本不再发展，若有PYTHON脚本可以覆盖则推荐业务部评审退库；复杂脚本若合一前脚本可用，则可以合一前脚本替换；脚本无价值，评审退库；高价值脚本，长期NG则进行修复</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-card">
+            <div class="rules-header">
+                <span class="rules-icon">🖥️</span>
+                <h2>环境管理</h2>
+            </div>
+            
+            <div class="rules-content">
+                <p class="rules-desc">自动化环境的管理是提供稳定可靠的自动化环境。自动化环境应保障虚机、仪器、服务器的稳定可靠。</p>
+                <p class="rules-desc">脚本开发用到的工具与功能各个执行环境应标注功能的可用性，预计提供功能持续可用的运维。</p>
+            </div>
+        </div>
+
+        <div class="rules-card highlight">
+            <div class="rules-header">
+                <span class="rules-icon">🐍</span>
+                <h2>自动化脚本（Python）编程指导</h2>
+            </div>
+            
+            <div class="rules-content">
+                <div class="rules-subsection important">
+                    <h4>核心原则</h4>
+                    <ul class="rules-list important-list">
+                        <li><span class="rule-icon-prohibited">🚫</span> <strong>禁止硬编码</strong>接口、IP、资源编号、分布式（具体需要评审）等信息</li>
+                        <li><span class="rule-icon-warning">⚠️</span> 单一脚本测试点和代码行上限（待评审）</li>
+                        <li><span class="rule-icon-check">✓</span> 断言、检查有<strong>容错和定位处理</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="rules-subsection">
+                    <h4>编程规范</h4>
+                    <ul class="rules-list prohibited">
+                        <li><span class="rule-icon-prohibited">🚫</span> 脚本中<strong>不做保存配置</strong>的动作</li>
+                        <li><span class="rule-icon-prohibited">🚫</span> 脚本中<strong>不能释放仪器</strong></li>
+                        <li><span class="rule-icon-prohibited">🚫</span> 脚本中<strong>不能 from conftest import *</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 快速链接 -->
+    <div class="quick-links">
+        <h3>快速导航</h3>
+        <div class="links-grid">
+            <a href="/dashboard" class="quick-link">
+                <span class="link-icon">📊</span>
+                <span>测试看板</span>
+            </a>
+            <a href="/ng_analysis" class="quick-link">
+                <span class="link-icon">⚠️</span>
+                <span>NG分析</span>
+            </a>
+            <a href="/task-list" class="quick-link">
+                <span class="link-icon">📋</span>
+                <span>任务统计</span>
+            </a>
+            <a href="/task_management" class="quick-link">
+                <span class="link-icon">⚙️</span>
+                <span>任务管理</span>
+            </a>
+            <a href="/deleted-scripts" class="quick-link">
+                <span class="link-icon">🗑️</span>
+                <span>已删除脚本</span>
+            </a>
+            <a href="/rerun_tasks" class="quick-link">
+                <span class="link-icon">🔄</span>
+                <span>重跑任务</span>
+            </a>
+            <a href="/ai_analysis" class="quick-link">
+                <span class="link-icon">🤖</span>
+                <span>AI分析</span>
+            </a>
+            <a href="/admin/users" class="quick-link admin-link" style="display: none;">
+                <span class="link-icon">👥</span>
+                <span>用户管理</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.home-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.home-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    color: white;
+}
+
+.home-header h1 {
+    font-size: 28px;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+}
+
+.home-header .subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* 统计卡片网格 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card-home {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stat-card-home:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    border-color: #667eea;
+}
+
+.stat-icon {
+    font-size: 36px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f7fa;
+    border-radius: 10px;
+}
+
+.stat-info h3 {
+    font-size: 16px;
+    margin: 0 0 5px 0;
+    color: #333;
+}
+
+.stat-info p {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+/* 规范文档区域 */
+.rules-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.rules-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.rules-card.highlight {
+    border: 2px solid #667eea;
+    background: #f8faff;
+}
+
+.rules-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #eee;
+}
+
+.rules-header .rules-icon {
+    font-size: 24px;
+}
+
+.rules-header h2 {
+    font-size: 18px;
+    margin: 0;
+    color: #333;
+}
+
+.rules-content h3 {
+    font-size: 16px;
+    color: #667eea;
+    margin: 0 0 10px 0;
+}
+
+.rules-content h4 {
+    font-size: 14px;
+    color: #555;
+    margin: 15px 0 10px 0;
+}
+
+.rules-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.rules-subsection {
+    margin-top: 15px;
+}
+
+.rules-subsection.important {
+    background: #fff3cd;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+}
+
+.rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rules-list li {
+    padding: 8px 0;
+    font-size: 13px;
+    color: #555;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.rules-list.numbered li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.rules-list.numbered li:last-child {
+    border-bottom: none;
+}
+
+.rules-list.prohibited li {
+    color: #dc3545;
+}
+
+.rules-list.important-list li {
+    padding: 12px;
+    border-bottom: 1px solid #ffc107;
+}
+
+.rules-list.important-list li:last-child {
+    border-bottom: none;
+}
+
+.rule-level {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.level-flaky {
+    background: #ffc107;
+    color: #856404;
+}
+
+.level-stable {
+    background: #28a745;
+    color: white;
+}
+
+.level-exit {
+    background: #dc3545;
+    color: white;
+}
+
+.rule-num {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    background: #667eea;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.rule-icon-prohibited {
+    color: #dc3545;
+    font-size: 16px;
+}
+
+.rule-icon-warning {
+    color: #ffc107;
+    font-size: 16px;
+}
+
+.rule-icon-check {
+    color: #28a745;
+    font-size: 16px;
+}
+
+/* 快速链接 */
+.quick-links {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.quick-links h3 {
+    font-size: 16px;
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.quick-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    background: #f5f7fa;
+    border-radius: 8px;
+    color: #333;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.quick-link:hover {
+    background: #667eea;
+    color: white;
+}
+
+.quick-link .link-icon {
+    font-size: 18px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .home-header {
+        padding: 20px 15px;
+    }
+    
+    .home-header h1 {
+        font-size: 22px;
+    }
+    
+    .rules-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+
+<script>
+// 显示管理员链接
+document.addEventListener('DOMContentLoaded', function() {
+    const userData = localStorage.getItem('user');
+    if (userData) {
+        const user = JSON.parse(userData);
+        if (user.role === 'admin') {
+            document.querySelectorAll('.admin-link').forEach(el => {
+                el.style.display = 'flex';
+            });
+        }
+    }
+});
+</script>
+{% endblock %}

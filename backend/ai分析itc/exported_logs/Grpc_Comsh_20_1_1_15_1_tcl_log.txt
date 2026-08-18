@@ -1,0 +1,360 @@
+[2026-05-20 23:32:27] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:32:27] [TestCase] [info] Index: 20.1.1.15.2.a.1,20.1.1.15.2.a.2,20.1.1.15.2.a.3,20.1.1.15.2.a.4,20.1.1.15.2.a.5,20.1.1.15.2.a.6,20.1.1.15.2.a.7
+Title: 验证grpc命令行
+Level: 3
+Weight: 3
+Module: GRPC
+Type: FUN
+Design: grpc命令行
+Author: zhanghongliang ys1902
+Limitation: 
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/6d2a9f70/GRPC_1.topo/231681/30.1.13.34_GRPC/Grpc_Comsh_20.1.1.15_1.tcl
+[2026-05-20 23:32:27] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:32:27] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:32:27] [GENERAL] [info] Cannot find diagnosis file for current module "GRPC",
+which is "/grpc.dwf"!
+[2026-05-20 23:32:27] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:32:27] [GENERAL] [info] 逻辑设备列表
+DUT1 PC
+[2026-05-20 23:32:27] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device PC localhost
+[2026-05-20 23:32:27] [GENERAL] [info] 逻辑连接设备列表
+DUT1 PC
+[2026-05-20 23:32:27] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 PORT1 PC PORT1
+[2026-05-20 23:32:27] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {}} PC {PORT1 {}}
+[2026-05-20 23:32:27] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 PC PORT1}
+[2026-05-20 23:32:27] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-20 23:32:27] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-20 23:32:27] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:32:27] [GENERAL] [info] topo_find called!
+[2026-05-20 23:32:27] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:32:28] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:32:28] [Topology] [info] Name: GRPC_1.topo
+Description: DUT1 CmwV9Device
+PC   localhost
+link1, DUT1 PORT1, PC PORT1
+Picture: ./topos/GRPC_1_20260520233227.png
+Map: DUT1 <===> RT1 [10.144.42.57:20928]
+  PORT1 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/1)
+PC <===> LocalHost_42_83_1
+  PORT1 <----> 0002
+
+Alias: 
+[2026-05-20 23:32:28] [GENERAL] [info] Initializing Local host "PC" ......
+[2026-05-20 23:32:28] [GENERAL] [info] IP address of logic interface "PORT1" of device "PC" has configured as "147.35.13.2/16 2003:24E0::2/64"
+[2026-05-20 23:32:28] [GENERAL] [info] 初始化localhost设备类对象PC(打开并设置活跃通道)
+[2026-05-20 23:32:29] [GENERAL] [info] Local host "PC" has been initialized!
+[2026-05-20 23:32:29] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:32:32] [Device] [info] DUT1 ( RT1 ) : 登录设备 RT1_231681_42042074 成功！
+[2026-05-20 23:32:33] [Device] [info] DUT1 ( RT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:32:33] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "147.35.13.1/16 2003:24E0::1/64"
+[2026-05-20 23:32:47] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:32:47] [Device] [info] 设备版本信息:
+[2026-05-20 23:32:47] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:32:47] [Step] [info] Index: 1
+Description: GRPC命令行测试
+[2026-05-20 23:33:09] [GENERAL] [info] Custom check arguments #进入xml视图
+		DUT1 ClearBuffer
+		DUT1 Config "grpc enable"
+		set res [DUT1 GetBuffer]
+
+		DUT1 ClearBuffer
+		DUT1 Config "display grpc"
+		set look [DUT1 GetBuffer]
+
+		#去使能grpc，查看是否存在异常
+		DUT1 ClearBuffer
+		DUT1 Config "undo grpc enable"
+		set res1 [DUT1 GetBuffer]
+
+		DUT1 ClearBuffer
+		DUT1 Config "display grpc"
+		set look1 [DUT1 GetBuffer]
+
+		#grpc未使能情况下配置如下配置
+		DUT1 ClearBuffer
+		DUT1 Config "grpc port  123"
+		set test [DUT1 GetBuffer]
+
+		DUT1 ClearBuffer
+		DUT1 Config "grpc idle-timeout  6"
+		set test1 [DUT1 GetBuffer]
+
+		#grpc使能情况下，配置如下配置
+		DUT1 Config  "
+			      grpc enable
+			      grpc port 123
+			      grpc idle-timeout  6
+			      "
+		DUT1 ClearBuffer
+		DUT1 Config "display grpc"
+		set exam [DUT1 GetBuffer]
+	if {[string first "/sbin/" $res ] != -1 || [string first "Operation failed." $res ] != -1 || [string first "disabled" $look ] != -1 || [string first "restarting..." $res1 ] != -1 || [string first "Enabled" $look1 ] != -1 || [string first "Please enable grpc first." $test] == -1 || [string first "Please enable grpc first." $test1] == -1} {
+		#grpc使能时存在异常
+		tsend3 $teminalName -t 1000  "undo grpc enable"
+		return 0
+
+	} else {
+		if {[string first "123" $exam] != -1 && [string first "6" $exam] != -1} {
+		tsend3 $teminalName -t 1000  "undo grpc enable"
+		return 1
+		} else {
+		tsend3 $teminalName -t 1000  "undo grpc enable"
+		return 0
+		}
+	} failed!
+[2026-05-20 23:33:09] [Check] [info] Index: 1.1
+Description: GRPC二层命令行测试
+Result: failed
+[2026-05-20 23:33:09] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "查看标记位多少:$exam"
+[2026-05-20 23:33:09] [GENERAL] [info] 测试调试信息：  查看标记位多少:[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display grpc
+
+gRPC status : Enabled
+
+PKI domain name: --
+
+PKI domain status: Unavailable
+
+Event-trigger Priority Status: Disable
+
+Current-time: 2026-05-20T14:48:07.356 
+
+------------Dial-in mode information------------
+
+gRPC server status: Enabled
+
+gRPC server port: 123
+
+gRPC server compression: None
+
+Session idle-timeout: 6 minutes
+
+Session count: 0
+
+  ID         IP Address:Port                  UserName
+
+------------Dial-out mode information-----------
+
+Sensor mode: Simple
+
+Sensor group count: 0
+
+Sensor path count: 0
+
+Destination group count: 0
+
+Destination count: 0
+
+Subscription count: 0
+
+[H3C]
+[2026-05-20 23:33:09] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+res: <H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]grpc enable
+
+Configuration succeeded, but the operation is risky because it uses an insecure protocol.
+
+[H3C]
+look: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display grpc
+
+gRPC status : Enabled
+
+PKI domain name: --
+
+PKI domain status: Unavailable
+
+Event-trigger Priority Status: Disable
+
+Current-time: 2026-05-20T14:47:53.952 
+
+------------Dial-in mode information------------
+
+gRPC server status: Enabled
+
+gRPC server port: 50051
+
+gRPC server compression: None
+
+Session idle-timeout: 5 minutes
+
+Session count: 0
+
+  ID         IP Address:Port                  UserName
+
+------------Dial-out mode information-----------
+
+Sensor mode: Simple
+
+Sensor group count: 0
+
+Sensor path count: 0
+
+Destination group count: 0
+
+Destination count: 0
+
+Subscription count: 0
+
+[H3C]
+res1: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]undo grpc enable
+
+[H3C]
+look1: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display grpc
+
+gRPC status : Disabled
+
+[H3C]
+test: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]grpc port  123
+
+Please enable grpc first
+
+[H3C]
+test1: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]grpc idle-timeout  6
+
+Please enable grpc first
+
+[H3C]
+teminalName: RT1_231681_42042074
+exam: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display grpc
+
+gRPC status : Enabled
+
+PKI domain name: --
+
+PKI domain status: Unavailable
+
+Event-trigger Priority Status: Disable
+
+Current-time: 2026-05-20T14:48:07.356 
+
+------------Dial-in mode information------------
+
+gRPC server status: Enabled
+
+gRPC server port: 123
+
+gRPC server compression: None
+
+Session idle-timeout: 6 minutes
+
+Session count: 0
+
+  ID         IP Address:Port                  UserName
+
+------------Dial-out mode information-----------
+
+Sensor mode: Simple
+
+Sensor group count: 0
+
+Sensor path count: 0
+
+Destination group count: 0
+
+Destination count: 0
+
+Subscription count: 0
+
+[H3C]
+[2026-05-20 23:33:09] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: # --------------- #, screen: <H3C>} {::DUT1 cmd: # --------------- #, screen: <H3C>} {::DUT1 cmd: # --------------- #, screen: # --------------- #<H3C>} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: grpc enable, screen: grpc enableConfiguration succeeded, but the operation is risky because it uses an insecure protocol.[H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: display grpc, screen: display grpcgRPC status : EnabledPKI domain name: --PKI domain status: UnavailableEvent-trigger Priority Status: DisableCurrent-time: 2026-05-20T14:47:53.952 ------------Dial-in mode information------------gRPC server status: EnabledgRPC server port: 50051gRPC server compression: NoneSession idle-timeout: 5 minutesSession count: 0  ID         IP Address:Port                  UserName------------Dial-out mode information-----------Sensor mode: SimpleSensor group count: 0Sensor path count: 0Destination group count: 0Destination count: 0Subscription count: 0[H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: undo grpc enable, screen: undo grpc enable[H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: display grpc, screen: display grpcgRPC status : Disabled[H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: grpc port  123, screen: grpc port  123Please enable grpc first[H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: grpc idle-timeout  6, screen: grpc idle-timeout  6Please enable grpc first[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd:       grpc enable      grpc port 123      grpc idle-timeout  6      , screen: [H3C]} {::DUT1 cmd:       grpc enable      grpc port 123      grpc idle-timeout  6      , screen: grpc enableConfiguration succeeded, but the operation is risky because it uses an insecure protocol.[H3C]} {::DUT1 cmd:       grpc enable      grpc port 123      grpc idle-timeout  6      , screen: grpc port 123[H3C]} {::DUT1 cmd:       grpc enable      grpc port 123      grpc idle-timeout  6      , screen: grpc idle-timeout  6[H3C]} {::DUT1 cmd:       grpc enable      grpc port 123      grpc idle-timeout  6      , screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: display grpc, screen: display grpcgRPC status : EnabledPKI domain name: --PKI domain status: UnavailableEvent-trigger Priority Status: DisableCurrent-time: 2026-05-20T14:48:07.356 ------------Dial-in mode information------------gRPC server status: EnabledgRPC server port: 123gRPC server compression: NoneSession idle-timeout: 6 minutesSession count: 0  ID         IP Address:Port                  UserName------------Dial-out mode information-----------Sensor mode: SimpleSensor group count: 0Sensor path count: 0Destination group count: 0Destination count: 0Subscription count: 0[H3C]}
+[2026-05-20 23:33:09] [Check] [info] Index: 1.2
+Description: GRPC xpath过滤测试
+Result: skip
+[2026-05-20 23:33:09] [Check] [info] Index: 1.2
+Description: GRPC xpath过滤测试
+Result: skip
+[2026-05-20 23:33:09] [Check] [info] Index: 1.3
+Description: GRPC 最小采样周期命令行测试
+Result: skip
+[2026-05-20 23:33:09] [Check] [info] Index: 1.3
+Description: GRPC 最小采样周期命令行测试
+Result: skip
+[2026-05-20 23:33:09] [Check] [info] Index: 1.4
+Description: GRPC log命令行测试
+Result: skip
+[2026-05-20 23:33:09] [Check] [info] Index: 1.4
+Description: GRPC log命令行测试
+Result: skip
+[2026-05-20 23:33:09] [Check] [info] Index: 1.5
+Description: GRPC命令行依赖关系测试
+Result: skip
+[2026-05-20 23:33:09] [Check] [info] Index: 1.5
+Description: GRPC命令行依赖关系测试
+Result: skip
+[2026-05-20 23:33:14] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:33:14] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:33:14] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:33:16] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:33:16] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:33:16] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:33:19] [GENERAL] [info] 
+[2026-05-20 23:33:19] [TestCase] [info] CHECK项执行时间: 21.948s
+[2026-05-20 23:33:19] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:33:19] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 23:33:19] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:33:19] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:33:19] [Device] [info] 设备窗口日志:
+[2026-05-20 23:33:19] [Device] [info] DUT1: <a href="RT1_231681_42042074_20260520233233.log" target="_blank">RT1_231681_42042074_20260520233233</a><div>&nbsp;</div>
+[2026-05-20 23:33:19] [TestInstrument] [info] TestMaster: <a href="TestMaster_Grpc_Comsh_20.1.1.15_1_20260520233227.xml" target="_blank">TestMaster_Grpc_Comsh_20.1.1.15_1_20260520233227</a><div>&nbsp;</div>
+[2026-05-20 23:33:19] [GENERAL] [info] TestCase End

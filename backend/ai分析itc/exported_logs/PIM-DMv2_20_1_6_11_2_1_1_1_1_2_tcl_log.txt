@@ -1,0 +1,396 @@
+[2026-05-20 23:33:01] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:33:02] [TestCase] [info] Index: 20.1.6.11.2.1.1_1_1_2.tcl
+Title: topo 2
+Level: 3
+Weight: 2
+Module: PIM-DMv2
+Type: FUN
+Design: comware V9 simware topo 2 整合v9不支持主备倒换和接口板重启注释掉step10
+Author: zhenxingguo 12997 2022.07.14  2023-2-10修改打流速率TC.PORT2 SetTxSpeed 10 PktPerSec
+Limitation: 
+Version: 2.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/d271bcff/PIM-DMv2_20.1.6.11_2.topo/231681/30.1.6.11_PIM-DMv2/PIM-DMv2_20.1.6.11.2.1.1_1_1_2.tcl
+[2026-05-20 23:33:02] [Topology] [info] Name: PIM-DMv2_20.1.6.11_2
+Description: DUT1   CmwV9Device
+	DUT2   CmwV9Device
+	DUT3   CmwV9Device
+	       TC    TestInstrument
+	Link1, DUT1 PORT1 , TC PORT1,P2P
+	Link2, DUT2 PORT2 , TC PORT2,P2P
+	Link3, DUT2 PORT1 , DUT3 PORT2,P2P 
+	Link4, DUT1 PORT2 , DUT3 PORT1,P2P
+Picture: ./topos/PIM-DMv2_20.1.6_20260520232959.png
+Map: DUT1 <===> DUT1 [10.141.187.31:20160]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+DUT2 <===> DUT2 [10.141.187.31:20176]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT1 <----> GigabitEthernet2/0/1*
+DUT3 <===> DUT3 [10.141.187.31:20144]
+  PORT2 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/0)*
+  PORT1 <----> GigabitEthernet2/0/1*
+TC <===> TM_187_68 [10.141.187.68]
+  PORT1 <----> GigabitEthernet0/0/1/C*
+  PORT2 <----> GigabitEthernet0/0/3/C*
+
+Alias: 
+[2026-05-20 23:33:05] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231681_42042420 成功！
+[2026-05-20 23:33:06] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:33:11] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42042420 成功！
+[2026-05-20 23:33:12] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:33:17] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42042420 成功！
+[2026-05-20 23:33:18] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:33:19] [Device] [info] 设备版本信息:
+[2026-05-20 23:33:19] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:33:19] [Device] [info] 接口状态信息:
+[2026-05-20 23:33:19] [Device] [info] DUT3: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+Vlan2003                          UP   UP       209.43.0.1        
+
+Vlan2005                          UP   UP       195.105.0.1       
+
+Vlan2013                          ADM  DOWN     198.116.0.1       
+
+Vlan2015                          ADM  DOWN     206.158.0.1       
+
+Vlan2017                          ADM  DOWN     218.51.0.1        
+
+Vlan2019                          ADM  DOWN     212.238.0.1       
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/1                           UP   1G(a)     F(a)   A    2005 
+
+XGE2/0/0                          UP   10G       F(a)   A    2003 
+
+XGE2/0/2                          ADM  10G       A      A    2013 
+
+XGE2/0/3                          ADM  10G       A      A    2015 
+
+XGE2/0/4                          ADM  10G       A      A    2017 
+
+XGE2/0/5                          ADM  10G       A      A    2019 
+
+
+DUT1: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+Vlan2000                          UP   UP       145.143.123.1     
+
+Vlan2004                          UP   UP       195.105.132.69    
+
+Vlan2006                          ADM  DOWN     219.168.153.117   
+
+Vlan2008                          ADM  DOWN     211.124.150.107   
+
+Vlan2010                          ADM  DOWN     193.88.76.46      
+
+Vlan2012                          ADM  DOWN     198.116.164.174   
+
+Vlan2014                          ADM  DOWN     206.158.127.32    
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/0                           UP   1G(a)     F(a)   A    2000 
+
+GE2/0/1                           UP   1G(a)     F(a)   A    2004 
+
+XGE2/0/2                          ADM  10G       A      A    2006 
+
+XGE2/0/3                          ADM  10G       A      A    2008 
+
+XGE2/0/4                          ADM  10G       A      A    2010 
+
+XGE2/0/5                          ADM  10G       A      A    2012 
+
+XGE2/0/6                          ADM  10G       A      A    2014 
+
+
+DUT2: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+InLoop0                           UP   UP(s)    --                
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+Vlan2001                          UP   UP       140.78.245.1      
+
+Vlan2002                          UP   UP       209.43.81.31      
+
+Vlan2007                          ADM  DOWN     219.168.0.1       
+
+Vlan2009                          ADM  DOWN     211.124.0.1       
+
+Vlan2011                          ADM  DOWN     193.88.0.1        
+
+Vlan2016                          ADM  DOWN     218.51.3.207      
+
+Vlan2018                          ADM  DOWN     212.238.67.136    
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/0                           UP   1G(a)     F(a)   A    2001 
+
+GE2/0/1                           UP   1G(a)     F(a)   A    2002 
+
+XGE2/0/2                          ADM  10G       A      A    2007 
+
+XGE2/0/3                          ADM  10G       A      A    2009 
+
+XGE2/0/4                          ADM  10G       A      A    2011 
+
+XGE2/0/5                          ADM  10G       A      A    2016 
+
+XGE2/0/6                          ADM  10G       A      A    2018 
+
+
+[2026-05-20 23:33:19] [TestCase] [info] Execute: <a href="PIM-DMv2_20.1.6.11_Setup_2_20260520232959.xml" target="_blank"> PIM-DMv2_20.1.6.11_Setup_2.tcl</a>
+Result: --
+[2026-05-20 23:33:21] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]pim dm
+[2026-05-20 23:33:21] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfPIMState >> Command has been executed failed !
+[2026-05-20 23:33:21] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]pim dm
+[2026-05-20 23:33:21] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfPIMState >> Command has been executed failed !
+[2026-05-20 23:33:23] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]pim dm
+[2026-05-20 23:33:23] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfPIMState >> Command has been executed failed !
+[2026-05-20 23:33:24] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]pim dm
+[2026-05-20 23:33:24] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfPIMState >> Command has been executed failed !
+[2026-05-20 23:33:39] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]ospf 1 area 0
+[2026-05-20 23:33:39] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfOSPFArea >> Command has been executed failed !
+[2026-05-20 23:33:40] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]ospf 1 area 0
+[2026-05-20 23:33:40] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfOSPFArea >> Command has been executed failed !
+[2026-05-20 23:33:42] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]ospf 1 area 0
+[2026-05-20 23:33:42] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfOSPFArea >> Command has been executed failed !
+[2026-05-20 23:33:43] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]ospf 1 area 0
+[2026-05-20 23:33:43] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::setIntfOSPFArea >> Command has been executed failed !
+[2026-05-20 23:33:45] [Device] [warning] DUT3 ( DUT3 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]ospf 1 area 0
+[2026-05-20 23:33:45] [Device] [warning] DUT3 ( DUT3 ) : CCmwDevice::setIntfOSPFArea >> Command has been executed failed !
+[2026-05-20 23:33:51] [Step] [info] Index: 1
+Description: 接口使能PIM-DM,邻居关系正常建立
+[2026-05-20 23:33:56] [GENERAL] [info] Custom check arguments DUT3 getPimNbrInfo -intf $l3intf(DUT3,PORT1) -nbrAddr ipAddr
+	expr [lsearch $ipAddr $addr(DUT1,PORT2)] != -1 passed!
+[2026-05-20 23:33:56] [Check] [info] Index: 1.1
+Description: 查看接口下PIM邻居信息
+Result: passed
+[2026-05-20 23:33:56] [Step] [info] Index: 2
+Description: 更改DUT3接口地址,DUT1接口shut/undo shut后邻居关系正常建立
+[2026-05-20 23:34:01] [GENERAL] [info] Custom check arguments DUT1 getPimNbrInfo -intf $l3intf(DUT1,PORT2) -nbrAddr ipAddr
+	expr [lsearch $ipAddr $newip] != -1 failed!
+[2026-05-20 23:34:01] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-20 23:34:11] [GENERAL] [info] Custom check arguments DUT1 getPimNbrInfo -intf $l3intf(DUT1,PORT2) -nbrAddr ipAddr
+	expr [lsearch $ipAddr $newip] != -1 passed!
+[2026-05-20 23:34:11] [Check] [info] Index: 2.1
+Description: 查看接口下PIM邻居信息
+Result: passed
+[2026-05-20 23:34:13] [Step] [info] Index: 3
+Description: 修改接口下PIM的DR优先级、LAN_delay、Override_interval
+[2026-05-20 23:34:16] [GENERAL] [info] Custom check arguments DUT3 getPimNbrVerboseInfo -intf $l3intf(DUT3,PORT1)  -drPriority drpri -lanDelay landel -overrideInterval overint
+	 expr  [expr $drpri == $DRPriority]    && [expr $landel == $lanDelay]   && [expr $overint == $overrideInterval] passed!
+[2026-05-20 23:34:16] [Check] [info] Index: 3.1
+Description: 查看接口下PIM邻居信息
+Result: passed
+[2026-05-20 23:34:20] [GENERAL] [info] 23:34:20 : WAIT等待 10s...
+[2026-05-20 23:34:30] [Step] [info] Index: 4
+Description: 组播源发送组地址为225.1.1.1，源地址不同的 10 条组播流，客户端发送特定源地址的IGMPv3特定成员报告
+[2026-05-20 23:34:38] [GENERAL] [info] 23:34:38 : WAIT等待 10s...
+[2026-05-20 23:34:58] [GENERAL] [info] 23:34:58 : WAIT等待 10s...
+[2026-05-20 23:35:08] [GENERAL] [info] Custom check arguments DUT2 getIgmpGroupInfo -groupList groupList
+  expr [lsearch $groupList $groupip ] != -1 passed!
+[2026-05-20 23:35:08] [Check] [info] Index: 4.1
+Description: ---check4.1:  225.1.1.1的IGMP表项能正常建立------
+Result: passed
+[2026-05-20 23:35:08] [GENERAL] [info] Custom check arguments DUT2 getMulticastForwardingTableInfo -sourceAddr $startip -groupAddr $groupip -match matched
+   expr [string equal -nocase $matched "1"] passed!
+[2026-05-20 23:35:08] [Check] [info] Index: 4.2
+Description: ---check4.4:  通过display multicast forwarding查看源地址为145.143.123.3 的组播报文被转发------
+Result: passed
+[2026-05-20 23:35:08] [Step] [info] Index: 5
+Description: 设备收到组地址为 225.1.1.1 ,不指定任何源地址。Mode为excludeIGMP成员报告,转发所有组播报文
+[2026-05-20 23:35:17] [GENERAL] [info] Custom check arguments DUT2 getIgmpGroupInfo -groupList groupList
+ expr [lsearch $groupList $groupip ] != -1 passed!
+[2026-05-20 23:35:17] [Check] [info] Index: 5.1
+Description: ---check5.1:  225.1.1.1的IGMP表项正常------
+Result: passed
+[2026-05-20 23:35:17] [Step] [info] Index: 6
+Description: 收到特定源地址的IGMPV3 block报文，剪枝掉该源地址组播报文
+[2026-05-20 23:35:25] [GENERAL] [info] Custom check arguments DUT2 getIgmpGroupInfo -groupList groupList
+ expr [lsearch $groupList $groupip ] != -1 passed!
+[2026-05-20 23:35:25] [Check] [info] Index: 6.1
+Description: ---check3.1:  225.1.1.1的IGMP表项正常------
+Result: passed
+[2026-05-20 23:35:26] [GENERAL] [info] Custom check arguments TC.PORT2 GetPortInfo -RcvTrigRate RcvPktRate
+ expr $RcvPktRate == 0 passed!
+[2026-05-20 23:35:26] [Check] [info] Index: 6.2
+Description: ----check3.2: 收不到被剪枝掉的流----------------
+Result: passed
+[2026-05-20 23:35:34] [GENERAL] [info] 23:35:34 : WAIT等待 10s...
+[2026-05-20 23:35:44] [Step] [info] Index: 7
+Description: 客户端发送IGMPv2成员报告,DUT2上建立(* G)表项
+[2026-05-20 23:35:45] [CTestInstrumentPort] [info] Set packet of igmp:
+	01 00 5e 01 01 01 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 01 02 56 79 8c 4e f5 04 e1 01 01 01 16 00 07 fd e1 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:35:51] [GENERAL] [info] Custom check arguments DUT2 getIgmpGroupInfo -groupList groupList
+	expr [lsearch $groupList $groupip ] != -1 passed!
+[2026-05-20 23:35:51] [Check] [info] Index: 7.1
+Description: ---check7.1:  225.1.1.1的IGMP表项正常建立------
+Result: passed
+[2026-05-20 23:35:52] [GENERAL] [info] Custom check arguments DUT2 getPimRtInfo -flag sg  -gIP $groupip -downIntf downIntf -entry entry
+	 set index [lsearch  $entry "(&#92;* ,  $groupip)" ]
+	 expr [expr $index != -1]  && [expr [string length [lindex $downIntf $index ]]!= 0] passed!
+[2026-05-20 23:35:52] [Check] [info] Index: 7.2
+Description: ---check7.2: DUT2上建立了(*,G)表项，表项的出接口列表不为空------
+Result: passed
+[2026-05-20 23:35:52] [Step] [info] Index: 8
+Description: 等待一段时间，查看Igmp group表项，组成员关系老化
+[2026-05-20 23:35:54] [GENERAL] [info] Custom check arguments DUT2 getIgmpGroupInfo -group $groupip -groupList groupList
+	 expr [expr [string length $groupList] == 0]  && [expr [lsearch  $groupList $groupip] == -1] passed!
+[2026-05-20 23:35:54] [Check] [info] Index: 8.1
+Description: ----check9.1: IGMP表项超时老化----------------
+Result: passed
+[2026-05-20 23:35:54] [GENERAL] [info] Custom check arguments TC.PORT2 GetPortInfo -RcvTrigRate RcvTrigRate
+					 expr $RcvTrigRate == 0 passed!
+[2026-05-20 23:35:54] [Check] [info] Index: 8.2
+Description: ----check9.3:  组播流量转发不通------
+Result: passed
+[2026-05-20 23:36:00] [GENERAL] [info] 23:36:00 : WAIT等待 10s...
+[2026-05-20 23:36:10] [Step] [info] Index: 9
+Description: 发送大量源地址不同、组地址相同的组播报文，客户端发送该组播地址的IGMP成员报告，
+[2026-05-20 23:36:11] [GENERAL] [error] Error occured in step 9 with description "发送大量源地址不同、组地址相同的组播报文，客户端发送该组播地址的IGMP成员报告，"!
+invalid command name "GetGroupMac"
+The code of step 9 is invalid!
+[2026-05-20 23:36:11] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 9 with description "发送大量源地址不同、组地址相同的组播报文，客户端发送该组播地址的IGMP成员报告，"!
+invalid command name "GetGroupMac"
+The code of step 9 is invalid!
+[2026-05-20 23:36:11] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231681/d271bcff/PIM-DMv2_20.1.6.11_2.topo/231681/30.1.6.11_PIM-DMv2/PIM-DMv2_20.1.6.11.2.1.1_1_1_2.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 9 with description "发送大量源地址不同、组地址相同的组播报文，客户端发送该组播地址的IGMP成员报告，"!
+invalid command name "GetGroupMac"
+The code of step 9 is invalid!
+[2026-05-20 23:36:11] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 9!No check of this step will be implement!
+[2026-05-20 23:36:17] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:36:17] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:36:17] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:36:18] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 23:36:18] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:36:18] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:36:24] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:36:24] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:36:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:36:26] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:36:26] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:36:26] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:36:29] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:36:29] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:36:29] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:36:31] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:36:31] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:36:31] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:36:33] [GENERAL] [warning] 逻辑设备DUT3没有清除配置!
+[2026-05-20 23:36:33] [GENERAL] [info] Logic device "DUT3":Added Configuration is "{interface Vlan-interface2003?ospf 1 area 0.0.0.0} pim".
+[2026-05-20 23:36:33] [GENERAL] [info] Logic device "DUT3":Deleted Configuration is "".
+[2026-05-20 23:36:36] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-20 23:36:36] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{ospf 1 router-id 1.0.0.1?import-route direct} pim {pim?hello-option dr-priority 200} {pim?hello-option lan-delay 800} {pim?hello-option override-interval 2000}".
+[2026-05-20 23:36:36] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-20 23:36:39] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-20 23:36:39] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{ospf 1 router-id 1.0.0.2?import-route direct} {interface Vlan-interface2001?igmp version 3} pim".
+[2026-05-20 23:36:39] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "".
+[2026-05-20 23:36:40] [TestCase] [info] Execute: <a href="PIM-DMv2_20.1.6.11_Clear_2_20260520233251.xml" target="_blank"> PIM-DMv2_20.1.6.11_Clear_2.tcl</a>
+Result: --
+[2026-05-20 23:36:40] [TestCase] [info] 测试结论: ER
+[2026-05-20 23:36:40] [TestCase] [info] ERROR: 2
+WARNING: 22
+NOTICE: 1
+[2026-05-20 23:36:40] [TestCase] [info] 配置清除: No
+[2026-05-20 23:36:40] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:36:40] [Device] [info] 设备窗口日志:
+[2026-05-20 23:36:40] [Device] [info] DUT3: <a href="DUT3_231681_42042420_20260520233302.log" target="_blank">DUT3_231681_42042420_20260520233302</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42042420_20260520233307.log" target="_blank">DUT1_231681_42042420_20260520233307</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231681_42042420_20260520233313.log" target="_blank">DUT2_231681_42042420_20260520233313</a><div>&nbsp;</div>
+[2026-05-20 23:36:40] [TestInstrument] [info] TestMaster: <a href="TestMaster_PIM-DMv2_20.1.6.11.2.1.1_1_1_2_20260520233301.xml" target="_blank">TestMaster_PIM-DMv2_20.1.6.11.2.1.1_1_1_2_20260520233301</a><div>&nbsp;</div>
+[2026-05-20 23:36:40] [GENERAL] [info] TestCase End

@@ -1,0 +1,56 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_005",
+  "conversion_time": "2026-05-26T23:41:11",
+  "total_rounds": 3,
+  "final_quality_score": 1.00,
+  "rounds": [
+    {
+      "round": 1,
+      "quality_score": 0.98,
+      "issues": [
+        "Interface字段使用gl对象引用在expect_match中可能不工作",
+        "Nexthop匹配可能不精确(OSPFv3使用link-local地址)"
+      ],
+      "file": "rounds/yaml_round_1.yaml",
+      "reflection": "rounds/reflection_1.md"
+    },
+    {
+      "round": 2,
+      "quality_score": 0.70,
+      "issues": [
+        "任务2验证点1缺少expect_match",
+        "任务3验证点1缺少expect_match"
+      ],
+      "fixes_applied": [
+        "移除Interface和Nexthop的gl对象引用，只保留Destination和Type核心匹配",
+        "not_expect_match中Area字段使用字面值替代参数化引用"
+      ],
+      "file": "rounds/yaml_round_2.yaml",
+      "reflection": "rounds/reflection_2.md"
+    },
+    {
+      "round": 3,
+      "quality_score": 1.00,
+      "issues": [],
+      "fixes_applied": [
+        "Task2 Verify1: 添加expect_match: []（否定验证模式）",
+        "Task3 Verify1: 添加expect_match: []（否定验证模式）"
+      ],
+      "file": "rounds/yaml_round_3.yaml",
+      "reflection": "rounds/reflection_3.md"
+    }
+  ],
+  "final_output": "test_case.yaml",
+  "cmd_ke_searches": [
+    "ospfv3 abr-summary",
+    "display ospfv3 routing",
+    "display ospfv3 peer",
+    "ospfv3 area"
+  ],
+  "schema_parameters_count": 17,
+  "tasks_count": 3,
+  "verify_points_count": 6,
+  "neighbor_status_type": "structured",
+  "protocol_version": "OSPFv3",
+  "expected_textfsm_processed": true
+}

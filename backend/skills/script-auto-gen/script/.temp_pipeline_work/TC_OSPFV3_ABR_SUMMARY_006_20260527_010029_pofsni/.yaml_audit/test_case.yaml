@@ -1,0 +1,197 @@
+# =====================================================================
+# 测试用例: TC_OSPFV3_ABR_SUMMARY_006
+# 描述: 验证ABR路由聚合Cost参数边界值（最大值）
+# 功能: 在DUT1(ABR)上配置聚合路由Cost为最大值16777215，验证路由学习及连通性
+# =====================================================================
+
+schema:
+  name: verify_ospfv3_abr_summary_cost_max
+  parameters:
+    ospfv3_process_id:
+      type: int
+      required: true
+      description: "OSPFv3进程号"
+      default: 1
+    area_id:
+      type: string
+      required: true
+      description: "OSPFv3区域ID（Area 1）"
+      default: "1"
+    summary_prefix:
+      type: string
+      required: true
+      description: "聚合路由的IPv6前缀地址"
+      default: "FC00:40::"
+    summary_prefix_len:
+      type: int
+      required: true
+      description: "聚合路由的IPv6前缀长度"
+      default: 32
+    max_cost:
+      type: int
+      required: true
+      description: "聚合路由Cost最大边界值（16777215）"
+      default: 16777215
+    dut1_router_id:
+      type: string
+      required: true
+      description: "DUT1(ABR)的Router ID"
+      default: "1.1.1.1"
+    dut2_router_id:
+      type: string
+      required: true
+      description: "DUT2(Area 1 Internal)的Router ID"
+      default: "2.2.2.2"
+    dut3_router_id:
+      type: string
+      required: true
+      description: "DUT3(Area 0 Internal)的Router ID"
+      default: "3.3.3.3"
+    dut1_port1_intf:
+      type: string
+      required: true
+      description: "DUT1连接DUT2的接口(PORT1)"
+      default: "{gl.DUT1.PORT1.intf}"
+    dut1_port2_intf:
+      type: string
+      required: true
+      description: "DUT1连接DUT3的接口(PORT2)"
+      default: "{gl.DUT1.PORT2.intf}"
+    dut1_port1_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT1接口IPv6地址"
+      default: "{gl.DUT1.PORT1.ip6}"
+    dut1_port2_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT2接口IPv6地址"
+      default: "{gl.DUT1.PORT2.ip6}"
+    ping_target:
+      type: string
+      required: false
+      description: "ping连通性验证的目标IPv6地址"
+      default: "FC00:40::1"
+
+test_background:
+  topology: "3设备线性组网：DUT1(ABR, 连接Area 1和Area 0) -- DUT2(Area 1 Internal Router) -- DUT3(Area 0 Internal Router)"
+  description: "OSPFv3 ABR路由聚合功能验证，测试Cost参数最大边界值16777215。DUT1作为ABR连接Area 1和Area 0，在Area 1下配置abr-summary聚合路由并设置最大Cost值16777215，验证DUT3(Area 0)能学到聚合路由且Cost值正确，同时验证流量可达性。"
+  devices:
+    - DUT1
+    - DUT2
+    - DUT3
+  interface_connectivity:
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT1.intf}"
+      ipv6: "FC00:12::1/64"
+      peer_device: "DUT2"
+      peer_interface: "{gl.DUT2.PORT1.intf}"
+      peer_ipv6: "FC00:12::2/64"
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT2.intf}"
+      ipv6: "FC00:13::1/64"
+      peer_device: "DUT3"
+      peer_interface: "{gl.DUT3.PORT1.intf}"
+      peer_ipv6: "FC00:13::2/64"
+  neighbor_status:
+    description: "预期邻居状态验证（用于生成conftest.py）"
+    expected:
+      - name: "验证DUT1与DUT2的OSPFv3邻居状态为Full"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut2_router_id }}.*Full"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+      - name: "验证DUT1与DUT3的OSPFv3邻居状态为Full"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut3_router_id }}.*Full"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+tasks:
+  # ===== 步骤1：配置下发 - 在DUT1(ABR)上配置聚合路由Cost为最大值 =====
+  - name: "在DUT1(ABR)上配置abr-summary聚合路由Cost为最大值16777215"
+    description: |
+      在DUT1(ABR)的OSPFv3进程1 Area 1视图下配置abr-summary FC00:40:: 32 cost 16777215，
+      将聚合路由Cost参数设置为最大边界值16777215。
+      验证：配置成功后display ospfv3 1 area 1 abr-summary verbose输出应显示
+      Area: 1, Prefix: FC00:40::/32, Status: Advertise, Cost: 16777215 (Configured)
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area_id }}"
+      - "abr-summary {{ summary_prefix }} {{ summary_prefix_len }} cost {{ max_cost }}"
+      - "return"
+    verify:
+      - name: "验证ABR聚合配置-显示聚合路由FC00:40::/32且Cost为16777215"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} area {{ area_id }} abr-summary verbose"
+        expect_match:
+          - "Area: {{ area_id }}"
+          - "Prefix: {{ summary_prefix }}/{{ summary_prefix_len }}"
+          - "Status: Advertise"
+          - "Cost: {{ max_cost }} \\(Configured\\)"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证DUT1上ABR聚合配置正确：Area为{{ area_id }}，Prefix为FC00:40::/32，Status为Advertise，Cost为16777215(Configured)"
+
+  # ===== 步骤2：功能验证 - 验证最大Cost值路由在DUT3上的学习情况及连通性 =====
+  - name: "等待路由收敛后验证DUT3路由学习及连通性"
+    description: |
+      等待OSPFv3路由收敛后，在DUT3上进行多维度验证：
+      1) OSPFv3路由表验证：display ospfv3 1 routing输出中存在聚合路由Destination: FC00:40::/32，
+         Type为IA(区域间路由)，Cost为16777215(最大开销值)
+      2) 连通性验证：在DUT3上ping ipv6 FC00:40::1，期望丢包率0%，
+         证明虽然Cost极大但聚合路由依然可达
+    action: wait
+    wait_fixed: 10
+    verify:
+      # 第3层：路由验证 - 验证DUT3 OSPFv3路由表中聚合路由Cost为最大值
+      - name: "验证DUT3 OSPFv3路由表中聚合路由FC00:40::/32 Cost为16777215"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} routing"
+        expect_match:
+          - "Destination: {{ summary_prefix }}/{{ summary_prefix_len }}"
+          - "Type: IA"
+          - "Cost: {{ max_cost }}"
+        is_strict: false
+        stop_max_attempt: 5
+        wait_fixed: 3
+        description: "验证DUT3学到OSPFv3区域间聚合路由FC00:40::/32，Type为IA(Inter Area)，Cost为16777215(最大边界值)，证明ABR聚合路由携带了配置的最大Cost值正确发布到Area 0"
+
+      # 第5层：连通性验证 - ping测试聚合网段内地址可达性
+      - name: "验证DUT3 ping聚合网段地址FC00:40::1可达"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "ping ipv6 {{ ping_target }}"
+        expect_match:
+          - "0%\\s*packet\\s*loss"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "在DUT3上ping聚合网段内地址FC00:40::1，验证虽然Cost为最大值16777215但路由仍然可达，丢包率为0%"
+
+# ===== 清理步骤 =====
+teardown:
+  - name: "删除DUT1上的abr-summary聚合路由配置"
+    description: "清理DUT1上配置的abr-summary聚合路由，使用undo abr-summary恢复原始配置状态"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area_id }}"
+      - "undo abr-summary {{ summary_prefix }} {{ summary_prefix_len }}"
+      - "return"

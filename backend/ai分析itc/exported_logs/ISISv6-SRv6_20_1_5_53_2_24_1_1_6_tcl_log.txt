@@ -1,0 +1,965 @@
+[2026-05-21 02:24:44] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:24:44] [TestCase] [info] Index: 20.1.5.7.2.20.3,20.1.5.7.2.20.4,20.1.5.7.2.20.5,20.1.5.7.2.20.6,20.1.5.7.2.20.7,20.1.5.7.2.20.8,20.1.5.7.2.20.9,20.1.5.7.2.20.10
+Title: isisv6-srv6支持为控制器预留一段静态分配空间
+Level: 3
+Weight: 3
+Module: ISISv6-SRv6
+Type: FUN
+Design: isisv6-srv6支持为控制器预留一段静态分配空间
+Author: liming 23510 2022.11.12
+Limitation: 适用于Comware9设备
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/eb75457e/ISISv6-SRv6_20.1.5.53_6.topo/231684/30.1.5.53_ISISv6-SRv6/ISISv6-SRv6_20.1.5.53.2.24_1_1_6.tcl
+[2026-05-21 02:24:44] [Topology] [info] Name: ISIS-SR_20.1.5.50_6.topo
+Description: DUT1   CmwV9Device
+	DUT2   CmwV9Device
+	link1, DUT1 PORT1, DUT2 PORT1
+Picture: ./topos/ISIS-SR_20.1.5.50_6_20260521015303.png
+Map: DUT1 <===> DUT1 [10.144.41.175:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT2 [10.144.41.175:20672]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 02:24:48] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044589 成功！
+[2026-05-21 02:24:49] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:24:53] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42044589 成功！
+[2026-05-21 02:24:54] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:24:54] [Device] [info] 设备版本信息:
+[2026-05-21 02:24:54] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:25:07] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-segment-routing-ipv6-locator-xlm]opcode 1 end
+[2026-05-21 02:25:08] [Step] [info] Index: 1
+Description: 1 isisv6-srv6支持为控制器预留一段静态分配空间
+[2026-05-21 02:25:10] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		DUT1 Config "display isis peer"
+		set msg [ DUT1 GetBuffer ]
+		expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-21 02:25:10] [Check] [info] Index: 1.1
+Description: 接口使能isis，isis邻居建立
+Result: passed
+[2026-05-21 02:25:12] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 locator"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Locator name        : xlm"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Non-compressed auto SID start  : 31:1::1"] == 1 passed!
+[2026-05-21 02:25:12] [Check] [info] Index: 1.2
+Description: 查看locator信息生成cocboth类型的locator，存在非压缩动态段
+Result: passed
+[2026-05-21 02:25:15] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End.X with COC"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End.X (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End.X with PSP&COC"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Flags (B/S/P/C): 0/0/0/1"] == 1 failed!
+[2026-05-21 02:25:15] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:25:24] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End.X with COC"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End.X (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End.X with PSP&COC"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Flags (B/S/P/C): 0/0/0/1"] == 1 passed!
+[2026-05-21 02:25:24] [Check] [info] Index: 1.3
+Description: isis lsdb里发布coc-both类型locator
+Result: passed
+[2026-05-21 02:25:27] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "segment-routing ipv6
+			  locator xlm
+			  opcode 1 end psp"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "The configuration of opcode exceeds the max"] == 1 passed!
+[2026-05-21 02:25:27] [Check] [info] Index: 1.4
+Description: 未配置非压缩静态段时，下发静态sid下发失败
+Result: passed
+[2026-05-21 02:25:31] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] != 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] != 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] != 1 passed!
+[2026-05-21 02:25:31] [Check] [info] Index: 1.5
+Description: 去使能compress enable,lsdb里不发布coc-both类型locator
+Result: passed
+[2026-05-21 02:25:38] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display segment-routing ipv6 locator"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Locator name        : xlm"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Non-compressed static SID start: 31:1::1"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Non-compressed auto SID start  : 31:1::100"] == 1 passed!
+[2026-05-21 02:25:38] [Check] [info] Index: 1.6
+Description: 配置非压缩静态段的coc-both locator，配置静态sid能下发成功
+Result: passed
+[2026-05-21 02:25:42] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:25:42] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:25:51] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:25:51] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:25:59] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:25:59] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:26:08] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:26:08] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:26:17] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:26:17] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:26:25] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:26:25] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 02:26:34] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:26:34] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-21 02:26:43] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:26:43] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-21 02:26:51] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:26:51] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-21 02:27:00] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:27:00] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-21 02:27:09] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+		 DUT1 Config "display isis lsdb local verbose"
+		 set msg [ DUT1 GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect " Function type: End (NO-FLAVOR)"] == 1 &&  [::check::check_text -search $msg -match newline|multimatch -expect "Function type: End with PSP, USP & USD"] == 1 failed!
+[2026-05-21 02:27:09] [Check] [info] Index: 1.7
+Description: 配置coc-none类型的end sid，isis能够解析
+Result: failed
+[2026-05-21 02:27:09] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "检查失败，报错信息：msg: $msg"
+[2026-05-21 02:27:09] [GENERAL] [info] 测试调试信息：  检查失败，报错信息：msg: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display isis lsdb local verbose
+
+
+
+                       Database information for IS-IS(1)
+
+                       ---------------------------------
+
+
+
+                          Level-1 Link State Database
+
+                          ---------------------------
+
+
+
+LSPID                 Seq Num      Checksum      Holdtime      Length  ATT/P/OL
+
+-------------------------------------------------------------------------------
+
+0000.0000.0001.00-00* 0x0000000d   0xba57        1112          366     0/0/0
+
+ Source       0000.0000.0001.00
+
+ NLPID        IPv4 IPv6
+
+ Area address 10
+
+ IPv6 address 1::1                           
+
+ IPv6 address 2944:A65D:F151:9DA6:4CE0:9EAE:B14C:40C0
+
+ +NBR  ID
+
+     0000.0000.0002.01                Cost: 10        
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:102::
+
+         Function type: End.X with PSP
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:103::
+
+         Function type: End.X (NO-FLAVOR)
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:104::
+
+         Function type: End.X with PSP&USP&USD
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+ IPv6         
+
+     1::1/128                         Cost: 0          
+
+ IPv6          
+
+     31:1::/48                        Cost: 0          
+
+ IPv6         
+
+     2944:A65D:F151:9DA6::/64         Cost: 10         
+
+ Router capability
+
+     Router ID: 0.0.0.0         Flags (D/S): 0/0
+
+     SRv6 capability flags (O/C): 0/1
+
+     SR/SRv6 Node Maximum SID Depths 
+
+         SRv6 Segment Left: 11
+
+         SRv6 End Pop MSD : 11
+
+         SRv6 H.Encaps MSD: 11
+
+         SRv6 End D MSD   : 11
+
+ +SRv6 locator
+
+     MT ID    : 0
+
+     Locator  : 31:1::/48
+
+     Cost     : 0                     Flag (D): 0         Algorithm: 0
+
+     Flag(A)  : 0
+
+     End SID  : 31:1:0:1::
+
+         Flag (C)     : 1
+
+         Function type: End with PSP
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     End SID  : 31:1:0:100::
+
+         Flag (C)     : 1
+
+         Function type: End (NO-FLAVOR)
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     End SID  : 31:1:0:101::
+
+         Flag (C)     : 1
+
+         Function type: End with PSP&USP&USD
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+
+
+
+
+    *-Self LSP, +-Self LSP(Extended), ATT-Attached, P-Partition, OL-Overload
+
+
+
+                          Level-2 Link State Database
+
+                          ---------------------------
+
+
+
+LSPID                 Seq Num      Checksum      Holdtime      Length  ATT/P/OL
+
+-------------------------------------------------------------------------------
+
+0000.0000.0001.00-00* 0x0000000d   0x69e9        1111          433     0/0/0
+
+ Source       0000.0000.0001.00
+
+ NLPID        IPv4 IPv6
+
+ Area address 10
+
+ IPv6 address 1::1                           
+
+ IPv6 address 2944:A65D:F151:9DA6:4CE0:9EAE:B14C:40C0
+
+ +NBR  ID
+
+     0000.0000.0002.01                Cost: 10        
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:102::
+
+         Function type: End.X with PSP
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:103::
+
+         Function type: End.X (NO-FLAVOR)
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:104::
+
+         Function type: End.X with PSP&USP&USD
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+ IPv6         
+
+     1::1/128                         Cost: 0          
+
+ IPv6         
+
+     2::2/128                         Cost: 10         
+
+       Prefix Attr Flags (X/R/N/A): 0/1/0/0 
+
+ IPv6         
+
+     31:1::/48                        Cost: 0          
+
+ IPv6         
+
+     32:1::/64                        Cost: 10         
+
+       Prefix Attr Flags (X/R/N/A): 0/1/0/0 
+
+ IPv6          
+
+     2944:A65D:F151:9DA6::/64         Cost: 10         
+
+ Router capability
+
+     Router ID: 0.0.0.0         Flags (D/S): 0/0
+
+     SRv6 capability flags (O/C): 0/1
+
+     SR/SRv6 Node Maximum SID Depths 
+
+         SRv6 Segment Left: 11
+
+         SRv6 End Pop MSD : 11
+
+         SRv6 H.Encaps MSD: 11
+
+         SRv6 End D MSD   : 11
+
+ +SRv6 locator
+
+     MT ID    : 0
+
+     Locator  : 31:1::/48
+
+     Cost     : 0                     Flag (D): 0         Algorithm: 0
+
+     Flag(A)  : 0
+
+     End SID  : 31:1:0:1::
+
+         Flag (C)     : 1
+
+         Function type: End with PSP
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     End SID  : 31:1:0:100::
+
+         Flag (C)     : 1
+
+         Function type: End (NO-FLAVOR)
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     End SID  : 31:1:0:101::
+
+         Flag (C)     : 1
+
+         Function type: End with PSP&USP&USD
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+ +SRv6 locator
+
+     MT ID    : 0
+
+     Locator  : 32:1::/64
+
+     Cost     : 10                    Flag (D): 0         Algorithm: 0
+
+     Flag(A)  : 0
+
+
+
+
+
+    *-Self LSP, +-Self LSP(Extended), ATT-Attached, P-Partition, OL-Overload
+
+[H3C]
+[2026-05-21 02:27:09] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+msg: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display isis lsdb local verbose
+
+
+
+                       Database information for IS-IS(1)
+
+                       ---------------------------------
+
+
+
+                          Level-1 Link State Database
+
+                          ---------------------------
+
+
+
+LSPID                 Seq Num      Checksum      Holdtime      Length  ATT/P/OL
+
+-------------------------------------------------------------------------------
+
+0000.0000.0001.00-00* 0x0000000d   0xba57        1112          366     0/0/0
+
+ Source       0000.0000.0001.00
+
+ NLPID        IPv4 IPv6
+
+ Area address 10
+
+ IPv6 address 1::1                           
+
+ IPv6 address 2944:A65D:F151:9DA6:4CE0:9EAE:B14C:40C0
+
+ +NBR  ID
+
+     0000.0000.0002.01                Cost: 10        
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:102::
+
+         Function type: End.X with PSP
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:103::
+
+         Function type: End.X (NO-FLAVOR)
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:104::
+
+         Function type: End.X with PSP&USP&USD
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+ IPv6         
+
+     1::1/128                         Cost: 0          
+
+ IPv6          
+
+     31:1::/48                        Cost: 0          
+
+ IPv6         
+
+     2944:A65D:F151:9DA6::/64         Cost: 10         
+
+ Router capability
+
+     Router ID: 0.0.0.0         Flags (D/S): 0/0
+
+     SRv6 capability flags (O/C): 0/1
+
+     SR/SRv6 Node Maximum SID Depths 
+
+         SRv6 Segment Left: 11
+
+         SRv6 End Pop MSD : 11
+
+         SRv6 H.Encaps MSD: 11
+
+         SRv6 End D MSD   : 11
+
+ +SRv6 locator
+
+     MT ID    : 0
+
+     Locator  : 31:1::/48
+
+     Cost     : 0                     Flag (D): 0         Algorithm: 0
+
+     Flag(A)  : 0
+
+     End SID  : 31:1:0:1::
+
+         Flag (C)     : 1
+
+         Function type: End with PSP
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     End SID  : 31:1:0:100::
+
+         Flag (C)     : 1
+
+         Function type: End (NO-FLAVOR)
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     End SID  : 31:1:0:101::
+
+         Flag (C)     : 1
+
+         Function type: End with PSP&USP&USD
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+
+
+
+
+    *-Self LSP, +-Self LSP(Extended), ATT-Attached, P-Partition, OL-Overload
+
+
+
+                          Level-2 Link State Database
+
+                          ---------------------------
+
+
+
+LSPID                 Seq Num      Checksum      Holdtime      Length  ATT/P/OL
+
+-------------------------------------------------------------------------------
+
+0000.0000.0001.00-00* 0x0000000d   0x69e9        1111          433     0/0/0
+
+ Source       0000.0000.0001.00
+
+ NLPID        IPv4 IPv6
+
+ Area address 10
+
+ IPv6 address 1::1                           
+
+ IPv6 address 2944:A65D:F151:9DA6:4CE0:9EAE:B14C:40C0
+
+ +NBR  ID
+
+     0000.0000.0002.01                Cost: 10        
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:102::
+
+         Function type: End.X with PSP
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:103::
+
+         Function type: End.X (NO-FLAVOR)
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     SRv6 LAN End.X SID 
+
+         System ID    : 0000.0000.0002
+
+         SID          : 31:1:0:104::
+
+         Function type: End.X with PSP&USP&USD
+
+         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+ IPv6         
+
+     1::1/128                         Cost: 0          
+
+ IPv6         
+
+     2::2/128                         Cost: 10         
+
+       Prefix Attr Flags (X/R/N/A): 0/1/0/0 
+
+ IPv6         
+
+     31:1::/48                        Cost: 0          
+
+ IPv6         
+
+     32:1::/64                        Cost: 10         
+
+       Prefix Attr Flags (X/R/N/A): 0/1/0/0 
+
+ IPv6          
+
+     2944:A65D:F151:9DA6::/64         Cost: 10         
+
+ Router capability
+
+     Router ID: 0.0.0.0         Flags (D/S): 0/0
+
+     SRv6 capability flags (O/C): 0/1
+
+     SR/SRv6 Node Maximum SID Depths 
+
+         SRv6 Segment Left: 11
+
+         SRv6 End Pop MSD : 11
+
+         SRv6 H.Encaps MSD: 11
+
+         SRv6 End D MSD   : 11
+
+ +SRv6 locator
+
+     MT ID    : 0
+
+     Locator  : 31:1::/48
+
+     Cost     : 0                     Flag (D): 0         Algorithm: 0
+
+     Flag(A)  : 0
+
+     End SID  : 31:1:0:1::
+
+         Flag (C)     : 1
+
+         Function type: End with PSP
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     End SID  : 31:1:0:100::
+
+         Flag (C)     : 1
+
+         Function type: End (NO-FLAVOR)
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+     End SID  : 31:1:0:101::
+
+         Flag (C)     : 1
+
+         Function type: End with PSP&USP&USD
+
+         Common prefix length: 32
+
+         Node length         : 16
+
+         Function length     : 16
+
+         Args length         : 0
+
+ +SRv6 locator
+
+     MT ID    : 0
+
+     Locator  : 32:1::/64
+
+     Cost     : 10                    Flag (D): 0         Algorithm: 0
+
+     Flag(A)  : 0
+
+
+
+
+
+    *-Self LSP, +-Self LSP(Extended), ATT-Attached, P-Partition, OL-Overload
+
+[H3C]
+[2026-05-21 02:27:09] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: [H3C]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: display isis lsdb local verbose, screen: display isis lsdb local verbose                       Database information for IS-IS(1)                       ---------------------------------                          Level-1 Link State Database                          ---------------------------LSPID                 Seq Num      Checksum      Holdtime      Length  ATT/P/OL-------------------------------------------------------------------------------0000.0000.0001.00-00* 0x0000000d   0xba57        1112          366     0/0/0 Source       0000.0000.0001.00 NLPID        IPv4 IPv6 Area address 10 IPv6 address 1::1                            IPv6 address 2944:A65D:F151:9DA6:4CE0:9EAE:B14C:40C0 +NBR  ID     0000.0000.0002.01                Cost: 10             SRv6 LAN End.X SID          System ID    : 0000.0000.0002         SID          : 31:1:0:102::         Function type: End.X with PSP         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0     SRv6 LAN End.X SID          System ID    : 0000.0000.0002         SID          : 31:1:0:103::         Function type: End.X (NO-FLAVOR)         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0     SRv6 LAN End.X SID          System ID    : 0000.0000.0002         SID          : 31:1:0:104::         Function type: End.X with PSP&USP&USD         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0 IPv6              1::1/128                         Cost: 0           IPv6               31:1::/48                        Cost: 0           IPv6              2944:A65D:F151:9DA6::/64         Cost: 10          Router capability     Router ID: 0.0.0.0         Flags (D/S): 0/0     SRv6 capability flags (O/C): 0/1     SR/SRv6 Node Maximum SID Depths          SRv6 Segment Left: 11         SRv6 End Pop MSD : 11         SRv6 H.Encaps MSD: 11         SRv6 End D MSD   : 11 +SRv6 locator     MT ID    : 0     Locator  : 31:1::/48     Cost     : 0                     Flag (D): 0         Algorithm: 0     Flag(A)  : 0     End SID  : 31:1:0:1::         Flag (C)     : 1         Function type: End with PSP         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0     End SID  : 31:1:0:100::         Flag (C)     : 1         Function type: End (NO-FLAVOR)         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0     End SID  : 31:1:0:101::         Flag (C)     : 1         Function type: End with PSP&USP&USD         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0    *-Self LSP, +-Self LSP(Extended), ATT-Attached, P-Partition, OL-Overload                          Level-2 Link State Database                          ---------------------------LSPID                 Seq Num      Checksum      Holdtime      Length  ATT/P/OL-------------------------------------------------------------------------------0000.0000.0001.00-00* 0x0000000d   0x69e9        1111          433     0/0/0 Source       0000.0000.0001.00 NLPID        IPv4 IPv6 Area address 10 IPv6 address 1::1                            IPv6 address 2944:A65D:F151:9DA6:4CE0:9EAE:B14C:40C0 +NBR  ID     0000.0000.0002.01                Cost: 10             SRv6 LAN End.X SID          System ID    : 0000.0000.0002         SID          : 31:1:0:102::         Function type: End.X with PSP         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0     SRv6 LAN End.X SID          System ID    : 0000.0000.0002         SID          : 31:1:0:103::         Function type: End.X (NO-FLAVOR)         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0     SRv6 LAN End.X SID          System ID    : 0000.0000.0002         SID          : 31:1:0:104::         Function type: End.X with PSP&USP&USD         Flags (B/S/P/C): 0/0/0/1      Algorithm: 0        Weight: 0         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0 IPv6              1::1/128                         Cost: 0           IPv6              2::2/128                         Cost: 10                Prefix Attr Flags (X/R/N/A): 0/1/0/0  IPv6              31:1::/48                        Cost: 0           IPv6              32:1::/64                        Cost: 10                Prefix Attr Flags (X/R/N/A): 0/1/0/0  IPv6               2944:A65D:F151:9DA6::/64         Cost: 10          Router capability     Router ID: 0.0.0.0         Flags (D/S): 0/0     SRv6 capability flags (O/C): 0/1     SR/SRv6 Node Maximum SID Depths          SRv6 Segment Left: 11         SRv6 End Pop MSD : 11         SRv6 H.Encaps MSD: 11         SRv6 End D MSD   : 11 +SRv6 locator     MT ID    : 0     Locator  : 31:1::/48     Cost     : 0                     Flag (D): 0         Algorithm: 0     Flag(A)  : 0     End SID  : 31:1:0:1::         Flag (C)     : 1         Function type: End with PSP         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0     End SID  : 31:1:0:100::         Flag (C)     : 1         Function type: End (NO-FLAVOR)         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0     End SID  : 31:1:0:101::         Flag (C)     : 1         Function type: End with PSP&USP&USD         Common prefix length: 32         Node length         : 16         Function length     : 16         Args length         : 0 +SRv6 locator     MT ID    : 0     Locator  : 32:1::/64     Cost     : 10                    Flag (D): 0         Algorithm: 0     Flag(A)  : 0    *-Self LSP, +-Self LSP(Extended), ATT-Attached, P-Partition, OL-Overload[H3C]}
+[2026-05-21 02:27:11] [Check] [info] Index: 1.8
+Description: 配置end-x-coc-none类型的sid，isis能够解析
+Result: skip
+[2026-05-21 02:27:14] [Check] [info] Index: 1.9
+Description: coc-both类型locator关联flex-algo，lsdb里能正确下发
+Result: skip
+[2026-05-21 02:27:18] [Check] [info] Index: 1.10
+Description: 使能多拓扑后isis能够解析coc-none类型的sid
+Result: skip
+[2026-05-21 02:27:19] [Check] [info] Index: 1.11
+Description: 使能多拓扑兼容后isis能够解析coc-none类型的sid
+Result: skip
+[2026-05-21 02:27:25] [Check] [info] Index: 1.12
+Description: 修改lsp长度使其分片，isis解析coc-none类型的sid正常
+Result: skip
+[2026-05-21 02:27:27] [Check] [info] Index: 1.13
+Description: reset isis 进程后lsdb发布coc-both正确
+Result: skip
+[2026-05-21 02:27:29] [Check] [info] Index: 1.14
+Description: isis使能上报link-state，probe视图link-state下能查到coc-both locator信息
+Result: skip
+[2026-05-21 02:27:44] [Check] [info] Index: 1.15
+Description: policy引用coc-both类型locator后database里能正常发布,sid压缩标记位为置位
+Result: skip
+[2026-05-21 02:27:46] [Check] [info] Index: 1.16
+Description: policy下配置bsid为非压缩静态段sid，policy能正常up，bsid有效
+Result: skip
+[2026-05-21 02:27:49] [Check] [info] Index: 1.17
+Description: locator下配置reserved-sid-start预留段，locator信息中有预留段信息
+Result: skip
+[2026-05-21 02:27:51] [Check] [info] Index: 1.18
+Description: 删除静态bsid后动态分配的bsid为预留段外的sid
+Result: skip
+[2026-05-21 02:27:51] [Check] [info] Index: 1.19
+Description: 分配动态bsid修改预留段长度使其覆盖动态bsid值，修改失败，提示正在被使用
+Result: skip
+[2026-05-21 02:27:59] [Check] [info] Index: 1.20
+Description: 建立bgp ipv6 sr-policy
+Result: skip
+[2026-05-21 02:27:59] [Check] [info] Index: 1.21
+Description: DUT1上查看policy可以看到有bgp发送过来的policy
+Result: skip
+[2026-05-21 02:28:01] [Check] [info] Index: 1.22
+Description: merge过来的policy配置预留段内的bsid，DUT1上bsid状态为succeeded，bsid值为预留段内的bsid
+Result: skip
+[2026-05-21 02:28:04] [Check] [info] Index: 1.23
+Description: merge过来的policy配置非压缩静态段的bsid，DUT1上bsid状态为succeeded，bsid值为非压缩静态段的bsid
+Result: skip
+[2026-05-21 02:28:17] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:28:17] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:28:17] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:28:18] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:28:18] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:28:18] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:28:24] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:28:24] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:28:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:28:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:28:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:28:25] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:28:31] [GENERAL] [info] 
+[2026-05-21 02:28:31] [TestCase] [info] CHECK项执行时间: 113.452s
+[2026-05-21 02:28:31] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:28:31] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-21 02:28:31] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:28:31] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:28:31] [Device] [info] 设备窗口日志:
+[2026-05-21 02:28:31] [Device] [info] DUT1: <a href="DUT1_231684_42044589_20260521022444.log" target="_blank">DUT1_231684_42044589_20260521022444</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42044589_20260521022449.log" target="_blank">DUT2_231684_42044589_20260521022449</a><div>&nbsp;</div>
+[2026-05-21 02:28:31] [TestInstrument] [info] TestMaster: <a href="TestMaster_ISISv6-SRv6_20.1.5.53.2.24_1_1_6_20260521022444.xml" target="_blank">TestMaster_ISISv6-SRv6_20.1.5.53.2.24_1_1_6_20260521022444</a><div>&nbsp;</div>
+[2026-05-21 02:28:31] [GENERAL] [info] TestCase End

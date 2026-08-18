@@ -1,0 +1,32 @@
+const aiReason = item.ai_reason ? escapeHtmlStatic(item.ai_reason).substring(0, 40) + (item.ai_reason.length > 40 ? '...' : '') : '-';
+                const aiCategory = item.ai_category ? (categoryNames[item.ai_category] || item.ai_category) : '-';
+                
+                return `
+                <tr style="cursor: pointer;" onclick="viewDetail(${scriptId})">
+                    <td><a href="javascript:void(0)" onclick="event.stopPropagation(); viewDetail(${scriptId})" title="${scriptName}">${scriptName}</a></td>
+                    <td><span style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:0.82em;font-weight:bold;background:${statusBg[st]||'#eee'};color:${statusColor[st]||'#333'}">${st}</span></td>
+                    <td>${aiCategory}</td>
+                    <td>${item.team_name || '-'}</td>
+                    <td>-</td>
+                    <td>AI</td>
+                    <td title="${item.ai_reason ? escapeHtmlStatic(item.ai_reason) : ''}">${aiReason}</td>
+                    <td>
+                        <span class="fail-rate" style="color: ${item.fail_rate > 50 ? '#dc3545' : item.fail_rate > 30 ? '#ffc107' : '#28a745'}; font-weight: bold;">
+                            ${item.fail_rate}%
+                        </span>
+                    </td>
+                    <td>
+                        ${(item.recent_executions || []).map(s => 
+                            `<span style="display:inline-block;padding:1px 5px;border-radius:3px;font-size:0.75em;font-weight:bold;margin:1px;background:${s==='OK'?'#c8e6c9':s==='NG'?'#ffcdd2':'#ffe0b2'};color:${s==='OK'?'#2e7d32':s==='NG'?'#c62828':'#e65100'}">${s}</span>`
+                        ).join('')}
+                    </td>
+                    <td onclick="event.stopPropagation()" style="white-space: nowrap;">
+                        <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                            <button class="btn-small ng-analysis-btn" data-script-id="${scriptId}" onclick="event.stopPropagation(); openNGAnalysisModal(${scriptId}, '${scriptNameEscaped}', '')" style="background: #17a2b8; padding: 4px 8px; font-size: 0.75em;" title="NG分析">NG分析</button>
+                            <button class="btn-small ng-fixed-btn" data-script-id="${scriptId}" onclick="event.stopPropagation(); openNGFixedModal(${scriptId}, '${scriptNameEscaped}')" style="background: #28a745; padding: 4px 8px; font-size: 0.75em;" title="修复完成">修复</button>
+                            <button class="btn-small view-log-btn" data-script-id="${scriptId}" onclick="event.stopPropagation(); viewLog(${scriptId})" style="background: #6c757d; padding: 4px 8px; font-size: 0.75em;" title="查看日志">日志</button>
+                            <button class="btn-small" onclick="event.stopPropagation(); openScriptPage('${item.itc_script_id || ''}')" style="background: #007bff; padding: 4px 8px; font-size: 0.75em;" title="跳转脚本">脚本</button>
+                        </div>
+                    </td>
+                </tr>
+            `}).join('');

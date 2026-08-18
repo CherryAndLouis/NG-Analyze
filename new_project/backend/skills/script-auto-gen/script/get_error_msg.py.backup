@@ -1,0 +1,100 @@
+import json
+import base64
+import re
+
+def extract_error_summary(data):
+    """提取包含 FAIL 的组，直接返回原始内容
+
+    Args:
+        data: 解析后的 JSON 数据
+
+    Returns:
+        dict: 包含 total_failures 和 groups 的字典
+    
+AI_FingerPrint_UUID: 20260401-6BcgLEX7
+"""
+    error_summary = {
+        "total_failures": 0,
+        "groups": []
+    }
+
+    # 判断结果是否为 fail
+    if isinstance(data, dict) and data.get("Result") == "FAIL":
+
+        def find_fail_groups(data, parent_description=None):
+            """查找所有包含 FAIL 的 stepLists 组"""
+            groups = []
+            processed_count = 0
+
+            def traverse(obj, parent_desc=None):
+                nonlocal processed_count
+
+                if isinstance(obj, dict):
+                    # 检查是否是包含 stepLists 的字典
+                    if "stepLists" in obj:
+                        # 提取当前层级或父级的 description
+                        description = obj.get("Description", parent_desc or "")
+                        steplists = obj["stepLists"]
+
+                        # 检查这个组是否包含 FAIL
+                        def has_fail(item):
+                            if isinstance(item, dict):
+                                if item.get("Result") == "FAIL":
+                                    return True
+                                for v in item.values():
+                                    if has_fail(v):
+                                        return True
+                            elif isinstance(item, list):
+                                for sub_item in item:
+                                    if has_fail(sub_item):
+                                        return True
+                            return False
+
+                        # 如果该组包含 FAIL，则添加整个组的内容（包含 stepLists 的父级对象）
+                        if has_fail(steplists):
+                            group_info = {
+                                "group_id": "stepLists_group",
+                                "description": description,
+                                "content": obj  # 返回包含 stepLists 的整个对象
+                            }
+                            groups.append(group_info)
+                            processed_count += 1
+
+                    # 递归检查其他子节点
+                    for key, value in obj.items():
+                        if key not in ["Result", "Title"]:
+                            if key == "Description":
+                                traverse(value, value)
+                            else:
+                                traverse(value, parent_desc)
+
+                elif isinstance(obj, list):
+                    for item in obj:
+                        traverse(item)
+
+            traverse(data)
+            return groups, processed_count
+
+        groups, total_count = find_fail_groups(data)
+        error_summary["groups"] = groups
+        error_summary["total_failures"] = total_count
+
+    return error_summary
+
+
+def extract_error_summary_str(data):
+    """提取包含 FAIL 的组，返回格式化字符串
+
+    Args:
+        data: 解析后的 JSON 数据
+
+    Returns:
+        str: 格式化的错误摘要字符串
+    """
+    error_summary_dict = extract_error_summary(data)
+
+    if error_summary_dict["total_failures"] == 0:
+        return "未检测到失败项"
+
+    return json.dumps(error_summary_dict, ensure_ascii=False, indent=2)
+

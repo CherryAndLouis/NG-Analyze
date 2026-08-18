@@ -1,0 +1,239 @@
+[2026-05-21 02:02:59] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:02:59] [TestCase] [info] Index: 10.10.1.1
+Title: 创建IPv6地址池并进入IPv6地址池视图
+Level: 3
+Weight: 5
+Module: IPv6-DHCP-Server
+Type: FUN
+Design: 创建IPv6地址池并进入IPv6地址池视图
+Author: liujunlkf9712 2023/2/10
+Limitation: 用于CCmwV9
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/77f347dd/IPv6-DHCP-Server_20.1.7.18_14.topo.MIRROR_2/231684/30.1.7.18_IPv6-DHCP-Server/IPv6-DHCP-Server_20.1.7.18.10.10.1.1_14.tcl
+[2026-05-21 02:03:00] [Topology] [info] Name: DHCP_20.1.7.18_14.topo
+Description: DUT1   CmwV9Device
+DUT2   CmwV9Device 
+DUT3   CmwV9Device 
+DUT4   CmwV9Device 
+DUT5   CmwV9Device   
+
+link1, DUT1 PORT1, DUT2 PORT1
+link2, DUT2 PORT2, DUT3 PORT1
+link3, DUT3 PORT2, DUT4 PORT1
+link4, DUT3 PORT3, DUT4 PORT2
+link5, DUT4 PORT3, DUT5 PORT1
+Picture: ./topos/DHCP_20.1.7.18_14_20260521015549.png
+Map: DUT1 <===> DUT1 [10.144.42.27:20320]
+  PORT1 <----> Ten-GigabitEthernet2/0/6*
+DUT2 <===> DUT4 [10.144.42.27:20288]
+  PORT1 <----> Ten-GigabitEthernet2/0/3*
+  PORT2 <----> Ten-GigabitEthernet2/0/6*
+DUT3 <===> DUT2 [10.144.42.27:20336]
+  PORT1 <----> Ten-GigabitEthernet2/0/6*
+  PORT2 <----> Ten-GigabitEthernet2/0/9*
+  PORT3 <----> Ten-GigabitEthernet2/0/10*
+DUT4 <===> DUT5 [10.144.42.27:20304]
+  PORT3 <----> Ten-GigabitEthernet2/0/7*
+  PORT1 <----> Ten-GigabitEthernet2/0/4*
+  PORT2 <----> Ten-GigabitEthernet2/0/5*
+DUT5 <===> DUT3 [10.144.42.27:20272]
+  PORT1 <----> Ten-GigabitEthernet2/0/9*
+
+Alias: 
+[2026-05-21 02:03:03] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231684_42044199 成功！
+[2026-05-21 02:03:04] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-21 02:03:08] [Device] [info] DUT4 ( DUT5 ) : 登录设备 DUT5_231684_42044199 成功！
+[2026-05-21 02:03:09] [Device] [info] DUT4 ( DUT5 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:03:13] [Device] [info] DUT5 ( DUT3 ) : 登录设备 DUT3_231684_42044199 成功！
+[2026-05-21 02:03:14] [Device] [info] DUT5 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:03:17] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044199 成功！
+[2026-05-21 02:03:19] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:03:22] [Device] [info] DUT2 ( DUT4 ) : 登录设备 DUT4_231684_42044199 成功！
+[2026-05-21 02:03:24] [Device] [info] DUT2 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:03:24] [Device] [info] 设备版本信息:
+[2026-05-21 02:03:24] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT5: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:03:24] [Step] [info] Index: 1
+Description: 创建IPv6地址配置测试
+[2026-05-21 02:03:28] [GENERAL] [info] 02:03:28 : WAIT等待 3s...
+[2026-05-21 02:03:32] [GENERAL] [info] Custom check arguments expr [string first "ipv6 dhcp pool aaa" $command]== -1 passed!
+[2026-05-21 02:03:32] [Check] [info] Index: 1.1
+Description: DUT1默认情况下，在系统试图下执行display this和display this all，无法看到该命令行buildrun
+Result: passed
+[2026-05-21 02:03:34] [GENERAL] [info] 02:03:34 : WAIT等待 3s...
+[2026-05-21 02:03:40] [GENERAL] [info] 02:03:40 : WAIT等待 3s...
+[2026-05-21 02:03:44] [GENERAL] [info] Custom check arguments expr [string first "dhcp" $command]!= -1 && [string first "ipv6 dhcp pool aaa" $command1]!= -1 passed!
+[2026-05-21 02:03:44] [Check] [info] Index: 1.2
+Description: DUT1在系统试图下可以正常联想该命令行，帮助信息正确，命令行可以正常下发，buildrun和命令行下发时一致
+Result: passed
+[2026-05-21 02:03:45] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]ipv6 dhcp pool
+[2026-05-21 02:03:46] [GENERAL] [info] 02:03:46 : WAIT等待 3s...
+[2026-05-21 02:03:50] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]ipv6 dhcp pool 1111211112111121111211112111121111211112111121111211112111121111
+[2026-05-21 02:03:51] [GENERAL] [info] 02:03:51 : WAIT等待 3s...
+[2026-05-21 02:03:54] [GENERAL] [info] Custom check arguments expr [string first "Incomplete command found at '^' position" $command]!= -1 && [string first "Wrong parameter found at '^' position" $command1]!= -1 passed!
+[2026-05-21 02:03:54] [Check] [info] Index: 1.3
+Description: DUT1在系统试图下，创建地址池，地址池name长度为1~63，测试非法值，非法值，非法值包括字符串长度不合法和字符串中含有非法字符俩种情况，还需包括特殊字符的情况，特别需要转义符叠加的情况
+Result: passed
+[2026-05-21 02:03:56] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]ipv6 dhcp pool &#92;
+[2026-05-21 02:03:56] [GENERAL] [info] 02:03:56 : WAIT等待 3s...
+[2026-05-21 02:03:59] [GENERAL] [info] Custom check arguments expr [string first "Wrong parameter found at '^' position" $command]!= -1 passed!
+[2026-05-21 02:03:59] [Check] [info] Index: 1.4
+Description: DUT1在系统试图下，创建地址池，地址池name长度为1~63，测试非法值，非法值，非法值包括字符串长度不合法和字符串中含有非法字符俩种情况，还需包括特殊字符的情况，特别需要转义符叠加的情况
+Result: passed
+[2026-05-21 02:04:03] [GENERAL] [info] 02:04:03 : WAIT等待 3s...
+[2026-05-21 02:04:06] [GENERAL] [info] Custom check arguments expr [string first "ipv6 dhcp pool a" $command]!= -1 passed!
+[2026-05-21 02:04:06] [Check] [info] Index: 1.5
+Description: DUT1在系统试图下，创建地址池，地址池name长度为1~63，测试非法值，非法值，非法值包括字符串长度不合法和字符串中含有非法字符俩种情况，还需包括特殊字符的情况，特别需要转义符叠加的情况
+Result: passed
+[2026-05-21 02:04:11] [GENERAL] [info] 02:04:11 : WAIT等待 3s...
+[2026-05-21 02:04:14] [GENERAL] [info] Custom check arguments expr [string first "ipv6 dhcp pool aaaabaaaabaaaabaaaabaaaabaaaabaaaabaaaabaaaabaaaabaaaabaaaabaaa" $command]!= -1 passed!
+[2026-05-21 02:04:14] [Check] [info] Index: 1.6
+Description: DUT1在系统试图下，创建地址池，地址池name长度为1~63，测试非法值，非法值，非法值包括字符串长度不合法和字符串中含有非法字符俩种情况，还需包括特殊字符的情况，特别需要转义符叠加的情况
+Result: passed
+[2026-05-21 02:04:18] [GENERAL] [info] 02:04:18 : WAIT等待 3s...
+[2026-05-21 02:04:21] [GENERAL] [info] Custom check arguments expr [string first "ipv6 dhcp pool @" $command]!= -1 passed!
+[2026-05-21 02:04:21] [Check] [info] Index: 1.7
+Description: DUT1在系统试图下，创建地址池，地址池name长度为1~63，测试合法值包括字符串长度不合法和字符串中含有非法字符俩种情况，还需包括特殊字符的情况，特别需要转义符叠加的情况
+Result: passed
+[2026-05-21 02:04:25] [GENERAL] [info] 02:04:25 : WAIT等待 3s...
+[2026-05-21 02:04:28] [GENERAL] [info] Custom check arguments expr [string first "ipv6 dhcp pool 1!@#$%^&*(&*()__+=-cadw" $command]!= -1 passed!
+[2026-05-21 02:04:28] [Check] [info] Index: 1.8
+Description: DUT1在系统试图下，创建地址池，地址池name长度为1~63，测试合法值包括字符串长度不合法和字符串中含有非法字符俩种情况，还需包括特殊字符的情况，特别需要转义符叠加的情况
+Result: passed
+[2026-05-21 02:04:33] [GENERAL] [info] 02:04:33 : WAIT等待 3s...
+[2026-05-21 02:04:36] [GENERAL] [info] Custom check arguments expr [string first "ipv6 dhcp pool &#92;&#92;" $command]!= -1 passed!
+[2026-05-21 02:04:36] [Check] [info] Index: 1.9
+Description: DUT1在系统试图下，创建地址池，地址池name长度为1~63，测试合法值包括字符串长度不合法和字符串中含有非法字符俩种情况，还需包括特殊字符的情况，特别需要转义符叠加的情况
+Result: passed
+[2026-05-21 02:04:41] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:31:33] [GENERAL] [info] 02:31:33 : WAIT等待 3s...
+[2026-05-21 02:31:46] [GENERAL] [info] Custom check arguments expr [string first "The number of DHCPv6 pools has reached the upper limit" $command]!= -1 passed!
+[2026-05-21 02:31:46] [Check] [info] Index: 1.10
+Description: DUT1在系统试图下，创建满1024地址后，再次创建地址，提示已达到上限无法创建，去配置已存在地址池后，再次创建地址池，创建成功
+Result: passed
+[2026-05-21 02:31:51] [GENERAL] [info] 02:31:51 : WAIT等待 3s...
+[2026-05-21 02:31:54] [GENERAL] [info] Custom check arguments expr [string first "ipv6 dhcp pool aaa" $command]== -1 passed!
+[2026-05-21 02:31:54] [Check] [info] Index: 1.11
+Description: DUT1在系统试图下，undo命令去配置时，指定存在不存在地址池配置，下发正常，存在地址池能正确删除
+Result: passed
+[2026-05-21 02:31:54] [Step] [info] Index: 2
+Description: 创建IPv6地址功能和地址池的组合测试
+[2026-05-21 02:32:07] [GENERAL] [info] 02:32:07 : WAIT等待 10s...
+[2026-05-21 02:32:17] [GENERAL] [info] 02:32:17 : WAIT等待 3s...
+[2026-05-21 02:32:21] [GENERAL] [info] 02:32:21 : WAIT等待 3s...
+[2026-05-21 02:32:25] [GENERAL] [info] 02:32:25 : WAIT等待 3s...
+[2026-05-21 02:32:29] [GENERAL] [info] Custom check arguments expr [string first "Auto(C)" $command]!= -1 && [string first "The DHCPv6 pool aaa has online users" $command1]!= -1 failed!
+[2026-05-21 02:32:29] [Check] [info] Index: 2.1
+Description: 基于初始配置和组网，DUT1创建地址池，配置ipoe上线配置，RT1接口配置ipv6 address dhcp-alloc获取地址，分配地址后，DUT1上去配置该地址池，提示无法删除该地址池
+Result: failed
+[2026-05-21 02:32:29] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "检查$command,$command1"
+[2026-05-21 02:32:29] [GENERAL] [info] 测试调试信息：  检查<H3C>display ipv6 dhcp server ip-in-use
+
+Pool: aaa
+
+ IPv6 address            Hardware address     Type      Lease expiration
+
+ 1::1:0:0:2              d4be-7739-b380       Auto(C)   Jun 19 18:43:14 2026
+
+<H3C>,<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]undo ipv6 dhcp pool aaa
+
+[H3C]
+[2026-05-21 02:32:29] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+command: <H3C>display ipv6 dhcp server ip-in-use
+
+Pool: aaa
+
+ IPv6 address            Hardware address     Type      Lease expiration
+
+ 1::1:0:0:2              d4be-7739-b380       Auto(C)   Jun 19 18:43:14 2026
+
+<H3C>
+command1: <H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]undo ipv6 dhcp pool aaa
+
+[H3C]
+[2026-05-21 02:32:31] [GENERAL] [info] 02:32:31 : WAIT等待 6s...
+[2026-05-21 02:32:31] [GENERAL] [info] 02:32:31 : WAIT等待 3s...
+[2026-05-21 02:32:32] [GENERAL] [info] 02:32:32 : WAIT等待 3s...
+[2026-05-21 02:32:32] [Check] [info] Index: 2.2
+Description: 基于步骤2，RT1上去配置ipv6 address dhcp-alloc构造超期地址，DUT1上去配置该地址池，地址池删除成功，查看统计数据正常
+Result: skip
+[2026-05-21 02:32:32] [Check] [info] Index: 2.2
+Description: 基于步骤2，RT1上去配置ipv6 address dhcp-alloc构造超期地址，DUT1上去配置该地址池，地址池删除成功，查看统计数据正常
+Result: skip
+[2026-05-21 02:32:37] [GENERAL] [info] 02:32:37 : WAIT等待 6s...
+[2026-05-21 02:32:37] [GENERAL] [info] 02:32:37 : WAIT等待 3s...
+[2026-05-21 02:32:38] [GENERAL] [info] 02:32:38 : WAIT等待 3s...
+[2026-05-21 02:32:39] [Check] [info] Index: 2.3
+Description: 基于步骤3，在RT1其他接口配置的超期地址后，接口ipv6 address dhcp-alloc获取地址，构造冲突地址，DUT1上去配置该地址池，地址池删除成功，查看统计数据正常
+Result: skip
+[2026-05-21 02:32:39] [Check] [info] Index: 2.3
+Description: 基于步骤3，在RT1其他接口配置的超期地址后，接口ipv6 address dhcp-alloc获取地址，构造冲突地址，DUT1上去配置该地址池，地址池删除成功，查看统计数据正常
+Result: skip
+[2026-05-21 02:32:56] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:32:56] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:32:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:32:57] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:32:57] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:32:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:33:01] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:01] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:01] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:33:03] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 02:33:03] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:33:03] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:33:06] [GENERAL] [info] 逻辑设备 DUT5 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:06] [GENERAL] [info] 逻辑设备 DUT5 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:06] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:33:08] [GENERAL] [info] 逻辑设备 DUT5 kernel信息无变化，通过检查。
+[2026-05-21 02:33:08] [GENERAL] [info] 逻辑设备 DUT5 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:33:08] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:33:14] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:14] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:14] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:33:15] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:33:15] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:33:15] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:33:21] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:21] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:33:21] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:33:22] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:33:22] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:33:22] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:33:39] [GENERAL] [info] 
+[2026-05-21 02:33:39] [TestCase] [info] CHECK项执行时间: 0.077s
+[2026-05-21 02:33:39] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:33:39] [TestCase] [info] ERROR: 0
+WARNING: 4
+NOTICE: 0
+[2026-05-21 02:33:39] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:33:39] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:33:39] [Device] [info] 设备窗口日志:
+[2026-05-21 02:33:39] [Device] [info] DUT3: <a href="DUT2_231684_42044199_20260521020300.log" target="_blank">DUT2_231684_42044199_20260521020300</a><div>&nbsp;</div>
+DUT4: <a href="DUT5_231684_42044199_20260521020304.log" target="_blank">DUT5_231684_42044199_20260521020304</a><div>&nbsp;</div>
+DUT5: <a href="DUT3_231684_42044199_20260521020309.log" target="_blank">DUT3_231684_42044199_20260521020309</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42044199_20260521020314.log" target="_blank">DUT1_231684_42044199_20260521020314</a><div>&nbsp;</div>
+DUT2: <a href="DUT4_231684_42044199_20260521020319.log" target="_blank">DUT4_231684_42044199_20260521020319</a><div>&nbsp;</div>
+[2026-05-21 02:33:39] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-DHCP-Server_20.1.7.18.10.10.1.1_14_20260521020259.xml" target="_blank">TestMaster_IPv6-DHCP-Server_20.1.7.18.10.10.1.1_14_20260521020259</a><div>&nbsp;</div>
+[2026-05-21 02:33:39] [GENERAL] [info] TestCase End

@@ -1,0 +1,695 @@
+{% extends "base.html" %}
+
+{% block title %}管理统计报表 - 测试脚本看板{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 管理统计报表</h1>
+    <div class="header-actions">
+        <button class="btn btn-secondary" onclick="exportReport()">📥 导出报表</button>
+    </div>
+</div>
+
+<!-- 筛选条件 -->
+<div class="filter-section">
+    <div class="filter-row">
+        <div class="filter-item">
+            <label>时间范围</label>
+            <select id="timeRange" onchange="onTimeRangeChange()">
+                <option value="7">最近7天</option>
+                <option value="30" selected>最近30天</option>
+                <option value="90">最近90天</option>
+                <option value="custom">自定义</option>
+            </select>
+        </div>
+        <div class="filter-item custom-date" style="display: none;">
+            <label>开始日期</label>
+            <input type="date" id="startDate">
+        </div>
+        <div class="filter-item custom-date" style="display: none;">
+            <label>结束日期</label>
+            <input type="date" id="endDate">
+        </div>
+        <div class="filter-item">
+            <label>版本</label>
+            <select id="versionFilter">
+                <option value="">全部版本</option>
+                <option value="V9">V9</option>
+                <option value="B75">B75</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label>修改人</label>
+            <select id="assigneeFilter">
+                <option value="">全部人员</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <button class="btn btn-primary" onclick="loadStatistics()">查询</button>
+        </div>
+    </div>
+</div>
+
+<!-- 概览卡片 -->
+<div class="stats-cards">
+    <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-info">
+            <div class="stat-value" id="totalAssigned">-</div>
+            <div class="stat-label">总指派任务</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+            <div class="stat-value" id="totalCompleted">-</div>
+            <div class="stat-label">已完成任务</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">⏰</div>
+        <div class="stat-info">
+            <div class="stat-value" id="avgProcessTime">-</div>
+            <div class="stat-label">平均处理时长</div>
+        </div>
+    </div>
+    <div class="stat-card warning">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-info">
+            <div class="stat-value" id="overdueCount">-</div>
+            <div class="stat-label">超时任务</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-info">
+            <div class="stat-value" id="avgGerritTime">-</div>
+            <div class="stat-label">平均入库时长</div>
+        </div>
+    </div>
+</div>
+
+<!-- 图表区域 -->
+<div class="charts-section">
+    <div class="chart-container">
+        <h3>📊 任务处理时效趋势</h3>
+        <div id="processTimeChart" class="chart-placeholder">
+            <canvas id="processTimeCanvas"></canvas>
+        </div>
+    </div>
+    <div class="chart-container">
+        <h3>👥 人员任务处理统计</h3>
+        <div id="assigneeChart" class="chart-placeholder">
+            <canvas id="assigneeCanvas"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- 详细数据表格 -->
+<div class="data-section">
+    <div class="section-header">
+        <h3>📋 超时任务明细</h3>
+        <span class="badge badge-warning" id="overdueBadge">0</span>
+    </div>
+    <div class="table-container">
+        <table class="data-table" id="overdueTable">
+            <thead>
+                <tr>
+                    <th>脚本名称</th>
+                    <th>修改人</th>
+                    <th>指派时间</th>
+                    <th>截止时间</th>
+                    <th>超时天数</th>
+                    <th>当前状态</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="overdueTableBody">
+                <tr><td colspan="7" class="text-center">加载中...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="data-section">
+    <div class="section-header">
+        <h3>📈 Gerrit入库时间统计</h3>
+    </div>
+    <div class="table-container">
+        <table class="data-table" id="gerritTable">
+            <thead>
+                <tr>
+                    <th>脚本名称</th>
+                    <th>修改人</th>
+                    <th>开始修改时间</th>
+                    <th>Gerrit入库时间</th>
+                    <th>入库时长</th>
+                    <th>评审状态</th>
+                </tr>
+            </thead>
+            <tbody id="gerritTableBody">
+                <tr><td colspan="6" class="text-center">加载中...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.filter-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.filter-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-item label {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+}
+
+.filter-item select,
+.filter-item input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    min-width: 120px;
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-card.warning {
+    border-left: 4px solid #dc3545;
+}
+
+.stat-icon {
+    font-size: 32px;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #666;
+}
+
+.charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.chart-container h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.chart-placeholder {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.data-section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.section-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.badge-warning {
+    background: #dc3545;
+    color: white;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+.data-table tr:hover {
+    background: #f8f9fa;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-sm {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.overdue-days {
+    color: #dc3545;
+    font-weight: bold;
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    let processTimeChart = null;
+    let assigneeChart = null;
+    
+    // 页面加载
+    document.addEventListener('DOMContentLoaded', function() {
+        // 检查管理员权限
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (user.role !== 'admin') {
+            alert('您没有权限访问此页面');
+            window.location.href = '/';
+            return;
+        }
+        
+        // 设置默认日期
+        const endDate = new Date();
+        const startDate = new Date();
+        startDate.setDate(startDate.getDate() - 30);
+        document.getElementById('endDate').value = endDate.toISOString().split('T')[0];
+        document.getElementById('startDate').value = startDate.toISOString().split('T')[0];
+        
+        // 加载用户列表
+        loadUserOptions();
+        
+        // 加载统计数据
+        loadStatistics();
+    });
+    
+    // 时间范围变化
+    function onTimeRangeChange() {
+        const timeRange = document.getElementById('timeRange').value;
+        const customDates = document.querySelectorAll('.custom-date');
+        
+        if (timeRange === 'custom') {
+            customDates.forEach(el => el.style.display = 'flex');
+        } else {
+            customDates.forEach(el => el.style.display = 'none');
+            const days = parseInt(timeRange);
+            const endDate = new Date();
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - days);
+            document.getElementById('endDate').value = endDate.toISOString().split('T')[0];
+            document.getElementById('startDate').value = startDate.toISOString().split('T')[0];
+        }
+    }
+    
+    // 加载用户选项
+    async function loadUserOptions() {
+        try {
+            const response = await authFetch('/api/users/select-list');
+            if (!response) return;
+            
+            const data = await response.json();
+            if (data.success) {
+                const select = document.getElementById('assigneeFilter');
+                data.users.forEach(user => {
+                    const option = document.createElement('option');
+                    option.value = user.username;
+                    option.textContent = `${user.username} (${user.real_name})`;
+                    select.appendChild(option);
+                });
+            }
+        } catch (error) {
+            console.error('加载用户列表失败:', error);
+        }
+    }
+    
+    // 加载统计数据
+    async function loadStatistics() {
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        const version = document.getElementById('versionFilter').value;
+        const assignee = document.getElementById('assigneeFilter').value;
+        
+        try {
+            let url = `/api/statistics/summary?start_date=${startDate}&end_date=${endDate}`;
+            if (version) url += `&version=${version}`;
+            if (assignee) url += `&assignee=${encodeURIComponent(assignee)}`;
+            
+            const response = await authFetch(url);
+            if (!response) return;
+            
+            const data = await response.json();
+            if (data.success) {
+                updateOverviewCards(data.summary);
+                renderProcessTimeChart(data.trend);
+                renderAssigneeChart(data.assignee_stats);
+                renderOverdueTable(data.overdue_tasks);
+                renderGerritTable(data.gerrit_stats);
+            }
+        } catch (error) {
+            console.error('加载统计数据失败:', error);
+        }
+    }
+    
+    // 更新概览卡片
+    function updateOverviewCards(summary) {
+        document.getElementById('totalAssigned').textContent = summary.total_assigned || 0;
+        document.getElementById('totalCompleted').textContent = summary.total_completed || 0;
+        document.getElementById('avgProcessTime').textContent = summary.avg_process_time || '-';
+        document.getElementById('overdueCount').textContent = summary.overdue_count || 0;
+        document.getElementById('overdueBadge').textContent = summary.overdue_count || 0;
+        document.getElementById('avgGerritTime').textContent = summary.avg_gerrit_time || '-';
+    }
+    
+    // 渲染处理时效趋势图
+    function renderProcessTimeChart(trendData) {
+        const ctx = document.getElementById('processTimeCanvas').getContext('2d');
+        
+        if (processTimeChart) {
+            processTimeChart.destroy();
+        }
+        
+        if (!trendData || trendData.length === 0) {
+            document.getElementById('processTimeChart').innerHTML = '<div class="text-center">暂无数据</div>';
+            return;
+        }
+        
+        processTimeChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: trendData.map(d => d.date),
+                datasets: [{
+                    label: '平均处理时长(小时)',
+                    data: trendData.map(d => d.avg_hours),
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: '任务数量',
+                    data: trendData.map(d => d.count),
+                    borderColor: '#28a745',
+                    backgroundColor: 'transparent',
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: '处理时长(小时)'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: '任务数量'
+                        },
+                        grid: {
+                            drawOnChartArea: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    // 渲染人员统计图
+    function renderAssigneeChart(assigneeData) {
+        const ctx = document.getElementById('assigneeCanvas').getContext('2d');
+        
+        if (assigneeChart) {
+            assigneeChart.destroy();
+        }
+        
+        if (!assigneeData || assigneeData.length === 0) {
+            document.getElementById('assigneeChart').innerHTML = '<div class="text-center">暂无数据</div>';
+            return;
+        }
+        
+        // 只显示前10名
+        const topData = assigneeData.slice(0, 10);
+        
+        assigneeChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: topData.map(d => d.assignee),
+                datasets: [{
+                    label: '完成任务数',
+                    data: topData.map(d => d.completed),
+                    backgroundColor: '#28a745'
+                }, {
+                    label: '超时任务数',
+                    data: topData.map(d => d.overdue),
+                    backgroundColor: '#dc3545'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        stacked: false
+                    },
+                    y: {
+                        stacked: false,
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+    
+    // 渲染超时任务表格
+    function renderOverdueTable(tasks) {
+        const tbody = document.getElementById('overdueTableBody');
+        
+        if (!tasks || tasks.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center">暂无超时任务</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = tasks.map(task => {
+            const overdueDays = calculateOverdueDays(task.deadline);
+            return `
+                <tr>
+                    <td>${task.script_name}</td>
+                    <td>${task.assignee}</td>
+                    <td>${formatDateTime(task.assigned_at)}</td>
+                    <td>${formatDateTime(task.deadline)}</td>
+                    <td class="overdue-days">${overdueDays}天</td>
+                    <td><span class="badge badge-${task.status}">${getStatusText(task.status)}</span></td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" onclick="viewTask(${task.id})">查看</button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+    
+    // 渲染Gerrit统计表格
+    function renderGerritTable(stats) {
+        const tbody = document.getElementById('gerritTableBody');
+        
+        if (!stats || stats.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center">暂无数据</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = stats.map(item => `
+            <tr>
+                <td>${item.script_name}</td>
+                <td>${item.assignee}</td>
+                <td>${formatDateTime(item.start_time)}</td>
+                <td>${formatDateTime(item.merge_time)}</td>
+                <td>${item.duration_hours}小时</td>
+                <td><span class="badge badge-success">已入库</span></td>
+            </tr>
+        `).join('');
+    }
+    
+    // 计算超期天数
+    function calculateOverdueDays(deadline) {
+        if (!deadline) return 0;
+        const deadlineDate = new Date(deadline);
+        const now = new Date();
+        const diff = Math.floor((now - deadlineDate) / (1000 * 60 * 60 * 24));
+        return Math.max(0, diff);
+    }
+    
+    // 获取状态文本
+    function getStatusText(status) {
+        const statusMap = {
+            'pending': '待处理',
+            'in_progress': '处理中',
+            'completed': '已完成',
+            'cancelled': '已取消'
+        };
+        return statusMap[status] || status;
+    }
+    
+    // 格式化日期时间
+    function formatDateTime(dateStr) {
+        if (!dateStr) return '-';
+        const date = new Date(dateStr);
+        return date.toLocaleString('zh-CN');
+    }
+    
+    // 查看任务
+    function viewTask(taskId) {
+        window.open(`/task/${taskId}`, '_blank');
+    }
+    
+    // 导出报表
+    async function exportReport() {
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        const version = document.getElementById('versionFilter').value;
+        const assignee = document.getElementById('assigneeFilter').value;
+        
+        try {
+            let url = `/api/statistics/export?start_date=${startDate}&end_date=${endDate}`;
+            if (version) url += `&version=${version}`;
+            if (assignee) url += `&assignee=${encodeURIComponent(assignee)}`;
+            
+            const response = await authFetch(url);
+            if (!response) return;
+            
+            const blob = await response.blob();
+            const downloadUrl = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = `统计报表_${startDate}_${endDate}.xlsx`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(downloadUrl);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error('导出失败:', error);
+            alert('导出失败');
+        }
+    }
+</script>
+{% endblock %}

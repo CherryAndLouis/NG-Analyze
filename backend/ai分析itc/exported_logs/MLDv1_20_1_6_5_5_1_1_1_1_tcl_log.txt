@@ -1,0 +1,224 @@
+[2026-05-20 22:41:01] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:41:01] [TestCase] [info] Index: 20.1.6.5.5.1,20.1.6.5.5.2,20.1.6.5.5.3,20.1.6.5.5.4,20.1.6.5.5.5,20.1.6.5.5.10
+Title: MLDv1脚本整合1：满规格大流量转发下组播反复进行不同操作
+Level: 3
+Weight: 5
+Module: STRUNK
+Type: FUN
+Design: 满规格大流量转发下组播反复进行不同操作
+Author: limengzhuo 2022.5.10
+Limitation: CmwV7Device
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/69849aea/MLDv1_20.1.6.5_1.topo/231681/30.1.6.05_MLDv1/MLDv1_20.1.6.5.5.1_1_1_1.tcl
+[2026-05-20 22:41:01] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 22:41:01] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 22:41:01] [GENERAL] [info] Cannot find diagnosis file for current module "STRUNK",
+which is "/strunk.dwf"!
+[2026-05-20 22:41:01] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 22:41:01] [GENERAL] [info] 逻辑设备列表
+SMB DUT1 DUT2
+[2026-05-20 22:41:01] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 22:41:01] [GENERAL] [info] 逻辑连接设备列表
+SMB DUT1 DUT2
+[2026-05-20 22:41:01] [GENERAL] [info] 逻辑连接设备接口列表
+SMB {PORT1 PORT2} DUT1 {PORT3 PORT1 PORT2} DUT2 {PORT3 PORT1 PORT2}
+[2026-05-20 22:41:01] [GENERAL] [info] 逻辑连接接口地址列表
+SMB {PORT1 {} PORT2 {}} DUT1 {PORT2 {} PORT3 {} PORT1 {}} DUT2 {PORT1 {} PORT3 {} PORT2 {}}
+[2026-05-20 22:41:01] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT2 DUT2 PORT1} 1 {DUT1 PORT3 DUT2 PORT3} 2 {DUT1 PORT1 SMB PORT1} 3 {DUT2 PORT2 SMB PORT2}
+[2026-05-20 22:41:01] [GENERAL] [info] 逻辑连接名称列表
+0 Link1 1 Link2 2 Link3 3 Link4
+[2026-05-20 22:41:01] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {} 3 {}
+[2026-05-20 22:41:01] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 22:41:01] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 22:41:01] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 22:41:01] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)} {DUT1 PORT2 Ethernet(L3)} {DUT1 PORT3 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT2 PORT2 Ethernet(L3)} {DUT2 PORT3 Ethernet(L3)}"
+[2026-05-20 22:41:01] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 22:41:01] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 22:41:01] [GENERAL] [info] topo_find calling......
+[2026-05-20 22:41:01] [GENERAL] [info] topo_find called!
+[2026-05-20 22:41:01] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 22:41:03] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 22:41:03] [Topology] [info] Name: MLDv1_20.1.6.5_1.topo
+Description: DUT1        CmwV9Device
+DUT2 	    CmwV9Device
+SMB     TestInstrument
+Link1, DUT1 PORT2, DUT2 PORT1
+Link2, DUT1 PORT3, DUT2 PORT3
+Link3, DUT1 PORT1, SMB PORT1
+Link4, DUT2 PORT2, SMB PORT2
+Picture: ./topos/MLDv1_20.1.6.5_1_20260520224101.png
+Map: SMB <===> TestMaster_187_60 [10.141.187.60]
+  PORT1 <----> GigabitEthernet0/0/3/C*
+  PORT2 <----> GigabitEthernet0/0/4/C*
+DUT1 <===> DUT1 [10.141.187.204:20656,10.141.187.204:20657]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT1 <----> GigabitEthernet2/0/2*
+DUT2 <===> DUT2 [10.141.187.204:20672]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/2*
+
+Alias: 
+[2026-05-20 22:41:03] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 22:41:06] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041457_2 成功！
+[2026-05-20 22:41:11] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041457 成功！
+[2026-05-20 22:41:13] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 22:41:13] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "209.37.14.205/16 212A:3AE2:A3B1:303F:4B9D:2B35:5488:B162/64"
+[2026-05-20 22:41:13] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "145.38.233.1/16 2003:7B62::1/64"
+[2026-05-20 22:41:13] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "218.63.217.63/16 2B71:753E:4212:4167:D8EB:ED24:1011:C281/64"
+[2026-05-20 22:41:31] [GENERAL] [info] Config IP address 209.37.14.205/16 on interface Vlan-Interface2002.
+[2026-05-20 22:41:31] [GENERAL] [info] Config IP address 212A:3AE2:A3B1:303F:4B9D:2B35:5488:B162/64 on interface Vlan-Interface2002.
+[2026-05-20 22:41:34] [GENERAL] [info] Config IP address 145.38.233.1/16 on interface Vlan-Interface2004.
+[2026-05-20 22:41:34] [GENERAL] [info] Config IP address 2003:7B62::1/64 on interface Vlan-Interface2004.
+[2026-05-20 22:41:37] [GENERAL] [info] Config IP address 218.63.217.63/16 on interface Vlan-Interface2000.
+[2026-05-20 22:41:37] [GENERAL] [info] Config IP address 2B71:753E:4212:4167:D8EB:ED24:1011:C281/64 on interface Vlan-Interface2000.
+[2026-05-20 22:41:45] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 22:41:47] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 22:41:48] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 22:41:48] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 22:41:48] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 22:41:52] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42041457 成功！
+[2026-05-20 22:41:53] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 22:41:53] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT2" has configured as "209.37.0.1/16 212A:3AE2:A3B1:303F::1/64"
+[2026-05-20 22:41:53] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "218.63.0.1/16 2B71:753E:4212:4167::1/64"
+[2026-05-20 22:41:53] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "148.6.75.1/16 2003:D401::1/64"
+[2026-05-20 22:42:08] [GENERAL] [info] Config IP address 209.37.0.1/16 on interface Vlan-Interface2003.
+[2026-05-20 22:42:09] [GENERAL] [info] Config IP address 212A:3AE2:A3B1:303F::1/64 on interface Vlan-Interface2003.
+[2026-05-20 22:42:11] [GENERAL] [info] Config IP address 218.63.0.1/16 on interface Vlan-Interface2001.
+[2026-05-20 22:42:11] [GENERAL] [info] Config IP address 2B71:753E:4212:4167::1/64 on interface Vlan-Interface2001.
+[2026-05-20 22:42:14] [GENERAL] [info] Config IP address 148.6.75.1/16 on interface Vlan-Interface2005.
+[2026-05-20 22:42:14] [GENERAL] [info] Config IP address 2003:D401::1/64 on interface Vlan-Interface2005.
+[2026-05-20 22:42:23] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 22:42:23] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-20 22:42:23] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "145.38.233.2/16 2003:7B62::2/64"
+[2026-05-20 22:42:23] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "148.6.75.4/16 2003:D401::4/64"
+[2026-05-20 22:42:23] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-20 22:42:23] [Device] [info] 设备版本信息:
+[2026-05-20 22:42:23] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 22:42:23] [Step] [info] Index: 1
+Description: 1.配置MLD，30组ipv6流量下，反复进行不同操作
+[2026-05-20 22:45:18] [TestMaster] [warning] Wait for Send stop 120 timeout : 0/3
+[2026-05-20 22:47:28] [TestMaster] [warning] Wait for Send stop 120 timeout : 0/4
+[2026-05-20 22:47:28] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display mld interface $l3intf(DUT1,PORT2) verbose" -include "MLD is enabled" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld interface $l3intf(DUT1,PORT2) verbose" -include "MLD version: 1" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld interface $l3intf(DUT1,PORT2) verbose" -include "IPv6 multicast routing on this interface: Enabled" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld interface $l3intf(DUT1,PORT2) verbose" -include "MLD groups reported in total: 30" -checkreturn totallog12 passed!
+[2026-05-20 22:47:28] [Check] [info] Index: 1.1
+Description: 检查DUT1接口上mld配置和运行信息
+Result: passed
+[2026-05-20 22:47:33] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display mld group" -exclude "MLD groups in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -exclude "MLD groups reported in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -exclude "Group address: FF1E::101" -checkreturn groupaddlog11 &&  DUT1 CheckConfig -command "display mld group" -exclude "Group address: FF1E::11E" -checkreturn groupaddlog12 passed!
+[2026-05-20 22:47:33] [Check] [info] Index: 1.2
+Description: 检查暂停流量后，DUT1停止显示30组mld ipv6组播组加入
+Result: passed
+[2026-05-20 22:49:18] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display mld group" -include "MLD groups in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "MLD groups reported in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::101" -checkreturn groupaddlog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::11E" -checkreturn groupaddlog12 failed!
+[2026-05-20 22:49:18] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-20 22:49:29] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display mld group" -include "MLD groups in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "MLD groups reported in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::101" -checkreturn groupaddlog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::11E" -checkreturn groupaddlog12 failed!
+[2026-05-20 22:49:29] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-20 22:49:40] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display mld group" -include "MLD groups in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "MLD groups reported in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::101" -checkreturn groupaddlog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::11E" -checkreturn groupaddlog12 failed!
+[2026-05-20 22:49:40] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-20 22:49:53] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display mld group" -include "MLD groups in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "MLD groups reported in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::101" -checkreturn groupaddlog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::11E" -checkreturn groupaddlog12 failed!
+[2026-05-20 22:49:53] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-20 22:50:04] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display mld group" -include "MLD groups in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "MLD groups reported in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::101" -checkreturn groupaddlog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::11E" -checkreturn groupaddlog12 failed!
+[2026-05-20 22:50:04] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-20 22:50:16] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display mld group" -include "MLD groups in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "MLD groups reported in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::101" -checkreturn groupaddlog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::11E" -checkreturn groupaddlog12 failed!
+[2026-05-20 22:50:16] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-20 22:50:28] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display mld group" -include "MLD groups in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "MLD groups reported in total: 30" -checkreturn totallog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::101" -checkreturn groupaddlog11 &&  DUT1 CheckConfig -command "display mld group" -include "Group address: FF1E::11E" -checkreturn groupaddlog12 failed!
+[2026-05-20 22:50:28] [Check] [info] Index: 1.3
+Description: 再次检查DUT1显示30组mld ipv6组播组加入
+Result: failed
+[2026-05-20 22:50:28] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "再次检查DUT1显示30组mld ipv6组播组加入失败"
+[2026-05-20 22:50:28] [GENERAL] [info] 测试调试信息：  再次检查DUT1显示30组mld ipv6组播组加入失败
+[2026-05-20 22:50:28] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display mld group, screen: display mld groupMLD groups in total: 31 GigabitEthernet2/0/0(FE80::C286:1FF:FE23:15EE):  MLD groups reported in total: 31   Group address: FF05::2    Last reporter: FE80::205:12FF:FE01:0    Uptime: 00:00:56    Expires: 00:03:24   Group address: FF1E::101    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:47    Expires: 00:03:32   Group address: FF1E::102    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:48    Expires: 00:03:31   Group address: FF1E::103    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:54    Expires: 00:03:26   Group address: FF1E::104    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:48    Expires: 00:03:32   Group address: FF1E::105    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:47    Expires: 00:03:32   Group address: FF1E::106    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:53    Expires: 00:03:26   Group address: FF1E::107    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:54    Expires: 00:03:26   Group address: FF1E::108    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:49    Expires: 00:03:30   Group address: FF1E::109    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:47    Expires: 00:03:32   Group address: FF1E::10A    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:48    Expires: 00:03:31   Group address: FF1E::10B    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:53    Expires: 00:03:27   Group address: FF1E::10C    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:50    Expires: 00:03:30   Group address: FF1E::10D    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:52    Expires: 00:03:27   Group address: FF1E::10E    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:49    Expires: 00:03:30   Group address: FF1E::10F    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:47    Expires: 00:03:33   Group address: FF1E::110    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:53    Expires: 00:03:26   Group address: FF1E::111    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:48    Expires: 00:03:31                  Group address: FF1E::112    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:52    Expires: 00:03:27   Group address: FF1E::113    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:49    Expires: 00:03:30   Group address: FF1E::114    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:55    Expires: 00:03:25   Group address: FF1E::115    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:46    Expires: 00:03:33   Group address: FF1E::116    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:50    Expires: 00:03:29   Group address: FF1E::117    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:47    Expires: 00:03:32   Group address: FF1E::118    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:51    Expires: 00:03:28   Group address: FF1E::119    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:46    Expires: 00:03:33   Group address: FF1E::11A    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:49    Expires: 00:03:30   Group address: FF1E::11B    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:50    Expires: 00:03:29   Group address: FF1E::11C    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:50    Expires: 00:03:29   Group address: FF1E::11D    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:53    Expires: 00:03:27   Group address: FF1E::11E    Last reporter: FE80::FC38:34FF:FE34:E959    Uptime: 00:00:55    Expires: 00:03:25[H3C]}
+[2026-05-20 22:50:30] [Check] [info] Index: 1.4
+Description: 检查接口shutdown后DUT1显示30组mld ipv6组播组加入
+Result: skip
+[2026-05-20 22:50:32] [Check] [info] Index: 1.5
+Description: 检查DUT2 undo shutdown接口后，DUT1显示30组mld ipv6组播组加入
+Result: skip
+[2026-05-20 22:50:35] [Check] [info] Index: 1.6
+Description: 检查DUT2组加入接口将mld版本设置为v2后，检查DUT2设备接口版本信息
+Result: skip
+[2026-05-20 22:50:35] [Check] [info] Index: 1.7
+Description: 检查DUT2组加入接口将mld版本设置为v2后，DUT1显示30组mld ipv6组播组加入
+Result: skip
+[2026-05-20 22:50:35] [Check] [info] Index: 1.8
+Description: 检查DUT2组加入接口将mld版本设置为v2后，DUT2显示30组mld ipv6组播组加入
+Result: skip
+[2026-05-20 22:50:37] [Check] [info] Index: 1.9
+Description: 检查DUT2组加入接口将mld版本恢复成v1后，DUT2设备接口版本信息
+Result: skip
+[2026-05-20 22:50:37] [Check] [info] Index: 1.10
+Description: 检查DUT2组加入接口将mld version恢复成v1后，DUT1显示30组mld ipv6组播组加入
+Result: skip
+[2026-05-20 22:51:59] [Check] [info] Index: 1.11
+Description: DUT1 reset mld group，DUT1显示30组mld ipv6组播组加入
+Result: skip
+[2026-05-20 22:52:01] [Check] [info] Index: 1.12
+Description: 检查DUT1去使能全局组播能力后，DUT1显示30组mld ipv6组播组加入
+Result: skip
+[2026-05-20 22:52:03] [Check] [info] Index: 1.13
+Description: 检查DUT1重新使能全局组播能力后，DUT1显示30组mld ipv6组播组加入
+Result: skip
+[2026-05-20 22:52:06] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-mld]ssm-mapping GigabitEthernet0/0/4/C 2005
+[2026-05-20 22:52:07] [Check] [info] Index: 1.14
+Description: 检查更改DUT2中SSM-Mapping中的规则，DUT1表项是否仍存在
+Result: skip
+[2026-05-20 22:52:09] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-mld]undo ssm-mapping GigabitEthernet0/0/4/C
+[2026-05-20 22:52:11] [Check] [info] Index: 1.15
+Description: 检查去配置DUT2中SSM-Mapping中的规则，DUT1表项是否正常
+Result: skip
+[2026-05-20 22:53:05] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:53:05] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:53:05] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:53:05] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:53:06] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 22:53:08] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 22:53:08] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 22:53:08] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 22:53:08] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 22:53:08] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:53:13] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:53:13] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:53:13] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:53:15] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 22:53:15] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:53:15] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:53:21] [GENERAL] [info] 
+[2026-05-20 22:53:21] [TestCase] [info] CHECK项执行时间: 70.787s
+[2026-05-20 22:53:21] [TestCase] [info] 测试结论: NG
+[2026-05-20 22:53:21] [TestCase] [info] ERROR: 0
+WARNING: 8
+NOTICE: 0
+[2026-05-20 22:53:21] [TestCase] [info] 配置清除: Yes
+[2026-05-20 22:53:21] [TestCase] [info] 资源检查: Yes
+[2026-05-20 22:53:21] [Device] [info] 设备窗口日志:
+[2026-05-20 22:53:21] [Device] [info] DUT1: <a href="DUT1_231681_42041457_2_20260520224113.log" target="_blank">DUT1_231681_42041457_2_20260520224113</a><div>&nbsp;</div><a href="DUT1_231681_42041457_20260520224113.log" target="_blank">DUT1_231681_42041457_20260520224113</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231681_42041457_20260520224153.log" target="_blank">DUT2_231681_42041457_20260520224153</a><div>&nbsp;</div>
+[2026-05-20 22:53:21] [TestInstrument] [info] TestMaster: <a href="TestMaster_MLDv1_20.1.6.5.5.1_1_1_1_20260520224101.xml" target="_blank">TestMaster_MLDv1_20.1.6.5.5.1_1_1_1_20260520224101</a><div>&nbsp;</div>
+[2026-05-20 22:53:21] [GENERAL] [info] TestCase End

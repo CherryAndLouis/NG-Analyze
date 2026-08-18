@@ -1,0 +1,429 @@
+[2026-05-21 02:50:52] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:50:52] [TestCase] [info] Index: 20.1.3.14.2.1.3_1
+Title: 开启/关闭MAC VLAN功能
+Level: 2
+Weight: 4
+Module: MAC-Based-VLAN
+Type: FUN
+Design: 1、MAC-Based-VLAN_20.1.3.14.2.1.3_1_1_1
+                      2、MAC-Based-VLAN_20.1.3.14.2.2.1_1_1_1
+					  3、MAC-Based-VLAN_20.1.3.14.2.2.2_1_1_1
+					  4、MAC-Based-VLAN_20.1.3.14.2.5_1_1_1
+					  5、MAC-Based-VLAN_20.1.3.14.7.3_1_1_1
+Author: linhong kf3562 2015.11.28
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/a8bae607/MAC-Based-VLAN_20.1.3.14_1.topo/231684/30.1.3.14_Mac-Based-VLAN/MAC-Based-VLAN_20.1.3.14.merge1_1.tcl
+[2026-05-21 02:50:52] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:50:52] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:50:52] [GENERAL] [info] Cannot find diagnosis file for current module "MAC-Based-VLAN",
+which is "/mac-based-vlan.dwf"!
+[2026-05-21 02:50:52] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:50:52] [GENERAL] [info] 逻辑设备列表
+SMB DUT1
+[2026-05-21 02:50:52] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument DUT1 CmwV9Device
+[2026-05-21 02:50:52] [GENERAL] [info] 逻辑连接设备列表
+SMB DUT1
+[2026-05-21 02:50:52] [GENERAL] [info] 逻辑连接设备接口列表
+SMB {PORT1 PORT2} DUT1 {PORT1 PORT2}
+[2026-05-21 02:50:52] [GENERAL] [info] 逻辑连接接口地址列表
+SMB {PORT1 {} PORT2 {}} DUT1 {PORT1 {} PORT2 {}}
+[2026-05-21 02:50:52] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 SMB PORT1} 1 {DUT1 PORT2 SMB PORT2}
+[2026-05-21 02:50:52] [GENERAL] [info] 逻辑连接名称列表
+0 {} 1 {}
+[2026-05-21 02:50:52] [GENERAL] [info] 逻辑连接限制列表
+0 P2P 1 P2P
+[2026-05-21 02:50:52] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:50:52] [GENERAL] [info] topo_find called!
+[2026-05-21 02:50:52] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:50:54] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:50:54] [Topology] [info] Name: MAC-Based-VLAN_20.1.3.14_1.topo
+Description: DUT1     CmwV9Device
+SMB      TestInstrument
+DUT1 PORT1, SMB PORT1, P2P
+DUT1 PORT2, SMB PORT2, P2P
+Picture: ./topos/MAC-Based-VLAN_20.1.3.14_1_20260521025052.png
+Map: SMB <===> TestMaster_41_158 [10.144.41.158]
+  PORT1 <----> GigabitEthernet0/0/8/C*
+  PORT2 <----> GigabitEthernet0/0/7/C*
+DUT1 <===> DUT1 [10.144.41.156:20144]
+  PORT1 <----> Vlan-Interface2000*
+  PORT2 <----> Vlan-Interface2001*
+
+Alias: 
+[2026-05-21 02:50:54] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:50:57] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044385 成功！
+[2026-05-21 02:50:59] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:50:59] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "12.115.145.1/16 2003:5B98::1/64"
+[2026-05-21 02:50:59] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "149.139.193.3/16 2003:FCA2::3/64"
+[2026-05-21 02:51:12] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:51:12] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-21 02:51:12] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "12.115.145.2/16 2003:5B98::2/64"
+[2026-05-21 02:51:12] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "149.139.193.4/16 2003:FCA2::4/64"
+[2026-05-21 02:51:12] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-21 02:51:12] [Device] [info] 设备版本信息:
+[2026-05-21 02:51:12] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:51:12] [Step] [info] Index: 1
+Description: （测试步骤1、2）步骤1：DUT1上创建vlan 3002 、3003 、3004 ，PORT1接口配置为hybrid口，pvid为3004 ，允许vlan 3002 untag通过，
+    使能MAC VLAN功能，配置MAC VLAN表项，MAC地址为0-1-1 ，vlan为3002 ，掩码为ffff-ffff-0000 。PORT2接口配置为hybrid口，允许vlan 3002 untag通过。
+    配置静态MAC地址表项，MAC地址0-2-1 ，接口为DUT1的PORT2，vlan为3002 ；
+    步骤2：SMB.PORT1打入untag的报文，报文源MAC为0-1-1 ，目的MAC为0-2-1 ，源IP为1.1.1.1 ，根据报文的源MAC地址先模糊匹配MAC VLAN表项，有结果1，
+    即SMB.PORT2收到的流量与SMB.PORT1发出的流量速率相同
+[2026-05-21 02:51:14] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-21 02:51:14] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-21 02:51:14] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port link-type hybrid
+[2026-05-21 02:51:14] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-21 02:51:16] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port hybrid vlan  1
+[2026-05-21 02:51:16] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:51:18] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-21 02:51:18] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-21 02:51:18] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port link-type hybrid
+[2026-05-21 02:51:18] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-21 02:51:21] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port hybrid vlan  1
+[2026-05-21 02:51:21] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:51:25] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid pvid vlan 3004
+[2026-05-21 02:51:25] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridPvid >> Command has been executed failed !
+[2026-05-21 02:51:26] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:51:26] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:51:28] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3004 untagged
+[2026-05-21 02:51:28] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:51:29] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]mac-vlan enable
+[2026-05-21 02:51:29] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanState >> Command has been executed failed !
+[2026-05-21 02:51:31] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]mac-vlan trigger enable
+[2026-05-21 02:51:31] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanTrigerState >> Command has been executed failed !
+[2026-05-21 02:51:32] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port pvid forbidden
+[2026-05-21 02:51:32] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setPortPvidForbiddenState >> Command has been executed failed !
+[2026-05-21 02:51:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid pvid vlan 3004
+[2026-05-21 02:51:35] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridPvid >> Command has been executed failed !
+[2026-05-21 02:51:37] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 3004 untagged
+[2026-05-21 02:51:37] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:51:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:51:38] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:51:40] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3004 tagged
+[2026-05-21 02:51:40] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:51:41] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]mac-address static 0000-0002-0001 interface Vlan-Interface2001 vlan 3002
+[2026-05-21 02:51:41] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addMACEntry >> Command has been executed failed !
+[2026-05-21 02:51:41] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 1!No check of this step will be implement!
+[2026-05-21 02:51:41] [Step] [info] Index: 2
+Description: （测试步骤3）PORT1接口去使能MAC VLAN功能，有结果2，即SMB.PORT2收到流量为0
+[2026-05-21 02:51:43] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo mac-vlan enable
+[2026-05-21 02:51:43] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanState >> Command has been executed failed !
+[2026-05-21 02:51:43] [GENERAL] [info] 02:51:43 : WAIT等待 10s...
+[2026-05-21 02:51:53] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 2!No check of this step will be implement!
+[2026-05-21 02:51:53] [Step] [info] Index: 3
+Description: （测试步骤4）DUT1上创建vlan 3005 ，配置VLAN 3005 与指定的IP子网1.1.1.0 关联，配置PORT1与子网VLAN 3005 关联，PORT1允许
+    子网VLAN 3005 untag通过， PORT2允许子网VLAN 3005 tag通过，有结果3，即SMB.PORT2收到的报文速率和SMB.PORT1发出的报文速率相同，
+    抓取报文看到VLAN Tag中VLAN ID为3005 （是否带tag由PORT2的配置决定）
+[2026-05-21 02:51:56] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid ip-subnet-vlan vlan 3005
+[2026-05-21 02:51:56] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addPortHybridIpsubnetvlan >> Command has been executed failed !
+[2026-05-21 02:51:57] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3005 untagged
+[2026-05-21 02:51:57] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:51:59] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3005 tagged
+[2026-05-21 02:51:59] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:51:59] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 3!No check of this step will be implement!
+[2026-05-21 02:51:59] [Step] [info] Index: 4
+Description: （测试步骤5）使能MAC VLAN，有结果4，即SMB.PORT2收到的流量与SMB.PORT1发出的流量速率相同，抓取报文不带VLAN Tag
+[2026-05-21 02:52:01] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]mac-vlan enable
+[2026-05-21 02:52:01] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanState >> Command has been executed failed !
+[2026-05-21 02:52:01] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 4!No check of this step will be implement!
+[2026-05-21 02:52:01] [Step] [info] Index: 5
+Description: （测试步骤6）配置VLAN 3005 与ipv4协议模板关联，配置PORT1与协议VLAN 3005 关联，有结果4，即SMB.PORT2收到的流量与
+    SMB.PORT1发出的流量速率相同，抓取报文不带VLAN Tag
+[2026-05-21 02:52:06] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid protocol-vlan vlan 3005 2
+[2026-05-21 02:52:06] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addPortHybridProtocolvlan >> Command has been executed failed !
+[2026-05-21 02:52:06] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 5!No check of this step will be implement!
+[2026-05-21 02:52:06] [Step] [info] Index: 6
+Description: （测试步骤7）去使能MAC VLAN，有结果3，即SMB.PORT2收到的报文速率和SMB.PORT1发出的报文速率相同，抓取报文看到VLAN Tag中VLAN ID为3005
+     （是否带tag由PORT2的配置决定）
+[2026-05-21 02:52:08] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo mac-vlan enable
+[2026-05-21 02:52:08] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanState >> Command has been executed failed !
+[2026-05-21 02:52:08] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 6!No check of this step will be implement!
+[2026-05-21 02:52:08] [Step] [info] Index: 7
+Description: （测试步骤8）去使能port1与子网VLAN 3005 关联，有结果3，即SMB.PORT2收到的报文速率和SMB.PORT1发出的报文速率相同，
+    抓取报文看到VLAN Tag中VLAN ID为3005 （是否带tag由PORT2的配置决定）
+[2026-05-21 02:52:09] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port hybrid ip-subnet-vlan vlan 3005
+[2026-05-21 02:52:09] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removePortHybridIpsubnetvlan >> Command has been executed failed !
+[2026-05-21 02:52:09] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 7!No check of this step will be implement!
+[2026-05-21 02:52:09] [Step] [info] Index: 8
+Description: （测试步骤9）去使能PORT1与协议VLAN 3005 关联，有结果2，即SMB.PORT2收到流量为0
+[2026-05-21 02:52:11] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port hybrid protocol-vlan vlan 3005 2
+[2026-05-21 02:52:11] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removePortHybridProtocolvlan >> Command has been executed failed !
+[2026-05-21 02:52:11] [GENERAL] [info] 02:52:11 : WAIT等待 10s...
+[2026-05-21 02:52:21] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 8!No check of this step will be implement!
+[2026-05-21 02:52:21] [Step] [info] Index: 9
+Description: （测试步骤1、2）步骤1：DUT1上创建vlan 3002 、3003 、3004 ，PORT1接口配置为hybrid口，pvid为3004 ，允许vlan 3004 untag通过，
+    使能MAC VLAN功能，使能端口动态触发加入MAC VLAN，配置MAC VLAN表项，MAC地址为0-1-1 ，vlan为3002 ，掩码为ffff-ffff-ffff 。PORT2接口配置为hybrid口，
+    允许vlan 3002 untag通过，允许vlan 3004 tag通过。配置静态MAC地址表项，MAC地址0-2-1 ，接口为DUT1的PORT2，vlan为3002 ；
+    步骤2：SMB.PORT1打入untag的报文，报文源MAC为0-1-1 ，目的MAC为0-2-1 ，有结果1，
+    即SMB.PORT2收到的流量与SMB.PORT1发出的流量速率相同，抓取报文不带vlan tag。查看接口PORT1，允许VLAN 3002 untag通过
+[2026-05-21 02:52:22] [GENERAL] [info] Custom check arguments DUT1 getVlanInfo -vlanid $vlanID2 -untagport untagport
+            
+            #删除可能存在的多余的{ }
+            set untagport [string trim $untagport "{ }"]
+            
+            #获取端口的全写形式
+            set untagportList ""
+            foreach port $untagport {
+                lappend untagportList [CDevice::IntfTypeComplete $port]
+            }
+           
+            expr [lsearch $untagportList $intf(DUT1,PORT1)]!=-1 failed!
+[2026-05-21 02:52:22] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:52:28] [GENERAL] [info] Custom check arguments DUT1 getVlanInfo -vlanid $vlanID2 -untagport untagport
+            
+            #删除可能存在的多余的{ }
+            set untagport [string trim $untagport "{ }"]
+            
+            #获取端口的全写形式
+            set untagportList ""
+            foreach port $untagport {
+                lappend untagportList [CDevice::IntfTypeComplete $port]
+            }
+           
+            expr [lsearch $untagportList $intf(DUT1,PORT1)]!=-1 failed!
+[2026-05-21 02:52:28] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:52:34] [GENERAL] [info] Custom check arguments DUT1 getVlanInfo -vlanid $vlanID2 -untagport untagport
+            
+            #删除可能存在的多余的{ }
+            set untagport [string trim $untagport "{ }"]
+            
+            #获取端口的全写形式
+            set untagportList ""
+            foreach port $untagport {
+                lappend untagportList [CDevice::IntfTypeComplete $port]
+            }
+           
+            expr [lsearch $untagportList $intf(DUT1,PORT1)]!=-1 failed!
+[2026-05-21 02:52:34] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:52:40] [GENERAL] [info] Custom check arguments DUT1 getVlanInfo -vlanid $vlanID2 -untagport untagport
+            
+            #删除可能存在的多余的{ }
+            set untagport [string trim $untagport "{ }"]
+            
+            #获取端口的全写形式
+            set untagportList ""
+            foreach port $untagport {
+                lappend untagportList [CDevice::IntfTypeComplete $port]
+            }
+           
+            expr [lsearch $untagportList $intf(DUT1,PORT1)]!=-1 failed!
+[2026-05-21 02:52:40] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:52:46] [GENERAL] [info] Custom check arguments DUT1 getVlanInfo -vlanid $vlanID2 -untagport untagport
+            
+            #删除可能存在的多余的{ }
+            set untagport [string trim $untagport "{ }"]
+            
+            #获取端口的全写形式
+            set untagportList ""
+            foreach port $untagport {
+                lappend untagportList [CDevice::IntfTypeComplete $port]
+            }
+           
+            expr [lsearch $untagportList $intf(DUT1,PORT1)]!=-1 failed!
+[2026-05-21 02:52:46] [Check] [info] Index: 9.1
+Description: display vlan 3002 显示允许VLAN 3002 untag通过的端口有Vlan-Interface2000
+Result: failed
+[2026-05-21 02:52:46] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "display vlan $vlanID2 显示允许VLAN $vlanID2 untag通过的端口有$untagportList"
+[2026-05-21 02:52:46] [GENERAL] [info] 测试调试信息：  display vlan 3002 显示允许VLAN 3002 untag通过的端口有None
+[2026-05-21 02:52:46] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUT1,PORT1): Vlan-Interface2000
+vlanID2: 3002
+untagport: None
+port: None
+untagportList: None
+[2026-05-21 02:52:46] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: display vlan 3002, screen: display vlan 3002 VLAN ID: 3002 VLAN type: Static Route interface: Not configured Description: VLAN 3002 Name: VLAN 3002 Tagged ports:       None Untagged ports:     None<H3C>}
+[2026-05-21 02:52:46] [Step] [info] Index: 10
+Description: （测试步骤3）PORT1接口去使能MAC VLAN功能，有结果2，即配置失败，提示错误信息
+[2026-05-21 02:52:46] [Check] [info] Index: 10.1
+Description: 在PORT1接口去使能MAC VLAN功能，有提示错误信息Please disable MAC VLAN trigger first
+Result: skip
+[2026-05-21 02:52:46] [Step] [info] Index: 11
+Description: （测试步骤4）PORT1接口关闭端口动态触发加入MAC VLAN功能，有结果3，即SMB.PORT2收到流量为0
+[2026-05-21 02:52:48] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo mac-vlan trigger enable
+[2026-05-21 02:52:48] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanTrigerState >> Command has been executed failed !
+[2026-05-21 02:52:48] [GENERAL] [info] 02:52:48 : WAIT等待 10s...
+[2026-05-21 02:52:48] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 11!No check of this step will be implement!
+[2026-05-21 02:52:48] [Step] [info] Index: 12
+Description: （测试步骤5）PORT1接口使能端口动态触发加入MAC VLAN功能，有结果1，即SMB.PORT2收到的流量与SMB.PORT1发出的流量速率相同，
+    抓取报文不带vlan tag。查看接口PORT1，允许VLAN 3002 untag通过
+[2026-05-21 02:52:50] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]mac-vlan trigger enable
+[2026-05-21 02:52:50] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanTrigerState >> Command has been executed failed !
+[2026-05-21 02:52:50] [Check] [info] Index: 12.1
+Description: display vlan 3002 显示允许VLAN 3002 untag通过的端口有Vlan-Interface2000
+Result: skip
+[2026-05-21 02:52:50] [Step] [info] Index: 13
+Description: （测试步骤6）指定MAC地址为0-1-1 删除MAC VLAN表项，配置MAC VLAN表项，MAC地址为0-1-1 ，vlan为3003 ，掩码为ffff-ffff-ffff ，
+    有结果3，即SMB.PORT2收到流量为0
+[2026-05-21 02:52:52] [GENERAL] [info] 02:52:52 : WAIT等待 10s...
+[2026-05-21 02:52:52] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 13!No check of this step will be implement!
+[2026-05-21 02:52:52] [Step] [info] Index: 14
+Description: （测试步骤7）指定MAC地址为0-1-1 删除MAC VLAN表项，配置MAC VLAN表项，MAC地址为0-1-1 ，vlan为3003 ，掩码为ffff-ffff-0000 ，
+    有结果3，即SMB.PORT2收到流量为0
+[2026-05-21 02:52:55] [GENERAL] [info] 02:52:55 : WAIT等待 10s...
+[2026-05-21 02:52:55] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 14!No check of this step will be implement!
+[2026-05-21 02:52:55] [Step] [info] Index: 15
+Description: （测试步骤8）SMB.PORT1停止流量，修改流量为tag 3004 ，其他不改变，SMB.PORT1打入流量，有结果4，即SMB.PORT1打入的流量被
+    加上vlan 3004 的tag，在vlan 3004 内转发
+[2026-05-21 02:52:55] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 15!No check of this step will be implement!
+[2026-05-21 02:52:55] [Step] [info] Index: 16
+Description: （测试步骤1、2）步骤1：DUT1上创建vlan 3002 、3003 、3004 ，PORT1接口配置为hybrid口，pvid为3004 ，
+    使能MAC VLAN功能，使能端口动态触发加入MAC VLAN，使能PVID禁止功能。配置MAC VLAN表项，MAC地址为0-1-1 ，vlan为3002 ，掩码为ffff-ffff-ffff 。
+    PORT2接口配置为hybrid口，pvid为3004 ，允许vlan 3002 、3004 untag通过 ；
+    步骤2：SMB.PORT1打入untag的报文，报文源MAC为0-1-1 ，有结果1，
+    即查看接口PORT1，允许VLAN 3002 untag通过。SMB.PORT2收到的报文速率和SMB.PORT1发出的报文速率相同，抓取报文不带vlan tag
+[2026-05-21 02:52:56] [Check] [info] Index: 16.1
+Description: display vlan 3002 显示允许VLAN 3002 untag通过的端口有Vlan-Interface2000
+Result: skip
+[2026-05-21 02:52:56] [Step] [info] Index: 17
+Description: （测试步骤3）SMB.PORT1停止打流，修改报文源MAC为0-1-2 ，untag打入流量，有结果2，SMB.PORT2收到流量为0
+[2026-05-21 02:52:56] [GENERAL] [info] 02:52:56 : WAIT等待 10s...
+[2026-05-21 02:52:56] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 17!No check of this step will be implement!
+[2026-05-21 02:52:56] [Step] [info] Index: 18
+Description: （测试步骤4）SMB.PORT1停止打流，修改报文带tag 3004 ，源MAC为0-1-2 ，打入流量，有结果2，SMB.PORT2收到流量为0
+[2026-05-21 02:52:56] [GENERAL] [info] 02:52:56 : WAIT等待 10s...
+[2026-05-21 02:52:56] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 18!No check of this step will be implement!
+[2026-05-21 02:52:56] [Step] [info] Index: 19
+Description: （测试步骤5）PORT1接口去使能PVID禁止功能，允许vlan 3004 untag通过，SMB.PORT1停止打流，打入untag的报文，报文源MAC为0-1-2 ，有结果3，
+    SMB.PORT2收到的报文速率和SMB.PORT1发出的报文速率相同，抓取报文不带vlan tag
+[2026-05-21 02:52:58] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port pvid forbidden
+[2026-05-21 02:52:58] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setPortPvidForbiddenState >> Command has been executed failed !
+[2026-05-21 02:53:00] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3004 untagged
+[2026-05-21 02:53:00] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:00] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 19!No check of this step will be implement!
+[2026-05-21 02:53:00] [Step] [info] Index: 20
+Description: （测试步骤6）SMB.PORT1停止打流，打入报文带tag 3004 ，源MAC为0-1-2 ，有结果3，
+    SMB.PORT2收到的报文速率和SMB.PORT1发出的报文速率相同，抓取报文不带vlan tag
+[2026-05-21 02:53:00] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 20!No check of this step will be implement!
+[2026-05-21 02:53:00] [Step] [info] Index: 21
+Description: （测试步骤3）DUT1上创建vlan 3005 ，配置VLAN 3005 与指定的IP子网1.1.1.0 关联，配置PORT1与子网VLAN 3005 关联，PORT1允许
+    子网VLAN 3005 untag通过， PORT2允许子网VLAN 3005 tag通过，有结果1，即SMB.PORT2收到的报文速率和SMB.PORT1发出的报文速率相同，抓取报文不带vlan tag
+[2026-05-21 02:53:03] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid ip-subnet-vlan vlan 3005
+[2026-05-21 02:53:03] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::addPortHybridIpsubnetvlan >> Command has been executed failed !
+[2026-05-21 02:53:05] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3005 untagged
+[2026-05-21 02:53:05] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:07] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3005 tagged
+[2026-05-21 02:53:07] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:07] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 21!No check of this step will be implement!
+[2026-05-21 02:53:07] [Step] [info] Index: 22
+Description: （测试步骤4）修改PORT1接口优先根据IP子网来匹配VLAN，有结果2，即SMB.PORT2收到的报文速率和SMB.PORT1发出的报文速率相同，
+    抓取报文看到vlan tag中vlan id为3005
+[2026-05-21 02:53:08] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]vlan precedence ip-subnet-vlan
+[2026-05-21 02:53:08] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setVlanPrecedence >> Command has been executed failed !
+[2026-05-21 02:53:09] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 22!No check of this step will be implement!
+[2026-05-21 02:53:09] [Step] [info] Index: 23
+Description: （测试步骤5）删除PORT1接口的VLAN优先匹配方式，有结果1，即SMB.PORT2收到的报文速率和SMB.PORT1发出的报文速率相同，抓取报文不带vlan tag
+[2026-05-21 02:53:10] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]vlan precedence mac-vlan
+[2026-05-21 02:53:10] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setVlanPrecedence >> Command has been executed failed !
+[2026-05-21 02:53:10] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 23!No check of this step will be implement!
+[2026-05-21 02:53:10] [Step] [info] Index: 24
+Description: （测试步骤1、2）步骤1：DUT1上创建vlan 3002 、3003 ，PORT1接口配置为hybrid口，PVID为3003 ，允许vlan 3002 untag通过，
+    使能MAC VLAN功能，配置MAC VLAN表项，MAC地址为0-1-1 ，vlan为3002 。PORT2接口配置为hybrid口，允许vlan 3002 untag通过，未配置允许vlan 3003 通过；
+    步骤2：SMB.PORT1打入untag的报文，报文源MAC为0-1-1 ，目的MAC为0-2-1 ，据报文的源MAC地址匹配MAC VLAN表项，有结果1，
+    即SMB.PORT2收到的流量与SMB.PORT1发出的流量速率相同
+[2026-05-21 02:53:12] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid pvid vlan 3003
+[2026-05-21 02:53:12] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridPvid >> Command has been executed failed !
+[2026-05-21 02:53:14] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:53:14] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:15] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]mac-vlan enable
+[2026-05-21 02:53:15] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanState >> Command has been executed failed !
+[2026-05-21 02:53:19] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:53:19] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:19] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 24!No check of this step will be implement!
+[2026-05-21 02:53:19] [Step] [info] Index: 25
+Description: （测试步骤3）删除VLAN 3002 ，有结果2，即VLAN删除成功，查看MAC VLAN表项仍然存在，SMB.PORT2收到流量为0
+[2026-05-21 02:53:20] [Check] [info] Index: 25.1
+Description: VLAN 3002 删除成功，display vlan 3002 查看不到VLAN 3002
+Result: skip
+[2026-05-21 02:53:20] [Check] [info] Index: 25.2
+Description: display mac-vlan mac-address 0-1-1 mask ffff-ffff-ffff 显示MAC VLAN表项存在，表项的
+        MAC地址为0-1-1 ，掩码为ffff-ffff-ffff ，VLAN ID为3002 ，Dot1q为0 ，State为S
+Result: skip
+[2026-05-21 02:53:20] [GENERAL] [info] 02:53:20 : WAIT等待 10s...
+[2026-05-21 02:53:20] [Step] [info] Index: 26
+Description: （测试步骤4）创建vlan 3002 ，配置PORT1、PORT2接口允许vlan 3002 untag通过，有结果1，
+    即SMB.PORT2收到的流量与SMB.PORT1发出的流量速率相同
+[2026-05-21 02:53:23] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:53:23] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:25] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:53:25] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:25] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 26!No check of this step will be implement!
+[2026-05-21 02:53:25] [Step] [info] Index: 27
+Description: （测试步骤1、2）步骤1：DUT1上创建vlan 3002 、3003 ，PORT1接口配置为hybrid口，PVID为3003 ，允许vlan 3002 untag通过，
+    使能MAC VLAN功能，配置MAC VLAN表项，MAC地址为0-1-1 ，vlan为3002 。PORT2接口配置为hybrid口，允许vlan 3002 untag通过，未配置允许vlan 3003 通过；
+    步骤2：SMB.PORT1打入untag的报文，报文源MAC为0-1-1 ，目的MAC为0-2-1 ，据报文的源MAC地址匹配MAC VLAN表项，有结果1，
+    即SMB.PORT2收到的流量与SMB.PORT1发出的流量速率相同
+[2026-05-21 02:53:29] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid pvid vlan 3003
+[2026-05-21 02:53:29] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridPvid >> Command has been executed failed !
+[2026-05-21 02:53:30] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:53:30] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:32] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]mac-vlan enable
+[2026-05-21 02:53:32] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanState >> Command has been executed failed !
+[2026-05-21 02:53:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:53:35] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:35] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 27!No check of this step will be implement!
+[2026-05-21 02:53:35] [Step] [info] Index: 28
+Description: （测试步骤3）删除VLAN 3002 ，有结果2，即VLAN删除成功，查看MAC VLAN表项仍然存在，SMB.PORT2收到流量为0
+[2026-05-21 02:53:36] [Check] [info] Index: 28.1
+Description: VLAN 3002 删除成功，display vlan 3002 查看不到VLAN 3002
+Result: skip
+[2026-05-21 02:53:36] [Check] [info] Index: 28.2
+Description: display mac-vlan mac-address 0-1-1 mask ffff-ffff-ffff 显示MAC VLAN表项存在，表项的
+        MAC地址为0-1-1 ，掩码为ffff-ffff-ffff ，VLAN ID为3002 ，Dot1q为0 ，State为S
+Result: skip
+[2026-05-21 02:53:36] [GENERAL] [info] 02:53:36 : WAIT等待 10s...
+[2026-05-21 02:53:36] [Step] [info] Index: 29
+Description: （测试步骤4）创建vlan 3002 ，配置PORT1、PORT2接口允许vlan 3002 untag通过，有结果1，
+    即SMB.PORT2收到的流量与SMB.PORT1发出的流量速率相同
+[2026-05-21 02:53:39] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:53:39] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:40] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  3002 untagged
+[2026-05-21 02:53:40] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:44] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo mac-vlan trigger enable
+[2026-05-21 02:53:44] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanTrigerState >> Command has been executed failed !
+[2026-05-21 02:53:45] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo mac-vlan enable
+[2026-05-21 02:53:45] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfMacVlanState >> Command has been executed failed !
+[2026-05-21 02:53:46] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo mac-address 0000-0002-0001 interface Vlan-Interface2001 vlan 3002
+[2026-05-21 02:53:46] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeMACEntry >> Command has been executed failed !
+[2026-05-21 02:53:48] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port hybrid vlan  3002 3005
+[2026-05-21 02:53:49] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:51] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port hybrid vlan  3002 3005 3004
+[2026-05-21 02:53:51] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:53:52] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port hybrid pvid
+[2026-05-21 02:53:52] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntfHybridPvid >> Command has been executed failed !
+[2026-05-21 02:53:54] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port hybrid pvid
+[2026-05-21 02:53:54] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntfHybridPvid >> Command has been executed failed !
+[2026-05-21 02:54:02] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  1 untagged
+[2026-05-21 02:54:02] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:54:03] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]port hybrid vlan  1 untagged
+[2026-05-21 02:54:03] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfHybridVlan >> Command has been executed failed !
+[2026-05-21 02:54:05] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-21 02:54:05] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-21 02:54:06] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-21 02:54:06] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-21 02:54:06] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 29!No check of this step will be implement!
+[2026-05-21 02:54:11] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:54:11] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:54:11] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:54:13] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:54:13] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:54:13] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:54:16] [GENERAL] [info] 
+[2026-05-21 02:54:16] [TestCase] [info] CHECK项执行时间: 24.033s
+[2026-05-21 02:54:16] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:54:16] [TestCase] [info] ERROR: 0
+WARNING: 116
+NOTICE: 23
+[2026-05-21 02:54:16] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:54:16] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:54:16] [Device] [info] 设备窗口日志:
+[2026-05-21 02:54:16] [Device] [info] DUT1: <a href="DUT1_231684_42044385_20260521025059.log" target="_blank">DUT1_231684_42044385_20260521025059</a><div>&nbsp;</div>
+[2026-05-21 02:54:16] [TestInstrument] [info] TestMaster: <a href="TestMaster_MAC-Based-VLAN_20.1.3.14.merge1_1_20260521025052.xml" target="_blank">TestMaster_MAC-Based-VLAN_20.1.3.14.merge1_1_20260521025052</a><div>&nbsp;</div>
+[2026-05-21 02:54:16] [GENERAL] [info] TestCase End

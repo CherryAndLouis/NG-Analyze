@@ -1,0 +1,123 @@
+[2026-05-20 23:39:27] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:39:27] [TestCase] [info] Index: 20.1.2.36.2.1.5_1
+Title: 背压对TAG报文是否生效
+Level: 2
+Weight: 2
+Module: FlowControl
+Type: FUN
+Design: 1、FlowControl_20.1.2.36.2.1.5_1_1_1
+		                   2、FlowControl_20.1.2.36.2.2.7_1_1_1
+						   3、FlowControl_20.1.2.36.2.2.8_1_1_1
+						   4、FlowControl_20.1.2.36.2.3_1_1_1
+						   5、FlowControl_20.1.2.36.2.4_1_1_1
+						   6、FlowControl_20.1.2.36.2.5_1_1_1
+						   7、FlowControl_20.1.2.36.2.8_1_1_1
+Author: zhengyuan kf3731 /2014-9-2
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/000848b2/FlowControl_20.1.2.36_1.topo/231681/30.1.2.36_flowcontrol/FlowControl_20.1.2.36.2.1.merge_1.tcl
+[2026-05-20 23:39:27] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:39:27] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:39:27] [GENERAL] [info] Cannot find diagnosis file for current module "FlowControl",
+which is "/flowcontrol.dwf"!
+[2026-05-20 23:39:27] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:39:27] [GENERAL] [info] 逻辑设备列表
+SMB DUT1 DUT2
+[2026-05-20 23:39:27] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 23:39:27] [GENERAL] [info] 逻辑连接设备列表
+SMB DUT1 DUT2
+[2026-05-20 23:39:27] [GENERAL] [info] 逻辑连接设备接口列表
+SMB {PORT1 PORT2} DUT1 {PORT1 PORT2} DUT2 {PORT1 PORT2}
+[2026-05-20 23:39:27] [GENERAL] [info] 逻辑连接接口地址列表
+SMB {PORT1 {} PORT2 {}} DUT1 {PORT1 {} PORT2 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-20 23:39:27] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 SMB PORT1} 1 {DUT2 PORT1 SMB PORT2} 2 {DUT1 PORT2 DUT2 PORT2}
+[2026-05-20 23:39:27] [GENERAL] [info] 逻辑连接名称列表
+0 LINK1 1 LINK2 2 LINK3
+[2026-05-20 23:39:27] [GENERAL] [info] 逻辑连接限制列表
+0 P2P 1 P2P 2 p2p
+[2026-05-20 23:39:27] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:39:27] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:39:27] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:39:27] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 GigabitEthernet} {DUT1 PORT2 GigabitEthernet} {DUT2 PORT2 GigabitEthernet}"
+[2026-05-20 23:39:27] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:39:27] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:39:27] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:39:27] [GENERAL] [info] topo_find called!
+[2026-05-20 23:39:27] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:39:29] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:39:29] [Topology] [info] Name: FlowControl_20.1.2.36_1.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+SMB  TestInstrument
+LINK1,   DUT1 PORT1,  SMB  PORT1,P2P
+LINK2,   DUT2 PORT1,  SMB  PORT2,P2P
+LINK3,   DUT1 PORT2,  DUT2 PORT2,p2p
+Picture: ./topos/FlowControl_20.1.2.36_1_20260520233927.png
+Map: SMB <===> TestMaster_41_158 [10.144.41.158]
+  PORT1 <----> GigabitEthernet0/0/9/C
+  PORT2 <----> GigabitEthernet0/0/8/C*
+DUT1 <===> DUT1 [10.144.41.156:20528]
+  PORT1 <----> GigabitEthernet2/0/0
+  PORT2 <----> GigabitEthernet2/0/1
+DUT2 <===> DUT2 [10.144.41.156:20544]
+  PORT1 <----> Vlan-Interface2001*
+  PORT2 <----> GigabitEthernet2/0/1
+
+Alias: 
+[2026-05-20 23:39:29] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:39:32] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42042595 成功！
+[2026-05-20 23:39:34] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:39:34] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "148.242.78.1/16 2003:2CD6::1/64"
+[2026-05-20 23:39:34] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "194.227.113.5/16 2C3F:F43A:360B:5844:38E1:5DD9:2D60:3C74/64"
+[2026-05-20 23:39:52] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:39:52] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 23:39:55] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42042595 成功！
+[2026-05-20 23:39:56] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:39:56] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "144.99.229.1/16 2003:5B9C::1/64"
+[2026-05-20 23:39:56] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "194.227.0.1/16 2C3F:F43A:360B:5844::1/64"
+[2026-05-20 23:40:15] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 23:40:15] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-20 23:40:15] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "148.242.78.2/16 2003:2CD6::2/64"
+[2026-05-20 23:40:15] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "144.99.229.4/16 2003:5B9C::4/64"
+[2026-05-20 23:40:15] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-20 23:40:15] [Device] [info] 设备版本信息:
+[2026-05-20 23:40:15] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:40:15] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：<H3C>display interface Vlan-Interface2001
+[2026-05-20 23:40:15] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::getEthIntfInfo >> Command has been executed failed !
+[2026-05-20 23:40:15] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231681/000848b2/FlowControl_20.1.2.36_1.topo/231681/30.1.2.36_flowcontrol/FlowControl_20.1.2.36.2.1.merge_1.tcl"! 
+missing operand at _@_
+in expression "int (_@_*0.96*1000/8/1200)"
+[2026-05-20 23:40:15] [GENERAL] [warning] No Test STEP given in current script!
+[2026-05-20 23:40:19] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:40:19] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:40:19] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:40:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:40:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:40:20] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:40:24] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:40:24] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:40:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:40:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:40:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:40:25] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:40:31] [TestCase] [info] 测试结论: ER
+[2026-05-20 23:40:31] [TestCase] [info] ERROR: 0
+WARNING: 4
+NOTICE: 0
+[2026-05-20 23:40:31] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:40:31] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:40:31] [Device] [info] 设备窗口日志:
+[2026-05-20 23:40:31] [Device] [info] DUT1: <a href="DUT1_231681_42042595_20260520233934.log" target="_blank">DUT1_231681_42042595_20260520233934</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231681_42042595_20260520233956.log" target="_blank">DUT2_231681_42042595_20260520233956</a><div>&nbsp;</div>
+[2026-05-20 23:40:31] [TestInstrument] [info] TestMaster: <a href="TestMaster_FlowControl_20.1.2.36.2.1.merge_1_20260520233927.xml" target="_blank">TestMaster_FlowControl_20.1.2.36.2.1.merge_1_20260520233927</a><div>&nbsp;</div>
+[2026-05-20 23:40:31] [GENERAL] [info] TestCase End

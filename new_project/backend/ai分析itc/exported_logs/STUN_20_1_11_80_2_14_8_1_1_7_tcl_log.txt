@@ -1,0 +1,349 @@
+[2026-05-21 02:36:29] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:36:29] [TestCase] [info] Index: 2.14.8,2.14.9
+Title: 配置去配置stun client
+Level: 3
+Weight: 5
+Module: STUN
+Type: FUN
+Design: 配置去配置stun client
+Author: zhoutianyi 07536
+Limitation: 
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/307d3e14/STUN_20.1.11.80_7.topo.MIRROR_1/231684/30.1.11.80_STUN/STUN_20.1.11.80.2.14.8_1_1_7.tcl
+[2026-05-21 02:36:29] [Topology] [info] Name: SDWAN_20.1.11.79_7.topo
+Description: DUT1	CmwV9Device
+DUT4	CmwV9Device
+DUT5	CmwV9Device
+DUT6	CmwV9Device
+DUT7	CmwV9Device
+DUT9	CmwV9Device
+
+link1, DUT1 PORT1, DUT9 PORT1, DUT4 PORT1
+link4, DUT9 PORT2, DUT5 PORT1, p2p
+link6, DUT4 PORT2, DUT6 PORT1, p2p
+link7, DUT5 PORT2, DUT7 PORT1, p2p
+Picture: ./topos/SDWAN_20.1.11.79_7_20260521021516.png
+Map: DUT1 <===> DUT9 [10.144.42.168:20336]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT4 <===> DUT4 [10.144.42.168:20272]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> Ten-GigabitEthernet2/0/10*
+DUT5 <===> DUT6 [10.144.42.168:20304]
+  PORT1 <----> Ten-GigabitEthernet2/0/1*
+  PORT2 <----> Ten-GigabitEthernet2/0/6*
+DUT6 <===> DUT7 [10.144.42.168:20320]
+  PORT1 <----> Ten-GigabitEthernet2/0/3*
+DUT7 <===> DUT5 [10.144.42.168:20288]
+  PORT1 <----> Ten-GigabitEthernet2/0/8*
+DUT9 <===> DUT1 [10.144.42.168:20352]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> Ten-GigabitEthernet2/0/7*
+
+Alias: 
+[2026-05-21 02:36:33] [Device] [info] DUT7 ( DUT5 ) : 登录设备 DUT5_231684_42044347 成功！
+[2026-05-21 02:36:34] [Device] [info] DUT7 ( DUT5 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:36:38] [Device] [info] DUT4 ( DUT4 ) : 登录设备 DUT4_231684_42044347 成功！
+[2026-05-21 02:36:39] [Device] [info] DUT4 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:36:42] [Device] [info] DUT5 ( DUT6 ) : 登录设备 DUT6_231684_42044347 成功！
+[2026-05-21 02:36:44] [Device] [info] DUT5 ( DUT6 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:36:47] [Device] [info] DUT9 ( DUT1 ) : 登录设备 DUT1_231684_42044347 成功！
+[2026-05-21 02:36:48] [Device] [info] DUT9 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal5 初始化！
+[2026-05-21 02:36:52] [Device] [info] DUT1 ( DUT9 ) : 登录设备 DUT9_231684_42044347 成功！
+[2026-05-21 02:36:53] [Device] [info] DUT1 ( DUT9 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-21 02:36:57] [Device] [info] DUT6 ( DUT7 ) : 登录设备 DUT7_231684_42044347 成功！
+[2026-05-21 02:36:58] [Device] [info] DUT6 ( DUT7 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:36:58] [Device] [info] 设备版本信息:
+[2026-05-21 02:36:58] [Device] [info] DUT7: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT5: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT9: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT6: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:36:58] [TestCase] [info] Execute: <a href="STUN_20.1.11.80_setup_7_20260521021516.xml" target="_blank"> STUN_20.1.11.80_setup_7.tcl</a>
+Result: --
+[2026-05-21 02:37:11] [Step] [info] Index: 1
+Description: 存在可达的tte连接，sdwan隧道口配置第1个stun client，tte连接立即重建
+[2026-05-21 02:37:15] [GENERAL] [info] 02:37:15 : WAIT等待 30s...
+[2026-05-21 02:37:46] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display sdwan tte connection site-id 10 | include Status"]
+            set rt1 [ regexp {Status:&#92;s+Reachable} $info1 ] failed!
+[2026-05-21 02:37:46] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:37:56] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display sdwan tte connection site-id 10 | include Status"]
+            set rt1 [ regexp {Status:&#92;s+Reachable} $info1 ] failed!
+[2026-05-21 02:37:56] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:38:06] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display sdwan tte connection site-id 10 | include Status"]
+            set rt1 [ regexp {Status:&#92;s+Reachable} $info1 ] failed!
+[2026-05-21 02:38:06] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:38:17] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display sdwan tte connection site-id 10 | include Status"]
+            set rt1 [ regexp {Status:&#92;s+Reachable} $info1 ] failed!
+[2026-05-21 02:38:17] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-21 02:38:27] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display sdwan tte connection site-id 10 | include Status"]
+            set rt1 [ regexp {Status:&#92;s+Reachable} $info1 ] failed!
+[2026-05-21 02:38:27] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-21 02:38:38] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display sdwan tte connection site-id 10 | include Status"]
+            set rt1 [ regexp {Status:&#92;s+Reachable} $info1 ] failed!
+[2026-05-21 02:38:38] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-21 02:38:48] [GENERAL] [info] Custom check arguments set info1 [DUT5 Send "display sdwan tte connection site-id 10 | include Status"]
+            set rt1 [ regexp {Status:&#92;s+Reachable} $info1 ] failed!
+[2026-05-21 02:38:48] [Check] [info] Index: 1.1
+Description: CPE2存在和RR可达的tte链接
+Result: failed
+[2026-05-21 02:38:48] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "$info1"
+[2026-05-21 02:38:48] [GENERAL] [info] 测试调试信息：  Status: Unreachable
+[2026-05-21 02:38:48] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+info1: Status: Unreachable
+[2026-05-21 02:38:48] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT5 cmd: display sdwan tte connection site-id 10 | include Status, screen: display sdwan tte connection site-id 10 | include StatusStatus: Unreachable[H3C-Tunnel1]}
+[2026-05-21 02:38:52] [Check] [info] Index: 1.2
+Description: 配置第1条stun client，stun探测成功
+Result: skip
+[2026-05-21 02:38:52] [Check] [info] Index: 1.3
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:38:54] [Check] [info] Index: 1.4
+Description: 与RR的TTE链接重建
+Result: skip
+[2026-05-21 02:38:54] [Step] [info] Index: 2
+Description: 存在不可达的tte连接，sdwan隧道口配置第1个stun client，tte连接立即重建
+[2026-05-21 02:38:59] [Check] [info] Index: 2.1
+Description: CPE2存在和RR不可达的tte连接
+Result: skip
+[2026-05-21 02:39:02] [Check] [info] Index: 2.2
+Description: 配置第1条stun client，stun探测成功
+Result: skip
+[2026-05-21 02:39:02] [Check] [info] Index: 2.3
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:39:04] [Check] [info] Index: 2.4
+Description: 与RR的TTE链接重建
+Result: skip
+[2026-05-21 02:39:04] [Step] [info] Index: 3
+Description: 不存在tte连接，sdwan隧道口配置第1个stun client，tte连接没有重建
+[2026-05-21 02:39:09] [GENERAL] [info] 02:39:09 : WAIT等待 120s...
+[2026-05-21 02:39:09] [Check] [info] Index: 3.1
+Description: CPE2不存在和RR的tte链接
+Result: skip
+[2026-05-21 02:39:11] [Check] [info] Index: 3.2
+Description: 配置第1条stun client，stun探测成功
+Result: skip
+[2026-05-21 02:39:11] [GENERAL] [info] 02:39:11 : WAIT等待 30s...
+[2026-05-21 02:39:11] [Check] [info] Index: 3.3
+Description: CPE2不存在和RR的tte链接，tte连接没有重建
+Result: skip
+[2026-05-21 02:39:11] [Step] [info] Index: 4
+Description: 存在可达的tte连接，sdwan隧道口配置多个stun client，删除可达的stun client配置，tte连接没有重建
+[2026-05-21 02:39:18] [GENERAL] [info] 02:39:18 : WAIT等待 30s...
+[2026-05-21 02:39:18] [Check] [info] Index: 4.1
+Description: stun探测成功
+Result: skip
+[2026-05-21 02:39:18] [Check] [info] Index: 4.2
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:39:21] [GENERAL] [info] 02:39:21 : WAIT等待 30s...
+[2026-05-21 02:39:21] [Check] [info] Index: 4.3
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:39:24] [Check] [info] Index: 4.4
+Description: 与RR的TTE链接不会重建
+Result: skip
+[2026-05-21 02:39:24] [Step] [info] Index: 5
+Description: 存在可达的tte连接，sdwan隧道口配置多个stun client，删除全部stun client配置，tte连接重建
+[2026-05-21 02:39:31] [GENERAL] [info] 02:39:31 : WAIT等待 30s...
+[2026-05-21 02:39:31] [Check] [info] Index: 5.1
+Description: stun探测成功
+Result: skip
+[2026-05-21 02:39:31] [Check] [info] Index: 5.2
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:39:34] [GENERAL] [info] 02:39:34 : WAIT等待 30s...
+[2026-05-21 02:39:34] [Check] [info] Index: 5.3
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:39:37] [Check] [info] Index: 5.4
+Description: 与RR的TTE链接重建
+Result: skip
+[2026-05-21 02:39:37] [Step] [info] Index: 6
+Description: 存在不可达的tte连接，sdwan隧道口配置第1个stun client，tte连接立即重建
+[2026-05-21 02:39:44] [Check] [info] Index: 6.1
+Description: CPE2存在和RR不可达的tte连接
+Result: skip
+[2026-05-21 02:39:44] [Check] [info] Index: 6.2
+Description: stun探测成功
+Result: skip
+[2026-05-21 02:39:44] [Check] [info] Index: 6.3
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:39:47] [GENERAL] [info] 02:39:47 : WAIT等待 30s...
+[2026-05-21 02:39:47] [Check] [info] Index: 6.4
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:39:49] [Check] [info] Index: 6.5
+Description: 与RR的TTE链接重建
+Result: skip
+[2026-05-21 02:39:49] [Step] [info] Index: 7
+Description: 不存在tte连接，配置多个stun client，探测成功后，删除可达的stun client，tte连接没有重建
+[2026-05-21 02:39:57] [GENERAL] [info] 02:39:57 : WAIT等待 120s...
+[2026-05-21 02:39:57] [Check] [info] Index: 7.1
+Description: CPE2不存在和RR的tte链接
+Result: skip
+[2026-05-21 02:39:57] [Check] [info] Index: 7.2
+Description: stun探测成功
+Result: skip
+[2026-05-21 02:39:58] [GENERAL] [info] 02:39:58 : WAIT等待 30s...
+[2026-05-21 02:39:58] [Check] [info] Index: 7.3
+Description: 删除可达的stun client，CPE2不存在和RR的tte链接，tte连接没有重建
+Result: skip
+[2026-05-21 02:39:58] [Step] [info] Index: 8
+Description: 配置sdwan nat-global-ip，stun停止探测，tte连接重建
+[2026-05-21 02:40:05] [GENERAL] [info] 02:40:05 : WAIT等待 30s...
+[2026-05-21 02:40:05] [Check] [info] Index: 8.1
+Description: stun探测成功
+Result: skip
+[2026-05-21 02:40:05] [Check] [info] Index: 8.2
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:40:08] [Check] [info] Index: 8.3
+Description: CPE2本端site-tte信息中NAT类型，公网地址和端口正确
+Result: skip
+[2026-05-21 02:40:09] [Check] [info] Index: 8.4
+Description: stun停止探测
+Result: skip
+[2026-05-21 02:40:09] [Check] [info] Index: 8.5
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:40:12] [Check] [info] Index: 8.6
+Description: 与RR的TTE链接会重建
+Result: skip
+[2026-05-21 02:40:12] [Check] [info] Index: 8.7
+Description: CPE2本端site-tte信息中NAT类型，公网地址和端口正确
+Result: skip
+[2026-05-21 02:40:12] [Check] [info] Index: 8.8
+Description: tte连接可达
+Result: skip
+[2026-05-21 02:40:12] [GENERAL] [info] 02:40:12 : WAIT等待 20s...
+[2026-05-21 02:40:12] [Check] [info] Index: 8.9
+Description: DUT6与DUT7可以ping通
+Result: skip
+[2026-05-21 02:40:12] [Check] [info] Index: 8.10
+Description: DUT6与DUT7可以ipv6-ping通
+Result: skip
+[2026-05-21 02:40:12] [Step] [info] Index: 9
+Description: 删除sdwan nat-global-ip，stun探测成功，tte连接重建
+[2026-05-21 02:40:15] [GENERAL] [info] 02:40:15 : WAIT等待 30s...
+[2026-05-21 02:40:15] [Check] [info] Index: 9.1
+Description: 删除sdwan nat-global-ip配置后，stun探测成功
+Result: skip
+[2026-05-21 02:40:15] [Check] [info] Index: 9.2
+Description: CPE2存在和RR的tte连接
+Result: skip
+[2026-05-21 02:40:17] [Check] [info] Index: 9.3
+Description: 与RR的TTE链接会重建
+Result: skip
+[2026-05-21 02:40:17] [Check] [info] Index: 9.4
+Description: CPE2本端site-tte信息中NAT类型，公网地址和端口正确
+Result: skip
+[2026-05-21 02:40:17] [Check] [info] Index: 9.5
+Description: tte连接可达
+Result: skip
+[2026-05-21 02:40:17] [GENERAL] [info] 02:40:17 : WAIT等待 20s...
+[2026-05-21 02:40:17] [Check] [info] Index: 9.6
+Description: DUT6与DUT7可以ping通
+Result: skip
+[2026-05-21 02:40:17] [Check] [info] Index: 9.7
+Description: DUT6与DUT7可以ipv6-ping通
+Result: skip
+[2026-05-21 02:40:17] [Step] [info] Index: 10
+Description: 删除sdwan nat-global-ip，stun探测失败，tte连接重建
+[2026-05-21 02:40:20] [Check] [info] Index: 10.1
+Description: 配置sdwan nat-global-ip，stun停止探测
+Result: skip
+[2026-05-21 02:40:20] [Check] [info] Index: 10.2
+Description: CPE2存在和RR的tte链接
+Result: skip
+[2026-05-21 02:40:22] [Check] [info] Index: 10.3
+Description: CPE2本端site-tte信息中NAT类型，公网地址和端口正确
+Result: skip
+[2026-05-21 02:40:26] [GENERAL] [info] 02:40:26 : WAIT等待 30s...
+[2026-05-21 02:40:26] [Check] [info] Index: 10.4
+Description: 删除sdwan nat-global-ip配置后，stun探测失败
+Result: skip
+[2026-05-21 02:40:26] [Check] [info] Index: 10.5
+Description: CPE2存在和RR的tte连接
+Result: skip
+[2026-05-21 02:40:28] [Check] [info] Index: 10.6
+Description: 与RR的TTE链接会重建
+Result: skip
+[2026-05-21 02:40:28] [Check] [info] Index: 10.7
+Description: CPE2本端site-tte信息中NAT类型，公网地址和端口正确
+Result: skip
+[2026-05-21 02:40:28] [Check] [info] Index: 10.8
+Description: tte连接可达
+Result: skip
+[2026-05-21 02:40:28] [GENERAL] [info] 02:40:28 : WAIT等待 20s...
+[2026-05-21 02:40:28] [Check] [info] Index: 10.9
+Description: DUT6与DUT7可以ping通
+Result: skip
+[2026-05-21 02:40:28] [Check] [info] Index: 10.10
+Description: DUT6与DUT7可以ipv6-ping通
+Result: skip
+[2026-05-21 02:40:44] [GENERAL] [info] 逻辑设备 DUT7 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:40:44] [GENERAL] [info] 逻辑设备 DUT7 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:40:44] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:40:46] [GENERAL] [info] 逻辑设备 DUT7 kernel信息无变化，通过检查。
+[2026-05-21 02:40:46] [GENERAL] [info] 逻辑设备 DUT7 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:40:46] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:40:50] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:40:50] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:40:50] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:40:51] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 02:40:51] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:40:51] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:40:56] [GENERAL] [info] 逻辑设备 DUT5 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:40:56] [GENERAL] [info] 逻辑设备 DUT5 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:40:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:40:57] [GENERAL] [info] 逻辑设备 DUT5 kernel信息无变化，通过检查。
+[2026-05-21 02:40:57] [GENERAL] [info] 逻辑设备 DUT5 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:40:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:41:02] [GENERAL] [info] 逻辑设备 DUT9 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:41:02] [GENERAL] [info] 逻辑设备 DUT9 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:41:02] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:41:04] [GENERAL] [info] 逻辑设备 DUT9 kernel信息无变化，通过检查。
+[2026-05-21 02:41:04] [GENERAL] [info] 逻辑设备 DUT9 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:41:04] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:41:09] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:41:09] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:41:09] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:41:10] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:41:10] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:41:10] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:41:14] [GENERAL] [info] 逻辑设备 DUT6 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:41:14] [GENERAL] [info] 逻辑设备 DUT6 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:41:14] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:41:15] [GENERAL] [info] 逻辑设备 DUT6 kernel信息无变化，通过检查。
+[2026-05-21 02:41:15] [GENERAL] [info] 逻辑设备 DUT6 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:41:15] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:41:33] [TestCase] [info] Execute: <a href="STUN_20.1.11.80_clear_7_20260521022058.xml" target="_blank"> STUN_20.1.11.80_clear_7.tcl</a>
+Result: --
+[2026-05-21 02:41:33] [GENERAL] [info] 
+[2026-05-21 02:41:33] [TestCase] [info] CHECK项执行时间: 62.766s
+[2026-05-21 02:41:33] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:41:33] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 02:41:33] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:41:33] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:41:33] [Device] [info] 设备窗口日志:
+[2026-05-21 02:41:33] [Device] [info] DUT7: <a href="DUT5_231684_42044347_20260521023629.log" target="_blank">DUT5_231684_42044347_20260521023629</a><div>&nbsp;</div>
+DUT4: <a href="DUT4_231684_42044347_20260521023634.log" target="_blank">DUT4_231684_42044347_20260521023634</a><div>&nbsp;</div>
+DUT5: <a href="DUT6_231684_42044347_20260521023639.log" target="_blank">DUT6_231684_42044347_20260521023639</a><div>&nbsp;</div>
+DUT9: <a href="DUT1_231684_42044347_20260521023644.log" target="_blank">DUT1_231684_42044347_20260521023644</a><div>&nbsp;</div>
+DUT1: <a href="DUT9_231684_42044347_20260521023648.log" target="_blank">DUT9_231684_42044347_20260521023648</a><div>&nbsp;</div>
+DUT6: <a href="DUT7_231684_42044347_20260521023653.log" target="_blank">DUT7_231684_42044347_20260521023653</a><div>&nbsp;</div>
+[2026-05-21 02:41:33] [TestInstrument] [info] TestMaster: <a href="TestMaster_STUN_20.1.11.80.2.14.8_1_1_7_20260521023629.xml" target="_blank">TestMaster_STUN_20.1.11.80.2.14.8_1_1_7_20260521023629</a><div>&nbsp;</div>
+[2026-05-21 02:41:33] [GENERAL] [info] TestCase End

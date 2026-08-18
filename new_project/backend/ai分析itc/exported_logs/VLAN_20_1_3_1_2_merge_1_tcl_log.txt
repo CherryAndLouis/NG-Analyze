@@ -1,0 +1,482 @@
+[2026-05-20 22:58:38] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:58:38] [TestCase] [info] Index: T127_P99491,T127_P113409,T127_P99490,T127_P99495,T127_P99517,T127_P99516,T127_P99529,T127_P99528,T127_P99527,T127_P99532,T127_P99531,T127_P99530,T127_P99537
+Title: 创建/删除VLAN
+Level: 2
+Weight: 2
+Module: VLAN
+Type: FUN
+Design: 1 VLAN_20.1.3.1.2.1_1_1_1.tcl 创建/删除VLAN
+                           2 VLAN_20.1.3.1.2.6_1_1_1.tcl tagged、untagged报文的转发
+                           3 VLAN_20.1.3.1.2.11_1_1_1.tcl 交换机对VLAN0和VLAN4095报文的处理
+                           4 VLAN_20.1.3.1.2.7_1_1_1.tcl 跨芯片、单板的报文在VLAN内与VLAN间的转发
+                           5 VLAN_20.1.3.1.2.2_1_1_6.tcl 端口加入/离开VLAN
+                           6 VLAN_20.1.3.1.2.4_1_1_4.tcl 创建/删除VLAN三层接口并配置IP地址验证三层转发
+                           7 VLAN_20.1.3.1.2.3_1_1_5.tcl 聚合端口加入/离开VLAN
+                           8 VLAN_20.1.3.1.2.5_1_1_7.tcl 修改端口的缺省VLAN ID
+                           9 VLAN_20.1.3.1.2.14_1_1_8.tcl VLAN流量统计功能测试
+                           10 VLAN_20.1.3.1.2.13_1_1_3.tcl 配置处理接口流量的主备板测试
+Author: zhanzhiyou 05734 2007.08.07
+Limitation: CmwDevice
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/9f51e6fc/VLAN_20.1.3.1_1.topo/231681/30.1.3.01_VLAN/VLAN_20.1.3.1.2.merge_1.tcl
+[2026-05-20 22:58:38] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 22:58:38] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 22:58:38] [GENERAL] [info] Cannot find diagnosis file for current module "VLAN",
+which is "/vlan.dwf"!
+[2026-05-20 22:58:39] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 22:58:39] [GENERAL] [info] 逻辑设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-20 22:58:39] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwDevice SMB TestInstrument DUT1 CmwDevice DUT2 CmwDevice
+[2026-05-20 22:58:39] [GENERAL] [info] 逻辑连接设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-20 22:58:39] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 {PORT13 PORT10} SMB {PORT3 PORT4 PORT1 PORT2} DUT1 {PORT5 PORT1 PORT6 PORT2} DUT2 {PORT13 PORT10 PORT5 PORT6}
+[2026-05-20 22:58:39] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT13 {} PORT10 {}} SMB {PORT1 {} PORT2 {} PORT3 {} PORT4 {}} DUT1 {PORT1 {} PORT2 {} PORT5 {} PORT6 {}} DUT2 {PORT5 {} PORT6 {} PORT10 {} PORT13 {}}
+[2026-05-20 22:58:39] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 SMB PORT1} 1 {DUT1 PORT2 SMB PORT2} 2 {DUT1 PORT5 DUT2 PORT5} 3 {DUT1 PORT6 DUT2 PORT6} 4 {DUT2 PORT10 SMB PORT3} 5 {DUT2 PORT13 DUT3 PORT13} 6 {DUT3 PORT10 SMB PORT4}
+[2026-05-20 22:58:39] [GENERAL] [info] 逻辑连接名称列表
+0 link1 4 link5 1 link2 5 link6 2 link3 6 link7 3 link4
+[2026-05-20 22:58:39] [GENERAL] [info] 逻辑连接限制列表
+0 P2P 4 P2P 1 P2P 5 {} 6 P2P 2 {} 3 {}
+[2026-05-20 22:58:39] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 22:58:39] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 22:58:39] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 22:58:39] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L2)} {DUT1 PORT2 Ethernet(L2)} {DUT1 PORT5 Ethernet(L2)} {DUT1 PORT6 Ethernet(L2)} {DUT2 PORT5 Ethernet(L2)} {DUT2 PORT6 Ethernet(L2)} {DUT2 PORT10 Ethernet(L2)} {DUT2 PORT13 Ethernet(L2)} {DUT3 PORT10 Ethernet(L2)} {DUT3 PORT13 Ethernet(L2)}"
+[2026-05-20 22:58:39] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 22:58:39] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 22:58:39] [GENERAL] [info] topo_find calling......
+[2026-05-20 22:58:39] [GENERAL] [info] topo_find called!
+[2026-05-20 22:58:39] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 22:58:41] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 22:58:41] [Topology] [info] Name: VLAN_20.1.3.1_merge
+Description: DUT1   CmwDevice
+DUT2   CmwDevice
+DUT3   CmwDevice
+SMB    TestInstrument
+link1, DUT1 PORT1 , SMB PORT1,P2P
+link2, DUT1 PORT2 , SMB PORT2,P2P
+link3, DUT1 PORT5 , DUT2 PORT5
+link4, DUT1 PORT6 , DUT2 PORT6
+link5, DUT2 PORT10 , SMB PORT3,P2P
+link6, DUT2 PORT13 , DUT3 PORT13
+link7, DUT3 PORT10 , SMB PORT4,P2P
+Picture: ./topos/VLAN_20.1.3_20260520225839.png
+Map: DUT3 <===> DUT2 [10.141.187.236:20944]
+  PORT13 <----> GigabitEthernet2/0/3
+  PORT10 <----> GigabitEthernet2/0/2
+SMB <===> TestMaster_187_103 [10.141.187.103]
+  PORT1 <----> GigabitEthernet0/0/10/C
+  PORT2 <----> GigabitEthernet0/0/2/C
+  PORT3 <----> GigabitEthernet0/0/4/C
+  PORT4 <----> GigabitEthernet0/0/3/C
+DUT1 <===> DUT1 [10.141.187.236:20928]
+  PORT1 <----> GigabitEthernet2/0/0
+  PORT2 <----> GigabitEthernet2/0/1
+  PORT5 <----> Ten-GigabitEthernet2/0/5
+  PORT6 <----> Ten-GigabitEthernet2/0/6
+DUT2 <===> DUT3 [10.141.187.236:20912]
+  PORT5 <----> Ten-GigabitEthernet2/0/2
+  PORT6 <----> Ten-GigabitEthernet2/0/3
+  PORT10 <----> GigabitEthernet2/0/1
+  PORT13 <----> GigabitEthernet2/0/0
+
+Alias: 
+[2026-05-20 22:58:41] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 22:58:44] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041756 成功！
+[2026-05-20 22:58:46] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 22:58:46] [GENERAL] [info] IP address of logic interface "PORT5" of device "DUT1" has configured as "204.132.54.23/16 322C:AFB8:2A4C:248:7687:F32B:1AB:7C39/64"
+[2026-05-20 22:58:46] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "20.213.68.1/16 2003:B85E::1/64"
+[2026-05-20 22:58:46] [GENERAL] [info] IP address of logic interface "PORT6" of device "DUT1" has configured as "216.174.128.134/16 277E:DFA5:57B5:7F0E:B8F5:9447:BCAE:358C/64"
+[2026-05-20 22:58:46] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "149.169.110.3/16 2003:A3FD::3/64"
+[2026-05-20 22:59:08] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 22:59:08] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 22:59:12] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231681_42041756 成功！
+[2026-05-20 22:59:13] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 22:59:13] [GENERAL] [info] IP address of logic interface "PORT13" of device "DUT2" has configured as "208.111.0.1/16 223E:7661:9815:7F76::1/64"
+[2026-05-20 22:59:13] [GENERAL] [info] IP address of logic interface "PORT10" of device "DUT2" has configured as "199.112.118.7/16 2003:2A53::7/64"
+[2026-05-20 22:59:13] [GENERAL] [info] IP address of logic interface "PORT5" of device "DUT2" has configured as "204.132.0.1/16 322C:AFB8:2A4C:248::1/64"
+[2026-05-20 22:59:13] [GENERAL] [info] IP address of logic interface "PORT6" of device "DUT2" has configured as "216.174.0.1/16 277E:DFA5:57B5:7F0E::1/64"
+[2026-05-20 22:59:34] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 22:59:34] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-20 22:59:38] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231681_42041756 成功！
+[2026-05-20 22:59:39] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 22:59:39] [GENERAL] [info] IP address of logic interface "PORT13" of device "DUT3" has configured as "208.111.52.39/16 223E:7661:9815:7F76:AADC:CD91:C1A2:6B34/64"
+[2026-05-20 22:59:39] [GENERAL] [info] IP address of logic interface "PORT10" of device "DUT3" has configured as "145.39.134.1/16 2003:C41::1/64"
+[2026-05-20 22:59:59] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-20 22:59:59] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-20 22:59:59] [GENERAL] [info] IP address of logic interface "PORT3" of device "SMB" has configured as "199.112.118.8/16 2003:2A53::8/64"
+[2026-05-20 22:59:59] [GENERAL] [info] IP address of logic interface "PORT4" of device "SMB" has configured as "145.39.134.6/16 2003:C41::6/64"
+[2026-05-20 22:59:59] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "20.213.68.2/16 2003:B85E::2/64"
+[2026-05-20 22:59:59] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "149.169.110.4/16 2003:A3FD::4/64"
+[2026-05-20 22:59:59] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-20 22:59:59] [Device] [info] 设备版本信息:
+[2026-05-20 22:59:59] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:00:24] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:00:26] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:00:26] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:00:26] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type access
+[2026-05-20 23:00:26] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:00:28] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::chkCmdReturn >>>:setIntfLinkAggregation >> Command not accepted by device.
+[2026-05-20 23:00:29] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::chkCmdReturn >>>:setIntfLinkAggregation >> Command not accepted by device.
+[2026-05-20 23:00:35] [Step] [info] Index: 1
+Description: 创建/删除VLAN
+[2026-05-20 23:00:40] [CTestInstrumentPort] [info] Set packet of frame:
+	00 02 00 02 00 02 00 01 00 01 00 01 08 00 45 00 00 2e 00 00 00 00 40 01 74 ca 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:00:44] [GENERAL] [info] 23:00:44 : WAIT等待 5s...
+[2026-05-20 23:00:49] [GENERAL] [info] Custom check arguments SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+        expr $P2_RcvTrigRate == 0 passed!
+[2026-05-20 23:00:49] [Check] [info] Index: 1.1
+Description: SMB1，SMB2无法互通
+Result: passed
+[2026-05-20 23:00:51] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+            SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+            expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:00:51] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-20 23:00:53] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+            SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+            expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:00:53] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-20 23:00:55] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+            SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+            expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate passed!
+[2026-05-20 23:00:55] [Check] [info] Index: 1.2
+Description: SMB2能够收到SMB1发送的报文，且接收速率等于发送速率
+Result: passed
+[2026-05-20 23:00:55] [Step] [info] Index: 2
+Description: 一次性创建所有VLAN
+[2026-05-20 23:00:59] [GENERAL] [info] Custom check arguments DUT1 getVlanNumber -total vlanNum
+            if {$vlanNums==-1} {
+                set vlanNums 4094
+            }
+        expr $vlanNum == $vlanNums passed!
+[2026-05-20 23:00:59] [Check] [info] Index: 2.1
+Description: 所有vlan均创建成功
+Result: passed
+[2026-05-20 23:00:59] [Step] [info] Index: 3
+Description: 一次性删除所有VLAN
+[2026-05-20 23:01:09] [GENERAL] [info] Custom check arguments DUT1 getVlanIDInfo -vlanidL str_vlanList
+            if {[string length $str_vlanList] == 1 && $str_vlanList == 1} {
+                return 1 
+            } else {
+               return 0 
+            } passed!
+[2026-05-20 23:01:09] [Check] [info] Index: 3.1
+Description: 除VLAN1外的所有VLAN均被删除
+Result: passed
+[2026-05-20 23:01:09] [Step] [info] Index: 4
+Description: 设置VLAN描述字段
+[2026-05-20 23:01:12] [GENERAL] [info] Custom check arguments DUT1 getVlanInfo -vlanid 1 -descrip str_vlan1Descrip
+        expr [string equal $str_vlan1Descrip $VLAN1_DESCRIP]==1 passed!
+[2026-05-20 23:01:12] [Check] [info] Index: 4.1
+Description: VLAN描述字段能够正确设置
+Result: passed
+[2026-05-20 23:01:15] [Step] [info] Index: 5
+Description: access端口
+[2026-05-20 23:01:17] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 5!No check of this step will be implement!
+[2026-05-20 23:01:17] [Step] [info] Index: 6
+Description: access端口和trunk口
+[2026-05-20 23:01:27] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 6!No check of this step will be implement!
+[2026-05-20 23:01:27] [Step] [info] Index: 7
+Description: access口和hybrid口
+[2026-05-20 23:01:39] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 7!No check of this step will be implement!
+[2026-05-20 23:01:39] [Step] [info] Index: 8
+Description: trunk口和trunk口
+[2026-05-20 23:01:49] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 8!No check of this step will be implement!
+[2026-05-20 23:01:49] [Step] [info] Index: 9
+Description: hybrid口与hybrid口
+[2026-05-20 23:02:00] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 9!No check of this step will be implement!
+[2026-05-20 23:02:00] [Step] [info] Index: 10
+Description: trunk口和hybrid口,单播，组播，广播报文合集，同时打流，一次抓包。
+[2026-05-20 23:02:07] [CTestInstrumentPort] [info] Set packet of frame:
+	ff ff ff ff ff ff 00 02 00 02 00 02 08 00 45 00 00 32 00 00 00 00 40 72 74 55 02 02 02 02 01 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:02:10] [GENERAL] [info] 23:02:10 : WAIT等待 5s...
+[2026-05-20 23:02:15] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -RcvTrigRate P1_RcvTrigRate 
+        expr $P1_RcvTrigRate == 0 passed!
+[2026-05-20 23:02:15] [Check] [info] Index: 10.1
+Description: 设备DUT3能收到单播组播广播报文，且三种报文都数量正确。
+Result: passed
+[2026-05-20 23:02:16] [CTestInstrumentPort] [info] Set packet of frame:
+	ff ff ff ff ff ff 00 02 00 02 00 02 81 00 00 0b 08 00 45 00 00 32 00 00 00 00 40 72 74 55 02 02 02 02 01 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:02:27] [Step] [info] Index: 11
+Description: trunk类型端口
+[2026-05-20 23:02:29] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 11!No check of this step will be implement!
+[2026-05-20 23:02:29] [Step] [info] Index: 12
+Description: access类型端口
+[2026-05-20 23:02:43] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 12!No check of this step will be implement!
+[2026-05-20 23:02:43] [Step] [info] Index: 13
+Description: 跨板/芯片VLAN内互通
+[2026-05-20 23:02:46] [CTestInstrumentPort] [info] Set packet of frame:
+	00 02 00 02 00 02 00 01 00 01 00 01 08 00 45 00 00 2e 00 00 00 00 40 01 74 ca 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:02:51] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+	               SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+	               expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:02:51] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-20 23:02:54] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+	               SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+	               expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:02:54] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-20 23:02:56] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+	               SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+	               expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:02:56] [GENERAL] [info] 等待2 秒后,进行第3 次重复检查
+[2026-05-20 23:02:58] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+	               SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+	               expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:02:58] [GENERAL] [info] 等待2 秒后,进行第4 次重复检查
+[2026-05-20 23:03:00] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+	               SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+	               expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:03:00] [GENERAL] [info] 等待2 秒后,进行第5 次重复检查
+[2026-05-20 23:03:02] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+	               SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+	               expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:03:02] [GENERAL] [info] 等待2 秒后,进行第6 次重复检查
+[2026-05-20 23:03:04] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+	               SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+	               expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:03:04] [GENERAL] [info] 等待2 秒后,进行第7 次重复检查
+[2026-05-20 23:03:07] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate  P1_TxPktRate
+	               SMB.PORT2 GetPortInfo -RcvTrigRate P2_RcvTrigRate
+	               expr $P2_RcvTrigRate > 0.9 * $P1_TxPktRate && $P2_RcvTrigRate < 1.1 * $P1_TxPktRate failed!
+[2026-05-20 23:03:07] [Check] [info] Index: 13.1
+Description: SMB2能够收到SMB1发送的报文，且接收速率等于发送速率
+Result: failed
+[2026-05-20 23:03:07] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "P1_TxPktRate:$P1_TxPktRate&#92;nP2_RcvTrigRate:$P2_RcvTrigRate"
+[2026-05-20 23:03:07] [GENERAL] [info] 测试调试信息：  P1_TxPktRate:100
+P2_RcvTrigRate:200
+[2026-05-20 23:03:07] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+P2_RcvTrigRate: 200
+P1_TxPktRate: 100
+[2026-05-20 23:03:07] [Step] [info] Index: 14
+Description: 跨板/芯片VLAN间隔离
+[2026-05-20 23:03:11] [CTestInstrumentPort] [info] Set packet of frame:
+	ff ff ff ff ff ff 00 01 00 01 00 01 08 00 45 00 00 2e 00 00 00 00 40 01 74 ca 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:03:20] [Check] [info] Index: 14.1
+Description: SMB1，SMB2无法互通
+Result: skip
+[2026-05-20 23:03:20] [Step] [info] Index: 15
+Description: Hybrid口测试
+[2026-05-20 23:03:28] [Check] [info] Index: 15.1
+Description: SMB1，SMB2无法互通
+Result: skip
+[2026-05-20 23:03:31] [CTestInstrumentPort] [info] Set packet of frame:
+	00 02 00 02 00 02 00 01 00 01 00 01 81 00 00 02 08 00 45 00 00 32 00 00 00 00 40 01 74 c6 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:03:35] [Step] [info] Index: 16
+Description: Trunk口测试
+[2026-05-20 23:03:41] [CTestInstrumentPort] [info] Set packet of frame:
+	ff ff ff ff ff ff 00 01 00 01 00 01 08 00 45 00 00 2e 00 00 00 00 40 01 74 ca 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:03:49] [Check] [info] Index: 16.1
+Description: SMB1，SMB2无法互通
+Result: skip
+[2026-05-20 23:03:50] [CTestInstrumentPort] [info] Set packet of frame:
+	00 02 00 02 00 02 00 01 00 01 00 01 81 00 00 02 08 00 45 00 00 32 00 00 00 00 40 01 74 c6 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:03:54] [Check] [info] Index: 16.2
+Description: SMB2能够收到SMB1发送的报文，且接收速率等于发送速率
+Result: skip
+[2026-05-20 23:03:54] [Step] [info] Index: 17
+Description: 三层转发测试
+[2026-05-20 23:04:18] [Check] [info] Index: 17.1
+Description: SMB2能够收到SMB1发送的报文，且接收速率等于发送速率
+Result: skip
+[2026-05-20 23:04:20] [Check] [info] Index: 17.2
+Description: SMB2能够收到SMB1发送的报文，且接收速率等于发送速率
+Result: skip
+[2026-05-20 23:04:29] [Step] [info] Index: 18
+Description: access端口VLAN间隔离测试
+[2026-05-20 23:04:38] [CTestInstrumentPort] [info] Set packet of frame:
+	00 04 00 04 00 04 00 03 00 03 00 03 08 00 45 00 00 2e 00 00 00 00 40 01 74 ca 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:04:39] [CTestInstrumentPort] [info] Set packet of frame:
+	00 03 00 03 00 03 00 04 00 04 00 04 08 00 45 00 00 2e 00 00 00 00 40 01 74 ca 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:04:44] [GENERAL] [info] 23:04:44 : WAIT等待 5s...
+[2026-05-20 23:04:44] [Check] [info] Index: 18.1
+Description: SMB3，SMB4无法互通
+Result: skip
+[2026-05-20 23:04:44] [Step] [info] Index: 19
+Description: access和trunk口VLAN内互通
+[2026-05-20 23:04:55] [Check] [info] Index: 19.1
+Description: SMB3与SMB4可以互通，经查看SMB3与SMB4发送与接收报文的速率相等
+Result: skip
+[2026-05-20 23:05:00] [GENERAL] [info] 23:05:00 : WAIT等待 5s...
+[2026-05-20 23:05:00] [Check] [info] Index: 19.2
+Description: SMB3，SMB4无法互通
+Result: skip
+[2026-05-20 23:05:03] [Check] [info] Index: 19.3
+Description: SMB3与SMB4可以互通，经查看SMB3与SMB4发送与接收报文的速率相等
+Result: skip
+[2026-05-20 23:05:03] [Step] [info] Index: 20
+Description: access与hybrid口VLAN内互通
+[2026-05-20 23:05:19] [Check] [info] Index: 20.1
+Description: SMB3与SMB4可以互通，经查看SMB3与SMB4发送与接收报文的速率相等
+Result: skip
+[2026-05-20 23:05:24] [GENERAL] [info] 23:05:24 : WAIT等待 5s...
+[2026-05-20 23:05:25] [Check] [info] Index: 20.2
+Description: SMB3，SMB4无法互通
+Result: skip
+[2026-05-20 23:05:25] [Check] [info] Index: 20.2
+Description: SMB3，SMB4无法互通
+Result: skip
+[2026-05-20 23:05:29] [Check] [info] Index: 20.3
+Description: SMB3与SMB4可以互通，经查看SMB3与SMB4发送与接收报文的速率相等
+Result: skip
+[2026-05-20 23:05:29] [Step] [info] Index: 21
+Description: 三层接口配置主IP地址
+[2026-05-20 23:05:44] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:05:46] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:05:46] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:05:47] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-20 23:05:47] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:05:48] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port trunk permit vlan all
+[2026-05-20 23:05:49] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-20 23:05:50] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port trunk pvid vlan 2
+[2026-05-20 23:05:50] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfPvid >> Command has been executed failed !
+[2026-05-20 23:06:04] [Check] [info] Index: 21.1
+Description: DUT1 VLAN接口地址配置正确
+Result: skip
+[2026-05-20 23:06:04] [Check] [info] Index: 21.2
+Description: DUT2 VLAN接口地址配置正确
+Result: skip
+[2026-05-20 23:06:04] [Step] [info] Index: 22
+Description: 配置主IP后跨设备三层转发
+[2026-05-20 23:06:11] [Check] [info] Index: 22.1
+Description: DUT1和SMB.PORT1可以Ping通
+Result: skip
+[2026-05-20 23:06:18] [Step] [info] Index: 23
+Description: 配置满规格Sub IP
+[2026-05-20 23:06:29] [Check] [info] Index: 23.1
+Description: DUT1 VLAN10接口sub ip配置正确
+Result: skip
+[2026-05-20 23:06:29] [Check] [info] Index: 23.2
+Description: DUT2 VLAN3接口sub ip配置正确
+Result: skip
+[2026-05-20 23:06:29] [Step] [info] Index: 24
+Description: Sub IP三层转发测试
+[2026-05-20 23:06:37] [Check] [info] Index: 24.1
+Description: DUT1和SMB.PORT1 subIP1网段主机可以Ping通
+Result: skip
+[2026-05-20 23:06:51] [Check] [info] Index: 24.2
+Description: DUT1和SMB.PORT1 subIP2网段主机可以Ping通
+Result: skip
+[2026-05-20 23:07:04] [Check] [info] Index: 24.3
+Description: DUT1和SMB.PORT1 subIP3网段主机可以Ping通
+Result: skip
+[2026-05-20 23:07:17] [Check] [info] Index: 24.4
+Description: DUT1和SMB.PORT1 subIP4网段主机可以Ping通
+Result: skip
+[2026-05-20 23:07:23] [Step] [info] Index: 25
+Description: 删除三层接口上所有IP地址
+[2026-05-20 23:07:26] [Check] [info] Index: 25.1
+Description: DUT1 vlan10和DUT2 vlan3的接口IP被清除
+Result: skip
+[2026-05-20 23:07:29] [Step] [info] Index: 26
+Description: 同一设备直连网段间的三层转发
+[2026-05-20 23:07:39] [Check] [info] Index: 26.1
+Description: DUT1和SMB.PORT1（vlan10网段）可以Ping通
+Result: skip
+[2026-05-20 23:07:39] [GENERAL] [warning] <STEP> WARNING::
+STEP:"静态聚合测试" 执行被注释.
+[2026-05-20 23:07:39] [GENERAL] [warning] <STEP> WARNING::
+STEP:"access口测试" 执行被注释.
+[2026-05-20 23:07:39] [GENERAL] [warning] <STEP> WARNING::
+STEP:"trunk口测试" 执行被注释.
+[2026-05-20 23:07:39] [GENERAL] [warning] <STEP> WARNING::
+STEP:"hybrid口" 执行被注释.
+[2026-05-20 23:08:20] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-20 23:08:22] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 23:08:22] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:08:22] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type access
+[2026-05-20 23:08:22] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 23:08:24] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::chkCmdReturn >>>:setIntfLinkAggregation >> Command not accepted by device.
+[2026-05-20 23:08:25] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::chkCmdReturn >>>:setIntfLinkAggregation >> Command not accepted by device.
+[2026-05-20 23:08:25] [Step] [info] Index: 27
+Description: 创建VLAN DUT上未使能流量统计功能
+[2026-05-20 23:08:26] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 27!No check of this step will be implement!
+[2026-05-20 23:08:26] [Step] [info] Index: 28
+Description: DUT上使能流量统计功能 显示VLAN流量统计信息
+[2026-05-20 23:08:28] [Check] [info] Index: 28.1
+Description: 检查VLAN有流量统计计数
+Result: skip
+[2026-05-20 23:08:28] [Step] [info] Index: 29
+Description: PORT2 PORT1不属于VLAN 2 显示VLAN流量统计信息
+[2026-05-20 23:08:29] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 29!No check of this step will be implement!
+[2026-05-20 23:08:29] [Step] [info] Index: 30
+Description: PORT1重新属于VLAN 2 VLAN流量统计计数增加
+[2026-05-20 23:08:31] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 30!No check of this step will be implement!
+[2026-05-20 23:08:31] [Step] [info] Index: 31
+Description: PORT2重新属于VLAN 2 显示VLAN流量统计信息
+[2026-05-20 23:08:36] [Check] [info] Index: 31.1
+Description: 检查VLAN有流量统计计数
+Result: skip
+[2026-05-20 23:08:36] [Step] [info] Index: 32
+Description: 清除VLAN流量统计
+[2026-05-20 23:08:38] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 32!No check of this step will be implement!
+[2026-05-20 23:08:38] [Step] [info] Index: 33
+Description: DUT上使能流量统计功能 显示VLAN流量统计信息
+[2026-05-20 23:08:40] [Check] [info] Index: 33.1
+Description: 检查VLAN有流量统计计数
+Result: skip
+[2026-05-20 23:08:45] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo interface Bridge-Aggregation1
+[2026-05-20 23:08:45] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::removeIntf >> Command has been executed failed !
+[2026-05-20 23:08:56] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(对应测试用例前六步)1、配置DUT1的PORT5和PORT6为ACCESS口，PVID为1；配置DUT2的PORT5和PORT6为ACCESS口，PVID为1。DUT1 VLAN1接口IP为2.2.2.1，DUT2 VLAN1接口IP为2.2.2.2；
+2、DUT1配置acl允许所有报文通过。DUT2置acl允许所有报文通过；
+3、DUT1创建IPsec安全提议tran1, 配置安全协议对IP报文的封装形式为隧道模式, 配置采用的安全协议为ESP, 配置ESP协议采用的加密算法为采用128比特的AES，认证算法为HMAC-SHA1；创建一条手工方式的IPsec安全策略，名称为map1，序列号为10. 指定引用ACL , 引用的IPsec安全提议为tran1, 指定IPsec隧道对端IP地址为2.2.2.2，配置ESP协议的出方向SPI为12345，入方向SPI为54321。配置ESP协议的出方向SA的密钥为明文字符串abcdefg，入方向SA的密钥为明文字符串gfedcba。在vlan口配置安全策略map1；
+4、DUT2创建IPsec安全提议tran1, 配置安全协议对IP报文的封装形式为隧道模式, 配置采用的安全协议为ESP, 配置ESP协议采用的加密算法为128比特的AES，认证算法为HMAC-SHA1, 创建一条手工方式的IPsec安全策略，名称为use1，序列号为10, 指定引用ACL,, 引用的IPsec安全提议为tran1, IPsec隧道对端IP地址为2.2.2.1, 配置ESP协议的出方向SPI为54321，入方向SPI为12345, 配置ESP协议的出方向SA的密钥为明文字符串gfedcba，入方向SA的密钥为明文字符串abcdefg. 在vlan口应用IPsec安全策略use1；
+5、打开ipsec packet调试开关；
+6、DUT1上配置VLAN1接口的当前接口流量的主板为slot 6，在DUT1 ping 1个报文，地址2.2.2.2 ，通过调试信息可以看出报文送到PORT6所在板卡进行处理；" 执行被注释.
+[2026-05-20 23:08:56] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(对应测试用例7）DUT1上删除VLAN1接口的当前接口流量的主板，配置备板为slot 6，在DUT1 ping 1个报文，地址2.2.2.2，报文送到PORT6所在板卡进行处理 " 执行被注释.
+[2026-05-20 23:08:56] [Step] [info] Index: 34
+Description: (对应测试用例8）DUT1上配置VLAN1接口的处理当前接口流量的主板为slot 5，在DUT1 ping 1个报文，地址2.2.2.2,报文送到PORT5所在板卡进行处理 
+[2026-05-20 23:08:59] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-Vlan-interface1]service slot 1
+[2026-05-20 23:08:59] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setIntfServiceSlot >> Command has been executed failed !
+[2026-05-20 23:08:59] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(对应测试用例9）重启slot 5，启动完成后，在DUT1 ping 1个报文，地址2.2.2.2，报文送到PORT6所在板卡进行处理 " 执行被注释.
+[2026-05-20 23:09:16] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo interface Vlan-interface1
+[2026-05-20 23:09:16] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::removeIntf >> Command has been executed failed !
+[2026-05-20 23:09:30] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 34!No check of this step will be implement!
+[2026-05-20 23:09:36] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:09:36] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:09:36] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:09:38] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 23:09:38] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:09:38] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:09:43] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:09:43] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:09:43] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:09:45] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:09:45] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:09:45] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:09:51] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:09:51] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:09:51] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:09:53] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:09:53] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:09:53] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:10:03] [GENERAL] [info] 
+[2026-05-20 23:10:03] [TestCase] [info] CHECK项执行时间: 22.515s
+[2026-05-20 23:10:03] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:10:03] [TestCase] [info] ERROR: 0
+WARNING: 36
+NOTICE: 12
+[2026-05-20 23:10:03] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:10:03] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:10:03] [Device] [info] 设备窗口日志:
+[2026-05-20 23:10:03] [Device] [info] DUT3: <a href="DUT2_231681_42041756_20260520225939.log" target="_blank">DUT2_231681_42041756_20260520225939</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231681_42041756_20260520225846.log" target="_blank">DUT1_231681_42041756_20260520225846</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231681_42041756_20260520225914.log" target="_blank">DUT3_231681_42041756_20260520225914</a><div>&nbsp;</div>
+[2026-05-20 23:10:03] [TestInstrument] [info] TestMaster: <a href="TestMaster_VLAN_20.1.3.1.2.merge_1_20260520225838.xml" target="_blank">TestMaster_VLAN_20.1.3.1.2.merge_1_20260520225838</a><div>&nbsp;</div>
+[2026-05-20 23:10:03] [GENERAL] [info] TestCase End

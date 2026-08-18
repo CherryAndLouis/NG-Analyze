@@ -1,0 +1,371 @@
+[2026-05-21 02:51:39] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:51:39] [TestCase] [info] Index: 2.64.3
+Title: 内外层vlan tag测试
+Level: 3
+Weight: 5
+Module: ETHARP
+Type: FUN
+Design: 验证： 内外层vlan tag测试
+Author: huatingting27923 2022/11/1
+Limitation: 使用于ComwareV7设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/000f9950/ETHARP_20.1.7.1_32.topo/231684/30.1.7.01_ETHARP/ETHARP_20.1.7.1.2.64.3_Robot_32.tcl
+[2026-05-21 02:51:39] [Topology] [info] Name: ETHARP_20.1.7.1_32.topo
+Description: DUT1   CmwV9Device
+	DUT2   CmwV9Device
+	
+	link1, DUT1 PORT1, DUT2 PORT1
+	link2, DUT1 PORT2, DUT2 PORT2
+	link3, DUT1 PORT3, DUT2 PORT3
+Picture: ./topos/ETHARP_20.1.7.1_32_20260521024634.png
+Map: DUT1 <===> DUT1 [10.141.186.21:20784]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Ten-GigabitEthernet2/0/2*
+DUT2 <===> DUT2 [10.141.186.21:20800]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Ten-GigabitEthernet2/0/2*
+
+Alias: 
+[2026-05-21 02:51:43] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42045429 成功！
+[2026-05-21 02:51:44] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:51:48] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42045429 成功！
+[2026-05-21 02:51:49] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:51:49] [Device] [info] 设备版本信息:
+[2026-05-21 02:51:49] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:52:05] [Step] [info] Index: 1
+Description: 步骤1:内外层vlan tag测试
+[2026-05-21 02:52:11] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0xffff
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] passed!
+[2026-05-21 02:52:11] [Check] [info] Index: 1.1
+Description: VID字段显示0xffff，SecondVID显示0xffff， 符合预期结果
+Result: passed
+[2026-05-21 02:52:11] [Step] [info] Index: 2
+Description: 步骤2:内外层vlan tag测试
+[2026-05-21 02:52:16] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0xc8
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] passed!
+[2026-05-21 02:52:16] [Check] [info] Index: 2.1
+Description: VID字段显示0xc8（200的十六进制），SecondVID显示0xffff， 符合预期结果
+Result: passed
+[2026-05-21 02:52:16] [Step] [info] Index: 3
+Description: 步骤3:内外层vlan tag测试
+[2026-05-21 02:52:22] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0xffff
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] passed!
+[2026-05-21 02:52:22] [Check] [info] Index: 3.1
+Description: VID字段显示0xffff，SecondVID显示0xffff， 符合预期结果
+Result: passed
+[2026-05-21 02:52:22] [Step] [info] Index: 4
+Description: 步骤4:内外层vlan tag测试
+[2026-05-21 02:52:28] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0x190
+                @key SecondVID 0x12c"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] passed!
+[2026-05-21 02:52:28] [Check] [info] Index: 4.1
+Description: VID字段显示0x190（400的十六进制），SecondVID显示0x12c（300的十六进制）， 符合预期结果
+Result: passed
+[2026-05-21 02:52:28] [Step] [info] Index: 5
+Description: 步骤5:内外层vlan tag测试
+[2026-05-21 02:52:33] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0x190
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] failed!
+[2026-05-21 02:52:33] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:52:40] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0x190
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] failed!
+[2026-05-21 02:52:40] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:52:48] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0x190
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] failed!
+[2026-05-21 02:52:48] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:52:55] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0x190
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] failed!
+[2026-05-21 02:52:55] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:53:03] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0x190
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] failed!
+[2026-05-21 02:53:03] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:53:10] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0x190
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] failed!
+[2026-05-21 02:53:10] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 02:53:18] [GENERAL] [info] Custom check arguments # 预期结果
+            set  exp_str "@key VID 0x190
+                @key SecondVID 0xffff"
+            
+            # 清除屏幕
+            DUT1 ClearBuffer
+            DUT1 Config " pro
+                dis system internal ethernet controlblock interface $intf(DUT1,PORT1).1 slot 0 "
+            
+            # 获取屏幕缓冲信息
+            set  buffer [DUT1 GetBuffer]
+            expr [compareStr $exp_str $buffer whenfailedInfo] failed!
+[2026-05-21 02:53:18] [Check] [info] Index: 5.1
+Description: VID字段显示0x190（400的十六进制），SecondVID显示0xffff， 符合预期结果
+Result: failed
+[2026-05-21 02:53:18] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer"
+[2026-05-21 02:53:18] [GENERAL] [info] 测试调试信息：  screenInfo:
+[H3C-probe]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]pro
+
+[H3C-probe]dis system internal ethernet controlblock interface GigabitEthernet2/
+
+0/0.1 slot 0
+
+  IfIndex         : 0x1000d              Protocol bitmap      : 0x0                
+
+  Link status     : 0x1                  IPv6 link status     : 0x1                
+
+  Link type       : 4                    Service type         : 0                
+
+  Pad flag        : 0                    Set MAC flag         : 0                
+
+  Default MAC     : 006b-4691-71ac       Current MAC          : 006b-4691-71ac   
+
+  Accelerate Flag : 8                    Union Flag           : 0             
+
+  IfIndexPre      : 0x2                  IfIndexNext          : 0x0         
+
+  IfIndexTop      : 0x1000d              Fast type            : 0                
+
+  Copy bitmap     : 0                    Block bitmap         : 0             
+
+  Redirect bitmap : 0                    Vlan-Termination Mode: 0 
+
+  VSYSID          : 1             
+
+  IfType          : 23                   IfIndexDefault       : 0x0         
+
+  UnderlayBypass  : 0                    IPStatistics         : 0                
+
+  IPv4NetStatus   : 1                    IPv6NetStatus        : 0                
+
+  ShareParent     : 0                    ShareChild           : 0                
+
+  PVID            : 0xffff               FastSwitch           : 0                  
+
+  SndSlowCount    : 0                    SndFastCount         : 0                
+
+  RcvSlowCount    : 0                    RcvFastCount         : 0                
+
+  IfStatistBit    : 0                    ContextID            : 0x0         
+
+  PhyTransmitFlag : 0                    EncapType            : 4                
+
+  VID             : 0x190                SecondVID            : 0x12c       
+
+  IPInListenCount : 0                    IPInListenUniCount   : 0                
+
+  IP6InListenCount: 0                    IP6InListenUniCount  : 0                
+
+  ServiceNode     : 32768                EthIfCBAddress       : 0x7f4d5e2899f0    
+
+  Promiscuous     : 0             
+
+  MAC In DB       : 006b-4691-71ac
+
+[H3C-probe]
+[2026-05-21 02:53:18] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUT1,PORT1): GigabitEthernet2/0/0
+exp_str: @key VID 0x190
+                @key SecondVID 0xffff
+buffer: [H3C-probe]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]pro
+
+[H3C-probe]dis system internal ethernet controlblock interface GigabitEthernet2/
+
+0/0.1 slot 0
+
+  IfIndex         : 0x1000d              Protocol bitmap      : 0x0                
+
+  Link status     : 0x1                  IPv6 link status     : 0x1                
+
+  Link type       : 4                    Service type         : 0                
+
+  Pad flag        : 0                    Set MAC flag         : 0                
+
+  Default MAC     : 006b-4691-71ac       Current MAC          : 006b-4691-71ac   
+
+  Accelerate Flag : 8                    Union Flag           : 0             
+
+  IfIndexPre      : 0x2                  IfIndexNext          : 0x0         
+
+  IfIndexTop      : 0x1000d              Fast type            : 0                
+
+  Copy bitmap     : 0                    Block bitmap         : 0             
+
+  Redirect bitmap : 0                    Vlan-Termination Mode: 0 
+
+  VSYSID          : 1             
+
+  IfType          : 23                   IfIndexDefault       : 0x0         
+
+  UnderlayBypass  : 0                    IPStatistics         : 0                
+
+  IPv4NetStatus   : 1                    IPv6NetStatus        : 0                
+
+  ShareParent     : 0                    ShareChild           : 0                
+
+  PVID            : 0xffff               FastSwitch           : 0                  
+
+  SndSlowCount    : 0                    SndFastCount         : 0                
+
+  RcvSlowCount    : 0                    RcvFastCount         : 0                
+
+  IfStatistBit    : 0                    ContextID            : 0x0         
+
+  PhyTransmitFlag : 0                    EncapType            : 4                
+
+  VID             : 0x190                SecondVID            : 0x12c       
+
+  IPInListenCount : 0                    IPInListenUniCount   : 0                
+
+  IP6InListenCount: 0                    IP6InListenUniCount  : 0                
+
+  ServiceNode     : 32768                EthIfCBAddress       : 0x7f4d5e2899f0    
+
+  Promiscuous     : 0             
+
+  MAC In DB       : 006b-4691-71ac
+
+[H3C-probe]
+[2026-05-21 02:53:18] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: # --------------- #, screen: [H3C-probe]} {::DUT1 cmd: # --------------- #, screen: [H3C-probe]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-probe]} {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd:  pro                dis system internal ethernet controlblock interface GigabitEthernet2/0/0.1 slot 0 , screen: pro[H3C-probe]} {::DUT1 cmd:  pro                dis system internal ethernet controlblock interface GigabitEthernet2/0/0.1 slot 0 , screen: dis system internal ethernet controlblock interface GigabitEthernet2/0/0.1 slot 0  IfIndex         : 0x1000d              Protocol bitmap      : 0x0                  Link status     : 0x1                  IPv6 link status     : 0x1                  Link type       : 4                    Service type         : 0                  Pad flag        : 0                    Set MAC flag         : 0                  Default MAC     : 006b-4691-71ac       Current MAC          : 006b-4691-71ac     Accelerate Flag : 8                    Union Flag           : 0               IfIndexPre      : 0x2                  IfIndexNext          : 0x0           IfIndexTop      : 0x1000d              Fast type            : 0                  Copy bitmap     : 0                    Block bitmap         : 0               Redirect bitmap : 0                    Vlan-Termination Mode: 0   VSYSID          : 1               IfType          : 23                   IfIndexDefault       : 0x0           UnderlayBypass  : 0                    IPStatistics         : 0                  IPv4NetStatus   : 1                    IPv6NetStatus        : 0                  ShareParent     : 0                    ShareChild           : 0                  PVID            : 0xffff               FastSwitch           : 0                    SndSlowCount    : 0                    SndFastCount         : 0                  RcvSlowCount    : 0                    RcvFastCount         : 0                  IfStatistBit    : 0                    ContextID            : 0x0           PhyTransmitFlag : 0                    EncapType            : 4                  VID             : 0x190                SecondVID            : 0x12c         IPInListenCount : 0                    IPInListenUniCount   : 0                  IP6InListenCount: 0                    IP6InListenUniCount  : 0                  ServiceNode     : 32768                EthIfCBAddress       : 0x7f4d5e2899f0      Promiscuous     : 0               MAC In DB       : 006b-4691-71ac[H3C-probe]}
+[2026-05-21 02:53:18] [Step] [info] Index: 6
+Description: 步骤6:内外层vlan tag测试
+[2026-05-21 02:53:21] [Check] [info] Index: 6.1
+Description: VID字段显示0xffff，SecondVID显示0xffff， 符合预期结果
+Result: skip
+[2026-05-21 02:53:36] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:36] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:36] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:53:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:53:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:53:38] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:53:59] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:59] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:53:59] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:54:00] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:54:00] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:54:00] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:54:06] [GENERAL] [info] 
+[2026-05-21 02:54:06] [TestCase] [info] CHECK项执行时间: 55.75s
+[2026-05-21 02:54:06] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:54:06] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 02:54:06] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:54:06] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:54:06] [Device] [info] 设备窗口日志:
+[2026-05-21 02:54:06] [Device] [info] DUT1: <a href="DUT1_231684_42045429_20260521025139.log" target="_blank">DUT1_231684_42045429_20260521025139</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42045429_20260521025144.log" target="_blank">DUT2_231684_42045429_20260521025144</a><div>&nbsp;</div>
+[2026-05-21 02:54:06] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.2.64.3_Robot_32_20260521025139.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.2.64.3_Robot_32_20260521025139</a><div>&nbsp;</div>
+[2026-05-21 02:54:06] [GENERAL] [info] TestCase End

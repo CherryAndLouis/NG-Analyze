@@ -1,0 +1,100 @@
+{
+  "domain": "Segment_Routing",
+  "source_module": "SRv6配置/配置普通SRv6 SID/配置本地Locator段和Opcode",
+  "example_name": "SRv6 Locator与SID配置",
+  "description": "验证（2-3步结构）SRv6 Locator段配置和本地SID分配",
+  "reference": "test_json_all/ROUTE/ISIS_SRP/SRv6配置.json",
+  "test_case_template": {
+    "id": "TC_SRV6_001",
+    "L6_name": [
+      "SRv6 Locator与SID配置验证"
+    ],
+    "description": "验证SRv6功能开启、Locator段配置、End SID配置",
+    "from_input": "开启SRv6功能，配置Locator段和End SID，通过IGP通告",
+    "test_background": {
+      "topology": {
+        "type": "线性组网",
+        "topo_file": "srv6.topo",
+        "devices": [
+          "Source",
+          "Node A (Headend)",
+          "Node B (Transit)",
+          "Node C (Endpoint)",
+          "Destination"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "Node A",
+          "interface": "G1/0/1",
+          "ip": "10.1.1.1/24",
+          "peer_device": "Source",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "10.1.1.2/24"
+        },
+        {
+          "device": "Node A",
+          "interface": "G1/0/2",
+          "ip": "11.1.1.1/24",
+          "peer_device": "Node B",
+          "peer_interface": "G1/0/1",
+          "peer_ip": "11.1.1.2/24"
+        },
+        {
+          "device": "Node A",
+          "interface": "LoopBack0",
+          "ip": "1::1/128",
+          "peer_device": "N/A",
+          "peer_interface": "N/A",
+          "peer_ip": "N/A"
+        }
+      ],
+      "base_config": {
+        "ip_routing": "所有节点之间IPv6路由可达",
+        "isis_config": "IS-IS IPv6已配置，邻居关系已建立"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】: 在Node A上配置SRv6 Locator和End SID。命令：system-view -> segment-routing ipv6 -> locator loc1 ipv6-prefix 100:: 64 static 32 args 32 -> opcode 1 end -> encapsulation source-address 1::1 -> quit -> isis 1 -> address-family ipv6 -> segment-routing ipv6 locator loc1",
+        "expected": "【步骤1验证】配置已生效验证（第1层：配置验证）：\n【表项验证】：\n  1. display segment-routing ipv6 global\n     期望：SRv6功能已启用\n     期望：封装源地址正确\n\n  2. display segment-routing ipv6 locator\n     期望：Locator loc1已创建\n     期望：Locator前缀为100::/64\n     期望：静态分配，Opcode长度为32\n\n  3. display srv6 local-sid\n     期望：存在End SID\n     期望：SID值为100::1\n     期望：Function为End\n     期望：Mode为Static"
+      },
+      {
+        "action": "步骤2【功能验证】:\n发送流量验证功能\n流量配置：\n  协议: TCP/UDP/ICMP\n  持续发送（FrameRate=100）\n\n验证功能正确性和流量转发",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：Locator/SID验证\n  1. display srv6 local-sid\n     期望：存在End SID\n     期望：SID值为100::1\n     期望：Function为End\n     期望：状态为Active\n\n  2. display segment-routing ipv6 locator loc1 verbose\n     期望：Locator配置参数正确\n     期望：Opcode 1映射到End SID\n\n  # 第3层：路由验证\n  3. display ipv6 routing-table protocol isis  # 协议路由验证\n     期望：存在Locator路由100::/64\n     期望：路由协议为IS-IS\n\n  4. display ipv6 routing-table  # 路由验证\n     期望：存在到100::/64的路由\n     期望：路由下一跳正确\n\n  # 第4层：FIB验证\n  5. display ipv6 fib 100:: 64  # IPv6 FIB验证\n     期望：Locator路由已下发到IPv6 FIB\n     期望：FIB下一跳正确\n\n【流量验证】：\n  6. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMPv6/TCP/UDP\n\n  7. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试功能边界场景\n配置：\n  修改关键参数到边界值\n\n验证边界场景下的功能行为",
+        "expected": "【步骤3验证】边界验证：\n【表项验证】：\n  1. display 相关命令\n     期望：边界值配置生效\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display segment-routing ipv6 global",
+        "display segment-routing ipv6 locator",
+        "display srv6 local-sid",
+        "display ipv6 routing-table protocol isis",
+        "display ipv6 routing-table",
+        "display ipv6 fib"
+      ],
+      "data_plane": [
+        "IPv6流量测试",
+        "SRv6报文转发测试",
+        "SID路由可达性测试"
+      ],
+      "key_points": [
+        "SRv6功能启用成功",
+        "Locator配置正确",
+        "Local SID分配成功",
+        "IGP通告Locator路由",
+        "路由已下发到FIB",
+        "流量正常转发"
+      ]
+    },
+    "base_config_principles": [
+      "只包含IPv6路由可达性和IGP配置",
+      "不包含BGP、VPN等其他路由功能(除非测试)",
+      "最小化配置：IPv6路由 + IS-IS IPv6 + 接口UP"
+    ]
+  }
+}

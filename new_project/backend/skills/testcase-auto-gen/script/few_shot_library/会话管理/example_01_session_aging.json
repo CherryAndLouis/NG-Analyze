@@ -1,0 +1,86 @@
+{
+  "domain": "会话管理",
+  "source_module": "会话管理配置/配置会话老化时间/配置协议状态会话老化时间",
+  "example_name": "会话老化时间配置",
+  "description": "验证（2-3步结构）各协议状态的会话老化时间配置",
+  "reference": "test_json_all/SEC/会话管理配置.json",
+  "test_case_template": {
+    "id": "TC_SESSION_AGING_001",
+    "L6_name": [
+      "协议状态会话老化时间验证"
+    ],
+    "description": "验证TCP、UDP、ICMP等协议状态的会话老化时间配置",
+    "from_input": "配置各协议状态的会话老化时间，验证会话表项老化",
+    "test_background": {
+      "topology": {
+        "type": "线性组网",
+        "topo_file": "session_aging.topo",
+        "devices": [
+          "Client",
+          "DUT",
+          "Server"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "Client",
+          "interface": "Ethernet0",
+          "ip": "192.168.1.2/24",
+          "peer_device": "DUT",
+          "peer_interface": "G1/0/1",
+          "peer_ip": "192.168.1.1/24"
+        },
+        {
+          "device": "DUT",
+          "interface": "G1/0/2",
+          "ip": "10.1.1.1/24",
+          "peer_device": "Server",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "10.1.1.2/24"
+        }
+      ],
+      "base_config": {
+        "ip_routing": "Client、DUT、Server之间IP路由可达"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】: 在DUT上配置协议状态会话老化时间。命令：system-view -> session aging-time state syn 60 -> session aging-time state tcp-est 7200 -> session aging-time state udp-open 120",
+        "expected": "【步骤1验证】配置已生效验证：\n【表项验证】（1-3个display命令）：\n  1. display session table ipv4\n     期望：配置已生效\n     期望：状态正确\n\n  2. display interface brief\n     期望：接口状态为UP\n\n  3. display session table ipv4 verbose\n     期望：详细配置信息正确"
+      },
+      {
+        "action": "步骤2【功能验证】:\n发送流量验证功能\n流量配置：\n  协议: TCP/UDP/ICMP\n  持续发送（FrameRate=100）\n\n验证功能正确性和流量转发",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：会话老化时间配置验证\n  1. display session aging-time state\n     期望：SYN状态老化时间为60秒\n     期望：TCP-EST状态老化时间为7200秒\n     期望：UDP-OPEN状态老化时间为120秒\n\n  # 第3层：会话表验证\n  2. display session table ipv4\n     期望：存在会话表项\n     期望：会话协议类型为TCP/UDP/ICMP\n     期望：会话状态为established\n\n  3. display session table ipv4 verbose\n     期望：详细参数配置正确\n     期望：老化时间参数正确\n\n【流量验证】：\n  4. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  5. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试功能边界场景\n配置：\n  修改关键参数到边界值\n\n验证边界场景下的功能行为",
+        "expected": "【步骤3验证】边界验证：\n【表项验证】：\n  1. display 相关命令\n     期望：边界值配置生效\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display session aging-time state",
+        "display session aging-time application",
+        "display session table ipv4",
+        "display session table ipv4 verbose",
+        "display session statistics"
+      ],
+      "data_plane": [
+        "TCP连接测试",
+        "UDP流量测试",
+        "会话老化测试"
+      ],
+      "key_points": [
+        "协议状态老化时间配置正确",
+        "会话表项创建成功",
+        "会话按老化时间删除",
+        "流量正常转发"
+      ]
+    },
+    "base_config_principles": [
+      "只包含IP路由可达性配置",
+      "不包含安全策略、NAT等其他功能(除非测试)",
+      "最小化配置：IP路由 + 接口UP"
+    ]
+  }
+}

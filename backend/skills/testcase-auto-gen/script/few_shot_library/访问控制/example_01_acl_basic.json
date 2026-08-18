@@ -1,0 +1,89 @@
+{
+  "domain": "访问控制",
+  "source_module": "ACL配置/配置基本ACL/配置IPv4基本ACL",
+  "example_name": "IPv4基本ACL",
+  "description": "验证基本ACL配置，使用源IP地址进行报文过滤（2-3步结构）",
+  "reference": "test_json_all/WAN/WAN_3/ACL配置.json",
+  "test_case_template": {
+    "id": "TC_ACL_BASIC_001",
+    "L6_name": [
+      "IPv4基本ACL功能验证"
+    ],
+    "description": "验证基本ACL创建、规则配置和报文过滤功能",
+    "from_input": "配置基本ACL，创建permit/deny规则，应用报文过滤",
+    "test_background": {
+      "topology": {
+        "type": "线性组网",
+        "topo_file": "acl_basic.topo",
+        "devices": [
+          "Source",
+          "DUT (ACL Device)",
+          "Destination"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "DUT",
+          "interface": "G1/0/1",
+          "ip": "10.1.1.1/24",
+          "peer_device": "Source",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "10.1.1.2/24"
+        },
+        {
+          "device": "DUT",
+          "interface": "G1/0/2",
+          "ip": "10.2.1.1/24",
+          "peer_device": "Destination",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "10.2.1.2/24"
+        }
+      ],
+      "base_config": {
+        "interface_config": "DUT接口IP地址配置完成，接口状态UP",
+        "ip_routing": "Source和Destination之间IP路由可达"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】:\n在DUT上配置基本ACL并应用报文过滤\n命令：\n  system-view\n  acl number 2000\n  rule 5 permit source 10.1.1.0 0.0.0.255\n  rule 10 deny source any\n  quit\n  interface gigabitethernet 1/0/1\n  packet-filter 2000 inbound\n  quit",
+        "expected": "【步骤1验证】配置已生效验证：\n【表项验证】（1-3个display命令）：\n  1. display acl 2000\n     期望：ACL 2000已创建\n     期望：rule 5 permit source 10.1.1.0 0.0.0.255\n     期望：rule 10 deny source any\n     期望：规则匹配次数为0（尚未有流量）\n\n  2. display packet-filter interface gigabitethernet 1/0/1\n     期望：ACL 2000已应用在G1/0/1的入方向\n     期望：应用状态为active\n\n  3. display interface brief\n     期望：接口状态为UP"
+      },
+      {
+        "action": "步骤2【功能验证】:\n从Source发送流量到Destination\n流量配置：\n  源IP: 10.1.1.2（匹配rule 5 permit）\n  目的IP: 10.2.1.2\n  协议: ICMP（ping）\n  持续发送（FrameRate=100）\n\n从Source（10.1.1.3，不匹配rule 5）发送流量到Destination",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：ACL规则验证\n  1. display acl 2000\n     期望：ACL 2000已创建\n     期望：rule 5 permit source 10.1.1.0 0.0.0.255\n     期望：rule 10 deny source any\n     期望：rule 5匹配计数 > 0（10.1.1.2的流量被permit）\n     期望：rule 10匹配计数 > 0（其他流量被deny）\n\n  # 第3层：ACL应用验证\n  2. display packet-filter interface gigabitethernet 1/0/1\n     期望：ACL 2000已应用在G1/0/1的入方向\n     期望：应用状态为active\n     期望：入方向匹配计数正确\n\n  3. display acl 2000 verbose\n     期望：规则详细信息正确\n\n  # 第4层：接口流量验证\n  4. display interface gigabitethernet 1/0/1\n     期望：接口状态UP\n     期望：入方向流量统计 > 0\n\n  5. display interface gigabitethernet 1/0/2\n     期望：接口状态UP\n     期望：出方向流量统计 > 0（但小于入方向，部分被deny）\n\n【流量验证】：\n  6. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  7. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试ACL规则顺序和优先级\n配置：\n  在DUT上修改ACL规则顺序，将deny规则提前\n  system-view\n  acl number 2000\n  undo rule 5\n  undo rule 10\n  rule 5 deny source 10.1.1.2 0\n  rule 10 permit source 10.1.1.0 0.0.0.255\n\n从Source（10.1.1.2）发送流量",
+        "expected": "【步骤3验证】规则顺序验证：\n【表项验证】：\n  1. display acl 2000\n     期望：rule 5 deny source 10.1.1.2 0（新顺序）\n     期望：rule 10 permit source 10.1.1.0 0.0.0.255\n\n  2. display acl 2000 verbose\n     期望：rule 5匹配计数 > 0（10.1.1.2被deny）\n     期望：rule 10匹配计数为0（未匹配到）\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display acl",
+        "display acl verbose",
+        "display packet-filter interface",
+        "display interface gigabitethernet"
+      ],
+      "data_plane": [
+        "ICMP ping测试",
+        "TCP流量测试",
+        "规则顺序测试"
+      ],
+      "key_points": [
+        "ACL创建成功",
+        "规则配置正确",
+        "报文过滤生效",
+        "permit流量通过",
+        "deny流量被阻断",
+        "规则顺序优先级正确"
+      ]
+    },
+    "base_config_principles": [
+      "只包含接口IP地址配置",
+      "只包含ACL和packet-filter配置",
+      "不包含QoS、流行为等其他配置(除非测试)",
+      "最小化配置：接口IP + ACL + packet-filter"
+    ]
+  }
+}

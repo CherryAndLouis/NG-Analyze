@@ -1,0 +1,201 @@
+[2026-05-21 03:06:20] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:06:20] [TestCase] [info] Index: 20.1.14.17.2.7_1
+Title: 虚拟转发器快速切换模式
+Level: 3
+Weight: 4
+Module: IPv6-VRRPv3-LB
+Type: FUN
+Design: 测试LVF通过TRACK功能监视AVF状态特性，通过使能VRRP与TRACK联动，
+                           在LVF与AVF所在的接口断开连接时立即通知VRRP，VRRP可以快速将LVF切换为AVF并接管流量
+Author: qianxin kf2985 2015.6.26
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/1bb8dc75/IPv6-VRRPv3-LB_20.1.14.17_1.topo/231684/30.1.14.17_IPv6-VRRPv3-LB/IPv6-VRRPv3-LB_20.1.14.17.2.7_1_1_1.tcl
+[2026-05-21 03:06:20] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 03:06:20] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 03:06:20] [GENERAL] [info] Cannot find diagnosis file for current module "IPv6-VRRPv3-LB",
+which is "/ipv6-vrrpv3-lb.dwf"!
+[2026-05-21 03:06:20] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 03:06:20] [GENERAL] [info] 逻辑设备列表
+SMB DUT1 DUT2
+[2026-05-21 03:06:20] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 03:06:20] [GENERAL] [info] 逻辑连接设备列表
+SMB DUT1 DUT2
+[2026-05-21 03:06:20] [GENERAL] [info] 逻辑连接设备接口列表
+SMB {PORT1 PORT2} DUT1 {PORT1 PORT2} DUT2 {PORT1 PORT2}
+[2026-05-21 03:06:20] [GENERAL] [info] 逻辑连接接口地址列表
+SMB {PORT1 {} PORT2 {}} DUT1 {PORT1 {} PORT2 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-21 03:06:20] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 SMB PORT1 DUT2 PORT1} 1 {DUT1 PORT2 SMB PORT2 DUT2 PORT2}
+[2026-05-21 03:06:20] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-21 03:06:20] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-21 03:06:20] [GENERAL] [info] topo_find calling......
+[2026-05-21 03:06:20] [GENERAL] [info] topo_find called!
+[2026-05-21 03:06:20] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 03:06:22] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 03:06:22] [Topology] [info] Name: IPv6-VRRPv3-LB_20.1.14.17_1.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+SMB TestInstrument
+link1, DUT1 PORT1, SMB PORT1, DUT2 PORT1
+link2, DUT1 PORT2, SMB PORT2, DUT2 PORT2
+Picture: ./topos/IPv6-VRRPv3-LB_20.1.14.17_1_20260521030620.png
+Map: SMB <===> TestMaster_187_69 [10.141.187.69]
+  PORT1 <----> GigabitEthernet0/0/6/C*
+  PORT2 <----> GigabitEthernet0/0/7/C*
+DUT1 <===> DUT1 [10.141.187.205:20656]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)*
+  PORT2 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/1)*
+DUT2 <===> DUT2 [10.141.187.205:20672]
+  PORT1 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)*
+  PORT2 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/1)*
+
+Alias: 
+[2026-05-21 03:06:22] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 03:06:26] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42046093 成功！
+[2026-05-21 03:06:27] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:06:27] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "144.89.157.1/16 2003:F279::1/64"
+[2026-05-21 03:06:27] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "146.219.194.1/16 2003:DFC7::1/64"
+[2026-05-21 03:06:40] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 03:06:40] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 03:06:43] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42046093 成功！
+[2026-05-21 03:06:45] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:06:45] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "144.89.157.3/16 2003:F279::3/64"
+[2026-05-21 03:06:45] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "146.219.194.2/16 2003:DFC7::2/64"
+[2026-05-21 03:07:14] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 03:07:14] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-21 03:07:14] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "144.89.157.2/16 2003:F279::2/64"
+[2026-05-21 03:07:14] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "146.219.194.4/16 2003:DFC7::4/64"
+[2026-05-21 03:07:14] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-21 03:07:14] [Device] [info] 设备版本信息:
+[2026-05-21 03:07:14] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 03:07:46] [Step] [info] Index: 1
+Description: STEP1 显示DUT1的VRRP详细信息，AVF的地址和track的member IP地址都指向DUT2 PORT1
+[2026-05-21 03:07:48] [GENERAL] [info] Custom check arguments DUT1 getIPv6VrrpInfo -active active -memberIP memberIP1
+            regsub -nocase { *local *} $active "" active
+            DUT2 getIPv6IntfInfo -intf $intf(DUT2,PORT1) -linkLocalAddr linkLocalAddr
+            expr [ string equal -nocase $linkLocalAddr $active ] &&  [ string equal -nocase $linkLocalAddr $memberIP1 ] passed!
+[2026-05-21 03:07:48] [Check] [info] Index: 1.1
+Description: AVF的地址和track的member IP地址都指向DUT2 PORT1
+Result: passed
+[2026-05-21 03:07:48] [Step] [info] Index: 2
+Description: 测试仪SMB端口PORT1打入转发目的地址为 146.219.194.4 接口地址，目的mac分别为DUT1和DUT2的虚mac的流量，分别通过DUT1和DUT2转发，
+        DUT1和DUT2上分别转发目的地址为 146.219.194.4 的流量报文
+[2026-05-21 03:07:55] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 2!No check of this step will be implement!
+[2026-05-21 03:07:55] [Step] [info] Index: 3
+Description: DUT2上关闭 Ten-GigabitEthernet2/0/0 ,TRACK状态变为Negative，查看VRRP详细信息以及流量切换时间
+        DUT1上的虚拟转发器VF1状态由Listening变为active，流量切换时间小于300ms
+[2026-05-21 03:07:57] [GENERAL] [info] 03:07:57 : WAIT等待 5s...
+[2026-05-21 03:08:02] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate TmtPktRate1
+            SMB.PORT2 GetPortInfo -RcvTrigRate RcvTrigRate2
+            expr $TmtPktRate1 == 0 && $RcvTrigRate2 == 0 passed!
+[2026-05-21 03:08:02] [Check] [info] Index: 3.1
+Description: 等待流量停止
+Result: passed
+[2026-05-21 03:08:03] [GENERAL] [info] Custom check arguments DUT1 getIPv6VrrpInfo -fstate fwdState
+            expr [ string equal -nocase $fwdState "Active Listening" ] ||  [ string equal -nocase $fwdState "Listening Active" ] passed!
+[2026-05-21 03:08:03] [Check] [info] Index: 3.2
+Description: DUT1上的虚拟转发器状态是Listening
+Result: passed
+[2026-05-21 03:08:05] [GENERAL] [info] Custom check arguments DUT1 getIPv6VrrpInfo -fstate fwdState
+            expr [ string equal -nocase $fwdState "Active Active" ] failed!
+[2026-05-21 03:08:05] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:08:10] [GENERAL] [info] Custom check arguments DUT1 getIPv6VrrpInfo -fstate fwdState
+            expr [ string equal -nocase $fwdState "Active Active" ] failed!
+[2026-05-21 03:08:10] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:08:16] [GENERAL] [info] Custom check arguments DUT1 getIPv6VrrpInfo -fstate fwdState
+            expr [ string equal -nocase $fwdState "Active Active" ] failed!
+[2026-05-21 03:08:16] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 03:08:21] [GENERAL] [info] Custom check arguments DUT1 getIPv6VrrpInfo -fstate fwdState
+            expr [ string equal -nocase $fwdState "Active Active" ] failed!
+[2026-05-21 03:08:21] [Check] [info] Index: 3.3
+Description: DUT1上的虚拟转发器状态变成Active
+Result: failed
+[2026-05-21 03:08:21] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "DUT1 VF状态: $fwdState "
+[2026-05-21 03:08:21] [GENERAL] [info] 测试调试信息：  DUT1 VF状态: 1
+[2026-05-21 03:08:21] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+fwdState: 1
+[2026-05-21 03:08:21] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display vrrp ipv6 verbose, screen: display vrrp ipv6 verboseIPv6 virtual router information:   Running mode : Load balance Total number of virtual routers : 1   Interface Vlan-interface2000     VRID             : 1                   Adver Timer  : 100            Admin Status     : Up                  State        : Initialize     Config Pri       : 100                 Running Pri  : 100            Preempt Mode     : Yes                 Delay Time   : 0              Auth Type        : Not supported           Virtual IP       : FE80::1111                                                            2003:F279::2                                       Member IP List   : :: (Local, Initialize)      First connection : 2026/05/20 18:30:19.109     Last status change : 2026/05/20 18:31:03.066   Forwarder information: 0  Forwarders 0  Active     Config weight    : 255     Running weight   : 255   Forwarder switchover track information:     Track object   : 1          State : Negative       Member IP      : FE80::6849:F8FF:FED8:E316[H3C]}
+[2026-05-21 03:08:21] [Check] [info] Index: 3.4
+Description: 检查track状态变成Negative
+Result: skip
+[2026-05-21 03:08:24] [Step] [info] Index: 4
+Description: DUT2上 Vlan-Interface2001 接口undo shutdown，DUT1虚拟转发器VF1状态变为Active变为Listening，流量转发正常
+[2026-05-21 03:08:25] [Check] [info] Index: 4.1
+Description: DUT1上的虚拟转发器状态是Active
+Result: skip
+[2026-05-21 03:08:25] [Check] [info] Index: 4.2
+Description: DUT1上的虚拟转发器状态变成Active
+Result: skip
+[2026-05-21 03:08:25] [Check] [info] Index: 4.3
+Description: 检查track状态变成Positive
+Result: skip
+[2026-05-21 03:08:26] [Step] [info] Index: 5
+Description: (测试用例步骤5,6)修改TRACK对象，通过BFD去检测 Vlan-Interface2003 接口,修改虚拟转发器的member ip地址为 fe80::9:9:9
+        Ten-GigabitEthernet2/0/1 接口shutdown，TRACK状态变为Negative，在DUT1上查看打印的syslog信息，不打印虚拟转发器状态变化的VRRP_VF_STATUS_CHANGE信息
+[2026-05-21 03:08:34] [Check] [info] Index: 5.1
+Description: DUT1检查syslog没有出现VRRP_VF_STATUS_CHANGE
+Result: skip
+[2026-05-21 03:08:36] [Check] [info] Index: 5.2
+Description: 检查track状态变成Negative
+Result: skip
+[2026-05-21 03:08:36] [Step] [info] Index: 6
+Description: (测试用例步骤7)修改TRACK对象，通过BFD去检测 Vlan-Interface2003 接口,修改虚拟转发器的member ip地址为 2003:F279::1 的本地链路地址
+        Ten-GigabitEthernet2/0/1 接口shutdown，TRACK状态变为Negative，在DUT1上查看打印的syslog信息，不打印虚拟转发器状态变化的VRRP_VF_STATUS_CHANGE信息
+[2026-05-21 03:08:43] [Check] [info] Index: 6.1
+Description: DUT1检查syslog没有出现VRRP_VF_STATUS_CHANGE
+Result: skip
+[2026-05-21 03:08:44] [Check] [info] Index: 6.2
+Description: 检查track状态变成Negative
+Result: skip
+[2026-05-21 03:08:45] [Step] [info] Index: 7
+Description: (测试用例步骤8)修改TRACK对象，通过BFD去检测 Vlan-Interface2003 接口,修改虚拟转发器的member ip地址为 Vlan-Interface2001 的本地链路地址
+        Ten-GigabitEthernet2/0/1 接口shutdown，TRACK状态变为Negative，在DUT1上查看打印的syslog信息，打印VRRP_VF_STATUS_CHANGE信息，
+        虚拟转发器VF1状态由Listening变为Active，然后又由Active变为Listening
+[2026-05-21 03:08:51] [Check] [info] Index: 7.1
+Description: DUT1检查syslog出现VRRP_VF_STATUS_CHANGE
+Result: skip
+[2026-05-21 03:08:51] [Check] [info] Index: 7.2
+Description: DUT1检查syslog出现状态变化
+Result: skip
+[2026-05-21 03:08:52] [Check] [info] Index: 7.3
+Description: 检查track状态变成Negative
+Result: skip
+[2026-05-21 03:09:07] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:09:12] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:09:12] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:09:12] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:09:14] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:09:14] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:09:14] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:09:19] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:09:19] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:09:19] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:09:20] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:09:20] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:09:20] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:09:26] [GENERAL] [info] 
+[2026-05-21 03:09:26] [TestCase] [info] CHECK项执行时间: 18.802s
+[2026-05-21 03:09:26] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:09:26] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 1
+[2026-05-21 03:09:26] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:09:26] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:09:26] [Device] [info] 设备窗口日志:
+[2026-05-21 03:09:26] [Device] [info] DUT1: <a href="DUT1_231684_42046093_20260521030627.log" target="_blank">DUT1_231684_42046093_20260521030627</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42046093_20260521030645.log" target="_blank">DUT2_231684_42046093_20260521030645</a><div>&nbsp;</div>
+[2026-05-21 03:09:26] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-VRRPv3-LB_20.1.14.17.2.7_1_1_1_20260521030620.xml" target="_blank">TestMaster_IPv6-VRRPv3-LB_20.1.14.17.2.7_1_1_1_20260521030620</a><div>&nbsp;</div>
+[2026-05-21 03:09:26] [GENERAL] [info] TestCase End

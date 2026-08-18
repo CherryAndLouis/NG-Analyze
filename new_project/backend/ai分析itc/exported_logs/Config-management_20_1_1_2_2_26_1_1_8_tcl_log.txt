@@ -1,0 +1,198 @@
+[2026-05-21 02:07:37] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:07:37] [TestCase] [info] Index: 20.1.1.2.2.26.1,20.1.1.2.2.26.2,20.1.1.2.2.26.3,20.1.1.2.2.26.4
+Title: 支持设备的高危命令二次认证功能功能测试
+Level: 3
+Weight: 5
+Module: Config-management
+Type: Function
+Design: 
+							1.不加密登录设备的开启高危命令二次认证功能配置测试； 
+							2.加密登录设备的开启高危命令二次认证功能配置测试；
+							3.用户名加密登录设备的开启高危命令二次认证功能配置测试； 
+							4.commit模式下开启高危命令二次认证功能配置测试；
+							
+Author: fengyanjiao22808 2023/3/3
+Limitation: CCmwV9
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/93da3742/Config-Management_20.1.1.2_8.topo/231684/30.1.1.02_Config-management/Config-management_20.1.1.2.2.26_1_1_8.tcl
+[2026-05-21 02:07:37] [Topology] [info] Name: Config-management_20.1.1.2_8.topo
+Description: DUT CmwV9Device 	
+HOST  LocalHost      
+link1, HOST PORT1, DUT PORT1
+Picture: ./topos/Config-management_20.1.1.2_8_20260521015517.png
+Map: HOST <===> LocalHost_186_244_3
+  PORT1 <----> 0004
+DUT <===> DUT [10.141.186.96:20528]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-21 02:07:40] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231684_42044527 成功！
+[2026-05-21 02:07:42] [Device] [info] DUT ( DUT ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:07:42] [Device] [info] 设备版本信息:
+[2026-05-21 02:07:42] [Device] [info] DUT: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:08:05] [Step] [info] Index: 1
+Description: 不加密console登录设备的开启高危命令二次认证功能配置测试
+[2026-05-21 02:08:27] [GENERAL] [info] Custom check arguments #下发高危命令二次认证开启设置
+	        DUT Send "&#92;032&#92;nsystem-view&#92;nconfiguration reauthentication enable"
+	        #查看配置buildrun显示正确 
+		    DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build1 passed!
+[2026-05-21 02:08:27] [Check] [info] Index: 1.1
+Description: 配置开启高危命令二次认证功能
+Result: passed
+[2026-05-21 02:08:29] [GENERAL] [info] Custom check arguments #下发高危命令二次认证关闭设置
+	        DUT Send "&#92;032&#92;nsystem-view&#92;nundo configuration reauthentication enable"
+	        #查看配置buildrun显示正确 
+		   expr {[ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build1  ]==0} passed!
+[2026-05-21 02:08:29] [Check] [info] Index: 1.2
+Description: 配置关闭高危命令二次认证功能，无认证提示，命令下发成功
+Result: passed
+[2026-05-21 02:08:30] [GENERAL] [info] 02:08:30 : WAIT等待 1s...
+[2026-05-21 02:08:31] [GENERAL] [info] Custom check arguments #下发延迟生效模式下发高危命令二次认证开启设置
+             DUT Send -nowait "&#92;032&#92;nsystem-view private&#92;nconfiguration reauthentication enable" 
+             DUT ClearScreen
+
+             <WAIT> 1
+            DUT Send  "display target-configuration" 
+            set screenInfo1 [DUT GetScreen]
+		    expr {[string first "configuration reauthentication enable" $screenInfo1]!= -1} passed!
+[2026-05-21 02:08:31] [Check] [info] Index: 1.3
+Description: 延迟生效视图下，系统视图配置高危命令二次认证功能配置命令，配置成功，目标配置有该配置，提交commit成功
+Result: passed
+[2026-05-21 02:08:34] [GENERAL] [info] Custom check arguments #下下发延迟生效模式下发高危命令二次认证关闭设置
+             set result1 [ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build1  ]
+	        
+             DUT Send -nowait  "commit" 
+             set result2 [ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build2  ]
+	        
+	        expr {$result1==0 && $result2==1} passed!
+[2026-05-21 02:08:34] [Check] [info] Index: 1.4
+Description: 延迟生效视图下，系统视图配置高危命令二次认证功能配置命令，配置成功，目标配置有该配置，提交commit成功
+Result: passed
+[2026-05-21 02:08:37] [GENERAL] [info] 02:08:37 : WAIT等待 1s...
+[2026-05-21 02:08:39] [GENERAL] [info] Custom check arguments #下发延迟生效模式下发高危命令二次认证关闭设置
+             DUT Send "&#92;032"
+             DUT Send "&#92;n system-view private" 
+             DUT RawSend  -nowait -nonewline  "undo configuration reauthentication enable" 
+             DUT RawSend -nowait "&#92;n"
+             DUT ClearScreen
+             <WAIT> 1
+            DUT Send  "&#92;n display target-configuration" 
+            set screenInfo1 [DUT GetScreen]
+		    expr {[string first "undo configuration reauthentication enable" $screenInfo1]!= -1} passed!
+[2026-05-21 02:08:39] [Check] [info] Index: 1.5
+Description: 延迟生效视图下，系统视图配置关闭高危命令二次认证功能配置命令，无二次认证提示，配置成功，目标配置有该配置，提交commit成功
+Result: passed
+[2026-05-21 02:08:42] [GENERAL] [info] Custom check arguments #下发延迟生效模式下发高危命令二次认证关闭设置
+             set result1 [ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "undo configuration reauthentication enable"   -checkreturn build1  ]
+	       
+             DUT Send "commit" 
+             set result2 [ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build2  ]
+	        expr {$result1==0 && $result2==0} passed!
+[2026-05-21 02:08:42] [Check] [info] Index: 1.6
+Description: 延迟生效视图下，系统视图配置关闭高危命令二次认证功能配置命令，无二次认证提示，配置成功，目标配置有该配置，提交commit成功
+Result: passed
+[2026-05-21 02:08:42] [Step] [info] Index: 2
+Description: 加密console登录设备的开启高危命令二次认证功能配置测试
+[2026-05-21 02:09:32] [GENERAL] [info] Custom check arguments #下发延迟生效模式下发高危命令二次认证开启设置
+	        DUT Send "&#92;032&#92;nsystem-view&#92;nconfiguration reauthentication enable"
+	        #查看配置buildrun显示正确 
+		    DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build1 passed!
+[2026-05-21 02:09:32] [Check] [info] Index: 2.1
+Description: 配置开启高危命令二次认证功能
+Result: passed
+[2026-05-21 02:09:33] [GENERAL] [info] Custom check arguments #下发延迟生效模式下发高危命令二次认证关闭设置
+	        DUT Send "&#92;032&#92;nsystem-view&#92;nundo configuration reauthentication enable"
+	        #查看配置buildrun显示正确 
+		   expr {[ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build1  ]==0} passed!
+[2026-05-21 02:09:33] [Check] [info] Index: 2.2
+Description: 配置关闭高危命令二次认证功能，无认证提示，命令下发成功
+Result: passed
+[2026-05-21 02:09:35] [GENERAL] [info] 02:09:35 : WAIT等待 1s...
+[2026-05-21 02:09:37] [GENERAL] [info] Custom check arguments #下发延迟生效模式下发高危命令二次认证关闭设置
+             DUT Send "&#92;032&#92;nsystem-view private&#92;n"
+		DUT RawSend  -nowait -nonewline  "configuration reauthentication enable" 
+		DUT RawSend  -nowait   "&#92;n"
+             DUT ClearScreen
+             <WAIT> 1
+		DUT RawSend  -nowait   "&#92;n"
+            DUT Send  "display target-configuration" 
+            set screenInfo1 [DUT GetScreen]
+		    expr {[string first "configuration reauthentication enable" $screenInfo1]!= -1} passed!
+[2026-05-21 02:09:37] [Check] [info] Index: 2.3
+Description: 延迟生效视图下，系统视图配置高危命令二次认证功能配置命令，配置成功，目标配置有该配置，提交commit成功
+Result: passed
+[2026-05-21 02:09:41] [GENERAL] [info] Custom check arguments #下发延迟生效模式下发高危命令二次认证关闭设置
+             set result1 [ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build1  ]
+	       
+             DUT Send "commit" 
+             set result2 [ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build2  ]
+	        expr {$result1==0 && $result2==1} passed!
+[2026-05-21 02:09:41] [Check] [info] Index: 2.4
+Description: 延迟生效视图下，系统视图配置高危命令二次认证功能配置命令，配置成功，目标配置有该配置，提交commit成功
+Result: passed
+[2026-05-21 02:09:44] [GENERAL] [info] 02:09:44 : WAIT等待 1s...
+[2026-05-21 02:09:46] [GENERAL] [info] Custom check arguments #下发延迟生效模式下发高危命令二次认证关闭设置
+             DUT Send "&#92;032&#92;nsystem-view private&#92;n"
+		DUT RawSend -nowait -nonewline "undo configuration reauthentication enable" 
+		DUT RawSend -nowait -nonewline "&#92;n" 
+             DUT ClearScreen
+             <WAIT> 1
+		DUT RawSend -nowait -nonewline "&#92;n" 
+            DUT Send  "display target-configuration" 
+            set screenInfo1 [DUT GetScreen]
+		    expr {[string first "undo configuration reauthentication enable" $screenInfo1]!= -1} passed!
+[2026-05-21 02:09:46] [Check] [info] Index: 2.5
+Description: 延迟生效视图下，系统视图配置关闭高危命令二次认证功能配置命令，无二次认证提示，配置成功，目标配置有该配置，提交commit成功
+Result: passed
+[2026-05-21 02:09:49] [GENERAL] [info] Custom check arguments #下发延迟生效模式下发高危命令二次认证关闭设置
+             set result1 [ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "undo configuration reauthentication enable"   -checkreturn build1  ]
+	       
+             DUT Send "commit" 
+             set result2 [ DUT CheckConfig -command "dis current-configuration | include  reauthentication" -include "configuration reauthentication enable"   -checkreturn build2  ]
+	        expr {$result1==0 && $result2==0} passed!
+[2026-05-21 02:09:49] [Check] [info] Index: 2.6
+Description: 延迟生效视图下，系统视图配置关闭高危命令二次认证功能配置命令，无二次认证提示，配置成功，目标配置有该配置，提交commit成功
+Result: passed
+[2026-05-21 02:09:52] [Step] [info] Index: 3
+Description: 用户加密console登录设备的开启高危命令二次认证功能配置测试
+[2026-05-21 02:10:27] [GENERAL] [error] Error occured in step 3 with description "用户加密console登录设备的开启高危命令二次认证功能配置测试"!
+wrong # args: should be "DUT Login"
+The code of step 3 is invalid!
+[2026-05-21 02:10:27] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 3 with description "用户加密console登录设备的开启高危命令二次认证功能配置测试"!
+wrong # args: should be "DUT Login"
+The code of step 3 is invalid!
+[2026-05-21 02:10:27] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231684/93da3742/Config-Management_20.1.1.2_8.topo/231684/30.1.1.02_Config-management/Config-management_20.1.1.2.2.26_1_1_8.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 3 with description "用户加密console登录设备的开启高危命令二次认证功能配置测试"!
+wrong # args: should be "DUT Login"
+The code of step 3 is invalid!
+[2026-05-21 02:10:27] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 3!No check of this step will be implement!
+[2026-05-21 02:10:45] [Device] [warning] DUT ( DUT ) : 设备无法返回用户视图:Login failed.
+[2026-05-21 02:11:16] [Device] [warning] DUT ( DUT ) : 原来活跃的通道DUT_231684_42044527变为notalive
+[2026-05-21 02:11:51] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:29:27] [Device] [notice] DUT ( DUT ) : 命令发送可能发生错误:display kernel exception 2
+[2026-05-21 02:49:55] [Device] [notice] DUT ( DUT ) : 命令发送可能发生错误:display kernel starvation 2
+[2026-05-21 02:49:55] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-21 02:49:55] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:49:55] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:02:04] [Device] [notice] DUT ( DUT ) : 命令发送可能发生错误:screen-length disable
+[2026-05-21 03:16:51] [Device] [notice] DUT ( DUT ) : 命令发送可能发生错误:undo screen-length disable
+[2026-05-21 03:16:51] [GENERAL] [warning] 逻辑设备DUT没有清除配置!
+[2026-05-21 03:16:51] [GENERAL] [info] Logic device "DUT":Added Configuration is "Password:".
+[2026-05-21 03:16:51] [GENERAL] [info] Logic device "DUT":Deleted Configuration is "{version 9.1.098, Alpha 7170} {sysname H3C} {wlan global-configuration} {system-working-mode standard} {xbar load-balance} {forward-flow-mode standard} {vlan 1} {vlan 10 to 30} {vlan 40 to 50} {vlan 2000} {interface NULL0} {interface Vlan-interface2000} {interface Vlan-interface2000?ip address 144.11.171.1 255.255.0.0} {interface Vlan-interface2000?ipv6 address 2003:5C37::1/64} {interface M-GigabitEthernet0/0/0} {interface Ten-GigabitEthernet2/0/0} {interface Ten-GigabitEthernet2/0/0?port link-mode bridge} {interface Ten-GigabitEthernet2/0/0?port access vlan 2000} {interface Ten-GigabitEthernet2/0/0?combo enable copper} {interface vSys-interface1} {scheduler logfile size 16} {line class aux} {line class aux?user-role network-operator} {line class console} {line class console?user-role network-admin} {line class vty} {line class vty?user-role network-operator} {line aux 0} {line aux 0?user-role network-operator} {line con 0} {line con 0?user-role network-admin} {line con 2} {line con 2?user-role network-admin} {line vty 0 63} {line vty 0 63?user-role network-operator} {domain name system} {domain default enable system} {role name level-0} {role name level-0?description Predefined level-0 role} {role name level-1} {role name level-1?description Predefined level-1 role} {role name level-2} {role name level-2?description Predefined level-2 role} {role name level-3} {role name level-3?description Predefined level-3 role} {role name level-4} {role name level-4?description Predefined level-4 role} {role name level-5} {role name level-5?description Predefined level-5 role} {role name level-6} {role name level-6?description Predefined level-6 role} {role name level-7} {role name level-7?description Predefined level-7 role} {role name level-8} {role name level-8?description Predefined level-8 role} {role name level-9} {role name level-9?description Predefined level-9 role} {role name level-10} {role name level-10?description Predefined level-10 role} {role name level-11} {role name level-11?description Predefined level-11 role} {role name level-12} {role name level-12?description Predefined level-12 role} {role name level-13} {role name level-13?description Predefined level-13 role} {role name level-14} {role name level-14?description Predefined level-14 role} {user-group system} {security-enhanced level 1} {ssl version gm-tls1.1 disable} {undo ssl renegotiation disable} {undo ssl version ssl3.0 disable} {undo ssl version tls1.0 disable} {undo ssl version tls1.1 disable} {undo ssl version tls1.2 disable} {undo ssl version tls1.3 disable} {wlan ap-group default-group} {wlan ap-group default-group?vlan 1} {wlan ap-group default-group?radio 2.4g} {wlan ap-group default-group?radio 5g} {wlan ap-group default-group?radio 6g} {wlan virtual-ap-group default-virtualapgroup} return".
+[2026-05-21 03:17:11] [GENERAL] [warning] 逻辑设备DUT没有清除 Debugging 配置!
+[2026-05-21 03:17:11] [GENERAL] [info] Logic device "DUT":运行前 Debugging 配置："".
+[2026-05-21 03:17:11] [GENERAL] [info] Logic device "DUT":运行后 Debugging 配置："Password:".
+[2026-05-21 03:17:11] [TestCase] [info] 测试结论: ER
+[2026-05-21 03:17:11] [TestCase] [info] ERROR: 2
+WARNING: 5
+NOTICE: 5
+[2026-05-21 03:17:11] [TestCase] [info] 配置清除: No
+[2026-05-21 03:17:11] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:17:11] [Device] [info] 设备窗口日志:
+[2026-05-21 03:17:11] [Device] [info] DUT: <a href="DUT_231684_42044527_20260521020737.log" target="_blank">DUT_231684_42044527_20260521020737</a><div>&nbsp;</div>
+[2026-05-21 03:17:11] [TestInstrument] [info] TestMaster: <a href="TestMaster_Config-management_20.1.1.2.2.26_1_1_8_20260521020737.xml" target="_blank">TestMaster_Config-management_20.1.1.2.2.26_1_1_8_20260521020737</a><div>&nbsp;</div>
+[2026-05-21 03:17:11] [GENERAL] [info] TestCase End

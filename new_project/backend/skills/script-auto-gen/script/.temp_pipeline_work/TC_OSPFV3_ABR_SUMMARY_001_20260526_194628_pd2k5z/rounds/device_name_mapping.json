@@ -1,0 +1,10 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_001",
+  "mappings": {
+    "DUT1": "DUT1",
+    "DUT2": "DUT2",
+    "DUT3": "DUT3"
+  },
+  "port_mappings": {},
+  "notes": "No device name mapping needed - all names already use DUT format"
+}

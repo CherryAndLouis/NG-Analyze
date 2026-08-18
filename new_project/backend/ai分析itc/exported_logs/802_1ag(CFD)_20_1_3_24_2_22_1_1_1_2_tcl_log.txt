@@ -1,0 +1,504 @@
+[2026-05-21 02:25:53] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:25:53] [TestCase] [info] Index: 20.1.3.24.2.10.1_1,20.1.3.24.2.10.2_1,20.1.3.24.2.10.3_1,20.1.3.24.2.10.4_1,20.1.3.24.2.10.5_1,20.1.3.24.2.10.6_1,20.1.3.24.2.10.7_1,20.1.3.24.2.10.8_1,20.1.3.24.2.10.9_1,20.1.3.24.2.10.10_1,20.1.3.24.2.10.11_1,20.1.3.24.2.10.12_1,20.1.3.24.2.10.13_1,20.1.3.24.2.10.14_1,20.1.3.24.2.10.15_1,20.1.3.24.2.10.16_1
+Title: VLL组网下的y1731功能
+Level: 2
+Weight: 2
+Module: 802.1ag(CFD)
+Type: FUNCTION
+Design: VLL组网下的y1731功能
+Author: wuling05771
+Limitation: VTP2008
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/a0a5bf78/802.1ag(CFD)_20.1.3.24_2.topo/231684/30.1.3.24_802.1ag(CFD)/802.1ag(CFD)_20.1.3.24.2.22.1_1_1_2.tcl
+[2026-05-21 02:25:53] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:25:53] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:25:53] [GENERAL] [info] Cannot find diagnosis file for current module "802.1ag(CFD)",
+which is "/802.1ag(cfd).dwf"!
+[2026-05-21 02:25:53] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:25:53] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT4 DUT1 DUT2
+[2026-05-21 02:25:53] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device DUT4 CmwV9Device DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 02:25:53] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT4 DUT1 DUT2
+[2026-05-21 02:25:53] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 {PORT1 PORT2} DUT4 PORT2 DUT1 PORT2 DUT2 {PORT1 PORT2}
+[2026-05-21 02:25:53] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {} PORT2 {}} DUT4 {PORT2 {}} DUT1 {PORT2 {}} DUT2 {PORT2 {} PORT1 {}}
+[2026-05-21 02:25:53] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT2 DUT2 PORT2} 1 {DUT2 PORT1 DUT3 PORT1} 2 {DUT3 PORT2 DUT4 PORT2}
+[2026-05-21 02:25:53] [GENERAL] [info] 逻辑连接名称列表
+0 {} 1 {} 2 {}
+[2026-05-21 02:25:53] [GENERAL] [info] 逻辑连接限制列表
+0 P2P 1 P2P 2 P2P
+[2026-05-21 02:25:53] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 02:25:53] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 02:25:53] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 02:25:53] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT2 GigabitEthernet(L2)} {DUT2 PORT1 GigabitEthernet(L2)} {DUT2 PORT2 GigabitEthernet(L2)} {DUT3 PORT1 GigabitEthernet(L2)} {DUT3 PORT2 GigabitEthernet(L2)} {DUT4 PORT2 GigabitEthernet(L2)}"
+[2026-05-21 02:25:53] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 02:25:53] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 02:25:53] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:25:53] [GENERAL] [info] topo_find called!
+[2026-05-21 02:25:53] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:25:56] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:25:56] [Topology] [info] Name: 802.1ag(CFD)_20.1.3.24_2.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+DUT4 CmwV9Device
+DUT1 PORT2, DUT2 PORT2, P2P
+DUT2 PORT1, DUT3 PORT1, P2P
+DUT3 PORT2, DUT4 PORT2, P2P
+Picture: ./topos/802.1ag(CFD)_20.1.3.24_2_20260521022553.png
+Map: DUT3 <===> DUT3 [10.141.186.50:20144]
+  PORT1 <----> GigabitEthernet2/0/0
+  PORT2 <----> GigabitEthernet2/0/1
+DUT4 <===> DUT4 [10.141.186.50:20160]
+  PORT2 <----> GigabitEthernet2/0/0
+DUT1 <===> DUT1 [10.141.186.50:20176]
+  PORT2 <----> GigabitEthernet2/0/0
+DUT2 <===> DUT2 [10.141.186.50:20192]
+  PORT2 <----> GigabitEthernet2/0/0
+  PORT1 <----> GigabitEthernet2/0/1
+
+Alias: 
+[2026-05-21 02:25:56] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:25:59] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044894 成功！
+[2026-05-21 02:26:01] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:26:01] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "204.86.62.56/16 3D3F:C268:F372:8255:6BFA:E32B:14AC:676A/64"
+[2026-05-21 02:26:23] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:26:23] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 02:26:26] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42044894 成功！
+[2026-05-21 02:26:28] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:26:28] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "220.135.2.150/16 2E57:1039:8199:F70:B61A:872F:F572:6364/64"
+[2026-05-21 02:26:28] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "204.86.0.1/16 3D3F:C268:F372:8255::1/64"
+[2026-05-21 02:26:50] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 02:26:50] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 02:26:54] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231684_42044894 成功！
+[2026-05-21 02:26:55] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:26:55] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "220.135.0.1/16 2E57:1039:8199:F70::1/64"
+[2026-05-21 02:26:55] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "207.172.2.3/16 2201:1DD3:E068:52C0:7E86:C0A5:8512:968C/64"
+[2026-05-21 02:27:17] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 02:27:17] [GENERAL] [info] Initializing device "DUT4" ......
+[2026-05-21 02:27:21] [Device] [info] DUT4 ( DUT4 ) : 登录设备 DUT4_231684_42044894 成功！
+[2026-05-21 02:27:22] [Device] [info] DUT4 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:27:22] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT4" has configured as "207.172.0.1/16 2201:1DD3:E068:52C0::1/64"
+[2026-05-21 02:27:44] [GENERAL] [info] Device "DUT4" has been initialized!
+[2026-05-21 02:27:44] [Device] [info] 设备版本信息:
+[2026-05-21 02:27:44] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:27:45] [Step] [info] Index: 1
+Description: 配置VLL组网，ac口为三层物理口，vpws功能正常
+[2026-05-21 02:28:18] [GENERAL] [info] 02:28:18 : WAIT等待 30s...
+[2026-05-21 02:28:48] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "display l2vpn pw" -include "Up"  -checkreturn L2VPNlog passed!
+[2026-05-21 02:28:48] [Check] [info] Index: 1.1
+Description: 显示L2VPN PW表项
+Result: passed
+[2026-05-21 02:28:48] [Step] [info] Index: 2
+Description: 配置cfd，建立内向cfd mep邻居
+[2026-05-21 02:28:55] [GENERAL] [info] 02:28:55 : WAIT等待 5s...
+[2026-05-21 02:29:00] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "dis cfd remote-mep  service-instance  1 mep  1" -include "OK"  -checkreturn cfdlog failed!
+[2026-05-21 02:29:00] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-21 02:29:02] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "dis cfd remote-mep  service-instance  1 mep  1" -include "OK"  -checkreturn cfdlog failed!
+[2026-05-21 02:29:02] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-21 02:29:05] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "dis cfd remote-mep  service-instance  1 mep  1" -include "OK"  -checkreturn cfdlog passed!
+[2026-05-21 02:29:05] [Check] [info] Index: 2.1
+Description: DUT2上内向的mep建立正常
+Result: passed
+[2026-05-21 02:29:05] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "dis cfd remote-mep  service-instance  1 mep  2" -include "OK"  -checkreturn cfdlog passed!
+[2026-05-21 02:29:05] [Check] [info] Index: 2.2
+Description: DUT3上内向的mep建立正常
+Result: passed
+[2026-05-21 02:29:05] [Step] [info] Index: 3
+Description: 修改cc interval定时器后，cc邻居正常建立
+[2026-05-21 02:29:08] [GENERAL] [info] 02:29:08 : WAIT等待 2s...
+[2026-05-21 02:29:10] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "dis cfd remote-mep  service-instance  1 mep  1" -include "OK"  -checkreturn cfdlog passed!
+[2026-05-21 02:29:10] [Check] [info] Index: 3.1
+Description: DUT2上内向的mep建立正常
+Result: passed
+[2026-05-21 02:29:10] [GENERAL] [info] Custom check arguments DUT3 CheckConfig -command "dis cfd remote-mep  service-instance  1 mep  2" -include "OK"  -checkreturn cfdlog passed!
+[2026-05-21 02:29:10] [Check] [info] Index: 3.2
+Description: DUT3上内向的mep建立正常
+Result: passed
+[2026-05-21 02:29:10] [Step] [info] Index: 4
+Description: Y1731手工按需执行测试功能正常
+[2026-05-21 02:29:12] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "cfd loopback  service-instance  1 mep 1 target-mep  2" -include "Sent:&#92;&#92;s+5&#92;&#92;s+Received:&#92;&#92;s+5&#92;&#92;s+Lost:&#92;&#92;s+0"  -checkreturn cfdlog passed!
+[2026-05-21 02:29:12] [Check] [info] Index: 4.1
+Description: 指定target-mep的LB手工按需执行测试功能
+Result: passed
+[2026-05-21 02:29:12] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd loopback  service-instance  1 mep 1 target-mac
+[2026-05-21 02:29:12] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "cfd loopback  service-instance  1 mep 1 target-mac $mac" -include "Sent:&#92;&#92;s+5&#92;&#92;s+Received:&#92;&#92;s+5&#92;&#92;s+Lost:&#92;&#92;s+0"  -checkreturn cfdlog failed!
+[2026-05-21 02:29:12] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-21 02:29:14] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd loopback  service-instance  1 mep 1 target-mac
+[2026-05-21 02:29:14] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "cfd loopback  service-instance  1 mep 1 target-mac $mac" -include "Sent:&#92;&#92;s+5&#92;&#92;s+Received:&#92;&#92;s+5&#92;&#92;s+Lost:&#92;&#92;s+0"  -checkreturn cfdlog failed!
+[2026-05-21 02:29:14] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-21 02:29:17] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd loopback  service-instance  1 mep 1 target-mac
+[2026-05-21 02:29:17] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "cfd loopback  service-instance  1 mep 1 target-mac $mac" -include "Sent:&#92;&#92;s+5&#92;&#92;s+Received:&#92;&#92;s+5&#92;&#92;s+Lost:&#92;&#92;s+0"  -checkreturn cfdlog failed!
+[2026-05-21 02:29:17] [GENERAL] [info] 等待2 秒后,进行第3 次重复检查
+[2026-05-21 02:29:19] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd loopback  service-instance  1 mep 1 target-mac
+[2026-05-21 02:29:19] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "cfd loopback  service-instance  1 mep 1 target-mac $mac" -include "Sent:&#92;&#92;s+5&#92;&#92;s+Received:&#92;&#92;s+5&#92;&#92;s+Lost:&#92;&#92;s+0"  -checkreturn cfdlog failed!
+[2026-05-21 02:29:19] [GENERAL] [info] 等待2 秒后,进行第4 次重复检查
+[2026-05-21 02:29:21] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd loopback  service-instance  1 mep 1 target-mac
+[2026-05-21 02:29:21] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "cfd loopback  service-instance  1 mep 1 target-mac $mac" -include "Sent:&#92;&#92;s+5&#92;&#92;s+Received:&#92;&#92;s+5&#92;&#92;s+Lost:&#92;&#92;s+0"  -checkreturn cfdlog failed!
+[2026-05-21 02:29:21] [GENERAL] [info] 等待2 秒后,进行第5 次重复检查
+[2026-05-21 02:29:23] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd loopback  service-instance  1 mep 1 target-mac
+[2026-05-21 02:29:23] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "cfd loopback  service-instance  1 mep 1 target-mac $mac" -include "Sent:&#92;&#92;s+5&#92;&#92;s+Received:&#92;&#92;s+5&#92;&#92;s+Lost:&#92;&#92;s+0"  -checkreturn cfdlog failed!
+[2026-05-21 02:29:23] [GENERAL] [info] 等待2 秒后,进行第6 次重复检查
+[2026-05-21 02:29:26] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd loopback  service-instance  1 mep 1 target-mac
+[2026-05-21 02:29:26] [GENERAL] [info] Custom check arguments DUT2 CheckConfig -command "cfd loopback  service-instance  1 mep 1 target-mac $mac" -include "Sent:&#92;&#92;s+5&#92;&#92;s+Received:&#92;&#92;s+5&#92;&#92;s+Lost:&#92;&#92;s+0"  -checkreturn cfdlog failed!
+[2026-05-21 02:29:26] [Check] [info] Index: 4.2
+Description: 指定target-mac的LB手工按需执行测试功能
+Result: failed
+[2026-05-21 02:29:26] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "CFD表项信息为$cfdlog"
+[2026-05-21 02:29:26] [GENERAL] [info] 测试调试信息：  CFD表项信息为-1
+[2026-05-21 02:29:26] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+mac: 
+[2026-05-21 02:29:26] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: cfd loopback  service-instance  1 mep 1 target-mac , screen: cfd loopback  service-instance  1 mep 1 target-mac                                                        ^ % Incomplete command found at '^' position.[H3C]}
+[2026-05-21 02:29:26] [Check] [info] Index: 4.3
+Description: 指定target-mep的LT手工按需执行测试功能
+Result: skip
+[2026-05-21 02:29:26] [Check] [info] Index: 4.4
+Description: 指定target-mac的LT手工按需执行测试功能
+Result: skip
+[2026-05-21 02:29:26] [Check] [info] Index: 4.5
+Description: 指定target-mep的SLM手工按需执行测试功能
+Result: skip
+[2026-05-21 02:29:26] [Check] [info] Index: 4.6
+Description: 指定target-mac的SLM手工按需执行测试功能
+Result: skip
+[2026-05-21 02:29:31] [Check] [info] Index: 4.7
+Description: 指定target-mep的DM one-WAY手工按需执行测试功能
+Result: skip
+[2026-05-21 02:29:32] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd  dm one-way service-instance  1 mep  1 target-mac
+[2026-05-21 02:29:32] [Check] [info] Index: 4.8
+Description: 指定target-mac的DM one-WAY手工按需执行测试功能
+Result: skip
+[2026-05-21 02:29:32] [Check] [info] Index: 4.9
+Description: 指定target-mep的DM two-way手工按需执行测试功能
+Result: skip
+[2026-05-21 02:29:32] [Check] [info] Index: 4.10
+Description: 指定target-mac的DM two-way手工按需执行测试功能
+Result: skip
+[2026-05-21 02:29:32] [Step] [info] Index: 5
+Description: Y1731持续性测试功能正常
+[2026-05-21 02:29:34] [Check] [info] Index: 5.1
+Description: 指定target-mep的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:29:35] [Check] [info] Index: 5.2
+Description: 指定target-mep的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:29:35] [Check] [info] Index: 5.3
+Description: 指定target-mep的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:29:36] [Check] [info] Index: 5.4
+Description: 指定target-mep的持续性synthetic-slm测试功能
+Result: skip
+[2026-05-21 02:29:36] [Step] [info] Index: 6
+Description: cfd全局去使能后再使能，Y1731持续性测试功能正常
+[2026-05-21 02:29:38] [GENERAL] [info] 02:29:38 : WAIT等待 2s...
+[2026-05-21 02:29:39] [Check] [info] Index: 6.1
+Description: cfd全局去使能后再使能，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:29:39] [Check] [info] Index: 6.2
+Description: 指定target-mep的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:29:39] [Check] [info] Index: 6.3
+Description: 指定target-mep的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:29:39] [Check] [info] Index: 6.4
+Description: 指定target-mep的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:29:39] [Check] [info] Index: 6.5
+Description: 指定target-mep的持续性synthetic-slm测试功能
+Result: skip
+[2026-05-21 02:29:39] [Step] [info] Index: 7
+Description: AC口震荡后，Y1731持续性测试功能正常
+[2026-05-21 02:29:42] [GENERAL] [info] 02:29:42 : WAIT等待 1s...
+[2026-05-21 02:29:43] [GENERAL] [info] 02:29:43 : WAIT等待 50s...
+[2026-05-21 02:29:43] [Check] [info] Index: 7.1
+Description: AC口震荡后，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:29:43] [Check] [info] Index: 7.2
+Description: 指定target-mep的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:29:43] [Check] [info] Index: 7.3
+Description: 指定target-mep的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:29:43] [Check] [info] Index: 7.4
+Description: 指定target-mep的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:29:43] [Check] [info] Index: 7.5
+Description: 指定target-mep的持续性synthetic-slm测试功能
+Result: skip
+[2026-05-21 02:29:43] [Check] [info] Index: 7.6
+Description: AC口震荡后，显示自动发送LTM报文后收到的LTR报文信息
+Result: skip
+[2026-05-21 02:29:43] [Step] [info] Index: 8
+Description: PW口震荡后，Y1731持续性测试功能正常
+[2026-05-21 02:29:45] [GENERAL] [info] 02:29:45 : WAIT等待 2s...
+[2026-05-21 02:29:46] [GENERAL] [info] 02:29:46 : WAIT等待 30s...
+[2026-05-21 02:29:46] [Check] [info] Index: 8.1
+Description: PW口震荡后，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:29:46] [Check] [info] Index: 8.2
+Description: 指定target-mep的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:29:46] [Check] [info] Index: 8.3
+Description: 指定target-mep的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:29:46] [Check] [info] Index: 8.4
+Description: 指定target-mep的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:29:46] [Check] [info] Index: 8.5
+Description: 指定target-mep的持续性synthetic-slm测试功能
+Result: skip
+[2026-05-21 02:29:46] [Step] [info] Index: 9
+Description: 删除xcg后重新配置，Y1731持续性测试功能正常
+[2026-05-21 02:29:49] [Check] [info] Index: 9.1
+Description: 删除xcg后重新配置，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:29:49] [Check] [info] Index: 9.2
+Description: 指定target-mep的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:29:49] [Check] [info] Index: 9.3
+Description: 指定target-mep的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:29:49] [Check] [info] Index: 9.4
+Description: 指定target-mep的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:29:49] [Check] [info] Index: 9.5
+Description: 指定target-mep的持续性synthetic-slm测试功能
+Result: skip
+[2026-05-21 02:29:49] [Step] [info] Index: 10
+Description: shutdown ，undo shutdown xcg后，Y1731持续性测试功能正常
+[2026-05-21 02:29:51] [GENERAL] [info] 02:29:51 : WAIT等待 2s...
+[2026-05-21 02:29:52] [Check] [info] Index: 10.1
+Description: shutdown ，undo shutdown xcg后，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:29:52] [Check] [info] Index: 10.2
+Description: 指定target-mep的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:29:52] [Check] [info] Index: 10.3
+Description: 指定target-mep的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:29:53] [Check] [info] Index: 10.4
+Description: 指定target-mep的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:29:53] [Check] [info] Index: 10.5
+Description: 指定target-mep的持续性synthetic-slm测试功能
+Result: skip
+[2026-05-21 02:29:53] [Step] [info] Index: 11
+Description: 删除Y1731持续测试功能正常
+[2026-05-21 02:29:54] [Check] [info] Index: 11.1
+Description: 删除dm two-way持续性测试，测试状态为stop
+Result: skip
+[2026-05-21 02:29:55] [Check] [info] Index: 11.2
+Description: 删除dm one-way持续性测试，测试状态为stop
+Result: skip
+[2026-05-21 02:29:56] [Check] [info] Index: 11.3
+Description: 删除slm 持续性测试，测试状态为stop
+Result: skip
+[2026-05-21 02:29:57] [Check] [info] Index: 11.4
+Description: 删除synthetic-slm 持续性测试，测试状态为stop
+Result: skip
+[2026-05-21 02:29:57] [Step] [info] Index: 12
+Description: 配置VLL组网，ac口为二层服务实例，vpws功能正常
+[2026-05-21 02:30:06] [GENERAL] [info] 02:30:06 : WAIT等待 20s...
+[2026-05-21 02:30:06] [Check] [info] Index: 12.1
+Description: 显示L2VPN PW表项
+Result: skip
+[2026-05-21 02:30:06] [Step] [info] Index: 13
+Description: 配置cfd，建立内向cfd mep邻居
+[2026-05-21 02:30:13] [GENERAL] [info] 02:30:13 : WAIT等待 5s...
+[2026-05-21 02:30:13] [Check] [info] Index: 13.1
+Description: DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:30:13] [Check] [info] Index: 13.2
+Description: DUT3上内向的mep建立正常
+Result: skip
+[2026-05-21 02:30:13] [Step] [info] Index: 14
+Description: 修改cc interval定时器后，cc邻居正常建立
+[2026-05-21 02:30:16] [GENERAL] [info] 02:30:16 : WAIT等待 2s...
+[2026-05-21 02:30:16] [Check] [info] Index: 14.1
+Description: DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:30:16] [Check] [info] Index: 14.2
+Description: DUT3上内向的mep建立正常
+Result: skip
+[2026-05-21 02:30:16] [Step] [info] Index: 15
+Description: Y1731手工按需执行测试功能正常
+[2026-05-21 02:30:17] [Check] [info] Index: 15.1
+Description: 指定target-mep的LB手工按需执行测试功能
+Result: skip
+[2026-05-21 02:30:17] [Check] [info] Index: 15.2
+Description: 指定target-mac的LB手工按需执行测试功能
+Result: skip
+[2026-05-21 02:30:17] [Check] [info] Index: 15.3
+Description: 指定target-mep的LT手工按需执行测试功能
+Result: skip
+[2026-05-21 02:30:17] [Check] [info] Index: 15.4
+Description: 指定target-mac的LT手工按需执行测试功能
+Result: skip
+[2026-05-21 02:30:17] [Check] [info] Index: 15.5
+Description: 指定target-mep的SLM手工按需执行测试功能
+Result: skip
+[2026-05-21 02:30:17] [Check] [info] Index: 15.6
+Description: 指定target-mac的SLM手工按需执行测试功能
+Result: skip
+[2026-05-21 02:30:18] [Check] [info] Index: 15.7
+Description: 指定target-mep的DM one-WAY手工按需执行测试功能
+Result: skip
+[2026-05-21 02:30:20] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd  dm one-way service-instance  1 mep  1 target-mac
+[2026-05-21 02:30:20] [Step] [info] Index: 16
+Description: Y1731持续性测试功能正常
+[2026-05-21 02:30:23] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd dm two-way continual  service-instance  1 mep  1 target-mac
+[2026-05-21 02:30:23] [Check] [info] Index: 16.1
+Description: 指定target-mac的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:30:24] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd dm one-way continual  service-instance  1 mep  1 target-mac
+[2026-05-21 02:30:24] [Check] [info] Index: 16.2
+Description: 指定target-mac的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:30:25] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]cfd slm  continual  service-instance  1 mep  1 target-mac
+[2026-05-21 02:30:25] [Check] [info] Index: 16.3
+Description: 指定target-mac的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:30:25] [Step] [info] Index: 17
+Description: cfd全局去使能后再使能，Y1731持续性测试功能正常
+[2026-05-21 02:30:27] [GENERAL] [info] 02:30:27 : WAIT等待 2s...
+[2026-05-21 02:30:27] [Check] [info] Index: 17.1
+Description: cfd全局去使能后再使能，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:30:27] [Check] [info] Index: 17.2
+Description: 指定target-mac的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:30:28] [Check] [info] Index: 17.3
+Description: 指定target-mac的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:30:28] [Check] [info] Index: 17.4
+Description: 指定target-mac的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:30:28] [Step] [info] Index: 18
+Description: AC口震荡后，Y1731持续性测试功能正常
+[2026-05-21 02:30:30] [GENERAL] [info] 02:30:30 : WAIT等待 1s...
+[2026-05-21 02:30:31] [GENERAL] [info] 02:30:31 : WAIT等待 50s...
+[2026-05-21 02:30:31] [Check] [info] Index: 18.1
+Description: AC口震荡后，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:30:31] [Check] [info] Index: 18.2
+Description: 指定target-mac的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:30:31] [Check] [info] Index: 18.3
+Description: 指定target-mac的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:30:31] [Check] [info] Index: 18.4
+Description: 指定target-mac的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:30:31] [Step] [info] Index: 19
+Description: PW口震荡后，Y1731持续性测试功能正常
+[2026-05-21 02:30:33] [GENERAL] [info] 02:30:33 : WAIT等待 2s...
+[2026-05-21 02:30:34] [GENERAL] [info] 02:30:34 : WAIT等待 30s...
+[2026-05-21 02:30:34] [Check] [info] Index: 19.1
+Description: PW口震荡后，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:30:34] [Check] [info] Index: 19.2
+Description: 指定target-mac的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:30:34] [Check] [info] Index: 19.3
+Description: 指定target-mac的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:30:34] [Check] [info] Index: 19.4
+Description: 指定target-mac的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:30:34] [Step] [info] Index: 20
+Description: 删除xcg后重新配置，Y1731持续性测试功能正常
+[2026-05-21 02:30:37] [Check] [info] Index: 20.1
+Description: 删除xcg后重新配置，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:30:37] [Check] [info] Index: 20.2
+Description: 指定target-mac的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:30:37] [Check] [info] Index: 20.3
+Description: 指定target-mac的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:30:37] [Step] [info] Index: 21
+Description: shutdown ，undo shutdown xcg后，Y1731持续性测试功能正常
+[2026-05-21 02:30:39] [GENERAL] [info] 02:30:39 : WAIT等待 2s...
+[2026-05-21 02:30:40] [Check] [info] Index: 21.1
+Description: shutdown ，undo shutdown xcg后，DUT2上内向的mep建立正常
+Result: skip
+[2026-05-21 02:30:40] [Check] [info] Index: 21.2
+Description: 指定target-mac的持续性DM two-WAY测试功能
+Result: skip
+[2026-05-21 02:30:40] [Check] [info] Index: 21.3
+Description: 指定target-mac的持续性DM one-WAY测试功能
+Result: skip
+[2026-05-21 02:30:40] [Check] [info] Index: 21.4
+Description: 指定target-mep的持续性SLM测试功能
+Result: skip
+[2026-05-21 02:30:40] [Step] [info] Index: 22
+Description: 删除Y1731持续测试功能正常
+[2026-05-21 02:30:42] [Check] [info] Index: 22.1
+Description: 删除dm two-way持续性测试，测试状态为stop
+Result: skip
+[2026-05-21 02:30:43] [Check] [info] Index: 22.2
+Description: 删除dm one-way持续性测试，测试状态为stop
+Result: skip
+[2026-05-21 02:30:44] [Check] [info] Index: 22.3
+Description: 删除slm 持续性测试，测试状态为stop
+Result: skip
+[2026-05-21 02:30:54] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo int bri1
+[2026-05-21 02:31:05] [Device] [warning] DUT3 ( DUT3 ) : 设备无法识别的命令：[H3C]undo int bri1
+[2026-05-21 02:31:10] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:31:10] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:31:10] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:31:11] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:31:11] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:31:11] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:31:15] [GENERAL] [info] 逻辑设备 DUT4 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:31:15] [GENERAL] [info] 逻辑设备 DUT4 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:31:15] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:31:16] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-21 02:31:16] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:31:16] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:31:20] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:31:20] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:31:20] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:31:21] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:31:21] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:31:21] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:31:26] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:31:26] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:31:26] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:31:28] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:31:28] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:31:28] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:31:39] [GENERAL] [info] 
+[2026-05-21 02:31:39] [TestCase] [info] CHECK项执行时间: 20.958s
+[2026-05-21 02:31:39] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:31:39] [TestCase] [info] ERROR: 0
+WARNING: 14
+NOTICE: 0
+[2026-05-21 02:31:39] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:31:39] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:31:39] [Device] [info] 设备窗口日志:
+[2026-05-21 02:31:39] [Device] [info] DUT3: <a href="DUT3_231684_42044894_20260521022655.log" target="_blank">DUT3_231684_42044894_20260521022655</a><div>&nbsp;</div>
+DUT4: <a href="DUT4_231684_42044894_20260521022722.log" target="_blank">DUT4_231684_42044894_20260521022722</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42044894_20260521022601.log" target="_blank">DUT1_231684_42044894_20260521022601</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42044894_20260521022628.log" target="_blank">DUT2_231684_42044894_20260521022628</a><div>&nbsp;</div>
+[2026-05-21 02:31:39] [TestInstrument] [info] TestMaster: <a href="TestMaster_802.1ag(CFD)_20.1.3.24.2.22.1_1_1_2_20260521022553.xml" target="_blank">TestMaster_802.1ag(CFD)_20.1.3.24.2.22.1_1_1_2_20260521022553</a><div>&nbsp;</div>
+[2026-05-21 02:31:39] [GENERAL] [info] TestCase End

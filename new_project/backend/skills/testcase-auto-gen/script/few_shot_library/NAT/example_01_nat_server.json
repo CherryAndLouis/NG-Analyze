@@ -1,0 +1,90 @@
+{
+  "domain": "NAT",
+  "source_module": "NAT配置/配置NAT实例/配置内部服务器",
+  "example_name": "NAT内部服务器",
+  "description": "验证NAT内部服务器功能，实现外网用户访问内网服务器（2-3步结构）",
+  "reference": "test_json_all/LAN/LAN_2/NAT配置.json",
+  "test_case_template": {
+    "id": "TC_NAT_SERVER_001",
+    "L6_name": [
+      "NAT内部服务器基本功能验证"
+    ],
+    "description": "验证NAT内部服务器配置，实现外网地址到内网地址的映射",
+    "from_input": "配置NAT实例，配置内部服务器，使外网用户可以访问内网FTP服务器",
+    "test_background": {
+      "topology": {
+        "type": "NAT组网",
+        "topo_file": "nat_server.topo",
+        "devices": [
+          "Internal Host (FTP Server)",
+          "NAT Device",
+          "External Client"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "NAT Device",
+          "interface": "G1/0/1",
+          "ip": "10.110.10.10/16",
+          "peer_device": "Internal Host (FTP Server)",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "10.110.10.1/16"
+        },
+        {
+          "device": "NAT Device",
+          "interface": "G1/0/2",
+          "ip": "202.38.1.10/24",
+          "peer_device": "External Client",
+          "peer_interface": "Ethernet0",
+          "peer_ip": "202.38.1.20/24"
+        }
+      ],
+      "base_config": {
+        "interface_config": "NAT Device接口IP地址配置完成",
+        "internal_server": "Internal Host (FTP Server)配置IP地址10.110.10.1/16，启用FTP服务"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】:\n在NAT Device上配置NAT实例和内部服务器\n命令：\n  system-view\n  nat instance nat_inst id 1\n  nat server protocol tcp global 202.38.1.1 21 inside 10.110.10.1 ftp\n  quit",
+        "expected": "【步骤1验证】配置已生效验证：\n【表项验证】（1-3个display命令）：\n  1. display nat instance\n     期望：nat_inst存在，ID为1\n     期望：状态为active\n\n  2. display nat server\n     期望：显示配置的映射条目\n     期望：Global: 202.38.1.1:21\n     期望：Inside: 10.110.10.1:21\n     期望：Protocol: TCP\n\n  3. display interface brief\n     期望：接口状态为UP"
+      },
+      {
+        "action": "步骤2【功能验证】:\n从外网客户端发送TCP流量访问FTP服务器\n流量配置：\n  源IP: 202.38.1.20（外网客户端）\n  目的IP: 202.38.1.1（NAT外网地址）\n  源端口: 1024\n  目的端口: 21\n  协议: TCP\n  持续发送（FrameRate=100）",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：NAT配置验证\n  1. display nat server\n     期望：显示配置的映射条目\n     期望：Global: 202.38.1.1:21\n     期望：Inside: 10.110.10.1:21\n     期望：Protocol: TCP\n\n  # 第3层：NAT会话验证\n  2. display nat session verbose\n     期望：存在NAT会话\n     期望：Global IP/port: 202.38.1.1/xxxxx\n     期望：Inside IP/port: 10.110.10.1/21\n     期望：Protocol: TCP\n     期望：会话状态: established\n\n  3. display nat statistics\n     期望：NAT会话数 >= 1\n     期望：成功转发报文数 > 0\n\n  # 第4层：路由验证\n  4. display ip routing-table\n     期望：存在路由到202.38.1.0/24\n     期望：下一跳正确\n\n【流量验证】：\n  5. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n\n  6. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试多个外网地址映射同一内网服务器\n配置：\n  nat server protocol tcp global 202.38.1.2 21 inside 10.110.10.1 ftp\n  nat server protocol tcp global 202.38.1.3 21 inside 10.110.10.1 ftp\n\n从不同外网地址（202.38.1.2、202.38.1.3）发送流量",
+        "expected": "【步骤3验证】多地址映射验证：\n【表项验证】：\n  1. display nat server\n     期望：显示3个映射条目（202.38.1.1、202.38.1.2、202.38.1.3）\n     期望：所有映射都指向同一内网地址10.110.10.1:21\n\n  2. display nat session verbose\n     期望：存在多个NAT会话\n     期望：不同Global IP但同一Inside IP\n\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display nat instance",
+        "display nat server",
+        "display nat session verbose",
+        "display nat statistics",
+        "display ip routing-table"
+      ],
+      "data_plane": [
+        "外网访问内网服务器测试",
+        "FTP连接测试",
+        "多地址映射流量测试"
+      ],
+      "key_points": [
+        "NAT实例创建成功",
+        "内部服务器映射配置正确",
+        "NAT会话建立成功",
+        "流量双向转发正常",
+        "多地址映射支持",
+        "路由正确"
+      ]
+    },
+    "base_config_principles": [
+      "只包含接口IP地址配置",
+      "只包含NAT instance和nat server配置",
+      "不包含ACL、路由策略(除非测试NAT ACL)",
+      "最小化配置：接口IP + nat instance + nat server"
+    ]
+  }
+}

@@ -1,0 +1,1057 @@
+<?xml version="1.0" encoding="GB2312"?>
+<?xml-stylesheet type="text/xsl" href="ATFLOG.xsl"?> 
+<ATFLOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[TestCase Begin]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>TestCase</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[20.1.5.1.2.25.1]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Title</TITLE>
+            <VALUE><![CDATA[vsys互访路由配置测试]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Level</TITLE>
+            <VALUE><![CDATA[3]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Weight</TITLE>
+            <VALUE><![CDATA[1]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Module</TITLE>
+            <VALUE><![CDATA[IGP]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Type</TITLE>
+            <VALUE><![CDATA[FUN]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Design</TITLE>
+            <VALUE><![CDATA[1]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Author</TITLE>
+            <VALUE><![CDATA[shanhaiyang28685 2022]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Limitation</TITLE>
+            <VALUE><![CDATA[适用于CCmwV9]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Version</TITLE>
+            <VALUE><![CDATA[1.1]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Dependence</TITLE>
+            <VALUE><![CDATA[]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>File</TITLE>
+            <VALUE><![CDATA[D:/RDTestClientData/itc/auto/231684/7922054d/Static-Route_20.1.5.1_10.topo/231684/30.1.5.01_Static-Route/Static-Route_20.1.5.1.2.25.1_1_1_10.tcl]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Cannot find diagnosis file for current module "IGP",
+which is "/igp.dwf"!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[####################### 逻辑拓扑分析结果 #####################]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备列表
+DUT3 DUT1 DUT2]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备类型列表
+DUT3 CmwV9Device DUT1 CmwV9Device DUT2 CmwV9Device]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑连接设备列表
+DUT3 DUT1 DUT2]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑连接设备接口列表
+DUT3 PORT1 DUT1 {PORT1 PORT2} DUT2 PORT1]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑连接接口地址列表
+DUT3 {PORT1 {}} DUT1 {PORT2 {} PORT1 {}} DUT2 {PORT1 {}}]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑连接列表
+0 {DUT3 PORT1 DUT1 PORT2} 1 {DUT1 PORT1 DUT2 PORT1}]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑连接名称列表
+0 link1 1 link2]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑连接限制列表
+0 P2P 1 P2P]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[TestCase map limit Device: "{DUT1 DUT1} {DUT2 DUT2} {DUT3 DUT3}"]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[TestCase map limit DeviceType: ""]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[TestCase map limit DeviceMode: ""]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[TestCase map limit IntfType: "{DUT3 PORT1 Ethernet(L3)} {DUT1 PORT2 Ethernet(L3)} {DUT1 PORT1 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)}"]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[TestCase map limit IntfEncap: ""]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[TestCase map automatically matching......]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[topo_find calling......]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[topo_find called!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[TestCase map have automatically matched!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:26</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[完成转换拓扑信息为图片格式！]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:26</TIME>
+    <ORIGIN>Topology</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Name</TITLE>
+            <VALUE><![CDATA[Static-Route_20.1.5.1_10.topo]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[DUT1  CmwV9Device
+DUT2  CmwV9Device
+DUT3  CmwV9Device
+link1, DUT3 PORT1, DUT1 PORT2,P2P
+link2, DUT1 PORT1, DUT2 PORT1,P2P]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Picture</TITLE>
+            <VALUE><![CDATA[./topos/Static-Route_20.1.5.1_10_20260521021023.png]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Map</TITLE>
+            <VALUE><![CDATA[DUT3 <===> RTN [10.141.187.230:20160]
+  PORT1 <----> Ten-GigabitEthernet2/0/5*
+DUT1 <===> DUT2 [10.141.187.230:20192]
+  PORT2 <----> Ten-GigabitEthernet2/0/7*
+  PORT1 <----> Ten-GigabitEthernet2/0/4*
+DUT2 <===> DUT3 [10.141.187.230:20144]
+  PORT1 <----> Ten-GigabitEthernet2/0/4*
+]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Alias</TITLE>
+            <VALUE><![CDATA[]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:26</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Initializing device "DUT1" ......]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:29</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42043690 成功！]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:31</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:31</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[IP address of logic interface "PORT1" of device "DUT1" has configured as "211.80.58.130/16 3155:6638:34E2:3D63:4E1D:9583:5958:2240/64"]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:31</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[IP address of logic interface "PORT2" of device "DUT1" has configured as "219.172.159.45/16 32D1:2F9A:A565:2EC8:7D87:362A:608F:12FC/64"]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:50</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Config IP address 211.80.58.130/16 on interface Vlan-Interface2023.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:51</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Config IP address 3155:6638:34E2:3D63:4E1D:9583:5958:2240/64 on interface Vlan-Interface2023.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:54</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Config IP address 219.172.159.45/16 on interface Vlan-Interface2029.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:10:54</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Config IP address 32D1:2F9A:A565:2EC8:7D87:362A:608F:12FC/64 on interface Vlan-Interface2029.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:02</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Device "DUT1" has been initialized!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:02</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Initializing device "DUT2" ......]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:05</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT2 ( DUT3 ) : 登录设备 DUT3_231684_42043690 成功！]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:07</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:07</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[IP address of logic interface "PORT1" of device "DUT2" has configured as "211.80.0.1/16 3155:6638:34E2:3D63::1/64"]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:24</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Config IP address 211.80.0.1/16 on interface Vlan-Interface2024.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:24</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Config IP address 3155:6638:34E2:3D63::1/64 on interface Vlan-Interface2024.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:32</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Device "DUT2" has been initialized!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:32</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Initializing device "DUT3" ......]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:36</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT3 ( RTN ) : 登录设备 RTN_231684_42043690 成功！]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:37</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT3 ( RTN ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:37</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[IP address of logic interface "PORT1" of device "DUT3" has configured as "219.172.0.1/16 32D1:2F9A:A565:2EC8::1/64"]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:55</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Config IP address 219.172.0.1/16 on interface Vlan-Interface2030.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:11:56</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Config IP address 32D1:2F9A:A565:2EC8::1/64 on interface Vlan-Interface2030.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:03</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Device "DUT3" has been initialized!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:03</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[设备版本信息:]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:03</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>DUT1</TITLE>
+            <VALUE><![CDATA[平台版本:V900R001B98D001
+产品版本:V900R001B98D001]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>DUT2</TITLE>
+            <VALUE><![CDATA[平台版本:V900R001B98D001
+产品版本:V900R001B98D001]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>DUT3</TITLE>
+            <VALUE><![CDATA[平台版本:V900R001B98D001
+产品版本:V900R001B98D001]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:05</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>warning</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C]y]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:05</TIME>
+    <ORIGIN>Step</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[配置普通私网和vsys私网]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:14</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    dis current-configuration | inc route-static"]
+		expr [string first "ip route-static 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa" $buffer] != -1 passed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:14</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.1]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[公网转发vsys私网配置成功]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[passed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:15</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa"]
+		expr [string first "For communication between vSystems, you must specify the VPN instance of a vSystem as the source VPN instance" $buffer] != -1 passed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:15</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.2]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[普通私网转发vsys私网不支持]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[passed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:16</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    dis current-configuration | inc route-static"]
+		expr [string first "ip route-static vpn-instance 1 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa" $buffer] == -1 passed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:16</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.3]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[普通私网转发vsys私网配置不成功]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[passed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:19</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    dis current-configuration | inc route-static"]
+		expr [string first "ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 12 track 1 preference 100 tag 1 description aaa" $buffer] != -1 passed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:19</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.4]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[vsys私网转发vsys私网-系统视图配置成功]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[passed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:21</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>warning</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-11]ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 12 track 1 preference 100 tag 1 description aaa]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:25</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    switchto vsys 11
+			    sys
+			    dis current-configuration | inc route-static
+			    qu
+			    qu"]		
+		expr [string first "ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 12 track 1 preference 100 tag 1 description aaa" $buffer] == -1 passed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:25</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.5]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[vsys私网转发vsys私网-vsys视图配置失败]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[passed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:27</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>warning</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C]ip route-static 1.1.1.0 24 public track 1 preference 100 tag 1 description aaa]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:28</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "
+			    dis current-configuration | inc route-static"]
+		expr [string first "ip route-static 1.1.1.0 24 public track 1 preference 100 tag 1 description aaa" $buffer] == -1 passed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:28</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.6]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[vsys私网转发公网-系统视图配置失败]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[passed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:34</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		set  buffer [DUT1 Send "		 
+			    switchto vsys 11
+			    sys
+			    dis current-configuration | inc route-static
+		            qu
+		            qu"]		
+		expr [string first "ip route-static 1.1.1.0 24 public track 1 preference 100 tag 1 description aaa" $buffer] != -1 passed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:34</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.7]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[vsys私网转发公网-vsys视图配置成功]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[passed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:36</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>warning</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-11]undo ip route-static 1.1.1.0 24 public track 1 preference 100 tag 1 description aaa]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:38</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 1 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "For communication between vSystems, you must specify the VPN instance of a vSystem as the destination VPN instance." $buffer] != -1 passed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:38</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.8]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[vsys私网转发普通私网配置提示错误]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[passed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:39</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 11 group group1 vpn-instance 12 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "When create a static group, you can't specify the VPN instance of a vSystem as the source VPN instance or the destination VPN instance" $buffer] != -1 passed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:39</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.9]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[vsys私网转发普通私网配置失败]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[passed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:40</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:40</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[等待10 秒后,进行第1 次重复检查]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:50</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:12:50</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[等待10 秒后,进行第2 次重复检查]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:01</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:01</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[等待10 秒后,进行第3 次重复检查]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:12</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:12</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[等待10 秒后,进行第4 次重复检查]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:22</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:22</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[等待10 秒后,进行第5 次重复检查]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:33</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:33</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[等待10 秒后,进行第6 次重复检查]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:43</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[Custom check arguments # 获取屏幕缓冲信息
+		 set  buffer [DUT1 Send "
+			     ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa"]
+		 expr [string first "Source and Destination VPN must not equal" $buffer] != -1 failed!]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:43</TIME>
+    <ORIGIN>Check</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>Index</TITLE>
+            <VALUE><![CDATA[1.10]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Description</TITLE>
+            <VALUE><![CDATA[vsys路由源VPN和目的VPN相同错误提示]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>Result</TITLE>
+            <VALUE><![CDATA[failed]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:43</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer"]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:43</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[测试调试信息：  screenInfo:
+Source and destination VPN instances can't be the same one if no next hop is specified.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:43</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>CHECK项中的变量</TITLE>
+            <VALUE><![CDATA[CHECK项中变量的值]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>buffer</TITLE>
+            <VALUE><![CDATA[Source and destination VPN instances can't be the same one if no next hop is specified.]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:43</TIME>
+    <ORIGIN>DEVICE</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>CHECK项下发的命令行及回显</TITLE>
+            <VALUE><![CDATA[{::DUT1 cmd:      ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa, screen: [H3C]} {::DUT1 cmd:      ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaa, screen: ip route-static vpn-instance 11 1.1.1.0 24 vpn-instance 11 track 1 preference 100 tag 1 description aaaSource and destination VPN instances can't be the same one if no next hop is specified.[H3C]}]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:13:46</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>warning</LEVEL>
+    <CONTENT type = "text"><![CDATA[DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C]undo ip route-static 1.1.1.0 24 public]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:01</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:01</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:01</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[未设置检查单板状态]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:02</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT3 kernel信息无变化，通过检查。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:02</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:02</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[未开启检查资源信息功能。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:08</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:08</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:08</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[未设置检查单板状态]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:09</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT1 kernel信息无变化，通过检查。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:09</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:09</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[未开启检查资源信息功能。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:13</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:13</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:13</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[未设置检查单板状态]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:14</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT2 kernel信息无变化，通过检查。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:14</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:14</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[未开启检查资源信息功能。]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>TestCase</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>CHECK项执行时间</TITLE>
+            <VALUE><![CDATA[77.095s]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>TestCase</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>测试结论</TITLE>
+            <VALUE><![CDATA[NG]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>TestCase</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>ERROR</TITLE>
+            <VALUE><![CDATA[0]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>WARNING</TITLE>
+            <VALUE><![CDATA[5]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>NOTICE</TITLE>
+            <VALUE><![CDATA[0]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>TestCase</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>配置清除</TITLE>
+            <VALUE><![CDATA[Yes]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>TestCase</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>资源检查</TITLE>
+            <VALUE><![CDATA[Yes]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[设备窗口日志:]]></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>Device</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>DUT3</TITLE>
+            <VALUE><![CDATA[<a href="RTN_231684_42043690_20260521021137.log" target="_blank">RTN_231684_42043690_20260521021137</a><div>&nbsp;</div>]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>DUT1</TITLE>
+            <VALUE><![CDATA[<a href="DUT2_231684_42043690_20260521021031.log" target="_blank">DUT2_231684_42043690_20260521021031</a><div>&nbsp;</div>]]></VALUE>
+        </SECTION>
+        <SECTION>
+            <TITLE>DUT2</TITLE>
+            <VALUE><![CDATA[<a href="DUT3_231684_42043690_20260521021107.log" target="_blank">DUT3_231684_42043690_20260521021107</a><div>&nbsp;</div>]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>TestInstrument</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "custom"><SECTION>
+            <TITLE>TestMaster</TITLE>
+            <VALUE><![CDATA[<a href="TestMaster_Static-Route_20.1.5.1.2.25.1_1_1_10_20260521021023.xml" target="_blank">TestMaster_Static-Route_20.1.5.1.2.25.1_1_1_10_20260521021023</a><div>&nbsp;</div>]]></VALUE>
+        </SECTION></CONTENT>
+</LOG>
+<LOG>
+    <TIME>2026-05-21 02:14:23</TIME>
+    <ORIGIN>GENERAL</ORIGIN>
+    <LEVEL>info</LEVEL>
+    <CONTENT type = "text"><![CDATA[TestCase End]]></CONTENT>
+</LOG>
+</ATFLOG>

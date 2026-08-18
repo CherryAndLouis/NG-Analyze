@@ -1,0 +1,676 @@
+# 领域特征库
+# 用于智能领域分类和Few-shot示例选择
+# 基于test_json_all中54个模块的分析结果
+
+domains:
+  # === 路由协议领域 ===
+  路由协议:
+    description: "BGP、OSPF、IS-IS等路由协议"
+    keywords:
+      - BGP, OSPF, IS-IS, 路由, 邻居, AS号, Router ID
+      - peer, neighbor, router-id, import-route, network
+      - redistribute, route-policy, prefix-list, as-path
+
+    command_patterns:
+      - "bgp \\d+"
+      - "ospf \\d+.*process"
+      - "isis \\d+.*net"
+      - "peer .* as-number"
+      - "import-route (direct|static|isis|ospf)"
+      - "network .*\\d+"
+
+    test_dimensions:
+      control_plane:
+        - "display bgp (routing-table|peer|ipv4)"
+        - "display ospf (peer|routing-table|lsdb)"
+        - "display isis (peer|lsdb|route)"
+        - 邻居状态、路由表、路由属性
+
+      data_plane:
+        - "ping测试"
+        - "traceroute测试"
+        - 路由可达性、转发路径
+
+      management_plane:
+        - "display current-configuration configuration bgp"
+        - "display logbuffer"
+
+    typical_operations:
+      - 配置路由协议进程
+      - 建立邻居关系
+      - 发布路由（network/import-route）
+      - 应用路由策略
+      - 配置路由聚合
+
+    base_config_only:
+      - bgp process + neighbor配置
+      - ospf process + network配置
+      - isis process + interface isis enable
+      - 不包含其他路由协议
+
+    few_shot_examples:
+      - IS-IS发布缺省路由
+      - OSPF路由聚合
+
+    direct_route_verification_scenarios:
+      - scenario: "基础协议直连路由验证"
+        protocols: ["BGP", "OSPF", "IS-IS", "RIP"]
+        description: "验证3设备拓扑中，中间设备作为流量转发节点，直连路由确保基础连通性"
+        key_points:
+          - "配置静态路由确保端到端连通"
+          - "验证直连路由表项"
+          - "流量测试验证转发路径"
+
+      - scenario: "ECMP场景直连路由验证"
+        protocols: ["BGP", "OSPF", "IS-IS"]
+        description: "验证等价多路径负载均衡场景，直连路由确保多条路径都可达"
+        key_points:
+          - "配置ECMP负载均衡"
+          - "验证多条等价路由"
+          - "直连路由验证每个下一跳"
+
+      - scenario: "FRR场景直连路由验证"
+        protocols: ["BGP", "OSPF", "IS-IS"]
+        description: "验证快速重路由场景，直连路由确保主备路径的下一跳可达"
+        key_points:
+          - "配置FRR备份下一跳"
+          - "验证主备路由状态"
+          - "直连路由验证备份路径"
+
+      - scenario: "GR场景直连路由验证"
+        protocols: ["BGP", "OSPF"]
+        description: "验证优雅重启场景，直连路由确保GR期间转发不中断"
+        key_points:
+          - "配置GR能力"
+          - "模拟GR重启过程"
+          - "直连路由验证转发连续性"
+
+      - scenario: "NSR场景直连路由验证"
+        protocols: ["BGP", "OSPF"]
+        description: "验证非停止路由场景，直连路由确保主备倒换时路由不中断"
+        key_points:
+          - "配置NSR能力"
+          - "验证主备同步状态"
+          - "直连路由验证倒换连续性"
+
+  # === Segment Routing领域 ===
+  Segment_Routing:
+    description: "SR-MPLS、SRv6等Segment Routing技术"
+    keywords:
+      - SR, MPLS, Segment, Segment-ID, SID, TE Policy
+      - segment-routing, srv6, sr-mpls, te-policy
+      - locator, prefix, SRGB, End.X, End.T
+
+    command_patterns:
+      - "segment-routing"
+      - "segment-list"
+      - "sr-mpls"
+      - "srv6"
+      - "locator .* prefix"
+
+    test_dimensions:
+      control_plane:
+        - "display segment-routing (ipv6|mpls) local-sid"
+        - "display segment-routing (ipv6|mpls) forwarding-table"
+        - "display segment-routing mpls srgb"
+        - SR标签、SID映射、转发路径
+
+      data_plane:
+        - SR标签转发测试
+        - SR路径traceroute
+        - TE Policy路径验证
+
+      management_plane:
+        - "display isis segment-routing ipv4"
+
+    typical_operations:
+      - 配置Segment Routing
+      - 分配Segment ID
+      - 配置SRGB范围
+      - 配置TE Policy
+
+    base_config_only:
+      - segment-routing mpls + isis
+      - 不包含SRv6（除非测试SRv6）
+
+    few_shot_examples:
+      - SR-MPLS标签转发
+
+  # === VXLAN/EVPN领域 ===
+  VXLAN_EVPN:
+    description: "VXLAN、EVPN数据中心网络技术"
+    keywords:
+      - VXLAN, EVPN, VTEP, VNI, 私网上云, DCI
+      - vxlan tunnel, vni, evpn, vtep, bridge-domain
+      - BGP EVPN, EVPN route, MAC/IP route
+
+    command_patterns:
+      - "vxlan .* vni"
+      - "evpn"
+      - "vsi .* vxlan"
+      - "tunnel-peer vxlan"
+      - "l2vpn (evpn|vxlan)"
+
+    test_dimensions:
+      control_plane:
+        - "display evpn (routing-table|mac-table)"
+        - "display vxlan tunnel"
+        - "display vxlan vni"
+        - EVPN路由、VXLAN隧道、VTEP状态
+
+      data_plane:
+        - "VXLAN报文封装"
+        - "VM互通测试"
+        - "跨网段通信"
+
+      management_plane:
+        - "display evpn session"
+
+    typical_operations:
+      - 配置VXLAN隧道
+      - 配置VNI映射
+      - 配置EVPN BGP
+      - 配置VXLAN网关
+
+    base_config_only:
+      - vxlan + vni + bgp evpn
+      - 不包含其他隧道协议（GRE、IPinIP）
+
+    few_shot_examples:
+      - VXLAN隧道自动建立
+
+  # === 接入控制领域 ===
+  接入控制:
+    description: "802.1X、AAA、端口安全等接入控制技术"
+    keywords:
+      - 802.1X, EAP, RADIUS, 认证, 授权, 计费
+      - dot1x, eap, radius, aaa, port-security
+      - MAC认证, Web认证, Portal, guest
+
+    command_patterns:
+      - "dot1x"
+      - "radius-server"
+      - "aaa"
+      - "port-security"
+      - "mac-authentication"
+      - "web-authentication"
+
+    test_dimensions:
+      control_plane:
+        - "display dot1x (interface|session)"
+        - "display radius-server"
+        - "display aaa"
+        - 认证状态、用户表、RADIUS状态
+
+      data_plane:
+        - "认证流程"
+        - "授权生效"
+        - "认证前后流量差异"
+
+      management_plane:
+        - "display logbuffer | include DOT1X"
+
+    typical_operations:
+      - 配置802.1X
+      - 配置RADIUS服务器
+      - 配置AAA
+      - 配置端口安全
+
+    base_config_only:
+      - dot1x + radius scheme
+      - 不包含其他认证方式（MAC认证、Portal）
+
+    few_shot_examples:
+      - 802.1X端口认证
+
+  # === 链路聚合领域 ===
+  链路聚合:
+    description: "以太网链路聚合、M-LAG等技术"
+    keywords:
+      - 链路聚合, Eth-Trunk, 端口汇聚, 负载均衡
+      - link-aggregation, eth-trunk, interface-route-mode
+      - m-lag, mad, lacp, dri
+
+    command_patterns:
+      - "interface-route-mode"
+      - "m-lag"
+      - "link-aggregation"
+      - "port link-aggregation group"
+
+    test_dimensions:
+      control_plane:
+        - "display link-aggregation (verbose|summary)"
+        - "display link-aggregation member-port"
+        - "display m-lag"
+        - 聚合组状态、成员口状态、M-LAG状态
+
+      data_plane:
+        - "流量分布"
+        - "链路切换"
+        - "负载均衡"
+
+      management_plane:
+        - "display link-aggregation trunk"
+
+    typical_operations:
+      - 配置链路聚合
+      - 配置M-LAG
+      - 添加/删除成员口
+      - 配置负载均衡模式
+
+    base_config_only:
+      - interface bridge-aggregation / link-aggregation
+      - 不包含其他冗余技术（VRRP等）
+
+    few_shot_examples:
+      - 二层静态链路聚合
+
+  # === NAT领域 ===
+  NAT:
+    description: "地址转换技术"
+    keywords:
+      - NAT, 地址转换, 端口转换, PAT, Easy IP
+      - nat, address-group, outbound, static, server
+      - NAPT, twice, easy-ip
+
+    command_patterns:
+      - "nat .* outbound"
+      - "nat server"
+      - "nat address-group"
+      - "nat (outbound|inbound)"
+
+    test_dimensions:
+      control_plane:
+        - "display nat (session|address-group|statistics)"
+        - "display nat outbound"
+        - NAT会话表、地址池、统计信息
+
+      data_plane:
+        - "地址转换"
+        - "端口转换"
+        - "流量统计"
+
+      management_plane:
+        - "display nat global"
+
+    typical_operations:
+      - 配置NAT地址池
+      - 配置NAT策略
+      - 配置NAT Server
+      - 配置Easy IP
+
+    base_config_only:
+      - nat address-group + nat outbound
+      - 不包含其他地址转换功能
+
+    few_shot_examples:
+      - NAT地址池转换
+
+  # === 访问控制领域 ===
+  访问控制:
+    description: "ACL、包过滤、流策略等"
+    keywords:
+      - ACL, 访问控制列表, 包过滤, 流量过滤, 规则
+      - acl, rule, packet-filter, traffic-filter, object-policy
+      - deny, permit, match, flow-spec
+
+    command_patterns:
+      - "acl .*\\d+"
+      - "rule (deny|permit)"
+      - "packet-filter"
+      - "traffic-filter"
+      - "qos (car|policy|profile)"
+
+    test_dimensions:
+      control_plane:
+        - "display acl"
+        - "display packet-filter"
+        - "display qos policy"
+        - ACL规则、策略命中、匹配统计
+
+      data_plane:
+        - "报文过滤"
+        - "流量阻断/放行"
+        - "规则匹配统计"
+
+      management_plane:
+        - "display acl (config|verbose)"
+
+    typical_operations:
+      - 配置ACL规则
+      - 应用ACL到接口
+      - 配置包过滤
+      - 配置流策略
+
+    base_config_only:
+      - acl + packet-filter/traffic-filter
+      - 不包含其他安全策略（如安全策略）
+
+    few_shot_examples:
+      - IPv4基本ACL
+
+  # === 会话管理领域 ===
+  会话管理:
+    description: "会话表、APR、连接跟踪等"
+    keywords:
+      - 会话, Session, 连接跟踪, 状态检测
+      - session, connection, apr, aging-time
+      - 会话表, 快速转发表
+
+    command_patterns:
+      - "display session"
+      - "apr"
+      - "aging-time"
+
+    test_dimensions:
+      control_plane:
+        - "display session table"
+        - "display apr"
+        - 会话表、连接状态、APR状态
+
+      data_plane:
+        - "会话创建"
+        - "会话老化"
+        - "连接跟踪"
+
+      management_plane:
+        - "display session statistics"
+
+    typical_operations:
+      - 配置会话老化时间
+      - 配置APR
+      - 会话限速
+      - 会话统计
+
+    base_config_only:
+      - apr配置
+      - 不包含其他安全功能
+
+    few_shot_examples:
+      - APR地址池管理
+
+  # === IP安全领域 ===
+  IP安全:
+    description: "IPsec、SSL VPN等VPN加密技术"
+    keywords:
+      - IPsec, VPN, 加密, 隧道, IKE, SA
+      - ipsec, ike, sa, sslvpn, tunnel
+      - ESP, AH, 加密算法, 认证算法
+
+    command_patterns:
+      - "ipsec"
+      - "ike"
+      - "sslvpn"
+
+    test_dimensions:
+      control_plane:
+        - "display ipsec sa"
+        - "display ike sa"
+        - IKE SA、IPsec SA、隧道状态
+
+      data_plane:
+        - "加密流量"
+        - "隧道连通性"
+        - "加密算法"
+
+      management_plane:
+        - "display current-configuration configuration ipsec"
+
+    typical_operations:
+      - 配置IPsec策略
+      - 配置IKE
+      - 配置SSL VPN
+      - 隧道建立
+
+    base_config_only:
+      - ike + ipsec
+      - 不包含其他VPN技术
+
+    few_shot_examples:
+      - IPsec安全策略
+
+  # === IP服务领域 ===
+  IP服务:
+    description: "DHCP、Portal、MAC表、NQA等IP基础服务"
+    keywords:
+      - DHCP, 地址分配, Portal, MAC地址表, NQA
+      - dhcp, pool, portal, mac-address, nqa
+      - 地址池, 租约, 用户上线, 网络质量
+
+    command_patterns:
+      - "dhcp"
+      - "portal"
+      - "mac-address"
+      - "nqa"
+
+    test_dimensions:
+      control_plane:
+        - "display dhcp (server|pool|ip-in-use)"
+        - "display portal (user|session)"
+        - "display mac-address-table"
+        - DHCP租约表、Portal用户表
+
+      data_plane:
+        - "地址分配"
+        - "用户上线"
+        - "网络质量"
+
+      management_plane:
+        - "display logbuffer | include DHCP"
+
+    typical_operations:
+      - 配置DHCP地址池
+      - 配置Portal认证
+      - 配置MAC地址学习
+      - 配置NQA测试
+
+    base_config_only:
+      - dhcp server / portal server
+      - 不包含其他IP服务
+
+    few_shot_examples:
+      - DHCP服务器
+
+  # === 接口管理领域 ===
+  接口管理:
+    description: "以太网接口、接口批量配置等"
+    keywords:
+      - 接口, Interface, 以太网, 端口, 批量配置
+      - interface, ethernet, gigabitethernet, port-group
+      - 速率, 双工, MTU, 流控
+
+    command_patterns:
+      - "interface .*GigabitEthernet"
+      - "port-group"
+      - "speed"
+      - "duplex"
+
+    test_dimensions:
+      control_plane:
+        - "display interface"
+        - "display port-group"
+        - "display interface brief"
+        - 接口状态、端口组成员
+
+      data_plane:
+        - "接口up/down"
+        - "速率、双工"
+        - "接口统计"
+
+      management_plane:
+        - "display current-configuration interface"
+
+    typical_operations:
+      - 配置接口参数
+      - 接口up/down
+      - 批量配置接口
+
+    base_config_only:
+      - interface配置
+      - 不包含接口上层协议
+
+    few_shot_examples:
+      - 以太网接口参数
+
+  # === QoS领域 ===
+  QoS:
+    description: "QoS策略、流量监管、流量整形等"
+    keywords:
+      - QoS, 流量监管, 流量整形, 优先级, 队列
+      - qos, car, qos-policy, traffic-shape, priority
+      - 流分类, 流行为, CAR, 限速
+
+    command_patterns:
+      - "qos"
+      - "car"
+      - "qos-policy"
+      - "traffic-shape"
+
+    test_dimensions:
+      control_plane:
+        - "display qos (car|policy|profile)"
+        - "display qos-policy interface"
+        - QoS策略、队列状态
+
+      data_plane:
+        - "限速生效"
+        - "优先级标记"
+        - "流量统计"
+
+      management_plane:
+        - "display qos car statistics"
+
+    typical_operations:
+      - 配置流分类
+      - 配置流行为
+      - 配置QoS策略
+      - 应用QoS策略
+
+    base_config_only:
+      - qos car / qos policy
+      - 不包含其他QoS功能
+
+    few_shot_examples:
+      - QoS流量监管
+
+  # === 转发领域 ===
+  转发:
+    description: "IP转发、快速转发、邻接表等"
+    keywords:
+      - 转发, FIB, 快速转发, 邻接表, 转发表
+      - fib, fast-forwarding, adjacency, hardware-forwarding
+      - IP路由表, 转发模式
+
+    command_patterns:
+      - "display fib"
+      - "ip fast-forwarding"
+      - "display adjacency"
+
+    test_dimensions:
+      control_plane:
+        - "display fib"
+        - "display ip fast-forwarding"
+        - "display adjacency"
+        - FIB表、邻接表
+
+      data_plane:
+        - "转发性能"
+        - "硬件表项"
+        - 快速转发
+
+      management_plane:
+        - "display ip routing-table"
+
+    typical_operations:
+      - 使能快速转发
+      - 配置负载均衡
+      - 查看转发表
+
+    base_config_only:
+      - ip fast-forwarding
+      - 不包含IPv6快速转发（除非测试）
+
+    few_shot_examples:
+      - IP快速转发
+
+  # === 链路协议领域 ===
+  链路协议:
+    description: "ARP、BFD、GRE等链路层协议"
+    keywords:
+      - ARP, 地址解析, BFD, 快速检测, 隧道
+      - arp, bfd, gre, ssh
+      - MAC地址, BFD会话, 隧道封装
+
+    command_patterns:
+      - "arp"
+      - "bfd"
+      - "gre"
+      - "ssh"
+
+    test_dimensions:
+      control_plane:
+        - "display arp"
+        - "display bfd"
+        - "display bfd session"
+        - ARP表、BFD会话
+
+      data_plane:
+        - "ARP解析"
+        - "BFD联动"
+        - "隧道封装"
+
+      management_plane:
+        - "display logbuffer | include ARP"
+
+    typical_operations:
+      - 配置ARP
+      - 配置BFD
+      - 配置GRE隧道
+      - 配置SSH
+
+    base_config_only:
+      - bfd / arp / gre
+      - 不包含其他链路协议
+
+    few_shot_examples:
+      - BFD单跳检测
+
+  # === 安全基础设施领域 ===
+  安全基础设施:
+    description: "安全域、集群、攻击防护等"
+    keywords:
+      - 安全域, Security Zone, 隔离, 集群, RBM
+      - security-zone, zone-pair, rbm, cluster
+      - 域间策略, 域间流量, 安全隔离
+
+    command_patterns:
+      - "security-zone"
+      - "zone-pair"
+      - "rbm"
+
+    test_dimensions:
+      control_plane:
+        - "display security-zone"
+        - "display security-zone-pair"
+        - 安全域状态、域间策略
+
+      data_plane:
+        - "域间流量"
+        - "域间策略"
+        - 流量阻断/放行"
+
+      management_plane:
+        - "display logbuffer | include SECURITY-ZONE"
+
+    typical_operations:
+      - 配置安全域
+      - 配置域间策略
+      - 配置集群
+      - 主备切换
+
+    base_config_only:
+      - security-zone + zone-pair
+      - 不包含其他安全功能
+
+    few_shot_examples:
+      - 安全域和域间策略

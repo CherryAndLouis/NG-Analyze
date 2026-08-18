@@ -1,0 +1,327 @@
+[2026-05-20 09:29:54] [GENERAL] [info] TestCase Begin
+[2026-05-20 09:29:55] [TestCase] [info] Index: 20.1.2.36.2.1.1_1
+Title: 10MB端口半双工流控
+Level: 2
+Weight: 1
+Module: FlowControl
+Type: FUN
+Design: 1、FlowControl_20.1.2.36.2.1.1_1_1_4
+		                   2、FlowControl_20.1.2.36.2.1.2_1_1_4
+						   3、FlowControl_20.1.2.36.2.2.1_1_1_4
+						   4、FlowControl_20.1.2.36.2.2.9_1_1_4
+						   5、FlowControl_20.1.2.36.2.2.4_1_1_3
+Author: zhengyuan kf3731 /2014-9-1
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/98610380/FlowControl_20.1.2.36_4.topo/231609/30.1.2.36_FlowControl/FlowControl_20.1.2.36.2.merge1_4.tcl
+[2026-05-20 09:29:55] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 09:29:55] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 09:29:55] [GENERAL] [info] Cannot find diagnosis file for current module "FlowControl",
+which is "/flowcontrol.dwf"!
+[2026-05-20 09:29:55] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 09:29:55] [GENERAL] [info] 逻辑设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-20 09:29:55] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device SMB TestInstrument DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 09:29:55] [GENERAL] [info] 逻辑连接设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-20 09:29:55] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 {PORT1 PORT2} SMB {PORT3 PORT1 PORT2} DUT1 {PORT3 PORT1 PORT2} DUT2 {PORT1 PORT2}
+[2026-05-20 09:29:55] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {} PORT2 {}} SMB {PORT1 {} PORT2 {} PORT3 {}} DUT1 {PORT1 {} PORT2 {} PORT3 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-20 09:29:55] [GENERAL] [info] 逻辑连接列表
+4 {DUT1 PORT3 DUT3 PORT2} 0 {DUT1 PORT1 SMB PORT1} 1 {DUT2 PORT1 SMB PORT2} 2 {DUT3 PORT1 SMB PORT3} 3 {DUT1 PORT2 DUT2 PORT2}
+[2026-05-20 09:29:55] [GENERAL] [info] 逻辑连接名称列表
+4 LINK5 0 LINK1 1 LINK2 2 LINK3 3 LINK4
+[2026-05-20 09:29:55] [GENERAL] [info] 逻辑连接限制列表
+0 {} 4 {} 1 {} 2 {} 3 {}
+[2026-05-20 09:29:55] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 09:29:55] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 09:29:55] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 09:29:55] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 GigabitEthernet} {DUT1 PORT2 GigabitEthernet} {DUT2 PORT2 GigabitEthernet} {DUT1 PORT3 GigabitEthernet} {DUT3 PORT2 GigabitEthernet}"
+[2026-05-20 09:29:55] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 09:29:55] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 09:29:55] [GENERAL] [info] topo_find calling......
+[2026-05-20 09:29:55] [GENERAL] [info] topo_find called!
+[2026-05-20 09:29:55] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 09:29:58] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 09:29:58] [Topology] [info] Name: FlowControl_20.1.2.36_4.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+DUT3 CmwV9Device
+SMB  TestInstrument
+LINK1,   DUT1 PORT1,  SMB  PORT1
+LINK2,   DUT2 PORT1,  SMB  PORT2
+LINK3,   DUT3 PORT1,  SMB  PORT3
+LINK4,   DUT1 PORT2,  DUT2 PORT2
+LINK5,   DUT1 PORT3,  DUT3 PORT2
+Picture: ./topos/FlowControl_20.1.2.36_4_20260520092955.png
+Map: DUT3 <===> DUT2 [10.141.186.66:20176]
+  PORT2 <----> GigabitEthernet0/0/1
+  PORT1 <----> Vlan-Interface2003*
+SMB <===> TestMaster_186_59 [10.141.186.59]
+  PORT1 <----> GigabitEthernet0/0/9/C
+  PORT2 <----> GigabitEthernet0/0/3/C*
+  PORT3 <----> GigabitEthernet0/0/8/C*
+DUT1 <===> DUT1 [10.141.186.66:20160]
+  PORT3 <----> GigabitEthernet0/0/2
+  PORT1 <----> GigabitEthernet0/0/1
+  PORT2 <----> GigabitEthernet0/0/0
+DUT2 <===> DUT3 [10.141.186.66:20144]
+  PORT1 <----> Vlan-Interface2004*
+  PORT2 <----> GigabitEthernet0/0/0
+
+Alias: 
+[2026-05-20 09:29:58] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 09:30:02] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231609_42025697 成功！
+[2026-05-20 09:30:03] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 09:30:03] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "197.70.252.189/16 2C52:6ACF:62F6:98FD:3479:833E:60EC:4E84/64"
+[2026-05-20 09:30:03] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "15.46.211.1/16 2003:656::1/64"
+[2026-05-20 09:30:03] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "220.118.40.74/16 2549:139E:D5FD:97BD:A7A7:9679:9AC7:13A9/64"
+[2026-05-20 09:30:30] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 09:30:30] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 09:30:34] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231609_42025697 成功！
+[2026-05-20 09:30:41] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 09:30:41] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "149.186.93.5/16 2003:1326::5/64"
+[2026-05-20 09:30:41] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "220.118.0.1/16 2549:139E:D5FD:97BD::1/64"
+[2026-05-20 09:31:12] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 09:31:12] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-20 09:31:17] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231609_42025697 成功！
+[2026-05-20 09:31:19] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 09:31:19] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "141.130.98.1/16 2003:DB0::1/64"
+[2026-05-20 09:31:19] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "197.70.0.1/16 2C52:6ACF:62F6:98FD::1/64"
+[2026-05-20 09:31:41] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-20 09:31:41] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-20 09:31:41] [GENERAL] [info] IP address of logic interface "PORT3" of device "SMB" has configured as "141.130.98.4/16 2003:DB0::4/64"
+[2026-05-20 09:31:41] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "15.46.211.2/16 2003:656::2/64"
+[2026-05-20 09:31:41] [GENERAL] [info] IP address of logic interface "PORT2" of device "SMB" has configured as "149.186.93.6/16 2003:1326::6/64"
+[2026-05-20 09:31:41] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-20 09:31:41] [Device] [info] 设备版本信息:
+[2026-05-20 09:31:41] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 09:31:54] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-mode bridge
+[2026-05-20 09:31:54] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkMode >> Command has been executed failed !
+[2026-05-20 09:31:58] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]port link-mode bridge
+[2026-05-20 09:31:58] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setEthIntfLinkMode >> Command has been executed failed !
+[2026-05-20 09:32:14] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 09:32:14] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 09:32:15] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type access
+[2026-05-20 09:32:15] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 09:32:16] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port access vlan 3000
+[2026-05-20 09:32:16] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setIntfAccessVlan >> Command has been executed failed !
+[2026-05-20 09:32:21] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 09:32:21] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 09:32:21] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]port link-type access
+[2026-05-20 09:32:21] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 09:32:23] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]port access vlan 3000
+[2026-05-20 09:32:23] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setIntfAccessVlan >> Command has been executed failed !
+[2026-05-20 09:32:33] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]mac-address static 0000-0000-0002 interface Vlan-Interface2004 vlan 3000
+[2026-05-20 09:32:33] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::addMACEntry >> Command has been executed failed !
+[2026-05-20 09:32:37] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]mac-address static 0000-0000-0003 interface Vlan-Interface2003 vlan 3000
+[2026-05-20 09:32:37] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::addMACEntry >> Command has been executed failed !
+[2026-05-20 09:33:03] [Step] [info] Index: 1
+Description: SMB1、SMB2和SMB3之间互相发送流量，各GE接口可以设置10M/100M
+[2026-05-20 09:33:08] [TestMaster] [error] retrycount:1
+[2026-05-20 09:33:08] [TestMaster] [error] retryerror:error flushing "sock1236": socket is not connected
+[2026-05-20 09:33:17] [GENERAL] [info] Custom check arguments #获取SMB端口报文收发速率信息
+            SMB.PORT2 GetPortInfo -RcvTrigRate RcvRate2
+            
+            expr abs($RcvRate2-$FrameRate) <= $FrameRate*0.9 failed!
+[2026-05-20 09:33:17] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 09:33:22] [GENERAL] [info] Custom check arguments #获取SMB端口报文收发速率信息
+            SMB.PORT2 GetPortInfo -RcvTrigRate RcvRate2
+            
+            expr abs($RcvRate2-$FrameRate) <= $FrameRate*0.9 failed!
+[2026-05-20 09:33:22] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 09:33:28] [GENERAL] [info] Custom check arguments #获取SMB端口报文收发速率信息
+            SMB.PORT2 GetPortInfo -RcvTrigRate RcvRate2
+            
+            expr abs($RcvRate2-$FrameRate) <= $FrameRate*0.9 failed!
+[2026-05-20 09:33:28] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 09:33:33] [GENERAL] [info] Custom check arguments #获取SMB端口报文收发速率信息
+            SMB.PORT2 GetPortInfo -RcvTrigRate RcvRate2
+            
+            expr abs($RcvRate2-$FrameRate) <= $FrameRate*0.9 failed!
+[2026-05-20 09:33:33] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 09:33:38] [GENERAL] [info] Custom check arguments #获取SMB端口报文收发速率信息
+            SMB.PORT2 GetPortInfo -RcvTrigRate RcvRate2
+            
+            expr abs($RcvRate2-$FrameRate) <= $FrameRate*0.9 failed!
+[2026-05-20 09:33:38] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 09:33:43] [GENERAL] [info] Custom check arguments #获取SMB端口报文收发速率信息
+            SMB.PORT2 GetPortInfo -RcvTrigRate RcvRate2
+            
+            expr abs($RcvRate2-$FrameRate) <= $FrameRate*0.9 failed!
+[2026-05-20 09:33:43] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-20 09:33:48] [GENERAL] [info] Custom check arguments #获取SMB端口报文收发速率信息
+            SMB.PORT2 GetPortInfo -RcvTrigRate RcvRate2
+            
+            expr abs($RcvRate2-$FrameRate) <= $FrameRate*0.9 failed!
+[2026-05-20 09:33:48] [Check] [info] Index: 1.1
+Description: SMB1与SMB2之间流量可通
+Result: failed
+[2026-05-20 09:33:48] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "SMB报文发送速率为：$FrameRate，SMB PORT2报文接收速率为：$RcvRate2"
+[2026-05-20 09:33:48] [GENERAL] [info] 测试调试信息：  SMB报文发送速率为：100，SMB PORT2报文接收速率为：0
+[2026-05-20 09:33:48] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+RcvRate2: 0
+FrameRate: 100
+[2026-05-20 09:33:48] [Check] [info] Index: 1.2
+Description: SMB2与SMB3之间流量可通
+Result: skip
+[2026-05-20 09:33:48] [Check] [info] Index: 1.3
+Description: SMB3与SMB1之间流量可通
+Result: skip
+[2026-05-20 09:33:54] [Check] [info] Index: 1.4
+Description: GE接口DUT1 PORT1可以设置为10M
+Result: skip
+[2026-05-20 09:33:55] [Check] [info] Index: 1.5
+Description: GE接口DUT1 PORT1可以设置为100M
+Result: skip
+[2026-05-20 09:33:57] [Check] [info] Index: 1.6
+Description: GE接口DUT1 PORT2可以设置为10M
+Result: skip
+[2026-05-20 09:33:58] [Check] [info] Index: 1.7
+Description: GE接口DUT1 PORT2可以设置为100M
+Result: skip
+[2026-05-20 09:33:59] [Check] [info] Index: 1.8
+Description: GE接口DUT1 PORT3可以设置为10M
+Result: skip
+[2026-05-20 09:34:00] [Check] [info] Index: 1.9
+Description: GE接口DUT1 PORT3可以设置为100M
+Result: skip
+[2026-05-20 09:34:02] [Check] [info] Index: 1.10
+Description: GE接口DUT2 PORT2可以设置为10M
+Result: skip
+[2026-05-20 09:34:03] [Check] [info] Index: 1.11
+Description: GE接口DUT2 PORT2可以设置为100M
+Result: skip
+[2026-05-20 09:34:04] [Check] [info] Index: 1.12
+Description: GE接口DUT3 PORT2可以设置为10M
+Result: skip
+[2026-05-20 09:34:05] [Check] [info] Index: 1.13
+Description: GE接口DUT3 PORT2可以设置为100M
+Result: skip
+[2026-05-20 09:34:19] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤1)设置SMB端口速率使port-2 协商为100MB/FULL，从port-2打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:19] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤2)设置SMB端口速率使port-2 协商为1000MB/FULL，从port-2打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:19] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤3)设port-2 为100MB， port-3…port-n为 10MB模式，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:19] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤4)设port-2…port-n为 10MB模式，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:19] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤5)设port-2…port-n为 100MB模式，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:19] [Step] [info] Index: 2
+Description: (测试用例步骤6)依次关闭port-2…port-n的流控功能
+[2026-05-20 09:34:28] [Check] [info] Index: 2.1
+Description: port-2…port-n停止发送PAUSE帧
+Result: skip
+[2026-05-20 09:34:34] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤7)设port-2为100MB/FULL，port-3…port-n为10MB/FULL（出口总带宽小于100MB），在SMB的port-2编辑多条流(每条都大于10MB)从port-2打入，分别从port-3…port-n转发" 执行被注释.
+[2026-05-20 09:34:46] [TestMaster] [error] httpfail
+[2026-05-20 09:34:49] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤1)设port-2 为100MB模式，从port-2打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:49] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤2)设port-2 为100MB， port-3…port-n为 10MB模式，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:49] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤3)设port-2…port-n为 10MB模式，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:49] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤4)设port-2…port-n为 100MB模式，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:49] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤5)依次关闭port-2…port-n的流控功能" 执行被注释.
+[2026-05-20 09:34:49] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤1)设port-2…port-n为 100MB模式，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:49] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤2)设port-2 为100MB， port-3…port-n为 10MB模式，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:34:49] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤3)依次关闭port-2…port-n的流控功能" 执行被注释.
+[2026-05-20 09:34:58] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]speed 100
+[2026-05-20 09:34:58] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfSpeed >> Command has been executed failed !
+[2026-05-20 09:35:00] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤1)配置SMB，从port-1…port-n打入线速流量（总各小于1000MB），从port-a转发到DUTB，再从port-b转发到SMB接收端口" 执行被注释.
+[2026-05-20 09:35:00] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤2)DUTB port-a  flow control关闭" 执行被注释.
+[2026-05-20 09:35:00] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤3-4)修改DUTB配置，port-a、port-b都是1000MB/FULL连接，修改DUTA配置，port-1为100MB/FULL连接，
+        从DUTB的port-b打入线速流量，经port-a转发到DUTA，再从port-1转发回到SMB" 执行被注释.
+[2026-05-20 09:35:00] [GENERAL] [warning] <STEP> WARNING::
+STEP:"(测试用例步骤5)DUTA port-a  flow control关闭" 执行被注释.
+[2026-05-20 09:35:00] [GENERAL] [warning] <STEP> WARNING::
+STEP:"设port-2…port-n为 10GE，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:35:00] [GENERAL] [warning] <STEP> WARNING::
+STEP:"设port-2 为10GE， port-3…port-n为 GE或100MB，从port-2…port-n打入线速流量从port-1转发" 执行被注释.
+[2026-05-20 09:35:01] [GENERAL] [warning] <STEP> WARNING::
+STEP:"依次关闭port-2…port-n的流控功能" 执行被注释.
+[2026-05-20 09:35:11] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo speed
+[2026-05-20 09:35:11] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfSpeed >> Command has been executed failed !
+[2026-05-20 09:35:16] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo duplex
+[2026-05-20 09:35:16] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfDuplex >> Command has been executed failed !
+[2026-05-20 09:35:20] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]undo speed
+[2026-05-20 09:35:20] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setEthIntfSpeed >> Command has been executed failed !
+[2026-05-20 09:35:21] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]undo duplex
+[2026-05-20 09:35:21] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setEthIntfDuplex >> Command has been executed failed !
+[2026-05-20 09:35:40] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo flow-control
+[2026-05-20 09:35:40] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::removeEthIntfFlowCtrl >> Command has been executed failed !
+[2026-05-20 09:35:42] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]undo flow-control
+[2026-05-20 09:35:42] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::removeEthIntfFlowCtrl >> Command has been executed failed !
+[2026-05-20 09:36:12] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 09:36:12] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 09:36:12] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]port link-type access
+[2026-05-20 09:36:12] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 09:36:14] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]undo port access vlan
+[2026-05-20 09:36:14] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::removeIntfAccessVlan >> Command has been executed failed !
+[2026-05-20 09:36:18] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-20 09:36:18] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 09:36:18] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]port link-type access
+[2026-05-20 09:36:18] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-20 09:36:20] [Device] [warning] DUT3 ( DUT2 ) : 设备无法识别的命令：[H3C]undo port access vlan
+[2026-05-20 09:36:20] [Device] [warning] DUT3 ( DUT2 ) : CCmwDevice::removeIntfAccessVlan >> Command has been executed failed !
+[2026-05-20 09:36:45] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 09:36:45] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 09:36:46] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-20 09:36:46] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 09:36:46] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 09:36:52] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 09:36:52] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 09:36:54] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 09:36:54] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 09:36:54] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 09:36:59] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 09:36:59] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 09:37:01] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 09:37:01] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 09:37:01] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 09:37:03] [GENERAL] [warning] 逻辑设备DUT3没有清除配置!
+[2026-05-20 09:37:03] [GENERAL] [info] Logic device "DUT3":Added Configuration is "{interface GigabitEthernet0/0/1?port link-mode route}".
+[2026-05-20 09:37:03] [GENERAL] [info] Logic device "DUT3":Deleted Configuration is "{interface GigabitEthernet0/0/1?port link-mode bridge}".
+[2026-05-20 09:37:06] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-20 09:37:06] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{interface GigabitEthernet0/0/0?port link-mode route} {interface GigabitEthernet0/0/1?port link-mode route} {interface GigabitEthernet0/0/2?port link-mode route}".
+[2026-05-20 09:37:06] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{interface GigabitEthernet0/0/0?port link-mode bridge} {interface GigabitEthernet0/0/1?port link-mode bridge} {interface GigabitEthernet0/0/2?port link-mode bridge}".
+[2026-05-20 09:37:09] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-20 09:37:09] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{interface GigabitEthernet0/0/0?port link-mode route}".
+[2026-05-20 09:37:09] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "{interface GigabitEthernet0/0/0?port link-mode bridge}".
+[2026-05-20 09:37:10] [GENERAL] [info] 
+[2026-05-20 09:37:10] [TestCase] [info] CHECK项执行时间: 31.942s
+[2026-05-20 09:37:10] [TestCase] [info] 测试结论: NG
+[2026-05-20 09:37:10] [TestCase] [info] ERROR: 1
+WARNING: 70
+NOTICE: 0
+[2026-05-20 09:37:10] [TestCase] [info] 配置清除: No
+[2026-05-20 09:37:10] [TestCase] [info] 资源检查: Yes
+[2026-05-20 09:37:10] [Device] [info] 设备窗口日志:
+[2026-05-20 09:37:10] [Device] [info] DUT3: <a href="DUT2_231609_42025697_20260520093119.log" target="_blank">DUT2_231609_42025697_20260520093119</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231609_42025697_20260520093003.log" target="_blank">DUT1_231609_42025697_20260520093003</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231609_42025697_20260520093041.log" target="_blank">DUT3_231609_42025697_20260520093041</a><div>&nbsp;</div>
+[2026-05-20 09:37:10] [TestInstrument] [info] TestMaster: <a href="TestMaster_FlowControl_20.1.2.36.2.merge1_4_20260520092954.xml" target="_blank">TestMaster_FlowControl_20.1.2.36.2.merge1_4_20260520092954</a><div>&nbsp;</div>
+[2026-05-20 09:37:10] [GENERAL] [info] TestCase End

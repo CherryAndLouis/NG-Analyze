@@ -1,0 +1,622 @@
+[2026-05-21 02:07:09] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:07:09] [TestCase] [info] Index: 20.1.10.23.2.3_1,20.1.10.23.2.2_1,20.1.10.23.2.8.5_1,20.1.10.23.2.4.5_1,20.1.10.23.2.4.6_1
+Title: 多段PW自动建立功能,主备PW自动建立功能,跨板芯片转发功能,验证EVPN VPWS B类跨域组网功能,验证EVPN VPWS C类跨域组网功能
+Level: 3
+Weight: 3
+Module: EVPN-VPWS
+Type: FUN
+Design: 本测试用例主要是验证通过EVPN 1类路由自动建立多段PW的功能
+Author: linhong kf3562 2019.11.26
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/0b2383fc/EVPN-VPWS_20.1.10.23_5.topo/231684/30.1.10.23_EVPN-VPWS/EVPN-VPWS_20.1.10.23.2.3_1_1_5.tcl
+[2026-05-21 02:07:09] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:07:09] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:07:09] [GENERAL] [info] Cannot find diagnosis file for current module "EVPN-VPWS",
+which is "/evpn-vpws.dwf"!
+[2026-05-21 02:07:09] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:07:09] [GENERAL] [info] 逻辑设备列表
+DUT3 RT1 DUT2 DUT6
+[2026-05-21 02:07:09] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device RT1 CmwV9Device DUT2 CmwV9Device DUT6 CmwV9Device
+[2026-05-21 02:07:09] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT2 RT1 DUT6
+[2026-05-21 02:07:09] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 {PORT3 PORT1 PORT2} DUT2 {PORT3 PORT4 PORT1} RT1 {PORT3 PORT4 PORT1} DUT6 {PORT3 PORT1 PORT2}
+[2026-05-21 02:07:09] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT3 {} PORT1 {} PORT2 {}} DUT2 {PORT1 {} PORT3 {} PORT4 {}} RT1 {PORT1 {} PORT3 {} PORT4 {}} DUT6 {PORT1 {} PORT2 {} PORT3 {}}
+[2026-05-21 02:07:09] [GENERAL] [info] 逻辑连接列表
+4 {DUT3 PORT2 DUT2 PORT3} 0 {DUT6 PORT1 RT1 PORT1} 5 {DUT2 PORT4 RT1 PORT4} 1 {DUT6 PORT2 DUT2 PORT1} 2 {DUT6 PORT3 DUT3 PORT3} 3 {DUT3 PORT1 RT1 PORT3}
+[2026-05-21 02:07:09] [GENERAL] [info] 逻辑连接名称列表
+0 {} 4 {} 1 {} 5 {} 2 {} 3 {}
+[2026-05-21 02:07:09] [GENERAL] [info] 逻辑连接限制列表
+0 P2P 4 {} 5 P2P 1 {} 2 {} 3 P2P
+[2026-05-21 02:07:09] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 02:07:09] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 02:07:09] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 02:07:09] [GENERAL] [info] TestCase map limit IntfType: "{DUT6 PORT1 Ethernet(L3)} {DUT6 PORT3 Ethernet(L3)} {DUT6 PORT2 Ethernet(L3)} {RT1 PORT1 Ethernet(L3)} {RT1 PORT3 Ethernet(L3)} {RT1 PORT4 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT2 PORT3 Ethernet(L3)} {DUT2 PORT4 Ethernet(L3)} {DUT3 PORT1 Ethernet(L3)} {DUT3 PORT2 Ethernet(L3)} {DUT3 PORT3 Ethernet(L3)}"
+[2026-05-21 02:07:09] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 02:07:09] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 02:07:09] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:07:09] [GENERAL] [info] topo_find called!
+[2026-05-21 02:07:09] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:07:11] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:07:11] [Topology] [info] Name: EVPN-VPWS_20.1.10.23_5.topo
+Description: DUT6     CmwV9Device
+DUT3     CmwV9Device
+DUT2     CmwV9Device
+RT1      CmwV9Device
+DUT6 PORT1, RT1 PORT1, P2P
+DUT6 PORT2, DUT2 PORT1
+DUT6 PORT3, DUT3 PORT3
+DUT3 PORT1, RT1 PORT3, P2P
+DUT3 PORT2, DUT2 PORT3
+DUT2 PORT4, RT1 PORT4, P2P
+Picture: ./topos/EVPN-VPWS_20.1.10.23_5_20260521020709.png
+Map: DUT3 <===> DUT3 [10.144.42.56:20656]
+  PORT2 <----> Ten-GigabitEthernet2/0/0*
+  PORT3 <----> Ten-GigabitEthernet2/0/4*
+  PORT1 <----> Ten-GigabitEthernet2/0/1*
+RT1 <===> DUT4 [10.144.42.56:20672]
+  PORT1 <----> Ten-GigabitEthernet2/0/0*
+  PORT4 <----> Ten-GigabitEthernet2/0/2*
+  PORT3 <----> Ten-GigabitEthernet2/0/1*
+DUT2 <===> DUT1 [10.144.42.56:20688]
+  PORT3 <----> Ten-GigabitEthernet2/0/1*
+  PORT4 <----> Ten-GigabitEthernet2/0/6*
+  PORT1 <----> Ten-GigabitEthernet2/0/0*
+DUT6 <===> DUT2 [10.144.42.56:20704]
+  PORT1 <----> Ten-GigabitEthernet2/0/1*
+  PORT2 <----> Ten-GigabitEthernet2/0/0*
+  PORT3 <----> Ten-GigabitEthernet2/0/4*
+
+Alias: 
+[2026-05-21 02:07:11] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 02:07:14] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42043529 成功！
+[2026-05-21 02:07:16] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:07:16] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT2" has configured as "222.10.0.250/16 2732:43C:1AAF:77B9:48B7:6F6:AB0B:4D7/64"
+[2026-05-21 02:07:16] [GENERAL] [info] IP address of logic interface "PORT4" of device "DUT2" has configured as "201.252.224.106/16 2ED9:8E76:B103:DFA0:4C63:1C46:F77E:73FB/64"
+[2026-05-21 02:07:16] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "205.23.190.11/16 26A5:330F:DFDB:570B:2BC1:E4E6:AF87:B85/64"
+[2026-05-21 02:07:35] [GENERAL] [info] Config IP address 222.10.0.250/16 on interface Vlan-Interface2002.
+[2026-05-21 02:07:36] [GENERAL] [info] Config IP address 2732:43C:1AAF:77B9:48B7:6F6:AB0B:4D7/64 on interface Vlan-Interface2002.
+[2026-05-21 02:07:38] [GENERAL] [info] Config IP address 201.252.224.106/16 on interface Vlan-Interface2016.
+[2026-05-21 02:07:38] [GENERAL] [info] Config IP address 2ED9:8E76:B103:DFA0:4C63:1C46:F77E:73FB/64 on interface Vlan-Interface2016.
+[2026-05-21 02:07:41] [GENERAL] [info] Config IP address 205.23.190.11/16 on interface Vlan-Interface2000.
+[2026-05-21 02:07:41] [GENERAL] [info] Config IP address 26A5:330F:DFDB:570B:2BC1:E4E6:AF87:B85/64 on interface Vlan-Interface2000.
+[2026-05-21 02:07:48] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 02:07:48] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 02:07:52] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231684_42043529 成功！
+[2026-05-21 02:07:53] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:07:53] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT3" has configured as "210.246.0.1/16 3E02:2A57:6FB5:3B1D::1/64"
+[2026-05-21 02:07:53] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "209.69.0.1/16 33A6:C21F:4CB3:E19F::1/64"
+[2026-05-21 02:07:53] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "222.10.0.1/16 2732:43C:1AAF:77B9::1/64"
+[2026-05-21 02:08:11] [GENERAL] [info] Config IP address 210.246.0.1/16 on interface Vlan-Interface2023.
+[2026-05-21 02:08:12] [GENERAL] [info] Config IP address 3E02:2A57:6FB5:3B1D::1/64 on interface Vlan-Interface2023.
+[2026-05-21 02:08:14] [GENERAL] [info] Config IP address 209.69.0.1/16 on interface Vlan-Interface2007.
+[2026-05-21 02:08:15] [GENERAL] [info] Config IP address 33A6:C21F:4CB3:E19F::1/64 on interface Vlan-Interface2007.
+[2026-05-21 02:08:17] [GENERAL] [info] Config IP address 222.10.0.1/16 on interface Vlan-Interface2003.
+[2026-05-21 02:08:18] [GENERAL] [info] Config IP address 2732:43C:1AAF:77B9::1/64 on interface Vlan-Interface2003.
+[2026-05-21 02:08:25] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 02:08:25] [GENERAL] [info] Initializing device "DUT6" ......
+[2026-05-21 02:08:28] [Device] [info] DUT6 ( DUT2 ) : 登录设备 DUT2_231684_42043529 成功！
+[2026-05-21 02:08:30] [Device] [info] DUT6 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:08:30] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT6" has configured as "210.246.47.3/16 3E02:2A57:6FB5:3B1D:7AA4:BF1A:5915:65D/64"
+[2026-05-21 02:08:30] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT6" has configured as "207.207.0.1/16 2A0E:FD43:39FF:4DA6::1/64"
+[2026-05-21 02:08:30] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT6" has configured as "205.23.0.1/16 26A5:330F:DFDB:570B::1/64"
+[2026-05-21 02:08:48] [GENERAL] [info] Config IP address 210.246.47.3/16 on interface Vlan-Interface2022.
+[2026-05-21 02:08:49] [GENERAL] [info] Config IP address 3E02:2A57:6FB5:3B1D:7AA4:BF1A:5915:65D/64 on interface Vlan-Interface2022.
+[2026-05-21 02:08:51] [GENERAL] [info] Config IP address 207.207.0.1/16 on interface Vlan-Interface2005.
+[2026-05-21 02:08:52] [GENERAL] [info] Config IP address 2A0E:FD43:39FF:4DA6::1/64 on interface Vlan-Interface2005.
+[2026-05-21 02:08:54] [GENERAL] [info] Config IP address 205.23.0.1/16 on interface Vlan-Interface2001.
+[2026-05-21 02:08:55] [GENERAL] [info] Config IP address 26A5:330F:DFDB:570B::1/64 on interface Vlan-Interface2001.
+[2026-05-21 02:09:02] [GENERAL] [info] Device "DUT6" has been initialized!
+[2026-05-21 02:09:02] [GENERAL] [info] Initializing device "RT1" ......
+[2026-05-21 02:09:05] [Device] [info] RT1 ( DUT4 ) : 登录设备 DUT4_231684_42043529 成功！
+[2026-05-21 02:09:07] [Device] [info] RT1 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:09:07] [GENERAL] [info] IP address of logic interface "PORT3" of device "RT1" has configured as "209.69.206.166/16 33A6:C21F:4CB3:E19F:DF03:C295:D1B6:5AB6/64"
+[2026-05-21 02:09:07] [GENERAL] [info] IP address of logic interface "PORT4" of device "RT1" has configured as "201.252.0.1/16 2ED9:8E76:B103:DFA0::1/64"
+[2026-05-21 02:09:07] [GENERAL] [info] IP address of logic interface "PORT1" of device "RT1" has configured as "207.207.210.162/16 2A0E:FD43:39FF:4DA6:470D:235:3FCC:BF82/64"
+[2026-05-21 02:09:25] [GENERAL] [info] Config IP address 209.69.206.166/16 on interface Vlan-Interface2006.
+[2026-05-21 02:09:26] [GENERAL] [info] Config IP address 33A6:C21F:4CB3:E19F:DF03:C295:D1B6:5AB6/64 on interface Vlan-Interface2006.
+[2026-05-21 02:09:28] [GENERAL] [info] Config IP address 201.252.0.1/16 on interface Vlan-Interface2017.
+[2026-05-21 02:09:29] [GENERAL] [info] Config IP address 2ED9:8E76:B103:DFA0::1/64 on interface Vlan-Interface2017.
+[2026-05-21 02:09:31] [GENERAL] [info] Config IP address 207.207.210.162/16 on interface Vlan-Interface2004.
+[2026-05-21 02:09:32] [GENERAL] [info] Config IP address 2A0E:FD43:39FF:4DA6:470D:235:3FCC:BF82/64 on interface Vlan-Interface2004.
+[2026-05-21 02:09:39] [GENERAL] [info] Device "RT1" has been initialized!
+[2026-05-21 02:09:39] [Device] [info] 设备版本信息:
+[2026-05-21 02:09:39] [Device] [info] DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT6: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:12:30] [Step] [info] Index: 1
+Description: （测试步骤1）RT1和DUT2，DUT6之间使用环回口建立BGP EVPN邻居，RT1和DUT6之间建立MPLS TE隧道，DUT6和DUT2之间建立MPLS TE隧道，有结果1，
+    即通过命令查看，BGP EVPN邻居正常建立
+[2026-05-21 02:12:32] [GENERAL] [info] Custom check arguments expr [RT1 chkOSPFPeerInfo -procID $ospfProcID -areaID $ospfAreaID0 -rID $addr(DUT6,Lo0) -remoteip $addr(DUT6,PORT1) -intf $intf(RT1,PORT1) -state Full]==1 passed!
+[2026-05-21 02:12:32] [Check] [info] Index: 1.1
+Description: RT1与DUT6建立OSPF区域0.0.0.0 的邻居，
+        在RT1上查看到OSPF邻居6.6.6.6 的邻居接口IP为207.207.0.1 、与邻居相连的接口为Ten-GigabitEthernet2/0/0 、邻居状态为Full
+Result: passed
+[2026-05-21 02:12:32] [GENERAL] [info] Custom check arguments expr [DUT2 chkOSPFPeerInfo -procID $ospfProcID -areaID $ospfAreaID0 -rID $addr(DUT6,Lo0) -remoteip $addr(DUT6,PORT2) -intf $intf(DUT2,PORT1) -state Full]==1 passed!
+[2026-05-21 02:12:32] [Check] [info] Index: 1.2
+Description: DUT2与DUT6建立OSPF区域0.0.0.0 的邻居，
+        在DUT2上查看到OSPF邻居6.6.6.6 的邻居接口IP为205.23.0.1 、与邻居相连的接口为Ten-GigabitEthernet2/0/0 、邻居状态为Full
+Result: passed
+[2026-05-21 02:12:33] [GENERAL] [info] Custom check arguments RT1 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT6,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] passed!
+[2026-05-21 02:12:33] [Check] [info] Index: 1.3
+Description: RT1与DUT6建立BGP EVPN邻居，则RT1上display bgp peer l2vpn evpn显示有IP地址为6.6.6.6 、状态为Established的对等体
+Result: passed
+[2026-05-21 02:12:33] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT6,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] passed!
+[2026-05-21 02:12:33] [Check] [info] Index: 1.4
+Description: DUT2与DUT6建立BGP EVPN邻居，则DUT2上display bgp peer l2vpn evpn显示有IP地址为6.6.6.6 、状态为Established的对等体
+Result: passed
+[2026-05-21 02:12:34] [GENERAL] [info] Custom check arguments RT1 getTunIntfInfo -intf $intf(RT1,TE$tunnelID1) -tunPro tunPro -curState curState
+            expr [string equal -nocase "CR_LSP" $tunPro] && [string equal -nocase "UP" $curState] passed!
+[2026-05-21 02:12:34] [Check] [info] Index: 1.5
+Description: RT1上display interface Tunnel1 显示隧道协议为CR_LSP，状态为UP
+Result: passed
+[2026-05-21 02:12:34] [GENERAL] [info] Custom check arguments DUT6 getTunIntfInfo -intf $intf(DUT6,TE$tunnelID1) -tunPro tunPro -curState curState
+            expr [string equal -nocase "CR_LSP" $tunPro] && [string equal -nocase "UP" $curState] passed!
+[2026-05-21 02:12:34] [Check] [info] Index: 1.6
+Description: DUT6上display interface Tunnel1 显示隧道协议为CR_LSP，状态为UP
+Result: passed
+[2026-05-21 02:12:34] [GENERAL] [info] Custom check arguments DUT6 getTunIntfInfo -intf $intf(DUT6,TE$tunnelID2) -tunPro tunPro -curState curState
+            expr [string equal -nocase "CR_LSP" $tunPro] && [string equal -nocase "UP" $curState] passed!
+[2026-05-21 02:12:34] [Check] [info] Index: 1.7
+Description: DUT6上display interface Tunnel3 显示隧道协议为CR_LSP，状态为UP
+Result: passed
+[2026-05-21 02:12:35] [GENERAL] [info] Custom check arguments DUT2 getTunIntfInfo -intf $intf(DUT2,TE$tunnelID2) -tunPro tunPro -curState curState
+            expr [string equal -nocase "CR_LSP" $tunPro] && [string equal -nocase "UP" $curState] passed!
+[2026-05-21 02:12:35] [Check] [info] Index: 1.8
+Description: DUT2上display interface Tunnel3 显示隧道协议为CR_LSP，状态为UP
+Result: passed
+[2026-05-21 02:12:35] [Step] [info] Index: 2
+Description: （测试步骤2）RT1和DUT2和DUT6均配置EVPN VPWS业务，DUT6上配置两个remote id和local id，且两条PW的id连续，
+    如r_id1=1,l_id1=2;r_id2=3,l_id2=4，PORT4作为AC，有结果2，
+    即PW未自动生成，并与XCG绑定正确
+[2026-05-21 02:13:00] [GENERAL] [info] Custom check arguments #获取PW的信息
+            RT1 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -peer peerList -signalingProtocol signalingProtocolList  -pwAttributes pwAttributesList -state stateList
+
+            expr [string equal -nocase "" $peerList] && [string equal -nocase "" $signalingProtocolList]  && [string equal -nocase "" $pwAttributesList] && [string equal -nocase "" $stateList] passed!
+[2026-05-21 02:13:00] [Check] [info] Index: 2.1
+Description: RT1上display l2vpn pw xconnect-group vpna verbose显示PW不存在
+Result: passed
+[2026-05-21 02:13:01] [GENERAL] [info] Custom check arguments #获取PW的信息
+            DUT2 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -peer peerList -signalingProtocol signalingProtocolList  -pwAttributes pwAttributesList -state stateList
+
+            expr [string equal -nocase "" $peerList] && [string equal -nocase "" $signalingProtocolList]  && [string equal -nocase "" $pwAttributesList] && [string equal -nocase "" $stateList] passed!
+[2026-05-21 02:13:01] [Check] [info] Index: 2.2
+Description: DUT2上display l2vpn pw xconnect-group vpna verbose显示PW不存在
+Result: passed
+[2026-05-21 02:13:01] [GENERAL] [info] Custom check arguments #获取PW的信息
+            DUT6 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -peer peerList -signalingProtocol signalingProtocolList  -pwAttributes pwAttributesList -state stateList
+
+            expr [string equal -nocase "" $peerList] && [string equal -nocase "" $signalingProtocolList]  && [string equal -nocase "" $pwAttributesList] && [string equal -nocase "" $stateList] passed!
+[2026-05-21 02:13:01] [Check] [info] Index: 2.3
+Description: DUT6上display l2vpn pw xconnect-group vpna verbose显示PW不存在
+Result: passed
+[2026-05-21 02:13:01] [Step] [info] Index: 3
+Description: （测试步骤3）在RT1和DUT2上的connection下配置EVPN PW，PW ID分别于DUT6的id对应，有结果3，即RT1和DUT2有到DUT6的PW，DUT6上有两条PW，分别到RT1和DUT2
+[2026-05-21 02:13:06] [GENERAL] [info] Custom check arguments #获取PW的信息
+            RT1 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -peer peerList -signalingProtocol signalingProtocolList  -pwAttributes pwAttributesList -state stateList
+
+            #获取指定PW的信息
+            set index [lsearch $peerList $addr(DUT6,Lo0)]
+            set signalingProtocol [lindex $signalingProtocolList $index]
+            set pwAttributes [lindex $pwAttributesList $index]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "EVPN" $signalingProtocol]  && [string equal -nocase "Main" $pwAttributes] && [string equal -nocase "UP" $state] failed!
+[2026-05-21 02:13:06] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:13:11] [GENERAL] [info] Custom check arguments #获取PW的信息
+            RT1 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -peer peerList -signalingProtocol signalingProtocolList  -pwAttributes pwAttributesList -state stateList
+
+            #获取指定PW的信息
+            set index [lsearch $peerList $addr(DUT6,Lo0)]
+            set signalingProtocol [lindex $signalingProtocolList $index]
+            set pwAttributes [lindex $pwAttributesList $index]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "EVPN" $signalingProtocol]  && [string equal -nocase "Main" $pwAttributes] && [string equal -nocase "UP" $state] passed!
+[2026-05-21 02:13:11] [Check] [info] Index: 3.1
+Description: RT1上display l2vpn pw xconnect-group vpna verbose显示存在1条PW，
+        即与DUT6之间的EVPN PW的Peer地址为6.6.6.6 ，PW的Signaling Protocol为EVPN，PW Attributes为Main，状态为UP
+Result: passed
+[2026-05-21 02:13:11] [GENERAL] [info] Custom check arguments #获取PW的信息
+            DUT2 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -peer peerList -signalingProtocol signalingProtocolList  -pwAttributes pwAttributesList -state stateList
+
+            #获取指定PW的信息
+            set index [lsearch $peerList $addr(DUT6,Lo0)]
+            set signalingProtocol [lindex $signalingProtocolList $index]
+            set pwAttributes [lindex $pwAttributesList $index]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "EVPN" $signalingProtocol]  && [string equal -nocase "Main" $pwAttributes] && [string equal -nocase "UP" $state] passed!
+[2026-05-21 02:13:11] [Check] [info] Index: 3.2
+Description: DUT2上display l2vpn pw xconnect-group vpna verbose显示存在1条PW，
+        即与DUT6之间的EVPN PW的Peer地址为6.6.6.6 ，PW的Signaling Protocol为EVPN，PW Attributes为Main，状态为UP
+Result: passed
+[2026-05-21 02:13:12] [GENERAL] [info] Custom check arguments #获取PW的信息
+            DUT6 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -peer peerList -signalingProtocol signalingProtocolList  -pwAttributes pwAttributesList -state stateList
+
+            #获取指定PW的信息
+            set index1 [lsearch $peerList $addr(RT1,Lo0)]
+            set index2 [lsearch $peerList $addr(DUT2,Lo0)]
+            set signalingProtocol1 [lindex $signalingProtocolList $index1]
+            set signalingProtocol2 [lindex $signalingProtocolList $index2]
+            set pwAttributes1 [lindex $pwAttributesList $index1]
+            set pwAttributes2 [lindex $pwAttributesList $index2]
+            set state1 [lindex $stateList $index1]
+            set state2 [lindex $stateList $index2]
+
+            expr $index1!=-1 && [string equal -nocase "EVPN" $signalingProtocol1]  && [string equal -nocase "Main" $pwAttributes1] && [string equal -nocase "UP" $state1]  && $index2!=-1 && [string equal -nocase "EVPN" $signalingProtocol2]  && [string equal -nocase "Main" $pwAttributes2] && [string equal -nocase "UP" $state2] passed!
+[2026-05-21 02:13:12] [Check] [info] Index: 3.3
+Description: DUT6上display l2vpn pw xconnect-group vpna verbose显示存在2条PW，
+        与RT1之间的EVPN PW的Peer地址为1.1.1.1 ，PW的Signaling Protocol为EVPN，PW Attributes为Main，状态为UP，
+        与DUT2之间的EVPN PW的Peer地址为2.2.2.2 ，PW的Signaling Protocol为EVPN，PW Attributes为Main，状态为UP
+Result: passed
+[2026-05-21 02:13:12] [Step] [info] Index: 4
+Description: （测试步骤4）测试仪器1和测试仪器2互打流量，包括单播、组播、广播，有结果4，即测试仪器1和测试仪器2都能收到对端打的流量
+[2026-05-21 02:13:21] [GENERAL] [info] Custom check arguments expr [ DUT3 chkPing -timeout 100 -milliseconds 100 -target $addr(RT1,PORT3) -vpnName gw  -passRate 100 ] ==1 passed!
+[2026-05-21 02:13:21] [Check] [info] Index: 4.1
+Description: CE设备之间可以ping通
+Result: passed
+[2026-05-21 02:13:44] [Device] [info] RT1 ( DUT4 ) : after del {Ten-GigabitEthernet2/0/0 PORT1} {Ten-GigabitEthernet2/0/2 PORT4} {Ten-GigabitEthernet2/0/1 PORT3} {Loopback0 Lo0}
+[2026-05-21 02:13:45] [Device] [info] DUT6 ( DUT2 ) : after del {Ten-GigabitEthernet2/0/1 PORT1} {Ten-GigabitEthernet2/0/0 PORT2} {Ten-GigabitEthernet2/0/4 PORT3} {Loopback0 Lo0} {Tunnel3 TE3}
+[2026-05-21 02:13:46] [Device] [info] DUT6 ( DUT2 ) : after del {Ten-GigabitEthernet2/0/1 PORT1} {Ten-GigabitEthernet2/0/0 PORT2} {Ten-GigabitEthernet2/0/4 PORT3} {Loopback0 Lo0}
+[2026-05-21 02:13:47] [Device] [info] DUT2 ( DUT1 ) : after del {Ten-GigabitEthernet2/0/1 PORT3} {Ten-GigabitEthernet2/0/6 PORT4} {Ten-GigabitEthernet2/0/0 PORT1} {Loopback0 Lo0}
+[2026-05-21 02:14:41] [Device] [info] RT1 ( DUT4 ) : after del {Ten-GigabitEthernet2/0/0 PORT1} {Ten-GigabitEthernet2/0/2 PORT4} {Ten-GigabitEthernet2/0/1 PORT3}
+[2026-05-21 02:14:42] [Device] [info] DUT6 ( DUT2 ) : after del {Ten-GigabitEthernet2/0/1 PORT1} {Ten-GigabitEthernet2/0/0 PORT2} {Ten-GigabitEthernet2/0/4 PORT3}
+[2026-05-21 02:14:43] [Device] [info] DUT2 ( DUT1 ) : after del {Ten-GigabitEthernet2/0/1 PORT3} {Ten-GigabitEthernet2/0/6 PORT4} {Ten-GigabitEthernet2/0/0 PORT1}
+[2026-05-21 02:15:07] [Device] [warning] RT1 ( DUT4 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-21 02:15:08] [Device] [warning] RT1 ( DUT4 ) : CCmwDevice::chkCmdReturn >>>:setIntfLinkAggregation >> Command not accepted by device.
+[2026-05-21 02:15:10] [Device] [warning] RT1 ( DUT4 ) : CCmwDevice::chkCmdReturn >>>:setIntfLinkAggregation >> Command not accepted by device.
+[2026-05-21 02:15:13] [Device] [warning] RT1 ( DUT4 ) : 设备无法识别的命令：[H3C]undo port link-type
+[2026-05-21 02:15:13] [Device] [warning] RT1 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-21 02:15:13] [Device] [warning] RT1 ( DUT4 ) : 设备无法识别的命令：[H3C]port link-type trunk
+[2026-05-21 02:15:13] [Device] [warning] RT1 ( DUT4 ) : CCmwDevice::setEthIntfLinkType >> Command has been executed failed !
+[2026-05-21 02:15:15] [Device] [warning] RT1 ( DUT4 ) : 设备无法识别的命令：[H3C]port trunk permit vlan  3112
+[2026-05-21 02:15:15] [Device] [warning] RT1 ( DUT4 ) : CCmwDevice::setIntfTrunkVlan >> Command has been executed failed !
+[2026-05-21 02:16:07] [Step] [info] Index: 5
+Description: （测试步骤1）DUT3和DUT2，DUT6之间使用环回口建立BGP EVPN邻居，有结果1，即通过命令查看，BGP EVPN邻居正常建立
+[2026-05-21 02:16:56] [GENERAL] [info] Custom check arguments expr [DUT2 chkOSPFPeerInfo -procID $ospfProcID -areaID $ospfAreaID0 -rID $addr(DUT6,Lo0) -remoteip $addr(DUT6,PORT2) -intf $intf(DUT2,PORT1) -state Full]==1 passed!
+[2026-05-21 02:16:56] [Check] [info] Index: 5.1
+Description: DUT2与DUT6建立OSPF区域0.0.0.0 的邻居，
+        在DUT2上查看到OSPF邻居6.6.6.6 的邻居接口IP为205.23.0.1 、与邻居相连的接口为Ten-GigabitEthernet2/0/0 、邻居状态为Full
+Result: passed
+[2026-05-21 02:16:57] [GENERAL] [info] Custom check arguments expr [DUT2 chkOSPFPeerInfo -procID $ospfProcID -areaID $ospfAreaID0 -rID $addr(DUT3,Lo0) -remoteip $addr(DUT3,PORT2) -intf $intf(DUT2,PORT3) -state Full]==1 passed!
+[2026-05-21 02:16:57] [Check] [info] Index: 5.2
+Description: DUT2与DUT3建立OSPF区域0.0.0.0 的邻居，
+        在DUT2上查看到OSPF邻居3.3.3.3 的邻居接口IP为222.10.0.1 、与邻居相连的接口为Ten-GigabitEthernet2/0/1 、邻居状态为Full
+Result: passed
+[2026-05-21 02:16:57] [GENERAL] [info] Custom check arguments expr [DUT2 chkMplsLdpPeer -peerId $addr(DUT6,Lo0) -status Operational]==1 passed!
+[2026-05-21 02:16:57] [Check] [info] Index: 5.3
+Description: DUT2与DUT6的mpls ldp session可以正常建立，在DUT2上能看到Peer LDP ID为6.6.6.6 、State为Operational的LDP会话
+Result: passed
+[2026-05-21 02:16:58] [GENERAL] [info] Custom check arguments expr [DUT2 chkMplsLdpPeer -peerId $addr(DUT3,Lo0) -status Operational]==1 passed!
+[2026-05-21 02:16:58] [Check] [info] Index: 5.4
+Description: DUT2与DUT3的mpls ldp session可以正常建立，在DUT2上能看到Peer LDP ID为3.3.3.3 、State为Operational的LDP会话
+Result: passed
+[2026-05-21 02:16:58] [GENERAL] [info] Custom check arguments expr [DUT6 chkMplsLdpPeer -peerId $addr(DUT3,Lo0) -status Operational]==1 passed!
+[2026-05-21 02:16:58] [Check] [info] Index: 5.5
+Description: DUT6与DUT3的mpls ldp session可以正常建立，在DUT6上能看到Peer LDP ID为3.3.3.3 、State为Operational的LDP会话
+Result: passed
+[2026-05-21 02:16:58] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT6,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] passed!
+[2026-05-21 02:16:58] [Check] [info] Index: 5.6
+Description: DUT2与DUT6建立BGP EVPN邻居，则DUT2上display bgp peer l2vpn evpn显示有IP地址为6.6.6.6 、状态为Established的对等体
+Result: passed
+[2026-05-21 02:16:59] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT3,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] failed!
+[2026-05-21 02:16:59] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:17:04] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT3,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] failed!
+[2026-05-21 02:17:04] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:17:10] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT3,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] failed!
+[2026-05-21 02:17:10] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:17:15] [GENERAL] [info] Custom check arguments DUT2 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT3,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] passed!
+[2026-05-21 02:17:15] [Check] [info] Index: 5.7
+Description: DUT2与DUT3建立BGP EVPN邻居，则DUT2上display bgp peer l2vpn evpn显示有IP地址为3.3.3.3 、状态为Established的对等体
+Result: passed
+[2026-05-21 02:17:16] [GENERAL] [info] Custom check arguments DUT6 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT3,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] failed!
+[2026-05-21 02:17:16] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:17:21] [GENERAL] [info] Custom check arguments DUT6 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT3,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] failed!
+[2026-05-21 02:17:21] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:17:27] [GENERAL] [info] Custom check arguments DUT6 getBGPPeerL2vpnEvpnInfo -retIP retIPList -state stateList
+
+            #查找指定IP地址的对等体信息
+            set index [lsearch $retIPList $addr(DUT3,Lo0)]
+            set state [lindex $stateList $index]
+
+            expr $index!=-1 && [string equal -nocase "Established" $state] passed!
+[2026-05-21 02:17:27] [Check] [info] Index: 5.8
+Description: DUT6与DUT3建立BGP EVPN邻居，则DUT6上display bgp peer l2vpn evpn显示有IP地址为3.3.3.3 、状态为Established的对等体
+Result: passed
+[2026-05-21 02:17:27] [Step] [info] Index: 6
+Description: （测试步骤2）DUT6和DUT3配置MPLS LDP，再配置EVPN VPWS业务，XCG下面的RT相同，两台设备上的local id和remote id配置相同，PORT1做AC口，配置相同的ESI值和s-vid，
+    有结果2，即本地发送一类路由和四类路由，同时收到对端发送的一类和四类路由
+[2026-05-21 02:17:58] [GENERAL] [info] Custom check arguments DUT6 getBGPL2vpnEvpnInfo -rtDis $evpnRd -network networkList -nextHop nextHopList
+
+            set existFlag 0
+            #检查是否存在Network为$net_ADperEVI 、下一跳为$localIP 的BGP EVPN 1类路由
+            foreach network $networkList nextHop $nextHopList {
+                if { [regexp -nocase "$netReg_ADperEVI" $network] && [string equal -nocase $localIP $nextHop] } {
+                     set existFlag 1
+                     break
+                }
+            }
+
+            expr $existFlag==1 passed!
+[2026-05-21 02:17:58] [Check] [info] Index: 6.1
+Description: DUT6上可以查询到一条本地（0.0.0.0 ）发出的1类ADperEVI路由，路由中ESI值为0001.0002.0003.0004.0005 ，EthernetTagID为2 ，
+        则DUT6上display bgp l2vpn evpn route-distinguisher 1:1 显示存在一条Network为[1][0001.0002.0003.0004.0005][2] 、下一跳为0.0.0.0 的BGP EVPN 1类路由。
+Result: passed
+[2026-05-21 02:17:58] [GENERAL] [info] Custom check arguments DUT6 getBGPL2vpnEvpnInfo -rtDis $evpnRd -network networkList -nextHop nextHopList
+
+            set existFlag 0
+            #检查是否存在Network为$net_AdperES 、下一跳为$localIP 的BGP EVPN 1类路由
+            foreach network $networkList nextHop $nextHopList {
+                if { [regexp -nocase "$netReg_AdperES" $network] && [string equal -nocase $localIP $nextHop] } {
+                     set existFlag 1
+                     break
+                }
+            }
+
+            expr $existFlag==1 failed!
+[2026-05-21 02:17:58] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:18:04] [GENERAL] [info] Custom check arguments DUT6 getBGPL2vpnEvpnInfo -rtDis $evpnRd -network networkList -nextHop nextHopList
+
+            set existFlag 0
+            #检查是否存在Network为$net_AdperES 、下一跳为$localIP 的BGP EVPN 1类路由
+            foreach network $networkList nextHop $nextHopList {
+                if { [regexp -nocase "$netReg_AdperES" $network] && [string equal -nocase $localIP $nextHop] } {
+                     set existFlag 1
+                     break
+                }
+            }
+
+            expr $existFlag==1 failed!
+[2026-05-21 02:18:04] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:18:09] [GENERAL] [info] Custom check arguments DUT6 getBGPL2vpnEvpnInfo -rtDis $evpnRd -network networkList -nextHop nextHopList
+
+            set existFlag 0
+            #检查是否存在Network为$net_AdperES 、下一跳为$localIP 的BGP EVPN 1类路由
+            foreach network $networkList nextHop $nextHopList {
+                if { [regexp -nocase "$netReg_AdperES" $network] && [string equal -nocase $localIP $nextHop] } {
+                     set existFlag 1
+                     break
+                }
+            }
+
+            expr $existFlag==1 failed!
+[2026-05-21 02:18:09] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:18:15] [GENERAL] [info] Custom check arguments DUT6 getBGPL2vpnEvpnInfo -rtDis $evpnRd -network networkList -nextHop nextHopList
+
+            set existFlag 0
+            #检查是否存在Network为$net_AdperES 、下一跳为$localIP 的BGP EVPN 1类路由
+            foreach network $networkList nextHop $nextHopList {
+                if { [regexp -nocase "$netReg_AdperES" $network] && [string equal -nocase $localIP $nextHop] } {
+                     set existFlag 1
+                     break
+                }
+            }
+
+            expr $existFlag==1 failed!
+[2026-05-21 02:18:15] [Check] [info] Index: 6.2
+Description: DUT6上可以查询到一条本地（0.0.0.0 ）发出的1类AdperES路由，路由中ESI值为0001.0002.0003.0004.0005 ，EthernetTagID为4294967295 ，
+        则display bgp l2vpn evpn route-distinguisher 1:1 显示存在一条Network为[1][0001.0002.0003.0004.0005][4294967295] 、下一跳为0.0.0.0 的BGP EVPN 1类路由
+Result: failed
+[2026-05-21 02:18:15] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "是否存在Network为$net_AdperES 、下一跳为$localIP 的BGP EVPN 1类路由 ：$existFlag （0表示不存在，1表示存在），
+        原始显示信息中，BGP EVPN路由有$networkList ，下一跳分别为$nextHopList"
+[2026-05-21 02:18:15] [GENERAL] [info] 测试调试信息：  是否存在Network为[1][0001.0002.0003.0004.0005][4294967295] 、下一跳为0.0.0.0 的BGP EVPN 1类路由 ：0 （0表示不存在，1表示存在），
+        原始显示信息中，BGP EVPN路由有[1][0001.0002.0003.0004.0005][2]/120 [1][0001.0002.0003.0004.0005][2]/120 ，下一跳分别为0.0.0.0 3.3.3.3
+[2026-05-21 02:18:15] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+evpnRd: 1:1
+net_AdperES: [1][0001.0002.0003.0004.0005][4294967295]
+localIP: 0.0.0.0
+networkList: [1][0001.0002.0003.0004.0005][2]/120 [1][0001.0002.0003.0004.0005][2]/120
+nextHopList: 0.0.0.0 3.3.3.3
+netReg_AdperES: &#92;[1&#92;]&#92;[0001.0002.0003.0004.0005&#92;]&#92;[4294967295&#92;]
+network: [1][0001.0002.0003.0004.0005][2]/120
+nextHop: 3.3.3.3
+existFlag: 0
+[2026-05-21 02:18:15] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT6 cmd: display bgp l2vpn evpn route-distinguisher 1:1, screen: display bgp l2vpn evpn route-distinguisher 1:1 BGP local router ID is 6.6.6.6  Status codes: * - valid, > - best, d - dampened, h - history,               s - suppressed, S - stale, i - internal, e - external               a - additional-path       Origin: i - IGP, e - EGP, ? - incomplete Route distinguisher: 1:1 Total number of routes: 2* >  Network : [1][0001.0002.0003.0004.0005][2]/120     NextHop : 0.0.0.0                                  LocPrf    : 100            PrefVal : 32768                                    OutLabel  : NULL           MED     : 0                                             Path/Ogn: i*  i Network : [1][0001.0002.0003.0004.0005][2]/120     NextHop : 3.3.3.3                                  LocPrf    : 100            PrefVal : 0                                        OutLabel  : 710127         MED     : 0                                             Path/Ogn: i[H3C-Ten-GigabitEthernet2/0/1]}
+[2026-05-21 02:18:15] [Check] [info] Index: 6.3
+Description: DUT3上可以接收到一条DUT6发出的1类ADperEVI路由，路由中ESI值为0001.0002.0003.0004.0005 ，EthernetTagID为2 ，
+        则display bgp l2vpn evpn route-distinguisher 1:1 显示存在一条Network为[1][0001.0002.0003.0004.0005][2] 、下一跳为6.6.6.6 的BGP EVPN 1类路由
+Result: skip
+[2026-05-21 02:18:15] [Check] [info] Index: 6.4
+Description: DUT3上可以接收到一条DUT6发出的1类AdperES路由，路由中ESI值为0001.0002.0003.0004.0005 ，EthernetTagID为4294967295 ，
+        则display bgp l2vpn evpn route-distinguisher 1:1 显示存在一条Network为[1][0001.0002.0003.0004.0005][4294967295] 、下一跳为6.6.6.6 的BGP EVPN 1类路由
+Result: skip
+[2026-05-21 02:18:15] [Check] [info] Index: 6.5
+Description: DUT3上可以查询到一条本地（0.0.0.0 ）发出的1类ADperEVI路由，路由中ESI值为0001.0002.0003.0004.0005 ，EthernetTagID为2 ，
+        则DUT3上display bgp l2vpn evpn route-distinguisher 1:1 显示存在一条Network为[1][0001.0002.0003.0004.0005][2] 、下一跳为0.0.0.0 的BGP EVPN 1类路由。
+Result: skip
+[2026-05-21 02:18:15] [Check] [info] Index: 6.6
+Description: DUT3上可以查询到一条本地（0.0.0.0 ）发出的1类AdperES路由，路由中ESI值为0001.0002.0003.0004.0005 ，EthernetTagID为4294967295 ，
+        则display bgp l2vpn evpn route-distinguisher 1:1 显示存在一条Network为[1][0001.0002.0003.0004.0005][4294967295] 、下一跳为0.0.0.0 的BGP EVPN 1类路由
+Result: skip
+[2026-05-21 02:18:15] [Check] [info] Index: 6.7
+Description: DUT6上可以接收到一条DUT3发出的1类ADperEVI路由，路由中ESI值为0001.0002.0003.0004.0005 ，EthernetTagID为2 ，
+        则display bgp l2vpn evpn route-distinguisher 1:1 显示存在一条Network为[1][0001.0002.0003.0004.0005][2] 、下一跳为3.3.3.3 的BGP EVPN 1类路由
+Result: skip
+[2026-05-21 02:18:15] [Check] [info] Index: 6.8
+Description: DUT6上可以接收到一条DUT3发出的1类AdperES路由，路由中ESI值为0001.0002.0003.0004.0005 ，EthernetTagID为4294967295 ，
+        则display bgp l2vpn evpn route-distinguisher 1:1 显示存在一条Network为[1][0001.0002.0003.0004.0005][4294967295] 、下一跳为3.3.3.3 的BGP EVPN 1类路由
+Result: skip
+[2026-05-21 02:18:15] [Check] [info] Index: 6.9
+Description: DUT6上可以查询到一条本地（0.0.0.0 ）发出的4类ES路由，路由中ESI值为0001.0002.0003.0004.0005 ，
+        则display bgp l2vpn evpn 显示存在一条Network为[4][0001.0002.0003.0004.0005][32][6.6.6.6] 、下一跳为0.0.0.0 的BGP EVPN 4类路由
+Result: skip
+[2026-05-21 02:18:15] [Check] [info] Index: 6.10
+Description: DUT3上可以接收到一条DUT6发出的4类ES路由，路由中ESI值为0001.0002.0003.0004.0005 ，
+        则display bgp l2vpn evpn 显示存在一条Network为[4][0001.0002.0003.0004.0005][32][6.6.6.6] 、下一跳为6.6.6.6 的BGP EVPN 4类路由
+Result: skip
+[2026-05-21 02:18:15] [Check] [info] Index: 6.11
+Description: DUT3上可以查询到一条本地（0.0.0.0 ）发出的4类ES路由，路由中ESI值为0001.0002.0003.0004.0005 ，
+        则display bgp l2vpn evpn 显示存在一条Network为[4][0001.0002.0003.0004.0005][32][3.3.3.3] 、下一跳为0.0.0.0 的BGP EVPN 4类路由
+Result: skip
+[2026-05-21 02:18:15] [Check] [info] Index: 6.12
+Description: DUT6上可以接收到一条DUT3发出的4类ES路由，路由中ESI值为0001.0002.0003.0004.0005 ，
+        则display bgp l2vpn evpn 显示存在一条Network为[4][0001.0002.0003.0004.0005][32][3.3.3.3] 、下一跳为3.3.3.3 的BGP EVPN 4类路由
+Result: skip
+[2026-05-21 02:18:15] [Step] [info] Index: 7
+Description: （测试步骤3）DUT2上配置EVPN VPWS业务，其中local id和remote id与DUT3相反，PORT4作为AC，有结果3，即
+    PW自动建立，DUT2有到DUT6和DUT3的两条PW，均为UP，且FLAG标记为E。DUT6和DUT3都有到DUT2的PW
+[2026-05-21 02:18:25] [Check] [info] Index: 7.1
+Description: DUT2上display l2vpn pw xconnect-group vpna verbose显示存在2条PW，
+        与DUT6之间的EVPN PW的Peer地址为6.6.6.6 ，PW的Signaling Protocol为EVPN，PW Attributes为ECMP，状态为UP，
+        与DUT3之间的EVPN PW的Peer地址为3.3.3.3 ，PW的Signaling Protocol为EVPN，PW Attributes为ECMP，状态为UP
+Result: skip
+[2026-05-21 02:18:25] [Check] [info] Index: 7.2
+Description: DUT6上display l2vpn pw xconnect-group vpna verbose显示存在1条PW，
+        与DUT2之间的EVPN PW的Peer地址为2.2.2.2 ，PW的Signaling Protocol为EVPN，PW Attributes为Main，状态为UP
+Result: skip
+[2026-05-21 02:18:25] [Check] [info] Index: 7.3
+Description: DUT3上display l2vpn pw xconnect-group vpna verbose显示存在1条PW，
+        与DUT2之间的EVPN PW的Peer地址为2.2.2.2 ，PW的Signaling Protocol为EVPN，PW Attributes为Main，状态为UP
+Result: skip
+[2026-05-21 02:18:25] [Check] [info] Index: 7.4
+Description: DUT2上display evpn es remote xconnect-group vpna esi 0001.0002.0003.0004.0005 verbose显示A-D per ES routes一栏中
+        Peer IP有6.6.6.6 、3.3.3.3 ，其Remote Redundancy mode均为All-active
+Result: skip
+[2026-05-21 02:18:25] [Check] [info] Index: 7.5
+Description: DUT2的Ten-GigabitEthernet2/0/6 作为AC口状态UP，则DUT2上display l2vpn forwarding ac xconnect-group vpna verbose显示Interface有Ten-GigabitEthernet2/0/6
+Result: skip
+[2026-05-21 02:18:25] [Step] [info] Index: 8
+Description: （测试步骤4）在DUT6和DUT3的AC口上配置evpn redundancy-mode single-active模式，有结果4，即DUT2上PW FLAG变为M和B，其中M的PW为到DF AC的pw。
+[2026-05-21 02:18:28] [Check] [info] Index: 8.1
+Description: DUT6的Ten-GigabitEthernet2/0/1 作为AC口状态UP且被选举为BDF，
+        则DUT6上display l2vpn forwarding ac xconnect-group vpna verbose 显示Interface有Ten-GigabitEthernet2/0/1 ，其Redundancy mode为Single-active ，DF state为BDF
+Result: skip
+[2026-05-21 02:18:28] [Check] [info] Index: 8.2
+Description: DUT3的Ten-GigabitEthernet2/0/1 作为AC口状态UP且被选举为DF，
+        则DUT3上display l2vpn forwarding ac xconnect-group vpna verbose 显示Interface有Ten-GigabitEthernet2/0/1 ，其Redundancy mode为Single-active ，DF state为DF
+Result: skip
+[2026-05-21 02:18:28] [Check] [info] Index: 8.3
+Description: DUT2上display l2vpn pw xconnect-group vpna verbose显示存在2条PW，
+        与DUT6之间的EVPN PW的Peer地址为6.6.6.6 ，PW的Signaling Protocol为EVPN，PW Attributes为Backup，状态为Blocked，
+        与DUT3之间的EVPN PW的Peer地址为3.3.3.3 ，PW的Signaling Protocol为EVPN，PW Attributes为Main，状态为UP
+Result: skip
+[2026-05-21 02:18:28] [Step] [info] Index: 9
+Description: （测试步骤5）修改DUT6和DUT3上的s-vid，使DUT6和DUT3设备的AC DF/BDF角色互换，有结果5，即DUT2上主备pw peer地址互换，PW标记仍为M和B
+[2026-05-21 02:18:43] [Check] [info] Index: 9.1
+Description: DUT6的Ten-GigabitEthernet2/0/1 作为AC口状态UP且被选举为DF，
+        则DUT6上display l2vpn forwarding ac xconnect-group vpna verbose 显示Interface有Ten-GigabitEthernet2/0/1 ，其Redundancy mode为Single-active ，DF state为DF
+Result: skip
+[2026-05-21 02:18:43] [Check] [info] Index: 9.2
+Description: DUT3的Ten-GigabitEthernet2/0/1 作为AC口状态UP且被选举为BDF，
+        则DUT3上display l2vpn forwarding ac xconnect-group vpna verbose 显示Interface有Ten-GigabitEthernet2/0/1 ，其Redundancy mode为Single-active ，DF state为BDF
+Result: skip
+[2026-05-21 02:18:43] [Check] [info] Index: 9.3
+Description: DUT2上display l2vpn pw xconnect-group vpna verbose显示存在2条PW，
+        与DUT6之间的EVPN PW的Peer地址为6.6.6.6 ，PW的Signaling Protocol为EVPN，PW Attributes为Main，状态为UP，
+        与DUT3之间的EVPN PW的Peer地址为3.3.3.3 ，PW的Signaling Protocol为EVPN，PW Attributes为Backup，状态为Blocked
+Result: skip
+[2026-05-21 02:19:51] [Device] [info] DUT2 ( DUT1 ) : after del {Ten-GigabitEthernet2/0/1 PORT3} {Ten-GigabitEthernet2/0/6 PORT4} {Ten-GigabitEthernet2/0/0 PORT1}
+[2026-05-21 02:19:52] [Device] [info] DUT6 ( DUT2 ) : after del {Ten-GigabitEthernet2/0/1 PORT1} {Ten-GigabitEthernet2/0/0 PORT2} {Ten-GigabitEthernet2/0/4 PORT3}
+[2026-05-21 02:19:52] [Device] [info] DUT3 ( DUT3 ) : after del {Ten-GigabitEthernet2/0/0 PORT2} {Ten-GigabitEthernet2/0/4 PORT3} {Ten-GigabitEthernet2/0/1 PORT1}
+[2026-05-21 02:19:53] [Device] [warning] RT1 ( DUT4 ) : 设备无法识别的命令：[H3C]undo interface Bridge-Aggregation1
+[2026-05-21 02:19:53] [Device] [warning] RT1 ( DUT4 ) : 接口Bridge-Aggregation1删除失败
+[2026-05-21 02:20:26] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:20:26] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:20:26] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:20:27] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:20:27] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:20:27] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:20:32] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:20:32] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:20:32] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:20:33] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:20:33] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:20:33] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:20:39] [GENERAL] [info] 逻辑设备 RT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:20:39] [GENERAL] [info] 逻辑设备 RT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:20:39] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:20:41] [GENERAL] [info] 逻辑设备 RT1 kernel信息无变化，通过检查。
+[2026-05-21 02:20:41] [GENERAL] [info] 逻辑设备 RT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:20:41] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:20:47] [GENERAL] [info] 逻辑设备 DUT6 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:20:47] [GENERAL] [info] 逻辑设备 DUT6 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:20:47] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:20:48] [GENERAL] [info] 逻辑设备 DUT6 kernel信息无变化，通过检查。
+[2026-05-21 02:20:48] [GENERAL] [info] 逻辑设备 DUT6 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:20:48] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:20:59] [GENERAL] [info] 
+[2026-05-21 02:20:59] [TestCase] [info] CHECK项执行时间: 61.18s
+[2026-05-21 02:20:59] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:20:59] [TestCase] [info] ERROR: 0
+WARNING: 11
+NOTICE: 0
+[2026-05-21 02:20:59] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:20:59] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:20:59] [Device] [info] 设备窗口日志:
+[2026-05-21 02:20:59] [Device] [info] DUT3: <a href="DUT3_231684_42043529_20260521020753.log" target="_blank">DUT3_231684_42043529_20260521020753</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42043529_20260521020716.log" target="_blank">DUT1_231684_42043529_20260521020716</a><div>&nbsp;</div>
+RT1: <a href="DUT4_231684_42043529_20260521020907.log" target="_blank">DUT4_231684_42043529_20260521020907</a><div>&nbsp;</div>
+DUT6: <a href="DUT2_231684_42043529_20260521020830.log" target="_blank">DUT2_231684_42043529_20260521020830</a><div>&nbsp;</div>
+[2026-05-21 02:20:59] [TestInstrument] [info] TestMaster: <a href="TestMaster_EVPN-VPWS_20.1.10.23.2.3_1_1_5_20260521020709.xml" target="_blank">TestMaster_EVPN-VPWS_20.1.10.23.2.3_1_1_5_20260521020709</a><div>&nbsp;</div>
+[2026-05-21 02:20:59] [GENERAL] [info] TestCase End

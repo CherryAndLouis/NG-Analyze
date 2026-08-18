@@ -1,0 +1,92 @@
+[2026-05-20 15:02:41] [GENERAL] [info] TestCase Begin
+[2026-05-20 15:02:41] [TestCase] [info] Index: 20.1.7.4.1.z.7
+Title: hh3cARPTrapGatewayCheckAlarm功能；hh3cARPTrapGatewayCheckResume功能
+Level: 3
+Weight: 1
+Module: ETHARP
+Type: Function
+Design: hh3cARPTrapGatewayCheckAlarm功能；hh3cARPTrapGatewayCheckResume功能
+Author: sunguirong 13074
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231636/45543037/ETHARP_20.1.7.1_26.topo/231636/tcl/ETHARP_20.1.7.1.1.z.7_1_1_26.tcl
+[2026-05-20 15:02:41] [Topology] [info] Name: ETHARP_20.1.7.1_26.topo
+Description: DUT1 CmwV9Device 
+STC TestInstrument
+HOST   LocalHost
+
+link1, DUT1 PORT1, STC PORT1        
+link2, DUT1 PORT2, HOST PORT1
+Picture: ./topos/ETHARP_20.1.7.1_26_20260520143934.png
+Map: HOST <===> LocalHost_42_79_1
+  PORT1 <----> 0002*
+DUT1 <===> DUT1 [10.144.42.2:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+STC <===> TestMaster_42_80 [10.144.42.80]
+  PORT1 <----> GigabitEthernet0/0/10/C*
+
+Alias: 
+[2026-05-20 15:02:45] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231636_42031370 成功！
+[2026-05-20 15:02:46] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 15:02:46] [Device] [info] 设备版本信息:
+[2026-05-20 15:02:46] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 15:02:55] [Step] [info] Index: 1
+Description: 使能snmp-agent trap enable arp gateway-check，hh3cARPTrapGatewayCheckAlarm故障告警和hh3cARPTrapGatewayCheckResume恢复告警功能测试
+[2026-05-20 15:03:07] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapGatewayCheckAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapGatewayCheckAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapGatewayCheckIf.0: $l2intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapGatewayCheckSlot.0: $slotnum1" $info1 ]==1 && [ regexp "hh3cARPTrapGatewayCheckIp.0: $addr(STC,PORT1)" $info1 ]==1 failed!
+[2026-05-20 15:03:07] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 15:03:12] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapGatewayCheckAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapGatewayCheckAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapGatewayCheckIf.0: $l2intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapGatewayCheckSlot.0: $slotnum1" $info1 ]==1 && [ regexp "hh3cARPTrapGatewayCheckIp.0: $addr(STC,PORT1)" $info1 ]==1 failed!
+[2026-05-20 15:03:12] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 15:03:17] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapGatewayCheckAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapGatewayCheckAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapGatewayCheckIf.0: $l2intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapGatewayCheckSlot.0: $slotnum1" $info1 ]==1 && [ regexp "hh3cARPTrapGatewayCheckIp.0: $addr(STC,PORT1)" $info1 ]==1 failed!
+[2026-05-20 15:03:17] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 15:03:22] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapGatewayCheckAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapGatewayCheckAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapGatewayCheckIf.0: $l2intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapGatewayCheckSlot.0: $slotnum1" $info1 ]==1 && [ regexp "hh3cARPTrapGatewayCheckIp.0: $addr(STC,PORT1)" $info1 ]==1 failed!
+[2026-05-20 15:03:22] [Check] [info] Index: 1.1
+Description: 检查当设备拦截到ARP仿冒网关攻击报文时，上报hh3cARPTrapGatewayCheckAlarm故障告警，内容正确
+Result: failed
+[2026-05-20 15:03:22] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "info1:$info1"
+[2026-05-20 15:03:22] [GENERAL] [info] 测试调试信息：  info1:<H3C>
+[2026-05-20 15:03:22] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(HOST,PORT1): 145.195.159.4
+l2intf(DUT1,PORT1): GigabitEthernet2/0/0
+addr(STC,PORT1): 144.141.2.2
+info1: <H3C>
+hh3cARPTrapGatewayCheckAlarmOid: 1.3.6.1.4.1.25506.2.217.2.7.0.1
+slotnum1: 2
+[2026-05-20 15:03:23] [GENERAL] [info] 15:03:23 : WAIT等待 180s...
+[2026-05-20 15:03:23] [Check] [info] Index: 1.2
+Description: 检查设备不再受到网关仿冒攻击时，上报hh3cARPTrapGatewayCheckResume恢复告警，内容正确
+Result: skip
+[2026-05-20 15:03:25] [Step] [info] Index: 2
+Description: 去使能snmp-agent trap enable arp gateway-check，hh3cARPTrapGatewayCheckAlarm故障告警和hh3cARPTrapGatewayCheckResume恢复告警功能测试
+[2026-05-20 15:03:36] [Check] [info] Index: 2.1
+Description: 检查当设备拦截到ARP仿冒网关攻击报文时，不会上报hh3cARPTrapGatewayCheckAlarm故障告警
+Result: skip
+[2026-05-20 15:03:37] [GENERAL] [info] 15:03:37 : WAIT等待 185s...
+[2026-05-20 15:03:37] [Check] [info] Index: 2.2
+Description: 检查设备不再受到网关仿冒攻击时，不会上报hh3cARPTrapGatewayCheckResume恢复告警
+Result: skip
+[2026-05-20 15:03:56] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 15:03:56] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 15:03:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 15:03:57] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 15:03:57] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 15:03:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 15:04:00] [GENERAL] [info] 
+[2026-05-20 15:04:00] [TestCase] [info] CHECK项执行时间: 15.111s
+[2026-05-20 15:04:00] [TestCase] [info] 测试结论: NG
+[2026-05-20 15:04:00] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 15:04:00] [TestCase] [info] 配置清除: Yes
+[2026-05-20 15:04:00] [TestCase] [info] 资源检查: Yes
+[2026-05-20 15:04:00] [Device] [info] 设备窗口日志:
+[2026-05-20 15:04:00] [Device] [info] DUT1: <a href="DUT1_231636_42031370_20260520150241.log" target="_blank">DUT1_231636_42031370_20260520150241</a><div>&nbsp;</div>
+[2026-05-20 15:04:00] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.1.z.7_1_1_26_20260520150241.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.1.z.7_1_1_26_20260520150241</a><div>&nbsp;</div>
+[2026-05-20 15:04:00] [GENERAL] [info] TestCase End

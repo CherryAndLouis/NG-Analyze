@@ -1,0 +1,257 @@
+[2017-01-13 17:22:20] [GENERAL] [info] TestCase Begin
+[2017-01-13 17:22:20] [TestCase] [info] Index: 2.12.2
+Title: 成功登录
+Level: 3
+Weight: 5
+Module: SSHv2
+Type: FUN
+Design: 验证： 成功登录
+Author: p15630 2022-10-20
+Limitation: 使用于ComwareV9设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/eedcf8a0/SSHv2_20.1.11.28_3.topo.MIRROR_1/231684/30.1.11.28_SSHv2/SSHv2_20.1.11.28.2.12.2_robot_3.tcl
+[2017-01-13 17:22:20] [Topology] [info] Name: SSHv2_20.1.11.28_3.topo
+Description: DUT1  CmwV9Device
+	  DUT2  CmwV9Device	  
+	  link1, DUT1 PORT1 ,DUT2 PORT1
+Picture: ./topos/SSHv2_20.1.11.28_3_20170113172023.png
+Map: DUT1 <===> DUT2 [10.141.186.179:20544]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT1 [10.141.186.179:20528]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2017-01-13 17:22:23] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42044376 成功！
+[2017-01-13 17:22:25] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2017-01-13 17:22:28] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42044376 成功！
+[2017-01-13 17:22:30] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2017-01-13 17:22:30] [Device] [info] 设备版本信息:
+[2017-01-13 17:22:30] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2017-01-13 17:22:30] [TestCase] [info] Execute: <a href="SSHv2_20.1.11.28_setup_3_20170113172023.xml" target="_blank"> SSHv2_20.1.11.28_setup_3.tcl</a>
+Result: --
+[2017-01-13 17:22:30] [Step] [info] Index: 1
+Description: 步骤1: 测试要点： 【操作步骤】 1. 参考press配置设备作为ssh server，密码认证方式即可 2. diagnostic troubleshooting test ssh-server client-login client-ipv4 192.168.169.1 3. ssh登录设备 【预期结果】 1. 登录成功： Diagnosis report: Connection setup state: Init-->Ver-exchange-->Algorithm- negotiation-->Keys-exchange-->Auth-request-->Serv-request-->Established SSH login list: --------------------------------------------------------------------------------- ID              : 1 Login time      : 2022-06-09, 15:56:16:146 Local IP        : 192.168.169.2 Remote IP       : 192.168.169.1 Service type    : Stelnet Username        : root123 Login result    : Succeeded Failure reason  : N/A State           : N/A Suggestion      : N/A Local version   : SSH-2.0 Remote version  : SSH-2.0 ---------------------------------------------------------------------------------
+[2017-01-13 17:24:04] [Device] [notice] DUT1 ( DUT2 ) : 命令发送可能发生错误:qu
+[2017-01-13 17:24:06] [GENERAL] [info] 17:24:06 : WAIT等待 1s...
+[2017-01-13 17:24:07] [GENERAL] [info] Custom check arguments set exp_str "Login result        :Succeeded
+		Failure reason      :N/A
+		State               :N/A
+		Suggestion          :N/A
+		Local version       :SSH-2.0
+		Remote version      :SSH-2.0"
+                # 获取屏幕缓冲信息
+				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2017-01-13 17:24:07] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2017-01-13 17:24:10] [GENERAL] [info] Custom check arguments set exp_str "Login result        :Succeeded
+		Failure reason      :N/A
+		State               :N/A
+		Suggestion          :N/A
+		Local version       :SSH-2.0
+		Remote version      :SSH-2.0"
+                # 获取屏幕缓冲信息
+				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2017-01-13 17:24:10] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2017-01-13 17:24:13] [GENERAL] [info] Custom check arguments set exp_str "Login result        :Succeeded
+		Failure reason      :N/A
+		State               :N/A
+		Suggestion          :N/A
+		Local version       :SSH-2.0
+		Remote version      :SSH-2.0"
+                # 获取屏幕缓冲信息
+				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2017-01-13 17:24:13] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2017-01-13 17:24:16] [GENERAL] [info] Custom check arguments set exp_str "Login result        :Succeeded
+		Failure reason      :N/A
+		State               :N/A
+		Suggestion          :N/A
+		Local version       :SSH-2.0
+		Remote version      :SSH-2.0"
+                # 获取屏幕缓冲信息
+				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2017-01-13 17:24:16] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2017-01-13 17:24:19] [GENERAL] [info] Custom check arguments set exp_str "Login result        :Succeeded
+		Failure reason      :N/A
+		State               :N/A
+		Suggestion          :N/A
+		Local version       :SSH-2.0
+		Remote version      :SSH-2.0"
+                # 获取屏幕缓冲信息
+				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2017-01-13 17:24:19] [Check] [info] Index: 1.1
+Description: 检查登录成功返回成功， 符合预期结果
+Result: failed
+[2017-01-13 17:24:19] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer&#92;nwhenfailedInfo:&#92;n$whenfailedInfo"
+[2017-01-13 17:24:19] [GENERAL] [info] 测试调试信息：  screenInfo:
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]line class vty
+
+[H3C-line-class-vty]authentication-mode scheme
+
+[H3C-line-class-vty]qu
+
+[H3C]diagnostic troubleshooting test  ssh-server client-login  client-ipv4 214.1
+
+33.0.1 diagnostic-time 120
+
+Start diagnose at 2026-05-20 18:01:18, Estimated time:120 seconds.
+
+Please wait..............................................................................................Done.
+
+End diagnose at 2026-05-20 18:02:51, Actual time:93 seconds.
+
+Diagnosis report:
+
+Connection setup state:
+
+  Init-->Ver-exchange-->Algorithm-negotiation-->Keys-exchange-->Auth-request-->Serv-request-->Established
+
+SSH login list:
+
+--------------------------------------------------------------------------------
+
+ID                  :1
+
+Login time          :2026-05-20,18:02:04
+
+Local IP            :214.133.208.217
+
+Remote IP           :214.133.0.1
+
+Service type        :N/A
+
+Username            :test
+
+Login result        :Failed
+
+Failure reason      :Password authentication failed
+
+State               :Auth-request
+
+Suggestion          :Please make sure the username and password are entered correctly
+
+Local version       :SSH-2.0
+
+Remote version      :SSH-2.0
+
+--------------------------------------------------------------------------------
+
+[H3C]
+whenfailedInfo:
+
+Login result        :Succeeded
+		Failure reason      :N/A
+		State               :N/A
+		Suggestion          :N/A
+[2017-01-13 17:24:19] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer: <H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]line class vty
+
+[H3C-line-class-vty]authentication-mode scheme
+
+[H3C-line-class-vty]qu
+
+[H3C]diagnostic troubleshooting test  ssh-server client-login  client-ipv4 214.1
+
+33.0.1 diagnostic-time 120
+
+Start diagnose at 2026-05-20 18:01:18, Estimated time:120 seconds.
+
+Please wait..............................................................................................Done.
+
+End diagnose at 2026-05-20 18:02:51, Actual time:93 seconds.
+
+Diagnosis report:
+
+Connection setup state:
+
+  Init-->Ver-exchange-->Algorithm-negotiation-->Keys-exchange-->Auth-request-->Serv-request-->Established
+
+SSH login list:
+
+--------------------------------------------------------------------------------
+
+ID                  :1
+
+Login time          :2026-05-20,18:02:04
+
+Local IP            :214.133.208.217
+
+Remote IP           :214.133.0.1
+
+Service type        :N/A
+
+Username            :test
+
+Login result        :Failed
+
+Failure reason      :Password authentication failed
+
+State               :Auth-request
+
+Suggestion          :Please make sure the username and password are entered correctly
+
+Local version       :SSH-2.0
+
+Remote version      :SSH-2.0
+
+--------------------------------------------------------------------------------
+
+[H3C]
+exp_str: Login result        :Succeeded
+		Failure reason      :N/A
+		State               :N/A
+		Suggestion          :N/A
+		Local version       :SSH-2.0
+		Remote version      :SSH-2.0
+[2017-01-13 17:24:24] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2017-01-13 17:24:24] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2017-01-13 17:24:24] [GENERAL] [info] 未设置检查单板状态
+[2017-01-13 17:24:25] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2017-01-13 17:24:25] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2017-01-13 17:24:25] [GENERAL] [info] 未开启检查资源信息功能。
+[2017-01-13 17:24:31] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2017-01-13 17:24:31] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2017-01-13 17:24:31] [GENERAL] [info] 未设置检查单板状态
+[2017-01-13 17:24:32] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2017-01-13 17:24:32] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2017-01-13 17:24:32] [GENERAL] [info] 未开启检查资源信息功能。
+[2017-01-13 17:24:38] [TestCase] [info] Execute: <a href="SSHv2_20.1.11.28_clear_3_20170113172210.xml" target="_blank"> SSHv2_20.1.11.28_clear_3.tcl</a>
+Result: --
+[2017-01-13 17:24:38] [GENERAL] [info] 
+[2017-01-13 17:24:38] [TestCase] [info] CHECK项执行时间: 12.067s
+[2017-01-13 17:24:38] [TestCase] [info] 测试结论: NG
+[2017-01-13 17:24:38] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 1
+[2017-01-13 17:24:38] [TestCase] [info] 配置清除: Yes
+[2017-01-13 17:24:38] [TestCase] [info] 资源检查: Yes
+[2017-01-13 17:24:38] [Device] [info] 设备窗口日志:
+[2017-01-13 17:24:38] [Device] [info] DUT1: <a href="DUT2_231684_42044376_20170113172220.log" target="_blank">DUT2_231684_42044376_20170113172220</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42044376_20170113172225.log" target="_blank">DUT1_231684_42044376_20170113172225</a><div>&nbsp;</div>
+[2017-01-13 17:24:38] [TestInstrument] [info] TestMaster: <a href="TestMaster_SSHv2_20.1.11.28.2.12.2_robot_3_20170113172220.xml" target="_blank">TestMaster_SSHv2_20.1.11.28.2.12.2_robot_3_20170113172220</a><div>&nbsp;</div>
+[2017-01-13 17:24:38] [GENERAL] [info] TestCase End

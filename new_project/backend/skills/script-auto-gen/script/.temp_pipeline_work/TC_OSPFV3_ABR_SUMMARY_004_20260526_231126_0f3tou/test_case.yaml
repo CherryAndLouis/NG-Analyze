@@ -1,0 +1,199 @@
+# =====================================================================
+# 原子动作：验证 OSPFv3 ABR路由聚合配置冲突与覆盖行为
+# 描述：验证对同一网段重复配置abr-summary时的行为，以及修改Cost参数的生效情况
+# 测试用例: TC_OSPFV3_ABR_SUMMARY_004
+# =====================================================================
+
+# 1. 输入契约 (Schema 定义)
+schema:
+  name: verify_ospfv3_abr_summary_override
+  parameters:
+    ospfv3_process_id:
+      type: int
+      required: true
+      description: "OSPFv3进程号"
+      default: 1
+    area_id:
+      type: string
+      required: true
+      description: "OSPFv3区域ID（Area 1，DUT2所在区域）"
+      default: "1"
+    summary_prefix:
+      type: string
+      required: true
+      description: "聚合路由IPv6前缀"
+      default: "FC00:20::"
+    summary_prefix_len:
+      type: int
+      required: true
+      description: "聚合路由前缀长度"
+      default: 32
+    initial_cost:
+      type: int
+      required: true
+      description: "初始Cost值"
+      default: 10
+    override_cost:
+      type: int
+      required: true
+      description: "覆盖后Cost值"
+      default: 20
+    dut1_port1_intf:
+      type: string
+      required: true
+      description: "DUT1连接DUT2的接口（从topox获取）"
+      default: "{gl.DUT1.PORT1.intf}"
+    dut1_port2_intf:
+      type: string
+      required: true
+      description: "DUT1连接DUT3的接口（从topox获取）"
+      default: "{gl.DUT1.PORT2.intf}"
+    dut1_port1_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT1 IPv6地址"
+      default: "{gl.DUT1.PORT1.ip6}"
+    dut1_port2_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT2 IPv6地址"
+      default: "{gl.DUT1.PORT2.ip6}"
+    ping_target:
+      type: string
+      required: true
+      description: "Ping连通性验证目标IPv6地址（聚合网段内地址）"
+      default: "FC00:21::1"
+    dut1_router_id:
+      type: string
+      required: true
+      description: "DUT1的OSPFv3 Router ID"
+      default: "1.1.1.1"
+    dut2_router_id:
+      type: string
+      required: true
+      description: "DUT2的OSPFv3 Router ID"
+      default: "2.2.2.2"
+    dut3_router_id:
+      type: string
+      required: true
+      description: "DUT3的OSPFv3 Router ID"
+      default: "3.3.3.3"
+
+# 2. 测试背景
+test_background:
+  topology: "DUT1(ABR)连接DUT2(Area1 Internal Router)和DUT3(Area0 Internal Router)，3设备线性组网"
+  devices:
+    - DUT1
+    - DUT2
+    - DUT3
+  interface_connectivity:
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT1.l3intf}"
+      ipv6: "FC00:12::1/64"
+      peer_device: "DUT2"
+      peer_interface: "{gl.DUT2.PORT1.l3intf}"
+      peer_ipv6: "FC00:12::2/64"
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT2.l3intf}"
+      ipv6: "FC00:13::1/64"
+      peer_device: "DUT3"
+      peer_interface: "{gl.DUT3.PORT1.l3intf}"
+      peer_ipv6: "FC00:13::2/64"
+  neighbor_status:
+    description: "预期邻居状态验证（用于生成conftest.py），DUT1作为ABR与DUT2(Area1)和DUT3(Area0)建立OSPFv3邻居"
+    expected:
+      - name: "验证DUT1与DUT2的OSPFv3邻居状态为Full"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut2_router_id }}.*Full"
+          - "Area.*{{ area_id }}"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+      - name: "验证DUT1与DUT3的OSPFv3邻居状态为Full"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut3_router_id }}.*Full"
+          - "Area.*0"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+# 3. 执行步骤 (Tasks)
+tasks:
+  # ---- 步骤1：配置下发（初始配置 + 覆盖配置 + 验证） ----
+  - name: "在DUT1上配置初始abr-summary并覆盖Cost值"
+    description: >
+      步骤1.1 初始配置：在DUT1(ABR)的OSPFv3进程1 Area 1中配置abr-summary FC00:20::/32 cost 10。
+      步骤1.2 覆盖配置：再次配置相同网段abr-summary FC00:20::/32 cost 20。
+      预期：FC00:20::/32只存在一条聚合配置记录，Cost值已更新为20（后配置覆盖前配置）。
+      验证：通过display ospfv3 1 area 1 abr-summary verbose确认Area为1、Prefix为FC00:20::/32、Status为Advertise、Cost为20 (Configured)。
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area_id }}"
+      - "abr-summary {{ summary_prefix }} {{ summary_prefix_len }} cost {{ initial_cost }}"
+      - "abr-summary {{ summary_prefix }} {{ summary_prefix_len }} cost {{ override_cost }}"
+      - "return"
+    verify:
+      - name: "验证ABR聚合配置覆盖后Cost值为20"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} area {{ area_id }} abr-summary verbose"
+        expect_match:
+          - "Area: {{ area_id }}"
+          - "Prefix: {{ summary_prefix }}/{{ summary_prefix_len }}"
+          - "Status: Advertise"
+          - "Cost: {{ override_cost }} (Configured)"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+  # ---- 步骤2：功能验证（路由验证 + 连通性验证） ----
+  - name: "等待路由收敛并验证聚合路由在DUT3上的Cost值及连通性"
+    description: >
+      等待OSPFv3路由收敛后，在DUT3上进行多维度验证：
+      第3层-路由验证：通过display ospfv3 routing验证学到聚合路由FC00:20::/32，Type为IA（区域间路由），Cost为20（覆盖后的值）。
+      第5层-连通性验证：通过ping ipv6 FC00:21::1验证聚合网段内地址的可达性，期望丢包率0%。
+    action: wait
+    wait_fixed: 10
+    verify:
+      - name: "验证DUT3上学到聚合路由FC00:20::/32且Cost为20"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} routing"
+        expect_match:
+          - "Destination: {{ summary_prefix }}/{{ summary_prefix_len }}"
+          - "Type: IA"
+          - "Cost: {{ override_cost }}"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+      - name: "验证DUT3 ping聚合网段内地址连通性"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "ping ipv6 {{ ping_target }}"
+        expect_match:
+          - "0%\\s*packet\\s*loss"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+# 4. 清理步骤 (Teardown)
+teardown:
+  - name: "删除DUT1上的abr-summary配置"
+    description: "清理DUT1上配置的abr-summary聚合路由，恢复初始状态"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area_id }}"
+      - "undo abr-summary {{ summary_prefix }} {{ summary_prefix_len }}"
+      - "return"

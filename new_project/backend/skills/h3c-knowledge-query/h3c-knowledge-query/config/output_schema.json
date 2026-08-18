@@ -1,0 +1,482 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "h3c_knowledge_query_output",
+  "title": "H3C知识库搜索输出",
+  "description": "h3c-knowledge-query 技能的搜索结果输出格式。支持4个索引库：cmd_ke（命令手册）、press_config_des（配置步骤）、v9_press_example（组网配置）、design_ke（测试设计）。",
+  "type": "object",
+  "required": ["success", "index", "query"],
+  "properties": {
+    "success": {
+      "type": "boolean",
+      "description": "搜索是否成功"
+    },
+    "index": {
+      "type": "string",
+      "enum": ["v9_press_example", "cmd_ke", "press_config_des", "design_ke"],
+      "description": "索引库名称"
+    },
+    "index_name": {
+      "type": "string",
+      "description": "索引库中文名称",
+      "examples": ["命令手册库", "配置步骤库", "组网配置库", "设计文档库"]
+    },
+    "query": {
+      "type": "string",
+      "description": "搜索关键词"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "返回结果数量（success=true 时存在）"
+    },
+    "results": {
+      "type": "array",
+      "description": "搜索结果数组（success=true 时存在）",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/definitions/cmd_ke_result" },
+          { "$ref": "#/definitions/press_config_des_result" },
+          { "$ref": "#/definitions/v9_press_example_result" },
+          { "$ref": "#/definitions/design_ke_result" }
+        ]
+      }
+    },
+    "error": {
+      "type": "string",
+      "description": "错误信息（success=false 时存在）"
+    }
+  },
+  "if": {
+    "properties": {
+      "success": { "const": true }
+    },
+    "required": ["success"]
+  },
+  "then": {
+    "required": ["index_name", "query", "count", "results"]
+  },
+  "else": {
+    "required": ["error"]
+  },
+  "definitions": {
+    "cmd_ke_result": {
+      "type": "object",
+      "description": "命令手册库（cmd_ke）的搜索结果",
+      "required": ["section_title", "module", "cmd", "view", "raw_content"],
+      "properties": {
+        "section_title": {
+          "type": "string",
+          "description": "命令所属的章节标题"
+        },
+        "module": {
+          "type": "string",
+          "description": "所属模块名称"
+        },
+        "cmd": {
+          "type": "string",
+          "description": "完整命令语法"
+        },
+        "view": {
+          "type": "string",
+          "description": "执行视图"
+        },
+        "usage_notes": {
+          "type": "string",
+          "description": "使用指导"
+        },
+        "examples": {
+          "type": "string",
+          "description": "配置示例（包含转义字符）"
+        },
+        "related_commands": {
+          "type": "array",
+          "description": "相关命令列表",
+          "items": { "type": "string" }
+        },
+        "parameters": {
+          "type": "array",
+          "description": "命令参数列表（来自文档参数章节，包含参数名称和说明）",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "参数名称"
+              },
+              "description": {
+                "type": "string",
+                "description": "参数说明"
+              }
+            }
+          }
+        },
+        "display_info_table": {
+          "type": "array",
+          "description": "display命令显示信息描述表（仅display类命令）",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "description": "字段名"
+              },
+              "description": {
+                "type": "string",
+                "description": "字段说明"
+              }
+            }
+          }
+        },
+        "variant_analysis": {
+          "type": "object",
+          "description": "命令变体分析",
+          "properties": {
+            "has_variants": {
+              "type": "boolean",
+              "description": "是否有多个变体"
+            },
+            "total_variants": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "变体总数"
+            },
+            "variants": {
+              "type": "array",
+              "description": "变体列表",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "variant_name": {
+                    "type": "string",
+                    "description": "变体名称"
+                  },
+                  "syntax": {
+                    "type": "string",
+                    "description": "变体语法（多行命令用换行符分隔）"
+                  },
+                  "converted_syntax": {
+                    "type": "string",
+                    "description": "转换后的语法"
+                  },
+                  "combination_info": {
+                    "type": "object",
+                    "description": "组合信息",
+                    "properties": {
+                      "has_parameters": {
+                        "type": "boolean",
+                        "description": "是否有参数"
+                      },
+                      "combination_count": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "组合数量"
+                      },
+                      "combinations": {
+                        "type": "array",
+                        "description": "可能的命令组合",
+                        "items": { "type": "string" }
+                      },
+                      "parse_status": {
+                        "type": "string",
+                        "description": "解析状态"
+                      },
+                      "available_parameters": {
+                        "type": "array",
+                        "description": "该变种命令解析出的可用参数详情（包含参数类型、取值范围等详细信息，可能为空数组）",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "参数名称"
+                            },
+                            "type": {
+                              "type": "string",
+                              "description": "参数类型（如STRING、KEYWORD、NUMBER等）"
+                            },
+                            "min": {
+                              "description": "最小值（数字或null）"
+                            },
+                            "max": {
+                              "description": "最大值（数字或null）"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "参数说明"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "raw_content": {
+          "type": "string",
+          "description": "原始内容"
+        }
+      }
+    },
+    "press_config_des_result": {
+      "type": "object",
+      "description": "配置步骤库（press_config_des）的搜索结果",
+      "required": ["title", "category", "subcategory", "function", "steps", "total_steps", "required_steps", "optional_steps", "raw_content"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "完整的配置标题（路径）"
+        },
+        "category": {
+          "type": "string",
+          "description": "功能分类"
+        },
+        "subcategory": {
+          "type": "string",
+          "description": "功能子分类"
+        },
+        "function": {
+          "type": "string",
+          "description": "具体功能名称"
+        },
+        "steps": {
+          "type": "array",
+          "description": "配置步骤数组",
+          "items": {
+            "type": "object",
+            "required": ["step_number", "action", "command", "is_optional"],
+            "properties": {
+              "step_number": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "步骤编号"
+              },
+              "action": {
+                "type": "string",
+                "description": "步骤描述"
+              },
+              "command": {
+                "type": "string",
+                "description": "执行命令"
+              },
+              "is_optional": {
+                "type": "boolean",
+                "description": "是否为可选步骤"
+              },
+              "has_default": {
+                "type": "boolean",
+                "description": "是否有缺省值"
+              },
+              "default_info": {
+                "type": "string",
+                "description": "缺省值说明"
+              },
+              "note": {
+                "type": "string",
+                "description": "注意事项"
+              }
+            }
+          }
+        },
+        "total_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "总步骤数"
+        },
+        "required_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "必需步骤数"
+        },
+        "optional_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "可选步骤数"
+        },
+        "has_notes": {
+          "type": "boolean",
+          "description": "是否包含注意事项"
+        },
+        "raw_content": {
+          "type": "string",
+          "description": "原始内容"
+        }
+      }
+    },
+    "v9_press_example_result": {
+      "type": "object",
+      "description": "组网配置库（v9_press_example）的搜索结果",
+      "required": ["section_title", "raw_content"],
+      "properties": {
+        "section_title": {
+          "type": "string",
+          "description": "配置示例的标题"
+        },
+        "network_requirements": {
+          "type": "string",
+          "description": "网络需求描述"
+        },
+        "config_steps": {
+          "type": "array",
+          "description": "配置步骤数组",
+          "items": {
+            "type": "object",
+            "properties": {
+              "device": {
+                "type": "string",
+                "description": "设备名称"
+              },
+              "command": {
+                "type": "string",
+                "description": "配置命令"
+              },
+              "comment": {
+                "type": "string",
+                "description": "步骤说明"
+              }
+            }
+          }
+        },
+        "verification": {
+          "type": "string",
+          "description": "验证配置的方法"
+        },
+        "topology": {
+          "type": "object",
+          "description": "拓扑信息",
+          "properties": {
+            "has_topology": {
+              "type": "boolean",
+              "description": "是否有拓扑图"
+            },
+            "description": {
+              "type": "string",
+              "description": "拓扑图描述"
+            },
+            "image_path": {
+              "type": "string",
+              "description": "拓扑图片的完整路径（已转换为 Linux 路径）"
+            }
+          }
+        },
+        "raw_content": {
+          "type": "string",
+          "description": "原始内容"
+        }
+      }
+    },
+    "design_ke_result": {
+      "type": "object",
+      "description": "设计文档库（design_ke）的搜索结果",
+      "required": ["title", "test_points", "raw_content"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "设计文档标题"
+        },
+        "feature_name": {
+          "type": "string",
+          "description": "功能名称"
+        },
+        "author": {
+          "type": "string",
+          "description": "KE作者"
+        },
+        "test_points_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "测试点数量"
+        },
+        "test_points": {
+          "type": "array",
+          "description": "测试点列表",
+          "items": {
+            "type": "object",
+            "required": ["point_number", "title", "topology"],
+            "properties": {
+              "point_number": {
+                "type": "string",
+                "description": "测试点编号"
+              },
+              "title": {
+                "type": "string",
+                "description": "测试点标题"
+              },
+              "description": {
+                "type": "string",
+                "description": "测试点描述"
+              },
+              "topology": {
+                "type": "object",
+                "description": "测试拓扑",
+                "properties": {
+                  "devices": {
+                    "type": "array",
+                    "description": "设备列表",
+                    "items": { "type": "string" }
+                  },
+                  "ports": {
+                    "type": "array",
+                    "description": "端口列表",
+                    "items": { "type": "string" }
+                  },
+                  "links": {
+                    "type": "array",
+                    "description": "连接关系",
+                    "items": { "type": "string" }
+                  }
+                }
+              },
+              "script_snippets": {
+                "type": "array",
+                "description": "脚本片段",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "脚本类型"
+                    },
+                    "content": {
+                      "type": "string",
+                      "description": "脚本内容"
+                    }
+                  }
+                }
+              },
+              "constraints": {
+                "type": "array",
+                "description": "约束条件",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "section": {
+                      "type": "string",
+                      "description": "约束章节"
+                    },
+                    "constraints": {
+                      "type": "array",
+                      "description": "约束条件列表",
+                      "items": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "description": "全局约束条件列表",
+          "items": { "type": "string" }
+        },
+        "raw_content": {
+          "type": "string",
+          "description": "原始内容"
+        }
+      }
+    }
+  }
+}

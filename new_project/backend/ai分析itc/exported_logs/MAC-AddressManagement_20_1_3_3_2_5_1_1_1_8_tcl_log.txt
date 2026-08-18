@@ -1,0 +1,273 @@
+[2026-05-18 17:33:08] [GENERAL] [info] TestCase Begin
+[2026-05-18 17:33:08] [TestCase] [info] Index: 20.1.3.3.2.5.1,20.1.3.3.2.5.3
+Title: MAC学习及同步功能/MAC动态学习
+Level: 3
+Weight: 1
+Module: Policy-Routing
+Type: Function
+Design: MAC学习及同步功能/MAC动态学习
+Author: yangtao 2021.7.8
+Limitation: CmwV7Device
+Version: 2.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/5f4ed3f7/MAC-AddressManagement_20.1.3.3_8.topo/231609/30.1.3.03_MAC-AddressManagement/MAC-AddressManagement_20.1.3.3.2.5.1_1_1_8.tcl
+[2026-05-18 17:33:08] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-18 17:33:08] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-18 17:33:08] [GENERAL] [info] Cannot find diagnosis file for current module "Policy-Routing",
+which is "/policy-routing.dwf"!
+[2026-05-18 17:33:08] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-18 17:33:08] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT4 DUT1 DUT5 DUT2
+[2026-05-18 17:33:08] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device DUT4 CmwV9Device DUT1 CmwV9Device DUT5 CmwV9Device DUT2 CmwV9Device
+[2026-05-18 17:33:08] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT4 DUT5 DUT1 DUT2
+[2026-05-18 17:33:08] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 {PORT1 PORT2} DUT4 PORT2 DUT5 PORT3 DUT1 PORT4 DUT2 {PORT3 PORT4 PORT1}
+[2026-05-18 17:33:08] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {} PORT2 {}} DUT4 {PORT2 {}} DUT5 {PORT3 {}} DUT1 {PORT4 {}} DUT2 {PORT4 {} PORT1 {} PORT3 {}}
+[2026-05-18 17:33:08] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT4 DUT2 PORT4} 1 {DUT2 PORT1 DUT3 PORT1} 2 {DUT3 PORT2 DUT4 PORT2} 3 {DUT5 PORT3 DUT2 PORT3}
+[2026-05-18 17:33:08] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2 2 link3 3 link4
+[2026-05-18 17:33:08] [GENERAL] [info] 逻辑连接限制列表
+0 P2P 1 P2P 2 P2P 3 P2P
+[2026-05-18 17:33:08] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-18 17:33:08] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-18 17:33:08] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-18 17:33:08] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT4 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT2 PORT3 Ethernet(L3)} {DUT2 PORT4 Ethernet(L3)} {DUT3 PORT1 Ethernet(L3)} {DUT3 PORT2 Ethernet(L3)} {DUT4 PORT2 Ethernet(L3)} {DUT5 PORT3 Ethernet(L3)}"
+[2026-05-18 17:33:08] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-18 17:33:08] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-18 17:33:08] [GENERAL] [info] topo_find calling......
+[2026-05-18 17:33:08] [GENERAL] [info] topo_find called!
+[2026-05-18 17:33:08] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-18 17:33:10] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-18 17:33:10] [Topology] [info] Name: MAC-AddressManagement_20.1.3.3_8
+Description: DUT1   CmwV9Device
+DUT2   CmwV9Device
+DUT3   CmwV9Device
+DUT4   CmwV9Device
+DUT5   CmwV9Device
+link1, DUT1 PORT4, DUT2 PORT4, P2P
+link2, DUT2 PORT1, DUT3 PORT1, P2P
+link3, DUT3 PORT2, DUT4 PORT2, P2P
+link4, DUT5 PORT3, DUT2 PORT3, P2P
+Picture: ./topos/MAC-AddressManagement_20.1.3_20260518173308.png
+Map: DUT3 <===> DUT1 [10.141.187.217:20192]
+  PORT1 <----> Ten-GigabitEthernet0/0/6*
+  PORT2 <----> Ten-GigabitEthernet0/0/9*
+DUT4 <===> DUT5 [10.141.187.217:20176]
+  PORT2 <----> Ten-GigabitEthernet0/0/1*
+DUT1 <===> DUT3 [10.141.187.217:20144]
+  PORT4 <----> GigabitEthernet0/0/1*
+DUT5 <===> DUT2 [10.141.187.217:20208]
+  PORT3 <----> Ten-GigabitEthernet0/0/7*
+DUT2 <===> DUT4 [10.141.187.217:20160]
+  PORT4 <----> GigabitEthernet0/0/0*
+  PORT1 <----> Ten-GigabitEthernet0/0/1*
+  PORT3 <----> Ten-GigabitEthernet0/0/4*
+
+Alias: 
+[2026-05-18 17:33:10] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-18 17:33:14] [Device] [info] DUT1 ( DUT3 ) : 登录设备 DUT3_231609_41955057 成功！
+[2026-05-18 17:33:15] [Device] [info] DUT1 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 17:33:15] [GENERAL] [info] IP address of logic interface "PORT4" of device "DUT1" has configured as "219.7.68.248/16 2213:8E59:704:4D48:48DB:D31B:6DD1:993/64"
+[2026-05-18 17:33:35] [GENERAL] [info] Config IP address 219.7.68.248/16 on interface Vlan-Interface2004.
+[2026-05-18 17:33:35] [GENERAL] [info] Config IP address 2213:8E59:704:4D48:48DB:D31B:6DD1:993/64 on interface Vlan-Interface2004.
+[2026-05-18 17:33:42] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-18 17:33:42] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-18 17:33:45] [Device] [info] DUT2 ( DUT4 ) : 登录设备 DUT4_231609_41955057 成功！
+[2026-05-18 17:33:47] [Device] [info] DUT2 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-18 17:33:47] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT2" has configured as "210.228.0.1/16 2C62:7E47:5588:16D8::1/64"
+[2026-05-18 17:33:47] [GENERAL] [info] IP address of logic interface "PORT4" of device "DUT2" has configured as "219.7.0.1/16 2213:8E59:704:4D48::1/64"
+[2026-05-18 17:33:47] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "209.117.0.1/16 3046:27AB:5023:29EB::1/64"
+[2026-05-18 17:34:07] [GENERAL] [info] Config IP address 210.228.0.1/16 on interface Vlan-Interface2035.
+[2026-05-18 17:34:07] [GENERAL] [info] Config IP address 2C62:7E47:5588:16D8::1/64 on interface Vlan-Interface2035.
+[2026-05-18 17:34:10] [GENERAL] [info] Config IP address 219.7.0.1/16 on interface Vlan-Interface2005.
+[2026-05-18 17:34:11] [GENERAL] [info] Config IP address 2213:8E59:704:4D48::1/64 on interface Vlan-Interface2005.
+[2026-05-18 17:34:13] [GENERAL] [info] Config IP address 209.117.0.1/16 on interface Vlan-Interface2019.
+[2026-05-18 17:34:14] [GENERAL] [info] Config IP address 3046:27AB:5023:29EB::1/64 on interface Vlan-Interface2019.
+[2026-05-18 17:34:20] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-18 17:34:20] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-18 17:34:24] [Device] [info] DUT3 ( DUT1 ) : 登录设备 DUT1_231609_41955057 成功！
+[2026-05-18 17:34:25] [Device] [info] DUT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-18 17:34:25] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "209.117.217.181/16 3046:27AB:5023:29EB:88EF:7D12:9491:9F24/64"
+[2026-05-18 17:34:25] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "219.184.6.241/16 2A00:6BC5:197C:7EA8:4EE:176C:5172:DCF8/64"
+[2026-05-18 17:34:45] [GENERAL] [info] Config IP address 209.117.217.181/16 on interface Vlan-Interface2018.
+[2026-05-18 17:34:45] [GENERAL] [info] Config IP address 3046:27AB:5023:29EB:88EF:7D12:9491:9F24/64 on interface Vlan-Interface2018.
+[2026-05-18 17:34:48] [GENERAL] [info] Config IP address 219.184.6.241/16 on interface Vlan-Interface2024.
+[2026-05-18 17:34:48] [GENERAL] [info] Config IP address 2A00:6BC5:197C:7EA8:4EE:176C:5172:DCF8/64 on interface Vlan-Interface2024.
+[2026-05-18 17:34:55] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-18 17:34:55] [GENERAL] [info] Initializing device "DUT4" ......
+[2026-05-18 17:34:59] [Device] [info] DUT4 ( DUT5 ) : 登录设备 DUT5_231609_41955057 成功！
+[2026-05-18 17:35:00] [Device] [info] DUT4 ( DUT5 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-18 17:35:00] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT4" has configured as "219.184.0.1/16 2A00:6BC5:197C:7EA8::1/64"
+[2026-05-18 17:35:45] [GENERAL] [info] Config IP address 219.184.0.1/16 on interface Vlan-Interface2025.
+[2026-05-18 17:35:46] [GENERAL] [info] Config IP address 2A00:6BC5:197C:7EA8::1/64 on interface Vlan-Interface2025.
+[2026-05-18 17:35:54] [GENERAL] [info] Device "DUT4" has been initialized!
+[2026-05-18 17:35:54] [GENERAL] [info] Initializing device "DUT5" ......
+[2026-05-18 17:35:57] [Device] [info] DUT5 ( DUT2 ) : 登录设备 DUT2_231609_41955057 成功！
+[2026-05-18 17:35:59] [Device] [info] DUT5 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-18 17:35:59] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT5" has configured as "210.228.11.86/16 2C62:7E47:5588:16D8:3B3F:AB81:3F80:BC69/64"
+[2026-05-18 17:36:18] [GENERAL] [info] Config IP address 210.228.11.86/16 on interface Vlan-Interface2034.
+[2026-05-18 17:36:18] [GENERAL] [info] Config IP address 2C62:7E47:5588:16D8:3B3F:AB81:3F80:BC69/64 on interface Vlan-Interface2034.
+[2026-05-18 17:36:25] [GENERAL] [info] Device "DUT5" has been initialized!
+[2026-05-18 17:36:25] [Device] [info] 设备版本信息:
+[2026-05-18 17:36:25] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT4: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT5: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-18 17:37:30] [Step] [info] Index: 1
+Description: 检查PE1上的PW信息，可以看到建立了一条PW
+[2026-05-18 17:37:32] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:37:32] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:37:32] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-18 17:37:37] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:37:37] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:37:37] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-18 17:37:42] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:37:42] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:37:42] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-18 17:37:47] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:37:47] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:37:47] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-18 17:37:53] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:37:53] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:37:53] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-18 17:37:58] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:37:58] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:37:58] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-18 17:38:03] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:38:03] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:38:03] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-18 17:38:08] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:38:08] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:38:08] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-18 17:38:14] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:38:14] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:38:14] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-18 17:38:19] [GENERAL] [warning] Cannot implement a customer defined check code: can't read "ret": no such variable!
+[2026-05-18 17:38:19] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] failed!
+[2026-05-18 17:38:19] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-18 17:38:24] [GENERAL] [info] Custom check arguments set return_info [DUT2 Send "display l2vpn pw vsi vpna"]
+			regexp "2.2.2.2.*" $return_info ret
+			regexp {M&#92;s+(&#92;d+)} $ret ret2 Link_ID
+			expr [regexp "Up" $ret] passed!
+[2026-05-18 17:38:24] [Check] [info] Index: 1.1
+Description: 检查PE1的PW状态为UP
+Result: passed
+[2026-05-18 17:38:24] [Step] [info] Index: 2
+Description: CE1 ping CE2 PORT2接口能通
+[2026-05-18 17:38:27] [Device] [info] DUT1 ( DUT3 ) : packet loss :0.0%
+[2026-05-18 17:38:27] [GENERAL] [info] Custom check arguments set passrate [DUT1 Ping 111.1.1.2]
+			expr $passrate == 100 passed!
+[2026-05-18 17:38:27] [Check] [info] Index: 2.1
+Description: 检查CE1能ping通CE2
+Result: passed
+[2026-05-18 17:38:27] [GENERAL] [info] Custom check arguments set retIntf [get_abbr_portname $intf(DUT2,PORT4)] 
+			set return_info1 [DUT2 Send "display l2vpn mac-address vsi vpna"]
+			expr [regexp "$Link_ID" $return_info1] passed!
+[2026-05-18 17:38:27] [Check] [info] Index: 2.2
+Description: 检查PE1能学习到CE1、CE2的表项
+Result: passed
+[2026-05-18 17:38:27] [Step] [info] Index: 3
+Description: 三层接口下配置静态mac 1-1-1，在PE1和PE2上检查学习到的mac表项
+[2026-05-18 17:38:30] [GENERAL] [info] Custom check arguments set return_info2 [DUT2 Send "display l2vpn mac-address vsi vpna"]
+			expr [regexp "$Link_ID" $return_info2] passed!
+[2026-05-18 17:38:30] [Check] [info] Index: 3.1
+Description: 检查PE1能学习到CE1、CE2的表项
+Result: passed
+[2026-05-18 17:38:30] [GENERAL] [info] Custom check arguments set retIntf [get_abbr_portname $intf(DUT3,PORT2)] 
+			set return_info1 [DUT3 Send "display l2vpn mac-address vsi vpna"]
+			expr [regexp "$Link_ID" $return_info1] passed!
+[2026-05-18 17:38:30] [Check] [info] Index: 3.2
+Description: 检查PE2能学习到CE1、CE2的表项
+Result: passed
+[2026-05-18 17:39:41] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:39:41] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:39:42] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-18 17:39:42] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:39:42] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:39:47] [DUT4] [warning] ##########Device DUT4 new core file!##########
+[2026-05-18 17:39:47] [GENERAL] [warning] 逻辑设备 DUT4 slot0#flash:/ 新增的core文件为：core_11020_6200_xmlcfgd_11_1779095427.core core_11674_6805_xmlcfgd_11_1779095517.core core_10027_5286_xmlcfgd_11_1779095299.core core_10922_6114_xmlcfgd_11_1779095414.core core_10353_5589_xmlcfgd_11_1779095337.core core_10642_5855_xmlcfgd_11_1779095377.core core_10260_5503_xmlcfgd_11_1779095323.core core_10735_5941_xmlcfgd_11_1779095390.core core_11206_6372_xmlcfgd_11_1779095453.core core_10828_6027_xmlcfgd_11_1779095402.core core_10454_5681_xmlcfgd_11_1779095350.core core_11395_6547_xmlcfgd_11_1779095477.core core_10549_5769_xmlcfgd_11_1779095364.core core_11581_6719_xmlcfgd_11_1779095501.core core_11488_6633_xmlcfgd_11_1779095490.core core_11301_6460_xmlcfgd_11_1779095465.core core_10166_5417_xmlcfgd_11_1779095312.core core_11113_6286_xmlcfgd_11_1779095439.core
+[2026-05-18 17:39:47] [GENERAL] [info] POST http://127.0.0.1:3000/rdtestproxy/kong/RdTestiTCExecutorService/task/info/log 请求成功，耗时0.101s
+请求体：{"currentTaskId":"231609", "info":"执行机 LocalHost_187_248_3 ：执行拓扑 (IP_IPBASE)30.1.3.03_MAC-AddressManagement/MAC-AddressManagement_20.1.3.3_8.topo ，测试集日志路径为：&#92;n<p><font color=&#92;&#92;&#92;"green&#92;&#92;&#92;"> D:&#92;&#92;RDTestClientData&#92;&#92;itc&#92;&#92;auto&#92;&#92;231609&#92;&#92;5f4ed3f7&#92;&#92;MAC-AddressManagement_20.1.3.3_8.topo&#92;&#92;log&#92;&#92;temp_1779096434320_20260518172716.xml </font></p>&#92;n 错误信息为 执行机 LocalHost_187_248_3：执行脚本 MAC-AddressManagement_20.1.3.3.2.5.1_1_1_8.tcl 过程中，逻辑设备 DUT4 slot0#flash:/ 新增的core文件为：core_11020_6200_xmlcfgd_11_1779095427.core core_11674_6805_xmlcfgd_11_1779095517.core core_10027_5286_xmlcfgd_11_1779095299.core core_10922_6114_xmlcfgd_11_1779095414.core core_10353_5589_xmlcfgd_11_1779095337.core core_10642_5855_xmlcfgd_11_1779095377.core core_10260_5503_xmlcfgd_11_1779095323.core core_10735_5941_xmlcfgd_11_1779095390.core core_11206_6372_xmlcfgd_11_1779095453.core core_10828_6027_xmlcfgd_11_1779095402.core core_10454_5681_xmlcfgd_11_1779095350.core core_11395_6547_xmlcfgd_11_1779095477.core core_10549_5769_xmlcfgd_11_1779095364.core core_11581_6719_xmlcfgd_11_1779095501.core core_11488_6633_xmlcfgd_11_1779095490.core core_11301_6460_xmlcfgd_11_1779095465.core core_10166_5417_xmlcfgd_11_1779095312.core core_11113_6286_xmlcfgd_11_1779095439.core", "level":2, "reporter":"LocalHost_187_248_3" }
+响应体："OK"
+[2026-05-18 17:39:47] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:39:48] [GENERAL] [info] 逻辑设备 DUT4 kernel信息无变化，通过检查。
+[2026-05-18 17:39:48] [GENERAL] [info] 逻辑设备 DUT4 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:39:48] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:39:51] [GENERAL] [info] 逻辑设备 DUT5 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:39:51] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:39:53] [GENERAL] [info] 逻辑设备 DUT5 kernel信息无变化，通过检查。
+[2026-05-18 17:39:53] [GENERAL] [info] 逻辑设备 DUT5 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:39:53] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:39:56] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:39:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:39:58] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 17:39:58] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:39:58] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:40:01] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:40:01] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:40:02] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-18 17:40:02] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:40:02] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:40:17] [GENERAL] [info] 
+[2026-05-18 17:40:17] [TestCase] [info] CHECK项执行时间: 55.193s
+[2026-05-18 17:40:17] [TestCase] [info] 测试结论: NG
+[2026-05-18 17:40:17] [TestCase] [info] ERROR: 0
+WARNING: 12
+NOTICE: 0
+[2026-05-18 17:40:17] [TestCase] [info] 配置清除: Yes
+[2026-05-18 17:40:17] [TestCase] [info] 资源检查: Yes
+[2026-05-18 17:40:17] [Device] [info] 设备窗口日志:
+[2026-05-18 17:40:17] [Device] [info] DUT3: <a href="DUT1_231609_41955057_20260518173425.log" target="_blank">DUT1_231609_41955057_20260518173425</a><div>&nbsp;</div>
+DUT4: <a href="DUT5_231609_41955057_20260518173500.log" target="_blank">DUT5_231609_41955057_20260518173500</a><div>&nbsp;</div>
+DUT5: <a href="DUT2_231609_41955057_20260518173559.log" target="_blank">DUT2_231609_41955057_20260518173559</a><div>&nbsp;</div>
+DUT1: <a href="DUT3_231609_41955057_20260518173315.log" target="_blank">DUT3_231609_41955057_20260518173315</a><div>&nbsp;</div>
+DUT2: <a href="DUT4_231609_41955057_20260518173347.log" target="_blank">DUT4_231609_41955057_20260518173347</a><div>&nbsp;</div>
+[2026-05-18 17:40:17] [TestInstrument] [info] TestMaster: <a href="TestMaster_MAC-AddressManagement_20.1.3.3.2.5.1_1_1_8_20260518173308.xml" target="_blank">TestMaster_MAC-AddressManagement_20.1.3.3.2.5.1_1_1_8_20260518173308</a><div>&nbsp;</div>
+[2026-05-18 17:40:17] [GENERAL] [info] TestCase End

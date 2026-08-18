@@ -1,0 +1,1140 @@
+[2026-05-21 03:40:55] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:40:55] [TestCase] [info] Index: 20.1.6.15.5.1
+Title: 压力测试
+Level: 3
+Weight: 5
+Module: PIM-SSM
+Type: FUN
+Design: 验证： 5.1满规格大流量转发下组播组频繁点播/终止；
+	                  5.2满规格大流量转发下频繁reset 组播路由表及组播转发表；
+	                  5.3满规格大流量转发下频繁使能/去使能全局组播；
+	                  5.7满规格大流量情况下，频繁配置删除和改变ssm policy；
+	                  5.8超规格组播流量下PIM SSM功能正确性测试
+Author: hkf9948 2022-08-16
+Limitation: 使用于ComwareV7设备20221103修改增加acl b 2005限制239.255.255.255的表项目--z12997
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/599a8f5b/PIM-SSM_20.1.6.15_1.topo/231684/30.1.6.15_PIM-SSM/PIM-SSM_20.1.6.15.5.1_1_1_1.tcl
+[2026-05-21 03:40:55] [Topology] [info] Name: PIM-SSM_20.1.6.15_1.topo
+Description: DUTA        CmwV9Device
+		DUTB 	    CmwV9Device
+		SMB         TestInstrument
+		
+		
+		Link1, DUTA PORT1, DUTB PORT1
+		Link2, DUTA PORT2, DUTB PORT2
+		Link3, DUTA PORT3, SMB PORT1
+		Link4, DUTB PORT3, SMB PORT2
+Picture: ./topos/PIM-SSM_20.1.6.15_1_20260521032341.png
+Map: DUTA <===> DUTA [10.141.187.213:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/2)
+DUTB <===> DUTB [10.141.187.213:20672]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Vlan-Interface2005(Ten-GigabitEthernet2/0/2)
+SMB <===> TestMaster_187_109 [10.141.187.109]
+  PORT1 <----> GigabitEthernet0/0/6/C
+  PORT2 <----> GigabitEthernet0/0/7/C
+
+Alias: 
+[2026-05-21 03:40:58] [Device] [info] DUTA ( DUTA ) : 登录设备 DUTA_231684_42044924 成功！
+[2026-05-21 03:40:59] [Device] [info] DUTA ( DUTA ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:41:03] [Device] [info] DUTB ( DUTB ) : 登录设备 DUTB_231684_42044924 成功！
+[2026-05-21 03:41:04] [Device] [info] DUTB ( DUTB ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:41:04] [Device] [info] 设备版本信息:
+[2026-05-21 03:41:04] [Device] [info] DUTA: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUTB: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:41:11] [Step] [info] Index: 1
+Description: 步骤1: 5.1满规格大流量转发下组播组频繁点播/终止
+[2026-05-21 03:41:34] [Device] [warning] DUTA ( DUTA ) : 设备无法识别的命令：[H3C-Vlan-interface2004]port link-mode route
+[2026-05-21 03:41:46] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C-Vlan-interface2005]port link-mode route
+[2026-05-21 03:42:17] [GENERAL] [info] Custom check arguments set exp_str "Protocol: pim-ssm"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:42:17] [Check] [info] Index: 1.1
+Description: 检查PIM SSM功能正常， 符合预期结果
+Result: passed
+[2026-05-21 03:42:17] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:42:17] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:42:17] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 03:42:20] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:42:21] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:42:21] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 03:42:24] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:42:24] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:42:24] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 03:42:27] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:42:28] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:42:28] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 03:42:31] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:42:33] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:42:33] [Check] [info] Index: 1.2
+Description: 检查组播路由表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:42:34] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:42:37] [GENERAL] [info] Custom check arguments set exp_str "List of 1 outgoing interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:42:37] [Check] [info] Index: 1.3
+Description: 检查组播转发表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:42:38] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:42:43] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:42:49] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:42:54] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:00] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:05] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:10] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:16] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:21] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:26] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:32] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:37] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:43] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:48] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:54] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:43:59] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:44:05] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:44:10] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:44:15] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:44:21] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:44:54] [GENERAL] [info] Custom check arguments set exp_str "Protocol: pim-ssm"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:44:54] [Check] [info] Index: 1.4
+Description: 检查PIM SSM功能正常， 符合预期结果
+Result: passed
+[2026-05-21 03:44:55] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:44:57] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:44:57] [Check] [info] Index: 1.5
+Description: 检查组播路由表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:44:57] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:44:59] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:44:59] [Check] [info] Index: 1.6
+Description: 检查组播路由表数量是打入的所有组播组数量正确， 符合预期结果
+Result: passed
+[2026-05-21 03:45:00] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:45:03] [GENERAL] [info] Custom check arguments set exp_str "List of 1 outgoing interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:45:03] [Check] [info] Index: 1.7
+Description: 检查组播转发表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:45:03] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:45:07] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries, 30 matched"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:45:07] [Check] [info] Index: 1.8
+Description: 检查组播转发表数量， 符合预期结果
+Result: passed
+[2026-05-21 03:45:07] [Step] [info] Index: 2
+Description: 步骤2: 5.2满规格大流量转发下频繁reset 组播路由表及组播转发表
+[2026-05-21 03:45:09] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:45:14] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:45:19] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:45:24] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:45:30] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:45:35] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:45:40] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:45:45] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:45:50] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:45:55] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:01] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:06] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:11] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:16] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:21] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:26] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:31] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:36] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:42] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:46:47] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:47:15] [GENERAL] [info] Custom check arguments set exp_str "Protocol: pim-ssm"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:47:15] [Check] [info] Index: 2.1
+Description: 检查PIM SSM功能正常， 符合预期结果
+Result: passed
+[2026-05-21 03:47:15] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:47:17] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:47:17] [Check] [info] Index: 2.2
+Description: 检查组播路由表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:47:17] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:47:20] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:47:20] [Check] [info] Index: 2.3
+Description: 检查组播路由表数量是打入的所有组播组数量正确， 符合预期结果
+Result: passed
+[2026-05-21 03:47:20] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:47:23] [GENERAL] [info] Custom check arguments set exp_str "List of 1 outgoing interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:47:23] [Check] [info] Index: 2.4
+Description: 检查组播转发表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:47:24] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:47:27] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries, 30 matched"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:47:27] [Check] [info] Index: 2.5
+Description: 检查组播转发表数量， 符合预期结果
+Result: passed
+[2026-05-21 03:47:27] [Step] [info] Index: 3
+Description: 步骤3: 5.3满规格大流量转发下频繁使能/去使能全局组播
+[2026-05-21 03:47:28] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:47:35] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:47:41] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:47:48] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:47:54] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:01] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:07] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:13] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:20] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:26] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:33] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:39] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:45] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:52] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:48:58] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:49:05] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:49:11] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:49:18] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:49:24] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:49:30] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:50:00] [GENERAL] [info] Custom check arguments set exp_str "Protocol: pim-ssm"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:50:00] [Check] [info] Index: 3.1
+Description: 检查PIM SSM功能正常， 符合预期结果
+Result: passed
+[2026-05-21 03:50:01] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:50:03] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:50:03] [Check] [info] Index: 3.2
+Description: 检查组播路由表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:50:03] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:50:05] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:50:05] [Check] [info] Index: 3.3
+Description: 检查组播路由表数量是打入的所有组播组数量正确， 符合预期结果
+Result: passed
+[2026-05-21 03:50:05] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:50:09] [GENERAL] [info] Custom check arguments set exp_str "List of 1 outgoing interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:50:09] [Check] [info] Index: 3.4
+Description: 检查组播转发表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:50:09] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:50:12] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries, 30 matched"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:50:12] [Check] [info] Index: 3.5
+Description: 检查组播转发表数量， 符合预期结果
+Result: passed
+[2026-05-21 03:50:12] [Step] [info] Index: 4
+Description: 步骤4: 5.7满规格大流量情况下，频繁配置删除和改变ssm policy
+[2026-05-21 03:50:14] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:50:19] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:50:25] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:50:30] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:50:35] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:50:41] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:50:46] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:50:51] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:50:57] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:02] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:07] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:13] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:18] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:23] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:29] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:34] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:39] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:45] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:50] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:51:55] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:52:24] [GENERAL] [info] Custom check arguments set exp_str "Protocol: pim-ssm"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:52:24] [Check] [info] Index: 4.1
+Description: 检查PIM SSM功能正常， 符合预期结果
+Result: passed
+[2026-05-21 03:52:25] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:52:27] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:52:27] [Check] [info] Index: 4.2
+Description: 检查组播路由表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:52:27] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:52:29] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:52:29] [Check] [info] Index: 4.3
+Description: 检查组播路由表数量是打入的所有组播组数量正确， 符合预期结果
+Result: passed
+[2026-05-21 03:52:30] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:52:33] [GENERAL] [info] Custom check arguments set exp_str "List of 1 outgoing interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:52:33] [Check] [info] Index: 4.4
+Description: 检查组播转发表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:52:33] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:52:36] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries, 30 matched"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:52:36] [Check] [info] Index: 4.5
+Description: 检查组播转发表数量， 符合预期结果
+Result: passed
+[2026-05-21 03:52:37] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:52:44] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:52:51] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:52:58] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:53:05] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:53:12] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:53:19] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:53:26] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:53:33] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:53:40] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:53:47] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:53:54] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:54:01] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:54:08] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:54:15] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:54:22] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:54:29] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:54:36] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:54:43] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:54:49] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:55:20] [GENERAL] [info] Custom check arguments set exp_str "Protocol: pim-ssm"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:55:20] [Check] [info] Index: 4.6
+Description: 检查PIM SSM功能正常， 符合预期结果
+Result: passed
+[2026-05-21 03:55:20] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:55:22] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:55:22] [Check] [info] Index: 4.7
+Description: 检查组播路由表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:55:23] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:55:25] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:55:25] [Check] [info] Index: 4.8
+Description: 检查组播路由表数量是打入的所有组播组数量正确， 符合预期结果
+Result: passed
+[2026-05-21 03:55:25] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:55:28] [GENERAL] [info] Custom check arguments set exp_str "List of 1 outgoing interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:55:28] [Check] [info] Index: 4.9
+Description: 检查组播转发表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:55:29] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:55:32] [GENERAL] [info] Custom check arguments set exp_str "Total 30 entries, 30 matched"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast forwarding-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:55:32] [Check] [info] Index: 4.10
+Description: 检查组播转发表数量， 符合预期结果
+Result: passed
+[2026-05-21 03:55:32] [Step] [info] Index: 5
+Description: 步骤5: 5.8超规格组播流量下PIM SSM功能正确性测试
+[2026-05-21 03:55:34] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:55:38] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：<H3C>return
+[2026-05-21 03:56:17] [GENERAL] [info] Custom check arguments set exp_str "Protocol: pim-ssm"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:56:17] [Check] [info] Index: 5.1
+Description: 检查PIM SSM功能正常， 符合预期结果
+Result: passed
+[2026-05-21 03:56:18] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:56:20] [GENERAL] [info] Custom check arguments set exp_str "List of 1 downstream interfaces"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 03:56:20] [Check] [info] Index: 5.2
+Description: 检查组播路由表正常， 符合预期结果
+Result: passed
+[2026-05-21 03:56:20] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:56:22] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:56:22] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 03:56:25] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:56:27] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:56:27] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 03:56:30] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:56:32] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:56:32] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 03:56:35] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:56:37] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:56:37] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 03:56:41] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:56:43] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:56:43] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 03:56:46] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:56:48] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:56:48] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-21 03:56:51] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:56:53] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:56:53] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-21 03:56:56] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:56:58] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:56:58] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-21 03:57:01] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:57:03] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:57:03] [GENERAL] [info] 等待3 秒后,进行第9 次重复检查
+[2026-05-21 03:57:07] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:57:09] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:57:09] [GENERAL] [info] 等待3 秒后,进行第10 次重复检查
+[2026-05-21 03:57:12] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-21 03:57:14] [GENERAL] [info] Custom check arguments set exp_str "Total 9 entries"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUTB Send "system-view
+                                display multicast routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 03:57:14] [Check] [info] Index: 5.3
+Description: 检查组播路由表数量是打入的所有组播组数量正确， 符合预期结果
+Result: failed
+[2026-05-21 03:57:14] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer"
+[2026-05-21 03:57:14] [GENERAL] [info] 测试调试信息：  screenInfo:
+     ^
+
+ % Wrong parameter found at '^' position.
+ Total 30 entries
+
+
+
+ 00001. (149.25.229.2, 225.0.0.1)
+
+       Uptime: 00:02:21
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00002. (149.25.229.2, 225.0.0.2)
+
+       Uptime: 00:02:55
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00003. (149.25.229.2, 225.0.0.3)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00004. (149.25.229.2, 225.0.0.4)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00005. (149.25.229.2, 225.0.0.5)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00006. (149.25.229.2, 225.0.0.6)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00007. (149.25.229.2, 225.0.0.7)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00008. (149.25.229.2, 225.0.0.8)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00009. (149.25.229.2, 225.0.0.9)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00010. (149.25.229.2, 225.0.0.10)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00011. (149.25.229.2, 225.0.0.11)
+
+       Uptime: 00:02:28
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00012. (149.25.229.2, 225.0.0.12)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00013. (149.25.229.2, 225.0.0.13)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00014. (149.25.229.2, 225.0.0.14)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00015. (149.25.229.2, 225.0.0.15)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00016. (149.25.229.2, 225.0.0.16)
+
+       Uptime: 00:02:28
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00017. (149.25.229.2, 225.0.0.17)
+
+       Uptime: 00:02:41
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00018. (149.25.229.2, 225.0.0.18)
+
+       Uptime: 00:02:34
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00019. (149.25.229.2, 225.0.0.19)
+
+       Uptime: 00:02:41
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00020. (149.25.229.2, 225.0.0.20)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00021. (149.25.229.2, 225.0.0.21)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00022. (149.25.229.2, 225.0.0.22)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00023. (149.25.229.2, 225.0.0.23)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00024. (149.25.229.2, 225.0.0.24)
+
+       Uptime: 00:02:21
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+               
+
+ 00025. (149.25.229.2, 225.0.0.25)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00026. (149.25.229.2, 225.0.0.26)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00027. (149.25.229.2, 225.0.0.27)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00028. (149.25.229.2, 225.0.0.28)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00029. (149.25.229.2, 225.0.0.29)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00030. (149.25.229.2, 225.0.0.30)
+
+       Uptime: 00:02:41
+
+       Upstream Interface: GigabitEthernet2/0/1
+[2026-05-21 03:57:14] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer:      ^
+
+ % Wrong parameter found at '^' position.
+ Total 30 entries
+
+
+
+ 00001. (149.25.229.2, 225.0.0.1)
+
+       Uptime: 00:02:21
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00002. (149.25.229.2, 225.0.0.2)
+
+       Uptime: 00:02:55
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00003. (149.25.229.2, 225.0.0.3)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00004. (149.25.229.2, 225.0.0.4)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00005. (149.25.229.2, 225.0.0.5)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00006. (149.25.229.2, 225.0.0.6)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00007. (149.25.229.2, 225.0.0.7)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00008. (149.25.229.2, 225.0.0.8)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00009. (149.25.229.2, 225.0.0.9)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+       List of 1 downstream interfaces
+
+           1: Vlan-interface2005 
+
+
+
+ 00010. (149.25.229.2, 225.0.0.10)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00011. (149.25.229.2, 225.0.0.11)
+
+       Uptime: 00:02:28
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00012. (149.25.229.2, 225.0.0.12)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00013. (149.25.229.2, 225.0.0.13)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00014. (149.25.229.2, 225.0.0.14)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00015. (149.25.229.2, 225.0.0.15)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00016. (149.25.229.2, 225.0.0.16)
+
+       Uptime: 00:02:28
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00017. (149.25.229.2, 225.0.0.17)
+
+       Uptime: 00:02:41
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00018. (149.25.229.2, 225.0.0.18)
+
+       Uptime: 00:02:34
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00019. (149.25.229.2, 225.0.0.19)
+
+       Uptime: 00:02:41
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00020. (149.25.229.2, 225.0.0.20)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00021. (149.25.229.2, 225.0.0.21)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00022. (149.25.229.2, 225.0.0.22)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00023. (149.25.229.2, 225.0.0.23)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00024. (149.25.229.2, 225.0.0.24)
+
+       Uptime: 00:02:21
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+               
+
+ 00025. (149.25.229.2, 225.0.0.25)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00026. (149.25.229.2, 225.0.0.26)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00027. (149.25.229.2, 225.0.0.27)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00028. (149.25.229.2, 225.0.0.28)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00029. (149.25.229.2, 225.0.0.29)
+
+       Uptime: 00:02:20
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+
+ 00030. (149.25.229.2, 225.0.0.30)
+
+       Uptime: 00:02:41
+
+       Upstream Interface: GigabitEthernet2/0/1
+
+
+exp_str: Total 9 entries
+[2026-05-21 03:57:14] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUTB cmd: system-view                                display multicast routing-table, screen: system-view     ^ % Wrong parameter found at '^' position.[H3C]} {::DUTB cmd: system-view                                display multicast routing-table, screen: display multicast routing-table Total 30 entries 00001. (149.25.229.2, 225.0.0.1)       Uptime: 00:02:21       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2005  00002. (149.25.229.2, 225.0.0.2)       Uptime: 00:02:55       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2005  00003. (149.25.229.2, 225.0.0.3)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2005  00004. (149.25.229.2, 225.0.0.4)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2005  00005. (149.25.229.2, 225.0.0.5)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2005  00006. (149.25.229.2, 225.0.0.6)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2005  00007. (149.25.229.2, 225.0.0.7)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2005  00008. (149.25.229.2, 225.0.0.8)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2005  00009. (149.25.229.2, 225.0.0.9)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1       List of 1 downstream interfaces           1: Vlan-interface2005  00010. (149.25.229.2, 225.0.0.10)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00011. (149.25.229.2, 225.0.0.11)       Uptime: 00:02:28       Upstream Interface: GigabitEthernet2/0/1 00012. (149.25.229.2, 225.0.0.12)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00013. (149.25.229.2, 225.0.0.13)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00014. (149.25.229.2, 225.0.0.14)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00015. (149.25.229.2, 225.0.0.15)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00016. (149.25.229.2, 225.0.0.16)       Uptime: 00:02:28       Upstream Interface: GigabitEthernet2/0/1 00017. (149.25.229.2, 225.0.0.17)       Uptime: 00:02:41       Upstream Interface: GigabitEthernet2/0/1 00018. (149.25.229.2, 225.0.0.18)       Uptime: 00:02:34       Upstream Interface: GigabitEthernet2/0/1 00019. (149.25.229.2, 225.0.0.19)       Uptime: 00:02:41       Upstream Interface: GigabitEthernet2/0/1 00020. (149.25.229.2, 225.0.0.20)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00021. (149.25.229.2, 225.0.0.21)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00022. (149.25.229.2, 225.0.0.22)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00023. (149.25.229.2, 225.0.0.23)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00024. (149.25.229.2, 225.0.0.24)       Uptime: 00:02:21       Upstream Interface: GigabitEthernet2/0/1                00025. (149.25.229.2, 225.0.0.25)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00026. (149.25.229.2, 225.0.0.26)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00027. (149.25.229.2, 225.0.0.27)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00028. (149.25.229.2, 225.0.0.28)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00029. (149.25.229.2, 225.0.0.29)       Uptime: 00:02:20       Upstream Interface: GigabitEthernet2/0/1 00030. (149.25.229.2, 225.0.0.30)       Uptime: 00:02:41       Upstream Interface: GigabitEthernet2/0/1[H3C]}
+[2026-05-21 03:57:14] [Check] [info] Index: 5.4
+Description: 检查组播转发表正常， 符合预期结果
+Result: skip
+[2026-05-21 03:57:14] [Check] [info] Index: 5.5
+Description: 检查组播转发表数量， 符合预期结果
+Result: skip
+[2026-05-21 03:57:15] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:57:22] [Device] [warning] DUTA ( DUTA ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:57:26] [Device] [warning] DUTA ( DUTA ) : 设备无法识别的命令：[H3C-Vlan-interface2004]undo port link-mode
+[2026-05-21 03:57:26] [Device] [warning] DUTA ( DUTA ) : 设备无法识别的命令：[H3C-Vlan-interface2004]y
+[2026-05-21 03:57:30] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 03:57:34] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C-Vlan-interface2005]undo port link-mode
+[2026-05-21 03:57:34] [Device] [warning] DUTB ( DUTB ) : 设备无法识别的命令：[H3C-Vlan-interface2005]y
+[2026-05-21 03:57:54] [GENERAL] [info] 逻辑设备 DUTA slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:57:54] [GENERAL] [info] 逻辑设备 DUTA slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:57:54] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:57:56] [GENERAL] [info] 逻辑设备 DUTA kernel信息无变化，通过检查。
+[2026-05-21 03:57:56] [GENERAL] [info] 逻辑设备 DUTA kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:57:56] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:58:00] [GENERAL] [info] 逻辑设备 DUTB slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:58:00] [GENERAL] [info] 逻辑设备 DUTB slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:58:00] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:58:01] [GENERAL] [info] 逻辑设备 DUTB kernel信息无变化，通过检查。
+[2026-05-21 03:58:01] [GENERAL] [info] 逻辑设备 DUTB kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:58:01] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:58:07] [GENERAL] [info] 
+[2026-05-21 03:58:07] [TestCase] [info] CHECK项执行时间: 167.857s
+[2026-05-21 03:58:07] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:58:07] [TestCase] [info] ERROR: 0
+WARNING: 149
+NOTICE: 0
+[2026-05-21 03:58:07] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:58:07] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:58:07] [Device] [info] 设备窗口日志:
+[2026-05-21 03:58:07] [Device] [info] DUTA: <a href="DUTA_231684_42044924_20260521034055.log" target="_blank">DUTA_231684_42044924_20260521034055</a><div>&nbsp;</div>
+DUTB: <a href="DUTB_231684_42044924_20260521034059.log" target="_blank">DUTB_231684_42044924_20260521034059</a><div>&nbsp;</div>
+[2026-05-21 03:58:07] [TestInstrument] [info] TestMaster: <a href="TestMaster_PIM-SSM_20.1.6.15.5.1_1_1_1_20260521034055.xml" target="_blank">TestMaster_PIM-SSM_20.1.6.15.5.1_1_1_1_20260521034055</a><div>&nbsp;</div>
+[2026-05-21 03:58:07] [GENERAL] [info] TestCase End

@@ -1,0 +1,1497 @@
+[2026-05-21 02:16:23] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:16:23] [TestCase] [info] Index: 20.1.5.5.2.32.1,20.1.5.5.2.32.2,20.1.5.5.2.32.3,20.1.5.5.2.32.4,20.1.5.5.2.32.5
+Title: ospf peer hold-max-cost duration测试
+Level: 3
+Weight: 5
+Module: OSPF
+Type: FUN
+Design: 验证： ospf peer hold-max-cost duration测试
+Author: x20695 2022-10-22
+Limitation: 使用于ComwareV7设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/154d3530/OSPF_20.1.5.5_6.topo/231684/30.1.5.05_OSPF/OSPF_20.1.5.5_2.32.1_robot_6.tcl
+[2026-05-21 02:16:23] [Topology] [info] Name: OSPF_20.1.5.5._6.topo
+Description: DUT    CmwV9Device
+RTB     CmwV9Device
+
+link1, RTB PORT1,  DUT PORT1, P2P
+Picture: ./topos/OSPF_20.1.5.5._6_20260521015010.png
+Map: DUT <===> DUT [10.144.41.150:20416]
+  PORT1 <----> GigabitEthernet2/0/0*
+RTB <===> RTB [10.144.41.150:20400]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 02:16:26] [Device] [info] RTB ( RTB ) : 登录设备 RTB_231684_42044465 成功！
+[2026-05-21 02:16:28] [Device] [info] RTB ( RTB ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:16:31] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231684_42044465 成功！
+[2026-05-21 02:16:32] [Device] [info] DUT ( DUT ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:16:32] [Device] [info] 设备版本信息:
+[2026-05-21 02:16:32] [Device] [info] RTB: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:16:35] [Step] [info] Index: 1
+Description: 步骤1: 1、建立DUT-DUT2组网，下发基本ospf配置建立邻居，DUT接口下配置ospf peer hold-max-cost duration 600000，震荡接口邻居重新建立full后600s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535
+[2026-05-21 02:16:41] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:16:41] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:16:41] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:16:44] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:16:45] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:16:45] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:16:48] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:16:48] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:16:48] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:16:52] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:16:52] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:16:52] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:16:55] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:16:55] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:16:55] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:16:59] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:16:59] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:16:59] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-21 02:17:02] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:02] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:02] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-21 02:17:06] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:06] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:06] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-21 02:17:09] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:10] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:10] [GENERAL] [info] 等待3 秒后,进行第9 次重复检查
+[2026-05-21 02:17:13] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:13] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:13] [GENERAL] [info] 等待3 秒后,进行第10 次重复检查
+[2026-05-21 02:17:16] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:17] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:17] [GENERAL] [info] 等待3 秒后,进行第11 次重复检查
+[2026-05-21 02:17:20] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:20] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:20] [GENERAL] [info] 等待3 秒后,进行第12 次重复检查
+[2026-05-21 02:17:23] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:24] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:24] [Check] [info] Index: 1.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: passed
+[2026-05-21 02:17:24] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:24] [GENERAL] [info] Custom check arguments set exp_str "Metric : 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:24] [Check] [info] Index: 1.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:25] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:25] [GENERAL] [info] Custom check arguments set exp_str "Cost: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:25] [Check] [info] Index: 1.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:26] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:26] [GENERAL] [info] Custom check arguments set exp_str "65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:26] [Check] [info] Index: 1.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:26] [Step] [info] Index: 2
+Description: 步骤2: 2、ospf下配置distribute bgp-ls上报bgpls，DUTprobe视图下display system internal  ospf link-state link可以查看到IGP metric: 65535；display system internal  bgp link-state link可以查看到IGP metric: 655353
+[2026-05-21 02:17:31] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-bgp-default-ls]system-view
+[2026-05-21 02:17:32] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  ospf link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:32] [Check] [info] Index: 2.1
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:32] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:17:33] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:33] [Check] [info] Index: 2.2
+Description: display system internal  bgp link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:33] [Step] [info] Index: 3
+Description: 步骤3: 3、600s内，DUT修改接口cost为1000，此时定时器未结束，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535
+[2026-05-21 02:17:35] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:35] [GENERAL] [info] Custom check arguments set exp_str "Metric : 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:35] [Check] [info] Index: 3.1
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:36] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:37] [GENERAL] [info] Custom check arguments set exp_str "Cost: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:37] [Check] [info] Index: 3.2
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:37] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:37] [GENERAL] [info] Custom check arguments set exp_str "65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:37] [Check] [info] Index: 3.3
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:37] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:38] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  ospf link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:38] [Check] [info] Index: 3.4
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:38] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:17:39] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:39] [Check] [info] Index: 3.5
+Description: display system internal  bgp link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:39] [Step] [info] Index: 4
+Description: 步骤4: 4、DUT接口下修改配置为ospf peer hold-max-cost duration 20000，此时定时器重新设置时间为20s，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；20s后，DUT上display ospf lsdb  router  self-originate可以查看Metric : 1000，display ospf可以查看到Cost: 1000，display ospf interface可以查看到接口cost为1000；
+[2026-05-21 02:17:42] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:42] [GENERAL] [info] Custom check arguments set exp_str "Metric : 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:42] [Check] [info] Index: 4.1
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:42] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:43] [GENERAL] [info] Custom check arguments set exp_str "Cost: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:43] [Check] [info] Index: 4.2
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:43] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:44] [GENERAL] [info] Custom check arguments set exp_str "65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:17:44] [Check] [info] Index: 4.3
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: passed
+[2026-05-21 02:17:44] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:44] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:44] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:17:47] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:48] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:48] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:17:51] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:51] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:51] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:17:54] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:55] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:55] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:17:58] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:17:58] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:17:58] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:18:02] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:02] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:02] [Check] [info] Index: 4.4
+Description: 20s后，DUT上display ospf lsdb  router  self-originate可以查看Metric : 1000， 符合预期结果
+Result: passed
+[2026-05-21 02:18:02] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:03] [GENERAL] [info] Custom check arguments set exp_str "Cost: 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:03] [Check] [info] Index: 4.5
+Description: display ospf可以查看到Cost: 1000， 符合预期结果
+Result: passed
+[2026-05-21 02:18:03] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:04] [GENERAL] [info] Custom check arguments set exp_str "1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:04] [Check] [info] Index: 4.6
+Description: display ospf interface可以查看到接口cost为1000；， 符合预期结果
+Result: passed
+[2026-05-21 02:18:04] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:05] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  ospf link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:05] [Check] [info] Index: 4.7
+Description: display system internal  ospf link-state link可以查看到IGP metric: 1000， 符合预期结果
+Result: passed
+[2026-05-21 02:18:05] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:18:06] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:06] [Check] [info] Index: 4.8
+Description: display system internal  bgp link-state link可以查看到IGP metric: 1000， 符合预期结果
+Result: passed
+[2026-05-21 02:18:06] [Step] [info] Index: 5
+Description: 步骤5: 5、配置恢复
+[2026-05-21 02:18:08] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:09] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1
+                                <exclude>65535
+                                <exclude>1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:09] [Check] [info] Index: 5.1
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 1， 符合预期结果
+Result: passed
+[2026-05-21 02:18:09] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:10] [GENERAL] [info] Custom check arguments set exp_str "Cost: 1"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:10] [Check] [info] Index: 5.2
+Description: display ospf可以查看到Cost: 1， 符合预期结果
+Result: passed
+[2026-05-21 02:18:10] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:11] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 1
+                                <exclude>IGP metric: 65535
+                                <exclude>IGP metric: 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  ospf link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:11] [Check] [info] Index: 5.3
+Description: display system internal  ospf link-state link可以查看到IGP metric: 1， 符合预期结果
+Result: passed
+[2026-05-21 02:18:11] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:18:12] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 1
+                                <exclude>IGP metric: 65535
+                                <exclude>IGP metric: 1000"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:12] [Check] [info] Index: 5.4
+Description: display system internal  bgp link-state link可以查看到IGP metric: 1， 符合预期结果
+Result: passed
+[2026-05-21 02:18:12] [Step] [info] Index: 6
+Description: 步骤1: 1、建立DUT-DUT2组网，下发基本ospf配置建立邻居，DUT接口下配置ospf peer hold-max-cost duration 20000，震荡接口邻居重新建立full后20s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；20s后DUT上display ospf lsdb  router  self-originate可以查看Metric : 1，display ospf可以查看到Cost: 1，display ospf interface可以查看到接口cost为1
+[2026-05-21 02:18:16] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:16] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:16] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:18:20] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:20] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:20] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:18:23] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:23] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:23] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:18:27] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:27] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:27] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:18:30] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:31] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:31] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:18:34] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:34] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:34] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-21 02:18:37] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:38] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:38] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-21 02:18:41] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:41] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:41] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-21 02:18:44] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:45] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:45] [GENERAL] [info] 等待3 秒后,进行第9 次重复检查
+[2026-05-21 02:18:48] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:48] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:48] [GENERAL] [info] 等待3 秒后,进行第10 次重复检查
+[2026-05-21 02:18:51] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:52] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:52] [GENERAL] [info] 等待3 秒后,进行第11 次重复检查
+[2026-05-21 02:18:55] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:55] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:18:55] [GENERAL] [info] 等待3 秒后,进行第12 次重复检查
+[2026-05-21 02:18:59] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:59] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:59] [Check] [info] Index: 6.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: passed
+[2026-05-21 02:18:59] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:18:59] [GENERAL] [info] Custom check arguments set exp_str "Metric : 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:18:59] [Check] [info] Index: 6.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:19:00] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:01] [GENERAL] [info] Custom check arguments set exp_str "Cost: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:19:01] [Check] [info] Index: 6.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:19:01] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:01] [GENERAL] [info] Custom check arguments set exp_str "65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:19:01] [Check] [info] Index: 6.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: passed
+[2026-05-21 02:19:02] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:02] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:02] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:19:05] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:05] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:05] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:19:09] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:09] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:09] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:19:12] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:13] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:13] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:19:16] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:16] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:16] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:19:19] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:20] [GENERAL] [info] Custom check arguments set exp_str "Metric : 1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:19:20] [Check] [info] Index: 6.5
+Description: 20s后，DUT上display ospf lsdb  router  self-originate可以查看Metric : 1， 符合预期结果
+Result: passed
+[2026-05-21 02:19:20] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:21] [GENERAL] [info] Custom check arguments set exp_str "Cost: 1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:19:21] [Check] [info] Index: 6.6
+Description: display ospf可以查看到Cost: 1， 符合预期结果
+Result: passed
+[2026-05-21 02:19:21] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:22] [GENERAL] [info] Custom check arguments set exp_str "1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:19:22] [Check] [info] Index: 6.7
+Description: display ospf interface可以查看到接口cost为1；， 符合预期结果
+Result: passed
+[2026-05-21 02:19:22] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:22] [GENERAL] [info] Custom check arguments set exp_str "<exclude>IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  ospf link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:19:22] [Check] [info] Index: 6.8
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:19:23] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:19:24] [GENERAL] [info] Custom check arguments set exp_str "<exclude>IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:19:24] [Check] [info] Index: 6.9
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:19:24] [Step] [info] Index: 7
+Description: 步骤3: 3、DUT接口下配置ospf peer hold-max-cost duration 1000000，震荡接口邻居重新建立full后，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；shutdown DUT接口，DUT上display ospf可以查看到Cost: 1，display ospf interface可以查看到接口cost为1
+[2026-05-21 02:19:28] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:28] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:28] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:19:31] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:32] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:32] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:19:35] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:35] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:35] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:19:39] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:39] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:39] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:19:42] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:42] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:42] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:19:46] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:46] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:46] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-21 02:19:49] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:50] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:50] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-21 02:19:53] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:53] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:53] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-21 02:19:56] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:19:57] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:19:57] [GENERAL] [info] 等待3 秒后,进行第9 次重复检查
+[2026-05-21 02:20:00] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:00] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:00] [GENERAL] [info] 等待3 秒后,进行第10 次重复检查
+[2026-05-21 02:20:03] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:04] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:04] [GENERAL] [info] 等待3 秒后,进行第11 次重复检查
+[2026-05-21 02:20:07] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:07] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:07] [GENERAL] [info] 等待3 秒后,进行第12 次重复检查
+[2026-05-21 02:20:11] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:11] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:20:11] [Check] [info] Index: 7.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: passed
+[2026-05-21 02:20:11] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:12] [GENERAL] [info] Custom check arguments set exp_str "Metric : 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:20:12] [Check] [info] Index: 7.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:20:12] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:13] [GENERAL] [info] Custom check arguments set exp_str "Cost: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:20:13] [Check] [info] Index: 7.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:20:13] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:13] [GENERAL] [info] Custom check arguments set exp_str "65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:20:13] [Check] [info] Index: 7.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: passed
+[2026-05-21 02:20:15] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:16] [GENERAL] [info] Custom check arguments set exp_str "Cost: 1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:20:16] [Check] [info] Index: 7.5
+Description: display ospf可以查看到Cost: 1， 符合预期结果
+Result: passed
+[2026-05-21 02:20:16] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:17] [GENERAL] [info] Custom check arguments set exp_str "1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:20:17] [Check] [info] Index: 7.6
+Description: display ospf interface可以查看到接口cost为1；， 符合预期结果
+Result: passed
+[2026-05-21 02:20:17] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:18] [GENERAL] [info] Custom check arguments set exp_str "<exclude>IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  ospf link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:20:18] [Check] [info] Index: 7.7
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:20:18] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:20:19] [GENERAL] [info] Custom check arguments set exp_str "<exclude>IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:20:19] [Check] [info] Index: 7.8
+Description: display system internal  bgp link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:20:19] [Step] [info] Index: 8
+Description: 步骤4: 4、DUT接口下配置ospf peer hold-max-cost duration 1000000，震荡接口邻居重新建立full后，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；DUT接口下去配置ospf peer hold-max-cost duration，DUT上display ospf可以查看到Cost: 1，display ospf interface可以查看到接口cost为1
+[2026-05-21 02:20:21] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:21] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:22] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:20:25] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:25] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:25] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:20:28] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:29] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:29] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:20:32] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:32] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:32] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:20:35] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:36] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:36] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:20:39] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:39] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:39] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-21 02:20:43] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:43] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:43] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-21 02:20:46] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:46] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:46] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-21 02:20:50] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:50] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:50] [GENERAL] [info] 等待3 秒后,进行第9 次重复检查
+[2026-05-21 02:20:53] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:54] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:54] [GENERAL] [info] 等待3 秒后,进行第10 次重复检查
+[2026-05-21 02:20:57] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:20:57] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:20:57] [GENERAL] [info] 等待3 秒后,进行第11 次重复检查
+[2026-05-21 02:21:00] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:01] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:01] [GENERAL] [info] 等待3 秒后,进行第12 次重复检查
+[2026-05-21 02:21:04] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:04] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:04] [GENERAL] [info] 等待3 秒后,进行第13 次重复检查
+[2026-05-21 02:21:08] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:08] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:21:08] [Check] [info] Index: 8.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: passed
+[2026-05-21 02:21:08] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:08] [GENERAL] [info] Custom check arguments set exp_str "Metric : 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:21:08] [Check] [info] Index: 8.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:21:09] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:10] [GENERAL] [info] Custom check arguments set exp_str "Cost: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:21:10] [Check] [info] Index: 8.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:21:10] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:10] [GENERAL] [info] Custom check arguments set exp_str "65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:21:10] [Check] [info] Index: 8.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: passed
+[2026-05-21 02:21:12] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:13] [GENERAL] [info] Custom check arguments set exp_str "Cost: 1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:21:13] [Check] [info] Index: 8.5
+Description: display ospf可以查看到Cost: 1， 符合预期结果
+Result: passed
+[2026-05-21 02:21:13] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:13] [GENERAL] [info] Custom check arguments set exp_str "1
+                                <exclude>65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:21:13] [Check] [info] Index: 8.6
+Description: display ospf interface可以查看到接口cost为1；， 符合预期结果
+Result: passed
+[2026-05-21 02:21:14] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:14] [GENERAL] [info] Custom check arguments set exp_str "<exclude>IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  ospf link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:21:14] [Check] [info] Index: 8.7
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:21:15] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:21:15] [GENERAL] [info] Custom check arguments set exp_str "<exclude>IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:21:15] [Check] [info] Index: 8.8
+Description: display system internal  bgp link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:21:15] [Step] [info] Index: 9
+Description: 步骤5: 5、配置恢复
+[2026-05-21 02:21:18] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 9!No check of this step will be implement!
+[2026-05-21 02:21:18] [Step] [info] Index: 10
+Description: 步骤1: 1、五建立DUT-DUT2组网，下发基本ospf配置建立广播网邻居，DUT接口下配置ospf peer hold-max-cost duration 30000，震荡接口邻居重新建立full后30s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；
+[2026-05-21 02:21:22] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:23] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:23] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:21:26] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:26] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:26] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:21:30] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:30] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:30] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:21:33] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:34] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:34] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:21:37] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:37] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:37] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:21:40] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:41] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:41] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-21 02:21:44] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:44] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:44] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-21 02:21:48] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:48] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:48] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-21 02:21:51] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:51] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:51] [GENERAL] [info] 等待3 秒后,进行第9 次重复检查
+[2026-05-21 02:21:55] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:55] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:55] [GENERAL] [info] 等待3 秒后,进行第10 次重复检查
+[2026-05-21 02:21:58] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:21:58] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:21:58] [GENERAL] [info] 等待3 秒后,进行第11 次重复检查
+[2026-05-21 02:22:02] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:02] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:22:02] [GENERAL] [info] 等待3 秒后,进行第12 次重复检查
+[2026-05-21 02:22:05] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:06] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:06] [Check] [info] Index: 10.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: passed
+[2026-05-21 02:22:06] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:06] [GENERAL] [info] Custom check arguments set exp_str "Metric : 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:06] [Check] [info] Index: 10.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:22:06] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:07] [GENERAL] [info] Custom check arguments set exp_str "Cost: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:07] [Check] [info] Index: 10.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:22:08] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:08] [GENERAL] [info] Custom check arguments set exp_str "65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:08] [Check] [info] Index: 10.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: passed
+[2026-05-21 02:22:08] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:09] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  ospf link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:09] [Check] [info] Index: 10.5
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:22:09] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:22:10] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:10] [Check] [info] Index: 10.6
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:22:10] [Step] [info] Index: 11
+Description: 步骤2: 2、修改ospf为p2p邻居，邻居重新建立full后30s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；
+[2026-05-21 02:22:14] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:14] [GENERAL] [info] Custom check arguments set exp_str "Full"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display  ospf 3000 peer"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:14] [Check] [info] Index: 11.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: passed
+[2026-05-21 02:22:14] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:30] [GENERAL] [info] Custom check arguments set exp_str "Metric : 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 lsdb  router  self-originate"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:30] [Check] [info] Index: 11.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:22:30] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:31] [GENERAL] [info] Custom check arguments set exp_str "Cost: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:31] [Check] [info] Index: 11.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:22:31] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:32] [GENERAL] [info] Custom check arguments set exp_str "65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                display ospf 3000 interface"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:32] [Check] [info] Index: 11.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: passed
+[2026-05-21 02:22:32] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-21 02:22:33] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  ospf link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:22:33] [Check] [info] Index: 11.5
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: passed
+[2026-05-21 02:22:33] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:22:33] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:22:33] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:22:37] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:22:37] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:22:37] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:22:41] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:22:41] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:22:41] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:22:44] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:22:45] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:22:45] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:22:48] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:22:49] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:22:49] [GENERAL] [info] 等待3 秒后,进行第5 次重复检查
+[2026-05-21 02:22:52] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:22:53] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:22:53] [GENERAL] [info] 等待3 秒后,进行第6 次重复检查
+[2026-05-21 02:22:56] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:22:57] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:22:57] [GENERAL] [info] 等待3 秒后,进行第7 次重复检查
+[2026-05-21 02:23:00] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:23:01] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:23:01] [GENERAL] [info] 等待3 秒后,进行第8 次重复检查
+[2026-05-21 02:23:04] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:23:04] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:23:04] [GENERAL] [info] 等待3 秒后,进行第9 次重复检查
+[2026-05-21 02:23:08] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:23:08] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:23:08] [GENERAL] [info] 等待3 秒后,进行第10 次重复检查
+[2026-05-21 02:23:11] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-21 02:23:12] [GENERAL] [info] Custom check arguments set exp_str "IGP metric: 65535"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT Send "system-view
+                                probe
+                                display system internal  bgp link-state link"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:23:12] [Check] [info] Index: 11.6
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: failed
+[2026-05-21 02:23:12] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer"
+[2026-05-21 02:23:12] [GENERAL] [info] 测试调试信息：  screenInfo:
+           ^
+
+ % Unrecognized command found at '^' position.
+
+
+Link-state information: Link, count: 2
+
+  Public VRF, MT-ID: 0, OSPF instance ID: 0, link count: 2
+
+    OSPF p2p:
+
+    Local node: Router ID 10.0.0.2, Area ID 0.0.0.0
+
+    Remote node: Router ID 10.0.0.1, Area ID 0.0.0.0
+
+    Local address: 211.1.1.2
+
+    Remote address: 211.1.1.1
+
+    Topology ID: 0
+
+      Link source: ProcID 3000
+
+        IGP metric: 1
+
+    OSPF p2p:
+
+    Local node: Router ID 10.0.0.1, Area ID 0.0.0.0
+
+    Remote node: Router ID 10.0.0.2, Area ID 0.0.0.0
+
+    Local address: 211.1.1.1
+
+    Remote address: 211.1.1.2
+
+    Topology ID: 0
+
+      Link source: ProcID 3000
+
+        IGP metric: 1
+[2026-05-21 02:23:12] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer:            ^
+
+ % Unrecognized command found at '^' position.
+
+
+Link-state information: Link, count: 2
+
+  Public VRF, MT-ID: 0, OSPF instance ID: 0, link count: 2
+
+    OSPF p2p:
+
+    Local node: Router ID 10.0.0.2, Area ID 0.0.0.0
+
+    Remote node: Router ID 10.0.0.1, Area ID 0.0.0.0
+
+    Local address: 211.1.1.2
+
+    Remote address: 211.1.1.1
+
+    Topology ID: 0
+
+      Link source: ProcID 3000
+
+        IGP metric: 1
+
+    OSPF p2p:
+
+    Local node: Router ID 10.0.0.1, Area ID 0.0.0.0
+
+    Remote node: Router ID 10.0.0.2, Area ID 0.0.0.0
+
+    Local address: 211.1.1.1
+
+    Remote address: 211.1.1.2
+
+    Topology ID: 0
+
+      Link source: ProcID 3000
+
+        IGP metric: 1
+exp_str: IGP metric: 65535
+[2026-05-21 02:23:12] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT cmd: system-view                                probe                                display system internal  bgp link-state link, screen: system-view           ^ % Unrecognized command found at '^' position.[H3C-probe]} {::DUT cmd: system-view                                probe                                display system internal  bgp link-state link, screen: probe[H3C-probe]} {::DUT cmd: system-view                                probe                                display system internal  bgp link-state link, screen: display system internal  bgp link-state linkLink-state information: Link, count: 2  Public VRF, MT-ID: 0, OSPF instance ID: 0, link count: 2    OSPF p2p:    Local node: Router ID 10.0.0.2, Area ID 0.0.0.0    Remote node: Router ID 10.0.0.1, Area ID 0.0.0.0    Local address: 211.1.1.2    Remote address: 211.1.1.1    Topology ID: 0      Link source: ProcID 3000        IGP metric: 1    OSPF p2p:    Local node: Router ID 10.0.0.1, Area ID 0.0.0.0    Remote node: Router ID 10.0.0.2, Area ID 0.0.0.0    Local address: 211.1.1.1    Remote address: 211.1.1.2    Topology ID: 0      Link source: ProcID 3000        IGP metric: 1[H3C-probe]}
+[2026-05-21 02:23:12] [Step] [info] Index: 12
+Description: 步骤3: 3、修改ospf为p2mp邻居，邻居重新建立full后30s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；
+[2026-05-21 02:23:17] [Check] [info] Index: 12.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: skip
+[2026-05-21 02:23:17] [Check] [info] Index: 12.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:18] [Check] [info] Index: 12.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:18] [Check] [info] Index: 12.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:18] [Check] [info] Index: 12.5
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:18] [Check] [info] Index: 12.6
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:18] [Step] [info] Index: 13
+Description: 步骤4: 4、修改ospf为nbma邻居，邻居重新建立full后30s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；
+[2026-05-21 02:23:22] [Check] [info] Index: 13.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: skip
+[2026-05-21 02:23:22] [Check] [info] Index: 13.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:22] [Check] [info] Index: 13.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:22] [Check] [info] Index: 13.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:22] [Check] [info] Index: 13.5
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:22] [Check] [info] Index: 13.6
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:22] [Step] [info] Index: 14
+Description: 步骤5: 5、配置恢复
+[2026-05-21 02:23:28] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 14!No check of this step will be implement!
+[2026-05-21 02:23:28] [Step] [info] Index: 15
+Description: 步骤1: 1、建立DUT-DUT2组网，下发基本ospf配置建立骨干网区域邻居，DUT接口下配置ospf peer hold-max-cost duration 30000，震荡接口邻居重新建立full后30s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；
+[2026-05-21 02:23:32] [Check] [info] Index: 15.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: skip
+[2026-05-21 02:23:32] [Check] [info] Index: 15.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:32] [Check] [info] Index: 15.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:32] [Check] [info] Index: 15.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:32] [Check] [info] Index: 15.5
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:32] [Check] [info] Index: 15.6
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:32] [Step] [info] Index: 16
+Description: 步骤2: 2、修改ospf为非骨干网区域邻居，邻居重新建立full后30s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；
+[2026-05-21 02:23:38] [Check] [info] Index: 16.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: skip
+[2026-05-21 02:23:38] [Check] [info] Index: 16.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:38] [Check] [info] Index: 16.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:38] [Check] [info] Index: 16.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:38] [Check] [info] Index: 16.5
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:38] [Check] [info] Index: 16.6
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:38] [Step] [info] Index: 17
+Description: 步骤3: 3、修改ospf为stub区域邻居，邻居重新建立full后30s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；
+[2026-05-21 02:23:42] [Check] [info] Index: 17.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: skip
+[2026-05-21 02:23:42] [Check] [info] Index: 17.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:42] [Check] [info] Index: 17.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:42] [Check] [info] Index: 17.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:42] [Check] [info] Index: 17.5
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:42] [Check] [info] Index: 17.6
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:42] [Step] [info] Index: 18
+Description: 步骤4: 4、修改ospf为nssa区域邻居，邻居重新建立full后30s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；
+[2026-05-21 02:23:47] [Check] [info] Index: 18.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: skip
+[2026-05-21 02:23:47] [Check] [info] Index: 18.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:47] [Check] [info] Index: 18.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:47] [Check] [info] Index: 18.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:47] [Check] [info] Index: 18.5
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:47] [Check] [info] Index: 18.6
+Description: display system internal  ospf link-state link可以查看到IGP metric: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:23:47] [Step] [info] Index: 19
+Description: 步骤5: 5、配置恢复
+[2026-05-21 02:23:53] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 19!No check of this step will be implement!
+[2026-05-21 02:23:53] [Step] [info] Index: 20
+Description: 步骤1: 1、建立DUT-DUT2组网，下发多实例ospf配置建立邻居，DUT接口下配置ospf peer hold-max-cost duration 600000，震荡接口邻居重新建立full后600s内，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535
+[2026-05-21 02:24:01] [Check] [info] Index: 20.1
+Description: DUT查看与RTB邻居建立成功， 符合预期结果
+Result: skip
+[2026-05-21 02:24:01] [Check] [info] Index: 20.2
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:24:01] [Check] [info] Index: 20.3
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:24:01] [Check] [info] Index: 20.4
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: skip
+[2026-05-21 02:24:01] [Step] [info] Index: 21
+Description: 步骤2: 2、600s内，DUT修改接口cost为1000，此时定时器未结束，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535
+[2026-05-21 02:24:03] [Check] [info] Index: 21.1
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:24:03] [Check] [info] Index: 21.2
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:24:03] [Check] [info] Index: 21.3
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: skip
+[2026-05-21 02:24:03] [Step] [info] Index: 22
+Description: 步骤3: 3、DUT接口下修改配置为ospf peer hold-max-cost duration 20000，此时定时器重新设置时间为20s，DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535，display ospf可以查看到Cost: 65535，display ospf interface可以查看到接口cost为65535；20s后，DUT上display ospf lsdb  router  self-originate可以查看Metric : 1000，display ospf可以查看到Cost: 1000，display ospf interface可以查看到接口cost为1000；
+[2026-05-21 02:24:05] [Check] [info] Index: 22.1
+Description: DUT上display ospf lsdb  router  self-originate可以查看Metric : 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:24:05] [Check] [info] Index: 22.2
+Description: display ospf可以查看到Cost: 65535， 符合预期结果
+Result: skip
+[2026-05-21 02:24:05] [Check] [info] Index: 22.3
+Description: display ospf interface可以查看到接口cost为65535， 符合预期结果
+Result: skip
+[2026-05-21 02:24:05] [Check] [info] Index: 22.4
+Description: 20s后，DUT上display ospf lsdb  router  self-originate可以查看Metric : 1000， 符合预期结果
+Result: skip
+[2026-05-21 02:24:05] [Check] [info] Index: 22.5
+Description: display ospf可以查看到Cost: 1000， 符合预期结果
+Result: skip
+[2026-05-21 02:24:05] [Check] [info] Index: 22.6
+Description: display ospf interface可以查看到接口cost为1000；， 符合预期结果
+Result: skip
+[2026-05-21 02:24:05] [Step] [info] Index: 23
+Description: 步骤4: 4、配置恢复
+[2026-05-21 02:24:09] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:24:12] [Device] [warning] RTB ( RTB ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:24:19] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 23!No check of this step will be implement!
+[2026-05-21 02:24:24] [GENERAL] [info] 逻辑设备 RTB slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:24:24] [GENERAL] [info] 逻辑设备 RTB slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:24:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:24:26] [GENERAL] [info] 逻辑设备 RTB kernel信息无变化，通过检查。
+[2026-05-21 02:24:26] [GENERAL] [info] 逻辑设备 RTB kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:24:26] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:24:31] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:24:31] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:24:31] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:24:32] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-21 02:24:32] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:24:32] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:24:38] [GENERAL] [info] 
+[2026-05-21 02:24:38] [TestCase] [info] CHECK项执行时间: 355.023s
+[2026-05-21 02:24:38] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:24:38] [TestCase] [info] ERROR: 0
+WARNING: 143
+NOTICE: 4
+[2026-05-21 02:24:38] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:24:38] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:24:38] [Device] [info] 设备窗口日志:
+[2026-05-21 02:24:38] [Device] [info] RTB: <a href="RTB_231684_42044465_20260521021623.log" target="_blank">RTB_231684_42044465_20260521021623</a><div>&nbsp;</div>
+DUT: <a href="DUT_231684_42044465_20260521021628.log" target="_blank">DUT_231684_42044465_20260521021628</a><div>&nbsp;</div>
+[2026-05-21 02:24:38] [TestInstrument] [info] TestMaster: <a href="TestMaster_OSPF_20.1.5.5_2.32.1_robot_6_20260521021623.xml" target="_blank">TestMaster_OSPF_20.1.5.5_2.32.1_robot_6_20260521021623</a><div>&nbsp;</div>
+[2026-05-21 02:24:38] [GENERAL] [info] TestCase End

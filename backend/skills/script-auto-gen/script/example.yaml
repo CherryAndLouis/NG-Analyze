@@ -1,0 +1,61 @@
+# =====================================================================
+# 原子动作：验证 OSPF 邻居状态
+# 描述：在指定接口上启用OSPF，并验证其是否与对端成功建立 Full 状态
+# =====================================================================
+
+# 1. 输入契约 (Schema 定义)
+# 作用：供上层 Python 引擎 (如 Pydantic) 进行参数校验，防止大模型乱传参数
+schema:
+  name: verify_ospf_neighbor
+  parameters:
+    process_id:
+      type: int
+      required: true
+      description: "OSPF 进程号"
+    area_id:
+      type: string
+      required: true
+      default: "0.0.0.0"
+    interface_name:
+      type: string
+      required: true
+      description: "例如 GigabitEthernet1/0/1"
+    expected_state:
+      type: string
+      required: false
+      default: "Full"
+    timeout:
+      type: int
+      required: false
+      default: 10
+
+# 2. 执行步骤 (Tasks)
+# 作用：严格控制设备视图的切换和命令的下发顺序
+tasks:
+  - name: "进入系统视图并配置 OSPF"
+    action: send_cmd
+    commands:
+      - "system-view"
+      - "ospf {{ process_id }}"
+      - "area {{ area_id }}"
+      - "quit"
+      - "interface {{ interface_name }}"
+      - "ospf enable {{ process_id }} area {{ area_id }}"
+      - "return" # 无论在哪，退回用户视图
+
+  - name: "等待协议报文交互"
+    action: wait
+    time: "{{ timeout }}"
+
+# 3. 状态断言 (Assertions)
+# 作用：不仅检查命令是否敲对，更要检查网络状态机的最终真实结果
+assertions:
+  - name: "检查 OSPF 邻居状态表"
+    action: check_cmd
+    cmd: "display ospf peer interface {{ interface_name }}"
+    # 工业级做法：使用正则捕获关键状态，避免被其他干扰信息误导
+    expect_match: 
+      - "State\\s*:\\s*{{ expected_state }}"
+    is_strict: false
+    stop_max_attempt: 3
+    wait_fixed: 2 

@@ -1,0 +1,322 @@
+[2026-05-21 01:44:47] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:44:47] [TestCase] [info] Index: 20.1.12.45.2.7.5
+Title: 隧道下应用质量探测ipv4隧道下对应多个TTE
+Level: 3
+Weight: 5
+Module: inqa
+Type: FUN
+Design: 隧道下应用质量探测ipv4隧道下对应多个TTE
+Author: cairukun 16349 2021.09.09
+Limitation: CmwV7Device
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/d889368c/INQA_20.1.12.45_12.topo.MIRROR_2/231684/30.1.12.45_INQA/INQA_20.1.12.45.2.7.5_1_1_12.tcl
+[2026-05-21 01:44:47] [Topology] [info] Name: INQA_20.1.12.45_12.topo
+Description: DUT1        CmwV9Device
+		DUT2 	    CmwV9Device
+		DUT3        CmwV9Device
+		SMB         TestInstrument
+
+		link1, DUT1 PORT1, DUT2 PORT1, P2P
+		link2, DUT2 PORT2, DUT3 PORT2, P2P
+		link3, DUT1 PORT2, SMB PORT1, P2P
+		link4, DUT3 PORT1, SMB PORT2, P2P
+Picture: ./topos/INQA_20.1.12.45_12_20260521012742.png
+Map: DUT1 <===> DUT3 [10.144.42.21:20528]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+DUT2 <===> DUT2 [10.144.42.21:20560]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/0*
+DUT3 <===> DUT1 [10.144.42.21:20544]
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT1 <----> GigabitEthernet2/0/1*
+SMB <===> TestMaster_42_22 [10.144.42.22]
+  PORT1 <----> GigabitEthernet0/0/2/C*
+  PORT2 <----> GigabitEthernet0/0/10/C*
+
+Alias: 
+[2026-05-21 01:44:51] [Device] [info] DUT3 ( DUT1 ) : 登录设备 DUT1_231684_42043990 成功！
+[2026-05-21 01:44:52] [Device] [info] DUT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:44:56] [Device] [info] DUT1 ( DUT3 ) : 登录设备 DUT3_231684_42043990 成功！
+[2026-05-21 01:44:57] [Device] [info] DUT1 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:45:01] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42043990 成功！
+[2026-05-21 01:45:02] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 01:45:02] [Device] [info] 设备版本信息:
+[2026-05-21 01:45:02] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:45:02] [TestCase] [info] Execute: <a href="INQA_20.1.12.45_setup_12_20260521012741.xml" target="_blank"> INQA_20.1.12.45_setup_12.tcl</a>
+Result: --
+[2026-05-21 01:45:02] [Step] [info] Index: 1
+Description: 环境检查
+[2026-05-21 01:45:18] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr-GigabitEthernet2/0/1]y
+[2026-05-21 01:45:42] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]dis rir sdwan  session-statistics  tunnel 2
+[2026-05-21 01:45:44] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]interface tunnel 2
+[2026-05-21 01:45:44] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]service  slot  2
+[2026-05-21 01:45:44] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]y
+[2026-05-21 01:45:44] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]interface tunnel 3
+[2026-05-21 01:45:45] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]service  slot  2
+[2026-05-21 01:45:45] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]y
+[2026-05-21 01:45:45] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]interface tunnel 22
+[2026-05-21 01:45:45] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]service  slot  2
+[2026-05-21 01:45:46] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]y
+[2026-05-21 01:45:46] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]interface tunnel 23
+[2026-05-21 01:45:46] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]service  slot  2
+[2026-05-21 01:45:46] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]y
+[2026-05-21 01:45:48] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]interface tunnel 2
+[2026-05-21 01:45:48] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]service  slot  2
+[2026-05-21 01:45:48] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]y
+[2026-05-21 01:45:48] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]interface tunnel 22
+[2026-05-21 01:45:49] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]service  slot  2
+[2026-05-21 01:45:49] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]y
+[2026-05-21 01:45:50] [GENERAL] [info] Custom check arguments set _a1 [DUT1 CheckConfig -command "ping -c 1 -a $addr(DUT1,PORT1)  $addr(DUT3,PORT2)" -include {1 packet&#92;(s&#92;) received}   -checkreturn log1]		
+		set _a2 [DUT1 CheckConfig -command "ping ipv6 -c 1 -a  $addr6(DUT1,PORT1)  $addr6(DUT3,PORT2)" -include {1 packet&#92;(s&#92;) received} -checkreturn log2]
+		expr $_a1 == 1 && $_a2 == 1 passed!
+[2026-05-21 01:45:50] [Check] [info] Index: 1.1
+Description: 公网互通
+Result: passed
+[2026-05-21 01:45:50] [GENERAL] [info] Custom check arguments set _a1 [DUT1 CheckConfig -command "display ntp status" -include {synchronized}   -checkreturn log1]
+		expr $_a1 == 1 passed!
+[2026-05-21 01:45:50] [Check] [info] Index: 1.2
+Description: ntp同步
+Result: passed
+[2026-05-21 01:45:50] [GENERAL] [info] Custom check arguments set _a1 [DUT3 CheckConfig -command "display sdwan peer-connection status" -include {Connected}   -checkreturn log1]
+		expr $_a1 == 1 passed!
+[2026-05-21 01:45:50] [Check] [info] Index: 1.3
+Description: tls建立
+Result: passed
+[2026-05-21 01:45:51] [GENERAL] [info] Custom check arguments set _a1 [DUT1 CheckConfig -command "display sdwan tte connection" -include {(Status: Reachable.*){4}}   -checkreturn log1]
+		expr $_a1 == 1 failed!
+[2026-05-21 01:45:51] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 01:45:54] [GENERAL] [info] Custom check arguments set _a1 [DUT1 CheckConfig -command "display sdwan tte connection" -include {(Status: Reachable.*){4}}   -checkreturn log1]
+		expr $_a1 == 1 failed!
+[2026-05-21 01:45:54] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 01:45:57] [GENERAL] [info] Custom check arguments set _a1 [DUT1 CheckConfig -command "display sdwan tte connection" -include {(Status: Reachable.*){4}}   -checkreturn log1]
+		expr $_a1 == 1 failed!
+[2026-05-21 01:45:57] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 01:46:01] [GENERAL] [info] Custom check arguments set _a1 [DUT1 CheckConfig -command "display sdwan tte connection" -include {(Status: Reachable.*){4}}   -checkreturn log1]
+		expr $_a1 == 1 failed!
+[2026-05-21 01:46:01] [Check] [info] Index: 1.4
+Description: tte建立
+Result: failed
+[2026-05-21 01:46:01] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "log1:$log1 &#92;n "; PUTSINFO "$_a1";
+[2026-05-21 01:46:01] [GENERAL] [info] 测试调试信息：  log1:Number of connections: 0
+[2026-05-21 01:46:01] [GENERAL] [info] 测试调试信息：  0
+[2026-05-21 01:46:01] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+_a1: 0
+[2026-05-21 01:46:01] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display sdwan tte connection, screen: display sdwan tte connectionNumber of connections: 0[rr]}
+[2026-05-21 01:46:01] [Check] [info] Index: 1.5
+Description: bgp邻居建立
+Result: skip
+[2026-05-21 01:46:01] [Check] [info] Index: 1.6
+Description: 私网互通
+Result: skip
+[2026-05-21 01:46:02] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]interface range tunnel 22 tunnel 23
+[2026-05-21 01:46:02] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]shutdown
+[2026-05-21 01:46:02] [Step] [info] Index: 2
+Description: 应用质量探测实例建立
+[2026-05-21 01:46:14] [Check] [info] Index: 2.1
+Description: 应用质量探测实例建立
+Result: skip
+[2026-05-21 01:46:14] [Check] [info] Index: 2.2
+Description: 应用质量探测实例建立
+Result: skip
+[2026-05-21 01:46:14] [Step] [info] Index: 3
+Description: 流量入设备匹配五元组的流量应用质量探测
+[2026-05-21 01:46:22] [GENERAL] [info] 01:46:22 : WAIT等待 180s...
+[2026-05-21 01:46:23] [Check] [info] Index: 3.1
+Description: 测试仪打入流量后，入设备 包数量 INQA统计准确
+Result: skip
+[2026-05-21 01:46:23] [Check] [info] Index: 3.2
+Description: 测试仪打入流量后，入设备 时间戳 INQA统计准确
+Result: skip
+[2026-05-21 01:46:23] [Check] [info] Index: 3.3
+Description: 测试仪打入流量后，入设备 启动时间 INQA统计准确
+Result: skip
+[2026-05-21 01:46:23] [Check] [info] Index: 3.4
+Description: 测试仪打入流量后，入设备 时间戳间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:46:23] [Check] [info] Index: 3.5
+Description: 测试仪打入流量后，入设备 启动时间间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:46:23] [Step] [info] Index: 4
+Description: 流量出设备匹配五元组的流量应用质量探测
+[2026-05-21 01:46:25] [Check] [info] Index: 4.1
+Description: 测试仪打入流量后，出设备 包数量 INQA统计准确
+Result: skip
+[2026-05-21 01:46:25] [Check] [info] Index: 4.2
+Description: 测试仪打入流量后，出设备 时间戳 INQA统计准确
+Result: skip
+[2026-05-21 01:46:25] [Check] [info] Index: 4.3
+Description: 测试仪打入流量后，出设备 启动时间 INQA统计准确
+Result: skip
+[2026-05-21 01:46:25] [Check] [info] Index: 4.4
+Description: 测试仪打入流量后，出设备 时间戳间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:46:25] [Check] [info] Index: 4.5
+Description: 测试仪打入流量后，出设备 启动时间间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:46:25] [Step] [info] Index: 5
+Description: 隧道down应用质量探测实例删除
+[2026-05-21 01:46:27] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]interface range tunnel 2 tunnel 3
+[2026-05-21 01:46:27] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]shutdown
+[2026-05-21 01:46:29] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]interface tunnel 2
+[2026-05-21 01:46:29] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]shutdown
+[2026-05-21 01:46:29] [Check] [info] Index: 5.1
+Description: 应用质量探测实例删除
+Result: skip
+[2026-05-21 01:46:29] [Check] [info] Index: 5.2
+Description: 应用质量探测实例结果删除
+Result: skip
+[2026-05-21 01:46:29] [Step] [info] Index: 6
+Description: 隧道重新up应用质量探测实例建立
+[2026-05-21 01:46:31] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]interface range tunnel 2 tunnel 3
+[2026-05-21 01:46:32] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]undo shutdown
+[2026-05-21 01:46:33] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]interface tunnel 2
+[2026-05-21 01:46:33] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]undo shutdown
+[2026-05-21 01:46:33] [Check] [info] Index: 6.1
+Description: 应用质量探测实例建立
+Result: skip
+[2026-05-21 01:46:33] [Check] [info] Index: 6.2
+Description: 应用质量探测实例建立
+Result: skip
+[2026-05-21 01:46:33] [Step] [info] Index: 7
+Description: 隧道重新up流量入设备应用质量探测实例结果正常
+[2026-05-21 01:46:34] [GENERAL] [info] 01:46:34 : WAIT等待 180s...
+[2026-05-21 01:46:35] [Check] [info] Index: 7.1
+Description: 测试仪打入流量后，入设备 包数量 INQA统计准确
+Result: skip
+[2026-05-21 01:46:35] [Check] [info] Index: 7.2
+Description: 测试仪打入流量后，入设备 时间戳 INQA统计准确
+Result: skip
+[2026-05-21 01:46:35] [Check] [info] Index: 7.3
+Description: 测试仪打入流量后，入设备 启动时间 INQA统计准确
+Result: skip
+[2026-05-21 01:46:35] [Check] [info] Index: 7.4
+Description: 测试仪打入流量后，入设备 时间戳间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:46:35] [Check] [info] Index: 7.5
+Description: 测试仪打入流量后，入设备 启动时间间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:46:35] [Step] [info] Index: 8
+Description: 隧道重新up流量出设备应用质量探测实例结果正常
+[2026-05-21 01:46:37] [Check] [info] Index: 8.1
+Description: 测试仪打入流量后，出设备 包数量 INQA统计准确
+Result: skip
+[2026-05-21 01:46:37] [Check] [info] Index: 8.2
+Description: 测试仪打入流量后，出设备 时间戳 INQA统计准确
+Result: skip
+[2026-05-21 01:46:37] [Check] [info] Index: 8.3
+Description: 测试仪打入流量后，出设备 启动时间 INQA统计准确
+Result: skip
+[2026-05-21 01:46:37] [Check] [info] Index: 8.4
+Description: 测试仪打入流量后，出设备 时间戳间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:46:37] [Check] [info] Index: 8.5
+Description: 测试仪打入流量后，出设备 启动时间间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:46:38] [Step] [info] Index: 9
+Description: 隧道删除应用质量探测实例删除
+[2026-05-21 01:46:39] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]undo interface tunnel 2
+[2026-05-21 01:46:40] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]undo interface tunnel 3
+[2026-05-21 01:46:41] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe]undo interface tunnel 2
+[2026-05-21 01:46:41] [Check] [info] Index: 9.1
+Description: 应用质量探测实例删除
+Result: skip
+[2026-05-21 01:46:41] [Check] [info] Index: 9.2
+Description: 应用质量探测实例结果删除
+Result: skip
+[2026-05-21 01:46:41] [Step] [info] Index: 10
+Description: 隧道重新建立应用质量探测实例建立
+[2026-05-21 01:46:47] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr-Tunnel2]y
+[2026-05-21 01:46:53] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr-Tunnel3]y
+[2026-05-21 01:46:57] [Device] [warning] DUT3 ( DUT1 ) : 设备无法识别的命令：[cpe-Tunnel2]y
+[2026-05-21 01:46:58] [GENERAL] [info] 01:46:58 : WAIT等待 15s...
+[2026-05-21 01:46:58] [Check] [info] Index: 10.1
+Description: 应用质量探测实例建立
+Result: skip
+[2026-05-21 01:46:58] [Check] [info] Index: 10.2
+Description: 应用质量探测实例建立
+Result: skip
+[2026-05-21 01:46:58] [Step] [info] Index: 11
+Description: 隧道重新建立流量入设备应用质量探测实例结果正常
+[2026-05-21 01:46:59] [GENERAL] [info] 01:46:59 : WAIT等待 180s...
+[2026-05-21 01:47:00] [Check] [info] Index: 11.1
+Description: 测试仪打入流量后，入设备 包数量 INQA统计准确
+Result: skip
+[2026-05-21 01:47:00] [Check] [info] Index: 11.2
+Description: 测试仪打入流量后，入设备 时间戳 INQA统计准确
+Result: skip
+[2026-05-21 01:47:00] [Check] [info] Index: 11.3
+Description: 测试仪打入流量后，入设备 启动时间 INQA统计准确
+Result: skip
+[2026-05-21 01:47:00] [Check] [info] Index: 11.4
+Description: 测试仪打入流量后，入设备 时间戳间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:47:00] [Check] [info] Index: 11.5
+Description: 测试仪打入流量后，入设备 启动时间间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:47:00] [Step] [info] Index: 12
+Description: 隧道重新建立流量出设备应用质量探测实例结果正常
+[2026-05-21 01:47:02] [Check] [info] Index: 12.1
+Description: 测试仪打入流量后，出设备 包数量 INQA统计准确
+Result: skip
+[2026-05-21 01:47:02] [Check] [info] Index: 12.2
+Description: 测试仪打入流量后，出设备 时间戳 INQA统计准确
+Result: skip
+[2026-05-21 01:47:02] [Check] [info] Index: 12.3
+Description: 测试仪打入流量后，出设备 启动时间 INQA统计准确
+Result: skip
+[2026-05-21 01:47:02] [Check] [info] Index: 12.4
+Description: 测试仪打入流量后，出设备 时间戳间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:47:02] [Check] [info] Index: 12.5
+Description: 测试仪打入流量后，出设备 启动时间间隔 INQA统计准确
+Result: skip
+[2026-05-21 01:47:08] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]interface range tunnel 2 tunnel 3 tunnel 22 tunnel 23
+[2026-05-21 01:47:08] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[rr]undo shutdown
+[2026-05-21 01:47:26] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:47:26] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:47:26] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:47:28] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 01:47:28] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:47:28] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:47:33] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:47:33] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:47:33] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:47:34] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 01:47:34] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:47:34] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:47:38] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:47:38] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:47:38] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:47:39] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 01:47:39] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:47:39] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:47:42] [GENERAL] [warning] 逻辑设备DUT3没有清除配置!
+[2026-05-21 01:47:42] [GENERAL] [info] Logic device "DUT3":Added Configuration is "{interface Tunnel2 mode sdwan udp} {interface Tunnel2 mode sdwan udp?service slot 2} {interface Tunnel2 mode sdwan udp?ip address 102.1.2.1 255.255.255.0} {interface Tunnel2 mode sdwan udp?source GigabitEthernet2/0/0} {interface Tunnel2 mode sdwan udp?tunnel out-interface GigabitEthernet2/0/0} {interface Tunnel2 mode sdwan udp?ipv6 address 102:1:2::1/64} {interface Tunnel2 mode sdwan udp?sdwan interface-id 2} {interface Tunnel2 mode sdwan udp?sdwan routing-domain rd1 id 1} {interface Tunnel2 mode sdwan udp?sdwan transport-network tn2 id 2} {interface Tunnel2 mode sdwan udp?sdwan encapsulation udp-port 3002}".
+[2026-05-21 01:47:42] [GENERAL] [info] Logic device "DUT3":Deleted Configuration is "{interface GigabitEthernet2/0/1?shutdown}".
+[2026-05-21 01:47:45] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 01:47:45] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{interface Tunnel2 mode sdwan udp} {interface Tunnel2 mode sdwan udp?service slot 2} {interface Tunnel2 mode sdwan udp?ip address 102.1.2.1 255.255.255.0} {interface Tunnel2 mode sdwan udp?source GigabitEthernet2/0/0} {interface Tunnel2 mode sdwan udp?tunnel out-interface GigabitEthernet2/0/0} {interface Tunnel2 mode sdwan udp?ipv6 address 102:1:2::1/64} {interface Tunnel2 mode sdwan udp?sdwan interface-id 2} {interface Tunnel2 mode sdwan udp?sdwan routing-domain rd1 id 1} {interface Tunnel2 mode sdwan udp?sdwan transport-network tn2 id 2} {interface Tunnel2 mode sdwan udp?sdwan encapsulation udp-port 3002} {interface Tunnel3 mode sdwan udp} {interface Tunnel3 mode sdwan udp?service slot 2} {interface Tunnel3 mode sdwan udp?ip address 102.1.3.1 255.255.255.0} {interface Tunnel3 mode sdwan udp?source GigabitEthernet2/0/0} {interface Tunnel3 mode sdwan udp?tunnel out-interface GigabitEthernet2/0/0} {interface Tunnel3 mode sdwan udp?ipv6 address 102:1:3::1/64} {interface Tunnel3 mode sdwan udp?sdwan interface-id 3} {interface Tunnel3 mode sdwan udp?sdwan routing-domain rd1 id 1} {interface Tunnel3 mode sdwan udp?sdwan transport-network tn3 id 3} {interface Tunnel3 mode sdwan udp?sdwan encapsulation udp-port 3003}".
+[2026-05-21 01:47:45] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "".
+[2026-05-21 01:47:49] [TestCase] [info] Execute: <a href="INQA_20.1.12.45_clear_12_20260521013044.xml" target="_blank"> INQA_20.1.12.45_clear_12.tcl</a>
+Result: --
+[2026-05-21 01:47:49] [GENERAL] [info] 
+[2026-05-21 01:47:49] [TestCase] [info] CHECK项执行时间: 11.587s
+[2026-05-21 01:47:49] [TestCase] [info] 测试结论: NG
+[2026-05-21 01:47:49] [TestCase] [info] ERROR: 0
+WARNING: 40
+NOTICE: 0
+[2026-05-21 01:47:49] [TestCase] [info] 配置清除: No
+[2026-05-21 01:47:49] [TestCase] [info] 资源检查: Yes
+[2026-05-21 01:47:49] [Device] [info] 设备窗口日志:
+[2026-05-21 01:47:49] [Device] [info] DUT3: <a href="DUT1_231684_42043990_20260521014447.log" target="_blank">DUT1_231684_42043990_20260521014447</a><div>&nbsp;</div>
+DUT1: <a href="DUT3_231684_42043990_20260521014452.log" target="_blank">DUT3_231684_42043990_20260521014452</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42043990_20260521014457.log" target="_blank">DUT2_231684_42043990_20260521014457</a><div>&nbsp;</div>
+[2026-05-21 01:47:49] [TestInstrument] [info] TestMaster: <a href="TestMaster_INQA_20.1.12.45.2.7.5_1_1_12_20260521014447.xml" target="_blank">TestMaster_INQA_20.1.12.45.2.7.5_1_1_12_20260521014447</a><div>&nbsp;</div>
+[2026-05-21 01:47:49] [GENERAL] [info] TestCase End

@@ -1,0 +1,65 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_001",
+  "conversion_timestamp": "2026-05-26T19:51:00",
+  "total_rounds": 3,
+  "final_quality_score": 1.00,
+  "best_round": 2,
+  "target_score": 0.90,
+  "status": "SUCCESS",
+  "input_files": {
+    "testCase.json": "present",
+    "testCase.md": "not present"
+  },
+  "output_files": [
+    "test_case.yaml",
+    "rounds/yaml_round_1.yaml",
+    "rounds/yaml_round_2.yaml",
+    "rounds/yaml_round_3.yaml",
+    "rounds/reflection_1.md",
+    "rounds/reflection_2.md",
+    "rounds/reflection_3.md",
+    "rounds/device_name_mapping.json",
+    "rounds/logs/cmd_ke_abr_summary.log",
+    "rounds/logs/cmd_ke_routing.log",
+    "rounds/logs/cmd_ke_interface.log",
+    "rounds/logs/cmd_ke_area.log"
+  ],
+  "rounds_summary": [
+    {
+      "round": 1,
+      "quality_score": 1.00,
+      "issues": ["参数名typo: dut1_port1_intg应为dut1_port1_intf"],
+      "status": "pass_with_minor_fix"
+    },
+    {
+      "round": 2,
+      "quality_score": 1.00,
+      "issues": [],
+      "status": "pass"
+    },
+    {
+      "round": 3,
+      "quality_score": 1.00,
+      "issues": [],
+      "status": "pass"
+    }
+  ],
+  "cmd_ke_searches": [
+    "ospfv3 abr-summary",
+    "display ospfv3 routing",
+    "display ospfv3 interface",
+    "ospfv3 area"
+  ],
+  "protocol": "OSPFv3",
+  "devices": ["DUT1", "DUT2", "DUT3"],
+  "verify_count": {
+    "step1": 3,
+    "step2": 5,
+    "total": 8
+  },
+  "neighbor_status": {
+    "format": "structured",
+    "entries": 2,
+    "protocol": "OSPFv3"
+  }
+}

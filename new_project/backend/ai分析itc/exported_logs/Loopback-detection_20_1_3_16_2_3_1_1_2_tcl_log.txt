@@ -1,0 +1,462 @@
+[2026-05-21 01:57:44] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:57:45] [TestCase] [info] Index: 20.1.3.16.2.1_1,20.1.3.16.2.2_1,20.1.3.16.2.3_1,20.1.3.16.7.2_1,20.1.3.16.7.3_1,20.1.3.16.7.4_1,20.1.3.16.7.6_1
+Title: 环路检测功能
+Level: 2
+Weight: 2
+Module: Loopback-detection
+Type: TC_FUN
+Design:  
+Author: xueming 09567 2013.03.11
+Limitation: 
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/7218f201/Loopback-detection_20.1.3.16_2.topo/231684/30.1.3.16_Loopback-detection/Loopback-detection_20.1.3.16.2.3_1_1_2.tcl
+[2026-05-21 01:57:45] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 01:57:45] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 01:57:45] [GENERAL] [info] Cannot find diagnosis file for current module "Loopback-detection",
+which is "/loopback-detection.dwf"!
+[2026-05-21 01:57:45] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 01:57:45] [GENERAL] [info] 逻辑设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-21 01:57:45] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device SMB TestInstrument DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 01:57:45] [GENERAL] [info] 逻辑连接设备列表
+DUT3 SMB DUT1 DUT2
+[2026-05-21 01:57:45] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 {P5 P6 P7} SMB {P1 P2} DUT1 {P1 P2} DUT2 {P8 P4 P3}
+[2026-05-21 01:57:45] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {P5 {} P6 {} P7 {}} SMB {P1 {} P2 {}} DUT1 {P1 {} P2 {}} DUT2 {P3 {} P4 {} P8 {}}
+[2026-05-21 01:57:45] [GENERAL] [info] 逻辑连接列表
+4 {DUT3 P7 SMB P2} 0 {DUT1 P1 DUT2 P3} 1 {DUT1 P2 DUT3 P5} 2 {DUT2 P4 DUT3 P6} 3 {DUT2 P8 SMB P1}
+[2026-05-21 01:57:45] [GENERAL] [info] 逻辑连接名称列表
+0 {} 4 {} 1 {} 2 {} 3 {}
+[2026-05-21 01:57:45] [GENERAL] [info] 逻辑连接限制列表
+4 P2P 0 P2P 1 P2P 2 P2P 3 P2P
+[2026-05-21 01:57:45] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 01:57:45] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 01:57:45] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 01:57:45] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 P1 Ethernet(L2)} {DUT1 P2 Ethernet(L2)} {DUT2 P3 Ethernet(L2)} {DUT2 P4 Ethernet(L2)} {DUT2 P8 Ethernet(L2)} {DUT3 P5 Ethernet(L2)} {DUT3 P6 Ethernet(L2)} {DUT3 P7 Ethernet(L2)}"
+[2026-05-21 01:57:45] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 01:57:45] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 01:57:45] [GENERAL] [info] topo_find calling......
+[2026-05-21 01:57:45] [GENERAL] [info] topo_find called!
+[2026-05-21 01:57:45] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 01:57:47] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 01:57:47] [Topology] [info] Name: Loopback-detection_20.1.3.16_2.topo
+Description: DUT1        CmwV9Device
+DUT2        CmwV9Device
+DUT3        CmwV9Device
+SMB  		TestInstrument
+DUT1 P1, DUT2 P3, P2P
+DUT1 P2, DUT3 P5, P2P
+DUT2 P4, DUT3 P6, P2P
+DUT2 P8, SMB P1,P2P
+DUT3 P7, SMB P2,P2P
+Picture: ./topos/Loopback-detection_20.1.3.16_2_20260521015745.png
+Map: DUT3 <===> DUT2 [10.141.186.19:20176]
+  P7 <----> GigabitEthernet2/0/2
+  P5 <----> GigabitEthernet2/0/0
+  P6 <----> GigabitEthernet2/0/1
+SMB <===> TM_186_215 [10.141.186.215]
+  P2 <----> GigabitEthernet0/0/8/C
+  P1 <----> GigabitEthernet0/0/9/C
+DUT1 <===> DUT1 [10.141.186.19:20160]
+  P1 <----> GigabitEthernet2/0/1
+  P2 <----> GigabitEthernet2/0/0
+DUT2 <===> DUT3 [10.141.186.19:20144]
+  P3 <----> GigabitEthernet2/0/1
+  P4 <----> GigabitEthernet2/0/2
+  P8 <----> GigabitEthernet2/0/0
+
+Alias: 
+[2026-05-21 01:57:47] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 01:57:50] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044654 成功！
+[2026-05-21 01:57:52] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:57:52] [GENERAL] [info] IP address of logic interface "P1" of device "DUT1" has configured as "217.150.34.86/16 3415:A2D3:3F3B:3A11:43B1:27D:AE9E:7E05/64"
+[2026-05-21 01:57:52] [GENERAL] [info] IP address of logic interface "P2" of device "DUT1" has configured as "223.254.120.244/16 27E4:44DC:F27B:7140:8962:B5CC:3478:2A99/64"
+[2026-05-21 01:58:11] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 01:58:11] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 01:58:15] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231684_42044654 成功！
+[2026-05-21 01:58:16] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:58:16] [GENERAL] [info] IP address of logic interface "P8" of device "DUT2" has configured as "145.47.81.1/16 2003:4669::1/64"
+[2026-05-21 01:58:16] [GENERAL] [info] IP address of logic interface "P4" of device "DUT2" has configured as "220.108.0.1/16 3930:4D0D:FD52:367D::1/64"
+[2026-05-21 01:58:16] [GENERAL] [info] IP address of logic interface "P3" of device "DUT2" has configured as "217.150.0.1/16 3415:A2D3:3F3B:3A11::1/64"
+[2026-05-21 01:58:37] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 01:58:37] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 01:58:40] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231684_42044654 成功！
+[2026-05-21 01:58:42] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 01:58:42] [GENERAL] [info] IP address of logic interface "P5" of device "DUT3" has configured as "223.254.0.1/16 27E4:44DC:F27B:7140::1/64"
+[2026-05-21 01:58:42] [GENERAL] [info] IP address of logic interface "P6" of device "DUT3" has configured as "220.108.94.111/16 3930:4D0D:FD52:367D:820C:17ED:9032:1DBE/64"
+[2026-05-21 01:58:42] [GENERAL] [info] IP address of logic interface "P7" of device "DUT3" has configured as "143.127.206.1/16 2003:3B39::1/64"
+[2026-05-21 01:59:02] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 01:59:02] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-21 01:59:02] [GENERAL] [info] IP address of logic interface "P1" of device "SMB" has configured as "145.47.81.2/16 2003:4669::2/64"
+[2026-05-21 01:59:02] [GENERAL] [info] IP address of logic interface "P2" of device "SMB" has configured as "143.127.206.4/16 2003:3B39::4/64"
+[2026-05-21 01:59:02] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-21 01:59:02] [Device] [info] 设备版本信息:
+[2026-05-21 01:59:02] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 01:59:23] [Step] [info] Index: 1
+Description: STEP1: DUT1开启VLAN 100的环路检测功能，等待一个环路检测时间间隔
+[2026-05-21 01:59:30] [GENERAL] [info] 01:59:30 : WAIT等待 5s...
+[2026-05-21 01:59:35] [GENERAL] [info] Custom check arguments expr [DUT1 chkVlanLoopbackDetectionInfo -state enable -port $l2intf(DUT1,P2) $l2intf(DUT1,P1)] == 1 passed!
+[2026-05-21 01:59:35] [Check] [info] Index: 1.1
+Description: DUT1检测到了环路，端口加入环路端口列表
+Result: passed
+[2026-05-21 01:59:35] [Step] [info] Index: 2
+Description: STEP2:在DUT2端口P8进行抓包
+[2026-05-21 01:59:36] [GENERAL] [info] 01:59:36 : WAIT等待 33s...
+[2026-05-21 02:00:10] [GENERAL] [info] Custom check arguments SMB.P1 GetPortInfo -RcvTrig count
+                expr [string equal -nocase "$ProtocolPkt" "89 18"] && $count>0 passed!
+[2026-05-21 02:00:10] [Check] [info] Index: 2.1
+Description: 抓到环路检测报文
+                  协议类型为0x8918，协议子类型为0x0001，设备TLV上记录的是DUT1的桥MAC
+Result: passed
+[2026-05-21 02:00:10] [Step] [info] Index: 3
+Description: STEP3:在DUT2查看环路检测信息
+[2026-05-21 02:00:11] [GENERAL] [info] Custom check arguments expr [DUT2 chkVlanLoopbackDetectionInfo -port $intf(DUT2,P3) $intf(DUT2,P4)]==0 passed!
+[2026-05-21 02:00:11] [Check] [info] Index: 3.1
+Description: DUT2没有检测到环路
+Result: passed
+[2026-05-21 02:00:11] [Step] [info] Index: 4
+Description: STEP2:DUT1关闭VLAN 100的环路检测功能，在DUT2端口P8进行抓包
+[2026-05-21 02:00:14] [GENERAL] [info] 02:00:14 : WAIT等待 5s...
+[2026-05-21 02:00:19] [GENERAL] [info] Custom check arguments SMB.P1 GetPortInfo -RcvTrig count
+                expr $count==0 passed!
+[2026-05-21 02:00:19] [Check] [info] Index: 4.1
+Description: 没有抓到环路检测报文
+Result: passed
+[2026-05-21 02:00:19] [Step] [info] Index: 5
+Description: STEP5:在DUT1查看环路检测信息
+[2026-05-21 02:00:21] [GENERAL] [info] Custom check arguments DUT1 getVlanLoopbackDetectionInfo -state disable -port portlist
+                expr [ string length $portlist] ==0 passed!
+[2026-05-21 02:00:21] [Check] [info] Index: 5.1
+Description: DUT1端口检测到环回消除，端口退出环路端口列表
+Result: passed
+[2026-05-21 02:00:50] [Step] [info] Index: 6
+Description: STEP2:DUT1、DUT2和DUT3上删除VLAN 100，DUT1开启VLAN 100的环路检测功能，等待一个环路检测时间间隔
+[2026-05-21 02:00:56] [GENERAL] [info] Custom check arguments DUT1 getVlanLoopbackDetectionInfo -state enable -port portlist
+                expr [ string length $portlist] ==0 passed!
+[2026-05-21 02:00:56] [Check] [info] Index: 6.1
+Description: DUT1不能检测到环路
+Result: passed
+[2026-05-21 02:00:56] [Step] [info] Index: 7
+Description: STEP3:DUT1、DUT2和DUT3上创建VLAN 100，三设备P1-P8允许VLAN 100通过，DUT1开启VLAN 100的环路检测功能，等待一个环路检测时间间隔
+[2026-05-21 02:01:18] [GENERAL] [info] Custom check arguments set info [DUT1 GetBuffer]
+                             regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $info "" info
+                            expr [regexp -nocase "A loop was detected on $l2intf(DUT1,P2)" $info] == 1 failed!
+[2026-05-21 02:01:18] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:01:21] [GENERAL] [info] Custom check arguments set info [DUT1 GetBuffer]
+                             regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $info "" info
+                            expr [regexp -nocase "A loop was detected on $l2intf(DUT1,P2)" $info] == 1 passed!
+[2026-05-21 02:01:21] [Check] [info] Index: 7.1
+Description: 打印发现环路的日志信息
+Result: passed
+[2026-05-21 02:01:24] [GENERAL] [info] Custom check arguments expr [DUT1 chkVlanLoopbackDetectionInfo -state enable -action none -port $l2intf(DUT1,P2) $l2intf(DUT1,P1)] == 1 passed!
+[2026-05-21 02:01:24] [Check] [info] Index: 7.2
+Description: DUT1检测到了环路，端口加入环路端口列表
+Result: passed
+[2026-05-21 02:01:24] [Step] [info] Index: 8
+Description: STEP4:关闭DUT2端口P4，等待三倍环路检测时间间隔
+[2026-05-21 02:01:30] [GENERAL] [info] 02:01:30 : WAIT等待 3s...
+[2026-05-21 02:01:33] [GENERAL] [info] Custom check arguments set info [DUT1 GetBuffer]
+                            regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $info "" info
+                            expr [regexp -nocase "recovered" $info] == 1 passed!
+[2026-05-21 02:01:33] [Check] [info] Index: 8.1
+Description: 打印环路消除的日志信息
+Result: passed
+[2026-05-21 02:01:37] [GENERAL] [info] Custom check arguments DUT1 getVlanLoopbackDetectionInfo -state enable -port portlist
+                expr [ string length $portlist] ==0 passed!
+[2026-05-21 02:01:37] [Check] [info] Index: 8.2
+Description: DUT1检测到环回消除，端口退出环路端口列表
+Result: passed
+[2026-05-21 02:01:37] [Step] [info] Index: 9
+Description: STEP5:开启DUT2端口P4，等待一个环路检测时间间隔
+[2026-05-21 02:01:38] [GENERAL] [info] Custom check arguments expr [DUT1 chkVlanLoopbackDetectionInfo -state enable -action none -port $l2intf(DUT1,P2) $l2intf(DUT1,P1)] == 1 failed!
+[2026-05-21 02:01:38] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:01:44] [GENERAL] [info] Custom check arguments expr [DUT1 chkVlanLoopbackDetectionInfo -state enable -action none -port $l2intf(DUT1,P2) $l2intf(DUT1,P1)] == 1 passed!
+[2026-05-21 02:01:44] [Check] [info] Index: 9.1
+Description: DUT1检测到了环路，端口加入环路端口列表
+Result: passed
+[2026-05-21 02:01:44] [Step] [info] Index: 10
+Description: STEP6:DUT1上端口P1退出VLAN 100，等待三倍环路检测间隔时间
+[2026-05-21 02:01:46] [GENERAL] [info] 02:01:46 : WAIT等待 3s...
+[2026-05-21 02:01:49] [GENERAL] [info] Custom check arguments expr [DUT1 chkVlanLoopbackDetectionInfo -state enable -action none -port $l2intf(DUT1,P2)] == 0 passed!
+[2026-05-21 02:01:49] [Check] [info] Index: 10.1
+Description: DUT1检测到环回消除，端口退出环路端口列表
+Result: passed
+[2026-05-21 02:01:49] [Step] [info] Index: 11
+Description: STEP7:DUT1上端口P1重新加入VLAN 100，等待一个环路检测时间间隔
+[2026-05-21 02:01:51] [GENERAL] [info] Custom check arguments expr [DUT1 chkVlanLoopbackDetectionInfo -state enable -action none -port $l2intf(DUT1,P2) $l2intf(DUT1,P1)] == 1 failed!
+[2026-05-21 02:01:51] [GENERAL] [info] 等待1 秒后,进行第1 次重复检查
+[2026-05-21 02:01:52] [GENERAL] [info] Custom check arguments expr [DUT1 chkVlanLoopbackDetectionInfo -state enable -action none -port $l2intf(DUT1,P2) $l2intf(DUT1,P1)] == 1 passed!
+[2026-05-21 02:01:52] [Check] [info] Index: 11.1
+Description: DUT1检测到了环路，端口加入环路端口列表
+Result: passed
+[2026-05-21 02:01:55] [Step] [info] Index: 12
+Description: STEP1:DUT1的STP优先级设置为61440，DUT1端口P2的STP优先级设置为240，查看DUT1上的STP状态
+[2026-05-21 02:01:59] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/1 DESI FORWARDING " is not found!
+[2026-05-21 02:01:59] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/0 ROOT FORWARDING " is not found!
+[2026-05-21 02:01:59] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+ MST ID   Port                                Role  STP State   Protection
+
+ 0        GigabitEthernet2/0/0                ALTE  DISCARDING  NONE
+
+ 0        GigabitEthernet2/0/1                ROOT  DISCARDING  NONE
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 MSTID 0
+1 Port GigabitEthernet2/0/0
+1 Role ALTE
+1 STP_State DISCARDING
+1 Protection NONE
+1 MSTID 0
+1 Port GigabitEthernet2/0/1
+1 Role ROOT
+1 STP_State DISCARDING
+1 Protection NONE
+3 {} {{GigabitEthernet 0} {{ALTE  DISCARDING  NONE} 2/0/0}}
+3 {} {{GigabitEthernet 0} {{ROOT  DISCARDING  NONE} 2/0/1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-21 02:01:59] [GENERAL] [info] Custom check arguments expr [DUT1 chkStpBriefInfo  "-mstid 0 -port $intf(DUT1,P1)  -role DESI -stpState FORWARDING 
+							-mstid 0 -port $intf(DUT1,P2)  -role ROOT -stpState FORWARDING"]== 1 failed!
+[2026-05-21 02:01:59] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:02:04] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/1 DESI FORWARDING " is not found!
+[2026-05-21 02:02:04] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/0 ROOT FORWARDING " is not found!
+[2026-05-21 02:02:04] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+ MST ID   Port                                Role  STP State   Protection
+
+ 0        GigabitEthernet2/0/0                ALTE  DISCARDING  NONE
+
+ 0        GigabitEthernet2/0/1                ROOT  FORWARDING  NONE
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 MSTID 0
+1 Port GigabitEthernet2/0/0
+1 Role ALTE
+1 STP_State DISCARDING
+1 Protection NONE
+1 MSTID 0
+1 Port GigabitEthernet2/0/1
+1 Role ROOT
+1 STP_State FORWARDING
+1 Protection NONE
+3 {} {{GigabitEthernet 0} {{ALTE  DISCARDING  NONE} 2/0/0}}
+3 {} {{GigabitEthernet 0} {{ROOT  FORWARDING  NONE} 2/0/1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-21 02:02:04] [GENERAL] [info] Custom check arguments expr [DUT1 chkStpBriefInfo  "-mstid 0 -port $intf(DUT1,P1)  -role DESI -stpState FORWARDING 
+							-mstid 0 -port $intf(DUT1,P2)  -role ROOT -stpState FORWARDING"]== 1 failed!
+[2026-05-21 02:02:04] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:02:10] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/1 DESI FORWARDING " is not found!
+[2026-05-21 02:02:10] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/0 ROOT FORWARDING " is not found!
+[2026-05-21 02:02:10] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+ MST ID   Port                                Role  STP State   Protection
+
+ 0        GigabitEthernet2/0/0                ALTE  DISCARDING  NONE
+
+ 0        GigabitEthernet2/0/1                ROOT  FORWARDING  NONE
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 MSTID 0
+1 Port GigabitEthernet2/0/0
+1 Role ALTE
+1 STP_State DISCARDING
+1 Protection NONE
+1 MSTID 0
+1 Port GigabitEthernet2/0/1
+1 Role ROOT
+1 STP_State FORWARDING
+1 Protection NONE
+3 {} {{GigabitEthernet 0} {{ALTE  DISCARDING  NONE} 2/0/0}}
+3 {} {{GigabitEthernet 0} {{ROOT  FORWARDING  NONE} 2/0/1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-21 02:02:10] [GENERAL] [info] Custom check arguments expr [DUT1 chkStpBriefInfo  "-mstid 0 -port $intf(DUT1,P1)  -role DESI -stpState FORWARDING 
+							-mstid 0 -port $intf(DUT1,P2)  -role ROOT -stpState FORWARDING"]== 1 failed!
+[2026-05-21 02:02:10] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:02:15] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/1 DESI FORWARDING " is not found!
+[2026-05-21 02:02:15] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/0 ROOT FORWARDING " is not found!
+[2026-05-21 02:02:15] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+ MST ID   Port                                Role  STP State   Protection
+
+ 0        GigabitEthernet2/0/0                ALTE  DISCARDING  NONE
+
+ 0        GigabitEthernet2/0/1                ROOT  FORWARDING  NONE
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 MSTID 0
+1 Port GigabitEthernet2/0/0
+1 Role ALTE
+1 STP_State DISCARDING
+1 Protection NONE
+1 MSTID 0
+1 Port GigabitEthernet2/0/1
+1 Role ROOT
+1 STP_State FORWARDING
+1 Protection NONE
+3 {} {{GigabitEthernet 0} {{ALTE  DISCARDING  NONE} 2/0/0}}
+3 {} {{GigabitEthernet 0} {{ROOT  FORWARDING  NONE} 2/0/1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-21 02:02:15] [GENERAL] [info] Custom check arguments expr [DUT1 chkStpBriefInfo  "-mstid 0 -port $intf(DUT1,P1)  -role DESI -stpState FORWARDING 
+							-mstid 0 -port $intf(DUT1,P2)  -role ROOT -stpState FORWARDING"]== 1 failed!
+[2026-05-21 02:02:16] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:02:21] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/1 DESI FORWARDING " is not found!
+[2026-05-21 02:02:21] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> stp_brief_info entry "0 GigabitEthernet2/0/0 ROOT FORWARDING " is not found!
+[2026-05-21 02:02:21] [Device] [warning] DUT1 ( DUT1 ) : CLANSwitchingFeature::chkStpBriefInfo >>> Some entry is not found! The original infomation is:
+
+#--------------------------------------------------Original Info--------------------------------------------------#
+ MST ID   Port                                Role  STP State   Protection
+
+ 0        GigabitEthernet2/0/0                ALTE  DISCARDING  NONE
+
+ 0        GigabitEthernet2/0/1                ROOT  FORWARDING  NONE
+#-----------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------Info     List--------------------------------------------------#
+1 MSTID 0
+1 Port GigabitEthernet2/0/0
+1 Role ALTE
+1 STP_State DISCARDING
+1 Protection NONE
+1 MSTID 0
+1 Port GigabitEthernet2/0/1
+1 Role ROOT
+1 STP_State FORWARDING
+1 Protection NONE
+3 {} {{GigabitEthernet 0} {{ALTE  DISCARDING  NONE} 2/0/0}}
+3 {} {{GigabitEthernet 0} {{ROOT  FORWARDING  NONE} 2/0/1}}
+#-----------------------------------------------------------------------------------------------------------------#
+[2026-05-21 02:02:21] [GENERAL] [info] Custom check arguments expr [DUT1 chkStpBriefInfo  "-mstid 0 -port $intf(DUT1,P1)  -role DESI -stpState FORWARDING 
+							-mstid 0 -port $intf(DUT1,P2)  -role ROOT -stpState FORWARDING"]== 1 failed!
+[2026-05-21 02:02:21] [Check] [info] Index: 12.1
+Description: 查看DUT1上的STP状态:端口P1为根端口，状态为forwarding，端口P2为Alternate端口，状态为discarding
+Result: failed
+[2026-05-21 02:02:21] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "CHECK PORTS'S STP INFO FAILED!"
+[2026-05-21 02:02:21] [GENERAL] [info] 测试调试信息：  CHECK PORTS'S STP INFO FAILED!
+[2026-05-21 02:02:21] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+intf(DUT1,P1): GigabitEthernet2/0/1
+intf(DUT1,P2): GigabitEthernet2/0/0
+[2026-05-21 02:02:21] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display stp instance 0 brief, screen: display stp instance 0 brief MST ID   Port                                Role  STP State   Protection 0        GigabitEthernet2/0/0                ALTE  DISCARDING  NONE 0        GigabitEthernet2/0/1                ROOT  FORWARDING  NONE[H3C-GigabitEthernet2/0/0]} {::DUT1 cmd: display stp instance 0 brief, screen: display stp instance 0 brief MST ID   Port                                Role  STP State   Protection 0        GigabitEthernet2/0/0                ALTE  DISCARDING  NONE 0        GigabitEthernet2/0/1                ROOT  FORWARDING  NONE[H3C-GigabitEthernet2/0/0]}
+[2026-05-21 02:02:21] [Step] [info] Index: 13
+Description: STEP2:DUT1上开启VLAN 3200的环路检测功能，环路监测处理方式为默认None
+[2026-05-21 02:02:23] [Check] [info] Index: 13.1
+Description: 查看环路监测信息:环路监测处理方式为None，没有看到环路信息
+Result: skip
+[2026-05-21 02:02:23] [Step] [info] Index: 14
+Description: STEP3:将监测模式改为shutdown模式
+[2026-05-21 02:02:28] [Check] [info] Index: 14.1
+Description: 没有端口被shutdown
+Result: skip
+[2026-05-21 02:02:30] [Check] [info] Index: 14.2
+Description: 没有看到环路信息
+Result: skip
+[2026-05-21 02:02:44] [Step] [info] Index: 15
+Description: STEP2:DUT1在全局视图下开启VLAN 3200环路检测功能，查看环路检测信息
+[2026-05-21 02:02:54] [Check] [info] Index: 15.1
+Description: DUT1端口P1检测到环路，端口加入环回端口列表，且环路状态一直存在
+Result: skip
+[2026-05-21 02:02:54] [Step] [info] Index: 16
+Description: STEP23:取消DUT1上的MVRP协议
+[2026-05-21 02:03:01] [Check] [info] Index: 16.1
+Description: DUT1上不存在VLAN 3200
+Result: skip
+[2026-05-21 02:03:01] [Check] [info] Index: 16.2
+Description: DUT1上的环路消除
+Result: skip
+[2026-05-21 02:03:01] [Step] [info] Index: 17
+Description: STEP3:使能DUT1上的MVRP协议，开启VLAN 3200环路检测功能
+[2026-05-21 02:03:10] [GENERAL] [info] 02:03:10 : WAIT等待 5s...
+[2026-05-21 02:03:10] [Check] [info] Index: 17.1
+Description: DUT1端口P1检测到环路，端口加入环回端口列表，且环路状态一直存在
+Result: skip
+[2026-05-21 02:03:10] [Step] [info] Index: 18
+Description: STEP17:在DUT1上配置smartlink组1，P1是master端口，P2是slave端口，保护VLAN为3200
+[2026-05-21 02:03:27] [Check] [info] Index: 18.1
+Description: 在smartlink组1里端口P1是master口，端口P2是slave端口
+Result: skip
+[2026-05-21 02:03:27] [Step] [info] Index: 19
+Description: STEP18:DUT1上开启VLAN 3200的环路检测功能，环路监测处理方式为默认None
+[2026-05-21 02:03:29] [GENERAL] [info] 02:03:29 : WAIT等待 5s...
+[2026-05-21 02:03:29] [Check] [info] Index: 19.1
+Description: 环路监测处理方式为None，没有看到环路信息
+Result: skip
+[2026-05-21 02:03:29] [Step] [info] Index: 20
+Description: STEP27:将监测模式改为shutdown模式
+[2026-05-21 02:03:34] [GENERAL] [info] 02:03:34 : WAIT等待 3s...
+[2026-05-21 02:03:34] [Check] [info] Index: 20.1
+Description: 没有端口被shutdown
+Result: skip
+[2026-05-21 02:03:36] [Check] [info] Index: 20.2
+Description: 没有看到环路信息
+Result: skip
+[2026-05-21 02:04:13] [Step] [info] Index: 21
+Description: STEP1 2:SMB1构造ARP流：目的地址为198.19.1.100、源MAC和源IP变化10次、VLAN tag为3200
+[2026-05-21 02:04:20] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 01 81 00 0c 80 08 06 00 01 08 00 06 04 00 01 00 00 00 00 00 01 c6 13 02 01 00 00 00 00 00 00 c6 13 01 64
+[2026-05-21 02:04:22] [Check] [info] Index: 21.1
+Description: DUT1的端口P1学习到VLAN 3200的动态ARP表项
+Result: skip
+[2026-05-21 02:04:22] [Step] [info] Index: 22
+Description: STEP3:DUT1开启VLAN 3200的环路检测功能，查看环路检测信息
+[2026-05-21 02:04:26] [Check] [info] Index: 22.1
+Description: 环路监测处理方式为None，同时可以看到发生环路的接口信息，且环路状态一直存在，此时动态ARP表项依然存在
+Result: skip
+[2026-05-21 02:04:26] [Step] [info] Index: 23
+Description: STEP4:将监测模式改为shutdown模式
+[2026-05-21 02:04:35] [Check] [info] Index: 23.1
+Description: DUT1端口P1被shutdown
+Result: skip
+[2026-05-21 02:04:38] [Step] [info] Index: 24
+Description: STEP5 6:监测模式改为none模式，并开启DUT1端口P1，DUT1上配置P1 vlan 3200上的静态ARP，再次修改环路检测处理模式为shutdown
+[2026-05-21 02:04:47] [Check] [info] Index: 24.1
+Description: DUT1端口P1被shutdown
+Result: skip
+[2026-05-21 02:05:50] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 02:05:57] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:05:57] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:05:57] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:05:58] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:05:58] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:05:58] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:06:04] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:06:04] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:06:04] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:06:05] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:06:05] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:06:05] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:06:10] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:06:10] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:06:10] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:06:11] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:06:11] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:06:11] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:06:19] [GENERAL] [info] 
+[2026-05-21 02:06:19] [TestCase] [info] CHECK项执行时间: 35.072s
+[2026-05-21 02:06:19] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:06:19] [TestCase] [info] ERROR: 0
+WARNING: 16
+NOTICE: 0
+[2026-05-21 02:06:19] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:06:19] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:06:19] [Device] [info] 设备窗口日志:
+[2026-05-21 02:06:19] [Device] [info] DUT3: <a href="DUT2_231684_42044654_20260521015842.log" target="_blank">DUT2_231684_42044654_20260521015842</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42044654_20260521015752.log" target="_blank">DUT1_231684_42044654_20260521015752</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231684_42044654_20260521015816.log" target="_blank">DUT3_231684_42044654_20260521015816</a><div>&nbsp;</div>
+[2026-05-21 02:06:19] [TestInstrument] [info] TestMaster: <a href="TestMaster_Loopback-detection_20.1.3.16.2.3_1_1_2_20260521015744.xml" target="_blank">TestMaster_Loopback-detection_20.1.3.16.2.3_1_1_2_20260521015744</a><div>&nbsp;</div>
+[2026-05-21 02:06:19] [GENERAL] [info] TestCase End

@@ -1,0 +1,179 @@
+[2026-05-21 03:06:24] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:06:25] [TestCase] [info] Index: 20.1.3.21.2.11,20.1.3.21.2.12,20.1.3.21.2.17
+Title: qinq merge3 topo6
+Level: 2
+Weight: 1
+Module: QinQ
+Type: FUNCTION
+Design: 该测试项主要测试在聚合端口上启动QinQ功能，设备对用户报文的转发，同时验证聚合组中某个端口UP/Down时，用户数据报文不能中断太长时间
+		                   1 聚合端口的QinQ功能测试  20.1.3.21.2.11 包含 QinQ维护信息的测试 20.1.3.21.2.17
+						   2 端口使能QinQ后，PVID其他端口三层转发功能测试 20.1.3.21.2.12
+Author: qianxin qkf2985 2012.11.18 modified by wangyazhi 11295 2021.6.24
+Limitation: ComWareV7
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/d12246b0/QinQ_20.1.3.21_6.topo/231684/30.1.3.21_QinQ/QinQ_20.1.3.21.2.11merge3_1_1_6.tcl
+[2026-05-21 03:06:25] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 03:06:25] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 03:06:25] [GENERAL] [info] Cannot find diagnosis file for current module "QinQ",
+which is "/qinq.dwf"!
+[2026-05-21 03:06:25] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 03:06:25] [GENERAL] [info] 逻辑设备列表
+SMB DUT1 RT1
+[2026-05-21 03:06:25] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument DUT1 CmwV9Device RT1 CmwV9Device
+[2026-05-21 03:06:25] [GENERAL] [info] 逻辑连接设备列表
+DUT1 SMB RT1
+[2026-05-21 03:06:25] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 {PORT3 PORT4 PORT5 PORT1} SMB {P4 P1 P2} RT1 {PORT1 PORT5 PORT2}
+[2026-05-21 03:06:25] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {} PORT3 {} PORT4 {} PORT5 {}} SMB {P1 {} P4 {} P2 {}} RT1 {PORT5 {} PORT1 {} PORT2 {}}
+[2026-05-21 03:06:25] [GENERAL] [info] 逻辑连接列表
+4 {DUT1 PORT5 RT1 PORT2} 0 {SMB P1 DUT1 PORT1} 1 {SMB P4 RT1 PORT5} 2 {SMB P2 DUT1 PORT3} 3 {DUT1 PORT4 RT1 PORT1}
+[2026-05-21 03:06:25] [GENERAL] [info] 逻辑连接名称列表
+0 {} 4 {} 1 {} 2 {} 3 {}
+[2026-05-21 03:06:25] [GENERAL] [info] 逻辑连接限制列表
+4 P2P 0 P2P 1 P2P 2 P2P 3 P2P
+[2026-05-21 03:06:25] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 03:06:25] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 03:06:25] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 03:06:25] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L2)} {DUT1 PORT4 Ethernet(L2)} {DUT1 PORT5 Ethernet(L2)} {RT1 PORT1 Ethernet(L2)} {RT1 PORT2 Ethernet(L2)} {RT1 PORT5 Ethernet(L2)}"
+[2026-05-21 03:06:25] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 03:06:25] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 03:06:25] [GENERAL] [info] topo_find calling......
+[2026-05-21 03:06:25] [GENERAL] [info] topo_find called!
+[2026-05-21 03:06:25] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 03:06:28] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 03:06:28] [Topology] [info] Name: QinQ_20.1.3.21_6.topo
+Description: DUT1		CmwV9Device
+RT1			CmwV9Device
+SMB			TestInstrument
+SMB P1, DUT1 PORT1, P2P
+SMB P4, RT1 PORT5, P2P
+SMB P2, DUT1 PORT3, P2P
+DUT1 PORT4, RT1 PORT1, P2P
+DUT1 PORT5, RT1 PORT2, P2P
+Picture: ./topos/QinQ_20.1.3.21_6_20260521030625.png
+Map: SMB <===> TestMaster_42_201 [10.144.42.201]
+  P1 <----> GigabitEthernet0/0/5/C
+  P4 <----> GigabitEthernet0/0/4/C
+  P2 <----> GigabitEthernet0/0/3/C*
+DUT1 <===> DUT1 [10.144.42.184:20528]
+  PORT5 <----> GigabitEthernet2/0/0
+  PORT1 <----> GigabitEthernet2/0/1
+  PORT3 <----> Vlan-Interface2004*
+  PORT4 <----> GigabitEthernet2/0/3
+RT1 <===> RT1 [10.144.42.184:20544]
+  PORT2 <----> GigabitEthernet2/0/0
+  PORT5 <----> GigabitEthernet2/0/1
+  PORT1 <----> GigabitEthernet2/0/2
+
+Alias: 
+[2026-05-21 03:06:28] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 03:06:32] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42046191 成功！
+[2026-05-21 03:06:33] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:06:33] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "141.93.143.5/16 2003:AE39::5/64"
+[2026-05-21 03:06:33] [GENERAL] [info] IP address of logic interface "PORT4" of device "DUT1" has configured as "221.59.168.190/16 23DD:FC4D:3904:8448:58E6:6469:E69E:4578/64"
+[2026-05-21 03:06:33] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "17.150.199.1/16 2003:15D5::1/64"
+[2026-05-21 03:06:33] [GENERAL] [info] IP address of logic interface "PORT5" of device "DUT1" has configured as "212.64.125.157/16 3B9F:D470:2CE4:E65E:B0D4:E0B2:6D52:5A20/64"
+[2026-05-21 03:06:53] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 03:06:53] [GENERAL] [info] Initializing device "RT1" ......
+[2026-05-21 03:06:57] [Device] [info] RT1 ( RT1 ) : 登录设备 RT1_231684_42046191 成功！
+[2026-05-21 03:06:58] [Device] [info] RT1 ( RT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:06:58] [GENERAL] [info] IP address of logic interface "PORT1" of device "RT1" has configured as "221.59.0.1/16 23DD:FC4D:3904:8448::1/64"
+[2026-05-21 03:06:58] [GENERAL] [info] IP address of logic interface "PORT5" of device "RT1" has configured as "149.234.76.1/16 2003:345F::1/64"
+[2026-05-21 03:06:58] [GENERAL] [info] IP address of logic interface "PORT2" of device "RT1" has configured as "212.64.0.1/16 3B9F:D470:2CE4:E65E::1/64"
+[2026-05-21 03:07:18] [GENERAL] [info] Device "RT1" has been initialized!
+[2026-05-21 03:07:18] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-21 03:07:18] [GENERAL] [info] IP address of logic interface "P4" of device "SMB" has configured as "149.234.76.4/16 2003:345F::4/64"
+[2026-05-21 03:07:18] [GENERAL] [info] IP address of logic interface "P1" of device "SMB" has configured as "17.150.199.2/16 2003:15D5::2/64"
+[2026-05-21 03:07:18] [GENERAL] [info] IP address of logic interface "P2" of device "SMB" has configured as "141.93.143.6/16 2003:AE39::6/64"
+[2026-05-21 03:07:18] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-21 03:07:18] [Device] [info] 设备版本信息:
+[2026-05-21 03:07:18] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 03:07:22] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-21 03:07:28] [Step] [info] Index: 1
+Description: 20.1.3.21.2.11 聚合端口的QinQ功能测试
+[2026-05-21 03:07:35] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]qinq enable
+[2026-05-21 03:07:35] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setQinqState >> Command has been executed failed !
+[2026-05-21 03:07:37] [GENERAL] [info] 检查内容不符合预期结果,被检查对象是
+[2026-05-21 03:07:37] [GENERAL] [info] 检查内容不符合预期结果,匹配原则如下
+{}
+[2026-05-21 03:07:37] [GENERAL] [info] 检查内容不符合预期结果,预期输出应该为
+qinq enable
+[2026-05-21 03:07:37] [GENERAL] [info] 检查内容不符合预期结果,实际输出如下，请确认
+#
+
+interface GigabitEthernet2/0/0
+
+ port link-mode bridge
+
+ combo enable copper
+
+#
+
+return
+[2026-05-21 03:07:37] [Check] [info] Index: 1.1
+Description: QINQ在DUT1端口DUT1 PORT1:GigabitEthernet2/0/0下正确下发
+Result: failed
+[2026-05-21 03:07:37] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "Qinq没有在端口$l2intf(DUT1,PORT5)下正确下发"
+[2026-05-21 03:07:37] [GENERAL] [info] 测试调试信息：  Qinq没有在端口GigabitEthernet2/0/0下正确下发
+[2026-05-21 03:07:38] [Check] [info] Index: 1.2
+Description: QINQ在DUT1端口DUT1 PORT4:GigabitEthernet2/0/3下正确下发
+Result: skip
+[2026-05-21 03:07:38] [Check] [info] Index: 1.2
+Description: QINQ在DUT1端口DUT1 PORT4:GigabitEthernet2/0/3下正确下发
+Result: skip
+[2026-05-21 03:07:38] [Check] [info] Index: 1.3
+Description: QINQ在DUT1端口DUT1 PORT5:GigabitEthernet2/0/2下正确下发
+Result: skip
+[2026-05-21 03:07:38] [Check] [info] Index: 1.3
+Description: QINQ在DUT1端口DUT1 PORT5:GigabitEthernet2/0/2下正确下发
+Result: skip
+[2026-05-21 03:07:39] [Check] [info] Index: 1.4
+Description: QINQ在DUT1端口DUT1 PORT5:GigabitEthernet2/0/0下正确下发
+Result: skip
+[2026-05-21 03:07:39] [Check] [info] Index: 1.4
+Description: QINQ在DUT1端口DUT1 PORT5:GigabitEthernet2/0/0下正确下发
+Result: skip
+[2026-05-21 03:07:41] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo qinq enable
+[2026-05-21 03:07:41] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::setQinqState >> Command has been executed failed !
+[2026-05-21 03:07:54] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo interface Bridge-Aggregation1
+[2026-05-21 03:07:54] [Device] [warning] DUT1 ( DUT1 ) : 接口Bridge-Aggregation1删除失败
+[2026-05-21 03:07:55] [Device] [info] RT1 ( RT1 ) : after del {GigabitEthernet2/0/0 PORT2} {GigabitEthernet2/0/1 PORT5} {GigabitEthernet2/0/2 PORT1}
+[2026-05-21 03:08:00] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:08:00] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:08:00] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:08:02] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:08:02] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:08:02] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:08:07] [GENERAL] [info] 逻辑设备 RT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:08:07] [GENERAL] [info] 逻辑设备 RT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:08:07] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:08:09] [GENERAL] [info] 逻辑设备 RT1 kernel信息无变化，通过检查。
+[2026-05-21 03:08:09] [GENERAL] [info] 逻辑设备 RT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:08:09] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:08:14] [GENERAL] [warning] 逻辑设备RT1没有清除配置!
+[2026-05-21 03:08:14] [GENERAL] [info] Logic device "RT1":Added Configuration is "{interface GigabitEthernet2/0/0?port link-type trunk} {interface GigabitEthernet2/0/0?port trunk permit vlan 1 3520} {interface GigabitEthernet2/0/0?port trunk pvid vlan 3001} {interface GigabitEthernet2/0/2?port link-type trunk} {interface GigabitEthernet2/0/2?port trunk permit vlan 1 3520} {interface GigabitEthernet2/0/2?port trunk pvid vlan 3001}".
+[2026-05-21 03:08:14] [GENERAL] [info] Logic device "RT1":Deleted Configuration is "".
+[2026-05-21 03:08:15] [GENERAL] [info] 
+[2026-05-21 03:08:15] [TestCase] [info] CHECK项执行时间: 0.069s
+[2026-05-21 03:08:15] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:08:15] [TestCase] [info] ERROR: 0
+WARNING: 8
+NOTICE: 0
+[2026-05-21 03:08:15] [TestCase] [info] 配置清除: No
+[2026-05-21 03:08:15] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:08:15] [Device] [info] 设备窗口日志:
+[2026-05-21 03:08:15] [Device] [info] DUT1: <a href="DUT1_231684_42046191_20260521030633.log" target="_blank">DUT1_231684_42046191_20260521030633</a><div>&nbsp;</div>
+RT1: <a href="RT1_231684_42046191_20260521030658.log" target="_blank">RT1_231684_42046191_20260521030658</a><div>&nbsp;</div>
+[2026-05-21 03:08:15] [TestInstrument] [info] TestMaster: <a href="TestMaster_QinQ_20.1.3.21.2.11merge3_1_1_6_20260521030624.xml" target="_blank">TestMaster_QinQ_20.1.3.21.2.11merge3_1_1_6_20260521030624</a><div>&nbsp;</div>
+[2026-05-21 03:08:15] [GENERAL] [info] TestCase End

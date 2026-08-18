@@ -1,0 +1,335 @@
+[2026-05-21 02:39:29] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:39:30] [TestCase] [info] Index: 20.1.7.11.2.6,20.1.7.11.2.7,20.1.7.11.2.8,20.1.7.11.2.16
+Title: 测试DHCP Client通过Trunk连接时能否申请到IP地址
+Level: 3
+Weight: 1
+Module: DHCP-Client
+Type: FUNCTION
+Design: 测试DHCP Client通过Trunk连接时能否申请到IP地址
+Author: zhuyaozhen 2013.03.25 modify by xiayin 19373 2021.5.25
+Limitation: 仅适用于CCmwV7
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/1213aa3f/DHCP-Client_20.1.7.11_5.topo/231684/30.1.7.11_DHCP-Client/DHCP-Client_20.1.7.11.2.6_1_1_5.tcl
+[2026-05-21 02:39:30] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:39:30] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:39:30] [GENERAL] [info] Cannot find diagnosis file for current module "DHCP-Client",
+which is "/dhcp-client.dwf"!
+[2026-05-21 02:39:30] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:39:30] [GENERAL] [info] 逻辑设备列表
+DUT1 DUT2
+[2026-05-21 02:39:30] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 02:39:30] [GENERAL] [info] 逻辑连接设备列表
+DUT1 DUT2
+[2026-05-21 02:39:30] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 {PORT1 PORT2} DUT2 {PORT1 PORT2}
+[2026-05-21 02:39:30] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {} PORT2 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-21 02:39:30] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT1 PORT2 DUT2 PORT2}
+[2026-05-21 02:39:30] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link6
+[2026-05-21 02:39:30] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-21 02:39:30] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 02:39:30] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 02:39:30] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 02:39:30] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT1 PORT2 Ethernet(L3)} {DUT2 PORT2 Ethernet(L3)}"
+[2026-05-21 02:39:30] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 02:39:30] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 02:39:30] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:39:30] [GENERAL] [info] topo_find called!
+[2026-05-21 02:39:30] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:39:32] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:39:32] [Topology] [info] Name: DHCP-Client_20.1.7.11_5
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+link1, DUT1 PORT1 ,  DUT2 PORT1
+link6, DUT1 PORT2 ,  DUT2 PORT2
+Picture: ./topos/DHCP-Client_20.1.7_20260521023930.png
+Map: DUT1 <===> DUT2 [10.144.42.182:20160]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> Ten-GigabitEthernet2/0/1*
+DUT2 <===> DUT1 [10.144.42.182:20144]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> Ten-GigabitEthernet2/0/1*
+
+Alias: 
+[2026-05-21 02:39:32] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:39:36] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42043593 成功！
+[2026-05-21 02:39:37] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:39:37] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "193.223.0.1/16 2619:DAA3:6ABD:48CA::1/64"
+[2026-05-21 02:39:37] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "193.215.0.1/16 3097:ECCC:AEA6:9CB7::1/64"
+[2026-05-21 02:39:51] [GENERAL] [info] Config IP address 193.223.0.1/16 on interface Vlan-Interface2001.
+[2026-05-21 02:39:52] [GENERAL] [info] Config IP address 2619:DAA3:6ABD:48CA::1/64 on interface Vlan-Interface2001.
+[2026-05-21 02:39:54] [GENERAL] [info] Config IP address 193.215.0.1/16 on interface Vlan-Interface2003.
+[2026-05-21 02:39:55] [GENERAL] [info] Config IP address 3097:ECCC:AEA6:9CB7::1/64 on interface Vlan-Interface2003.
+[2026-05-21 02:40:02] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:40:02] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 02:40:06] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42043593 成功！
+[2026-05-21 02:40:08] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:40:08] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "193.223.169.142/16 2619:DAA3:6ABD:48CA:79E5:E5E7:6EC5:D236/64"
+[2026-05-21 02:40:08] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "193.215.202.108/16 3097:ECCC:AEA6:9CB7:E3FE:F002:BB48:3523/64"
+[2026-05-21 02:40:22] [GENERAL] [info] Config IP address 193.223.169.142/16 on interface Vlan-Interface2000.
+[2026-05-21 02:40:23] [GENERAL] [info] Config IP address 2619:DAA3:6ABD:48CA:79E5:E5E7:6EC5:D236/64 on interface Vlan-Interface2000.
+[2026-05-21 02:40:25] [GENERAL] [info] Config IP address 193.215.202.108/16 on interface Vlan-Interface2002.
+[2026-05-21 02:40:26] [GENERAL] [info] Config IP address 3097:ECCC:AEA6:9CB7:E3FE:F002:BB48:3523/64 on interface Vlan-Interface2002.
+[2026-05-21 02:40:35] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 02:40:35] [Device] [info] 设备版本信息:
+[2026-05-21 02:40:35] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:40:40] [GENERAL] [info] 02:40:40 : WAIT等待 3s...
+[2026-05-21 02:40:57] [Step] [info] Index: 1
+Description: 1、	配置DUT1的地址池地址网段和参数，DUT1端创建VLAN124接口，其IP地址与地址池同一网段，PORT1设置为TRUNK口，并且此端口属于所有VLAN，pvid为默认1
+[2026-05-21 02:41:14] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan3001 -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               #取该地址条目中的地址信息
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:41:14] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:41:21] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan3001 -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               #取该地址条目中的地址信息
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] passed!
+[2026-05-21 02:41:21] [Check] [info] Index: 1.1
+Description: Client成功获取到地址池的地址
+Result: passed
+[2026-05-21 02:41:23] [Device] [info] DUT2 ( DUT1 ) : packet loss :0.0%
+[2026-05-21 02:41:23] [Check] [info] Index: 1.2
+Description: 可以正常使用此地址，ping DUT1 PORT1接口地址操作可以成功
+Result: passed
+[2026-05-21 02:41:23] [Check] [info] Index: 1.3
+Description: DUT2生成了默认路由
+Result: passed
+[2026-05-21 02:41:24] [Check] [info] Index: 1.4
+Description: DUT2可以生成DNS表项
+Result: passed
+[2026-05-21 02:41:24] [Check] [info] Index: 1.5
+Description: DUT2可以生成domain表项
+Result: passed
+[2026-05-21 02:41:25] [GENERAL] [info] Custom check arguments #取CLIENT的接口地址
+         DUT2 getBriefIntfInfo -intf Vlan-interface$vlan3002 -mainIP mainIP2
+         DUT2 getBriefIntfInfo -intf Vlan-interface$vlan3003 -mainIP mainIP3
+        expr [string equal $mainIP2 "--"] && [string equal $mainIP3 "--"] passed!
+[2026-05-21 02:41:25] [Check] [info] Index: 1.6
+Description: Client无法获取到地址
+Result: passed
+[2026-05-21 02:41:48] [Step] [info] Index: 2
+Description: 1、	在DUT1和DUT2上分别创建聚合组1，并加入VLAN ，DUT2通过dhcp 方式获取地址
+[2026-05-21 02:42:08] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C]undo shutdown
+[2026-05-21 02:42:10] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C]link-aggregation mode dynamic
+[2026-05-21 02:42:10] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setIntfLinkAggregationMode >> Command has been executed failed !
+[2026-05-21 02:42:28] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C]port access vlan 3
+[2026-05-21 02:42:28] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setIntfAccessVlan >> Command has been executed failed !
+[2026-05-21 02:42:32] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:42:32] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:42:42] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:42:42] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:42:53] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:42:53] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:43:03] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:43:03] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-21 02:43:13] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:43:13] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-21 02:43:24] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:43:24] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-21 02:43:34] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:43:34] [GENERAL] [info] 等待10 秒后,进行第7 次重复检查
+[2026-05-21 02:43:45] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:43:45] [GENERAL] [info] 等待10 秒后,进行第8 次重复检查
+[2026-05-21 02:43:55] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:43:55] [GENERAL] [info] 等待10 秒后,进行第9 次重复检查
+[2026-05-21 02:44:05] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:44:05] [GENERAL] [info] 等待10 秒后,进行第10 次重复检查
+[2026-05-21 02:44:16] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:44:16] [GENERAL] [info] 等待10 秒后,进行第11 次重复检查
+[2026-05-21 02:44:26] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:44:27] [GENERAL] [info] 等待10 秒后,进行第12 次重复检查
+[2026-05-21 02:44:37] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	  
+	           DUT2 getL3IntfInfo -intf Vlan-interface$vlan1 -priIP addrIP
+	          # DUT2 getL3IntfInfo -intf $l3intf(DUT2,PORT1) -priIP addrIP
+               #取该地址条目的网段
+               set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+               #取该地址条目的掩码
+               set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+               expr [string equal -nocase $client_p1_network $poolNetwork]&&[string equal -nocase $client_p1_mask $poolMask] failed!
+[2026-05-21 02:44:37] [Check] [info] Index: 2.1
+Description: Client成功获取到地址池的地址
+Result: failed
+[2026-05-21 02:44:37] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "addrIP:$addrIP"
+[2026-05-21 02:44:37] [GENERAL] [info] 测试调试信息：  addrIP:169.254.53.225/16
+[2026-05-21 02:44:37] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+l3intf(DUT2,PORT1): GigabitEthernet2/0/0
+vlan1: 3
+addrIP: 169.254.53.225/16
+client_p1_network: 169.254.0.0
+poolNetwork: 212.0.0.0
+client_p1_mask: 255.255.0.0
+poolMask: 255.255.255.0
+[2026-05-21 02:44:37] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: display interface Vlan-interface3, screen: display interface Vlan-interface3Vlan-interface3Interface index: 65548Current state: UPLine protocol state: UPDescription: Vlan-interface3 InterfaceBandwidth: 1000000 kbpsMaximum transmission unit: 1500Internet address: 169.254.53.225/16 (DHCP-allocated)IP packet frame type: Ethernet II, hardware address: 000e-a987-35e3IPv6 packet frame type: Ethernet II, hardware address: 000e-a987-35e3Port priority: 2Output queue - Urgent queuing: Size/Length/Discards 0/1024/0Output queue - Protocol queuing: Size/Length/Discards 0/500/0Output queue - FIFO queuing: Size/Length/Discards 0/75/0Last clearing of counters: NeverTraffic statistic: Not include Inter-frame Gaps and PreamblesLast 300 seconds input rate: 0 bytes/sec, 0 bits/sec, 0 packets/secLast 300 seconds output rate: 0 bytes/sec, 0 bits/sec, 0 packets/secInput: 0 packets, 0 bytes, 0 dropsOutput: 10 packets, 2380 bytes, 0 drops[H3C-Vlan-interface3]}
+[2026-05-21 02:44:37] [Check] [info] Index: 2.2
+Description: 可以正常使用此地址，ping DUT1 PORT1接口地址操作可以成功
+Result: skip
+[2026-05-21 02:44:37] [Check] [info] Index: 2.3
+Description: DUT2生成了默认路由
+Result: skip
+[2026-05-21 02:44:38] [Check] [info] Index: 2.4
+Description: DUT2可以生成DNS表项
+Result: skip
+[2026-05-21 02:44:38] [Check] [info] Index: 2.4
+Description: DUT2可以生成DNS表项
+Result: skip
+[2026-05-21 02:44:38] [Check] [info] Index: 2.5
+Description: DUT2可以生成domain表项
+Result: skip
+[2026-05-21 02:44:38] [Check] [info] Index: 2.5
+Description: DUT2可以生成domain表项
+Result: skip
+[2026-05-21 02:44:45] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C]undo interface Bridge-Aggregation1
+[2026-05-21 02:44:45] [Device] [warning] DUT1 ( DUT2 ) : 接口Bridge-Aggregation1删除失败
+[2026-05-21 02:44:47] [Device] [info] DUT2 ( DUT1 ) : after del {GigabitEthernet2/0/0 PORT1} {Ten-GigabitEthernet2/0/1 PORT2}
+[2026-05-21 02:45:04] [Step] [info] Index: 3
+Description: STEP12:配置DUT1的地址池网段和相关参数,必须配置gateway参数,DUT1接口P1和地址池同一网段。DUT2的P1接口采用dhcp-alloc方式动态获取
+[2026-05-21 02:45:11] [Check] [info] Index: 3.1
+Description: DUT2接口P1可以获取到DUT1地址池内的地址
+Result: skip
+[2026-05-21 02:45:11] [GENERAL] [error] Error occured in step 3 with description "STEP12:配置DUT1的地址池网段和相关参数,必须配置gateway参数,DUT1接口P1和地址池同一网段。DUT2的P1接口采用dhcp-alloc方式动态获取"!
+can't read "DUT2_P1_address": no such variable
+The code of step 3 is invalid!
+[2026-05-21 02:45:11] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 3 with description "STEP12:配置DUT1的地址池网段和相关参数,必须配置gateway参数,DUT1接口P1和地址池同一网段。DUT2的P1接口采用dhcp-alloc方式动态获取"!
+can't read "DUT2_P1_address": no such variable
+The code of step 3 is invalid!
+[2026-05-21 02:45:11] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231684/1213aa3f/DHCP-Client_20.1.7.11_5.topo/231684/30.1.7.11_DHCP-Client/DHCP-Client_20.1.7.11.2.6_1_1_5.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 3 with description "STEP12:配置DUT1的地址池网段和相关参数,必须配置gateway参数,DUT1接口P1和地址池同一网段。DUT2的P1接口采用dhcp-alloc方式动态获取"!
+can't read "DUT2_P1_address": no such variable
+The code of step 3 is invalid!
+[2026-05-21 02:45:17] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:17] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:17] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:45:19] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:45:19] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:45:19] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:45:25] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:25] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:45:25] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:45:26] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:45:26] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:45:26] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:45:28] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-21 02:45:28] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{dhcp enable} {dhcp server ip-pool quidwaytemp} {dhcp server ip-pool quidwaytemp?gateway-list 212.0.0.252} {dhcp server ip-pool quidwaytemp?network 212.0.0.0 mask 255.255.255.0} {dhcp server ip-pool quidwaytemp?dns-list 212.0.0.250} {dhcp server ip-pool quidwaytemp?domain-name quidwaytemp} {dhcp server ip-pool quidwaytemp?expired day 0 hour 0 minute 1} {interface GigabitEthernet2/0/0?ip address 212.0.0.1 255.255.255.0} {interface Ten-GigabitEthernet2/0/1?ip address 212.0.1.1 255.255.255.0}".
+[2026-05-21 02:45:28] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{interface GigabitEthernet2/0/0?ip address 193.223.0.1 255.255.0.0} {interface GigabitEthernet2/0/0?ipv6 address 2619:DAA3:6ABD:48CA::1/64} {interface Ten-GigabitEthernet2/0/1?ip address 193.215.0.1 255.255.0.0} {interface Ten-GigabitEthernet2/0/1?ipv6 address 3097:ECCC:AEA6:9CB7::1/64}".
+[2026-05-21 02:45:31] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-21 02:45:31] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{interface GigabitEthernet2/0/0?ip address dhcp-alloc}".
+[2026-05-21 02:45:31] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "{interface GigabitEthernet2/0/0?ip address 193.223.169.142 255.255.0.0} {interface GigabitEthernet2/0/0?ipv6 address 2619:DAA3:6ABD:48CA:79E5:E5E7:6EC5:D236/64} {interface Ten-GigabitEthernet2/0/1?ip address 193.215.202.108 255.255.0.0} {interface Ten-GigabitEthernet2/0/1?ipv6 address 3097:ECCC:AEA6:9CB7:E3FE:F002:BB48:3523/64}".
+[2026-05-21 02:45:31] [TestCase] [info] 测试结论: ER
+[2026-05-21 02:45:31] [TestCase] [info] ERROR: 2
+WARNING: 10
+NOTICE: 0
+[2026-05-21 02:45:31] [TestCase] [info] 配置清除: No
+[2026-05-21 02:45:31] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:45:31] [Device] [info] 设备窗口日志:
+[2026-05-21 02:45:32] [Device] [info] DUT1: <a href="DUT2_231684_42043593_20260521023937.log" target="_blank">DUT2_231684_42043593_20260521023937</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42043593_20260521024008.log" target="_blank">DUT1_231684_42043593_20260521024008</a><div>&nbsp;</div>
+[2026-05-21 02:45:32] [TestInstrument] [info] TestMaster: <a href="TestMaster_DHCP-Client_20.1.7.11.2.6_1_1_5_20260521023929.xml" target="_blank">TestMaster_DHCP-Client_20.1.7.11.2.6_1_1_5_20260521023929</a><div>&nbsp;</div>
+[2026-05-21 02:45:32] [GENERAL] [info] TestCase End

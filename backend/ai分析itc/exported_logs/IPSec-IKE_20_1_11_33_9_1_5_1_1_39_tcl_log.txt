@@ -1,0 +1,354 @@
+[2026-05-18 16:40:38] [GENERAL] [info] TestCase Begin
+[2026-05-18 16:40:38] [TestCase] [info] Index: 20.1.11.33.9.1.5
+Title: 灰度测试-sdwan-ipsec
+Level: 3
+Weight: 3
+Module: SDWAN
+Type: Function
+Design: 密钥更新
+Author: zangyujiao kf9150  /2022/06/23
+Limitation: 
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/c267d51d/IPSec-IKE_20.1.11.33_39.topo.MIRROR_4/231609/30.1.11.33_IPSEC-IKE/IPSec-IKE_20.1.11.33.9.1.5_1_1_39.tcl
+[2026-05-18 16:40:38] [Topology] [info] Name: IPSec-IKE_20.1.11.33_39.topo
+Description: DUT1		CmwV9Device
+		DUT2		CmwV9Device
+		PC      	localhost
+
+		DUT1 PORT1, DUT2 PORT1, PC PORT
+Picture: ./topos/IPSec-IKE_20.1.11.33_39_20260518160720.png
+Map: PC <===> LocalHost_187_55_1
+  PORT <----> 0003*
+DUT1 <===> DUT1 [10.141.187.21:20656]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet0/0/0)*
+DUT2 <===> DUT2 [10.141.187.21:20672]
+  PORT1 <----> Vlan-Interface2001(Ten-GigabitEthernet0/0/0)*
+
+Alias: 
+[2026-05-18 16:40:41] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231609_41952162 成功！
+[2026-05-18 16:40:43] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 16:40:46] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231609_41952162 成功！
+[2026-05-18 16:40:48] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-18 16:40:48] [Device] [info] 设备版本信息:
+[2026-05-18 16:40:48] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-18 16:41:51] [PersonalComputer] [warning] PC ( LocalHost_187_55_1 ) : 不能建立连接
+[2026-05-18 16:42:12] [PersonalComputer] [warning] PC ( LocalHost_187_55_1 ) : 不能建立连接
+[2026-05-18 16:43:15] [GENERAL] [info] 16:43:15 : WAIT等待 10s...
+[2026-05-18 16:43:32] [GENERAL] [info] 16:43:32 : WAIT等待 10s...
+[2026-05-18 16:43:42] [Step] [info] Index: 1
+Description: 配置软超时时间，ipsec生成的local sa的剩余时间到达60%后,ipsec生成新的spi信息,通过bgp传递给RR,RR再通过bgp发布给其他CPE
+[2026-05-18 16:43:43] [GENERAL] [info] 16:43:43 : WAIT等待 120s...
+[2026-05-18 16:45:44] [GENERAL] [info] Custom check arguments set str [DUT1 Send "display ipsec sdwan-sa local"]
+			regexp {SPI: (&#92;d+)} $str ret1 ret2
+           	<WAIT> 120
+			set str [DUT1 Send "display ipsec sdwan-sa local"]
+			regexp {SPI: (&#92;d+)} $str ret10 ret20
+		   
+		   expr  [regexp "$ret2" $ret20 ]== 0 failed!
+[2026-05-18 16:45:44] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-18 16:45:55] [GENERAL] [info] 16:45:55 : WAIT等待 120s...
+[2026-05-18 16:47:56] [GENERAL] [info] Custom check arguments set str [DUT1 Send "display ipsec sdwan-sa local"]
+			regexp {SPI: (&#92;d+)} $str ret1 ret2
+           	<WAIT> 120
+			set str [DUT1 Send "display ipsec sdwan-sa local"]
+			regexp {SPI: (&#92;d+)} $str ret10 ret20
+		   
+		   expr  [regexp "$ret2" $ret20 ]== 0 passed!
+[2026-05-18 16:47:56] [Check] [info] Index: 1.1
+Description: ipsec生成新的spi信息
+Result: passed
+[2026-05-18 16:48:00] [GENERAL] [info] 16:48:00 : WAIT等待 10s...
+[2026-05-18 16:48:11] [GENERAL] [info] Custom check arguments #为防止信息混淆，清除ipsec sdwan-sa
+			DUT1 Config "
+			quit 
+			reset ipsec sdwan-sa local
+			reset ipsec sdwan-sa remote			
+			"
+			DUT2 Config "
+			quit 
+			reset ipsec sdwan-sa local
+			reset ipsec sdwan-sa remote			
+			"
+			<WAIT> 10		
+			set str2 [DUT1 Send "display ipsec sdwan-sa local"]
+			regexp {SPI: (&#92;d+)} $str2 ret3 ret4
+			
+			set str3 [DUT2 Send "display ipsec sdwan-sa remote"]
+			regexp {SPI: (&#92;d+)} $str3 ret10 ret20						
+		   	expr [regexp  "$ret20" $ret4] == 1 failed!
+[2026-05-18 16:48:11] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-18 16:48:24] [GENERAL] [info] 16:48:24 : WAIT等待 10s...
+[2026-05-18 16:48:35] [GENERAL] [info] Custom check arguments #为防止信息混淆，清除ipsec sdwan-sa
+			DUT1 Config "
+			quit 
+			reset ipsec sdwan-sa local
+			reset ipsec sdwan-sa remote			
+			"
+			DUT2 Config "
+			quit 
+			reset ipsec sdwan-sa local
+			reset ipsec sdwan-sa remote			
+			"
+			<WAIT> 10		
+			set str2 [DUT1 Send "display ipsec sdwan-sa local"]
+			regexp {SPI: (&#92;d+)} $str2 ret3 ret4
+			
+			set str3 [DUT2 Send "display ipsec sdwan-sa remote"]
+			regexp {SPI: (&#92;d+)} $str3 ret10 ret20						
+		   	expr [regexp  "$ret20" $ret4] == 1 failed!
+[2026-05-18 16:48:35] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-18 16:48:49] [GENERAL] [info] 16:48:49 : WAIT等待 10s...
+[2026-05-18 16:49:00] [GENERAL] [info] Custom check arguments #为防止信息混淆，清除ipsec sdwan-sa
+			DUT1 Config "
+			quit 
+			reset ipsec sdwan-sa local
+			reset ipsec sdwan-sa remote			
+			"
+			DUT2 Config "
+			quit 
+			reset ipsec sdwan-sa local
+			reset ipsec sdwan-sa remote			
+			"
+			<WAIT> 10		
+			set str2 [DUT1 Send "display ipsec sdwan-sa local"]
+			regexp {SPI: (&#92;d+)} $str2 ret3 ret4
+			
+			set str3 [DUT2 Send "display ipsec sdwan-sa remote"]
+			regexp {SPI: (&#92;d+)} $str3 ret10 ret20						
+		   	expr [regexp  "$ret20" $ret4] == 1 failed!
+[2026-05-18 16:49:00] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-18 16:49:14] [GENERAL] [info] 16:49:14 : WAIT等待 10s...
+[2026-05-18 16:49:25] [GENERAL] [info] Custom check arguments #为防止信息混淆，清除ipsec sdwan-sa
+			DUT1 Config "
+			quit 
+			reset ipsec sdwan-sa local
+			reset ipsec sdwan-sa remote			
+			"
+			DUT2 Config "
+			quit 
+			reset ipsec sdwan-sa local
+			reset ipsec sdwan-sa remote			
+			"
+			<WAIT> 10		
+			set str2 [DUT1 Send "display ipsec sdwan-sa local"]
+			regexp {SPI: (&#92;d+)} $str2 ret3 ret4
+			
+			set str3 [DUT2 Send "display ipsec sdwan-sa remote"]
+			regexp {SPI: (&#92;d+)} $str3 ret10 ret20						
+		   	expr [regexp  "$ret20" $ret4] == 1 failed!
+[2026-05-18 16:49:25] [Check] [info] Index: 1.2
+Description: ipsec生成新的spi信息,通过bgp传递给RR,RR再通过bgp发布给其他CPE
+Result: failed
+[2026-05-18 16:49:25] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "$str"
+[2026-05-18 16:49:25] [GENERAL] [info] 测试调试信息：  -----------------------------------------
+
+Interface: Tunnel1
+
+-----------------------------------------
+
+-------------------------------
+
+IPsec profile: z1
+
+Mode: SDWAN
+
+-------------------------------
+
+  Site ID: 1
+
+  Device ID: 1
+
+  Interface ID: 2
+
+  Link ID: 65794 (0x10102)
+
+  Encapsulation mode: transport
+
+  Local address: 148.98.57.1
+
+  [Inbound ESP SAs]
+
+    SPI: 4040539796 (0xf0d5be94)
+
+    SA index: 0
+
+    Connection ID: 115964116992
+
+    Transform set: ESP-ENCRYPT-3DES-CBC ESP-AUTH-SHA512
+
+    SA duration (sec): 180
+
+    SA remaining duration (sec): 143
+
+    Anti-replay check enable: Y
+
+    Anti-replay window size: 64
+
+    Anti-replay time-based window size: -
+
+    Status: Active
+
+-----------------------------------------
+
+Interface: Tunnel1
+
+-----------------------------------------
+
+-------------------------------
+
+IPsec profile: z1
+
+Mode: SDWAN
+
+-------------------------------
+
+  Site ID: 1
+
+  Device ID: 1
+
+  Interface ID: 2
+
+  Link ID: 65794 (0x10102)
+
+  Encapsulation mode: transport
+
+  Local address: 148.98.57.1
+
+  [Inbound ESP SAs]
+
+    SPI: 62468838 (0x3b932e6)
+
+    SA index: 1
+
+    Connection ID: 90194313217
+
+    Transform set: ESP-ENCRYPT-3DES-CBC ESP-AUTH-SHA512
+
+    SA duration (sec): 180
+
+    SA remaining duration (sec): 35
+
+    Anti-replay check enable: Y
+
+    Anti-replay window size: 64
+
+    Anti-replay time-based window size: -
+
+    Status: Active
+[2026-05-18 16:49:25] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+str2: -----------------------------------------
+
+Interface: Tunnel1
+
+-----------------------------------------
+
+-------------------------------
+
+IPsec profile: z1
+
+Mode: SDWAN
+
+-------------------------------
+
+  Site ID: 1
+
+  Device ID: 1
+
+  Interface ID: 2
+
+  Link ID: 65794 (0x10102)
+
+  Encapsulation mode: transport
+
+  Local address: 148.98.57.1
+
+  [Inbound ESP SAs]
+
+    SPI: 3312837109 (0xc575e1f5)
+
+    SA index: 0
+
+    Connection ID: 150323855360
+
+    Transform set: ESP-ENCRYPT-3DES-CBC ESP-AUTH-SHA512
+
+    SA duration (sec): 180
+
+    SA remaining duration (sec): 178
+
+    Anti-replay check enable: Y
+
+    Anti-replay window size: 64
+
+    Anti-replay time-based window size: -
+
+    Status: Active
+str3: 
+ret20: 4040539796
+ret4: 3312837109
+[2026-05-18 16:49:25] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: system-view, screen: <H3C>} {::DUT1 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT1 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: [H3C]} {::DUT1 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: quit<H3C>} {::DUT1 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: reset ipsec sdwan-sa local<H3C>} {::DUT1 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: reset ipsec sdwan-sa remote<H3C>} {::DUT1 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: <H3C>} {::DUT1 cmd: display ipsec sdwan-sa local, screen: display ipsec sdwan-sa local-----------------------------------------Interface: Tunnel1------------------------------------------------------------------------IPsec profile: z1Mode: SDWAN-------------------------------  Site ID: 1  Device ID: 1  Interface ID: 2  Link ID: 65794 (0x10102)  Encapsulation mode: transport  Local address: 148.98.57.1  [Inbound ESP SAs]    SPI: 3312837109 (0xc575e1f5)    SA index: 0    Connection ID: 150323855360    Transform set: ESP-ENCRYPT-3DES-CBC ESP-AUTH-SHA512    SA duration (sec): 180    SA remaining duration (sec): 178    Anti-replay check enable: Y    Anti-replay window size: 64    Anti-replay time-based window size: -    Status: Active<H3C>}
+{::DUT2 cmd: system-view, screen: <H3C>} {::DUT2 cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT2 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: [H3C]} {::DUT2 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: quit<H3C>} {::DUT2 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: reset ipsec sdwan-sa local<H3C>} {::DUT2 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: reset ipsec sdwan-sa remote<H3C>} {::DUT2 cmd: quit reset ipsec sdwan-sa localreset ipsec sdwan-sa remote, screen: <H3C>} {::DUT2 cmd: display ipsec sdwan-sa remote, screen: display ipsec sdwan-sa remote<H3C>}
+[2026-05-18 16:49:25] [Step] [info] Index: 2
+Description: 修改软超时时间-->ipsec local sa在没有硬超时时，还用老的配置周期-->sdwan-sa local硬超时后，用新的软超时时间，更新密钥-->通过bgp传递给RR-->RR再通过bgp发布给其他CPE
+[2026-05-18 16:49:29] [GENERAL] [info] 16:49:29 : WAIT等待 10s...
+[2026-05-18 16:49:33] [Check] [info] Index: 2.1
+Description: ipsec sdwan-sa local在没有硬超时时，还用老的配置周期
+Result: skip
+[2026-05-18 16:49:33] [GENERAL] [info] 16:49:33 : WAIT等待 180s...
+[2026-05-18 16:49:33] [Check] [info] Index: 2.2
+Description: sdwan-sa local硬超时后，用新的软超时时间
+Result: skip
+[2026-05-18 16:49:33] [Check] [info] Index: 2.3
+Description: sdwan-sa local硬超时后，用新的软超时时间，更新密钥
+Result: skip
+[2026-05-18 16:49:33] [Step] [info] Index: 3
+Description: 对端CEP收到RR发布的密钥，生成远端SA并保存，之后可直接使用该SA加密数据报文，旧SA可立即删除
+[2026-05-18 16:49:38] [GENERAL] [info] 16:49:38 : WAIT等待 10s...
+[2026-05-18 16:49:38] [Check] [info] Index: 3.1
+Description: ipsec sdwan-sa local
+Result: skip
+[2026-05-18 16:49:38] [Step] [info] Index: 4
+Description: 远端SA生命周期由远端控制。若远端CPE下线，RR通知本端对端CPE下线，IPsec响应该事件删除远端SA及隧道等远端信息
+[2026-05-18 16:49:38] [Check] [info] Index: 4.1
+Description: 远端CPE下线前，RR能够看到对端CPE
+Result: skip
+[2026-05-18 16:49:43] [GENERAL] [info] 16:49:43 : WAIT等待 10s...
+[2026-05-18 16:49:43] [Check] [info] Index: 4.2
+Description: 远端CPE下线，RR通知本端对端CPE下线，IPsec响应该事件删除远端SA及隧道等远端信息
+Result: skip
+[2026-05-18 16:50:34] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo inter Route-Aggregation 1
+[2026-05-18 16:50:34] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo inter Vlan-interface10
+[2026-05-18 16:50:48] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo inter Route-Aggregation 1
+[2026-05-18 16:50:48] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo inter Vlan-interface10
+[2026-05-18 16:50:50] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]interface tunnel 1
+[2026-05-18 16:50:50] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo tunnel protection ipsec profile
+[2026-05-18 16:50:52] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]interface tunnel 1
+[2026-05-18 16:50:52] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C]undo tunnel protection ipsec profile
+[2026-05-18 16:50:59] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:50:59] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:51:00] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 16:51:00] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:51:00] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:51:05] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:51:05] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:51:07] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-18 16:51:07] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:51:07] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:51:12] [GENERAL] [info] 
+[2026-05-18 16:51:12] [TestCase] [info] CHECK项执行时间: 342.256s
+[2026-05-18 16:51:12] [TestCase] [info] 测试结论: NG
+[2026-05-18 16:51:12] [TestCase] [info] ERROR: 0
+WARNING: 10
+NOTICE: 0
+[2026-05-18 16:51:12] [TestCase] [info] 配置清除: Yes
+[2026-05-18 16:51:12] [TestCase] [info] 资源检查: Yes
+[2026-05-18 16:51:12] [Device] [info] 设备窗口日志:
+[2026-05-18 16:51:12] [Device] [info] DUT1: <a href="DUT1_231609_41952162_20260518164038.log" target="_blank">DUT1_231609_41952162_20260518164038</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231609_41952162_20260518164043.log" target="_blank">DUT2_231609_41952162_20260518164043</a><div>&nbsp;</div>
+[2026-05-18 16:51:12] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPSec-IKE_20.1.11.33.9.1.5_1_1_39_20260518164038.xml" target="_blank">TestMaster_IPSec-IKE_20.1.11.33.9.1.5_1_1_39_20260518164038</a><div>&nbsp;</div>
+[2026-05-18 16:51:12] [GENERAL] [info] TestCase End

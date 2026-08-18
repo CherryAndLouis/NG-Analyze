@@ -1,0 +1,41 @@
+{
+    "Title": [
+        "SETUP",
+        "_HTML:b'c2V0dXA='"
+    ],
+    "Topo_name": "D:/项目/2026/AI生成测试用例/每日脚本/test_case_0517_3/default.topox",
+    "Topo_map_result": "_HTML:b'CuaLk+aJkeaYoOWwhOe7k+aenO+8mgoKICAgIERVVDEgICA8PT09PT09PiAgIERVVDEgWzU1LjEwMi42Mi4xOTI6MjNdCiAgICAgICAgRFVUMSBQT1JUMSBHaWdhYml0RXRoZXJuZXQyLzAvMSAxMS4wLjAuMS8yNCAxMTo6MS82NAogICAgICAgICAgICA8LS0tLS0tPiAgICBUZXN0ZXIxIFBPUlQxIFRNIEdpZ2FiaXRFdGhlcm5ldDAvMS8xICAKCiAgICAgICAgRFVUMSBQT1JUMiBHaWdhYml0RXRoZXJuZXQyLzAvMiA5LjAuMC4xLzI0IDk6OjEvNjQKICAgICAgICAgICAgPC0tLS0tLT4gICAgVGVzdGVyMSBQT1JUMiBUTSBHaWdhYml0RXRoZXJuZXQwLzIvMCAgCgogICAgVGVzdGVyMSAgIDw9PT09PT0+ICAgVE0gWzEwLjE0NC40MS4xODBdCiAgICAgICAgVGVzdGVyMSBQT1JUMSBHaWdhYml0RXRoZXJuZXQwLzEvMSAgCiAgICAgICAgICAgIDwtLS0tLS0+ICAgIERVVDEgUE9SVDEgRFVUMSBHaWdhYml0RXRoZXJuZXQyLzAvMSAxMS4wLjAuMS8yNCAxMTo6MS82NAoKICAgICAgICBUZXN0ZXIxIFBPUlQyIEdpZ2FiaXRFdGhlcm5ldDAvMi8wICAKICAgICAgICAgICAgPC0tLS0tLT4gICAgRFVUMSBQT1JUMiBEVVQxIEdpZ2FiaXRFdGhlcm5ldDIvMC8yIDkuMC4wLjEvMjQgOTo6MS82NAo='",
+    "Device_version": "_HTML:b'CuiuvuWkh+eJiOacrOS/oeaBr++8mgrpgLvovpHorr7lpIcgICAgICAgICAgICAgICAgICAgICAg5bmz5Y+w54mI5pysICAgICAgICAgICAgICAgICAgICAgIOS6p+WTgeeJiOacrCAgICAgICAgICAgICAgICAgICAgICAKRFVUMSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCg=='",
+    "Initial_env_elapsed": "0:00:04.975000",
+    "TestMaster_version": "{\n  \"version\": \"TestMasterV100R001B15D272(sprint43)\",\n  \"MD5\": \"2c78fec489980ec83095d7990e32d0a2\",\n  \"size\": 3741392944,\n  \"releaseDate\": \"20241106-182104\",\n  \"system\": \"Linux-5.10.0-60.18.0.50.oe2203.x86_64-x86_64-with-glibc2.34\",\n  \"out_version\": \"TestMaster Version 1.01.15.272 Release 2252\"\n}",
+    "Execute_Cmd_args": "pytest D:\\项目\\2026\\AI生成测试用例\\每日脚本\\test_case_0517_3\\test_tc001.py --custom-check=\"{'config':True,'skip-steps':0}\" --testbed=D:\\项目\\2026\\BFD规格补齐\\聚合bfd\\BFD_20.1.14.15.tbdx --script-log-path=D:\\项目\\2026\\AI生成测试用例\\每日脚本\\test_case_0517_3\\log -s -W ignore::UserWarning -p no:cacheprovider --tb short",
+    "send_61560": {
+        "layer": "layer1=1",
+        "Title": [
+            "METHOD",
+            "_HTML:b'RFVUMShEVVQxKSDosIPnlKggc2VuZDrlj5HpgIHlkb3ku6Q='"
+        ],
+        "Parameter": "_HTML:b'5Ye95pWw5YWl5Y+C77yaKCdcbiAgICAgICAgY3RybCt6XG4gICAgICAgIHN5c3RlbS12aWV3XG4gICAgICAgIHZsYW4gMTBcbiAgICAgICAgcXVpdFxuICAgICAgICBpbnRlcmZhY2Ugdmxhbi1pbnRlcmZhY2UgMTBcbiAgICAgICAgaXAgYWRkcmVzcyAxMC4xLjEuMTAwIDI0XG4gICAgICAgIHF1aXRcbiAgICAgICAgaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDIvMC8xXG4gICAgICAgIHBvcnQgbGluay1tb2RlIGJyaWRnZVxuICAgICAgICB5XG4gICAgICAgIHBvcnQgYWNjZXNzIHZsYW4gMTBcbiAgICAgICAgcXVpdFxuICAgICAgICBpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0Mi8wLzJcbiAgICAgICAgcG9ydCBsaW5rLW1vZGUgYnJpZGdlXG4gICAgICAgIHlcbiAgICAgICAgcG9ydCBhY2Nlc3MgdmxhbiAxMFxuICAgICAgICBxdWl0XG4gICAgICAgIHJldHVyblxuICAgICcsKSx7fQ=='",
+        "all_cmds_response": "_CMD:b'CjxIM0M+c3lzdGVtLXZpZXcKU3lzdGVtIFZpZXc6IHJldHVybiB0byBVc2VyIFZpZXcgd2l0aCBDdHJsK1ouCltIM0NddmxhbiAxMApbSDNDLXZsYW4xMF1xdWl0CltIM0NdaW50ZXJmYWNlIHZsYW4taW50ZXJmYWNlIDEwCltIM0MtVmxhbi1pbnRlcmZhY2UxMF1pcCBhZGRyZXNzIDEwLjEuMS4xMDAgMjQKW0gzQy1WbGFuLWludGVyZmFjZTEwXXF1aXQKW0gzQ11pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0Mi8wLzEKW0gzQy1HaWdhYml0RXRoZXJuZXQyLzAvMV1wb3J0IGxpbmstbW9kZSBicmlkZ2UKVGhlIGNvbmZpZ3VyYXRpb24gb2YgdGhlIGludGVyZmFjZSB3aWxsIGJlIHJlc3RvcmVkIHRvIHRoZSBkZWZhdWx0LiBDb250aW51ZT8gW1kvTl06eQpbSDNDLUdpZ2FiaXRFdGhlcm5ldDIvMC8xXXBvcnQgYWNjZXNzIHZsYW4gMTAKW0gzQy1HaWdhYml0RXRoZXJuZXQyLzAvMV1xdWl0CltIM0NdaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDIvMC8yCltIM0MtR2lnYWJpdEV0aGVybmV0Mi8wLzJdcG9ydCBsaW5rLW1vZGUgYnJpZGdlClRoZSBjb25maWd1cmF0aW9uIG9mIHRoZSBpbnRlcmZhY2Ugd2lsbCBiZSByZXN0b3JlZCB0byB0aGUgZGVmYXVsdC4gQ29udGludWU/IFtZL05dOnkKW0gzQy1HaWdhYml0RXRoZXJuZXQyLzAvMl1wb3J0IGFjY2VzcyB2bGFuIDEwCltIM0MtR2lnYWJpdEV0aGVybmV0Mi8wLzJdcXVpdApbSDNDXXJldHVybg=='",
+        "start_time": "2026-05-19 10:09:42.634175",
+        "end_time": "2026-05-19 10:09:45.220175",
+        "elapsed_time": "0:00:02.586000",
+        "last_cmd_response": "_CMD:b'IHRvIFVzZXIgVmlldyB3aXRoIEN0cmwrWi4KW0gzQ112bGFuIDEwCltIM0MtdmxhbjEwXXF1aXQKW0gzQ11pbnRlcmZhY2Ugdmxhbi1pbnRlcmZhY2UgMTAKW0gzQy1WbGFuLWludGVyZmFjZTEwXWlwIGFkZHJlc3MgMTAuMS4xLjEwMCAyNApbSDNDLVZsYW4taW50ZXJmYWNlMTBdcXVpdApbSDNDXWludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQyLzAvMQpbSDNDLUdpZ2FiaXRFdGhlcm5ldDIvMC8xXXBvcnQgbGluay1tb2RlIGJyaWRnZQpUaGUgY29uZmlndXJhdGlvbiBvZiB0aGUgaW50ZXJmYWNlIHdpbGwgYmUgcmVzdG9yZWQgdG8gdGhlIGRlZmF1bHQuIENvbnRpbnVlPyBbWS9OXTp5CltIM0MtR2lnYWJpdEV0aGVybmV0Mi8wLzFdcG9ydCBhY2Nlc3MgdmxhbiAxMApbSDNDLUdpZ2FiaXRFdGhlcm5ldDIvMC8xXXF1aXQKW0gzQ11pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0Mi8wLzIKW0gzQy1HaWdhYml0RXRoZXJuZXQyLzAvMl1wb3J0IGxpbmstbW9kZSBicmlkZ2UKVGhlIGNvbmZpZ3VyYXRpb24gb2YgdGhlIGludGVyZmFjZSB3aWxsIGJlIHJlc3RvcmVkIHRvIHRoZSBkZWZhdWx0LiBDb250aW51ZT8gW1kvTl06eQpbSDNDLUdpZ2FiaXRFdGhlcm5ldDIvMC8yXXBvcnQgYWNjZXNzIHZsYW4gMTAKW0gzQy1HaWdhYml0RXRoZXJuZXQyLzAvMl1xdWl0CltIM0NdcmV0dXJu'",
+        "Result": "PASS"
+    },
+    "start_time": "2026-05-19 10:09:42.634175",
+    "end_time": "2026-05-19 10:09:45.220175",
+    "elapsed_time": "0:00:02.586000",
+    "Result": "PASS",
+    "Device_screen": {
+        "Title": [
+            "Device",
+            "_HTML:b'6K6+5aSH5bGP5pi+5L+h5oGv'"
+        ],
+        "DUT1": "_LINK:[\"设备DUT1->DUT1 的窗口日志信息\",\"DUT1_0_2026-05-19_10-09-35_61632.log\"]",
+        "start_time": "2026-05-19 10:09:45.220175",
+        "end_time": "2026-05-19 10:09:45.230175",
+        "elapsed_time": "0:00:00.010000",
+        "Result": "PASS"
+    }
+}

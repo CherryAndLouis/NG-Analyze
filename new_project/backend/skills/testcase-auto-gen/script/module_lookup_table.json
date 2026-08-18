@@ -1,0 +1,920 @@
+{
+  "DHCP配置": {
+    "json_file": "/home/h16540/project/test_json_all/IP/IP_1/DHCP配置.json",
+    "yaml_category": "reliability_other",
+    "yaml_category_name": "可靠性/其他类",
+    "verification_layers": [],
+    "tester_required": null,
+    "yaml_key": "dhcp",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 5,
+    "md_section": "DHCP配置"
+  },
+  "Portal配置": {
+    "json_file": "/home/h16540/project/test_json_all/IP/IP_1/Portal配置.json",
+    "yaml_category": "reliability_other",
+    "yaml_category_name": "可靠性/其他类",
+    "verification_layers": [],
+    "tester_required": null,
+    "md_line": 201,
+    "md_section": "Portal配置",
+    "yaml_key": "portal"
+  },
+  "IPsec配置": {
+    "json_file": "/home/h16540/project/test_json_all/IP/IP_2/IPsec配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 239,
+    "md_section": "IPsec配置",
+    "yaml_key": "ipsec"
+  },
+  "SSH配置": {
+    "json_file": "/home/h16540/project/test_json_all/IP/IP_2/SSH配置.json",
+    "yaml_category": "management_protocol",
+    "yaml_category_name": "管理协议类",
+    "verification_layers": [
+      "配置验证",
+      "连接状态验证"
+    ],
+    "tester_required": false,
+    "yaml_key": "ssh",
+    "verification_method": {
+      "method": "使用SSH客户端",
+      "example": "ssh admin@10.1.1.1"
+    },
+    "alternative_method": "",
+    "md_line": 53,
+    "md_section": "SSH配置"
+  },
+  "MAC地址表配置": {
+    "json_file": "/home/h16540/project/test_json_all/IP/IP_3/MAC地址表配置.json",
+    "yaml_category": "layer2_protocol",
+    "yaml_category_name": "二层协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "流量验证（可选）"
+    ],
+    "tester_required": null,
+    "md_line": 159,
+    "md_section": "MAC地址表配置",
+    "yaml_key": "macaddresstable"
+  },
+  "NetAnalysis配置": {
+    "json_file": "/home/h16540/project/test_json_all/IP/IP_3/NetAnalysis配置.json",
+    "yaml_category": "reliability_other",
+    "yaml_category_name": "可靠性/其他类",
+    "verification_layers": [],
+    "tester_required": null,
+    "md_line": 92,
+    "md_section": "NetAnalysis配置",
+    "yaml_key": "netanalysis"
+  },
+  "NQA配置": {
+    "json_file": "/home/h16540/project/test_json_all/IP/IP_3/NQA配置.json",
+    "yaml_category": "nqa",
+    "yaml_category_name": "NQA类",
+    "verification_layers": [
+      "配置验证",
+      "测试结果验证"
+    ],
+    "tester_required": false,
+    "yaml_key": "nqa",
+    "verification_method": {
+      "method": "使用NQA Client",
+      "example_commands": [
+        "nqa test-admin admin",
+        "test-type tcp",
+        "destination ip 10.2.1.1",
+        "destination port 9000",
+        "start now"
+      ]
+    },
+    "alternative_method": "",
+    "md_line": 120,
+    "md_section": "NQA配置"
+  },
+  "802.1X Client配置": {
+    "json_file": "/home/h16540/project/test_json_all/LAN/LAN_1/802.1X Client配置.json",
+    "yaml_category": "layer2_protocol",
+    "yaml_category_name": "二层协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "流量验证（可选）"
+    ],
+    "tester_required": null,
+    "md_line": 417,
+    "md_section": "802.1X Client配置",
+    "yaml_key": "dot1x_client"
+  },
+  "MAC地址认证配置": {
+    "json_file": "/home/h16540/project/test_json_all/LAN/LAN_1/MAC地址认证配置.json",
+    "yaml_category": "layer2_protocol",
+    "yaml_category_name": "二层协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "流量验证（可选）"
+    ],
+    "tester_required": null,
+    "md_line": 350,
+    "md_section": "MAC地址认证配置",
+    "yaml_key": "macaddressauth"
+  },
+  "Web认证配置": {
+    "json_file": "/home/h16540/project/test_json_all/LAN/LAN_1/Web认证配置.json",
+    "yaml_category": "layer2_protocol",
+    "yaml_category_name": "二层协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "流量验证（可选）"
+    ],
+    "tester_required": null,
+    "md_line": 383,
+    "md_section": "Web认证配置",
+    "yaml_key": "webauth"
+  },
+  "802.1X配置": {
+    "json_file": "/home/h16540/project/test_json_all/LAN/LAN_1/802.1X配置.json",
+    "yaml_category": "layer2_protocol",
+    "yaml_category_name": "二层协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "流量验证（可选）"
+    ],
+    "tester_required": null,
+    "yaml_key": "dot1x",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 313,
+    "md_section": "802.1X配置"
+  },
+  "NAT配置": {
+    "json_file": "/home/h16540/project/test_json_all/LAN/LAN_2/NAT配置.json",
+    "yaml_category": "nat",
+    "yaml_category_name": "NAT/地址转换类",
+    "verification_layers": [
+      "配置验证",
+      "会话表验证",
+      "流量验证（触发会话）"
+    ],
+    "tester_required": true,
+    "yaml_key": "nat",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 556,
+    "md_section": "NAT配置"
+  },
+  "M-LAG配置": {
+    "json_file": "/home/h16540/project/test_json_all/LAN/LAN_2/M-LAG配置.json",
+    "yaml_category": "layer2_protocol",
+    "yaml_category_name": "二层协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "流量验证（可选）"
+    ],
+    "tester_required": null,
+    "md_line": 478,
+    "md_section": "M-LAG配置",
+    "yaml_key": "mlag"
+  },
+  "以太网链路聚合配置": {
+    "json_file": "/home/h16540/project/test_json_all/LAN/LAN_2/以太网链路聚合配置.json",
+    "yaml_category": "layer2_protocol",
+    "yaml_category_name": "二层协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "流量验证（可选）"
+    ],
+    "tester_required": null,
+    "yaml_key": "link_aggregation",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 518,
+    "md_section": "以太网链路聚合配置"
+  },
+  "端口安全配置": {
+    "json_file": "/home/h16540/project/test_json_all/LAN/LAN_3/端口安全配置.json",
+    "yaml_category": "layer2_protocol",
+    "yaml_category_name": "二层协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "流量验证（可选）"
+    ],
+    "tester_required": null,
+    "md_line": 443,
+    "md_section": "端口安全配置",
+    "yaml_key": "portsecurity"
+  },
+  "AAA配置": {
+    "json_file": "/home/h16540/project/test_json_all/LAN/LAN_3/AAA配置.json",
+    "yaml_category": "reliability_other",
+    "yaml_category_name": "可靠性/其他类",
+    "verification_layers": [],
+    "tester_required": null,
+    "yaml_key": "aaa",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 280,
+    "md_section": "AAA配置"
+  },
+  "BGP基础配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/BGP基础配置.json",
+    "yaml_category": "route_protocol",
+    "yaml_category_name": "路由协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "路由验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "yaml_key": "bgp_basic",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 1104,
+    "md_section": "BGP基础配置"
+  },
+  "BGP高级配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/BGP高级配置.json",
+    "yaml_category": "route_protocol",
+    "yaml_category_name": "路由协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "路由验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 892,
+    "md_section": "BGP高级配置",
+    "yaml_key": "bgpadvanced"
+  },
+  "EVPN VPWS over SRv6配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/EVPN VPWS over SRv6配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1423,
+    "md_section": "EVPN VPWS over SRv6配置",
+    "yaml_key": "evpn_vpws_over_srv6"
+  },
+  "EVPN L3VPN over SRv6配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/EVPN L3VPN over SRv6配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1389,
+    "md_section": "EVPN L3VPN over SRv6配置",
+    "yaml_key": "evpn_l3vpn_over_srv6"
+  },
+  "IP L3VPN over SRv6配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/IP L3VPN over SRv6配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1270,
+    "md_section": "IP L3VPN over SRv6配置",
+    "yaml_key": "ip_l3vpn_over_srv6"
+  },
+  "EVPN VPLS over SRv6配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/EVPN VPLS over SRv6配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1356,
+    "md_section": "EVPN VPLS over SRv6配置",
+    "yaml_key": "evpn_vpls_over_srv6"
+  },
+  "公网IP over SRv6配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/ISIS_SRP/公网IP over SRv6配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 939,
+    "md_section": "公网IP over SRv6配置",
+    "yaml_key": "公networkip_over_srv6"
+  },
+  "SRv6 OAM配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/SRv6 OAM配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1532,
+    "md_section": "SRv6 OAM配置",
+    "yaml_key": "srv6_oam"
+  },
+  "SRv6 SFC配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/SRv6 SFC配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1560,
+    "md_section": "SRv6 SFC配置",
+    "yaml_key": "srv6_sfc"
+  },
+  "SRv6网络切片配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/SRv6网络切片配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1587,
+    "md_section": "SRv6网络切片配置",
+    "yaml_key": "srv6network络切片"
+  },
+  "MPLS L3VPN配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/MPLS L3VPN配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1164,
+    "md_section": "MPLS L3VPN配置",
+    "yaml_key": "mpls_l3vpn"
+  },
+  "IPv6 MPLS L3VPN配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/BGP/IPv6 MPLS L3VPN配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1228,
+    "md_section": "IPv6 MPLS L3VPN配置",
+    "yaml_key": "ipv6_mpls_l3vpn"
+  },
+  "EVPN概述": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/EVPN VXLAN/EVPN概述.json",
+    "yaml_category": "reliability_other",
+    "yaml_category_name": "可靠性/其他类",
+    "verification_layers": [],
+    "tester_required": null,
+    "md_line": 1684,
+    "md_section": "EVPN概述",
+    "yaml_key": "evpnoverview"
+  },
+  "组播VXLAN配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/EVPN VXLAN/组播VXLAN配置.json",
+    "yaml_category": "reliability_other",
+    "yaml_category_name": "可靠性/其他类",
+    "verification_layers": [],
+    "tester_required": null,
+    "md_line": 1309,
+    "md_section": "组播VXLAN配置",
+    "yaml_key": "组播vxlan"
+  },
+  "VXLAN数据中心互联配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/EVPN VXLAN/VXLAN数据中心互联配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1617,
+    "md_section": "VXLAN数据中心互联配置",
+    "yaml_key": "vxlan数据centerinterconnect"
+  },
+  "EVPN VXLAN配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/EVPN VXLAN/EVPN VXLAN配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1652,
+    "md_section": "EVPN VXLAN配置",
+    "yaml_key": "evpn_vxlan"
+  },
+  "SR-MPLS TE Policy配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/ISIS_SRP/SR-MPLS TE Policy配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 971,
+    "md_section": "SR-MPLS TE Policy配置",
+    "yaml_key": "sr_mpls_te_policy"
+  },
+  "SR-MPLS配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/ISIS_SRP/SR-MPLS配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 700,
+    "md_section": "SR-MPLS配置",
+    "yaml_key": "sr_mpls"
+  },
+  "SRv6 TE Policy配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/ISIS_SRP/SRv6 TE Policy配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1485,
+    "md_section": "SRv6 TE Policy配置",
+    "yaml_key": "srv6_te_policy"
+  },
+  "IS-IS配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/ISIS_SRP/IS-IS配置.json",
+    "yaml_category": "route_protocol",
+    "yaml_category_name": "路由协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "路由验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "yaml_key": "isis",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 601,
+    "md_section": "IS-IS配置"
+  },
+  "SRv6配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/ISIS_SRP/SRv6配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 751,
+    "md_section": "SRv6配置",
+    "yaml_key": "srv6"
+  },
+  "路由策略配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/OSPF_RM/路由策略配置.json",
+    "yaml_category": "route_protocol",
+    "yaml_category_name": "路由协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "路由验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 651,
+    "md_section": "路由策略配置",
+    "yaml_key": "routingpolicy"
+  },
+  "OSPFv3配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/OSPF_RM/OSPFv3配置.json",
+    "yaml_category": "route_protocol",
+    "yaml_category_name": "路由协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "路由验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 805,
+    "md_section": "OSPFv3配置",
+    "yaml_key": "ospfv3"
+  },
+  "IP路由基础配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/OSPF_RM/IP路由基础配置.json",
+    "yaml_category": "route_protocol",
+    "yaml_category_name": "路由协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "路由验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 1056,
+    "md_section": "IP路由基础配置",
+    "yaml_key": "iproutingbasic"
+  },
+  "OSPF配置": {
+    "json_file": "/home/h16540/project/test_json_all/ROUTE/OSPF_RM/OSPF配置.json",
+    "yaml_category": "route_protocol",
+    "yaml_category_name": "路由协议类",
+    "verification_layers": [
+      "配置验证",
+      "协议状态验证",
+      "路由验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "yaml_key": "ospf",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 1003,
+    "md_section": "OSPF配置"
+  },
+  "会话管理配置": {
+    "json_file": "/home/h16540/project/test_json_all/SEC/会话管理配置.json",
+    "yaml_category": "security_policy",
+    "yaml_category_name": "安全策略类",
+    "verification_layers": [
+      "配置验证",
+      "策略命中验证",
+      "流量验证（推荐）"
+    ],
+    "tester_required": null,
+    "md_line": 1735,
+    "md_section": "会话管理配置",
+    "yaml_key": "sessionmanagement"
+  },
+  "APR配置": {
+    "json_file": "/home/h16540/project/test_json_all/SEC/APR配置.json",
+    "yaml_category": "security_policy",
+    "yaml_category_name": "安全策略类",
+    "verification_layers": [
+      "配置验证",
+      "策略命中验证",
+      "流量验证（推荐）"
+    ],
+    "tester_required": null,
+    "md_line": 1810,
+    "md_section": "APR配置",
+    "yaml_key": "apr"
+  },
+  "安全域配置": {
+    "json_file": "/home/h16540/project/test_json_all/SEC/安全域配置.json",
+    "yaml_category": "security_policy",
+    "yaml_category_name": "安全策略类",
+    "verification_layers": [
+      "配置验证",
+      "策略命中验证",
+      "流量验证（推荐）"
+    ],
+    "tester_required": null,
+    "md_line": 1837,
+    "md_section": "安全域配置",
+    "yaml_key": "securityzone"
+  },
+  "集群（RBM）配置": {
+    "json_file": "/home/h16540/project/test_json_all/SEC/集群（RBM）配置.json",
+    "yaml_category": "security_policy",
+    "yaml_category_name": "安全策略类",
+    "verification_layers": [
+      "配置验证",
+      "策略命中验证",
+      "流量验证（推荐）"
+    ],
+    "tester_required": null,
+    "md_line": 1869,
+    "md_section": "集群（RBM）配置",
+    "yaml_key": "cluster_rbm"
+  },
+  "安全策略配置": {
+    "json_file": "/home/h16540/project/test_json_all/SEC/安全策略配置.json",
+    "yaml_category": "security_policy",
+    "yaml_category_name": "安全策略类",
+    "verification_layers": [
+      "配置验证",
+      "策略命中验证",
+      "流量验证（推荐）"
+    ],
+    "tester_required": null,
+    "md_line": 1694,
+    "md_section": "安全策略配置",
+    "yaml_key": "securitypolicy"
+  },
+  "SSL VPN配置": {
+    "json_file": "/home/h16540/project/test_json_all/SEC/SSL VPN配置.json",
+    "yaml_category": "management_protocol",
+    "yaml_category_name": "管理协议类",
+    "verification_layers": [
+      "配置验证",
+      "连接状态验证"
+    ],
+    "tester_required": false,
+    "md_line": 1777,
+    "md_section": "SSL VPN配置",
+    "yaml_key": "ssl_vpn"
+  },
+  "gRPC配置": {
+    "json_file": "/home/h16540/project/test_json_all/SUPPORT/gRPC配置.json",
+    "yaml_category": "management_protocol",
+    "yaml_category_name": "管理协议类",
+    "verification_layers": [
+      "配置验证",
+      "连接状态验证"
+    ],
+    "tester_required": false,
+    "md_line": 1905,
+    "md_section": "gRPC配置",
+    "yaml_key": "grpc"
+  },
+  "FlexE接口配置": {
+    "json_file": "/home/h16540/project/test_json_all/SUPPORT/FlexE接口配置.json",
+    "yaml_category": "interface",
+    "yaml_category_name": "接口/物理层类",
+    "verification_layers": [
+      "配置验证",
+      "接口状态验证"
+    ],
+    "tester_required": false,
+    "md_line": 1967,
+    "md_section": "FlexE接口配置",
+    "yaml_key": "flexeinterface"
+  },
+  "以太网接口配置": {
+    "json_file": "/home/h16540/project/test_json_all/SUPPORT/以太网接口配置.json",
+    "yaml_category": "interface",
+    "yaml_category_name": "接口/物理层类",
+    "verification_layers": [
+      "配置验证",
+      "接口状态验证"
+    ],
+    "tester_required": false,
+    "yaml_key": "ethernet_interface",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 1994,
+    "md_section": "以太网接口配置"
+  },
+  "接口批量配置命令": {
+    "json_file": "/home/h16540/project/test_json_all/SUPPORT/接口批量配置命令.json",
+    "yaml_category": "interface",
+    "yaml_category_name": "接口/物理层类",
+    "verification_layers": [
+      "配置验证",
+      "接口状态验证"
+    ],
+    "tester_required": false,
+    "md_line": 2001,
+    "md_section": "接口批量配置命令",
+    "yaml_key": "interfacebatchcommand"
+  },
+  "NETCONF配置": {
+    "json_file": "/home/h16540/project/test_json_all/SUPPORT/NETCONF配置.json",
+    "yaml_category": "management_protocol",
+    "yaml_category_name": "管理协议类",
+    "verification_layers": [
+      "配置验证",
+      "连接状态验证"
+    ],
+    "tester_required": false,
+    "md_line": 1934,
+    "md_section": "NETCONF配置",
+    "yaml_key": "netconf"
+  },
+  "BFD配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_1/BFD配置.json",
+    "yaml_category": "reliability_other",
+    "yaml_category_name": "可靠性/其他类",
+    "verification_layers": [],
+    "tester_required": null,
+    "yaml_key": "bfd",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 2190,
+    "md_section": "BFD配置"
+  },
+  "ARP攻击防御配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_1/ARP攻击防御配置.json",
+    "yaml_category": "reliability_other",
+    "yaml_category_name": "可靠性/其他类",
+    "verification_layers": [],
+    "tester_required": null,
+    "md_line": 2411,
+    "md_section": "ARP攻击防御配置",
+    "yaml_key": "arpattackdefense"
+  },
+  "GRE配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_1/GRE配置.json",
+    "yaml_category": "tunnel_protocol",
+    "yaml_category_name": "隧道协议类",
+    "verification_layers": [
+      "配置验证",
+      "隧道状态验证",
+      "FIB验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "yaml_key": "gre",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 2041,
+    "md_section": "GRE配置"
+  },
+  "ARP配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_1/ARP配置.json",
+    "yaml_category": "reliability_other",
+    "yaml_category_name": "可靠性/其他类",
+    "verification_layers": [],
+    "tester_required": null,
+    "yaml_key": "arp",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 2106,
+    "md_section": "ARP配置"
+  },
+  "邻接表配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_2/邻接表配置.json",
+    "yaml_category": "forwarding_plane",
+    "yaml_category_name": "转发平面类",
+    "verification_layers": [
+      "配置验证",
+      "FIB验证",
+      "快速转发表验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 2296,
+    "md_section": "邻接表配置",
+    "yaml_key": "adjacencytable"
+  },
+  "快速转发配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_2/快速转发配置.json",
+    "yaml_category": "forwarding_plane",
+    "yaml_category_name": "转发平面类",
+    "verification_layers": [
+      "配置验证",
+      "FIB验证",
+      "快速转发表验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 2231,
+    "md_section": "快速转发配置",
+    "yaml_key": "fastforwarding"
+  },
+  "IPv6快速转发配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_2/IPv6快速转发配置.json",
+    "yaml_category": "forwarding_plane",
+    "yaml_category_name": "转发平面类",
+    "verification_layers": [
+      "配置验证",
+      "FIB验证",
+      "快速转发表验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 2264,
+    "md_section": "IPv6快速转发配置",
+    "yaml_key": "ipv6fastforwarding"
+  },
+  "IP转发基础配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_2/IP转发基础配置.json",
+    "yaml_category": "forwarding_plane",
+    "yaml_category_name": "转发平面类",
+    "verification_layers": [
+      "配置验证",
+      "FIB验证",
+      "快速转发表验证",
+      "流量验证"
+    ],
+    "tester_required": true,
+    "md_line": 2331,
+    "md_section": "IP转发基础配置",
+    "yaml_key": "ipforwardingbasic"
+  },
+  "ACL配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_3/ACL配置.json",
+    "yaml_category": "security_policy",
+    "yaml_category_name": "安全策略类",
+    "verification_layers": [
+      "配置验证",
+      "策略命中验证",
+      "流量验证（推荐）"
+    ],
+    "tester_required": null,
+    "yaml_key": "acl",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 2071,
+    "md_section": "ACL配置"
+  },
+  "Flowspec配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_3/Flowspec配置.json",
+    "yaml_category": "security_policy",
+    "yaml_category_name": "安全策略类",
+    "verification_layers": [
+      "配置验证",
+      "策略命中验证",
+      "流量验证（推荐）"
+    ],
+    "tester_required": null,
+    "md_line": 2376,
+    "md_section": "Flowspec配置",
+    "yaml_key": "flowspec"
+  },
+  "QoS配置": {
+    "json_file": "/home/h16540/project/test_json_all/WAN/WAN_3/QoS配置.json",
+    "yaml_category": "qos",
+    "yaml_category_name": "QoS/流量管理类",
+    "verification_layers": [
+      "配置验证",
+      "QoS策略验证",
+      "流量验证（验证效果）"
+    ],
+    "tester_required": true,
+    "yaml_key": "qos",
+    "verification_method": "",
+    "alternative_method": "",
+    "md_line": 2139,
+    "md_section": "QoS配置"
+  }
+}

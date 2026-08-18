@@ -1,0 +1,48 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_003",
+  "total_commands": 7,
+  "commands": [
+    {
+      "original": "ospfv3 1",
+      "type": "config",
+      "step": 1,
+      "location": "步骤1-配置"
+    },
+    {
+      "original": "area 1",
+      "type": "config",
+      "step": 1,
+      "location": "步骤1-配置"
+    },
+    {
+      "original": "abr-summary FC00:30:: 32 not-advertise",
+      "type": "config",
+      "step": 1,
+      "location": "步骤1-配置"
+    },
+    {
+      "original": "display ospfv3 1 area 1 abr-summary verbose",
+      "type": "display",
+      "step": 1,
+      "location": "步骤1-验证"
+    },
+    {
+      "original": "display ospfv3 1 routing",
+      "type": "display",
+      "step": 2,
+      "location": "步骤2-路由验证"
+    },
+    {
+      "original": "display ipv6 routing-table",
+      "type": "display",
+      "step": 2,
+      "location": "步骤2-路由表验证"
+    },
+    {
+      "original": "ping ipv6 FC00:30::1",
+      "type": "display",
+      "step": 2,
+      "location": "步骤2-连通性验证"
+    }
+  ]
+}

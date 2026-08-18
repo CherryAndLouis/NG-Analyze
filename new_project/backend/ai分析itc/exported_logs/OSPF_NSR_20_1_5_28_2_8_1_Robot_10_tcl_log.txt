@@ -1,0 +1,283 @@
+[2026-05-20 23:16:51] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:16:51] [TestCase] [info] Index: 20.1.5.33.2.8.1
+Title: OSPF支持默认NSR命令行测试
+Level: 3
+Weight: 5
+Module: OSPF-NSR
+Type: FUN
+Design: 验证： OSPF支持默认NSR命令行测试
+Author: zhangyu 28681 2023/2/15 Modify by zhangyu 28681 2023/11/6
+Limitation: 使用于ComwareV9设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/0418f6c6/OSPF_NSR_20.1.5.28_10.topo/231681/30.1.5.28_OSPF-NSR/OSPF_NSR_20.1.5.28.2.8.1_Robot_10.tcl
+[2026-05-20 23:16:51] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:16:51] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:16:51] [GENERAL] [info] Cannot find diagnosis file for current module "OSPF-NSR",
+which is "/ospf-nsr.dwf"!
+[2026-05-20 23:16:51] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:16:51] [GENERAL] [info] 逻辑设备列表
+DUT1 DUT2
+[2026-05-20 23:16:51] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 23:16:51] [GENERAL] [info] 逻辑连接设备列表
+DUT1 DUT2
+[2026-05-20 23:16:51] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 PORT2 DUT2 PORT2
+[2026-05-20 23:16:51] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT2 {}} DUT2 {PORT2 {}}
+[2026-05-20 23:16:51] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT2 DUT2 PORT2}
+[2026-05-20 23:16:51] [GENERAL] [info] 逻辑连接名称列表
+0 link2
+[2026-05-20 23:16:51] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-20 23:16:51] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:16:51] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:16:51] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:16:51] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT2 Ethernet(L3)} {DUT2 PORT2 Ethernet(L3)}"
+[2026-05-20 23:16:51] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:16:51] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:16:51] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:16:51] [GENERAL] [info] topo_find called!
+[2026-05-20 23:16:51] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:16:53] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:16:53] [Topology] [info] Name: OSPF_NSR_20.1.5.28.2.8.1_10.topo
+Description: DUT1  CmwV9Device
+DUT2  CmwV9Device
+link2 ,DUT1 PORT2 ,DUT2 PORT2
+Picture: ./topos/OSPF_NSR_20.1.5.28.2.8.1_10_20260520231651.png
+Map: DUT1 <===> RTC [10.144.42.189:20528,10.144.42.189:20529]
+  PORT2 <----> GigabitEthernet2/0/1*
+DUT2 <===> DUT [10.144.42.189:20560,10.144.42.189:20561]
+  PORT2 <----> GigabitEthernet2/0/2*
+
+Alias: 
+[2026-05-20 23:16:53] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:16:57] [Device] [info] DUT1 ( RTC ) : 登录设备 RTC_231681_42041603_2 成功！
+[2026-05-20 23:17:02] [Device] [info] DUT1 ( RTC ) : 登录设备 RTC_231681_42041603 成功！
+[2026-05-20 23:17:03] [Device] [info] DUT1 ( RTC ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:17:03] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "215.26.0.1/16 23C5:8ECD:F95B:15AC::1/64"
+[2026-05-20 23:17:23] [GENERAL] [info] Config IP address 215.26.0.1/16 on interface Vlan-Interface2007.
+[2026-05-20 23:17:24] [GENERAL] [info] Config IP address 23C5:8ECD:F95B:15AC::1/64 on interface Vlan-Interface2007.
+[2026-05-20 23:17:32] [Device] [warning] DUT1 ( RTC ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:17:35] [Device] [warning] DUT1 ( RTC ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:17:35] [Device] [warning] DUT1 ( RTC ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:17:35] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:17:35] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 23:17:39] [Device] [info] DUT2 ( DUT ) : 登录设备 DUT_231681_42041603_2 成功！
+[2026-05-20 23:17:43] [Device] [info] DUT2 ( DUT ) : 登录设备 DUT_231681_42041603 成功！
+[2026-05-20 23:17:45] [Device] [info] DUT2 ( DUT ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-20 23:17:45] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "215.26.118.25/16 23C5:8ECD:F95B:15AC:823B:CE62:B29E:F8B1/64"
+[2026-05-20 23:18:05] [GENERAL] [info] Config IP address 215.26.118.25/16 on interface Vlan-Interface2006.
+[2026-05-20 23:18:05] [GENERAL] [info] Config IP address 23C5:8ECD:F95B:15AC:823B:CE62:B29E:F8B1/64 on interface Vlan-Interface2006.
+[2026-05-20 23:18:13] [Device] [warning] DUT2 ( DUT ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:18:16] [Device] [warning] DUT2 ( DUT ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:18:17] [Device] [warning] DUT2 ( DUT ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:18:17] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 23:18:17] [Device] [info] 设备版本信息:
+[2026-05-20 23:18:17] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:18:20] [Device] [warning] DUT1 ( RTC ) : 设备无法识别的命令：[H3C]y
+[2026-05-20 23:18:23] [Device] [warning] DUT2 ( DUT ) : 设备无法识别的命令：[H3C]y
+[2026-05-20 23:19:30] [Device] [warning] DUT1 ( RTC ) : 设备无法识别的命令：[H3C]user-role network-operator
+[2026-05-20 23:20:19] [Device] [warning] DUT2 ( DUT ) : 设备无法识别的命令：[H3C]user-role network-operator
+[2026-05-20 23:20:28] [Step] [info] Index: 1
+Description: 步骤1: 测试要点： 1、DUT1、DUT2成功建立ospf邻居，display ospf peer正确； 2、创建不同ospf进程，分别绑定与未绑定vpn实例，NSR使能，查看buildrun正常； 3、查看主备板ospf LSDB信息是否一致；4、查看主备板邻居信息是否一致；5、主备倒换后，邻居使能NSR后不会震荡
+[2026-05-20 23:20:35] [GENERAL] [info] Custom check arguments # 清除屏幕
+        		DUT2 ClearBuffer
+                set exp_str "Full"
+                # 获取屏幕缓冲信息
+				
+                 set  buffer [DUT2 Send "dis ospf peer"]
+                expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-20 23:20:35] [Check] [info] Index: 1.1
+Description: DUT1、DUT2成功建立ospf邻居
+Result: passed
+[2026-05-20 23:20:48] [GENERAL] [info] Custom check arguments # 清除屏幕
+        		DUT1 ClearBuffer
+                set exp_str "Non Stop Routing capability : Enabled"
+                # 获取屏幕缓冲信息
+				
+                 set  buffer [DUT1 Send "display ospf non-stop-routing status"]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-20 23:20:48] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-20 23:20:52] [GENERAL] [info] Custom check arguments # 清除屏幕
+        		DUT1 ClearBuffer
+                set exp_str "Non Stop Routing capability : Enabled"
+                # 获取屏幕缓冲信息
+				
+                 set  buffer [DUT1 Send "display ospf non-stop-routing status"]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-20 23:20:52] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-20 23:20:56] [GENERAL] [info] Custom check arguments # 清除屏幕
+        		DUT1 ClearBuffer
+                set exp_str "Non Stop Routing capability : Enabled"
+                # 获取屏幕缓冲信息
+				
+                 set  buffer [DUT1 Send "display ospf non-stop-routing status"]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-20 23:20:56] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-20 23:21:00] [GENERAL] [info] Custom check arguments # 清除屏幕
+        		DUT1 ClearBuffer
+                set exp_str "Non Stop Routing capability : Enabled"
+                # 获取屏幕缓冲信息
+				
+                 set  buffer [DUT1 Send "display ospf non-stop-routing status"]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-20 23:21:00] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-20 23:21:04] [GENERAL] [info] Custom check arguments # 清除屏幕
+        		DUT1 ClearBuffer
+                set exp_str "Non Stop Routing capability : Enabled"
+                # 获取屏幕缓冲信息
+				
+                 set  buffer [DUT1 Send "display ospf non-stop-routing status"]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-20 23:21:04] [Check] [info] Index: 1.2
+Description: NSR使能，查看OSPF NSR进程buildrun正常
+Result: failed
+[2026-05-20 23:21:04] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer&#92;nwhenfailedInfo:&#92;n$whenfailedInfo"
+[2026-05-20 23:21:04] [GENERAL] [info] 测试调试信息：  screenInfo:
+
+         OSPF Process 1 with Router ID 1.1.1.9
+
+                  Nonstop Routing information
+
+
+
+ Nonstop Routing capability: Enabled
+
+ Upgrade phase             : Normal
+
+
+
+         OSPF Process 100 with Router ID 10.10.10.9
+
+                  Nonstop Routing information
+
+
+
+ Nonstop Routing capability: Enabled
+
+ Upgrade phase             : Normal
+whenfailedInfo:
+
+Non Stop Routing capability : Enabled
+[2026-05-20 23:21:04] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer: 
+         OSPF Process 1 with Router ID 1.1.1.9
+
+                  Nonstop Routing information
+
+
+
+ Nonstop Routing capability: Enabled
+
+ Upgrade phase             : Normal
+
+
+
+         OSPF Process 100 with Router ID 10.10.10.9
+
+                  Nonstop Routing information
+
+
+
+ Nonstop Routing capability: Enabled
+
+ Upgrade phase             : Normal
+exp_str: Non Stop Routing capability : Enabled
+[2026-05-20 23:21:04] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: # --------------- #, screen: [H3C-ospf-1]} {::DUT1 cmd: # --------------- #, screen: [H3C-ospf-1]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-ospf-1]} {::DUT1 cmd: display ospf non-stop-routing status, screen: display ospf non-stop-routing status         OSPF Process 1 with Router ID 1.1.1.9                  Nonstop Routing information Nonstop Routing capability: Enabled Upgrade phase             : Normal         OSPF Process 100 with Router ID 10.10.10.9                  Nonstop Routing information Nonstop Routing capability: Enabled Upgrade phase             : Normal[H3C-ospf-1]}
+[2026-05-20 23:21:06] [Check] [info] Index: 1.3
+Description: 表象正确， 符合预期结果
+Result: skip
+[2026-05-20 23:21:08] [Check] [info] Index: 1.4
+Description: 表象正确， 符合预期结果
+Result: skip
+[2026-05-20 23:21:09] [Check] [info] Index: 1.5
+Description: 查看ospf备板路由
+Result: skip
+[2026-05-20 23:21:10] [Check] [info] Index: 1.6
+Description: 符合预期结果
+Result: skip
+[2026-05-20 23:21:21] [Check] [info] Index: 1.7
+Description: 查看ospf备板邻居
+Result: skip
+[2026-05-20 23:21:58] [GENERAL] [info] 23:21:58 : WAIT等待 30s...
+[2026-05-20 23:21:58] [Check] [info] Index: 1.8
+Description: 符合预期结果
+Result: skip
+[2026-05-20 23:22:37] [Device] [warning] DUT1 ( RTC ) : 设备无法识别的命令：[H3C]y
+[2026-05-20 23:22:43] [Device] [warning] DUT2 ( DUT ) : 设备无法识别的命令：[H3C]y
+[2026-05-20 23:22:52] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:22:52] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:22:52] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:22:52] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:22:53] [Device] [warning] DUT1 ( RTC ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:22:56] [Device] [warning] DUT1 ( RTC ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:22:57] [Device] [warning] DUT1 ( RTC ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:22:57] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:22:57] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:22:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:23:05] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:23:05] [GENERAL] [info] 逻辑设备 DUT2 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:23:05] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:23:05] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:23:05] [Device] [warning] DUT2 ( DUT ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:23:08] [Device] [warning] DUT2 ( DUT ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:23:09] [Device] [warning] DUT2 ( DUT ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:23:09] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 23:23:09] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:23:09] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:23:17] [GENERAL] [info] 
+[2026-05-20 23:23:17] [TestCase] [info] CHECK项执行时间: 18.431s
+[2026-05-20 23:23:17] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:23:17] [TestCase] [info] ERROR: 0
+WARNING: 18
+NOTICE: 0
+[2026-05-20 23:23:17] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:23:17] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:23:17] [Device] [info] 设备窗口日志:
+[2026-05-20 23:23:17] [Device] [info] DUT1: <a href="RTC_231681_42041603_2_20260520231703.log" target="_blank">RTC_231681_42041603_2_20260520231703</a><div>&nbsp;</div><a href="RTC_231681_42041603_20260520231703.log" target="_blank">RTC_231681_42041603_20260520231703</a><div>&nbsp;</div>
+DUT2: <a href="DUT_231681_42041603_2_20260520231745.log" target="_blank">DUT_231681_42041603_2_20260520231745</a><div>&nbsp;</div><a href="DUT_231681_42041603_20260520231745.log" target="_blank">DUT_231681_42041603_20260520231745</a><div>&nbsp;</div>
+[2026-05-20 23:23:17] [TestInstrument] [info] TestMaster: <a href="TestMaster_OSPF_NSR_20.1.5.28.2.8.1_Robot_10_20260520231651.xml" target="_blank">TestMaster_OSPF_NSR_20.1.5.28.2.8.1_Robot_10_20260520231651</a><div>&nbsp;</div>
+[2026-05-20 23:23:17] [GENERAL] [info] TestCase End

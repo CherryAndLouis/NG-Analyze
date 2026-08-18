@@ -1,0 +1,161 @@
+[2026-05-21 01:35:39] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:35:39] [TestCase] [info] Index: 20.1.11.26.1.1.1.1.2.1.5
+Title: portal outbound-filter enable v4流量匹配
+Level: 3
+Weight: 3
+Module: portal
+Type: FUN
+Design: portal ipv4用户上线,流量正常
+Author: cairukun 16349 2024.02.20
+Limitation: 仅适用于CCmwV9
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/d1500356/Portal_20.1.11.26.2.22_1.topo.MIRROR_10/231684/30.1.11.26_Portal/Portal_20.1.11.26.1.1.1.1.2.1.5_1_1_1.tcl
+[2026-05-21 01:35:39] [Topology] [info] Name: Portal_20.1.11.26.2.22_1.topo
+Description: DUT1        CmwV9Device
+SER         iMCServer
+SMB         TestMaster
+
+link1, SER PORT1, DUT1 PORT1
+link2, DUT1 PORT2, SMB PORT1
+Picture: ./topos/Portal_20.1.11.26.2.22_1_20260521012450.png
+Map: DUT1 <===> DUT1 [10.137.39.36:20912]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+SER <===> imcserver_1 [10.137.39.34]
+  PORT1 <----> 0002*
+SMB <===> TM_35 [10.137.39.35]
+  PORT1 <----> GigabitEthernet0/0/1/C*
+
+Alias: 
+[2026-05-21 01:35:43] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043568 成功！
+[2026-05-21 01:35:44] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:35:44] [Device] [info] 设备版本信息:
+[2026-05-21 01:35:44] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:35:45] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]q
+[2026-05-21 01:36:03] [Step] [info] Index: 1
+Description: portal outbound-filter enable
+[2026-05-21 01:36:09] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+        DUT1 Send "&#92;032ping -c 1 $addr(SMB,PORT1)"
+        set buffer [ DUT1 GetBuffer ]
+        puts $buffer
+        expr [ regexp -nocase  {Permit}  $buffer ] == 1 passed!
+[2026-05-21 01:36:09] [Check] [info] Index: 1.1
+Description: 未使能portal outbound-filter enable,出方向流量permit
+Result: passed
+[2026-05-21 01:36:14] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+        DUT1 Send "&#92;032ping -c 1 $addr(SMB,PORT1)"
+        set buffer [ DUT1 GetBuffer ]
+        puts $buffer
+        expr [ regexp -nocase  {permit the packet on the outbound}  $buffer ] == 0 passed!
+[2026-05-21 01:36:14] [Check] [info] Index: 1.2
+Description: 使能portal outbound-filter enable,出方向流量deny
+Result: passed
+[2026-05-21 01:36:18] [GENERAL] [info] 01:36:18 : WAIT等待 5s...
+[2026-05-21 01:36:25] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+$l3intf(DUT1,PORT2)&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:36:25] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:36:31] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+$l3intf(DUT1,PORT2)&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:36:31] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:36:36] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+$l3intf(DUT1,PORT2)&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:36:36] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:36:41] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+$l3intf(DUT1,PORT2)&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:36:41] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 01:36:46] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+$l3intf(DUT1,PORT2)&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:36:46] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 01:36:52] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+$l3intf(DUT1,PORT2)&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:36:52] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 01:36:57] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+$l3intf(DUT1,PORT2)&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:36:57] [Check] [info] Index: 1.3
+Description: 使能portal outbound-filter enable,上线用户,用户上线成功
+Result: failed
+[2026-05-21 01:36:57] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "pingInfo:$buffer" ; tpause
+[2026-05-21 01:36:57] [GENERAL] [info] 测试调试信息：  pingInfo:[H3C-GigabitEthernet2/0/1]
+
+<H3C>ping -c 1 11.1.1.2
+
+Ping 11.1.1.2 (11.1.1.2): 56 data bytes, press CTRL_C to break
+
+*May 21 01:29:55:611 2026 H3C PORTAL/7/RULE: -Slot=2; 
+
+ [Outbound] execute full rule match, {MatchRes = [Rule4-Deny]},
+
+ L3 Interface = GE2/0/1, L2 Interface = --, VLAN = --, DstMAC = 0010-1001-1001,
+
+ SrcIP = 11.1.1.1, DstIP = 11.1.1.2,
+
+ Protocol = 1, SrcPort = 0, DstPort = 0, VPN Instance = 0, DstMicrosegmentID = 0
+
+Request time out
+
+
+
+--- Ping statistics for 11.1.1.2 ---
+
+1 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss
+
+<H3C>%May 21 01:29:57:813 2026 H3C PING/6/PING_STATISTICS: Ping statistics for 11.1.1.2: 1 packet(s) transmitted, 0 packet(s) received, 100.0% packet loss.
+[2026-05-21 01:37:07] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(SMB,PORT1): 11.1.1.2
+l3intf(DUT1,PORT2): GigabitEthernet2/0/1
+userName: user1
+usrInfo: 
+check1: 0
+check2: 0
+check3: 0
+[2026-05-21 01:37:07] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display portal user username user1, screen: display portal user username user1<H3C>}
+[2026-05-21 01:37:07] [Check] [info] Index: 1.4
+Description: 使能portal outbound-filter enable,出方向流量permit
+Result: skip
+[2026-05-21 01:37:07] [Check] [info] Index: 1.5
+Description: 用户上线成功后流量通
+Result: skip
+[2026-05-21 01:37:11] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 01:37:24] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:37:24] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:37:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:37:25] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 01:37:25] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:37:25] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:37:28] [GENERAL] [info] 
+[2026-05-21 01:37:28] [TestCase] [info] CHECK项执行时间: 49.354s
+[2026-05-21 01:37:28] [TestCase] [info] 测试结论: NG
+[2026-05-21 01:37:28] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 0
+[2026-05-21 01:37:28] [TestCase] [info] 配置清除: Yes
+[2026-05-21 01:37:28] [TestCase] [info] 资源检查: Yes
+[2026-05-21 01:37:28] [Device] [info] 设备窗口日志:
+[2026-05-21 01:37:28] [Device] [info] DUT1: <a href="DUT1_231684_42043568_20260521013539.log" target="_blank">DUT1_231684_42043568_20260521013539</a><div>&nbsp;</div>
+SER: 
+[2026-05-21 01:37:28] [TestInstrument] [info] TestMaster: <a href="TestMaster_Portal_20.1.11.26.1.1.1.1.2.1.5_1_1_1_20260521013539.xml" target="_blank">TestMaster_Portal_20.1.11.26.1.1.1.1.2.1.5_1_1_1_20260521013539</a><div>&nbsp;</div>
+[2026-05-21 01:37:28] [GENERAL] [info] TestCase End

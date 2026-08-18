@@ -1,0 +1,349 @@
+[2026-05-20 23:19:28] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:19:28] [TestCase] [info] Index: 20.1.12.23.2.17_1,20.1.12.23.2.18_1,20.1.12.23.2.19_1,20.1.12.23.2.20_1,20.1.12.23.2.6.1_1,
+Title: 接口状态变化日志
+Level: 3
+Weight: 3
+Module: Syslog&Alarm
+Type: FUN
+Design: 1 接口状态变化日志 20.1.12.23.2.17
+                           2 命令行输入回显功能 20.1.12.23.2.18
+                           3 配置日志信息和日志文件的最短保存时间 20.1.12.23.2.19
+                           4 配置日志告警缓存区大小 20.1.12.23.2.20,
+                           5 Trap方式发送系统日志 20.1.12.23.2.6.1
+                           
+                           涉及命令行：enable log updown，info-center synchronous,info-center syslog min-age min-age
+                           snmp-agent trap enable syslog, info-center syslog trap buffersize
+Author: wangyazhi 11295 2021.7.24
+Limitation: 
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/fc0018b9/Syslog&Alarm_20.1.12.23_2.topo/231681/30.1.12.23_Syslog&Alarm/Syslog&Alarm_20.1.12.23.2.17_1_1_2.tcl
+[2026-05-20 23:19:28] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:19:28] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:19:28] [GENERAL] [info] Cannot find diagnosis file for current module "Syslog&Alarm",
+which is "/syslog&alarm.dwf"!
+[2026-05-20 23:19:28] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:19:28] [GENERAL] [info] 逻辑设备列表
+DUT0 DUT1
+[2026-05-20 23:19:28] [GENERAL] [info] 逻辑设备类型列表
+DUT0 CmwV9Device DUT1 CmwV9Device
+[2026-05-20 23:19:28] [GENERAL] [info] 逻辑连接设备列表
+DUT0 DUT1
+[2026-05-20 23:19:28] [GENERAL] [info] 逻辑连接设备接口列表
+DUT0 PORT1 DUT1 PORT1
+[2026-05-20 23:19:28] [GENERAL] [info] 逻辑连接接口地址列表
+DUT0 {PORT1 {}} DUT1 {PORT1 {}}
+[2026-05-20 23:19:28] [GENERAL] [info] 逻辑连接列表
+0 {DUT0 PORT1 DUT1 PORT1}
+[2026-05-20 23:19:28] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-20 23:19:28] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-20 23:19:28] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:19:28] [GENERAL] [info] topo_find called!
+[2026-05-20 23:19:28] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:19:45] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:19:45] [Topology] [info] Name: Syslog&Alarm_20.1.12.23_2.topo
+Description: DUT0 CmwV9Device
+DUT1 CmwV9Device
+link1, DUT0 PORT1,DUT1 PORT1
+Picture: ./topos/Syslog&Alarm_20.1.12.23_2_20260520231928.png
+Map: DUT0 <===> DUT3 [10.144.41.150:20528]
+  PORT1 <----> Vlan-Interface2013(Ten-GigabitEthernet2/0/2)
+DUT1 <===> DUT4 [10.144.41.150:20544]
+  PORT1 <----> Vlan-Interface2012(Ten-GigabitEthernet2/0/2)
+
+Alias: 
+[2026-05-20 23:19:45] [GENERAL] [info] Initializing device "DUT0" ......
+[2026-05-20 23:19:48] [Device] [info] DUT0 ( DUT3 ) : 登录设备 DUT3_231681_42041454 成功！
+[2026-05-20 23:19:50] [Device] [info] DUT0 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:19:50] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT0" has configured as "204.142.0.1/16 3085:8A3B:A647:DDFC::1/64"
+[2026-05-20 23:20:03] [GENERAL] [info] Device "DUT0" has been initialized!
+[2026-05-20 23:20:03] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:20:06] [Device] [info] DUT1 ( DUT4 ) : 登录设备 DUT4_231681_42041454 成功！
+[2026-05-20 23:20:08] [Device] [info] DUT1 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:20:08] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "204.142.43.19/16 3085:8A3B:A647:DDFC:850B:EB51:9FDF:B471/64"
+[2026-05-20 23:20:21] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:20:21] [Device] [info] 设备版本信息:
+[2026-05-20 23:20:21] [Device] [info] DUT0: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:20:22] [Step] [info] Index: 1
+Description: 20.1.12.23.2.17，步骤1，使能接口状态变化日志时，在接口状态变化时发送linkup或linkdown日志信息
+[2026-05-20 23:20:27] [GENERAL] [info] Custom check arguments set logMessage [DUT1 GetBuffer]
+            expr [string first "IFNET/3/PHY_UPDOWN" $logMessage] != -1 && [string first "LINK_UPDOWN" $logMessage] != -1 && [string first "changed to down" $logMessage] != -1 passed!
+[2026-05-20 23:20:27] [Check] [info] Index: 1.1
+Description: shut接口，产生相应的linkup或linkdown日志信息
+Result: passed
+[2026-05-20 23:20:27] [Step] [info] Index: 2
+Description: 20.1.12.23.2.17，步骤2，去使能接口状态变化日志时，在接口状态变化时不发送linkup或linkdown日志信息
+[2026-05-20 23:20:31] [GENERAL] [info] Custom check arguments set logMessage [DUT1 GetBuffer]
+            expr [string first "IFNET/3/PHY_UPDOWN" $logMessage] == -1 && [string first "LINK_UPDOWN" $logMessage] == -1 passed!
+[2026-05-20 23:20:31] [Check] [info] Index: 2.1
+Description: unshut接口，产生相应的linkup或linkdown日志信息
+Result: passed
+[2026-05-20 23:20:38] [Step] [info] Index: 3
+Description: 20.1.12.23.2.18，步骤1，开启设备命令行输入回显功能，输入display current-configuration命令查看设备当前配置
+[2026-05-20 23:21:32] [GENERAL] [info] 23:21:32 : WAIT等待 2s...
+[2026-05-20 23:21:36] [GENERAL] [info] Custom check arguments #清除buffer
+		      DUT1 ClearBuffer 
+		      
+	          #输入display current-configuration命令
+              DUT1 RawSend -nonewline "&#92;032&#92;ndisplay current-configuration ?"
+             
+		      #从DUT0通过telnet登录到DUT1
+		      DUT0 executeTelnetLogin -target $addr(DUT1,PORT1) 
+		      <WAIT> 2
+		      set logMessage [DUT1 GetBuffer]
+		      #过滤掉第一次的命令行输入
+		      regsub -all "display current-configuration ?" $logMessage "" logMessage
+		      #过滤掉联想后回显
+		      regsub -all "display current-configuration" $logMessage "" logMessage
+              expr [string first "display current-configuration" $logMessage]!=-1 
+              DUT0  quitTelnetView passed!
+[2026-05-20 23:21:36] [Check] [info] Index: 3.1
+Description: 命令行输入回显功能开启
+Result: passed
+[2026-05-20 23:21:36] [Step] [info] Index: 4
+Description: 20.1.12.23.2.18，步骤2，关闭设备命令行输入回显功能，输入display current-configuration命令查看设备当前配置
+[2026-05-20 23:22:30] [GENERAL] [info] 23:22:30 : WAIT等待 2s...
+[2026-05-20 23:22:33] [GENERAL] [info] Custom check arguments #清除buffer
+		      DUT1 ClearBuffer 
+		      
+	          #输入display current-configuration命令
+              DUT1 RawSend -nonewline "&#92;032&#92;ndisplay current-configuration ?"
+             
+		      #从DUT0通过telnet登录到DUT1
+		      DUT0 executeTelnetLogin -target $addr(DUT1,PORT1) 
+		      <WAIT> 2
+		      set logMessage [DUT1 GetBuffer]
+		      #过滤掉第一次的命令行输入
+		      regsub -all "display current-configuration ?" $logMessage "" logMessage
+		      #过滤掉联想后回显
+		      regsub -all "display current-configuration" $logMessage "" logMessage
+              expr [string first "display current-configuration" $logMessage] == -1 
+              DUT0  quitTelnetView passed!
+[2026-05-20 23:22:33] [Check] [info] Index: 4.1
+Description: 命令行输入回显功能关闭
+Result: passed
+[2026-05-20 23:22:35] [Step] [info] Index: 5
+Description: 20.1.12.23.2.19，步骤1，设置最短保存时间是1H，当logbuffer达到设置的容量限制时，如果最早生成的日志存在时间小于等于最短保存时间，则不删除该条日志，新日志保存失败
+[2026-05-20 23:22:40] [GENERAL] [info] Custom check arguments #获取日志缓冲区信息
+            DUT1 getLogbufferInfo -currentmessages mesg
+            expr ($mesg == 20) passed!
+[2026-05-20 23:22:40] [Check] [info] Index: 5.1
+Description: 日志统计值未增加
+Result: passed
+[2026-05-20 23:22:42] [GENERAL] [info] Custom check arguments regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $buffer1 "buffer1" 
+        expr [string first "Command is sysname abc" $buffer1] == -1 passed!
+[2026-05-20 23:22:42] [Check] [info] Index: 5.2
+Description: 修改sysname的SHELL_LOG未被记录
+Result: passed
+[2026-05-20 23:22:43] [Step] [info] Index: 6
+Description: 20.1.12.23.2.19，步骤2，去配置最短保存时间，上一步生成的日志未记录，新生成的日志会记录
+[2026-05-20 23:23:05] [GENERAL] [info] 23:23:05 : WAIT等待 10s...
+[2026-05-20 23:23:18] [GENERAL] [info] 23:23:18 : WAIT等待 10s...
+[2026-05-20 23:23:28] [GENERAL] [info] Custom check arguments regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $buffer1 "buffer1" 
+        expr [string first "Command is sysname abc" $buffer1] == -1 passed!
+[2026-05-20 23:23:28] [Check] [info] Index: 6.1
+Description: step1中修改sysname的SHELL_LOG未被记录
+Result: passed
+[2026-05-20 23:23:28] [GENERAL] [info] Custom check arguments regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $buffer1 "buffer1" 
+        expr [string first "The service TELNET is running" $buffer1] != -1 failed!
+[2026-05-20 23:23:28] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-20 23:23:30] [GENERAL] [info] Custom check arguments regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $buffer1 "buffer1" 
+        expr [string first "The service TELNET is running" $buffer1] != -1 failed!
+[2026-05-20 23:23:30] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-20 23:23:32] [GENERAL] [info] Custom check arguments regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $buffer1 "buffer1" 
+        expr [string first "The service TELNET is running" $buffer1] != -1 failed!
+[2026-05-20 23:23:32] [GENERAL] [info] 等待2 秒后,进行第3 次重复检查
+[2026-05-20 23:23:34] [GENERAL] [info] Custom check arguments regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $buffer1 "buffer1" 
+        expr [string first "The service TELNET is running" $buffer1] != -1 failed!
+[2026-05-20 23:23:34] [GENERAL] [info] 等待2 秒后,进行第4 次重复检查
+[2026-05-20 23:23:36] [GENERAL] [info] Custom check arguments regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $buffer1 "buffer1" 
+        expr [string first "The service TELNET is running" $buffer1] != -1 failed!
+[2026-05-20 23:23:36] [GENERAL] [info] 等待2 秒后,进行第5 次重复检查
+[2026-05-20 23:23:38] [GENERAL] [info] Custom check arguments regsub -all {&#92;r&#92;n|&#92;n&#92;r|&#92;n} $buffer1 "buffer1" 
+        expr [string first "The service TELNET is running" $buffer1] != -1 failed!
+[2026-05-20 23:23:38] [Check] [info] Index: 6.2
+Description: step2中修改sysname的SHELL_LOG被记录
+Result: failed
+[2026-05-20 23:23:38] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "$buffer1"
+[2026-05-20 23:23:38] [GENERAL] [info] 测试调试信息：  Log buffer: Enabled
+
+Max buffer size: 1024
+
+Actual buffer size: 20
+
+Dropped messages: 37
+
+Overwritten messages: 0
+
+Current messages: 20
+
+Some messages might not be displayed due to permission issues.
+
+%May 20 14:15:23:141 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), state changed to UP, Reason: 2way-pass.
+
+%May 20 14:15:23:141 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017) changed, because the protocol type changed to IPv6.
+
+%May 20 14:19:57:411 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), state changed to DOWN, Reason: circuit data clean.
+
+%May 20 14:19:57:411 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012) changed, because the protocol type changed to IPv6.
+
+%May 20 14:19:57:411 2026 abc ISIS/5/ISIS_NBR_FALLBACK: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), IfMTU: 1497, CpuUsage: 0%, AddressFamily: IPv6, Last3HelloSentAt: 14:19:48:890, 14:19:52:219, 14:19:55:549, Last3HelloRecvAt: 14:19:32:223, 14:19:40:583, 14:19:50:204, LocalAddress: 204.142.43.19, LocalIpv6Address: FE80::D480:D1FF:FE79:3FD9, PeerAddress: N/A, PeerIpv6Address: FE80::948B:BFFF:FE7D:FDC3, changed from UP to DOWN at 14:19:57:411, Reason: ProcessDeleted.
+
+%May 20 14:19:57:411 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), state changed to DOWN, Reason: circuit data clean.
+
+%May 20 14:19:57:411 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017) changed, because the protocol type changed to IPv6.
+
+%May 20 14:19:57:411 2026 abc ISIS/5/ISIS_NBR_FALLBACK: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), IfMTU: 1497, CpuUsage: 0%, AddressFamily: IPv6, Last3HelloSentAt: 14:19:49:575, 14:19:52:899, 14:19:56:229, Last3HelloRecvAt: 14:19:32:238, 14:19:40:598, 14:19:50:218, LocalAddress: 214.74.0.1, LocalIpv6Address: FE80::D480:D1FF:FE79:3FD9, PeerAddress: N/A, PeerIpv6Address: FE80::7ACB:75FF:FEA1:E405, changed from UP to DOWN at 14:19:57:411, Reason: ProcessDeleted.
+
+%May 20 14:20:18:994 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), state changed to UP, Reason: 2way-pass.
+
+%May 20 14:20:18:994 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012) changed, because the protocol type changed to IPv6.
+
+%May 20 14:20:19:665 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), state changed to UP, Reason: 2way-pass.
+
+%May 20 14:20:19:665 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017) changed, because the protocol type changed to IPv6.
+
+%May 20 14:28:01:050 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), state changed to DOWN, Reason: circuit data clean.
+
+%May 20 14:28:01:050 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012) changed, because the protocol type changed to IPv6.
+
+%May 20 14:28:01:050 2026 abc ISIS/5/ISIS_NBR_FALLBACK: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), IfMTU: 1497, CpuUsage: 0%, AddressFamily: IPv6, Last3HelloSentAt: 14:27:51:899, 14:27:55:229, 14:27:58:559, Last3HelloRecvAt: 14:27:35:563, 14:27:45:383, 14:27:55:023, LocalAddress: 204.142.43.19, LocalIpv6Address: FE80::D480:D1FF:FE79:3FD9, PeerAddress: N/A, PeerIpv6Address: FE80::948B:BFFF:FE7D:FDC3, changed from UP to DOWN at 14:28:01:050, Reason: ProcessDeleted.
+
+%May 20 14:28:01:050 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), state changed to DOWN, Reason: circuit data clean.
+
+%May 20 14:28:01:050 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017) changed, because the protocol type changed to IPv6.
+
+%May 20 14:28:01:050 2026 abc ISIS/5/ISIS_NBR_FALLBACK: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), IfMTU: 1497, CpuUsage: 0%, AddressFamily: IPv6, Last3HelloSentAt: 14:27:52:569, 14:27:55:899, 14:27:59:229, Last3HelloRecvAt: 14:27:35:608, 14:27:45:428, 14:27:55:068, LocalAddress: 214.74.0.1, LocalIpv6Address: FE80::D480:D1FF:FE79:3FD9, PeerAddress: N/A, PeerIpv6Address: FE80::7ACB:75FF:FEA1:E405, changed from UP to DOWN at 14:28:01:050, Reason: ProcessDeleted.
+
+%May 20 14:34:18:799 2026 abc STP/6/STP_ENABLE: STP is now enabled on the device.
+
+%May 20 14:34:49:909 2026 abc STP/6/STP_DISABLE: STP is now disabled on the device.
+[2026-05-20 23:23:38] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer1: Log buffer: Enabled
+
+Max buffer size: 1024
+
+Actual buffer size: 20
+
+Dropped messages: 37
+
+Overwritten messages: 0
+
+Current messages: 20
+
+Some messages might not be displayed due to permission issues.
+
+%May 20 14:15:23:141 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), state changed to UP, Reason: 2way-pass.
+
+%May 20 14:15:23:141 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017) changed, because the protocol type changed to IPv6.
+
+%May 20 14:19:57:411 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), state changed to DOWN, Reason: circuit data clean.
+
+%May 20 14:19:57:411 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012) changed, because the protocol type changed to IPv6.
+
+%May 20 14:19:57:411 2026 abc ISIS/5/ISIS_NBR_FALLBACK: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), IfMTU: 1497, CpuUsage: 0%, AddressFamily: IPv6, Last3HelloSentAt: 14:19:48:890, 14:19:52:219, 14:19:55:549, Last3HelloRecvAt: 14:19:32:223, 14:19:40:583, 14:19:50:204, LocalAddress: 204.142.43.19, LocalIpv6Address: FE80::D480:D1FF:FE79:3FD9, PeerAddress: N/A, PeerIpv6Address: FE80::948B:BFFF:FE7D:FDC3, changed from UP to DOWN at 14:19:57:411, Reason: ProcessDeleted.
+
+%May 20 14:19:57:411 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), state changed to DOWN, Reason: circuit data clean.
+
+%May 20 14:19:57:411 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017) changed, because the protocol type changed to IPv6.
+
+%May 20 14:19:57:411 2026 abc ISIS/5/ISIS_NBR_FALLBACK: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), IfMTU: 1497, CpuUsage: 0%, AddressFamily: IPv6, Last3HelloSentAt: 14:19:49:575, 14:19:52:899, 14:19:56:229, Last3HelloRecvAt: 14:19:32:238, 14:19:40:598, 14:19:50:218, LocalAddress: 214.74.0.1, LocalIpv6Address: FE80::D480:D1FF:FE79:3FD9, PeerAddress: N/A, PeerIpv6Address: FE80::7ACB:75FF:FEA1:E405, changed from UP to DOWN at 14:19:57:411, Reason: ProcessDeleted.
+
+%May 20 14:20:18:994 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), state changed to UP, Reason: 2way-pass.
+
+%May 20 14:20:18:994 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012) changed, because the protocol type changed to IPv6.
+
+%May 20 14:20:19:665 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), state changed to UP, Reason: 2way-pass.
+
+%May 20 14:20:19:665 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017) changed, because the protocol type changed to IPv6.
+
+%May 20 14:28:01:050 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), state changed to DOWN, Reason: circuit data clean.
+
+%May 20 14:28:01:050 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012) changed, because the protocol type changed to IPv6.
+
+%May 20 14:28:01:050 2026 abc ISIS/5/ISIS_NBR_FALLBACK: IS-IS 1, Level-2 adjacency 0000.0000.2000 (Vlan-interface2012), IfMTU: 1497, CpuUsage: 0%, AddressFamily: IPv6, Last3HelloSentAt: 14:27:51:899, 14:27:55:229, 14:27:58:559, Last3HelloRecvAt: 14:27:35:563, 14:27:45:383, 14:27:55:023, LocalAddress: 204.142.43.19, LocalIpv6Address: FE80::D480:D1FF:FE79:3FD9, PeerAddress: N/A, PeerIpv6Address: FE80::948B:BFFF:FE7D:FDC3, changed from UP to DOWN at 14:28:01:050, Reason: ProcessDeleted.
+
+%May 20 14:28:01:050 2026 abc ISIS/5/ISIS_NBR_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), state changed to DOWN, Reason: circuit data clean.
+
+%May 20 14:28:01:050 2026 abc ISIS/3/ISIS_ADDRESS_FAMILY_CHG: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017) changed, because the protocol type changed to IPv6.
+
+%May 20 14:28:01:050 2026 abc ISIS/5/ISIS_NBR_FALLBACK: IS-IS 1, Level-2 adjacency 0000.0000.3000 (Vlan-interface2017), IfMTU: 1497, CpuUsage: 0%, AddressFamily: IPv6, Last3HelloSentAt: 14:27:52:569, 14:27:55:899, 14:27:59:229, Last3HelloRecvAt: 14:27:35:608, 14:27:45:428, 14:27:55:068, LocalAddress: 214.74.0.1, LocalIpv6Address: FE80::D480:D1FF:FE79:3FD9, PeerAddress: N/A, PeerIpv6Address: FE80::7ACB:75FF:FEA1:E405, changed from UP to DOWN at 14:28:01:050, Reason: ProcessDeleted.
+
+%May 20 14:34:18:799 2026 abc STP/6/STP_ENABLE: STP is now enabled on the device.
+
+%May 20 14:34:49:909 2026 abc STP/6/STP_DISABLE: STP is now disabled on the device.
+[2026-05-20 23:23:38] [Step] [info] Index: 7
+Description: 20.1.12.23.2.19，步骤3，去设置最短时间为其最大值，如果最早生成的日志存在时间小于等于最短保存时间，则不删除该条日志，新日志保存失败
+[2026-05-20 23:23:40] [GENERAL] [info] 23:23:40 : WAIT等待 2s...
+[2026-05-20 23:23:42] [Check] [info] Index: 7.1
+Description: step1中修改sysname的SHELL_LOG未被记录
+Result: skip
+[2026-05-20 23:23:51] [Step] [info] Index: 8
+Description: 20.1.12.23.2.20，步骤1，系统日志封装成告警发送
+[2026-05-20 23:24:04] [Check] [info] Index: 8.1
+Description: 发送的trap信息中包含syslogMsgNotification信息
+Result: skip
+[2026-05-20 23:24:04] [Step] [info] Index: 9
+Description: 20.1.12.23.2.20，步骤2，去使能系统日志封装成告警发送
+[2026-05-20 23:24:06] [Check] [info] Index: 9.1
+Description: 发送的trap信息中不包含syslogMsgNotification信息
+Result: skip
+[2026-05-20 23:24:06] [Step] [info] Index: 10
+Description: 20.1.12.23.2.20，步骤3，配置info-center syslog trap buffersize为最小值 
+[2026-05-20 23:24:08] [Check] [info] Index: 10.1
+Description: 查看配置
+Result: skip
+[2026-05-20 23:24:08] [Check] [info] Index: 10.1
+Description: 查看配置
+Result: skip
+[2026-05-20 23:24:08] [Step] [info] Index: 11
+Description: 20.1.12.23.2.20，步骤4，配置info-center syslog trap buffersize为最大值 
+[2026-05-20 23:24:09] [Check] [info] Index: 11.1
+Description: 查看配置
+Result: skip
+[2026-05-20 23:24:09] [Check] [info] Index: 11.1
+Description: 查看配置
+Result: skip
+[2026-05-20 23:24:09] [Step] [info] Index: 12
+Description: 20.1.12.23.2.20，步骤5，去配置info-center syslog trap buffersize 
+[2026-05-20 23:24:10] [Check] [info] Index: 12.1
+Description: 查看配置
+Result: skip
+[2026-05-20 23:24:10] [Check] [info] Index: 12.1
+Description: 查看配置
+Result: skip
+[2026-05-20 23:24:24] [GENERAL] [info] 逻辑设备 DUT0 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:24:24] [GENERAL] [info] 逻辑设备 DUT0 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:24:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:24:26] [GENERAL] [info] 逻辑设备 DUT0 kernel信息无变化，通过检查。
+[2026-05-20 23:24:26] [GENERAL] [info] 逻辑设备 DUT0 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:24:26] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:24:31] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:24:31] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:24:31] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:24:32] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:24:32] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:24:32] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:24:38] [GENERAL] [info] 
+[2026-05-20 23:24:38] [TestCase] [info] CHECK项执行时间: 125.372s
+[2026-05-20 23:24:38] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:24:38] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 23:24:38] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:24:38] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:24:38] [Device] [info] 设备窗口日志:
+[2026-05-20 23:24:38] [Device] [info] DUT0: <a href="DUT3_231681_42041454_20260520231950.log" target="_blank">DUT3_231681_42041454_20260520231950</a><div>&nbsp;</div>
+DUT1: <a href="DUT4_231681_42041454_20260520232008.log" target="_blank">DUT4_231681_42041454_20260520232008</a><div>&nbsp;</div>
+[2026-05-20 23:24:38] [TestInstrument] [info] TestMaster: <a href="TestMaster_Syslog&Alarm_20.1.12.23.2.17_1_1_2_20260520231928.xml" target="_blank">TestMaster_Syslog&Alarm_20.1.12.23.2.17_1_1_2_20260520231928</a><div>&nbsp;</div>
+[2026-05-20 23:24:38] [GENERAL] [info] TestCase End

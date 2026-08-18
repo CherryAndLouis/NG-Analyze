@@ -1,0 +1,224 @@
+[2026-05-21 02:12:35] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:12:36] [TestCase] [info] Index: 2.7.1,2.7.2,2.7.3,2.7.4,2.7.5,2.7.6,2.7.7,2.7.8
+Title: pppoe链路功能测试,pppoe链路公网FTN转发测试,pppoe链路业务点出方向测试，pppoe链路ping mpls测试，pppoe链路分片测试，pppoe链路标签分发模式切换测试，pppoe链路ACFC压缩业务测试，pppoe链路PFC压缩业务测试
+
+Level: 3
+Weight: 4
+Module: Segment-Routing
+Type: FUN
+Design: 包含2.7下所有测试点
+Author: yingxiaolong
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/a08d76ed/Segment-Routing_20.1.10.20_3.topo.MIRROR_1/231684/30.1.10.20_Segment-Routing/Segment-Routing_20.1.10.20.2.7.47_1_1_3.tcl
+[2026-05-21 02:12:36] [Topology] [info] Name: Segment-Routing_20.1.10.20_3.topo
+Description: DUT1 CmwV9Device
+RT2 CmwV9Device
+RT3 CmwV9Device
+
+link1, DUT1 E1, RT2 E1,P2P
+link2, RT2 E2, RT3 E2,P2P
+link5, DUT1 E3, RT3 E3,P2P
+Picture: ./topos/Segment-Routing_20.1.10.20_3_20260521015333.png
+Map: DUT1 <===> RT3 [10.144.42.181:20400]
+  E1 <----> GigabitEthernet2/0/0*
+  E3 <----> GigabitEthernet2/0/1*
+  lo0 <----> loopback0
+  TE1 <----> Tunnel1
+  TE2 <----> Tunnel2
+  lo1 <----> loopback1
+RT2 <===> RT2 [10.144.42.181:20416]
+  E1 <----> GigabitEthernet2/0/1*
+  E2 <----> GigabitEthernet2/0/0*
+  lo0 <----> loopback0
+  TE1 <----> Tunnel1
+  lo1 <----> loopback1
+RT3 <===> DUT1 [10.144.42.181:20432]
+  E2 <----> GigabitEthernet2/0/0*
+  E3 <----> GigabitEthernet2/0/1*
+  lo0 <----> loopback0
+  lo1 <----> loopback1
+  TE1 <----> Tunnel1
+
+Alias: 
+[2026-05-21 02:12:39] [Device] [info] RT2 ( RT2 ) : 登录设备 RT2_231684_42044052 成功！
+[2026-05-21 02:12:40] [Device] [info] RT2 ( RT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:12:44] [Device] [info] RT3 ( DUT1 ) : 登录设备 DUT1_231684_42044052 成功！
+[2026-05-21 02:12:45] [Device] [info] RT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:12:49] [Device] [info] DUT1 ( RT3 ) : 登录设备 RT3_231684_42044052 成功！
+[2026-05-21 02:12:51] [Device] [info] DUT1 ( RT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:12:51] [Device] [info] 设备版本信息:
+[2026-05-21 02:12:51] [Device] [info] RT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+RT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:12:51] [TestCase] [info] Execute: <a href="Segment-Routing_20.1.10.20_setup_3_20260521015333.xml" target="_blank"> Segment-Routing_20.1.10.20_setup_3.tcl</a>
+Result: --
+[2026-05-21 02:12:59] [Step] [info] Index: 1
+Description: pppoe链路功能功能
+[2026-05-21 02:13:20] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display pppoe-client session summary" -include "VA0" -checkreturn strunklog1 passed!
+[2026-05-21 02:13:20] [Check] [info] Index: 1.1
+Description: DUT1上和RT2建立pppoe会话
+Result: passed
+[2026-05-21 02:13:21] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis ip routing-table 5.5.5.5 32" -include "Dia1" -checkreturn strunklog1 failed!
+[2026-05-21 02:13:21] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:13:31] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis ip routing-table 5.5.5.5 32" -include "Dia1" -checkreturn strunklog1 passed!
+[2026-05-21 02:13:31] [Check] [info] Index: 1.2
+Description: DUT1上pppoe链路的路由表
+Result: passed
+[2026-05-21 02:13:31] [Step] [info] Index: 2
+Description: pppoe链路公网FTN转发测试
+[2026-05-21 02:13:36] [Device] [warning] RT2 ( RT2 ) : 设备无法识别的命令：[H3C-Virtual-Template1]isis enable 1
+[2026-05-21 02:13:52] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display ip routing-table 100.1.1.1" -include "Dia1" -checkreturn strunklog1 failed!
+[2026-05-21 02:13:52] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:14:03] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display ip routing-table 100.1.1.1" -include "Dia1" -checkreturn strunklog1 failed!
+[2026-05-21 02:14:03] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:14:13] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display ip routing-table 100.1.1.1" -include "Dia1" -checkreturn strunklog1 failed!
+[2026-05-21 02:14:13] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:14:23] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display ip routing-table 100.1.1.1" -include "Dia1" -checkreturn strunklog1 failed!
+[2026-05-21 02:14:23] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-21 02:14:34] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display ip routing-table 100.1.1.1" -include "Dia1" -checkreturn strunklog1 failed!
+[2026-05-21 02:14:34] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-21 02:14:44] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display ip routing-table 100.1.1.1" -include "Dia1" -checkreturn strunklog1 failed!
+[2026-05-21 02:14:44] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-21 02:14:54] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display ip routing-table 100.1.1.1" -include "Dia1" -checkreturn strunklog1 failed!
+[2026-05-21 02:14:54] [Check] [info] Index: 2.1
+Description: DUT1上检查pppoe链路的路由表项
+Result: failed
+[2026-05-21 02:14:54] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "打印信息为$strunklog1"
+[2026-05-21 02:14:54] [GENERAL] [info] 测试调试信息：  打印信息为
+[2026-05-21 02:14:54] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display ip routing-table 100.1.1.1, screen: display ip routing-table 100.1.1.1[H3C-Dialer1]}
+[2026-05-21 02:14:54] [Check] [info] Index: 2.2
+Description: DUT1上检查pppoe链路lsp表项
+Result: skip
+[2026-05-21 02:14:55] [Check] [info] Index: 2.3
+Description: DUT1上检查pppoe链路fib转发表项
+Result: skip
+[2026-05-21 02:14:55] [Check] [info] Index: 2.4
+Description: DUT1上公网到RT3的网段能ping通
+Result: skip
+[2026-05-21 02:14:55] [Step] [info] Index: 3
+Description: pppoe链路业务点出方向测试
+[2026-05-21 02:14:59] [Check] [info] Index: 3.1
+Description: DUT1上检查pppoe链路的路由表项
+Result: skip
+[2026-05-21 02:14:59] [Check] [info] Index: 3.2
+Description: DUT1上检查pppoe链路lsp表项
+Result: skip
+[2026-05-21 02:14:59] [Check] [info] Index: 3.3
+Description: DUT1上检查pppoe链路fib转发表项
+Result: skip
+[2026-05-21 02:14:59] [Check] [info] Index: 3.4
+Description: DUT1上公网到RT3的网段能ping通
+Result: skip
+[2026-05-21 02:14:59] [Step] [info] Index: 4
+Description: pppoe链路ping mpls测试
+[2026-05-21 02:15:02] [Check] [info] Index: 4.1
+Description: DUT1上检查pppoe链路的路由表项
+Result: skip
+[2026-05-21 02:15:02] [Check] [info] Index: 4.2
+Description: DUT1上检查pppoe链路lsp表项
+Result: skip
+[2026-05-21 02:15:02] [Check] [info] Index: 4.3
+Description: DUT1上检查pppoe链路fib转发表项
+Result: skip
+[2026-05-21 02:15:02] [Check] [info] Index: 4.4
+Description: DUT1上公网到RT3的网段能ping通
+Result: skip
+[2026-05-21 02:15:02] [Step] [info] Index: 5
+Description: pppoe链路分片测试
+[2026-05-21 02:15:05] [Check] [info] Index: 5.1
+Description: DUT1上检查pppoe链路的路由表项
+Result: skip
+[2026-05-21 02:15:05] [Check] [info] Index: 5.2
+Description: DUT1上检查pppoe链路lsp表项
+Result: skip
+[2026-05-21 02:15:05] [Check] [info] Index: 5.3
+Description: DUT1上检查pppoe链路fib转发表项
+Result: skip
+[2026-05-21 02:15:05] [Check] [info] Index: 5.4
+Description: DUT1上公网到RT3的网段能ping通
+Result: skip
+[2026-05-21 02:15:05] [Step] [info] Index: 6
+Description: pppoe链路标签分发模式切换测试
+[2026-05-21 02:15:11] [Check] [info] Index: 6.1
+Description: DUT1上检查pppoe链路的路由表项
+Result: skip
+[2026-05-21 02:15:11] [Check] [info] Index: 6.2
+Description: DUT1上检查pppoe链路lsp表项
+Result: skip
+[2026-05-21 02:15:11] [Check] [info] Index: 6.3
+Description: DUT1上检查pppoe链路fib转发表项
+Result: skip
+[2026-05-21 02:15:11] [Check] [info] Index: 6.4
+Description: DUT1上公网到RT3的网段能ping通
+Result: skip
+[2026-05-21 02:15:11] [Step] [info] Index: 7
+Description: pppoe链路ACFC压缩业务测试
+[2026-05-21 02:15:16] [Check] [info] Index: 7.1
+Description: DUT1上检查pppoe链路的路由表项
+Result: skip
+[2026-05-21 02:15:16] [Check] [info] Index: 7.2
+Description: DUT1上检查pppoe链路lsp表项
+Result: skip
+[2026-05-21 02:15:16] [Check] [info] Index: 7.3
+Description: DUT1上检查pppoe链路fib转发表项
+Result: skip
+[2026-05-21 02:15:16] [Check] [info] Index: 7.4
+Description: DUT1上公网到RT3的网段能ping通
+Result: skip
+[2026-05-21 02:15:16] [Step] [info] Index: 8
+Description: pppoe链路PFC压缩业务测试
+[2026-05-21 02:15:21] [Check] [info] Index: 8.1
+Description: DUT1上检查pppoe链路的路由表项
+Result: skip
+[2026-05-21 02:15:21] [Check] [info] Index: 8.2
+Description: DUT1上检查pppoe链路lsp表项
+Result: skip
+[2026-05-21 02:15:21] [Check] [info] Index: 8.3
+Description: DUT1上检查pppoe链路fib转发表项
+Result: skip
+[2026-05-21 02:15:21] [Check] [info] Index: 8.4
+Description: DUT1上公网到RT3的网段能ping通
+Result: skip
+[2026-05-21 02:15:51] [GENERAL] [info] 逻辑设备 RT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:51] [GENERAL] [info] 逻辑设备 RT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:51] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:15:53] [GENERAL] [info] 逻辑设备 RT2 kernel信息无变化，通过检查。
+[2026-05-21 02:15:53] [GENERAL] [info] 逻辑设备 RT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:15:53] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:15:58] [GENERAL] [info] 逻辑设备 RT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:58] [GENERAL] [info] 逻辑设备 RT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:15:58] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:15:59] [GENERAL] [info] 逻辑设备 RT3 kernel信息无变化，通过检查。
+[2026-05-21 02:15:59] [GENERAL] [info] 逻辑设备 RT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:15:59] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:16:05] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:05] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:16:05] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:16:06] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:16:06] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:16:06] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:16:09] [GENERAL] [warning] 逻辑设备RT2没有清除配置!
+[2026-05-21 02:16:09] [GENERAL] [info] Logic device "RT2":Added Configuration is "{interface Virtual-Template1}".
+[2026-05-21 02:16:09] [GENERAL] [info] Logic device "RT2":Deleted Configuration is "".
+[2026-05-21 02:16:16] [TestCase] [info] Execute: <a href="Segment-Routing_20.1.10.20_clear_3_20260521015736.xml" target="_blank"> Segment-Routing_20.1.10.20_clear_3.tcl</a>
+Result: --
+[2026-05-21 02:16:16] [GENERAL] [info] 
+[2026-05-21 02:16:16] [TestCase] [info] CHECK项执行时间: 73.806s
+[2026-05-21 02:16:16] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:16:16] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 0
+[2026-05-21 02:16:16] [TestCase] [info] 配置清除: No
+[2026-05-21 02:16:16] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:16:16] [Device] [info] 设备窗口日志:
+[2026-05-21 02:16:16] [Device] [info] RT2: <a href="RT2_231684_42044052_20260521021236.log" target="_blank">RT2_231684_42044052_20260521021236</a><div>&nbsp;</div>
+RT3: <a href="DUT1_231684_42044052_20260521021240.log" target="_blank">DUT1_231684_42044052_20260521021240</a><div>&nbsp;</div>
+DUT1: <a href="RT3_231684_42044052_20260521021245.log" target="_blank">RT3_231684_42044052_20260521021245</a><div>&nbsp;</div>
+[2026-05-21 02:16:16] [TestInstrument] [info] TestMaster: <a href="TestMaster_Segment-Routing_20.1.10.20.2.7.47_1_1_3_20260521021235.xml" target="_blank">TestMaster_Segment-Routing_20.1.10.20.2.7.47_1_1_3_20260521021235</a><div>&nbsp;</div>
+[2026-05-21 02:16:16] [GENERAL] [info] TestCase End

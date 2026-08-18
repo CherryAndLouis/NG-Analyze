@@ -1,0 +1,193 @@
+[2026-05-21 01:38:41] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:38:41] [TestCase] [info] Index: 20.1.13.36.2.1.5_1,20.1.13.36.2.1.5_2
+Title: 对分片报文统计/对IPv6分片报文统计
+Level: 3
+Weight: 3
+Module: NetStream
+Type: FUN
+Design: 文分片后打入设备，设备入方向接口使能NS统计，查看NS统计内容正确；
+                        报文进入设备后分片，在设备出方向接口使能NS统计，查看NS统计内容正确；
+                       
+Author: yangyingjie07266 2015-09-01 modify by wangpanpan wkf8765 2021.7.1
+Limitation: CCmwV7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/9aba0f2b/NetStream_20.1.13.36_1.topo/231684/30.1.13.36_NetStream/NetStream_20.1.13.36.2.1.5_1_1_1.tcl
+[2026-05-21 01:38:41] [Topology] [info] Name: NetStream_20.1.13.36_1
+Description: DUT1     CmwV9Device
+
+DUT2     CmwV9Device
+
+DUT3     CmwV9Device
+
+SMB      TestInstrument
+
+	link1, DUT1 PORT1, SMB PORT1, P2P
+	link2, DUT1 PORT3, DUT2 PORT1, P2P
+	link3, DUT1 PORT4, DUT2 PORT2, P2P
+	link4, DUT2 PORT3, DUT3 PORT1, P2P
+	link5, DUT3 PORT2, SMB PORT3, P2P
+	link6, DUT3 PORT3, SMB PORT5, P2P
+Picture: ./topos/NetStream_20.1.13_20260521012706.png
+Map: DUT1 <===> DUT1 [10.144.42.55:20928]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT3 <----> GigabitEthernet2/0/1*
+  PORT4 <----> GigabitEthernet2/0/2*
+DUT2 <===> DUT2 [10.144.42.55:20944]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> GigabitEthernet2/0/2*
+DUT3 <===> DUT3 [10.144.42.55:20912]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> GigabitEthernet2/0/2*
+SMB <===> TestMaster_42_65 [10.144.42.65]
+  PORT1 <----> GigabitEthernet0/0/7/C*
+  PORT3 <----> GigabitEthernet0/0/8/C*
+  PORT5 <----> GigabitEthernet0/0/9/C*
+
+Alias: 
+[2026-05-21 01:38:45] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231684_42043870 成功！
+[2026-05-21 01:38:46] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:38:50] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043870 成功！
+[2026-05-21 01:38:51] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:38:55] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42043870 成功！
+[2026-05-21 01:38:56] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 01:38:56] [Device] [info] 设备版本信息:
+[2026-05-21 01:38:56] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:39:21] [Step] [info] Index: 1
+Description: 1、修改DUT1上ETH2接口的MTU为500，测试仪构造报文，目的地址为SMB Eth7地址，报文长度为1000字节， DUT2上to_Eth2接口上使能NS入方向流量统计，可以看到NetStream的cache中有2条流记录，报数统计为3；
+[2026-05-21 01:39:35] [GENERAL] [info] Custom check arguments #发送流量 
+        	      SMB.PORT1 Run
+        	      set frag_packet 0
+        	      DUT2 getIPNetStreamCache  -ipActive ns_ipactnum -pkts fragpkts
+        	      #累加获得分片报文数量
+        	      for {set i 0} {$i<[llength $fragpkts]} {incr i} {
+                       set frag_packet [expr [lindex $fragpkts $i] + $frag_packet] 
+                  }
+                  #强制老化缓存区中的流并清除其统计信息
+                  DUT2 resetNetStreamStatistics
+                  #停止发送流量
+                  SMB.PORT1 Stop
+		#B59和B64实现存在差异，修改脚本
+		expr [expr $ns_ipactnum==2 || $ns_ipactnum==1] && $frag_packet==3 failed!
+[2026-05-21 01:39:35] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:39:43] [GENERAL] [info] Custom check arguments #发送流量 
+        	      SMB.PORT1 Run
+        	      set frag_packet 0
+        	      DUT2 getIPNetStreamCache  -ipActive ns_ipactnum -pkts fragpkts
+        	      #累加获得分片报文数量
+        	      for {set i 0} {$i<[llength $fragpkts]} {incr i} {
+                       set frag_packet [expr [lindex $fragpkts $i] + $frag_packet] 
+                  }
+                  #强制老化缓存区中的流并清除其统计信息
+                  DUT2 resetNetStreamStatistics
+                  #停止发送流量
+                  SMB.PORT1 Stop
+		#B59和B64实现存在差异，修改脚本
+		expr [expr $ns_ipactnum==2 || $ns_ipactnum==1] && $frag_packet==3 failed!
+[2026-05-21 01:39:43] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:39:52] [GENERAL] [info] Custom check arguments #发送流量 
+        	      SMB.PORT1 Run
+        	      set frag_packet 0
+        	      DUT2 getIPNetStreamCache  -ipActive ns_ipactnum -pkts fragpkts
+        	      #累加获得分片报文数量
+        	      for {set i 0} {$i<[llength $fragpkts]} {incr i} {
+                       set frag_packet [expr [lindex $fragpkts $i] + $frag_packet] 
+                  }
+                  #强制老化缓存区中的流并清除其统计信息
+                  DUT2 resetNetStreamStatistics
+                  #停止发送流量
+                  SMB.PORT1 Stop
+		#B59和B64实现存在差异，修改脚本
+		expr [expr $ns_ipactnum==2 || $ns_ipactnum==1] && $frag_packet==3 failed!
+[2026-05-21 01:39:52] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:40:00] [GENERAL] [info] Custom check arguments #发送流量 
+        	      SMB.PORT1 Run
+        	      set frag_packet 0
+        	      DUT2 getIPNetStreamCache  -ipActive ns_ipactnum -pkts fragpkts
+        	      #累加获得分片报文数量
+        	      for {set i 0} {$i<[llength $fragpkts]} {incr i} {
+                       set frag_packet [expr [lindex $fragpkts $i] + $frag_packet] 
+                  }
+                  #强制老化缓存区中的流并清除其统计信息
+                  DUT2 resetNetStreamStatistics
+                  #停止发送流量
+                  SMB.PORT1 Stop
+		#B59和B64实现存在差异，修改脚本
+		expr [expr $ns_ipactnum==2 || $ns_ipactnum==1] && $frag_packet==3 failed!
+[2026-05-21 01:40:00] [Check] [info] Index: 1.1
+Description: 可以看到NetStream的cache中有2条流记录，报数统计为3
+Result: failed
+[2026-05-21 01:40:00] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "ns_ipactnum:$ns_ipactnum；fragpkts:$fragpkts"
+[2026-05-21 01:40:00] [GENERAL] [info] 测试调试信息：  ns_ipactnum:1；fragpkts:1
+[2026-05-21 01:40:00] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+i: 1
+fragpkts: 1
+frag_packet: 1
+ns_ipactnum: 1
+[2026-05-21 01:40:00] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: display ip netstream cache, screen: display ip netstream cacheIP NetStream cache information:  Active flow timeout               : 30 min  Inactive flow timeout             : 30 sec  Max number of entries             : 2048  IP active flow entries            : 1  MPLS active flow entries          : 0  L2 active flow entries            : 0  IPL2 active flow entries          : 0  IP flow entries counted           : 1  MPLS flow entries counted         : 0  L2 flow entries counted           : 0  IPL2 flow entries counted         : 0  Last statistics resetting time    : 05/21/2026 at 01:55:35IP packet size distribution (1 packets in total): 1-32   64   96  128  160  192  224  256  288  320  352  384  416  448  480 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000 .000  512  544  576 1024 1536 2048 2560 3072 3584 4096 4608 >4608 .000 .000 .000 1.00 .000 .000 .000 .000 .000 .000 .000 .000 Protocol          Total   Packets     Flows   Packets  Active(sec)  Idle(sec)                   Flows   /sec        /sec    /flow    /flow        /flow------------------------------------------------------------------------------ UDP-other             1         0         0         1            0          1Type DstIP(Port)         SrcIP(Port)         Pro ToS VNI   If(Direct)  Pkts     DstMAC(VLAN)        SrcMAC(VLAN)     TopLblType(IP/MASK) Lbl-Exp-S-List------------------------------------------------------------------------------IP   142.200.138.4(1025) 17.142.138.2(1024)  17  0   N/A   GE2/0/0(I)  1        <H3C>} {::DUT2 cmd: , screen: <H3C>} {::DUT2 cmd: , screen: <H3C>} {::DUT2 cmd: reset ip netstream statistics, screen: reset ip netstream statisticsThis process may take a few minutes.NetStream statistic function is disabled during this process.<H3C>}
+[2026-05-21 01:40:03] [Step] [info] Index: 2
+Description: 2、修改DUT1上ETH2接口的MTU为默认值，将DUT2上Eth4接口MTU设置为500，测试仪构造报文，目的地址为SMB Eth7，  
+    报文长度为1000字节，DUT2上Eth4接口上使能NS出方向流量统计，可以看到NetStream的cache中有1条流记录
+[2026-05-21 01:40:09] [Check] [info] Index: 2.1
+Description: 可以看到NetStream的cache中有1条流记录
+Result: skip
+[2026-05-21 01:40:12] [Step] [info] Index: 3
+Description: 3、将DUT2上Eth4接口MTU设置为默认值，测试仪上构造分片报文（IP头中more fragment和fragment offset位置1）， 目的地址为SMB Eth7地址，DUT1上Eth1接口使能NS入方向统计，并修改NS非活跃流老化时间为1分钟，可以看到NetStream的cache中有1条流记录；
+[2026-05-21 01:40:19] [Check] [info] Index: 3.1
+Description: 可以看到NetStream的cache中有1条流记录
+Result: skip
+[2026-05-21 01:40:54] [Step] [info] Index: 4
+Description: 用例步骤4：修改DUT1上ETH2接口的MTU为1280，使用DUT1 ping DUT3，DUT2可以看到NetStream的cache中有2条流记录，每条流统计为1
+[2026-05-21 01:41:00] [Check] [info] Index: 4.1
+Description: DUT2可以看到NetStream的cache中有2条流记录，每条流统计为1
+Result: skip
+[2026-05-21 01:41:01] [Step] [info] Index: 5
+Description: 用例步骤5：在DUT1的port3上使能ipv6 netstream，使用DUT1 ping DUT3，DUT1可以看到NetStream的cache中有1条流记录，每条流统计为1；
+[2026-05-21 01:41:02] [Check] [info] Index: 5.1
+Description: DUT1可以看到NetStream的cache中有1条流记录，每条流统计为1
+Result: skip
+[2026-05-21 01:41:05] [Step] [info] Index: 6
+Description: 用例步骤6：将DUT1上port3接口MTU设置为默认值，测试仪上构造分片报文（IP头中more fragment和fragment offset位置1）， 目的地址为SMB Eth7地址，DUT1上Eth1接口使能NS入方向统计，并修改NS非活跃流老化时间为1分钟，可以看到NetStream的cache中有1条流记录；
+[2026-05-21 01:41:09] [Check] [info] Index: 6.1
+Description: 可以看到NetStream的cache中有1条流记录
+Result: skip
+[2026-05-21 01:41:52] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:41:52] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:41:52] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:41:53] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 01:41:53] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:41:53] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:41:57] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:41:57] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:41:57] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:41:58] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 01:41:58] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:41:58] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:42:02] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:42:02] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:42:02] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:42:03] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 01:42:03] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:42:03] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:42:12] [GENERAL] [info] 
+[2026-05-21 01:42:12] [TestCase] [info] CHECK项执行时间: 28.745s
+[2026-05-21 01:42:12] [TestCase] [info] 测试结论: NG
+[2026-05-21 01:42:12] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 01:42:12] [TestCase] [info] 配置清除: Yes
+[2026-05-21 01:42:12] [TestCase] [info] 资源检查: Yes
+[2026-05-21 01:42:12] [Device] [info] 设备窗口日志:
+[2026-05-21 01:42:12] [Device] [info] DUT3: <a href="DUT3_231684_42043870_20260521013841.log" target="_blank">DUT3_231684_42043870_20260521013841</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42043870_20260521013846.log" target="_blank">DUT1_231684_42043870_20260521013846</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42043870_20260521013851.log" target="_blank">DUT2_231684_42043870_20260521013851</a><div>&nbsp;</div>
+[2026-05-21 01:42:12] [TestInstrument] [info] TestMaster: <a href="TestMaster_NetStream_20.1.13.36.2.1.5_1_1_1_20260521013841.xml" target="_blank">TestMaster_NetStream_20.1.13.36.2.1.5_1_1_1_20260521013841</a><div>&nbsp;</div>
+[2026-05-21 01:42:12] [GENERAL] [info] TestCase End

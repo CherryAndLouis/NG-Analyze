@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}BUG管理 - 测试脚本看板{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>BUG管理</h1>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <button class="btn-primary" onclick="refreshBugStatus()" style="padding: 8px 16px;">
+            刷新状态
+        </button>
+        <button class="btn-secondary" onclick="openImportModal()" style="padding: 8px 16px;">
+            导入BUG
+        </button>
+        <button class="btn-secondary" onclick="syncFromNG()" style="padding: 8px 16px;">
+            从NG记录同步
+        </button>
+        <button class="btn-secondary" onclick="exportBugs()" style="padding: 8px 16px;">
+            导出报告
+        </button>
+    </div>
+</div>
+
+<!-- 统计卡片 -->
+<div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+    <div class="card stat-card" style="border-left: 3px solid #dc3545;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">总BUG数</h3>
+        <div class="stat-value" id="total-bugs" style="font-size: 2em; color: #dc3545; font-weight: bold;">0</div>
+    </div>
+    <div class="card stat-card" style="border-left: 3px solid #ff6b6b;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">BUG导致NG</h3>
+        <div class="stat-value" id="bug-ng-scripts" style="font-size: 2em; color: #ff6b6b; font-weight: bold;">0</div>
+        <div style="font-size: 0.8em; color: #999;">脚本数（不去重）</div>
+    </div>
+    <div class="card stat-card" style="border-left: 3px solid #ffc107;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">待处理</h3>
+        <div class="stat-value" id="open-bugs" style="font-size: 2em; color: #ffc107; font-weight: bold;">0</div>
+    </div>
+    <div class="card stat-card" style="border-left: 3px solid #17a2b8;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">处理中</h3>
+        <div class="stat-value" id="in-progress-bugs" style="font-size: 2em; color: #17a2b8; font-weight: bold;">0</div>
+    </div>
+    <div class="card stat-card" style="border-left: 3px solid #28a745;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">已解决</h3>
+        <div class="stat-value" id="resolved-bugs" style="font-size: 2em; color: #28a745; font-weight: bold;">0</div>
+    </div>
+    <div class="card stat-card" style="border-left: 3px solid #6c757d;">
+        <h3 style="margin: 0 0 5px; font-size: 0.9em; color: #666;">本月新增</h3>
+        <div class="stat-value" id="month-new" style="font-size: 2em; color: #6c757d; font-weight: bold;">0</div>
+    </div>
+</div>
+
+<!-- 过滤器 -->
+<div class="filters" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 15px;">
+    <label>
+        状态:
+        <select id="status-filter" onchange="loadBugList()">
+            <option value="">全部</option>
+            <option value="open">待处理</option>
+            <option value="in_progress">处理中</option>
+            <option value="resolved">已解决</option>
+            <option value="closed">已关闭</option>
+        </select>
+    </label>
+    <label>
+        小组:
+        <select id="team-filter" onchange="loadBugList()">
+            <option value="">全部</option>
+        </select>
+    </label>
+    <label>
+        严重程度:
+        <select id="severity-filter" onchange="loadBugList()">
+            <option value="">全部</option>
+            <option value="critical">严重</option>
+            <option value="major">主要</option>
+            <option value="minor">次要</option>
+        </select>
+    </label>
+    <label>
+        搜索:
+        <input type="text" id="search-input" placeholder="BUG单号/脚本名称..." onkeyup="if(event.keyCode===13)loadBugList()" style="padding: 5px 10px; width: 200px;">
+    </label>
+    <button onclick="loadBugList()" style="padding: 5px 15px;">刷新</button>
+</div>
+
+<!-- BUG列表 -->
+<div class="card">
+    <h2 style="margin-top: 0;">BUG列表</h2>
+    <table class="data-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: #f5f5f5;">
+                <th style="padding: 10px; border-bottom: 2px solid #ddd;">BUG单号</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ddd;">脚本名称</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ddd;">脚本状态</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ddd;">BUG状态</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ddd;">发现时间</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ddd;">严重程度</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ddd;">责任小组</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ddd;">来源</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ddd;">操作</th>
+            </tr>
+        </thead>
+        <tbody id="bug-tbody">
+            <tr><td colspan="9" style="text-align: center; color: #999; padding: 20px;">加载中...</td></tr>
+        </tbody>
+    </table>
+    
+    <!-- 分页 -->
+    <div id="pagination" style="margin-top: 15px; display: flex; justify-content: center; gap: 5px;"></div>
+</div>
+
+<!-- 导入弹窗 -->
+<div id="import-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 500px;">
+        <h2 style="margin-top: 0;">导入BUG</h2>
+        
+        <div class="tabs" style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button class="tab-btn active" onclick="switchImportTab('excel')" id="tab-excel">Excel导入</button>
+            <button class="tab-btn" onclick="switchImportTab('manual')" id="tab-manual">手动添加</button>
+        </div>
+        
+        <!-- Excel导入 -->
+        <div id="import-excel" style="display: block;">
+            <p style="color: #666; margin-bottom: 10px;">上传Excel文件批量导入BUG信息</p>
+            <p style="color: #888; font-size: 0.85em;">必填列: bug_ticket。可选列: script_name, title, description, severity, status, team_name</p>
+            <input type="file" id="excel-file" accept=".xlsx,.xls" style="margin-bottom: 15px;">
+            <button onclick="importExcel()" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">导入</button>
+        </div>
+        
+        <!-- 手动添加 -->
+        <div id="import-manual" style="display: none;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">BUG单号: <span style="color: red;">*</span></label>
+            <input type="text" id="manual-bug-ticket" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">脚本名称:</label>
+            <input type="text" id="manual-script-name" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">标题:</label>
+            <input type="text" id="manual-title" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">描述:</label>
+            <textarea id="manual-description" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px; height: 80px;"></textarea>
+            
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">严重程度:</label>
+            <select id="manual-severity" style="width: 100%; padding: 8px; margin-bottom: 10px;">
+                <option value="">未设置</option>
+                <option value="critical">严重</option>
+                <option value="major">主要</option>
+                <option value="minor">次要</option>
+            </select>
+            
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">责任小组:</label>
+            <input type="text" id="manual-team" style="width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px;">
+            
+            <button onclick="createManualBug()" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">创建</button>
+        </div>
+        
+        <button onclick="closeImportModal()" style="margin-top: 15px; padding: 8px 20px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;">关闭</button>
+    </div>
+</div>
+
+<!-- 详情弹窗 -->
+<div id="detail-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 600px;">
+        <h2 style="margin-top: 0;">BUG详情</h2>
+        
+        <div id="bug-detail-content">
+            <p style="text-align: center; color: #999;">加载中...</p>
+        </div>
+        
+        <div id="status-update-area" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">更新状态:</label>
+            <select id="new-status" style="padding: 8px; margin-right: 10px;">
+                <option value="open">待处理</option>
+                <option value="in_progress">处理中</option>
+                <option value="resolved">已解决</option>
+                <option value="closed">已关闭</option>
+            </select>
+            <button onclick="updateStatus()" style="padding: 8px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">更新</button>
+        </div>
+        
+        <button onclick="closeDetailModal()" style="margin-top: 15px; padding: 8px 20px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;">关闭</button>
+    </div>
+</div>
+
+<style>
+.stat-card {
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.data-table th, .data-table td {
+    text-align: left;
+}
+.status-badge {
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.85em;
+}
+.status-open { background: #ffc107; color: #333; }
+.status-in_progress { background: #17a2b8; color: white; }
+.status-resolved { background: #28a745; color: white; }
+.status-closed { background: #6c757d; color: white; }
+.tab-btn {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+}
+.tab-btn.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+</style>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/bug_management.js?v={{ range(1, 999999) | random }}"></script>
+{% endblock %}

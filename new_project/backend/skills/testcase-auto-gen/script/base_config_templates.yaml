@@ -1,0 +1,215 @@
+# base_config协议模板库
+# 用于按需加载协议特定的base_config生成指导
+# 创建日期: 2024-04-13
+# 目的: 控制prompt长度增长，同时保持功能完整性
+
+templates:
+  # 路由协议类
+  bgp:
+    principle: "只包含BGP协议相关配置，不包含其他路由协议（ISIS/OSPF/RIP）"
+    required_fields:
+      - bgp_process
+      - bgp_neighbor
+      - route_import
+    minimal_example: |
+      BGP进程{process_no}, AS{as_num}
+      与邻居{peer_ip}建立EBGP/IBGP
+      通过network/import-route引入路由
+    forbidden:
+      - isis
+      - ospf
+      - rip
+
+  ospf:
+    principle: "只包含OSPF协议相关配置，不包含其他路由协议"
+    required_fields:
+      - ospf_process
+      - ospf_area
+      - interface_ospf
+    minimal_example: |
+      OSPF进程{process_no}, Router-ID{router_id}
+      区域{area_id}配置
+      接口{interfaces}使能OSPF
+    forbidden:
+      - bgp
+      - isis
+      - rip
+
+  isis:
+    principle: "只包含IS-IS协议相关配置，不包含其他路由协议"
+    required_fields:
+      - isis_process
+      - interface_isis
+    minimal_example: |
+      IS-IS进程{process_no}, NET={net}
+      接口{interfaces}使能IS-IS
+    forbidden:
+      - bgp
+      - ospf
+      - rip
+
+  rip:
+    principle: "只包含RIP协议相关配置，不包含其他路由协议"
+    required_fields:
+      - rip_process
+      - network_import
+    minimal_example: |
+      RIP进程{process_no}
+      在指定网段使能RIP
+    forbidden:
+      - bgp
+      - ospf
+      - isis
+
+  static_route:
+    principle: "只包含静态路由配置，不包含动态路由协议"
+    required_fields:
+      - static_route_config
+      - interface_address
+    minimal_example: |
+      配置静态路由：目的网段{dest} -> 下一跳{next_hop}
+      接口配置IP地址{ip}
+    forbidden:
+      - bgp
+      - ospf
+      - isis
+      - rip
+
+  # IP服务类
+  dhcp_server:
+    principle: "只包含DHCP Server配置，不包含路由协议"
+    required_fields:
+      - interface_address
+      - dhcp_pool
+    minimal_example: |
+      接口{interface}配置IP地址{ip}
+      DHCP地址池: {start_ip}-{end_ip}
+    forbidden:
+      - 路由协议配置（除非DHCP必需）
+
+  dhcp_relay:
+    principle: "只包含DHCP Relay配置，不包含路由协议"
+    required_fields:
+      - interface_address
+      - relay_config
+    minimal_example: |
+      接口{interface}配置IP地址{ip}
+      DHCP中继配置: 指向服务器{server_ip}
+    forbidden:
+      - 路由协议配置
+
+  nat:
+    principle: "只包含NAT配置，必要时包含基础路由"
+    required_fields:
+      - interface_address
+      - nat_rules
+    minimal_example: |
+      内网接口{inside_ifc}IP{inside_ip}
+      外网接口{outside_ifc}IP{outside_ip}
+      NAT规则{rule_id}已配置
+    forbidden:
+      - 路由协议（除非NAT必需）
+
+  acl:
+    principle: "只包含ACL规则配置，不包含路由协议"
+    required_fields:
+      - interface_ip
+      - acl_rules
+    minimal_example: |
+      接口{interface}配置IP地址{ip}
+      ACL规则{rule_no}已应用
+    forbidden:
+      - bgp
+      - ospf
+      - isis
+
+  # 二层交换类
+  vlan:
+    principle: "只包含VLAN配置，不包含三层协议"
+    required_fields:
+      - vlan_config
+      - interface_vlan
+    minimal_example: |
+      VLAN{vlan_id}已创建
+      接口{interfaces}已加入VLAN
+    forbidden:
+      - 三层协议配置（除非需要）
+
+  stp:
+    principle: "只包含STP配置，不包含路由协议"
+    required_fields:
+      - stp_config
+      - interface_stp
+    minimal_example: |
+      STP模式{mode}已启用
+      接口{interfaces}STP配置
+    forbidden:
+      - 路由协议
+
+  lacp:
+    principle: "只包含链路聚合配置，不包含路由协议"
+    required_fields:
+      - lacp_config
+      - interface_lacp
+    minimal_example: |
+      Eth-Trunk{trunk_id}已创建
+      成员接口{interfaces}已加入
+    forbidden:
+      - 路由协议
+
+  # MPLS类
+  mpls:
+    principle: "只包含MPLS基础配置，不包含其他协议"
+    required_fields:
+      - mpls_config
+      - interface_mpls
+    minimal_example: |
+      MPLS已全局使能
+      接口{interfaces}使能MPLS
+    forbidden:
+      - 非MPLS相关协议
+
+  srv6:
+    principle: "只包含SRv6配置，不包含其他协议"
+    required_fields:
+      - srv6_config
+      - locator_config
+    minimal_example: |
+      SRv6已使能
+      Locator{locator_name}已配置
+    forbidden:
+      - 非SRv6相关协议
+
+  mpls_te:
+    principle: "只包含MPLS TE配置，必要时包含MPLS基础"
+    required_fields:
+      - mpls_te_config
+      - tunnel_config
+    minimal_example: |
+      MPLS TE已使能
+      隧道{tunnel_id}已配置
+    forbidden:
+      - 非MPLS TE相关协议
+
+  arp:
+    principle: "只包含ARP协议相关配置，不包含路由协议或其他二层协议"
+    required_fields:
+      - interface_address
+      - arp_entry
+    minimal_example: |
+      接口{interface}配置IP地址{ip}
+      ARP静态表项: {ip_address} -> {mac_address}
+    forbidden:
+      - 路由协议配置
+      - 其他二层协议（除非必需）
+
+# 默认模板（当无法识别协议时使用）
+default:
+  principle: "只包含测试功能必需的配置，避免添加无关协议"
+  required_fields:
+    - interface_address
+  minimal_example: |
+    接口{interface}配置IP地址{ip}
+    基础连通性配置
+  forbidden:
+    - 非必需的高级协议

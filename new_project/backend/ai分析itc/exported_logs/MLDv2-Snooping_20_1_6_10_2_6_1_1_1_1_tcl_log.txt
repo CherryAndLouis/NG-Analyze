@@ -1,0 +1,57 @@
+[2026-05-20 23:50:51] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:50:51] [TestCase] [info] Index: 20.1.6.10.2.6.1_1
+Title: 路由器端口老化定时器测试
+Level: 2
+Weight: 4
+Module: MLDv2-Snooping
+Type: FUN
+Design: 设置新的路由器端口老化计时器后，设备按照新的老化时间进行路由器端口更新。
+        收到上游路由器发送的IPv6 PIM Hello报文后，按照Hello报文中的holdtime时间生效，配置值不生效
+Author: zhaozhipeng 09682 2014-3-5    修改映射全二层接口SET_RUNNING_PARAM if_level 2 if_address 1  2023-4-7  z12997
+Limitation: 适用于Comware v7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/089f66e8/MLDv2-Snooping_20.1.6.10_1.topo/231681/30.1.6.10_MLDv2-Snooping/MLDv2-Snooping_20.1.6.10.2.6.1_1_1_1.tcl
+[2026-05-20 23:50:51] [Topology] [info] Name: MLDv2-Snooping_20.1.6.10_1.topo
+Description: DUT   CmwV9Device                                                     
+SMB   TestInstrument                                                        
+
+link1, DUT PORT3, SMB PORT1,P2P                                               
+link2, DUT PORT4, SMB PORT2,P2P
+Picture: ./topos/MLDv2-Snooping_20.1.6.10_1_20260520234242.png
+Map: DUT <===> DUT [10.141.186.21:20528]
+  PORT3 <----> GigabitEthernet2/0/0
+  PORT4 <----> GigabitEthernet2/0/1
+SMB <===> TM_186_238 [10.141.186.238]
+  PORT1 <----> GigabitEthernet0/0/5/C
+  PORT2 <----> GigabitEthernet0/0/10/C
+
+Alias: 
+[2026-05-20 23:50:55] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231681_42042833 成功！
+[2026-05-20 23:50:56] [Device] [info] DUT ( DUT ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:50:56] [Device] [info] 设备版本信息:
+[2026-05-20 23:50:56] [Device] [info] DUT: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:50:56] [TestCase] [info] Execute: <a href="MLDv2-Snooping_20.1.6.10_setup_1_20260520234242.xml" target="_blank"> MLDv2-Snooping_20.1.6.10_setup_1.tcl</a>
+Result: --
+[2026-05-20 23:50:59] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231681/089f66e8/MLDv2-Snooping_20.1.6.10_1.topo/231681/30.1.6.10_MLDv2-Snooping/MLDv2-Snooping_20.1.6.10.2.6.1_1_1_1.tcl"! 
+invalid command name "DUT1"
+[2026-05-20 23:50:59] [GENERAL] [warning] No Test STEP given in current script!
+[2026-05-20 23:51:03] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:03] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:51:03] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:51:04] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-20 23:51:04] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:51:04] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:51:07] [TestCase] [info] Execute: <a href="MLDv2-Snooping_20.1.6.10_clear_1_20260520234331.xml" target="_blank"> MLDv2-Snooping_20.1.6.10_clear_1.tcl</a>
+Result: --
+[2026-05-20 23:51:07] [TestCase] [info] 测试结论: ER
+[2026-05-20 23:51:07] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 0
+[2026-05-20 23:51:07] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:51:07] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:51:07] [Device] [info] 设备窗口日志:
+[2026-05-20 23:51:07] [Device] [info] DUT: <a href="DUT_231681_42042833_20260520235051.log" target="_blank">DUT_231681_42042833_20260520235051</a><div>&nbsp;</div>
+[2026-05-20 23:51:07] [TestInstrument] [info] TestMaster: <a href="TestMaster_MLDv2-Snooping_20.1.6.10.2.6.1_1_1_1_20260520235051.xml" target="_blank">TestMaster_MLDv2-Snooping_20.1.6.10.2.6.1_1_1_1_20260520235051</a><div>&nbsp;</div>
+[2026-05-20 23:51:07] [GENERAL] [info] TestCase End

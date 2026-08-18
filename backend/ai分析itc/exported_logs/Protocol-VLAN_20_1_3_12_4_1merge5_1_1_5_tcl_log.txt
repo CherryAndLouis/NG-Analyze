@@ -1,0 +1,219 @@
+[2026-05-21 03:00:54] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:00:55] [TestCase] [info] Index: 20.1.3.12.4.1_1
+Title: topo5 merge5
+Level: 2
+Weight: 1
+Module: Protocol-vlan
+Type: PFM
+Design:  1 20.1.3.12.4.1 交换机支持VLAN内配置的最大协议数目符合规格 
+                   2 20.1.3.12.5.3_1 频繁配置/去配置vlan内的协议模板
+                 
+Author: l07735/2013-10-15 modified by wangyazhi 11295
+Limitation: 
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/dd22effa/Protocol-VLAN_20.1.3.12_5.topo/231684/30.1.3.12_Protocol-VLAN/Protocol-VLAN_20.1.3.12.4.1merge5_1_1_5.tcl
+[2026-05-21 03:00:55] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 03:00:55] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 03:00:55] [GENERAL] [info] Cannot find diagnosis file for current module "Protocol-vlan",
+which is "/protocol-vlan.dwf"!
+[2026-05-21 03:00:55] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 03:00:55] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT1 DUT2
+[2026-05-21 03:00:55] [GENERAL] [info] 逻辑设备类型列表
+DUT3 {} DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 03:00:55] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT1 DUT2
+[2026-05-21 03:00:55] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 PORT2 DUT1 {PORT1 PORT2} DUT2 PORT1
+[2026-05-21 03:00:55] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT2 {}} DUT1 {PORT1 {} PORT2 {}} DUT2 {PORT1 {}}
+[2026-05-21 03:00:55] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1} 1 {DUT1 PORT2 DUT3 PORT2}
+[2026-05-21 03:00:55] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-21 03:00:55] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-21 03:00:55] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 03:00:55] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 03:00:55] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 03:00:55] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L2)} {DUT1 PORT2 Ethernet(L2)}"
+[2026-05-21 03:00:55] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 03:00:55] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 03:00:55] [GENERAL] [info] topo_find calling......
+[2026-05-21 03:00:55] [GENERAL] [info] topo_find called!
+[2026-05-21 03:00:55] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 03:00:58] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 03:00:58] [Topology] [info] Name: Protocol-VLAN_20.1.3.12_5
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+link1, DUT1 PORT1,DUT2 PORT1
+link2, DUT1 PORT2,DUT3 PORT2
+Picture: ./topos/Protocol-VLAN_20.1.3_20260521030055.png
+Map: DUT3 <===> RT3 [10.144.42.181:20400]
+  PORT2 <----> GigabitEthernet2/0/1
+DUT1 <===> DUT1 [10.144.42.181:20432]
+  PORT1 <----> GigabitEthernet2/0/0
+  PORT2 <----> GigabitEthernet2/0/1
+DUT2 <===> RT2 [10.144.42.181:20416]
+  PORT1 <----> GigabitEthernet2/0/0
+
+Alias: 
+[2026-05-21 03:00:58] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 03:01:01] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42044052 成功！
+[2026-05-21 03:01:03] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 03:01:03] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "194.211.206.80/16 230E:D9BB:A4:1F81:4597:A5E:594:DEAE/64"
+[2026-05-21 03:01:03] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "199.71.205.171/16 2DD5:19C8:E534:50A1:4A64:9F10:29D8:FB7/64"
+[2026-05-21 03:01:26] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 03:01:26] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 03:01:30] [Device] [info] DUT2 ( RT2 ) : 登录设备 RT2_231684_42044052 成功！
+[2026-05-21 03:01:31] [Device] [info] DUT2 ( RT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:01:31] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "194.211.0.1/16 230E:D9BB:A4:1F81::1/64"
+[2026-05-21 03:02:11] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 03:02:11] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 03:02:14] [Device] [info] DUT3 ( RT3 ) : 登录设备 RT3_231684_42044052 成功！
+[2026-05-21 03:02:15] [Device] [info] DUT3 ( RT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:02:15] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT3" has configured as "199.71.0.1/16 2DD5:19C8:E534:50A1::1/64"
+[2026-05-21 03:02:38] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 03:02:38] [Device] [info] 设备版本信息:
+[2026-05-21 03:02:38] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 03:02:40] [Step] [info] Index: 1
+Description: 20.1.3.12.4.1 DUT1 系统视图下，创建vlan_id1，配置为基于协议的VLAN，下发满额的llc ssap协议模板.配置PORT1为Hybrid类型，加入vlan_id1.PORT1下发vlan_id1的所有协议
+[2026-05-21 03:03:15] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 1!No check of this step will be implement!
+[2026-05-21 03:03:15] [Step] [info] Index: 2
+Description: 20.1.3.12.4.1 查看端口上协议VLAN配置，可以看到端口PORT1上已配置的协议VLAN的相关信息
+[2026-05-21 03:03:17] [GENERAL] [info] Custom check arguments #使用命令查看端口上所配置的协议信息和协议索引
+            DUT1 getProtocolvlanIntfInfo -intf $intf(DUT1,PORT1) -type types -index index -vlanList vlan_temp  
+            expr [lsearch  $vlan_temp $vlanID1 ] != -1 && [llength $index] == $protocol_max passed!
+[2026-05-21 03:03:17] [Check] [info] Index: 2.1
+Description: 可以看到端口PORT1上已配置的协议VLAN的相关信息
+Result: passed
+[2026-05-21 03:03:17] [Step] [info] Index: 3
+Description: 20.1.3.12.4.1 清除Port1的配置
+[2026-05-21 03:03:25] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 3!No check of this step will be implement!
+[2026-05-21 03:03:25] [Step] [info] Index: 4
+Description: 20.1.3.12.4.1 DUT1 系统视图下，创建vlan_id3，配置为基于协议的VLAN，下发与vlan_id1,vlan_di2不同的满额snap etyp协议模板.配置PORT2为Hybrid类型，加入vlan_id3.PORT2下发vlan_id3的所有协议
+[2026-05-21 03:04:02] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 4!No check of this step will be implement!
+[2026-05-21 03:04:02] [Step] [info] Index: 5
+Description: 20.1.3.12.4.1 查看端口上协议VLAN配置，可以看到端口PORT2上已配置的协议VLAN的相关信息
+[2026-05-21 03:04:03] [GENERAL] [info] Custom check arguments #使用命令查看端口上所配置的协议信息和协议索引
+            DUT1 getProtocolvlanIntfInfo -intf $intf(DUT1,PORT2) -type types -index index -vlanList vlan_temp  
+            expr [lsearch  $vlan_temp $vlanID3 ] != -1 && [llength $index] == $protocol_max passed!
+[2026-05-21 03:04:03] [Check] [info] Index: 5.1
+Description: 可以看到端口PORT2上已配置的协议VLAN的相关信息
+Result: passed
+[2026-05-21 03:04:10] [Step] [info] Index: 6
+Description: 20.1.3.12.5.3_1 DUT1 系统视图下，创建VLAN，配置为基于协议的VLAN，下发满额的协议模板
+[2026-05-21 03:04:51] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 6!No check of this step will be implement!
+[2026-05-21 03:04:51] [Step] [info] Index: 7
+Description: 20.1.3.12.5.3_1 使用脚本频繁配置/去配置协议模板，内存应该无泄漏
+[2026-05-21 03:05:54] [GENERAL] [info] Custom check arguments #由于隐藏视图命令行撤销，部分原本基于隐藏视图的接口函数暂不可用，先使用下面的方法替代
+            #expr [DUT2 chkMemoryLeak2 -command $commandStr -repeat $times -leakRatio 5] == 1
+            set OriginMem {}
+            set EndMem {}
+            set check_result 1
+            DUT1 getMemInfo -used OriginMem
+            for {set i 0} {$i < 10} {incr i} {
+                eval $commandStr 
+                DUT1 getMemInfo -used EndMem
+                #若内存差值大于1％则认为异常
+                foreach mem1 $OriginMem men2 $EndMem {
+                    if {($men2 * 1.0 - $mem1) / $mem1 * 100 > 1} {
+                        set check_result 0
+                    }
+                }
+            }
+            expr $check_result==1 failed!
+[2026-05-21 03:05:54] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:06:59] [GENERAL] [info] Custom check arguments #由于隐藏视图命令行撤销，部分原本基于隐藏视图的接口函数暂不可用，先使用下面的方法替代
+            #expr [DUT2 chkMemoryLeak2 -command $commandStr -repeat $times -leakRatio 5] == 1
+            set OriginMem {}
+            set EndMem {}
+            set check_result 1
+            DUT1 getMemInfo -used OriginMem
+            for {set i 0} {$i < 10} {incr i} {
+                eval $commandStr 
+                DUT1 getMemInfo -used EndMem
+                #若内存差值大于1％则认为异常
+                foreach mem1 $OriginMem men2 $EndMem {
+                    if {($men2 * 1.0 - $mem1) / $mem1 * 100 > 1} {
+                        set check_result 0
+                    }
+                }
+            }
+            expr $check_result==1 failed!
+[2026-05-21 03:06:59] [Check] [info] Index: 7.1
+Description: 检查内存的使用
+Result: failed
+[2026-05-21 03:06:59] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "存在内存泄露，初始使用内存为：$OriginMem，结束使用内存为：$EndMem，内存检查结果为：$check_result"
+[2026-05-21 03:06:59] [GENERAL] [info] 测试调试信息：  存在内存泄露，初始使用内存为：2065224 2065224 994124 386584，结束使用内存为：2076172 2076172 1008036 386600，内存检查结果为：0
+[2026-05-21 03:06:59] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+commandStr: 
+            #删除VLAN上的协议模板
+            DUT1 removeProtocolvlan -vlanID $vlanID1 -index all
+            #为VLAN 10配置满配的协议模版
+            DUT1 addProtocolvlan -vlanID $vlanID1 -index $indexID -protocol $protocol_name 
+            for {set i 2} {$i <= $protocol_max  } {incr i}  {          
+                DUT1 addProtocolvlan -vlanID $vlanID1 -index $i -protocol mode -mode llc -ssap $i   
+            }   
+        
+i: 18
+OriginMem: 2065224 2065224 994124 386584
+EndMem: 2076172 2076172 1008036 386600
+men2: 386600
+mem1: 386584
+check_result: 0
+[2026-05-21 03:06:59] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display memory, screen: display memoryMemory statistics are measured in KB:Slot 0:              Total      Used      Free    Shared   Buffers    Cached   FreeRatioMem:       8142168   2065224   6076944         0        52    571232       79.8%-/+ Buffers/Cache:   1493940   6648228Swap:      4070396    553472   3516924Slot 2:              Total      Used      Free    Shared   Buffers    Cached   FreeRatioMem:       8142168   2065224   6076944         0        52    571232       79.8%-/+ Buffers/Cache:   1493940   6648228Swap:      4070396    553472   3516924Container memory statistics are measured in KB:Slot 0:              Total      Used      Free  UsageRatioMem:       8142168    994124   6076944       12.2%Slot 2:              Total      Used      Free  UsageRatioMem:       8142168    386584   6076944        4.7%[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: undo protocol-vlan all, screen: undo protocol-vlan all[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 1 ipv4, screen: protocol-vlan 1 ipv4[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 2 mode llc ssap 2, screen: protocol-vlan 2 mode llc ssap 2[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 3 mode llc ssap 3, screen: protocol-vlan 3 mode llc ssap 3[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 4 mode llc ssap 4, screen: protocol-vlan 4 mode llc ssap 4[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 5 mode llc ssap 5, screen: protocol-vlan 5 mode llc ssap 5[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 6 mode llc ssap 6, screen: protocol-vlan 6 mode llc ssap 6[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 7 mode llc ssap 7, screen: protocol-vlan 7 mode llc ssap 7[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 8 mode llc ssap 8, screen: protocol-vlan 8 mode llc ssap 8[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 9 mode llc ssap 9, screen: protocol-vlan 9 mode llc ssap 9[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 10 mode llc ssap 10, screen: protocol-vlan 10 mode llc ssap 10[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 11 mode llc ssap 11, screen: protocol-vlan 11 mode llc ssap 11[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 12 mode llc ssap 12, screen: protocol-vlan 12 mode llc ssap 12[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 13 mode llc ssap 13, screen: protocol-vlan 13 mode llc ssap 13[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 14 mode llc ssap 14, screen: protocol-vlan 14 mode llc ssap 14[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 15 mode llc ssap 15, screen: protocol-vlan 15 mode llc ssap 15[H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: , screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: [H3C-vlan3010]} {::DUT1 cmd: # --------------- #, screen: # --------------- #[H3C-vlan3010]} {::DUT1 cmd: protocol-vlan 16 mode llc ssap 16, screen: protocol-vlan 16 mode llc ssap 16[H3C-vlan3010]} {::DUT1 cmd: display memory, screen: display memoryMemory statistics are measured in KB:Slot 0:              Total      Used      Free    Shared   Buffers    Cached   FreeRatioMem:       8142168   2076172   6065996         0        52    581560       79.8%-/+ Buffers/Cache:   1494560   6647608Swap:      4070396    553472   3516924Slot 2:              Total      Used      Free    Shared   Buffers    Cached   FreeRatioMem:       8142168   2076172   6065996         0        52    581560       79.8%-/+ Buffers/Cache:   1494560   6647608Swap:      4070396    553472   3516924Container memory statistics are measured in KB:Slot 0:              Total      Used      Free  UsageRatioMem:       8142168   1008036   6065996       12.4%Slot 2:              Total      Used      Free  UsageRatioMem:       8142168    386600   6065996        4.7%[H3C-vlan3010]}
+[2026-05-21 03:06:59] [Step] [info] Index: 8
+Description: 20.1.3.12.5.3_1 将配置的协议模板下发到PORT1，协议模板应该能够正确下发。
+[2026-05-21 03:07:03] [Check] [info] Index: 8.1
+Description: 可以看到端口PORT1上已配置的协议VLAN的相关信息
+Result: skip
+[2026-05-21 03:07:03] [Step] [info] Index: 9
+Description: 20.1.3.12.5.3_1 使用脚本频繁配置/去配置协议模板，内存应该无泄漏
+[2026-05-21 03:07:04] [Check] [info] Index: 9.1
+Description: 检查内存的使用
+Result: skip
+[2026-05-21 03:07:20] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:07:20] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:07:20] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:07:23] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 03:07:23] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:07:23] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:07:27] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:07:27] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:07:27] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:07:29] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:07:29] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:07:29] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:07:33] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:07:33] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:07:33] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:07:35] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:07:35] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:07:35] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:07:44] [GENERAL] [info] 
+[2026-05-21 03:07:44] [TestCase] [info] CHECK项执行时间: 128.013s
+[2026-05-21 03:07:44] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:07:44] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 4
+[2026-05-21 03:07:44] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:07:44] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:07:44] [Device] [info] 设备窗口日志:
+[2026-05-21 03:07:44] [Device] [info] DUT3: <a href="RT3_231684_42044052_20260521030215.log" target="_blank">RT3_231684_42044052_20260521030215</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42044052_20260521030103.log" target="_blank">DUT1_231684_42044052_20260521030103</a><div>&nbsp;</div>
+DUT2: <a href="RT2_231684_42044052_20260521030131.log" target="_blank">RT2_231684_42044052_20260521030131</a><div>&nbsp;</div>
+[2026-05-21 03:07:44] [TestInstrument] [info] TestMaster: <a href="TestMaster_Protocol-VLAN_20.1.3.12.4.1merge5_1_1_5_20260521030054.xml" target="_blank">TestMaster_Protocol-VLAN_20.1.3.12.4.1merge5_1_1_5_20260521030054</a><div>&nbsp;</div>
+[2026-05-21 03:07:44] [GENERAL] [info] TestCase End

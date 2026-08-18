@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}已删除脚本管理 - 测试脚本看板{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>已删除脚本管理</h1>
+    <div class="version-selector">
+        <label for="version-select">版本:</label>
+        <select id="version-select">
+            <option value="V9">V9</option>
+        </select>
+    </div>
+</div>
+
+<!-- 统计卡片 -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon deleted">🗑️</div>
+        <div class="stat-info">
+            <div class="stat-label">已删除总数</div>
+            <div class="stat-value" id="total-deleted">0</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon history">📊</div>
+        <div class="stat-info">
+            <div class="stat-label">有执行记录</div>
+            <div class="stat-value" id="with-executions">0</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon analysis">🔍</div>
+        <div class="stat-info">
+            <div class="stat-label">有NG分析记录</div>
+            <div class="stat-value" id="with-ng-analysis">0</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon fixed">✅</div>
+        <div class="stat-info">
+            <div class="stat-label">有修复记录</div>
+            <div class="stat-value" id="with-ng-fixed">0</div>
+        </div>
+    </div>
+</div>
+
+<!-- 过滤条件 -->
+<div class="card">
+    <h2>筛选条件</h2>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+        <div class="filter-group">
+            <label>小组:</label>
+            <select id="team-filter" style="padding: 8px; min-width: 150px;">
+                <option value="">全部</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>搜索:</label>
+            <input type="text" id="search-input" placeholder="脚本名称或路径" style="padding: 8px; width: 200px;">
+        </div>
+        <button class="btn" onclick="loadDeletedScripts()" style="background: #2196F3;">
+            <span>🔍</span> 查询
+        </button>
+        <button class="btn-small" onclick="resetFilters()">
+            <span>🔄</span> 重置
+        </button>
+        <button class="btn" onclick="exportDeletedScripts()" style="background: #FF9800;">
+            <span>📊</span> 导出报告
+        </button>
+    </div>
+</div>
+
+<!-- 脚本列表 -->
+<div class="card">
+    <h2>已删除脚本列表</h2>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th width="60">序号</th>
+                    <th>脚本名称</th>
+                    <th width="100">小组</th>
+                    <th>脚本路径</th>
+                    <th width="100">最后状态</th>
+                    <th width="150">最后执行</th>
+                    <th width="150">删除时间</th>
+                    <th width="80">操作</th>
+                </tr>
+            </thead>
+            <tbody id="scripts-table">
+                <tr>
+                    <td colspan="8" style="text-align: center; color: #666;">加载中...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- 分页 -->
+    <div class="pagination" id="pagination" style="display: none;">
+        <span id="page-info">第 1 页，共 1 页</span>
+        <button onclick="prevPage()" id="prev-btn">上一页</button>
+        <button onclick="nextPage()" id="next-btn">下一页</button>
+    </div>
+</div>
+
+<!-- 脚本详情弹窗 -->
+<div id="detail-modal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+        <span class="close" onclick="closeDetailModal()">&times;</span>
+        <h2 id="detail-title">脚本详情</h2>
+        <div id="detail-body"></div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/deleted_scripts.js"></script>
+{% endblock %}

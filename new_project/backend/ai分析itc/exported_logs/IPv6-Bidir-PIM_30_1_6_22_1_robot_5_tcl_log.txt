@@ -1,0 +1,208 @@
+[2026-05-21 02:47:00] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:47:00] [TestCase] [info] Index: 30.1.6.22
+Title: 【园区交换机B70特性同步到V9 trunk】 特性需求同步到V9-MCAST二期
+Level: 3
+Weight: 5
+Module: IPv6-Bidir-PIM
+Type: FUN
+Design: 验证：配置bsr自举参数验证rp快速切换 
+Author: y26620 2023-03-29
+Limitation: 使用于ComwareV9设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/aa4da740/IPv6-Bidir-PIM_30.1.6.22_5.topo/231684/30.1.6.22_IPv6-Bidir-PIM/IPv6-Bidir-PIM_30.1.6.22_1_robot_5.tcl
+[2026-05-21 02:47:00] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 02:47:00] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 02:47:00] [GENERAL] [info] Cannot find diagnosis file for current module "IPv6-Bidir-PIM",
+which is "/ipv6-bidir-pim.dwf"!
+[2026-05-21 02:47:00] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 02:47:00] [GENERAL] [info] 逻辑设备列表
+DUT1 DUT2
+[2026-05-21 02:47:00] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 02:47:00] [GENERAL] [info] 逻辑连接设备列表
+DUT1 DUT2
+[2026-05-21 02:47:00] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 PORT1 DUT2 PORT1
+[2026-05-21 02:47:00] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {}} DUT2 {PORT1 {}}
+[2026-05-21 02:47:00] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1}
+[2026-05-21 02:47:00] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-21 02:47:00] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-21 02:47:00] [GENERAL] [info] topo_find calling......
+[2026-05-21 02:47:00] [GENERAL] [info] topo_find called!
+[2026-05-21 02:47:00] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 02:47:04] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 02:47:04] [Topology] [info] Name: IPv6-Bidir-PIM_30.1.6.22_5.topo
+Description: DUT1  CmwV9Device
+DUT2  CmwV9Device
+link1 ,DUT1 PORT1 ,DUT2 PORT1
+Picture: ./topos/IPv6-Bidir-PIM_30.1.6.22_5_20260521024700.png
+Map: DUT1 <===> DUT4 [10.144.42.27:20400]
+  PORT1 <----> Vlan-Interface2000(GigabitEthernet2/0/0)
+DUT2 <===> DUT5 [10.144.42.27:20416]
+  PORT1 <----> Vlan-Interface2001(GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-21 02:47:04] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 02:47:07] [Device] [info] DUT1 ( DUT4 ) : 登录设备 DUT4_231684_42043847 成功！
+[2026-05-21 02:47:08] [Device] [info] DUT1 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:47:08] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "217.207.224.130/16 21A2:B870:9AEB:9596:71B6:7FFA:1F59:38DA/64"
+[2026-05-21 02:47:22] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 02:47:22] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 02:47:25] [Device] [info] DUT2 ( DUT5 ) : 登录设备 DUT5_231684_42043847 成功！
+[2026-05-21 02:47:26] [Device] [info] DUT2 ( DUT5 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:47:26] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "217.207.0.1/16 21A2:B870:9AEB:9596::1/64"
+[2026-05-21 02:47:40] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 02:47:40] [Device] [info] 设备版本信息:
+[2026-05-21 02:47:40] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 02:48:00] [Step] [info] Index: 1
+Description: 步骤1: rp快速切换测试
+[2026-05-21 02:48:01] [GENERAL] [info] Custom check arguments set exp_str " RP: 1:1:1::1"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT2 Send "dis ipv6 pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:48:01] [Check] [info] Index: 1.1
+Description: 正常情况下，优先级高的c-rp成为rp
+Result: passed
+[2026-05-21 02:48:07] [GENERAL] [info] Custom check arguments set exp_str " RP: 2:2:2::2"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT2 Send "dis ipv6 pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] passed!
+[2026-05-21 02:48:07] [Check] [info] Index: 1.2
+Description: 原ip地址接口故障，在rp holdtime + bsr interval 时间内容完成rp切换
+Result: passed
+[2026-05-21 02:48:13] [GENERAL] [info] Custom check arguments set exp_str " RP: 1:1:1::1"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT2 Send "dis ipv6 pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:48:13] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-21 02:48:15] [GENERAL] [info] Custom check arguments set exp_str " RP: 1:1:1::1"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT2 Send "dis ipv6 pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:48:15] [GENERAL] [info] 等待2 秒后,进行第2 次重复检查
+[2026-05-21 02:48:17] [GENERAL] [info] Custom check arguments set exp_str " RP: 1:1:1::1"
+                    # 获取屏幕缓冲信息
+                    set  buffer [DUT2 Send "dis ipv6 pim routing-table"]
+                    expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:48:17] [Check] [info] Index: 1.3
+Description: 接口恢复，重新竞选为rp
+Result: failed
+[2026-05-21 02:48:17] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer"
+[2026-05-21 02:48:17] [GENERAL] [info] 测试调试信息：  screenInfo:
+ Total 1 (*, G) entries; 0 (S, G) entries
+
+
+
+ (*, FF1E::1)
+
+     RP: 2:2:2::2 (local)
+
+     Protocol: pim-bidir, Flag: WC LOC 
+
+     UpTime: 00:00:18
+
+     Upstream interface: LoopBack0
+
+         Upstream neighbor: NULL
+
+         RPF prime neighbor: NULL
+
+     Downstream interface information:
+
+     Total number of downstream interfaces: 2
+
+         1: LoopBack1 
+
+             Protocol: static, UpTime: 00:00:18, Expires: -
+
+         2: LoopBack0 
+
+             Protocol: pim-bidir, UpTime: 00:00:13, Expires: -
+[2026-05-21 02:48:17] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer:  Total 1 (*, G) entries; 0 (S, G) entries
+
+
+
+ (*, FF1E::1)
+
+     RP: 2:2:2::2 (local)
+
+     Protocol: pim-bidir, Flag: WC LOC 
+
+     UpTime: 00:00:18
+
+     Upstream interface: LoopBack0
+
+         Upstream neighbor: NULL
+
+         RPF prime neighbor: NULL
+
+     Downstream interface information:
+
+     Total number of downstream interfaces: 2
+
+         1: LoopBack1 
+
+             Protocol: static, UpTime: 00:00:18, Expires: -
+
+         2: LoopBack0 
+
+             Protocol: pim-bidir, UpTime: 00:00:13, Expires: -
+
+
+exp_str:  RP: 1:1:1::1
+[2026-05-21 02:48:17] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: dis ipv6 pim routing-table, screen: dis ipv6 pim routing-table Total 1 (*, G) entries; 0 (S, G) entries (*, FF1E::1)     RP: 2:2:2::2 (local)     Protocol: pim-bidir, Flag: WC LOC      UpTime: 00:00:18     Upstream interface: LoopBack0         Upstream neighbor: NULL         RPF prime neighbor: NULL     Downstream interface information:     Total number of downstream interfaces: 2         1: LoopBack1              Protocol: static, UpTime: 00:00:18, Expires: -         2: LoopBack0              Protocol: pim-bidir, UpTime: 00:00:13, Expires: -[H3C-pim6]}
+[2026-05-21 02:48:17] [Step] [info] Index: 2
+Description: 步骤2: 配置测试
+[2026-05-21 02:48:18] [Check] [info] Index: 2.1
+Description: intervel大于holdtime有错误提示
+Result: skip
+[2026-05-21 02:48:37] [Step] [info] Index: 3
+Description: 步骤3: 与vpn实例组合
+[2026-05-21 02:48:38] [Check] [info] Index: 3.1
+Description: 正常情况下，优先级高的c-rp成为rp
+Result: skip
+[2026-05-21 02:48:44] [Check] [info] Index: 3.2
+Description: 原ip地址接口故障，在rp holdtime + bsr interval 时间内容完成rp切换
+Result: skip
+[2026-05-21 02:48:49] [Check] [info] Index: 3.3
+Description: 接口恢复，重新竞选为rp
+Result: skip
+[2026-05-21 02:48:57] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:57] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:48:57] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:48:59] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:48:59] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:48:59] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:49:04] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:49:04] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:49:04] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:49:05] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:49:05] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:49:05] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:49:11] [GENERAL] [info] 
+[2026-05-21 02:49:11] [TestCase] [info] CHECK项执行时间: 5.56s
+[2026-05-21 02:49:11] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:49:11] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 02:49:11] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:49:11] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:49:11] [Device] [info] 设备窗口日志:
+[2026-05-21 02:49:11] [Device] [info] DUT1: <a href="DUT4_231684_42043847_20260521024708.log" target="_blank">DUT4_231684_42043847_20260521024708</a><div>&nbsp;</div>
+DUT2: <a href="DUT5_231684_42043847_20260521024726.log" target="_blank">DUT5_231684_42043847_20260521024726</a><div>&nbsp;</div>
+[2026-05-21 02:49:11] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-Bidir-PIM_30.1.6.22_1_robot_5_20260521024700.xml" target="_blank">TestMaster_IPv6-Bidir-PIM_30.1.6.22_1_robot_5_20260521024700</a><div>&nbsp;</div>
+[2026-05-21 02:49:11] [GENERAL] [info] TestCase End

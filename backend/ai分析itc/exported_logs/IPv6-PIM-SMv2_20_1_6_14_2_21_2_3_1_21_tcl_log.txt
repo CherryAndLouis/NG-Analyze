@@ -1,0 +1,445 @@
+[2026-05-20 23:44:43] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:44:43] [TestCase] [info] Index: 30.1.6.14.2.21.2_3_1_21
+Title: 2.10.10 外网问题单转化脚本IPV6 NSR接口和静态RP的备份及恢复
+Level: 3
+Weight: 1
+Module: IPv6-PIM-SMv2
+Type: FUN
+Design: 外网问题单（xxxxxx）―转化脚本
+Author: zhenxingguo 12997 2022.11.22---修改优化打流速率2023-2-23 2023-3-2  z12997 
+Limitation: ComwareV7-v9 TRUNK
+Version: 1.1
+Dependence: 
+   DUT1DUT2上配置NSR.DUT1DUT2DUT3静态RP
+   1、先配置DM接口并学习IPv6 PIM邻居,再使能IPv6 PIM NSR,插入备板,验证IPv6 PIM邻居批备正确;
+   2、主备环境,先使能IPv6 PIM NSR,再配置IPv6 PIM邻居,验证IPv6 PIM邻居实备正确;
+   3、IPv6 PIM邻居增加/删除,验证备份信息可同步变化;
+   4、倒换IPv6 PIM进程,或者主备板倒换,验证IPv6 PIM接口GenID不变,IPv6 PIM邻居运行时间持续增加;
+   5、背板重启，进程倒换，主备板倒，主备倒换后再进程倒换检查静态rp主备信息；
+   
+   
+File: D:/RDTestClientData/itc/auto/231681/f2b28bb9/IPv6-PIM-SMv2_20.1.6.14_21.topo/231681/30.1.6.14_IPv6-PIM-SMv2/IPv6-PIM-SMv2_20.1.6.14.2.21.2_3_1_21.tcl
+[2026-05-20 23:44:43] [Topology] [info] Name: IPv6-PIM-SMv2_30.1.6.14_21.topo
+Description: DUT1  CmwV9Device
+	  DUT2  CmwV9Device
+	  DUT3  CmwV9Device
+	  
+	  SMB  TestInstrument
+	  
+	  link1, DUT1 PORT1, SMB PORT1
+	  link2, DUT2 PORT1, SMB PORT2	  
+	  link3, DUT1 PORT2, DUT2 PORT2
+	  link4, DUT1 PORT3, DUT3 PORT1
+	  link5, DUT2 PORT3, DUT3 PORT2
+Picture: ./topos/IPv6-PIM-SMv2_30.1.6.14_21_20260520225455.png
+Map: DUT1 <===> DUT2 [10.144.42.185:20944,10.144.42.185:20945]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/2*
+  PORT3 <----> GigabitEthernet2/0/0*
+  loopDUT1A <----> loop0
+DUT2 <===> DUT1 [10.144.42.185:20928,10.144.42.185:20929]
+  PORT3 <----> GigabitEthernet2/0/2*
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  loopDUT2B <----> loop1
+DUT3 <===> DUT3 [10.144.42.185:20912]
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT1 <----> GigabitEthernet2/0/0*
+  loopDUT3A <----> loop0
+SMB <===> TestMaster_42_203 [10.144.42.203]
+  PORT1 <----> GigabitEthernet0/0/10/C*
+  PORT2 <----> GigabitEthernet0/0/2/C*
+
+Alias: 
+[2026-05-20 23:44:47] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231681_42041276 成功！
+[2026-05-20 23:44:48] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:44:52] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231681_42041276_2 成功！
+[2026-05-20 23:44:57] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231681_42041276 成功！
+[2026-05-20 23:44:58] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-20 23:45:02] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42041276 成功！
+[2026-05-20 23:45:06] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42041276_2 成功！
+[2026-05-20 23:45:08] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:45:08] [Device] [info] 设备版本信息:
+[2026-05-20 23:45:08] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:54:02] [Device] [notice] DUT1 ( DUT2 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 23:54:23] [Step] [info] Index: 1
+Description: 缺省网络类型情况下,验证OSPFv3邻居建立情况
+[2026-05-20 23:54:24] [GENERAL] [info] Custom check arguments expr [DUT1 chkOSPFv3PeerInfo -procID $ospfv3process "-neighborID $routerid2 -state Full -neighborID $routerid3 -state Full" ] == 1 passed!
+[2026-05-20 23:54:24] [Check] [info] Index: 1.1
+Description: 在DUT1上检查和DUT2、DUT3的邻居都达到FULL状态
+Result: passed
+[2026-05-20 23:54:24] [Step] [info] Index: 2
+Description: TC1加入组播组G1,检查DUT1、DUT3和DUT2上ipv6 pim路由表正确,TC1可收到TC3发送的组播数据
+[2026-05-20 23:54:32] [Device] [notice] DUT1 ( DUT2 ) : 重新指定逻辑接口所对应的物理接口
+[2026-05-20 23:55:06] [GENERAL] [info] 23:55:06 : WAIT等待 150s...
+[2026-05-20 23:57:37] [GENERAL] [info] Custom check arguments DUT1 getIPv6PimRouteTableInfo -group $G1IpAddr -gNumMatched DUT1gNum -sgNumMatched DUT1sgNum
+				   expr $DUT1gNum == 1 && $DUT1sgNum == 1 passed!
+[2026-05-20 23:57:37] [Check] [info] Index: 2.1
+Description: 检查配置IPv6PimNSR后,DUT1上建立了(*,G1)和(S1,G1)
+Result: passed
+[2026-05-20 23:57:37] [GENERAL] [info] Custom check arguments DUT2 getIPv6PimRouteTableInfo -group $G1IpAddr -gNumMatched DUT1gNum -sgNumMatched DUT1sgNum -downStreamList downList
+				   expr $DUT1gNum == 1 && $DUT1sgNum == 1 && [regexp -nocase $l3intf(DUT2,PORT1) $downList] passed!
+[2026-05-20 23:57:37] [Check] [info] Index: 2.2
+Description: 检查配置IPv6PimNSR后,DUT2上没有(*,G1),且(S1,G1)添加出接口
+Result: passed
+[2026-05-20 23:57:38] [GENERAL] [info] Custom check arguments DUT1 getIPv6PimRouteTableInfo -sgFlag ipv6pimflag 
+expr ([regexp -nocase {ACT} $ipv6pimflag ]) && ([regexp -nocase {SPT} $ipv6pimflag ]) == 1 passed!
+[2026-05-20 23:57:38] [Check] [info] Index: 2.3
+Description: 检查配置IPv6PimNSR后,DUT1能收到正常组播流,ipv6 pim路由(S,G)表项同时包含ACT和SPT标记
+Result: passed
+[2026-05-20 23:57:39] [GENERAL] [info] Custom check arguments DUT2 getIPv6PimRouteTableInfo -sgFlag ipv6pimflag 
+expr ([regexp -nocase {ACT} $ipv6pimflag ]) && ([regexp -nocase {SPT} $ipv6pimflag ]) == 1 passed!
+[2026-05-20 23:57:39] [Check] [info] Index: 2.4
+Description: DUT2能收到正常组播流,ipv6 pim路由(S,G)表项同时包含ACT和SPT标记
+Result: passed
+[2026-05-20 23:57:41] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display ipv6 pim rp-info" -include "Static RP information:" -checkreturn StaticRPinfolog11 &#92; &&
+ DUT1 CheckConfig -command "display ipv6 pim rp-info" -include "$StaticRP" -checkreturn SRPaddresslog11 &#92; &&
+ DUT1 CheckConfig -command "display ipv6 pim rp-info" -include "$aclbasicnum" -checkreturn aclbasicnumlog11 &#92; &&
+ DUT1 CheckConfig -command "display ipv6 pim rp-info" -include "pim-sm" -checkreturn Modelog11 &#92; &&
+ DUT1 CheckConfig -command "display ipv6 pim rp-info" -include "Preferred" -checkreturn Preferredlog11 &#92; &&
+ DUT1 CheckConfig -command "display ipv6 pim rp-info" -include "Yes" -checkreturn Prioritylog11 passed!
+[2026-05-20 23:57:41] [Check] [info] Index: 2.5
+Description: 主进程display ipv6 pim rp-info静态RP地址、对应ACLNUM、PIM Mode信息,优先级Preferred开关、Priority信息一致
+Result: passed
+[2026-05-20 23:57:42] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-20 23:57:44] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:57:45] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:57:46] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:57:47] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:57:48] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:57:48] [GENERAL] [info] Custom check arguments #获取备进程位置
+ DUT1 getPlacementProgramInfo -programName "pim6" -placedAtLocation locat
+ set locat [split $locat /]  
+ set locatmain [lindex $locat 0]
+ if {$locatmain == $masterSlot} {
+ DUT1 getDeviceSlotInfo -status Standby -slot standbySlot
+ set locatback $standbySlot
+ } else {
+ set locatback $masterSlot
+ }
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim rp-info standby slot $locatback " -include "Static RP information:" -checkreturn StaticRPinfolog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim rp-info standby slot $locatback " -include "$StaticRP" -checkreturn SRPaddresslog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim rp-info standby slot $locatback " -include "$aclbasicnum" -checkreturn aclbasicnumlog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim rp-info standby slot $locatback " -include "pim-sm" -checkreturn Modelog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim rp-info standby slot $locatback " -include "Preferred" -checkreturn Preferredlog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim rp-info standby slot $locatback " -include "Yes" -checkreturn Prioritylog12 passed!
+[2026-05-20 23:57:48] [Check] [info] Index: 2.6
+Description: 备进程display ipv6 pim rp-info静态RP地址、对应ACLNUM、PIM Mode信息,优先级Preferred开关、Priority信息一致
+Result: passed
+[2026-05-20 23:57:48] [Step] [info] Index: 3
+Description: (测试用例步骤2)将DUT1的邻居接口去使能IPv6 PIM SM，查看主备进程IPv6 PIM邻居信息
+[2026-05-20 23:57:54] [GENERAL] [info] Custom check arguments DUT1 getIPv6PimNbrInfo -nbrAddr ipAddr_m
+   #获取备进程位置
+   DUT1 getPlacementProgramInfo -programName "pim6" -placedAtLocation locat
+   set locat [split $locat /]  
+   set locatmain [lindex $locat 0]
+ if {$locatmain == $masterSlot} {
+ set locatback $standbySlot
+ } else {
+ set locatback $masterSlot
+ }
+   DUT1 getProbeIPv6PimNbrInfo -slot $locatback -nbrAddr neighbor_b 
+   expr [string length $ipAddr_m ] == 0 && [string length $neighbor_b] == 0 passed!
+[2026-05-20 23:57:54] [Check] [info] Index: 3.1
+Description: 主备进程均删除邻居DUT1
+Result: passed
+[2026-05-20 23:57:59] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  ipv6 pim neighbor " -include "Total pim neighbors: 2" -checkreturn neighborslog11 &#92; &&
+ DUT1 CheckConfig -command "display  ipv6 pim neighbor " -include "Interface: " -checkreturn Interfacelog11 &#92; &&
+ DUT1 CheckConfig -command "display  ipv6 pim neighbor " -include "Uptime: 00:" -checkreturn Uptimelog11 &#92; &&
+ DUT1 CheckConfig -command "display  ipv6 pim neighbor " -include "Expiry time: 00:" -checkreturn Expirytimelog11 &#92; &&
+ DUT1 CheckConfig -command "display  ipv6 pim neighbor " -include "DR priority: 1" -checkreturn DRprioritylog11 &#92; &&
+ DUT1 CheckConfig -command "display  ipv6 pim neighbor " -include "Mode: N/A" -checkreturn Modelog11 passed!
+[2026-05-20 23:57:59] [Check] [info] Index: 3.2
+Description: 主备进程均存在邻居DUT2，邻居地址、对应接口、DR优先级、PIM Mode信息一致
+Result: passed
+[2026-05-20 23:58:00] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]system-view
+[2026-05-20 23:58:01] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:02] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:03] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:04] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:06] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:06] [GENERAL] [info] Custom check arguments #获取备进程位置
+ DUT1 getPlacementProgramInfo -programName "pim6" -placedAtLocation locat
+ set locat [split $locat /]  
+ set locatmain [lindex $locat 0]
+ if {$locatmain == $masterSlot} {
+ set locatback $standbySlot
+ } else {
+ set locatback $masterSlot
+ }
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot $locatback " -include "Total pim neighbors: 2" -checkreturn neighborslog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot $locatback " -include "Interface:" -checkreturn Interfacelog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot $locatback " -include "Uptime: 00:" -checkreturn Uptimelog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot $locatback " -include "Expiry time: Off" -checkreturn ExpirytimeOfflog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot $locatback " -include "DR priority: 1" -checkreturn DRprioritylog12 &#92; &&
+ DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot $locatback " -include "Mode: N/A" -checkreturn Modelog12 passed!
+[2026-05-20 23:58:06] [Check] [info] Index: 3.3
+Description: 主备进程均存在邻居DUT2，邻居地址、对应接口、DR优先级、PIM Mode信息一致
+Result: passed
+[2026-05-20 23:58:07] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:07] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot 1 " -include "Expiry time: Off" -checkreturn ExpirytimeOfflog13 failed!
+[2026-05-20 23:58:07] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-20 23:58:18] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:18] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot 1 " -include "Expiry time: Off" -checkreturn ExpirytimeOfflog13 failed!
+[2026-05-20 23:58:19] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-20 23:58:29] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:29] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot 1 " -include "Expiry time: Off" -checkreturn ExpirytimeOfflog13 failed!
+[2026-05-20 23:58:29] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-20 23:58:40] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:40] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot 1 " -include "Expiry time: Off" -checkreturn ExpirytimeOfflog13 failed!
+[2026-05-20 23:58:40] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-20 23:58:51] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:58:51] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot 1 " -include "Expiry time: Off" -checkreturn ExpirytimeOfflog13 failed!
+[2026-05-20 23:58:51] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-20 23:59:01] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-probe]system-view
+[2026-05-20 23:59:02] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "system-view&#92;n probe&#92;n display system internal ipv6 pim neighbor standby slot 1 " -include "Expiry time: Off" -checkreturn ExpirytimeOfflog13 failed!
+[2026-05-20 23:59:02] [Check] [info] Index: 3.4
+Description: 备进程的邻居老化定时器为关闭状态
+Result: failed
+[2026-05-20 23:59:02] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "邻居老化定时器状态：$ExpirytimeOfflog13 "
+[2026-05-20 23:59:02] [GENERAL] [info] 测试调试信息：  邻居老化定时器状态：           ^
+
+ % Unrecognized command found at '^' position.
+[2026-05-20 23:59:02] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: system-view probe display system internal ipv6 pim neighbor standby slot 1 , screen: system-view           ^ % Unrecognized command found at '^' position.[H3C-probe]} {::DUT1 cmd: system-view probe display system internal ipv6 pim neighbor standby slot 1 , screen: probe[H3C-probe]} {::DUT1 cmd: system-view probe display system internal ipv6 pim neighbor standby slot 1 , screen: display system internal ipv6 pim neighbor standby slot 1[H3C-probe]}
+[2026-05-20 23:59:02] [Step] [info] Index: 4
+Description: (测试用例步骤5)查看DUT3上IPv6 PIM接口intf0的详细信息，记录其GenID，打开terminal monitor，然后重启主控板进行主备板倒换，倒换后立即查看当前IPv6 PIM邻居信息及IPv6 PIM接口的intf0的详细信息
+[2026-05-20 23:59:10] [Check] [info] Index: 4.1
+Description: 存在IPv6 PIM邻居DUT1和DUT2,邻居的运行时间在重启备板前的基础上继续增加，没有从0开始
+Result: skip
+[2026-05-20 23:59:10] [Check] [info] Index: 4.2
+Description: IPv6 PIM接口PORT1的GenID与重启备板前相同，IPv6 PIM DR为DUT2
+Result: skip
+[2026-05-20 23:59:10] [Check] [info] Index: 4.3
+Description: 倒换过程中没有PIM邻居DOWN/UP信息打印
+Result: skip
+[2026-05-20 23:59:12] [Step] [info] Index: 5
+Description: (测试用例步骤6)备板起来后，亲和力倒换IPv6 PIM进程，倒换后立即查看主备进程的IPv6 PIM邻居信息以及IPv6 PIM接口intf0的详细信息
+[2026-05-20 23:59:26] [Check] [info] Index: 5.1
+Description: 主备进程存在IPv6 PIM邻居DUT1和DUT2，邻居的运行时间在倒换进程前的基础上继续增加，没有从0开始
+Result: skip
+[2026-05-20 23:59:27] [Check] [info] Index: 5.2
+Description: IPv6 PIM接口PORT1的GenID与倒换进程前相同，IPv6 PIM DR为DUT2
+Result: skip
+[2026-05-20 23:59:27] [Check] [info] Index: 5.3
+Description: 倒换进程过程中没有PIM邻居DOWN/UP信息打印
+Result: skip
+[2026-05-20 23:59:27] [Check] [info] Index: 5.4
+Description: 主进程display ipv6 pim rp-info静态RP地址、对应ACLNUM、PIM Mode信息,优先级Preferred开关、Priority信息一致
+Result: skip
+[2026-05-20 23:59:27] [Check] [info] Index: 5.5
+Description: 备进程display ipv6 pim rp-info静态RP地址、对应ACLNUM、PIM Mode信息,优先级Preferred开关、Priority信息一致
+Result: skip
+[2026-05-20 23:59:34] [Step] [info] Index: 6
+Description: (测试用例步骤7)主备板倒起来后，亲和力倒换IPv6 PIM进程,主备倒换后立即查看主备进程的IPv6 PIM邻居信息以及IPv6 PIM接口intf0的详细信息
+[2026-05-20 23:59:35] [Check] [info] Index: 6.1
+Description: 存在IPv6 PIM邻居DUT1和DUT2，邻居的运行时间在主备倒换前的基础上继续增加，没有从0开始
+Result: skip
+[2026-05-20 23:59:35] [Check] [info] Index: 6.2
+Description: IPv6 PIM接口PORT1的GenID与主备板倒前相同，IPv6 PIM DR为DUT2
+Result: skip
+[2026-05-20 23:59:36] [Check] [info] Index: 6.3
+Description: 主备板倒过程中没有PIM邻居DOWN/UP信息打印
+Result: skip
+[2026-05-20 23:59:37] [Check] [info] Index: 6.4
+Description: 主备板倒后主进程display ipv6 pim rp-info静态RP地址、对应ACLNUM、PIM Mode信息,优先级Preferred开关、Priority信息一致
+Result: skip
+[2026-05-20 23:59:37] [Check] [info] Index: 6.5
+Description: 主备板倒后,备进程display ipv6 pim rp-info静态RP地址、对应ACLNUM、PIM Mode信息,优先级Preferred开关、Priority信息一致
+Result: skip
+[2026-05-20 23:59:37] [Step] [info] Index: 7
+Description: (测试用例步骤6)备板起来后，亲和力倒换IPv6 PIM进程，倒换后立即查看主备进程的IPv6 PIM邻居信息以及IPv6 PIM接口intf0的详细信息
+[2026-05-20 23:59:51] [Check] [info] Index: 7.1
+Description: 主备进程存在IPv6 PIM邻居DUT1和DUT2，邻居的运行时间在倒换前的基础上继续增加，没有从0开始
+Result: skip
+[2026-05-20 23:59:51] [Check] [info] Index: 7.2
+Description: IPv6 PIM接口PORT1的GenID与倒换前相同，IPv6 PIM DR为DUT2
+Result: skip
+[2026-05-20 23:59:51] [Check] [info] Index: 7.3
+Description: 倒换过程中没有PIM邻居DOWN/UP信息打印
+Result: skip
+[2026-05-20 23:59:59] [Check] [info] Index: 7.4
+Description: 主备板倒后,再进程倒换,主进程display ipv6 pim rp-info静态RP地址、对应ACLNUM、PIM Mode信息,优先级Preferred开关、Priority信息一致
+Result: skip
+[2026-05-20 23:59:59] [Check] [info] Index: 7.5
+Description: 主备板倒后,再进程倒换,备进程display ipv6 pim rp-info静态RP地址、对应ACLNUM、PIM Mode信息,优先级Preferred开关、Priority信息一致
+Result: skip
+[2026-05-21 00:00:04] [Step] [info] Index: 8
+Description: TC1加入组播组G1,查看DUT1上IPV6 RPF表到达源的下一跳正确
+[2026-05-21 00:00:05] [Check] [info] Index: 8.1
+Description: 查看DUT2上IPV6 RPF表到达组播源侧2003:1544::1的RPF interface接口是DUT3的PORT2
+Result: skip
+[2026-05-21 00:00:18] [Check] [info] Index: 8.2
+Description: 查看DUT2设备到源测RPF选路（失败不转发）的RPF interface接口是DUT1的PORT2
+Result: skip
+[2026-05-21 00:00:22] [Check] [info] Index: 8.3
+Description: 查看DUT2设备到源测RPF选路的RPF interface接口是DUT2的PORT2 ,组播表项稳定转发生效
+Result: skip
+[2026-05-21 00:00:22] [Check] [info] Index: 8.4
+Description: DUT1能收到正常组播流,ipv6 pim路由(S,G)表项同时包含ACT和SPT标记
+Result: skip
+[2026-05-21 00:00:21] [Check] [info] Index: 8.5
+Description: DUT2能收到正常组播流,ipv6 pim路由(S,G)表项同时包含ACT和SPT标记
+Result: skip
+[2026-05-21 00:00:35] [Step] [info] Index: 9
+Description: 在组网 DUT1,DUT3,DUT2,所有设备启用IPv6组播路由协议,相关接口启用IPv6 PIM SM以及OSPFv3接口,配置DUT2的PORT2为C-BSR以及C-RP,初始下,将LSW4PORT3与LSW4PORT2 Down掉,
+SMB3组播源连接DUT2,组地址为FF1E::1起始步长为1递增的 60 个的发送组播流,SMB1模拟点播者DUT1加入用户,点播FF1E::1起始递增的 60 个mld组加入
+[2026-05-21 00:01:08] [TestMaster] [error] httpfail
+[2026-05-21 00:01:17] [TestMaster] [error] httpfail
+[2026-05-21 00:01:22] [TestMaster] [error] httpfail
+[2026-05-21 00:01:35] [Check] [info] Index: 9.1
+Description: 查看DUT2的IPv6 PIM路由表,到源DUT1的RPF接口为PORT2,组播路径SOURCE-DUT1--DUT2-MLD
+Result: skip
+[2026-05-21 00:01:35] [Step] [info] Index: 10
+Description: 修改DUT1上PORT2的OSPFv3 Cost值2,使得DUT1上到源DUT2路由为等价路由,2条路由下一跳分别为DUT1PORT2, DUT1PORT3,
+在DUT1上配置multicast ipv6 load-splitting,分担方式基于source-group
+[2026-05-21 00:01:53] [Check] [info] Index: 10.1
+Description: 查看DUT2的IPv6 PIM路由表,部分表项到源的RPF接口为PORT2,部分表项到源的RPF接口为PORT3；组播路径：DUT2-->DUT1；DUT2-->DUT3-->DUT1
+Result: skip
+[2026-05-21 00:01:53] [Check] [info] Index: 10.2
+Description: 查看DUT2上IPV6 RPF表到达组播源侧2003:1544::1的RPF interface接口Load splitting rule: source-group
+Result: skip
+[2026-05-21 00:01:53] [Step] [info] Index: 11
+Description:  SMB.PORT1模拟组播源,发送源地址为DUT2的PORT2同网段地址,为仅1个源,组地址为FF1E::1/64的组播地址,SMB.PORT1点播该组播流,在DUT1上,将分担方式改为基于source的方式
+[2026-05-21 00:02:09] [Check] [info] Index: 11.1
+Description: 查看DUT2的IPv6 PIM路由表,部分表项到源的RPF接口为DUT1PORT2,部分表项到源的RPF接口为DUT1PORT3；组播路径：DUT1-->DUT2；DUT1-->DUT3-->DUT2
+Result: skip
+[2026-05-21 00:02:10] [Check] [info] Index: 11.2
+Description: 查看DUT2上IPV6 RPF表到达组播源侧2003:1544::1的RPF interface接口Load splitting rule: source
+Result: skip
+[2026-05-21 00:02:10] [Step] [info] Index: 12
+Description:  在DUT2的ipv6 multicast routing 视图下配置组播基于UCMP进行负载分担
+[2026-05-21 00:02:19] [Check] [info] Index: 12.1
+Description: DUT1到源的两条等价链路上mfib表项基本平均分布,播流从两个入接口进入并转发
+Result: skip
+[2026-05-21 00:02:19] [Step] [info] Index: 13
+Description:  在DUT2的PORT2上配置带宽为100000,在DUT2的PORT3上配置带宽200000,在DUT2上查看mfib 表项
+[2026-05-21 00:02:24] [Check] [info] Index: 13.1
+Description: DUT2到源的两条等价链路上mfib 表项根据带宽比例近似分布,组播流按带宽比例从两个入接口进入并转发
+Result: skip
+[2026-05-21 00:02:24] [Step] [info] Index: 14
+Description:  在DUT1的PORT2和PORT3上删除带宽配置,查看mfib表项
+[2026-05-21 00:02:30] [Check] [info] Index: 14.1
+Description: DUT1到源的两条等价链路上mfib表项基本平均分布,播流从两个入接口进入并转发
+Result: skip
+[2026-05-21 00:02:48] [Step] [info] Index: 15
+Description: SMB PORT1模拟组播源,源地址为DUT1的PORT1同网段内地址,组地址为FF1E::101/64的组播流, SMBPORT2模拟点播者点播该组播组
+[2026-05-21 00:05:17] [TestMaster] [warning] Wait for Send stop 120 timeout : 0/10
+[2026-05-21 00:05:17] [Check] [info] Index: 15.1
+Description: 检查SMBPORT1能收到正确组播流,DUT2能收到正常组播流,ipv6 pim路由(S,G)表项同时包含ACT和SPT标记
+Result: skip
+[2026-05-21 00:05:17] [Step] [info] Index: 16
+Description: DUT1上的接口PORT1配置为组G的组播转发边界
+[2026-05-21 00:05:22] [Check] [info] Index: 16.1
+Description: 检查组播转发边界生效,SMBPORT2不能收到组播流
+Result: skip
+[2026-05-21 00:05:22] [Step] [info] Index: 17
+Description: DUT2上的接口PORT1上去配置组播转发边界配置
+[2026-05-21 00:05:25] [GENERAL] [info] 00:05:25 : WAIT等待 5s...
+[2026-05-21 00:05:30] [Check] [info] Index: 17.1
+Description: 检查SMBPORT2能收到正确组播流,DUT2能收到正常组播流,ipv6 pim路由(S,G)表项同时包含ACT和SPT标记
+Result: skip
+[2026-05-21 00:05:34] [GENERAL] [info] 00:05:34 : WAIT等待 5s...
+[2026-05-21 00:05:34] [Step] [info] Index: 18
+Description: DUT2的PORT1接口使能MLD,并配置为PIM消极模式,查看该接口IPv6 PIM详细信息显示passive状态为enable
+[2026-05-21 00:05:37] [Check] [info] Index: 18.1
+Description: 检查DUT2的PORT1接口IPv6 PIM详细信息中PIM Passive状态正确
+Result: skip
+[2026-05-21 00:05:37] [Step] [info] Index: 19
+Description: 检查DUT2的PORT1接口可正常收到稳定的MLD报文
+[2026-05-21 00:05:38] [Check] [info] Index: 19.1
+Description: 检查DUT2的PORT1接口可正常收到MLD报文.检查SMBPORT2能收到持续组播流,ipv6 pim路由(S,G)表项同时包含ACT和SPT标记
+Result: skip
+[2026-05-21 00:05:43] [Step] [info] Index: 20
+Description:  检查DUT1的DUT2接口正确维护邻居信息,且DR选举正确
+[2026-05-21 00:05:47] [Check] [info] Index: 20.1
+Description: 检查DUT1的PORT2接口上维护了邻居DUT2
+Result: skip
+[2026-05-21 00:05:47] [Check] [info] Index: 20.2
+Description: 检查DUT1的PORT2接口上邻居超时剪枝PORT2接口
+Result: skip
+[2026-05-21 00:05:49] [Check] [info] Index: 20.3
+Description: 检查DUT1的PORT2接口上维护了邻居DUT2,接口DR为 1
+Result: skip
+[2026-05-21 00:05:49] [TestMaster] [error] retrycount:1
+[2026-05-21 00:05:49] [TestMaster] [error] retryerror:error flushing "sock1236": socket is not connected
+[2026-05-21 00:06:05] [Device] [info] DUT1 ( DUT2 ) : after del {GigabitEthernet2/0/1 PORT1} {GigabitEthernet2/0/2 PORT2} {GigabitEthernet2/0/0 PORT3}
+[2026-05-21 00:06:48] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C]undo interface loopback0
+[2026-05-21 00:06:48] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::removeIntf >> Command has been executed failed !
+[2026-05-21 00:07:29] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:07:29] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:07:29] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:07:30] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 00:07:30] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 00:07:30] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:08:10] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:08:10] [GENERAL] [info] 逻辑设备 DUT1 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:08:10] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:08:10] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:08:11] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-21 00:08:15] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-21 00:08:16] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-21 00:08:16] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 00:08:16] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-21 00:08:16] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:09:00] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:09:00] [GENERAL] [info] 逻辑设备 DUT2 slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:09:00] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 00:09:00] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 00:09:01] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-21 00:09:04] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-21 00:09:05] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-21 00:09:05] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 00:09:05] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-21 00:09:05] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 00:09:18] [GENERAL] [info] 
+[2026-05-21 00:09:18] [TestCase] [info] CHECK项执行时间: 80.868s
+[2026-05-21 00:09:18] [TestCase] [info] 测试结论: NG
+[2026-05-21 00:09:18] [TestCase] [info] ERROR: 3
+WARNING: 26
+NOTICE: 2
+[2026-05-21 00:09:18] [TestCase] [info] 配置清除: Yes
+[2026-05-21 00:09:18] [TestCase] [info] 资源检查: Yes
+[2026-05-21 00:09:18] [Device] [info] 设备窗口日志:
+[2026-05-21 00:09:18] [Device] [info] DUT3: <a href="DUT3_231681_42041276_20260520234443.log" target="_blank">DUT3_231681_42041276_20260520234443</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231681_42041276_2_20260520234448.log" target="_blank">DUT2_231681_42041276_2_20260520234448</a><div>&nbsp;</div><a href="DUT2_231681_42041276_20260520234448.log" target="_blank">DUT2_231681_42041276_20260520234448</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231681_42041276_20260520234458.log" target="_blank">DUT1_231681_42041276_20260520234458</a><div>&nbsp;</div><a href="DUT1_231681_42041276_2_20260520234458.log" target="_blank">DUT1_231681_42041276_2_20260520234458</a><div>&nbsp;</div>
+[2026-05-21 00:09:18] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-PIM-SMv2_20.1.6.14.2.21.2_3_1_21_20260520234443.xml" target="_blank">TestMaster_IPv6-PIM-SMv2_20.1.6.14.2.21.2_3_1_21_20260520234443</a><div>&nbsp;</div>
+[2026-05-21 00:09:18] [GENERAL] [info] TestCase End

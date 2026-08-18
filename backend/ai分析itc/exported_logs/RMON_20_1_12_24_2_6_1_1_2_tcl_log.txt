@@ -1,0 +1,183 @@
+[2026-05-20 23:43:31] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:43:31] [TestCase] [info] Index: 20.1.12.24.2.6
+Title: 验证RMON用户历史组各统计值计数功能。
+Level: 3
+Weight: 5
+Module: RMON
+Type: Function
+Design: 该测试项用于测试设备的端口收到各类报文后，RMON用户历史组各项值是否正确
+Author: libin lkf3544 2014.03.15
+Limitation: CmwV9Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/476a9cf4/RMON_20.1.12.24_2.topo/231681/30.1.12.24_RMON/RMON_20.1.12.24.2.6_1_1_2.tcl
+[2026-05-20 23:43:31] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:43:31] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:43:31] [GENERAL] [info] Cannot find diagnosis file for current module "RMON",
+which is "/rmon.dwf"!
+[2026-05-20 23:43:31] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:43:31] [GENERAL] [info] 逻辑设备列表
+SMB HOST DUT1
+[2026-05-20 23:43:31] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument HOST localhost DUT1 CmwV9Device
+[2026-05-20 23:43:31] [GENERAL] [info] 逻辑连接设备列表
+SMB DUT1 HOST
+[2026-05-20 23:43:31] [GENERAL] [info] 逻辑连接设备接口列表
+SMB PORT1 DUT1 {PORT1 PORT2} HOST PORT1
+[2026-05-20 23:43:31] [GENERAL] [info] 逻辑连接接口地址列表
+SMB {PORT1 {}} DUT1 {PORT1 {} PORT2 {}} HOST {PORT1 {}}
+[2026-05-20 23:43:31] [GENERAL] [info] 逻辑连接列表
+0 {HOST PORT1 DUT1 PORT1} 1 {SMB PORT1 DUT1 PORT2}
+[2026-05-20 23:43:31] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-20 23:43:31] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-20 23:43:31] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:43:31] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:43:31] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:43:31] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L2)} {DUT1 PORT2 Ethernet(L2)}"
+[2026-05-20 23:43:31] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:43:31] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:43:31] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:43:31] [GENERAL] [info] topo_find called!
+[2026-05-20 23:43:31] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:43:33] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:43:33] [Topology] [info] Name: RMON_20.1.12.24_2
+Description: DUT1 CmwV9Device
+HOST localhost
+SMB  TestInstrument
+link1, HOST PORT1,  DUT1 PORT1
+link2, SMB PORT1,  DUT1 PORT2
+Picture: ./topos/RMON_20.1.12_20260520234331.png
+Map: SMB <===> TestMaster_LL [10.141.186.138]
+  PORT1 <----> GigabitEthernet0/0/10/C*
+HOST <===> LocalHost_186_147_3
+  PORT1 <----> 0002*
+DUT1 <===> DUT1 [10.141.186.46:20400]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+
+Alias: 
+[2026-05-20 23:43:33] [GENERAL] [info] Initializing Local host "HOST" ......
+[2026-05-20 23:43:33] [GENERAL] [info] IP address of logic interface "PORT1" of device "HOST" has configured as "146.196.154.2/16 2003:A61B::2/64"
+[2026-05-20 23:43:33] [GENERAL] [info] 初始化localhost设备类对象HOST(打开并设置活跃通道)
+[2026-05-20 23:43:33] [GENERAL] [info] Local host "HOST" has been initialized!
+[2026-05-20 23:43:33] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:43:36] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42042775 成功！
+[2026-05-20 23:43:38] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:43:38] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "146.196.154.1/16 2003:A61B::1/64"
+[2026-05-20 23:43:38] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "141.136.96.1/16 2003:F28C::1/64"
+[2026-05-20 23:43:48] [GENERAL] [info] Config IP address 146.196.154.1/16 on interface Vlan-Interface2000.
+[2026-05-20 23:43:49] [GENERAL] [info] Config IP address 2003:A61B::1/64 on interface Vlan-Interface2000.
+[2026-05-20 23:43:51] [GENERAL] [info] Config IP address 141.136.96.1/16 on interface Vlan-Interface2001.
+[2026-05-20 23:43:51] [GENERAL] [info] Config IP address 2003:F28C::1/64 on interface Vlan-Interface2001.
+[2026-05-20 23:43:58] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:43:58] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-20 23:43:58] [GENERAL] [info] IP address of logic interface "PORT1" of device "SMB" has configured as "141.136.96.4/16 2003:F28C::4/64"
+[2026-05-20 23:43:58] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-20 23:43:58] [Device] [info] 设备版本信息:
+[2026-05-20 23:43:58] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:44:05] [Step] [info] Index: 1
+Description: 步骤.在DUT1上创建用户历史组：在usrHistoryControlTable设置Index为1，不指定Objects、Buckets、Owner值，Interval为10s，Status设置为creatAndWait，创建行。在usrHistoryObjectTable中设置监控对象为port2的流量统计，采样类型为绝对类型。
+[2026-05-20 23:44:06] [GENERAL] [info] Custom check arguments #获取用户历史组表项各参数值
+        		snmp_reset_pdu
+        		snmp_getbulk $NonRepeaters $MaxRepetitions $UsrHistoryControlIndexOID
+
+       		 	snmp_get_val usrHistoryControlObjects 0
+				snmp_get_val usrHistoryControlBucketsRequested 1 
+				snmp_get_val usrHistoryControlInterval 3 
+				snmp_get_val usrHistoryControlOwner 4 
+				snmp_get_val usrHistoryControlStatus 5
+				snmp_get_val usrHistoryObjectVariable 6 
+				snmp_get_val usrHistoryObjectSampleType 7
+
+        		expr [string equal -nocase $usrHistoryControlObjects "1"]==1&& [string equal -nocase $usrHistoryControlBucketsRequested "50"]==1&& [string equal -nocase $usrHistoryControlInterval "10"]==1&& [string equal -nocase $usrHistoryControlOwner ""]==1&& [string equal -nocase $usrHistoryControlStatus "2"]==1&& [string equal -nocase $usrHistoryObjectVariable $UsrHistoryObjectVariable]==1&& [string equal -nocase $usrHistoryObjectSampleType "1"]==1 passed!
+[2026-05-20 23:44:06] [Check] [info] Index: 1.1
+Description: usrHistoryControlEntry表中，创建行正确，未指定参数使用默认值，行状态为notInService；usrHistoryObjectTable连动创建行，各参数正确.
+Result: passed
+[2026-05-20 23:44:06] [Step] [info] Index: 2
+Description: 步骤2,在usrHistoryObjectTable修改采样类型为绝对类型采样,配置用户历史组行状态为active.
+[2026-05-20 23:44:06] [CTestInstrumentPort] [info] Set packet of frame:
+	00 00 00 00 00 01 00 00 00 00 00 02 08 00 45 00 00 2e 00 00 00 00 40 01 74 ca 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:44:08] [GENERAL] [info] Custom check arguments #获取第1次采样数据
+        		snmp_reset_pdu
+        		set oid 1.3.6.1.2.1.16.18.3.1.4.1.1.1
+				snmp_get $oid
+				snmp_get_val usrHistoryAbsValue_tem1
+
+        		expr [string equal -nocase $value_default $usrHistoryAbsValue_tem1] failed!
+[2026-05-20 23:44:08] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:44:13] [GENERAL] [info] Custom check arguments #获取第1次采样数据
+        		snmp_reset_pdu
+        		set oid 1.3.6.1.2.1.16.18.3.1.4.1.1.1
+				snmp_get $oid
+				snmp_get_val usrHistoryAbsValue_tem1
+
+        		expr [string equal -nocase $value_default $usrHistoryAbsValue_tem1] failed!
+[2026-05-20 23:44:13] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:44:18] [GENERAL] [info] Custom check arguments #获取第1次采样数据
+        		snmp_reset_pdu
+        		set oid 1.3.6.1.2.1.16.18.3.1.4.1.1.1
+				snmp_get $oid
+				snmp_get_val usrHistoryAbsValue_tem1
+
+        		expr [string equal -nocase $value_default $usrHistoryAbsValue_tem1] failed!
+[2026-05-20 23:44:18] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:44:23] [GENERAL] [info] Custom check arguments #获取第1次采样数据
+        		snmp_reset_pdu
+        		set oid 1.3.6.1.2.1.16.18.3.1.4.1.1.1
+				snmp_get $oid
+				snmp_get_val usrHistoryAbsValue_tem1
+
+        		expr [string equal -nocase $value_default $usrHistoryAbsValue_tem1] failed!
+[2026-05-20 23:44:23] [Check] [info] Index: 2.1
+Description: 用户历史组行状态变为active，且在使能后，即进行一次采样，记录在usrHistoryTable中.
+Result: failed
+[2026-05-20 23:44:23] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO " usrHistoryAbsValue_tem1: $usrHistoryAbsValue_tem1."
+[2026-05-20 23:44:23] [GENERAL] [info] 测试调试信息：   usrHistoryAbsValue_tem1: 25.
+[2026-05-20 23:44:23] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+oid: 1.3.6.1.2.1.16.18.3.1.4.1.1.1
+value_default: 5
+usrHistoryAbsValue_tem1: 25
+[2026-05-20 23:44:23] [Step] [info] Index: 3
+Description: 步骤3,SMB向DUT1上的port1发送100个报文，等待10秒后，查看usrHistoryTable.
+[2026-05-20 23:44:27] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 3!No check of this step will be implement!
+[2026-05-20 23:44:27] [Step] [info] Index: 4
+Description: 步骤4,5合并，修改行状态为无效，修改采样周期（usrHistoryControlInterval）为最小值1s，行状态设置为有效。过50秒后，SMB向DUT1上的port1发送100个报文，查看报文统计结果。
+[2026-05-20 23:44:27] [GENERAL] [info] 23:44:27 : WAIT等待 5s...
+[2026-05-20 23:44:27] [GENERAL] [info] 23:44:27 : WAIT等待 45s...
+[2026-05-20 23:44:33] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 4!No check of this step will be implement!
+[2026-05-20 23:44:33] [Step] [info] Index: 5
+Description: 步骤6,7步骤合并，修改行状态为无效，修改采样类型为相对值采样类型，行状态设置为有效.SMB向DUT1上的port1发送持续流量，发包速率为100fps，等待10秒。
+[2026-05-20 23:44:34] [CTestInstrumentPort] [info] Set packet of frame:
+	00 00 00 00 00 01 00 00 00 00 00 02 08 00 45 00 00 2e 00 00 00 00 40 01 74 ca 01 01 01 01 02 02 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 23:44:35] [TestMaster] [error] httpfail
+[2026-05-20 23:44:37] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 5!No check of this step will be implement!
+[2026-05-20 23:44:37] [Step] [info] Index: 6
+Description: 步骤8,SMB1停止流量，等待5秒,接下来的几组采样变化值都为0
+[2026-05-20 23:44:39] [Check] [info] Index: 6.1
+Description: 等待5秒,接下来的几组采样变化值都为0
+Result: skip
+[2026-05-20 23:44:47] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:47] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:44:47] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:44:48] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 23:44:48] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:44:48] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:44:51] [GENERAL] [info] 
+[2026-05-20 23:44:51] [TestCase] [info] CHECK项执行时间: 15.059s
+[2026-05-20 23:44:51] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:44:51] [TestCase] [info] ERROR: 1
+WARNING: 0
+NOTICE: 3
+[2026-05-20 23:44:51] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:44:51] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:44:51] [Device] [info] 设备窗口日志:
+[2026-05-20 23:44:51] [Device] [info] DUT1: <a href="DUT1_231681_42042775_20260520234338.log" target="_blank">DUT1_231681_42042775_20260520234338</a><div>&nbsp;</div>
+[2026-05-20 23:44:51] [TestInstrument] [info] TestMaster: <a href="TestMaster_RMON_20.1.12.24.2.6_1_1_2_20260520234331.xml" target="_blank">TestMaster_RMON_20.1.12.24.2.6_1_1_2_20260520234331</a><div>&nbsp;</div>
+[2026-05-20 23:44:51] [GENERAL] [info] TestCase End

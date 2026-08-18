@@ -1,0 +1,1194 @@
+2026-08-17 12:00:00,005 - ai_analysis - INFO - 开始AI分析批次任务: version=CR脚本, batch_size=500
+2026-08-17 12:00:00,006 - ai_analysis - INFO - 开始AI分析批次任务: version=V9, batch_size=500
+2026-08-17 12:00:00,007 - ai_analysis - INFO - 开始AI分析批次任务: version=VPP, batch_size=500
+2026-08-17 12:00:07,145 - ai_analysis - INFO - 从ITC API获取日志: test_ACL_IPV6_40_03_02_02_04_05_01_102.py
+2026-08-17 12:00:08,290 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ACL_IPV6_40_03_02_02_04_05_01_102.py
+2026-08-17 12:00:10,910 - ai_analysis - INFO - 从ITC API获取日志: SRv6-TE-Policy_20.1.5.49.2.1_1_1_6.tcl
+2026-08-17 12:00:11,106 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: SRv6-TE-Policy_20.1.5.49.2.1_1_1_6.tcl
+2026-08-17 12:00:14,646 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133306_1_1_1.py
+2026-08-17 12:00:14,794 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133306_1_1_1.py
+2026-08-17 12:07:01,891 - ai_analysis - WARNING - AI分析返回失败: test_ACL_IPV6_40_03_02_02_04_05_01_102.py
+2026-08-17 12:07:01,925 - ai_analysis - INFO - 从ITC API获取日志: test_ACL_IPV6_40_03_02_02_04_05_08_102.py
+2026-08-17 12:07:02,167 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ACL_IPV6_40_03_02_02_04_05_08_102.py
+2026-08-17 12:07:04,733 - ai_analysis - WARNING - AI分析返回失败: SRv6-TE-Policy_20.1.5.49.2.1_1_1_6.tcl
+2026-08-17 12:07:04,766 - ai_analysis - INFO - 从ITC API获取日志: test_AAA_T85_P48214_7.py
+2026-08-17 12:07:04,843 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_AAA_T85_P48214_7.py
+2026-08-17 12:07:07,985 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133306_1_1_1.py
+2026-08-17 12:07:08,028 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133351_1_1_1.py
+2026-08-17 12:07:08,133 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133351_1_1_1.py
+2026-08-17 12:13:55,777 - ai_analysis - WARNING - AI分析返回失败: test_ACL_IPV6_40_03_02_02_04_05_08_102.py
+2026-08-17 12:13:55,811 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_01_01_01_1_1_1.py
+2026-08-17 12:13:56,028 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_01_01_01_1_1_1.py
+2026-08-17 12:13:57,746 - ai_analysis - WARNING - AI分析返回失败: test_AAA_T85_P48214_7.py
+2026-08-17 12:13:57,780 - ai_analysis - INFO - 从ITC API获取日志: NetStream_20.1.13.36.2.11.4_1_1_2.tcl
+2026-08-17 12:13:58,058 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NetStream_20.1.13.36.2.11.4_1_1_2.tcl
+2026-08-17 12:14:01,688 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133351_1_1_1.py
+2026-08-17 12:14:01,728 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133396_1_1_1.py
+2026-08-17 12:14:01,825 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133396_1_1_1.py
+2026-08-17 12:20:49,383 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_01_01_01_1_1_1.py
+2026-08-17 12:20:49,419 - ai_analysis - INFO - 从ITC API获取日志: test_GRPC_20_1_1_15_1_1_1_2_1_1_204_1_1_1.py
+2026-08-17 12:20:49,530 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_GRPC_20_1_1_15_1_1_1_2_1_1_204_1_1_1.py
+2026-08-17 12:20:50,959 - ai_analysis - WARNING - AI分析返回失败: NetStream_20.1.13.36.2.11.4_1_1_2.tcl
+2026-08-17 12:20:50,998 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P46498_1_5_1.py
+2026-08-17 12:20:51,074 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P46498_1_5_1.py
+2026-08-17 12:20:55,427 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133396_1_1_1.py
+2026-08-17 12:20:55,461 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133399_1_1_1.py
+2026-08-17 12:20:55,563 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133399_1_1_1.py
+2026-08-17 12:27:42,537 - ai_analysis - WARNING - AI分析返回失败: test_GRPC_20_1_1_15_1_1_1_2_1_1_204_1_1_1.py
+2026-08-17 12:27:42,570 - ai_analysis - INFO - 从ITC API获取日志: test_sFlow_T136_P42528_1_35_1.py
+2026-08-17 12:27:42,758 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_sFlow_T136_P42528_1_35_1.py
+2026-08-17 12:27:44,065 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P46498_1_5_1.py
+2026-08-17 12:27:44,099 - ai_analysis - INFO - 从ITC API获取日志: S-QoS-PriorityControl_20.1.13.1_forSimware_1_1_2.tcl
+2026-08-17 12:27:44,688 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: S-QoS-PriorityControl_20.1.13.1_forSimware_1_1_2.tcl
+2026-08-17 12:27:48,822 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133399_1_1_1.py
+2026-08-17 12:27:48,854 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P133403_1_1_1.py
+2026-08-17 12:27:48,963 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P133403_1_1_1.py
+2026-08-17 12:34:35,726 - ai_analysis - WARNING - AI分析返回失败: test_sFlow_T136_P42528_1_35_1.py
+2026-08-17 12:34:35,846 - ai_analysis - INFO - 从ITC API获取日志: DNS_20.1.7.24.2.6.1.3_8.tcl
+2026-08-17 12:34:35,985 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: DNS_20.1.7.24.2.6.1.3_8.tcl
+2026-08-17 12:34:37,834 - ai_analysis - WARNING - AI分析返回失败: S-QoS-PriorityControl_20.1.13.1_forSimware_1_1_2.tcl
+2026-08-17 12:34:37,878 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_05_09_01_1_1_1.py
+2026-08-17 12:34:38,248 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_05_09_01_1_1_1.py
+2026-08-17 12:34:42,429 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P133403_1_1_1.py
+2026-08-17 12:34:42,477 - ai_analysis - INFO - 从ITC API获取日志: test_NTP_20_1_7_22_T127_P133362_1_1_1.py
+2026-08-17 12:34:42,657 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NTP_20_1_7_22_T127_P133362_1_1_1.py
+2026-08-17 12:41:29,664 - ai_analysis - WARNING - AI分析返回失败: DNS_20.1.7.24.2.6.1.3_8.tcl
+2026-08-17 12:41:29,800 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P97076_1_1_1.py
+2026-08-17 12:41:29,989 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P97076_1_1_1.py
+2026-08-17 12:41:31,749 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_05_09_01_1_1_1.py
+2026-08-17 12:41:31,806 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_04_144_01_1_1_1.py
+2026-08-17 12:41:31,986 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_04_144_01_1_1_1.py
+2026-08-17 12:41:35,732 - ai_analysis - WARNING - AI分析返回失败: test_NTP_20_1_7_22_T127_P133362_1_1_1.py
+2026-08-17 12:41:35,796 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154633_1_1_1.py
+2026-08-17 12:41:35,893 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154633_1_1_1.py
+2026-08-17 12:48:23,302 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P97076_1_1_1.py
+2026-08-17 12:48:23,363 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.10_2.tcl
+2026-08-17 12:48:23,581 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.10_2.tcl
+2026-08-17 12:48:25,096 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_04_144_01_1_1_1.py
+2026-08-17 12:48:25,159 - ai_analysis - INFO - 从ITC API获取日志: test_OSPF_40_1_5_5_01_04_23_01_2.py
+2026-08-17 12:48:25,360 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_OSPF_40_1_5_5_01_04_23_01_2.py
+2026-08-17 12:48:29,522 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154633_1_1_1.py
+2026-08-17 12:48:29,556 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154634_1_1_1.py
+2026-08-17 12:48:29,652 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154634_1_1_1.py
+2026-08-17 12:55:16,457 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.10_2.tcl
+2026-08-17 12:55:16,507 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.11_2.tcl
+2026-08-17 12:55:16,667 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.11_2.tcl
+2026-08-17 12:55:18,296 - ai_analysis - WARNING - AI分析返回失败: test_OSPF_40_1_5_5_01_04_23_01_2.py
+2026-08-17 12:55:18,338 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_04_261_01_1_1_1.py
+2026-08-17 12:55:18,521 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_04_261_01_1_1_1.py
+2026-08-17 12:55:22,976 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154634_1_1_1.py
+2026-08-17 12:55:23,025 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154635_1_1_1.py
+2026-08-17 12:55:23,183 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154635_1_1_1.py
+2026-08-17 13:00:45,538 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.11_2.tcl
+2026-08-17 13:00:45,572 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.12_2.tcl
+2026-08-17 13:00:45,797 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.12_2.tcl
+2026-08-17 13:00:47,295 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_04_261_01_1_1_1.py
+2026-08-17 13:00:47,355 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P51965_1_1_1.py
+2026-08-17 13:00:47,568 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P51965_1_1_1.py
+2026-08-17 13:00:52,139 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154635_1_1_1.py
+2026-08-17 13:00:52,177 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154636_1_1_1.py
+2026-08-17 13:00:52,328 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154636_1_1_1.py
+2026-08-17 13:01:20,341 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.12_2.tcl
+2026-08-17 13:01:20,418 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.13_2.tcl
+2026-08-17 13:01:20,587 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.13_2.tcl
+2026-08-17 13:01:21,277 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P51965_1_1_1.py
+2026-08-17 13:01:21,363 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_20_1_5_7_T127_P129516_1_1_1.py
+2026-08-17 13:01:21,449 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_20_1_5_7_T127_P129516_1_1_1.py
+2026-08-17 13:01:27,311 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154636_1_1_1.py
+2026-08-17 13:01:27,371 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154637_1_1_1.py
+2026-08-17 13:01:27,512 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154637_1_1_1.py
+2026-08-17 13:01:54,947 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.13_2.tcl
+2026-08-17 13:01:55,000 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.14_2.tcl
+2026-08-17 13:01:55,148 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.14_2.tcl
+2026-08-17 13:01:56,092 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_20_1_5_7_T127_P129516_1_1_1.py
+2026-08-17 13:01:56,138 - ai_analysis - INFO - 从ITC API获取日志: test_macauth_1_19_1_1.py
+2026-08-17 13:01:56,213 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_macauth_1_19_1_1.py
+2026-08-17 13:02:02,141 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154637_1_1_1.py
+2026-08-17 13:02:02,174 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154638_1_1_1.py
+2026-08-17 13:02:02,298 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154638_1_1_1.py
+2026-08-17 13:02:30,517 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.14_2.tcl
+2026-08-17 13:02:30,550 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.15_2.tcl
+2026-08-17 13:02:30,686 - ai_analysis - WARNING - AI分析返回失败: test_macauth_1_19_1_1.py
+2026-08-17 13:02:30,727 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.15_2.tcl
+2026-08-17 13:02:30,751 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_40_01_02_01_T85_P44901_3_0_5.py
+2026-08-17 13:02:31,112 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_40_01_02_01_T85_P44901_3_0_5.py
+2026-08-17 13:02:36,804 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154638_1_1_1.py
+2026-08-17 13:02:36,837 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154639_1_1_1.py
+2026-08-17 13:02:36,965 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154639_1_1_1.py
+2026-08-17 13:03:05,818 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_40_01_02_01_T85_P44901_3_0_5.py
+2026-08-17 13:03:05,869 - ai_analysis - INFO - 从ITC API获取日志: IPv4-FIB_20.1.8.4.2.17.1_1_1_3.tcl
+2026-08-17 13:03:05,941 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.15_2.tcl
+2026-08-17 13:03:05,981 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.16_2.tcl
+2026-08-17 13:03:06,040 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPv4-FIB_20.1.8.4.2.17.1_1_1_3.tcl
+2026-08-17 13:03:06,124 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.16_2.tcl
+2026-08-17 13:03:11,925 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154639_1_1_1.py
+2026-08-17 13:03:11,957 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154640_1_1_1.py
+2026-08-17 13:03:12,106 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154640_1_1_1.py
+2026-08-17 13:03:40,695 - ai_analysis - WARNING - AI分析返回失败: IPv4-FIB_20.1.8.4.2.17.1_1_1_3.tcl
+2026-08-17 13:03:40,782 - ai_analysis - INFO - 从ITC API获取日志: OSPF_20.1.5.5_2.b.3.3_robot_11.tcl
+2026-08-17 13:03:40,977 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: OSPF_20.1.5.5_2.b.3.3_robot_11.tcl
+2026-08-17 13:03:40,980 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.16_2.tcl
+2026-08-17 13:03:41,014 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.17_2.tcl
+2026-08-17 13:03:41,164 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.17_2.tcl
+2026-08-17 13:03:46,780 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154640_1_1_1.py
+2026-08-17 13:03:46,827 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154641_1_1_1.py
+2026-08-17 13:03:46,974 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154641_1_1_1.py
+2026-08-17 13:04:15,768 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.17_2.tcl
+2026-08-17 13:04:15,780 - ai_analysis - WARNING - AI分析返回失败: OSPF_20.1.5.5_2.b.3.3_robot_11.tcl
+2026-08-17 13:04:15,800 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.18_2.tcl
+2026-08-17 13:04:15,820 - ai_analysis - INFO - 从ITC API获取日志: test_macauth_1_67_1_2.py
+2026-08-17 13:04:15,893 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_macauth_1_67_1_2.py
+2026-08-17 13:04:15,961 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.18_2.tcl
+2026-08-17 13:04:22,103 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154641_1_1_1.py
+2026-08-17 13:04:22,135 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154642_1_1_1.py
+2026-08-17 13:04:22,274 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154642_1_1_1.py
+2026-08-17 13:04:50,284 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.18_2.tcl
+2026-08-17 13:04:50,353 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.7_2.tcl
+2026-08-17 13:04:50,536 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.7_2.tcl
+2026-08-17 13:04:50,644 - ai_analysis - WARNING - AI分析返回失败: test_macauth_1_67_1_2.py
+2026-08-17 13:04:50,718 - ai_analysis - INFO - 从ITC API获取日志: sFlow_20.1.13.47.2.16.3_1_1_2.tcl
+2026-08-17 13:04:50,890 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: sFlow_20.1.13.47.2.16.3_1_1_2.tcl
+2026-08-17 13:04:56,276 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154642_1_1_1.py
+2026-08-17 13:04:56,309 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154643_1_1_1.py
+2026-08-17 13:04:56,443 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154643_1_1_1.py
+2026-08-17 13:05:25,264 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.7_2.tcl
+2026-08-17 13:05:25,299 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.8_2.tcl
+2026-08-17 13:05:25,501 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.8_2.tcl
+2026-08-17 13:05:25,731 - ai_analysis - WARNING - AI分析返回失败: sFlow_20.1.13.47.2.16.3_1_1_2.tcl
+2026-08-17 13:05:25,774 - ai_analysis - INFO - 从ITC API获取日志: test_AAA_T85_P48215_2.py
+2026-08-17 13:05:25,847 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_AAA_T85_P48215_2.py
+2026-08-17 13:05:31,420 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154643_1_1_1.py
+2026-08-17 13:05:31,458 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154644_1_1_1.py
+2026-08-17 13:05:31,547 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154644_1_1_1.py
+2026-08-17 13:06:00,682 - ai_analysis - WARNING - AI分析返回失败: test_AAA_T85_P48215_2.py
+2026-08-17 13:06:00,744 - ai_analysis - INFO - 从ITC API获取日志: test_NQA_20_1_12_27_T127_P97306_1_1_1.py
+2026-08-17 13:06:00,792 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.8_2.tcl
+2026-08-17 13:06:00,822 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NQA_20_1_12_27_T127_P97306_1_1_1.py
+2026-08-17 13:06:00,829 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.17.9_2.tcl
+2026-08-17 13:06:01,014 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.17.9_2.tcl
+2026-08-17 13:06:06,090 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154644_1_1_1.py
+2026-08-17 13:06:06,123 - ai_analysis - INFO - 从ITC API获取日志: test_PTP_20_1_3_27_T127_P154645_1_1_1.py
+2026-08-17 13:06:06,257 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PTP_20_1_3_27_T127_P154645_1_1_1.py
+2026-08-17 13:06:35,335 - ai_analysis - WARNING - AI分析返回失败: test_NQA_20_1_12_27_T127_P97306_1_1_1.py
+2026-08-17 13:06:35,385 - ai_analysis - INFO - 从ITC API获取日志: test_OSPF_40_1_5_5_01_04_20_01_2.py
+2026-08-17 13:06:35,578 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_OSPF_40_1_5_5_01_04_20_01_2.py
+2026-08-17 13:06:35,707 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.17.9_2.tcl
+2026-08-17 13:06:35,786 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_T127_P96941_1_1_1.py
+2026-08-17 13:06:35,980 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_T127_P96941_1_1_1.py
+2026-08-17 13:06:41,172 - ai_analysis - WARNING - AI分析返回失败: test_PTP_20_1_3_27_T127_P154645_1_1_1.py
+2026-08-17 13:06:41,211 - ai_analysis - INFO - 从ITC API获取日志: IPV6-Ping_20.1.12.8.2.11.2_4.tcl
+2026-08-17 13:06:41,370 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPV6-Ping_20.1.12.8.2.11.2_4.tcl
+2026-08-17 13:07:10,573 - ai_analysis - WARNING - AI分析返回失败: test_OSPF_40_1_5_5_01_04_20_01_2.py
+2026-08-17 13:07:10,654 - ai_analysis - INFO - 从ITC API获取日志: 802.1ag(CFD)_20.1.3.24.2.28.1_1_1_2.tcl
+2026-08-17 13:07:10,710 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_T127_P96941_1_1_1.py
+2026-08-17 13:07:10,787 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_T127_P96945_1_1_1.py
+2026-08-17 13:07:10,964 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: 802.1ag(CFD)_20.1.3.24.2.28.1_1_1_2.tcl
+2026-08-17 13:07:10,990 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_T127_P96945_1_1_1.py
+2026-08-17 13:07:16,366 - ai_analysis - WARNING - AI分析返回失败: IPV6-Ping_20.1.12.8.2.11.2_4.tcl
+2026-08-17 13:07:16,400 - ai_analysis - INFO - 从ITC API获取日志: IPV6-Ping_20.1.12.8.2.11.3_4.tcl
+2026-08-17 13:07:16,554 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPV6-Ping_20.1.12.8.2.11.3_4.tcl
+2026-08-17 13:07:45,165 - ai_analysis - WARNING - AI分析返回失败: 802.1ag(CFD)_20.1.3.24.2.28.1_1_1_2.tcl
+2026-08-17 13:07:45,209 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P51982_1_1_1.py
+2026-08-17 13:07:45,372 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P51982_1_1_1.py
+2026-08-17 13:07:46,309 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_T127_P96945_1_1_1.py
+2026-08-17 13:07:46,358 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_T127_P96952_1_1_1.py
+2026-08-17 13:07:46,539 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_T127_P96952_1_1_1.py
+2026-08-17 13:07:51,055 - ai_analysis - WARNING - AI分析返回失败: IPV6-Ping_20.1.12.8.2.11.3_4.tcl
+2026-08-17 13:07:51,088 - ai_analysis - INFO - 从ITC API获取日志: IPV6-Ping_20.1.12.8.2.11.4_4.tcl
+2026-08-17 13:07:51,241 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPV6-Ping_20.1.12.8.2.11.4_4.tcl
+2026-08-17 13:08:19,853 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P51982_1_1_1.py
+2026-08-17 13:08:19,910 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6_TE_Policy_20_1_5_49_T127_P143076_1_1_1.py
+2026-08-17 13:08:20,385 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6_TE_Policy_20_1_5_49_T127_P143076_1_1_1.py
+2026-08-17 13:08:20,821 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_T127_P96952_1_1_1.py
+2026-08-17 13:08:20,931 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_3_1_1_1_10_1.py
+2026-08-17 13:08:21,201 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_3_1_1_1_10_1.py
+2026-08-17 13:08:25,449 - ai_analysis - WARNING - AI分析返回失败: IPV6-Ping_20.1.12.8.2.11.4_4.tcl
+2026-08-17 13:08:25,482 - ai_analysis - INFO - 从ITC API获取日志: IPV6-Ping_20.1.12.8.2.11.5_4.tcl
+2026-08-17 13:08:25,631 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPV6-Ping_20.1.12.8.2.11.5_4.tcl
+2026-08-17 13:08:54,920 - ai_analysis - WARNING - AI分析返回失败: test_SRv6_TE_Policy_20_1_5_49_T127_P143076_1_1_1.py
+2026-08-17 13:08:54,969 - ai_analysis - INFO - 从ITC API获取日志: test_PortSecurity_T127_P131248_1.py
+2026-08-17 13:08:55,132 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PortSecurity_T127_P131248_1.py
+2026-08-17 13:08:55,866 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_3_1_1_1_10_1.py
+2026-08-17 13:08:55,928 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_3_1_1_1_11_1.py
+2026-08-17 13:08:56,071 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_3_1_1_1_11_1.py
+2026-08-17 13:08:59,898 - ai_analysis - WARNING - AI分析返回失败: IPV6-Ping_20.1.12.8.2.11.5_4.tcl
+2026-08-17 13:08:59,942 - ai_analysis - INFO - 从ITC API获取日志: test_IPv6-Ping_20_1_12_8_1_1_1_1_1_1_3_2.py
+2026-08-17 13:09:00,110 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPv6-Ping_20_1_12_8_1_1_1_1_1_1_3_2.py
+2026-08-17 13:09:29,264 - ai_analysis - WARNING - AI分析返回失败: test_PortSecurity_T127_P131248_1.py
+2026-08-17 13:09:29,311 - ai_analysis - INFO - 从ITC API获取日志: ETHARP_20.1.7.1.1.1.1.19.1.1.1_1_1_25.tcl
+2026-08-17 13:09:29,563 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ETHARP_20.1.7.1.1.1.1.19.1.1.1_1_1_25.tcl
+2026-08-17 13:09:30,519 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_3_1_1_1_11_1.py
+2026-08-17 13:09:30,584 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_3_1_1_1_12_1.py
+2026-08-17 13:09:30,775 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_3_1_1_1_12_1.py
+2026-08-17 13:09:34,476 - ai_analysis - WARNING - AI分析返回失败: test_IPv6-Ping_20_1_12_8_1_1_1_1_1_1_3_2.py
+2026-08-17 13:09:34,520 - ai_analysis - INFO - 从ITC API获取日志: IPv6-Tracert_20.1.12.10.2.1_merge_1.tcl
+2026-08-17 13:09:34,677 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPv6-Tracert_20.1.12.10.2.1_merge_1.tcl
+2026-08-17 13:10:03,690 - ai_analysis - WARNING - AI分析返回失败: ETHARP_20.1.7.1.1.1.1.19.1.1.1_1_1_25.tcl
+2026-08-17 13:10:03,737 - ai_analysis - INFO - 从ITC API获取日志: test_IPv6-ACL_T85_P43838_1.py
+2026-08-17 13:10:03,863 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPv6-ACL_T85_P43838_1.py
+2026-08-17 13:10:05,035 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_3_1_1_1_12_1.py
+2026-08-17 13:10:05,136 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_3_1_1_1_13_1.py
+2026-08-17 13:10:05,342 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_3_1_1_1_13_1.py
+2026-08-17 13:10:09,516 - ai_analysis - WARNING - AI分析返回失败: IPv6-Tracert_20.1.12.10.2.1_merge_1.tcl
+2026-08-17 13:10:09,568 - ai_analysis - INFO - 从ITC API获取日志: test_IPv6-Tracert_20_1_12_10_1_1_1_1_1_1_3_2.py
+2026-08-17 13:10:09,719 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPv6-Tracert_20_1_12_10_1_1_1_1_1_1_3_2.py
+2026-08-17 13:10:37,915 - ai_analysis - WARNING - AI分析返回失败: test_IPv6-ACL_T85_P43838_1.py
+2026-08-17 13:10:37,960 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_T85_P48911_1.py
+2026-08-17 13:10:38,135 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_T85_P48911_1.py
+2026-08-17 13:10:40,200 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_3_1_1_1_13_1.py
+2026-08-17 13:10:40,251 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_3_1_1_1_6_1.py
+2026-08-17 13:10:40,394 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_3_1_1_1_6_1.py
+2026-08-17 13:10:44,642 - ai_analysis - WARNING - AI分析返回失败: test_IPv6-Tracert_20_1_12_10_1_1_1_1_1_1_3_2.py
+2026-08-17 13:10:44,674 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.1.10.4_14.tcl
+2026-08-17 13:10:44,842 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.1.10.4_14.tcl
+2026-08-17 13:11:12,923 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_T85_P48911_1.py
+2026-08-17 13:11:12,968 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_04_191_01_1_1_1.py
+2026-08-17 13:11:13,152 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_04_191_01_1_1_1.py
+2026-08-17 13:11:14,506 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_3_1_1_1_6_1.py
+2026-08-17 13:11:14,591 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_3_1_1_1_7_1.py
+2026-08-17 13:11:14,769 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_3_1_1_1_7_1.py
+2026-08-17 13:11:19,746 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.1.10.4_14.tcl
+2026-08-17 13:11:19,784 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.1.10.7_14.tcl
+2026-08-17 13:11:19,895 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.1.10.7_14.tcl
+2026-08-17 13:11:47,787 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_04_191_01_1_1_1.py
+2026-08-17 13:11:47,836 - ai_analysis - INFO - 从ITC API获取日志: 802.1ag(CFD)_20.1.3.24.2.26.1_1_1_2.tcl
+2026-08-17 13:11:48,123 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: 802.1ag(CFD)_20.1.3.24.2.26.1_1_1_2.tcl
+2026-08-17 13:11:49,194 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_3_1_1_1_7_1.py
+2026-08-17 13:11:49,252 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_3_1_1_1_8_1.py
+2026-08-17 13:11:49,392 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_3_1_1_1_8_1.py
+2026-08-17 13:11:54,739 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.1.10.7_14.tcl
+2026-08-17 13:11:54,775 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.10_merge_9.tcl
+2026-08-17 13:11:54,912 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.10_merge_9.tcl
+2026-08-17 13:12:22,467 - ai_analysis - WARNING - AI分析返回失败: 802.1ag(CFD)_20.1.3.24.2.26.1_1_1_2.tcl
+2026-08-17 13:12:22,526 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_04_104_01_1_1_1.py
+2026-08-17 13:12:22,723 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_04_104_01_1_1_1.py
+2026-08-17 13:12:24,181 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_3_1_1_1_8_1.py
+2026-08-17 13:12:24,284 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_3_1_1_1_9_1.py
+2026-08-17 13:12:24,449 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_3_1_1_1_9_1.py
+2026-08-17 13:12:29,018 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.10_merge_9.tcl
+2026-08-17 13:12:29,058 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.14_merge_7.tcl
+2026-08-17 13:12:29,212 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.14_merge_7.tcl
+2026-08-17 13:12:56,894 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_04_104_01_1_1_1.py
+2026-08-17 13:12:56,934 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P51899_1_1_1.py
+2026-08-17 13:12:57,054 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P51899_1_1_1.py
+2026-08-17 13:12:58,775 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_3_1_1_1_9_1.py
+2026-08-17 13:12:58,820 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_4_1_1_1_3_1.py
+2026-08-17 13:12:58,996 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_4_1_1_1_3_1.py
+2026-08-17 13:13:03,693 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.14_merge_7.tcl
+2026-08-17 13:13:03,733 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.1_merge_13.tcl
+2026-08-17 13:13:03,909 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.1_merge_13.tcl
+2026-08-17 13:13:31,216 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P51899_1_1_1.py
+2026-08-17 13:13:31,263 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P47293_1_60_1.py
+2026-08-17 13:13:31,357 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P47293_1_60_1.py
+2026-08-17 13:13:33,377 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_4_1_1_1_3_1.py
+2026-08-17 13:13:33,423 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_4_1_1_1_4_1.py
+2026-08-17 13:13:33,594 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_4_1_1_1_4_1.py
+2026-08-17 13:13:38,138 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.1_merge_13.tcl
+2026-08-17 13:13:38,170 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.20.3_1_1_1.tcl
+2026-08-17 13:13:38,332 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.20.3_1_1_1.tcl
+2026-08-17 13:14:05,932 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P47293_1_60_1.py
+2026-08-17 13:14:06,017 - ai_analysis - INFO - 从ITC API获取日志: IPv6-NeighbourDiscovery_20.1.9.5.2.37.3_1_1_29.tcl
+2026-08-17 13:14:06,334 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPv6-NeighbourDiscovery_20.1.9.5.2.37.3_1_1_29.tcl
+2026-08-17 13:14:08,340 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_4_1_1_1_4_1.py
+2026-08-17 13:14:08,400 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_4_1_1_1_5_1.py
+2026-08-17 13:14:08,585 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_4_1_1_1_5_1.py
+2026-08-17 13:14:13,052 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.20.3_1_1_1.tcl
+2026-08-17 13:14:13,094 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.3_merge_13.tcl
+2026-08-17 13:14:13,261 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.3_merge_13.tcl
+2026-08-17 13:14:40,878 - ai_analysis - WARNING - AI分析返回失败: IPv6-NeighbourDiscovery_20.1.9.5.2.37.3_1_1_29.tcl
+2026-08-17 13:14:40,930 - ai_analysis - INFO - 从ITC API获取日志: test_LINK-AGGREGATION_T85_P48436_1_1_1.py
+2026-08-17 13:14:41,066 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_LINK-AGGREGATION_T85_P48436_1_1_1.py
+2026-08-17 13:14:43,256 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_4_1_1_1_5_1.py
+2026-08-17 13:14:43,289 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_4_1_1_1_6_1.py
+2026-08-17 13:14:43,469 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_4_1_1_1_6_1.py
+2026-08-17 13:14:47,776 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.3_merge_13.tcl
+2026-08-17 13:14:47,808 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.4.2_merge_12.tcl
+2026-08-17 13:14:47,954 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.4.2_merge_12.tcl
+2026-08-17 13:15:15,564 - ai_analysis - WARNING - AI分析返回失败: test_LINK-AGGREGATION_T85_P48436_1_1_1.py
+2026-08-17 13:15:15,598 - ai_analysis - INFO - 从ITC API获取日志: test_AAA_T85_P48213_2.py
+2026-08-17 13:15:15,682 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_AAA_T85_P48213_2.py
+2026-08-17 13:15:19,351 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_4_1_1_1_6_1.py
+2026-08-17 13:15:19,384 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_5_1_1_1_1_1.py
+2026-08-17 13:15:19,564 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_5_1_1_1_1_1.py
+2026-08-17 13:15:22,322 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.4.2_merge_12.tcl
+2026-08-17 13:15:22,357 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.41.1_15.tcl
+2026-08-17 13:15:22,556 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.41.1_15.tcl
+2026-08-17 13:15:50,088 - ai_analysis - WARNING - AI分析返回失败: test_AAA_T85_P48213_2.py
+2026-08-17 13:15:50,137 - ai_analysis - INFO - 从ITC API获取日志: test_macauth_1_68_1_7.py
+2026-08-17 13:15:50,233 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_macauth_1_68_1_7.py
+2026-08-17 13:15:53,836 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_5_1_1_1_1_1.py
+2026-08-17 13:15:53,883 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_5_1_1_1_4_1.py
+2026-08-17 13:15:54,095 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_5_1_1_1_4_1.py
+2026-08-17 13:15:56,721 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.41.1_15.tcl
+2026-08-17 13:15:56,755 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.41.2_15.tcl
+2026-08-17 13:15:56,907 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.41.2_15.tcl
+2026-08-17 13:16:25,227 - ai_analysis - WARNING - AI分析返回失败: test_macauth_1_68_1_7.py
+2026-08-17 13:16:25,273 - ai_analysis - INFO - 从ITC API获取日志: PPPoE-Server_20.1.4.7.2.2.3_1_1_1.tcl
+2026-08-17 13:16:25,471 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: PPPoE-Server_20.1.4.7.2.2.3_1_1_1.tcl
+2026-08-17 13:16:29,243 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_5_1_1_1_4_1.py
+2026-08-17 13:16:29,314 - ai_analysis - INFO - 从ITC API获取日志: test_iFIT_20_1_12_52_1_1_5_1_1_1_5_1.py
+2026-08-17 13:16:29,482 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_iFIT_20_1_12_52_1_1_5_1_1_1_5_1.py
+2026-08-17 13:16:31,214 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.41.2_15.tcl
+2026-08-17 13:16:31,247 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.10_2.tcl
+2026-08-17 13:16:31,387 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.10_2.tcl
+2026-08-17 13:17:00,509 - ai_analysis - WARNING - AI分析返回失败: PPPoE-Server_20.1.4.7.2.2.3_1_1_1.tcl
+2026-08-17 13:17:00,553 - ai_analysis - INFO - 从ITC API获取日志: test_AAARadius_30_1_11_23_T127_P174416_1_1_1.py
+2026-08-17 13:17:00,658 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_AAARadius_30_1_11_23_T127_P174416_1_1_1.py
+2026-08-17 13:17:04,220 - ai_analysis - WARNING - AI分析返回失败: test_iFIT_20_1_12_52_1_1_5_1_1_1_5_1.py
+2026-08-17 13:17:04,336 - ai_analysis - INFO - 从ITC API获取日志: test_Netstream_20_1_13_36_T127_P102403_1.py
+2026-08-17 13:17:04,466 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Netstream_20_1_13_36_T127_P102403_1.py
+2026-08-17 13:17:06,147 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.10_2.tcl
+2026-08-17 13:17:06,180 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.11_2.tcl
+2026-08-17 13:17:06,321 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.11_2.tcl
+2026-08-17 13:17:35,271 - ai_analysis - WARNING - AI分析返回失败: test_AAARadius_30_1_11_23_T127_P174416_1_1_1.py
+2026-08-17 13:17:35,333 - ai_analysis - INFO - 从ITC API获取日志: test_portal_T85_P49413_1.py
+2026-08-17 13:17:35,631 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_portal_T85_P49413_1.py
+2026-08-17 13:17:39,551 - ai_analysis - WARNING - AI分析返回失败: test_Netstream_20_1_13_36_T127_P102403_1.py
+2026-08-17 13:17:39,643 - ai_analysis - INFO - 从ITC API获取日志: test_netconf_NETANALYSIS_UnifiedFlow_ActivateInstances_T127_P16916_1_1_1.py
+2026-08-17 13:17:39,773 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_netconf_NETANALYSIS_UnifiedFlow_ActivateInstances_T127_P16916_1_1_1.py
+2026-08-17 13:17:40,817 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.11_2.tcl
+2026-08-17 13:17:40,850 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.12_2.tcl
+2026-08-17 13:17:40,986 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.12_2.tcl
+2026-08-17 13:18:10,102 - ai_analysis - WARNING - AI分析返回失败: test_portal_T85_P49413_1.py
+2026-08-17 13:18:10,182 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_20_1_5_7_T127_P129532_1_1_1.py
+2026-08-17 13:18:10,273 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_20_1_5_7_T127_P129532_1_1_1.py
+2026-08-17 13:18:14,227 - ai_analysis - WARNING - AI分析返回失败: test_netconf_NETANALYSIS_UnifiedFlow_ActivateInstances_T127_P16916_1_1_1.py
+2026-08-17 13:18:14,334 - ai_analysis - INFO - 从ITC API获取日志: test_netconf_IKGT_IKGTKeepAlive_1_1_1.py
+2026-08-17 13:18:14,462 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_netconf_IKGT_IKGTKeepAlive_1_1_1.py
+2026-08-17 13:18:15,584 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.12_2.tcl
+2026-08-17 13:18:15,619 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.13_2.tcl
+2026-08-17 13:18:15,769 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.13_2.tcl
+2026-08-17 13:18:44,876 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_20_1_5_7_T127_P129532_1_1_1.py
+2026-08-17 13:18:44,909 - ai_analysis - INFO - 从ITC API获取日志: test_macauth_1_67_1_1.py
+2026-08-17 13:18:44,981 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_macauth_1_67_1_1.py
+2026-08-17 13:18:48,771 - ai_analysis - WARNING - AI分析返回失败: test_netconf_IKGT_IKGTKeepAlive_1_1_1.py
+2026-08-17 13:18:48,909 - ai_analysis - INFO - 从ITC API获取日志: PasswordControl_20.1.11.15.1.2.1_1_1_1.tcl
+2026-08-17 13:18:49,042 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: PasswordControl_20.1.11.15.1.2.1_1_1_1.tcl
+2026-08-17 13:18:50,202 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.13_2.tcl
+2026-08-17 13:18:50,235 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.14_2.tcl
+2026-08-17 13:18:50,349 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.14_2.tcl
+2026-08-17 13:19:19,879 - ai_analysis - WARNING - AI分析返回失败: test_macauth_1_67_1_1.py
+2026-08-17 13:19:19,946 - ai_analysis - INFO - 从ITC API获取日志: ETHARP_20.1.7.1.1.z.7_1_1_26.tcl
+2026-08-17 13:19:20,090 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ETHARP_20.1.7.1.1.z.7_1_1_26.tcl
+2026-08-17 13:19:23,242 - ai_analysis - WARNING - AI分析返回失败: PasswordControl_20.1.11.15.1.2.1_1_1_1.tcl
+2026-08-17 13:19:23,363 - ai_analysis - INFO - 从ITC API获取日志: test_HWTACACS_20_1_11_24_T127_P93779_1_1_1.py
+2026-08-17 13:19:23,495 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_HWTACACS_20_1_11_24_T127_P93779_1_1_1.py
+2026-08-17 13:19:24,792 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.14_2.tcl
+2026-08-17 13:19:24,824 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.15_2.tcl
+2026-08-17 13:19:24,962 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.15_2.tcl
+2026-08-17 13:19:55,166 - ai_analysis - WARNING - AI分析返回失败: ETHARP_20.1.7.1.1.z.7_1_1_26.tcl
+2026-08-17 13:19:55,245 - ai_analysis - INFO - 从ITC API获取日志: test_OSPF_20_1_5_5_T127_P139625_1.py
+2026-08-17 13:19:55,472 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_OSPF_20_1_5_5_T127_P139625_1.py
+2026-08-17 13:19:58,373 - ai_analysis - WARNING - AI分析返回失败: test_HWTACACS_20_1_11_24_T127_P93779_1_1_1.py
+2026-08-17 13:19:58,501 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6_TE_Policy_20_1_5_49_T127_P143039_1_1_1.py
+2026-08-17 13:19:58,699 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6_TE_Policy_20_1_5_49_T127_P143039_1_1_1.py
+2026-08-17 13:19:59,437 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.15_2.tcl
+2026-08-17 13:19:59,471 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.16_2.tcl
+2026-08-17 13:19:59,629 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.16_2.tcl
+2026-08-17 13:20:29,997 - ai_analysis - WARNING - AI分析返回失败: test_OSPF_20_1_5_5_T127_P139625_1.py
+2026-08-17 13:20:30,109 - ai_analysis - INFO - 从ITC API获取日志: test_Multicast-VPN_20_1_6_23_T85_P23125_1_1_1.py
+2026-08-17 13:20:30,337 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Multicast-VPN_20_1_6_23_T85_P23125_1_1_1.py
+2026-08-17 13:20:33,257 - ai_analysis - WARNING - AI分析返回失败: test_SRv6_TE_Policy_20_1_5_49_T127_P143039_1_1_1.py
+2026-08-17 13:20:33,374 - ai_analysis - INFO - 从ITC API获取日志: test_BGP_20_1_5_9_T127_P86152_1_1_3.py
+2026-08-17 13:20:33,744 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BGP_20_1_5_9_T127_P86152_1_1_3.py
+2026-08-17 13:20:34,328 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.16_2.tcl
+2026-08-17 13:20:34,362 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.17_2.tcl
+2026-08-17 13:20:34,500 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.17_2.tcl
+2026-08-17 13:21:04,398 - ai_analysis - WARNING - AI分析返回失败: test_Multicast-VPN_20_1_6_23_T85_P23125_1_1_1.py
+2026-08-17 13:21:04,476 - ai_analysis - INFO - 从ITC API获取日志: IGMPv1&v2_20.1.6.3.2.3.1_1_1_1.tcl
+2026-08-17 13:21:04,643 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IGMPv1&v2_20.1.6.3.2.3.1_1_1_1.tcl
+2026-08-17 13:21:07,793 - ai_analysis - WARNING - AI分析返回失败: test_BGP_20_1_5_9_T127_P86152_1_1_3.py
+2026-08-17 13:21:07,908 - ai_analysis - INFO - 从ITC API获取日志: test_BGP_20_1_5_9_T127_P86147_3_1_1.py
+2026-08-17 13:21:08,510 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BGP_20_1_5_9_T127_P86147_3_1_1.py
+2026-08-17 13:21:08,908 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.17_2.tcl
+2026-08-17 13:21:08,941 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.18_2.tcl
+2026-08-17 13:21:09,079 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.18_2.tcl
+2026-08-17 13:21:39,017 - ai_analysis - WARNING - AI分析返回失败: IGMPv1&v2_20.1.6.3.2.3.1_1_1_1.tcl
+2026-08-17 13:21:39,094 - ai_analysis - INFO - 从ITC API获取日志: test_BGP_20_1_5_9_T127_P130208_1_1_1.py
+2026-08-17 13:21:39,398 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BGP_20_1_5_9_T127_P130208_1_1_1.py
+2026-08-17 13:21:42,733 - ai_analysis - WARNING - AI分析返回失败: test_BGP_20_1_5_9_T127_P86147_3_1_1.py
+2026-08-17 13:21:42,799 - ai_analysis - INFO - 从ITC API获取日志: test_BGP_20_1_5_9_T127_P86147_4_1_1.py
+2026-08-17 13:21:43,434 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BGP_20_1_5_9_T127_P86147_4_1_1.py
+2026-08-17 13:21:43,571 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.18_2.tcl
+2026-08-17 13:21:43,605 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.1_2.tcl
+2026-08-17 13:21:43,763 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.1_2.tcl
+2026-08-17 13:22:13,931 - ai_analysis - WARNING - AI分析返回失败: test_BGP_20_1_5_9_T127_P130208_1_1_1.py
+2026-08-17 13:22:13,977 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_40_01_02_01_T85_P47189_3_0_5.py
+2026-08-17 13:22:14,187 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_40_01_02_01_T85_P47189_3_0_5.py
+2026-08-17 13:22:17,762 - ai_analysis - WARNING - AI分析返回失败: test_BGP_20_1_5_9_T127_P86147_4_1_1.py
+2026-08-17 13:22:17,865 - ai_analysis - INFO - 从ITC API获取日志: test_BGP_30_1_5_09_T127_P166643_1_1_1.py
+2026-08-17 13:22:17,992 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BGP_30_1_5_09_T127_P166643_1_1_1.py
+2026-08-17 13:22:18,330 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.1_2.tcl
+2026-08-17 13:22:18,365 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.2_2.tcl
+2026-08-17 13:22:18,473 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.2_2.tcl
+2026-08-17 13:22:48,624 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_40_01_02_01_T85_P47189_3_0_5.py
+2026-08-17 13:22:48,671 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_04_127_01_1_1_1.py
+2026-08-17 13:22:48,813 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_04_127_01_1_1_1.py
+2026-08-17 13:22:53,028 - ai_analysis - WARNING - AI分析返回失败: test_BGP_30_1_5_09_T127_P166643_1_1_1.py
+2026-08-17 13:22:53,145 - ai_analysis - INFO - 从ITC API获取日志: test_Multicast-VPN_20_1_6_23_T85_P27867_1_1_101.py
+2026-08-17 13:22:53,149 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.2_2.tcl
+2026-08-17 13:22:53,183 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.3_2.tcl
+2026-08-17 13:22:53,303 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.3_2.tcl
+2026-08-17 13:22:53,426 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Multicast-VPN_20_1_6_23_T85_P27867_1_1_101.py
+2026-08-17 13:23:23,374 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_04_127_01_1_1_1.py
+2026-08-17 13:23:23,433 - ai_analysis - INFO - 从ITC API获取日志: test_macauth_1_8_1_2.py
+2026-08-17 13:23:23,523 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_macauth_1_8_1_2.py
+2026-08-17 13:23:27,826 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.3_2.tcl
+2026-08-17 13:23:27,859 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.4_2.tcl
+2026-08-17 13:23:27,981 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.4_2.tcl
+2026-08-17 13:23:28,076 - ai_analysis - WARNING - AI分析返回失败: test_Multicast-VPN_20_1_6_23_T85_P27867_1_1_101.py
+2026-08-17 13:23:28,145 - ai_analysis - INFO - 从ITC API获取日志: EoGre_20.1.4.3.2.1_1_1.tcl
+2026-08-17 13:23:28,311 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: EoGre_20.1.4.3.2.1_1_1.tcl
+2026-08-17 13:23:57,620 - ai_analysis - WARNING - AI分析返回失败: test_macauth_1_8_1_2.py
+2026-08-17 13:23:57,664 - ai_analysis - INFO - 从ITC API获取日志: test_portal_T85_P49412_1.py
+2026-08-17 13:23:57,927 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_portal_T85_P49412_1.py
+2026-08-17 13:24:02,166 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.4_2.tcl
+2026-08-17 13:24:02,210 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.5_2.tcl
+2026-08-17 13:24:02,328 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.5_2.tcl
+2026-08-17 13:24:02,633 - ai_analysis - WARNING - AI分析返回失败: EoGre_20.1.4.3.2.1_1_1.tcl
+2026-08-17 13:24:02,771 - ai_analysis - INFO - 从ITC API获取日志: ADVPN_20.1.11.46.2.3.1.2_1_1_4.tcl
+2026-08-17 13:24:02,889 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ADVPN_20.1.11.46.2.3.1.2_1_1_4.tcl
+2026-08-17 13:24:32,311 - ai_analysis - WARNING - AI分析返回失败: test_portal_T85_P49412_1.py
+2026-08-17 13:24:32,365 - ai_analysis - INFO - 从ITC API获取日志: NetStream_20.1.13.36.2.18.13_1_1_1_3.tcl
+2026-08-17 13:24:32,573 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NetStream_20.1.13.36.2.18.13_1_1_1_3.tcl
+2026-08-17 13:24:36,809 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.5_2.tcl
+2026-08-17 13:24:36,843 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.6_2.tcl
+2026-08-17 13:24:36,961 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.6_2.tcl
+2026-08-17 13:24:37,043 - ai_analysis - WARNING - AI分析返回失败: ADVPN_20.1.11.46.2.3.1.2_1_1_4.tcl
+2026-08-17 13:24:37,128 - ai_analysis - INFO - 从ITC API获取日志: ADVPN_20.1.11.46.2.3.1.4_1_1_4.tcl
+2026-08-17 13:24:37,233 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ADVPN_20.1.11.46.2.3.1.4_1_1_4.tcl
+2026-08-17 13:25:06,640 - ai_analysis - WARNING - AI分析返回失败: NetStream_20.1.13.36.2.18.13_1_1_1_3.tcl
+2026-08-17 13:25:06,710 - ai_analysis - INFO - 从ITC API获取日志: IPSec-IKE_20.1.11.33.2.1.2.2_2_1_39.tcl
+2026-08-17 13:25:06,713 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPSec-IKE_20.1.11.33.2.1.2.2_2_1_39.tcl
+2026-08-17 13:25:11,273 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.6_2.tcl
+2026-08-17 13:25:11,305 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.8_2.tcl
+2026-08-17 13:25:11,468 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.8_2.tcl
+2026-08-17 13:25:11,703 - ai_analysis - WARNING - AI分析返回失败: ADVPN_20.1.11.46.2.3.1.4_1_1_4.tcl
+2026-08-17 13:25:11,737 - ai_analysis - INFO - 从ITC API获取日志: ADVPN_20.1.11.46.2.3.2.2_1_1_4.tcl
+2026-08-17 13:25:11,865 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ADVPN_20.1.11.46.2.3.2.2_1_1_4.tcl
+2026-08-17 13:25:41,242 - ai_analysis - WARNING - AI分析返回失败: IPSec-IKE_20.1.11.33.2.1.2.2_2_1_39.tcl
+2026-08-17 13:25:41,301 - ai_analysis - INFO - 从ITC API获取日志: test_ETHARP_40_3_1_1_T166_P15741_1.py
+2026-08-17 13:25:41,471 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ETHARP_40_3_1_1_T166_P15741_1.py
+2026-08-17 13:25:46,073 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.8_2.tcl
+2026-08-17 13:25:46,108 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.9_2.tcl
+2026-08-17 13:25:46,259 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.9_2.tcl
+2026-08-17 13:25:46,498 - ai_analysis - WARNING - AI分析返回失败: ADVPN_20.1.11.46.2.3.2.2_1_1_4.tcl
+2026-08-17 13:25:46,531 - ai_analysis - INFO - 从ITC API获取日志: ADVPN_20.1.11.46.2.3.2.4_1_1_4.tcl
+2026-08-17 13:25:46,660 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ADVPN_20.1.11.46.2.3.2.4_1_1_4.tcl
+2026-08-17 13:26:16,354 - ai_analysis - WARNING - AI分析返回失败: test_ETHARP_40_3_1_1_T166_P15741_1.py
+2026-08-17 13:26:16,433 - ai_analysis - INFO - 从ITC API获取日志: test_EVPN_20_1_10_21_T127_P138901_1_1_1.py
+2026-08-17 13:26:16,577 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_EVPN_20_1_10_21_T127_P138901_1_1_1.py
+2026-08-17 13:26:21,134 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.9_2.tcl
+2026-08-17 13:26:21,167 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.6_merge_15.tcl
+2026-08-17 13:26:21,249 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.6_merge_15.tcl
+2026-08-17 13:26:21,383 - ai_analysis - WARNING - AI分析返回失败: ADVPN_20.1.11.46.2.3.2.4_1_1_4.tcl
+2026-08-17 13:26:21,417 - ai_analysis - INFO - 从ITC API获取日志: ADVPN_20.1.11.46.2.3.7.2_1_1_4.tcl
+2026-08-17 13:26:21,546 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ADVPN_20.1.11.46.2.3.7.2_1_1_4.tcl
+2026-08-17 13:26:50,846 - ai_analysis - WARNING - AI分析返回失败: test_EVPN_20_1_10_21_T127_P138901_1_1_1.py
+2026-08-17 13:26:50,890 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_04_138_01_1_1_1.py
+2026-08-17 13:26:51,063 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_04_138_01_1_1_1.py
+2026-08-17 13:26:55,952 - ai_analysis - WARNING - AI分析返回失败: ADVPN_20.1.11.46.2.3.7.2_1_1_4.tcl
+2026-08-17 13:26:56,017 - ai_analysis - INFO - 从ITC API获取日志: ADVPN_20.1.11.46.2.3.7.4_1_1_4.tcl
+2026-08-17 13:26:56,130 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ADVPN_20.1.11.46.2.3.7.4_1_1_4.tcl
+2026-08-17 13:26:56,187 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.6_merge_15.tcl
+2026-08-17 13:26:56,228 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.7_merge_21.tcl
+2026-08-17 13:26:56,459 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.7_merge_21.tcl
+2026-08-17 13:27:26,096 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_04_138_01_1_1_1.py
+2026-08-17 13:27:26,151 - ai_analysis - INFO - 从ITC API获取日志: test_BGP_IP46_40_01_01_02_T85_P50759_3_0_1.py
+2026-08-17 13:27:26,321 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BGP_IP46_40_01_01_02_T85_P50759_3_0_1.py
+2026-08-17 13:27:30,127 - ai_analysis - WARNING - AI分析返回失败: ADVPN_20.1.11.46.2.3.7.4_1_1_4.tcl
+2026-08-17 13:27:30,186 - ai_analysis - INFO - 从ITC API获取日志: ADVPN_20.1.11.46.2.3.7.6_1_1_4.tcl
+2026-08-17 13:27:30,296 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ADVPN_20.1.11.46.2.3.7.6_1_1_4.tcl
+2026-08-17 13:27:30,898 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.7_merge_21.tcl
+2026-08-17 13:27:30,930 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.8_merge_2.tcl
+2026-08-17 13:27:31,036 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.8_merge_2.tcl
+2026-08-17 13:28:00,846 - ai_analysis - WARNING - AI分析返回失败: test_BGP_IP46_40_01_01_02_T85_P50759_3_0_1.py
+2026-08-17 13:28:00,902 - ai_analysis - INFO - 从ITC API获取日志: test_MAC_AddressManagement_20_1_3_3_T127_P117962_1_11_1.py
+2026-08-17 13:28:01,000 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_MAC_AddressManagement_20_1_3_3_T127_P117962_1_11_1.py
+2026-08-17 13:28:04,695 - ai_analysis - WARNING - AI分析返回失败: ADVPN_20.1.11.46.2.3.7.6_1_1_4.tcl
+2026-08-17 13:28:04,744 - ai_analysis - INFO - 从ITC API获取日志: ADVPN_20.1.11.46.2.3.7.8_1_1_4.tcl
+2026-08-17 13:28:04,872 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ADVPN_20.1.11.46.2.3.7.8_1_1_4.tcl
+2026-08-17 13:28:05,639 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.8_merge_2.tcl
+2026-08-17 13:28:05,672 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27_2.6.11.2_robot_2.tcl
+2026-08-17 13:28:05,823 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27_2.6.11.2_robot_2.tcl
+2026-08-17 13:28:35,399 - ai_analysis - WARNING - AI分析返回失败: test_MAC_AddressManagement_20_1_3_3_T127_P117962_1_11_1.py
+2026-08-17 13:28:35,451 - ai_analysis - INFO - 从ITC API获取日志: IPv6-DNS_20_1_7_25_7_1_1_1_1_1_5_12.tcl
+2026-08-17 13:28:35,453 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPv6-DNS_20_1_7_25_7_1_1_1_1_1_5_12.tcl
+2026-08-17 13:28:39,938 - ai_analysis - WARNING - AI分析返回失败: ADVPN_20.1.11.46.2.3.7.8_1_1_4.tcl
+2026-08-17 13:28:40,016 - ai_analysis - INFO - 从ITC API获取日志: test_GRE_20_1_11_41_1_1_1_3_1_1_7_1.py
+2026-08-17 13:28:40,159 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_GRE_20_1_11_41_1_1_1_3_1_1_7_1.py
+2026-08-17 13:28:40,499 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27_2.6.11.2_robot_2.tcl
+2026-08-17 13:28:40,531 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27_2.6.11.3_robot_2.tcl
+2026-08-17 13:28:40,645 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27_2.6.11.3_robot_2.tcl
+2026-08-17 13:29:10,405 - ai_analysis - WARNING - AI分析返回失败: IPv6-DNS_20_1_7_25_7_1_1_1_1_1_5_12.tcl
+2026-08-17 13:29:10,456 - ai_analysis - INFO - 从ITC API获取日志: test_OSPFv3_T85_P48480_1.py
+2026-08-17 13:29:10,718 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_OSPFv3_T85_P48480_1.py
+2026-08-17 13:29:14,922 - ai_analysis - WARNING - AI分析返回失败: test_GRE_20_1_11_41_1_1_1_3_1_1_7_1.py
+2026-08-17 13:29:14,995 - ai_analysis - INFO - 从ITC API获取日志: IP-Basic_20.1.7.4.2.6.6.3_1_1_1.tcl
+2026-08-17 13:29:15,102 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IP-Basic_20.1.7.4.2.6.6.3_1_1_1.tcl
+2026-08-17 13:29:15,320 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27_2.6.11.3_robot_2.tcl
+2026-08-17 13:29:15,368 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.10.2_49.tcl
+2026-08-17 13:29:15,533 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.10.2_49.tcl
+2026-08-17 13:29:44,476 - ai_analysis - WARNING - AI分析返回失败: test_OSPFv3_T85_P48480_1.py
+2026-08-17 13:29:44,509 - ai_analysis - INFO - 从ITC API获取日志: IPv6_DNS_20.1.7.25.2.23.9_1_1_12.tcl
+2026-08-17 13:29:44,512 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPv6_DNS_20.1.7.25.2.23.9_1_1_12.tcl
+2026-08-17 13:29:49,657 - ai_analysis - WARNING - AI分析返回失败: IP-Basic_20.1.7.4.2.6.6.3_1_1_1.tcl
+2026-08-17 13:29:49,726 - ai_analysis - INFO - 从ITC API获取日志: test_IP-Basic_20_1_7_4_T127_P140681_1_1_1.py
+2026-08-17 13:29:49,895 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IP-Basic_20_1_7_4_T127_P140681_1_1_1.py
+2026-08-17 13:29:49,912 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.10.2_49.tcl
+2026-08-17 13:29:49,945 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.2.1_46.tcl
+2026-08-17 13:29:50,256 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.2.1_46.tcl
+2026-08-17 13:30:18,858 - ai_analysis - WARNING - AI分析返回失败: IPv6_DNS_20.1.7.25.2.23.9_1_1_12.tcl
+2026-08-17 13:30:18,904 - ai_analysis - INFO - 从ITC API获取日志: test_OSPF_20_1_5_5_3_3_3_11_1_1_3.py
+2026-08-17 13:30:19,049 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_OSPF_20_1_5_5_3_3_3_11_1_1_3.py
+2026-08-17 13:30:24,887 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.2.1_46.tcl
+2026-08-17 13:30:24,920 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.2.2_46.tcl
+2026-08-17 13:30:25,046 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.2.2_46.tcl
+2026-08-17 13:30:25,107 - ai_analysis - WARNING - AI分析返回失败: test_IP-Basic_20_1_7_4_T127_P140681_1_1_1.py
+2026-08-17 13:30:25,175 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_1_4_1.py
+2026-08-17 13:30:25,301 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_1_4_1.py
+2026-08-17 13:30:54,017 - ai_analysis - WARNING - AI分析返回失败: test_OSPF_20_1_5_5_3_3_3_11_1_1_3.py
+2026-08-17 13:30:54,070 - ai_analysis - INFO - 从ITC API获取日志: PIM-SSM_30.1.6.15.2.1.1_1_1_2.tcl
+2026-08-17 13:30:54,274 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: PIM-SSM_30.1.6.15.2.1.1_1_1_2.tcl
+2026-08-17 13:31:00,143 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.2.2_46.tcl
+2026-08-17 13:31:00,175 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.2.3_46.tcl
+2026-08-17 13:31:00,462 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.2.3_46.tcl
+2026-08-17 13:31:00,468 - ai_analysis - WARNING - AI分析返回失败: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_1_4_1.py
+2026-08-17 13:31:00,517 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_1_6_1.py
+2026-08-17 13:31:00,640 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_1_6_1.py
+2026-08-17 13:31:29,097 - ai_analysis - WARNING - AI分析返回失败: PIM-SSM_30.1.6.15.2.1.1_1_1_2.tcl
+2026-08-17 13:31:29,144 - ai_analysis - INFO - 从ITC API获取日志: test_macauth_1_67_1_9.py
+2026-08-17 13:31:29,224 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_macauth_1_67_1_9.py
+2026-08-17 13:31:35,226 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.2.3_46.tcl
+2026-08-17 13:31:35,258 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.2.4_46.tcl
+2026-08-17 13:31:35,346 - ai_analysis - WARNING - AI分析返回失败: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_1_6_1.py
+2026-08-17 13:31:35,397 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_11_1.py
+2026-08-17 13:31:35,517 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_11_1.py
+2026-08-17 13:31:35,601 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.2.4_46.tcl
+2026-08-17 13:32:03,718 - ai_analysis - WARNING - AI分析返回失败: test_macauth_1_67_1_9.py
+2026-08-17 13:32:03,807 - ai_analysis - INFO - 从ITC API获取日志: test_SRV6-VPLS_30_1_10_26_T85_P28416_8_3_1.py
+2026-08-17 13:32:04,609 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRV6-VPLS_30_1_10_26_T85_P28416_8_3_1.py
+2026-08-17 13:32:10,156 - ai_analysis - WARNING - AI分析返回失败: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_11_1.py
+2026-08-17 13:32:10,202 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_4_1.py
+2026-08-17 13:32:10,353 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_4_1.py
+2026-08-17 13:32:10,416 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.2.4_46.tcl
+2026-08-17 13:32:10,451 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.2.5_46.tcl
+2026-08-17 13:32:10,747 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.2.5_46.tcl
+2026-08-17 13:32:39,311 - ai_analysis - WARNING - AI分析返回失败: test_SRV6-VPLS_30_1_10_26_T85_P28416_8_3_1.py
+2026-08-17 13:32:39,375 - ai_analysis - INFO - 从ITC API获取日志: IGMP-Snooping_20.1.6.1.2.2.2_1_1_15.tcl
+2026-08-17 13:32:39,633 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IGMP-Snooping_20.1.6.1.2.2.2_1_1_15.tcl
+2026-08-17 13:32:44,674 - ai_analysis - WARNING - AI分析返回失败: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_4_1.py
+2026-08-17 13:32:44,707 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_7_1.py
+2026-08-17 13:32:44,806 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.2.5_46.tcl
+2026-08-17 13:32:44,842 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_7_1.py
+2026-08-17 13:32:44,843 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.2.6_46.tcl
+2026-08-17 13:32:45,114 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.2.6_46.tcl
+2026-08-17 13:33:14,223 - ai_analysis - WARNING - AI分析返回失败: IGMP-Snooping_20.1.6.1.2.2.2_1_1_15.tcl
+2026-08-17 13:33:14,260 - ai_analysis - INFO - 从ITC API获取日志: test_AAA_T85_P48221_1.py
+2026-08-17 13:33:14,352 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_AAA_T85_P48221_1.py
+2026-08-17 13:33:19,585 - ai_analysis - WARNING - AI分析返回失败: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_7_1.py
+2026-08-17 13:33:19,714 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.2.6_46.tcl
+2026-08-17 13:33:19,724 - ai_analysis - INFO - 从ITC API获取日志: ACL_20.1.11.1_advance-ipAddr&timerange_1_1_1.tcl
+2026-08-17 13:33:19,748 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.2.7_46.tcl
+2026-08-17 13:33:19,859 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ACL_20.1.11.1_advance-ipAddr&timerange_1_1_1.tcl
+2026-08-17 13:33:19,902 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.2.7_46.tcl
+2026-08-17 13:33:48,511 - ai_analysis - WARNING - AI分析返回失败: test_AAA_T85_P48221_1.py
+2026-08-17 13:33:48,568 - ai_analysis - INFO - 从ITC API获取日志: test_IPv6-DNS-Client_20_1_7_24_2_4_1_1.py
+2026-08-17 13:33:48,715 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPv6-DNS-Client_20_1_7_24_2_4_1_1.py
+2026-08-17 13:33:54,536 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.2.7_46.tcl
+2026-08-17 13:33:54,571 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.2.8_46.tcl
+2026-08-17 13:33:54,686 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.2.8_46.tcl
+2026-08-17 13:33:54,777 - ai_analysis - WARNING - AI分析返回失败: ACL_20.1.11.1_advance-ipAddr&timerange_1_1_1.tcl
+2026-08-17 13:33:54,890 - ai_analysis - INFO - 从ITC API获取日志: User-Profile_20.1.11.70_Sdwan-Profile_1_1_5.tcl
+2026-08-17 13:33:55,048 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: User-Profile_20.1.11.70_Sdwan-Profile_1_1_5.tcl
+2026-08-17 13:34:23,783 - ai_analysis - WARNING - AI分析返回失败: test_IPv6-DNS-Client_20_1_7_24_2_4_1_1.py
+2026-08-17 13:34:23,845 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P47458_4_15_1.py
+2026-08-17 13:34:23,924 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P47458_4_15_1.py
+2026-08-17 13:34:29,741 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.2.8_46.tcl
+2026-08-17 13:34:29,773 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.3.1_48.tcl
+2026-08-17 13:34:29,927 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.3.1_48.tcl
+2026-08-17 13:34:29,945 - ai_analysis - WARNING - AI分析返回失败: User-Profile_20.1.11.70_Sdwan-Profile_1_1_5.tcl
+2026-08-17 13:34:29,993 - ai_analysis - INFO - 从ITC API获取日志: User-Profile_20.1.11.70_Sdwan-Tunnel-Qos_1_1_5.tcl
+2026-08-17 13:34:30,145 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: User-Profile_20.1.11.70_Sdwan-Tunnel-Qos_1_1_5.tcl
+2026-08-17 13:34:58,955 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P47458_4_15_1.py
+2026-08-17 13:34:58,997 - ai_analysis - INFO - 从ITC API获取日志: test_IPv6_NeighbourDiscovery_20_1_9_5_T127_P164524_1.py
+2026-08-17 13:34:59,137 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPv6_NeighbourDiscovery_20_1_9_5_T127_P164524_1.py
+2026-08-17 13:35:04,706 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.3.1_48.tcl
+2026-08-17 13:35:04,740 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.3.3_48.tcl
+2026-08-17 13:35:04,875 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.3.3_48.tcl
+2026-08-17 13:35:05,175 - ai_analysis - WARNING - AI分析返回失败: User-Profile_20.1.11.70_Sdwan-Tunnel-Qos_1_1_5.tcl
+2026-08-17 13:35:05,230 - ai_analysis - INFO - 从ITC API获取日志: Port-Mirroring_20.1.12.41_1_1_1.tcl
+2026-08-17 13:35:05,351 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: Port-Mirroring_20.1.12.41_1_1_1.tcl
+2026-08-17 13:35:33,452 - ai_analysis - WARNING - AI分析返回失败: test_IPv6_NeighbourDiscovery_20_1_9_5_T127_P164524_1.py
+2026-08-17 13:35:33,541 - ai_analysis - INFO - 从ITC API获取日志: test_EVPN_20_1_10_21_1_1_1_3_1_1_6_1_1_1.py
+2026-08-17 13:35:33,698 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_EVPN_20_1_10_21_1_1_1_3_1_1_6_1_1_1.py
+2026-08-17 13:35:39,310 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.3.3_48.tcl
+2026-08-17 13:35:39,344 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.3.4_48.tcl
+2026-08-17 13:35:39,482 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.3.4_48.tcl
+2026-08-17 13:35:40,071 - ai_analysis - WARNING - AI分析返回失败: Port-Mirroring_20.1.12.41_1_1_1.tcl
+2026-08-17 13:35:40,134 - ai_analysis - INFO - 从ITC API获取日志: Port-Mirroring_20.1.12.41_extension_1_1_5.tcl
+2026-08-17 13:35:40,271 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: Port-Mirroring_20.1.12.41_extension_1_1_5.tcl
+2026-08-17 13:36:08,147 - ai_analysis - WARNING - AI分析返回失败: test_EVPN_20_1_10_21_1_1_1_3_1_1_6_1_1_1.py
+2026-08-17 13:36:08,188 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P51908_1_1_1.py
+2026-08-17 13:36:08,315 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P51908_1_1_1.py
+2026-08-17 13:36:14,068 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.3.4_48.tcl
+2026-08-17 13:36:14,102 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.3.5_48.tcl
+2026-08-17 13:36:14,235 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.3.5_48.tcl
+2026-08-17 13:36:15,225 - ai_analysis - WARNING - AI分析返回失败: Port-Mirroring_20.1.12.41_extension_1_1_5.tcl
+2026-08-17 13:36:15,329 - ai_analysis - INFO - 从ITC API获取日志: test_S-QoS-WRED_20_1_13_15_T127_P81900_1_1_1.py
+2026-08-17 13:36:15,460 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_S-QoS-WRED_20_1_13_15_T127_P81900_1_1_1.py
+2026-08-17 13:36:42,692 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P51908_1_1_1.py
+2026-08-17 13:36:42,741 - ai_analysis - INFO - 从ITC API获取日志: test_PIM-SMv2_20_1_6_13_T166_P52333 _1_1_201.py
+2026-08-17 13:36:42,814 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PIM-SMv2_20_1_6_13_T166_P52333 _1_1_201.py
+2026-08-17 13:36:48,681 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.3.5_48.tcl
+2026-08-17 13:36:48,713 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.3.6_48.tcl
+2026-08-17 13:36:49,160 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.3.6_48.tcl
+2026-08-17 13:36:50,007 - ai_analysis - WARNING - AI分析返回失败: test_S-QoS-WRED_20_1_13_15_T127_P81900_1_1_1.py
+2026-08-17 13:36:50,087 - ai_analysis - INFO - 从ITC API获取日志: test_IPv6-DNS-Client_20_1_7_25_2_16_17_1_1_1.py
+2026-08-17 13:36:50,225 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPv6-DNS-Client_20_1_7_25_2_16_17_1_1_1.py
+2026-08-17 13:37:17,823 - ai_analysis - WARNING - AI分析返回失败: test_PIM-SMv2_20_1_6_13_T166_P52333 _1_1_201.py
+2026-08-17 13:37:17,865 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P51995_1_1_1.py
+2026-08-17 13:37:18,097 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P51995_1_1_1.py
+2026-08-17 13:37:23,889 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.3.6_48.tcl
+2026-08-17 13:37:23,922 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.5.1_44.tcl
+2026-08-17 13:37:24,061 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.5.1_44.tcl
+2026-08-17 13:37:25,245 - ai_analysis - WARNING - AI分析返回失败: test_IPv6-DNS-Client_20_1_7_25_2_16_17_1_1_1.py
+2026-08-17 13:37:25,358 - ai_analysis - INFO - 从ITC API获取日志: test_SRV6_VPLS_20_1_10_26_T127_P186562_1_1_1.py
+2026-08-17 13:37:25,546 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRV6_VPLS_20_1_10_26_T127_P186562_1_1_1.py
+2026-08-17 13:37:52,862 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P51995_1_1_1.py
+2026-08-17 13:37:52,911 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_04_170_01_1_1_1.py
+2026-08-17 13:37:53,096 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_04_170_01_1_1_1.py
+2026-08-17 13:37:58,167 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.5.1_44.tcl
+2026-08-17 13:37:58,208 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.5.8_44.tcl
+2026-08-17 13:37:58,358 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.5.8_44.tcl
+2026-08-17 13:37:59,680 - ai_analysis - WARNING - AI分析返回失败: test_SRV6_VPLS_20_1_10_26_T127_P186562_1_1_1.py
+2026-08-17 13:37:59,792 - ai_analysis - INFO - 从ITC API获取日志: test_ACL_20_1_11_1_T127_P139304_1_1_1.py
+2026-08-17 13:38:00,008 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ACL_20_1_11_1_T127_P139304_1_1_1.py
+2026-08-17 13:38:27,240 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_04_170_01_1_1_1.py
+2026-08-17 13:38:27,291 - ai_analysis - INFO - 从ITC API获取日志: DNS_20.1.7.24.2.3.1.11_1_1_10.tcl
+2026-08-17 13:38:27,292 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: DNS_20.1.7.24.2.3.1.11_1_1_10.tcl
+2026-08-17 13:38:32,296 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.5.8_44.tcl
+2026-08-17 13:38:32,329 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.6.2_45.tcl
+2026-08-17 13:38:32,489 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.6.2_45.tcl
+2026-08-17 13:38:34,361 - ai_analysis - WARNING - AI分析返回失败: test_ACL_20_1_11_1_T127_P139304_1_1_1.py
+2026-08-17 13:38:34,477 - ai_analysis - INFO - 从ITC API获取日志: test_MAC_AddressManagement_20_1_3_3_T127_P117945_1_1_1.py
+2026-08-17 13:38:34,656 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_MAC_AddressManagement_20_1_3_3_T127_P117945_1_1_1.py
+2026-08-17 13:39:02,177 - ai_analysis - WARNING - AI分析返回失败: DNS_20.1.7.24.2.3.1.11_1_1_10.tcl
+2026-08-17 13:39:02,245 - ai_analysis - INFO - 从ITC API获取日志: test_MAC_AddressManagement_20_5_2_1_T85_P48663_1_1_1.py
+2026-08-17 13:39:02,317 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_MAC_AddressManagement_20_5_2_1_T85_P48663_1_1_1.py
+2026-08-17 13:39:07,333 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.6.2_45.tcl
+2026-08-17 13:39:07,366 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.6.4_45.tcl
+2026-08-17 13:39:07,502 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.6.4_45.tcl
+2026-08-17 13:39:08,986 - ai_analysis - WARNING - AI分析返回失败: test_MAC_AddressManagement_20_1_3_3_T127_P117945_1_1_1.py
+2026-08-17 13:39:09,080 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defence_20_1_11_12_T127_P208395_1_1_1.py
+2026-08-17 13:39:09,160 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defence_20_1_11_12_T127_P208395_1_1_1.py
+2026-08-17 13:39:36,814 - ai_analysis - WARNING - AI分析返回失败: test_MAC_AddressManagement_20_5_2_1_T85_P48663_1_1_1.py
+2026-08-17 13:39:36,908 - ai_analysis - INFO - 从ITC API获取日志: test_ISISv6-SRv6_20_1_5_53_T127_P132363_1_1_1.py
+2026-08-17 13:39:37,081 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISISv6-SRv6_20_1_5_53_T127_P132363_1_1_1.py
+2026-08-17 13:39:42,449 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.6.4_45.tcl
+2026-08-17 13:39:42,485 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.6.5_45.tcl
+2026-08-17 13:39:42,598 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.6.5_45.tcl
+2026-08-17 13:39:43,708 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defence_20_1_11_12_T127_P208395_1_1_1.py
+2026-08-17 13:39:43,793 - ai_analysis - INFO - 从ITC API获取日志: test_Session_T127_P213021_1_1_1.py
+2026-08-17 13:39:43,956 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Session_T127_P213021_1_1_1.py
+2026-08-17 13:40:12,017 - ai_analysis - WARNING - AI分析返回失败: test_ISISv6-SRv6_20_1_5_53_T127_P132363_1_1_1.py
+2026-08-17 13:40:12,063 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P51950_1_1_1.py
+2026-08-17 13:40:12,255 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P51950_1_1_1.py
+2026-08-17 13:40:17,052 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.6.5_45.tcl
+2026-08-17 13:40:17,086 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.6.6_45.tcl
+2026-08-17 13:40:17,197 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.6.6_45.tcl
+2026-08-17 13:40:18,666 - ai_analysis - WARNING - AI分析返回失败: test_Session_T127_P213021_1_1_1.py
+2026-08-17 13:40:18,714 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P182663_1_1_32.py
+2026-08-17 13:40:18,819 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P182663_1_1_32.py
+2026-08-17 13:40:46,363 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P51950_1_1_1.py
+2026-08-17 13:40:46,421 - ai_analysis - INFO - 从ITC API获取日志: test_MPLS-TE_20_1_10_12_T127_P143196_1_1_1.py
+2026-08-17 13:40:46,508 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_MPLS-TE_20_1_10_12_T127_P143196_1_1_1.py
+2026-08-17 13:40:51,550 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.6.6_45.tcl
+2026-08-17 13:40:51,584 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.6.7_45.tcl
+2026-08-17 13:40:51,727 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.6.7_45.tcl
+2026-08-17 13:40:53,167 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P182663_1_1_32.py
+2026-08-17 13:40:53,277 - ai_analysis - INFO - 从ITC API获取日志: test_Security_Policy_20_1_11_72_T166_P70585_1_1_1.py
+2026-08-17 13:40:53,452 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Security_Policy_20_1_11_72_T166_P70585_1_1_1.py
+2026-08-17 13:41:20,975 - ai_analysis - WARNING - AI分析返回失败: test_MPLS-TE_20_1_10_12_T127_P143196_1_1_1.py
+2026-08-17 13:41:21,038 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P48617_6_14_1.py
+2026-08-17 13:41:21,114 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P48617_6_14_1.py
+2026-08-17 13:41:26,178 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.6.7_45.tcl
+2026-08-17 13:41:26,212 - ai_analysis - INFO - 从ITC API获取日志: NQA_Twamp_30.2.28.9.2_47.tcl
+2026-08-17 13:41:26,666 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_Twamp_30.2.28.9.2_47.tcl
+2026-08-17 13:41:27,938 - ai_analysis - WARNING - AI分析返回失败: test_Security_Policy_20_1_11_72_T166_P70585_1_1_1.py
+2026-08-17 13:41:27,989 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214428_1_1_40.py
+2026-08-17 13:41:28,162 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214428_1_1_40.py
+2026-08-17 13:41:56,420 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P48617_6_14_1.py
+2026-08-17 13:41:56,499 - ai_analysis - INFO - 从ITC API获取日志: MAC-AddressManagement_20.1.3.3.2.1.13_1_1_1.tcl
+2026-08-17 13:41:56,501 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: MAC-AddressManagement_20.1.3.3.2.1.13_1_1_1.tcl
+2026-08-17 13:42:01,983 - ai_analysis - WARNING - AI分析返回失败: NQA_Twamp_30.2.28.9.2_47.tcl
+2026-08-17 13:42:02,049 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.1.1_1.tcl
+2026-08-17 13:42:02,238 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.1.1_1.tcl
+2026-08-17 13:42:02,756 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214428_1_1_40.py
+2026-08-17 13:42:02,831 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214383_1_1_40.py
+2026-08-17 13:42:03,017 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214383_1_1_40.py
+2026-08-17 13:42:30,965 - ai_analysis - WARNING - AI分析返回失败: MAC-AddressManagement_20.1.3.3.2.1.13_1_1_1.tcl
+2026-08-17 13:42:31,010 - ai_analysis - INFO - 从ITC API获取日志: test_macauth_1_68_1_27.py
+2026-08-17 13:42:31,087 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_macauth_1_68_1_27.py
+2026-08-17 13:42:37,349 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214383_1_1_40.py
+2026-08-17 13:42:37,406 - ai_analysis - INFO - 从ITC API获取日志: test_Security_Policy_20_1_11_72_T166_P70791_1_1_1.py
+2026-08-17 13:42:37,562 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.1.1_1.tcl
+2026-08-17 13:42:37,595 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.1.2_1.tcl
+2026-08-17 13:42:37,630 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Security_Policy_20_1_11_72_T166_P70791_1_1_1.py
+2026-08-17 13:42:37,704 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.1.2_1.tcl
+2026-08-17 13:43:05,596 - ai_analysis - WARNING - AI分析返回失败: test_macauth_1_68_1_27.py
+2026-08-17 13:43:05,661 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_5_1.py
+2026-08-17 13:43:05,850 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_5_1.py
+2026-08-17 13:43:12,257 - ai_analysis - WARNING - AI分析返回失败: test_Security_Policy_20_1_11_72_T166_P70791_1_1_1.py
+2026-08-17 13:43:12,332 - ai_analysis - INFO - 从ITC API获取日志: test_AV_T127_P193892_1_1_28.py
+2026-08-17 13:43:12,460 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_AV_T127_P193892_1_1_28.py
+2026-08-17 13:43:12,849 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.1.2_1.tcl
+2026-08-17 13:43:12,882 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.1.3_1.tcl
+2026-08-17 13:43:13,041 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.1.3_1.tcl
+2026-08-17 13:43:40,505 - ai_analysis - WARNING - AI分析返回失败: test_SRv6-Forwarding_20_1_9_22_1_1_1_12_2_2_5_1.py
+2026-08-17 13:43:40,581 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P52093_1_1_1.py
+2026-08-17 13:43:40,743 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P52093_1_1_1.py
+2026-08-17 13:43:47,679 - ai_analysis - WARNING - AI分析返回失败: test_AV_T127_P193892_1_1_28.py
+2026-08-17 13:43:47,748 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214381_1_1_40.py
+2026-08-17 13:43:47,901 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214381_1_1_40.py
+2026-08-17 13:43:48,025 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.1.3_1.tcl
+2026-08-17 13:43:48,057 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.1.4_1.tcl
+2026-08-17 13:43:48,229 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.1.4_1.tcl
+2026-08-17 13:44:15,247 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P52093_1_1_1.py
+2026-08-17 13:44:15,287 - ai_analysis - INFO - 从ITC API获取日志: test_SYSLOG_40_04_01_01_01_05_02_14_1_1_2.py
+2026-08-17 13:44:15,645 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SYSLOG_40_04_01_01_01_05_02_14_1_1_2.py
+2026-08-17 13:44:22,340 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214381_1_1_40.py
+2026-08-17 13:44:22,446 - ai_analysis - INFO - 从ITC API获取日志: test_merge_DIM_T127_P183022_1_1_1.py
+2026-08-17 13:44:22,565 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.1.4_1.tcl
+2026-08-17 13:44:22,577 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_merge_DIM_T127_P183022_1_1_1.py
+2026-08-17 13:44:22,598 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.1.5_1.tcl
+2026-08-17 13:44:22,720 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.1.5_1.tcl
+2026-08-17 13:44:51,985 - ai_analysis - WARNING - AI分析返回失败: test_SYSLOG_40_04_01_01_01_05_02_14_1_1_2.py
+2026-08-17 13:44:52,037 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P46579_1_9_1.py
+2026-08-17 13:44:52,157 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P46579_1_9_1.py
+2026-08-17 13:44:57,133 - ai_analysis - WARNING - AI分析返回失败: test_merge_DIM_T127_P183022_1_1_1.py
+2026-08-17 13:44:57,201 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214410_1_1_40.py
+2026-08-17 13:44:57,338 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214410_1_1_40.py
+2026-08-17 13:44:57,397 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.1.5_1.tcl
+2026-08-17 13:44:57,429 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.2.1_1.tcl
+2026-08-17 13:44:57,593 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.2.1_1.tcl
+2026-08-17 13:45:26,535 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P46579_1_9_1.py
+2026-08-17 13:45:26,590 - ai_analysis - INFO - 从ITC API获取日志: Loopback-detection_20.1.3.16.2.3_1_1_2.tcl
+2026-08-17 13:45:26,853 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: Loopback-detection_20.1.3.16.2.3_1_1_2.tcl
+2026-08-17 13:45:31,804 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214410_1_1_40.py
+2026-08-17 13:45:31,928 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_T127_P184395_1_1_1.py
+2026-08-17 13:45:32,099 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_T127_P184395_1_1_1.py
+2026-08-17 13:45:32,242 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.2.1_1.tcl
+2026-08-17 13:45:32,275 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.2.2_1.tcl
+2026-08-17 13:45:32,415 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.2.2_1.tcl
+2026-08-17 13:46:01,414 - ai_analysis - WARNING - AI分析返回失败: Loopback-detection_20.1.3.16.2.3_1_1_2.tcl
+2026-08-17 13:46:01,463 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P49492_5_52_1.py
+2026-08-17 13:46:01,547 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P49492_5_52_1.py
+2026-08-17 13:46:06,943 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_T127_P184395_1_1_1.py
+2026-08-17 13:46:07,038 - ai_analysis - INFO - 从ITC API获取日志: test_Security_Policy_20_1_11_72_T166_P70419_1_1_1.py
+2026-08-17 13:46:07,170 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.2.2_1.tcl
+2026-08-17 13:46:07,203 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.2.3_1.tcl
+2026-08-17 13:46:07,239 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Security_Policy_20_1_11_72_T166_P70419_1_1_1.py
+2026-08-17 13:46:07,351 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.2.3_1.tcl
+2026-08-17 13:46:36,932 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P49492_5_52_1.py
+2026-08-17 13:46:37,228 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P49491_5_51_1.py
+2026-08-17 13:46:37,316 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P49491_5_51_1.py
+2026-08-17 13:46:41,680 - ai_analysis - WARNING - AI分析返回失败: test_Security_Policy_20_1_11_72_T166_P70419_1_1_1.py
+2026-08-17 13:46:41,776 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214441_1_1_40.py
+2026-08-17 13:46:41,809 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.2.3_1.tcl
+2026-08-17 13:46:41,870 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.2.4_1.tcl
+2026-08-17 13:46:41,966 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214441_1_1_40.py
+2026-08-17 13:46:42,090 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.2.4_1.tcl
+2026-08-17 13:47:11,709 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P49491_5_51_1.py
+2026-08-17 13:47:11,817 - ai_analysis - INFO - 从ITC API获取日志: test_ISIS_40_01_02_01_T85_P47877_3_0_5.py
+2026-08-17 13:47:12,003 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ISIS_40_01_02_01_T85_P47877_3_0_5.py
+2026-08-17 13:47:16,270 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.2.4_1.tcl
+2026-08-17 13:47:16,334 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.2.5_1.tcl
+2026-08-17 13:47:16,470 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.2.5_1.tcl
+2026-08-17 13:47:16,961 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214441_1_1_40.py
+2026-08-17 13:47:17,074 - ai_analysis - INFO - 从ITC API获取日志: test_Security_Policy_20_1_11_72_T166_P70460_1_1_1.py
+2026-08-17 13:47:17,379 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Security_Policy_20_1_11_72_T166_P70460_1_1_1.py
+2026-08-17 13:47:46,497 - ai_analysis - WARNING - AI分析返回失败: test_ISIS_40_01_02_01_T85_P47877_3_0_5.py
+2026-08-17 13:47:46,555 - ai_analysis - INFO - 从ITC API获取日志: test_macauth_1_16_1_1.py
+2026-08-17 13:47:46,633 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_macauth_1_16_1_1.py
+2026-08-17 13:47:50,782 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.2.5_1.tcl
+2026-08-17 13:47:50,886 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.10_1_1_12.tcl
+2026-08-17 13:47:51,056 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.10_1_1_12.tcl
+2026-08-17 13:47:51,583 - ai_analysis - WARNING - AI分析返回失败: test_Security_Policy_20_1_11_72_T166_P70460_1_1_1.py
+2026-08-17 13:47:51,784 - ai_analysis - INFO - 从ITC API获取日志: test_Security_Policy_20_1_11_72_T166_P70600_1_1_1.py
+2026-08-17 13:47:52,001 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Security_Policy_20_1_11_72_T166_P70600_1_1_1.py
+2026-08-17 13:48:20,865 - ai_analysis - WARNING - AI分析返回失败: test_macauth_1_16_1_1.py
+2026-08-17 13:48:21,126 - ai_analysis - INFO - 从ITC API获取日志: test_PIM-SMv2_20_1_6_13_T166_P55519_1_1_201.py
+2026-08-17 13:48:21,267 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PIM-SMv2_20_1_6_13_T166_P55519_1_1_201.py
+2026-08-17 13:48:25,373 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.10_1_1_12.tcl
+2026-08-17 13:48:25,520 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.12_1_1_12.tcl
+2026-08-17 13:48:25,660 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.12_1_1_12.tcl
+2026-08-17 13:48:26,033 - ai_analysis - WARNING - AI分析返回失败: test_Security_Policy_20_1_11_72_T166_P70600_1_1_1.py
+2026-08-17 13:48:26,139 - ai_analysis - INFO - 从ITC API获取日志: test_merge_IPS_T127_P183878_1_1_53.py
+2026-08-17 13:48:26,265 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_merge_IPS_T127_P183878_1_1_53.py
+2026-08-17 13:48:56,287 - ai_analysis - WARNING - AI分析返回失败: test_PIM-SMv2_20_1_6_13_T166_P55519_1_1_201.py
+2026-08-17 13:48:56,372 - ai_analysis - INFO - 从ITC API获取日志: MAC-AddressManagement_20.1.3.3.2.1.25_1_1_5.tcl
+2026-08-17 13:48:56,552 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: MAC-AddressManagement_20.1.3.3.2.1.25_1_1_5.tcl
+2026-08-17 13:48:59,703 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.12_1_1_12.tcl
+2026-08-17 13:48:59,791 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.13_1_1_12.tcl
+2026-08-17 13:48:59,947 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.13_1_1_12.tcl
+2026-08-17 13:49:00,827 - ai_analysis - WARNING - AI分析返回失败: test_merge_IPS_T127_P183878_1_1_53.py
+2026-08-17 13:49:00,955 - ai_analysis - INFO - 从ITC API获取日志: test_DIM_T127_P183032_1_1_1.py
+2026-08-17 13:49:01,072 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_DIM_T127_P183032_1_1_1.py
+2026-08-17 13:49:31,337 - ai_analysis - WARNING - AI分析返回失败: MAC-AddressManagement_20.1.3.3.2.1.25_1_1_5.tcl
+2026-08-17 13:49:31,400 - ai_analysis - INFO - 从ITC API获取日志: test_Flowspec_20_1_13_48_T127_P90512_1_2_1.py
+2026-08-17 13:49:31,551 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Flowspec_20_1_13_48_T127_P90512_1_2_1.py
+2026-08-17 13:49:34,543 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.13_1_1_12.tcl
+2026-08-17 13:49:34,577 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.15_1_1_12.tcl
+2026-08-17 13:49:34,718 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.15_1_1_12.tcl
+2026-08-17 13:49:35,536 - ai_analysis - WARNING - AI分析返回失败: test_DIM_T127_P183032_1_1_1.py
+2026-08-17 13:49:35,625 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214398_1_1_40.py
+2026-08-17 13:49:35,748 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214398_1_1_40.py
+2026-08-17 13:50:06,174 - ai_analysis - WARNING - AI分析返回失败: test_Flowspec_20_1_13_48_T127_P90512_1_2_1.py
+2026-08-17 13:50:06,229 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P48098_3_15_1.py
+2026-08-17 13:50:06,320 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P48098_3_15_1.py
+2026-08-17 13:50:09,211 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.15_1_1_12.tcl
+2026-08-17 13:50:09,243 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.1_1_1_12.tcl
+2026-08-17 13:50:09,371 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.1_1_1_12.tcl
+2026-08-17 13:50:10,611 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214398_1_1_40.py
+2026-08-17 13:50:10,720 - ai_analysis - INFO - 从ITC API获取日志: test_NAT_Global_20_1_11_20034_T127_P189316_1_1_1.py
+2026-08-17 13:50:10,875 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NAT_Global_20_1_11_20034_T127_P189316_1_1_1.py
+2026-08-17 13:50:40,950 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P48098_3_15_1.py
+2026-08-17 13:50:40,999 - ai_analysis - INFO - 从ITC API获取日志: test_H-QoS_20_1_13_25_T127_P83517_1_1_1.py
+2026-08-17 13:50:41,220 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_H-QoS_20_1_13_25_T127_P83517_1_1_1.py
+2026-08-17 13:50:43,746 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.1_1_1_12.tcl
+2026-08-17 13:50:43,802 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.2_1_1_12.tcl
+2026-08-17 13:50:43,946 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.2_1_1_12.tcl
+2026-08-17 13:50:45,344 - ai_analysis - WARNING - AI分析返回失败: test_NAT_Global_20_1_11_20034_T127_P189316_1_1_1.py
+2026-08-17 13:50:45,429 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214417_1_1_40.py
+2026-08-17 13:50:45,548 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214417_1_1_40.py
+2026-08-17 13:51:15,763 - ai_analysis - WARNING - AI分析返回失败: test_H-QoS_20_1_13_25_T127_P83517_1_1_1.py
+2026-08-17 13:51:15,838 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.1.10.1_14.tcl
+2026-08-17 13:51:16,103 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.1.10.1_14.tcl
+2026-08-17 13:51:18,121 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.2_1_1_12.tcl
+2026-08-17 13:51:18,154 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.3_1_1_12.tcl
+2026-08-17 13:51:18,258 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.3_1_1_12.tcl
+2026-08-17 13:51:19,738 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214417_1_1_40.py
+2026-08-17 13:51:19,811 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214395_1_1_40.py
+2026-08-17 13:51:19,948 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214395_1_1_40.py
+2026-08-17 13:51:50,158 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.1.10.1_14.tcl
+2026-08-17 13:51:50,218 - ai_analysis - INFO - 从ITC API获取日志: NQA_20.1.12.27.2.42.15_2.tcl
+2026-08-17 13:51:50,524 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NQA_20.1.12.27.2.42.15_2.tcl
+2026-08-17 13:51:52,867 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.3_1_1_12.tcl
+2026-08-17 13:51:52,920 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.4_1_1_12.tcl
+2026-08-17 13:51:53,079 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.4_1_1_12.tcl
+2026-08-17 13:51:54,149 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214395_1_1_40.py
+2026-08-17 13:51:54,204 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214387_1_1_40.py
+2026-08-17 13:51:54,334 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214387_1_1_40.py
+2026-08-17 13:52:25,214 - ai_analysis - WARNING - AI分析返回失败: NQA_20.1.12.27.2.42.15_2.tcl
+2026-08-17 13:52:25,260 - ai_analysis - INFO - 从ITC API获取日志: test_VLAN_MAPPING_40_04_02_02_T85_P46831_1_0_2_1.py
+2026-08-17 13:52:25,447 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_VLAN_MAPPING_40_04_02_02_T85_P46831_1_0_2_1.py
+2026-08-17 13:52:27,190 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.4_1_1_12.tcl
+2026-08-17 13:52:27,223 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.5_1_1_12.tcl
+2026-08-17 13:52:27,367 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.5_1_1_12.tcl
+2026-08-17 13:52:28,894 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214387_1_1_40.py
+2026-08-17 13:52:29,047 - ai_analysis - INFO - 从ITC API获取日志: test_Security_Policy_20_1_11_72_T166_P70406_1_1_1.py
+2026-08-17 13:52:29,280 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Security_Policy_20_1_11_72_T166_P70406_1_1_1.py
+2026-08-17 13:53:00,268 - ai_analysis - WARNING - AI分析返回失败: test_VLAN_MAPPING_40_04_02_02_T85_P46831_1_0_2_1.py
+2026-08-17 13:53:00,366 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T85_P42043_2_3_22.py
+2026-08-17 13:53:00,493 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T85_P42043_2_3_22.py
+2026-08-17 13:53:02,321 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.5_1_1_12.tcl
+2026-08-17 13:53:02,363 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.6_1_1_12.tcl
+2026-08-17 13:53:02,509 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.6_1_1_12.tcl
+2026-08-17 13:53:03,321 - ai_analysis - WARNING - AI分析返回失败: test_Security_Policy_20_1_11_72_T166_P70406_1_1_1.py
+2026-08-17 13:53:03,378 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214380_1_1_40.py
+2026-08-17 13:53:03,550 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214380_1_1_40.py
+2026-08-17 13:53:35,214 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T85_P42043_2_3_22.py
+2026-08-17 13:53:35,247 - ai_analysis - INFO - 从ITC API获取日志: SRv6-Forwarding_20.1.9.22.2.1.2_1_1_1.tcl
+2026-08-17 13:53:35,477 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: SRv6-Forwarding_20.1.9.22.2.1.2_1_1_1.tcl
+2026-08-17 13:53:36,936 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.6_1_1_12.tcl
+2026-08-17 13:53:36,973 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.6.8_1_1_12.tcl
+2026-08-17 13:53:37,113 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.6.8_1_1_12.tcl
+2026-08-17 13:53:38,134 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214380_1_1_40.py
+2026-08-17 13:53:38,209 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214433_1_1_40.py
+2026-08-17 13:53:38,348 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214433_1_1_40.py
+2026-08-17 13:54:09,588 - ai_analysis - WARNING - AI分析返回失败: SRv6-Forwarding_20.1.9.22.2.1.2_1_1_1.tcl
+2026-08-17 13:54:09,664 - ai_analysis - INFO - 从ITC API获取日志: test_PIM-SMv2_20_1_6_13_T166_P52968 _1_1_201.py
+2026-08-17 13:54:09,734 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PIM-SMv2_20_1_6_13_T166_P52968 _1_1_201.py
+2026-08-17 13:54:11,116 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.6.8_1_1_12.tcl
+2026-08-17 13:54:11,152 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.10_1_1_12.tcl
+2026-08-17 13:54:11,335 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.10_1_1_12.tcl
+2026-08-17 13:54:12,950 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214433_1_1_40.py
+2026-08-17 13:54:13,052 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214392_1_1_40.py
+2026-08-17 13:54:13,225 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214392_1_1_40.py
+2026-08-17 13:54:44,244 - ai_analysis - WARNING - AI分析返回失败: test_PIM-SMv2_20_1_6_13_T166_P52968 _1_1_201.py
+2026-08-17 13:54:44,339 - ai_analysis - INFO - 从ITC API获取日志: test_S-QoS-WRED_20_1_13_15_T127_P81742_1_1_1.py
+2026-08-17 13:54:44,423 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_S-QoS-WRED_20_1_13_15_T127_P81742_1_1_1.py
+2026-08-17 13:54:45,635 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.10_1_1_12.tcl
+2026-08-17 13:54:45,676 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.11_1_1_12.tcl
+2026-08-17 13:54:45,814 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.11_1_1_12.tcl
+2026-08-17 13:54:47,591 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214392_1_1_40.py
+2026-08-17 13:54:47,736 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214402_1_1_40.py
+2026-08-17 13:54:47,876 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214402_1_1_40.py
+2026-08-17 13:55:19,120 - ai_analysis - WARNING - AI分析返回失败: test_S-QoS-WRED_20_1_13_15_T127_P81742_1_1_1.py
+2026-08-17 13:55:19,518 - ai_analysis - INFO - 从ITC API获取日志: test_SYSLOG_40_04_01_01_01_05_02_09_1_1_2.py
+2026-08-17 13:55:19,689 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SYSLOG_40_04_01_01_01_05_02_09_1_1_2.py
+2026-08-17 13:55:20,775 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.11_1_1_12.tcl
+2026-08-17 13:55:20,944 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.12_1_1_12.tcl
+2026-08-17 13:55:21,080 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.12_1_1_12.tcl
+2026-08-17 13:55:22,349 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214402_1_1_40.py
+2026-08-17 13:55:22,529 - ai_analysis - INFO - 从ITC API获取日志: test_APR_T127_P214399_1_1_40.py
+2026-08-17 13:55:22,747 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_APR_T127_P214399_1_1_40.py
+2026-08-17 13:55:54,254 - ai_analysis - WARNING - AI分析返回失败: test_SYSLOG_40_04_01_01_01_05_02_09_1_1_2.py
+2026-08-17 13:55:54,358 - ai_analysis - INFO - 从ITC API获取日志: test_MAC_AddressManagement_20_5_2_1_T85_P48664_1_1_1.py
+2026-08-17 13:55:54,459 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_MAC_AddressManagement_20_5_2_1_T85_P48664_1_1_1.py
+2026-08-17 13:55:55,709 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.12_1_1_12.tcl
+2026-08-17 13:55:55,804 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.1_1_1_12.tcl
+2026-08-17 13:55:55,943 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.1_1_1_12.tcl
+2026-08-17 13:55:57,096 - ai_analysis - WARNING - AI分析返回失败: test_APR_T127_P214399_1_1_40.py
+2026-08-17 13:55:57,196 - ai_analysis - INFO - 从ITC API获取日志: test_NAT_Global_20_1_11_20034_T127_P195206_1_1_1.py
+2026-08-17 13:55:57,341 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NAT_Global_20_1_11_20034_T127_P195206_1_1_1.py
+2026-08-17 13:56:29,011 - ai_analysis - WARNING - AI分析返回失败: test_MAC_AddressManagement_20_5_2_1_T85_P48664_1_1_1.py
+2026-08-17 13:56:29,150 - ai_analysis - INFO - 从ITC API获取日志: test_BGP_IP46_40_01_01_02_T85_P50762_3_0_1.py
+2026-08-17 13:56:29,322 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BGP_IP46_40_01_01_02_T85_P50762_3_0_1.py
+2026-08-17 13:56:30,622 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.1_1_1_12.tcl
+2026-08-17 13:56:30,742 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.2_1_1_12.tcl
+2026-08-17 13:56:30,920 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.2_1_1_12.tcl
+2026-08-17 13:56:31,973 - ai_analysis - WARNING - AI分析返回失败: test_NAT_Global_20_1_11_20034_T127_P195206_1_1_1.py
+2026-08-17 13:56:32,081 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6_Forwarding_20_1_9_22_T127_P196669_1_1_2.py
+2026-08-17 13:56:32,245 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6_Forwarding_20_1_9_22_T127_P196669_1_1_2.py
+2026-08-17 13:57:03,391 - ai_analysis - WARNING - AI分析返回失败: test_BGP_IP46_40_01_01_02_T85_P50762_3_0_1.py
+2026-08-17 13:57:03,712 - ai_analysis - INFO - 从ITC API获取日志: test_Multicast-VPN_20_1_6_23_T85_P27998_1_1_103.py
+2026-08-17 13:57:03,890 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Multicast-VPN_20_1_6_23_T85_P27998_1_1_103.py
+2026-08-17 13:57:05,496 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.2_1_1_12.tcl
+2026-08-17 13:57:05,673 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.3_1_1_12.tcl
+2026-08-17 13:57:05,808 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.3_1_1_12.tcl
+2026-08-17 13:57:06,207 - ai_analysis - WARNING - AI分析返回失败: test_SRv6_Forwarding_20_1_9_22_T127_P196669_1_1_2.py
+2026-08-17 13:57:06,374 - ai_analysis - INFO - 从ITC API获取日志: test_Port_Security_20_1_11_19_T127_P215393_1_1_1.py
+2026-08-17 13:57:06,508 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Port_Security_20_1_11_19_T127_P215393_1_1_1.py
+2026-08-17 13:57:38,076 - ai_analysis - WARNING - AI分析返回失败: test_Multicast-VPN_20_1_6_23_T85_P27998_1_1_103.py
+2026-08-17 13:57:38,230 - ai_analysis - INFO - 从ITC API获取日志: IPv6-ACL_20.1.11.2_basic_1_1_1.tcl
+2026-08-17 13:57:38,427 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPv6-ACL_20.1.11.2_basic_1_1_1.tcl
+2026-08-17 13:57:39,914 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.3_1_1_12.tcl
+2026-08-17 13:57:40,051 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.4_1_1_12.tcl
+2026-08-17 13:57:40,232 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.4_1_1_12.tcl
+2026-08-17 13:57:40,474 - ai_analysis - WARNING - AI分析返回失败: test_Port_Security_20_1_11_19_T127_P215393_1_1_1.py
+2026-08-17 13:57:40,639 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6_TE_Policy_20_1_5_49_T127_P94247_1_1_1.py
+2026-08-17 13:57:40,845 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6_TE_Policy_20_1_5_49_T127_P94247_1_1_1.py
+2026-08-17 13:58:13,342 - ai_analysis - WARNING - AI分析返回失败: IPv6-ACL_20.1.11.2_basic_1_1_1.tcl
+2026-08-17 13:58:13,448 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.14.8_2.tcl
+2026-08-17 13:58:13,822 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.14.8_2.tcl
+2026-08-17 13:58:14,715 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.4_1_1_12.tcl
+2026-08-17 13:58:14,833 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.5_1_1_12.tcl
+2026-08-17 13:58:15,003 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.5_1_1_12.tcl
+2026-08-17 13:58:15,060 - ai_analysis - WARNING - AI分析返回失败: test_SRv6_TE_Policy_20_1_5_49_T127_P94247_1_1_1.py
+2026-08-17 13:58:15,243 - ai_analysis - INFO - 从ITC API获取日志: test_Port_Security_20_1_11_19_T127_P215365_1_1_1.py
+2026-08-17 13:58:15,365 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Port_Security_20_1_11_19_T127_P215365_1_1_1.py
+2026-08-17 13:58:48,695 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.14.8_2.tcl
+2026-08-17 13:58:48,768 - ai_analysis - INFO - 从ITC API获取日志: Voice-VLAN_20.1.3.13.2.merge2_4.tcl
+2026-08-17 13:58:48,939 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: Voice-VLAN_20.1.3.13.2.merge2_4.tcl
+2026-08-17 13:58:49,818 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.5_1_1_12.tcl
+2026-08-17 13:58:49,922 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.6_1_1_12.tcl
+2026-08-17 13:58:50,064 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.6_1_1_12.tcl
+2026-08-17 13:58:50,288 - ai_analysis - WARNING - AI分析返回失败: test_Port_Security_20_1_11_19_T127_P215365_1_1_1.py
+2026-08-17 13:58:50,392 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6_TE_Policy_20_1_5_49_T127_P94244_1_1_1.py
+2026-08-17 13:58:50,610 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6_TE_Policy_20_1_5_49_T127_P94244_1_1_1.py
+2026-08-17 13:59:23,127 - ai_analysis - WARNING - AI分析返回失败: Voice-VLAN_20.1.3.13.2.merge2_4.tcl
+2026-08-17 13:59:23,160 - ai_analysis - INFO - 从ITC API获取日志: OSPFV3_20.1.5.5_2.b.3.8_robot_11.tcl
+2026-08-17 13:59:23,423 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: OSPFV3_20.1.5.5_2.b.3.8_robot_11.tcl
+2026-08-17 13:59:24,972 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.6_1_1_12.tcl
+2026-08-17 13:59:25,019 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.7_1_1_12.tcl
+2026-08-17 13:59:25,159 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.7_1_1_12.tcl
+2026-08-17 13:59:25,232 - ai_analysis - WARNING - AI分析返回失败: test_SRv6_TE_Policy_20_1_5_49_T127_P94244_1_1_1.py
+2026-08-17 13:59:25,344 - ai_analysis - INFO - 从ITC API获取日志: test_Port_Security_20_1_11_19_T127_P215366_1_1_1.py
+2026-08-17 13:59:25,481 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Port_Security_20_1_11_19_T127_P215366_1_1_1.py
+2026-08-17 13:59:58,031 - ai_analysis - WARNING - AI分析返回失败: OSPFV3_20.1.5.5_2.b.3.8_robot_11.tcl
+2026-08-17 13:59:58,079 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P51994_1_1_1.py
+2026-08-17 13:59:58,238 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P51994_1_1_1.py
+2026-08-17 13:59:59,512 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.7_1_1_12.tcl
+2026-08-17 13:59:59,545 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.8_1_1_12.tcl
+2026-08-17 13:59:59,742 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.8_1_1_12.tcl
+2026-08-17 13:59:59,853 - ai_analysis - WARNING - AI分析返回失败: test_Port_Security_20_1_11_19_T127_P215366_1_1_1.py
+2026-08-17 13:59:59,942 - ai_analysis - INFO - 从ITC API获取日志: test_NAT_T166_P117712_1_8_6.py
+2026-08-17 14:00:00,109 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NAT_T166_P117712_1_8_6.py
+2026-08-17 14:00:32,799 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P51994_1_1_1.py
+2026-08-17 14:00:32,832 - ai_analysis - INFO - 从ITC API获取日志: OSPFV3_20.1.5.5_2.b.3.5_robot_11.tcl
+2026-08-17 14:00:33,009 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: OSPFV3_20.1.5.5_2.b.3.5_robot_11.tcl
+2026-08-17 14:00:34,396 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.8_1_1_12.tcl
+2026-08-17 14:00:34,429 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.2.7.9_1_1_12.tcl
+2026-08-17 14:00:34,615 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.2.7.9_1_1_12.tcl
+2026-08-17 14:00:34,627 - ai_analysis - WARNING - AI分析返回失败: test_NAT_T166_P117712_1_8_6.py
+2026-08-17 14:00:34,676 - ai_analysis - INFO - 从ITC API获取日志: test_IPS_T166_P133645_1_1_37.py
+2026-08-17 14:00:34,844 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPS_T166_P133645_1_1_37.py
+2026-08-17 14:06:02,202 - ai_analysis - WARNING - AI分析返回失败: OSPFV3_20.1.5.5_2.b.3.5_robot_11.tcl
+2026-08-17 14:06:02,307 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P52073_1_1_1.py
+2026-08-17 14:06:02,432 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P52073_1_1_1.py
+2026-08-17 14:06:04,030 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.2.7.9_1_1_12.tcl
+2026-08-17 14:06:04,127 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.4.1_1.tcl
+2026-08-17 14:06:04,382 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.4.1_1.tcl
+2026-08-17 14:06:46,021 - ai_analysis - WARNING - AI分析返回失败: test_IPS_T166_P133645_1_1_37.py
+2026-08-17 14:06:46,126 - ai_analysis - INFO - 从ITC API获取日志: test_PortSec_T166_P138063_1.py
+2026-08-17 14:06:46,288 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PortSec_T166_P138063_1.py
+2026-08-17 14:12:55,370 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P52073_1_1_1.py
+2026-08-17 14:12:55,462 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P15553_1_1_1.py
+2026-08-17 14:12:55,675 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P15553_1_1_1.py
+2026-08-17 14:12:57,779 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.4.1_1.tcl
+2026-08-17 14:12:57,861 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.4.2_1.tcl
+2026-08-17 14:12:58,013 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.4.2_1.tcl
+2026-08-17 14:13:39,512 - ai_analysis - WARNING - AI分析返回失败: test_PortSec_T166_P138063_1.py
+2026-08-17 14:13:39,591 - ai_analysis - INFO - 从ITC API获取日志: test_IPS_T166_P133644_1_1_37.py
+2026-08-17 14:13:39,767 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPS_T166_P133644_1_1_37.py
+2026-08-17 14:19:49,242 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P15553_1_1_1.py
+2026-08-17 14:19:49,309 - ai_analysis - INFO - 从ITC API获取日志: DNS_20.1.7.24.2.2.6.2_1_1_11.tcl
+2026-08-17 14:19:49,311 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: DNS_20.1.7.24.2.2.6.2_1_1_11.tcl
+2026-08-17 14:19:52,621 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.4.2_1.tcl
+2026-08-17 14:19:52,977 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.5.1_1.tcl
+2026-08-17 14:19:54,776 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.5.1_1.tcl
+2026-08-17 14:20:33,602 - ai_analysis - WARNING - AI分析返回失败: test_IPS_T166_P133644_1_1_37.py
+2026-08-17 14:20:33,682 - ai_analysis - INFO - 从ITC API获取日志: test_IPS_T166_P136666_1_1_37.py
+2026-08-17 14:20:33,828 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPS_T166_P136666_1_1_37.py
+2026-08-17 14:26:43,008 - ai_analysis - WARNING - AI分析返回失败: DNS_20.1.7.24.2.2.6.2_1_1_11.tcl
+2026-08-17 14:26:43,181 - ai_analysis - INFO - 从ITC API获取日志: NetStream_20.1.13.36.2.18.14_1_1_1_3.tcl
+2026-08-17 14:26:43,378 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: NetStream_20.1.13.36.2.18.14_1_1_1_3.tcl
+2026-08-17 14:26:48,507 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.5.1_1.tcl
+2026-08-17 14:26:48,668 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.7.1_1.tcl
+2026-08-17 14:26:48,774 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.7.1_1.tcl
+2026-08-17 14:27:28,354 - ai_analysis - WARNING - AI分析返回失败: test_IPS_T166_P136666_1_1_37.py
+2026-08-17 14:27:28,820 - ai_analysis - INFO - 从ITC API获取日志: test_ACL_T166_P57864_1.py
+2026-08-17 14:27:29,075 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_ACL_T166_P57864_1.py
+2026-08-17 14:33:37,088 - ai_analysis - WARNING - AI分析返回失败: NetStream_20.1.13.36.2.18.14_1_1_1_3.tcl
+2026-08-17 14:33:37,492 - ai_analysis - INFO - 从ITC API获取日志: test_Multicast-VPN_20_1_6_23_T85_P24156_1_1_1.py
+2026-08-17 14:33:37,824 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Multicast-VPN_20_1_6_23_T85_P24156_1_1_1.py
+2026-08-17 14:33:42,710 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.7.1_1.tcl
+2026-08-17 14:33:42,834 - ai_analysis - INFO - 从ITC API获取日志: INQA_20.1.12.45.8.1_1.tcl
+2026-08-17 14:33:42,942 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: INQA_20.1.12.45.8.1_1.tcl
+2026-08-17 14:34:23,492 - ai_analysis - WARNING - AI分析返回失败: test_ACL_T166_P57864_1.py
+2026-08-17 14:34:24,109 - ai_analysis - INFO - 从ITC API获取日志: test_PortSec_T166_P138013_1.py
+2026-08-17 14:34:25,240 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_PortSec_T166_P138013_1.py
+2026-08-17 14:40:31,033 - ai_analysis - WARNING - AI分析返回失败: test_Multicast-VPN_20_1_6_23_T85_P24156_1_1_1.py
+2026-08-17 14:40:31,526 - ai_analysis - INFO - 从ITC API获取日志: test_macauth_1_68_1_12.py
+2026-08-17 14:40:31,609 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_macauth_1_68_1_12.py
+2026-08-17 14:40:36,838 - ai_analysis - WARNING - AI分析返回失败: INQA_20.1.12.45.8.1_1.tcl
+2026-08-17 14:40:37,096 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.14.1_2.tcl
+2026-08-17 14:40:37,298 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.14.1_2.tcl
+2026-08-17 14:41:19,409 - ai_analysis - WARNING - AI分析返回失败: test_PortSec_T166_P138013_1.py
+2026-08-17 14:41:19,755 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_20_1_11_12_T127_P184463_UDP_Flood_1.py
+2026-08-17 14:41:20,002 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_20_1_11_12_T127_P184463_UDP_Flood_1.py
+2026-08-17 14:47:25,277 - ai_analysis - WARNING - AI分析返回失败: test_macauth_1_68_1_12.py
+2026-08-17 14:47:25,499 - ai_analysis - INFO - 从ITC API获取日志: test_Multicast-VPN_20_1_6_23_T85_P27903_1_1_1.py
+2026-08-17 14:47:25,736 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Multicast-VPN_20_1_6_23_T85_P27903_1_1_1.py
+2026-08-17 14:47:31,409 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.14.1_2.tcl
+2026-08-17 14:47:31,534 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.14.2_2.tcl
+2026-08-17 14:47:31,692 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.14.2_2.tcl
+2026-08-17 14:48:16,049 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_20_1_11_12_T127_P184463_UDP_Flood_1.py
+2026-08-17 14:48:16,147 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_20_1_11_12_T127_P184472_FLOOD_Detect_Switch.py
+2026-08-17 14:48:16,316 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_20_1_11_12_T127_P184472_FLOOD_Detect_Switch.py
+2026-08-17 14:54:18,738 - ai_analysis - WARNING - AI分析返回失败: test_Multicast-VPN_20_1_6_23_T85_P27903_1_1_1.py
+2026-08-17 14:54:18,810 - ai_analysis - INFO - 从ITC API获取日志: test_SYSLOG_40_04_01_01_01_05_03_04_1_1_2.py
+2026-08-17 14:54:19,121 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SYSLOG_40_04_01_01_01_05_03_04_1_1_2.py
+2026-08-17 14:54:25,826 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.14.2_2.tcl
+2026-08-17 14:54:25,925 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.14.4_2.tcl
+2026-08-17 14:54:26,115 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.14.4_2.tcl
+2026-08-17 14:55:09,417 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_20_1_11_12_T127_P184472_FLOOD_Detect_Switch.py
+2026-08-17 14:55:09,485 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_20_1_11_12_T127_P184462_FIN_FLOOD_1.py
+2026-08-17 14:55:09,707 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_20_1_11_12_T127_P184462_FIN_FLOOD_1.py
+2026-08-17 15:01:12,292 - ai_analysis - WARNING - AI分析返回失败: test_SYSLOG_40_04_01_01_01_05_03_04_1_1_2.py
+2026-08-17 15:01:12,350 - ai_analysis - INFO - 从ITC API获取日志: ETHARP_20.1.7.1.1.z.11_1_1_26.tcl
+2026-08-17 15:01:12,530 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ETHARP_20.1.7.1.1.z.11_1_1_26.tcl
+2026-08-17 15:01:19,129 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.14.4_2.tcl
+2026-08-17 15:01:19,174 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.14.5_2.tcl
+2026-08-17 15:01:19,335 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.14.5_2.tcl
+2026-08-17 15:01:20,965 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_20_1_11_12_T127_P184462_FIN_FLOOD_1.py
+2026-08-17 15:01:21,000 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_20_1_11_12_T127_P184459_ACK_FLOOD_1.py
+2026-08-17 15:01:21,222 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_20_1_11_12_T127_P184459_ACK_FLOOD_1.py
+2026-08-17 15:01:47,591 - ai_analysis - WARNING - AI分析返回失败: ETHARP_20.1.7.1.1.z.11_1_1_26.tcl
+2026-08-17 15:01:47,658 - ai_analysis - INFO - 从ITC API获取日志: test_BGP_20_1_5_9_T127_P95562_1_1_1.py
+2026-08-17 15:01:47,810 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BGP_20_1_5_9_T127_P95562_1_1_1.py
+2026-08-17 15:01:54,472 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.14.5_2.tcl
+2026-08-17 15:01:54,523 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.15.3.1_2.tcl
+2026-08-17 15:01:54,746 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.15.3.1_2.tcl
+2026-08-17 15:01:56,081 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_20_1_11_12_T127_P184459_ACK_FLOOD_1.py
+2026-08-17 15:01:56,132 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_20_1_11_12_T127_P184469_HTTPS_Flood.py
+2026-08-17 15:01:56,366 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_20_1_11_12_T127_P184469_HTTPS_Flood.py
+2026-08-17 15:02:22,288 - ai_analysis - WARNING - AI分析返回失败: test_BGP_20_1_5_9_T127_P95562_1_1_1.py
+2026-08-17 15:02:22,336 - ai_analysis - INFO - 从ITC API获取日志: ETHARP_20.1.7.1.2.64.2_Robot_32.tcl
+2026-08-17 15:02:22,543 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: ETHARP_20.1.7.1.2.64.2_Robot_32.tcl
+2026-08-17 15:02:28,905 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.15.3.1_2.tcl
+2026-08-17 15:02:28,936 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.15.3.2_2.tcl
+2026-08-17 15:02:29,094 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.15.3.2_2.tcl
+2026-08-17 15:02:30,349 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_20_1_11_12_T127_P184469_HTTPS_Flood.py
+2026-08-17 15:02:30,449 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_20_1_11_12_T127_P184466_DNS_Flood_1.py
+2026-08-17 15:02:30,700 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_20_1_11_12_T127_P184466_DNS_Flood_1.py
+2026-08-17 15:02:56,385 - ai_analysis - WARNING - AI分析返回失败: ETHARP_20.1.7.1.2.64.2_Robot_32.tcl
+2026-08-17 15:02:56,441 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_20_1_14_15_T127_P87310_1_1_1.py
+2026-08-17 15:02:56,842 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_20_1_14_15_T127_P87310_1_1_1.py
+2026-08-17 15:03:03,741 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.15.3.2_2.tcl
+2026-08-17 15:03:03,782 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.15.3.3_2.tcl
+2026-08-17 15:03:03,964 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.15.3.3_2.tcl
+2026-08-17 15:03:05,414 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_20_1_11_12_T127_P184466_DNS_Flood_1.py
+2026-08-17 15:03:05,475 - ai_analysis - INFO - 从ITC API获取日志: test_SRv6_Forwarding_20_1_9_22_T127_P196633_1_1_2.py
+2026-08-17 15:03:05,675 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SRv6_Forwarding_20_1_9_22_T127_P196633_1_1_2.py
+2026-08-17 15:03:31,553 - ai_analysis - WARNING - AI分析返回失败: test_BFD_20_1_14_15_T127_P87310_1_1_1.py
+2026-08-17 15:03:31,625 - ai_analysis - INFO - 从ITC API获取日志: iPerf_20.1.12.59.1.1.1.1.1.1.40_1_1_1.tcl
+2026-08-17 15:03:31,822 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: iPerf_20.1.12.59.1.1.1.1.1.1.40_1_1_1.tcl
+2026-08-17 15:03:38,849 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.15.3.3_2.tcl
+2026-08-17 15:03:38,882 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.15.3.4_2.tcl
+2026-08-17 15:03:39,035 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.15.3.4_2.tcl
+2026-08-17 15:03:40,103 - ai_analysis - WARNING - AI分析返回失败: test_SRv6_Forwarding_20_1_9_22_T127_P196633_1_1_2.py
+2026-08-17 15:03:40,167 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_20_1_11_12_T127_P184471_SYN_FLOOD_2.py
+2026-08-17 15:03:40,464 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_20_1_11_12_T127_P184471_SYN_FLOOD_2.py
+2026-08-17 15:04:06,515 - ai_analysis - WARNING - AI分析返回失败: iPerf_20.1.12.59.1.1.1.1.1.1.40_1_1_1.tcl
+2026-08-17 15:04:06,588 - ai_analysis - INFO - 从ITC API获取日志: test_IPv6-DNS-Client_20_1_7_25_2_16_23_1_1_1.py
+2026-08-17 15:04:06,833 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_IPv6-DNS-Client_20_1_7_25_2_16_23_1_1_1.py
+2026-08-17 15:04:14,456 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.15.3.4_2.tcl
+2026-08-17 15:04:14,495 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.15.4.1_2.tcl
+2026-08-17 15:04:14,672 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.15.4.1_2.tcl
+2026-08-17 15:04:17,461 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_20_1_11_12_T127_P184471_SYN_FLOOD_2.py
+2026-08-17 15:04:17,560 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_20_1_11_12_T127_P184468_HTTP_Flood.py
+2026-08-17 15:04:17,825 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_20_1_11_12_T127_P184468_HTTP_Flood.py
+2026-08-17 15:04:41,822 - ai_analysis - WARNING - AI分析返回失败: test_IPv6-DNS-Client_20_1_7_25_2_16_23_1_1_1.py
+2026-08-17 15:04:41,871 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P51989_1_1_1.py
+2026-08-17 15:04:42,030 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P51989_1_1_1.py
+2026-08-17 15:04:49,352 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.15.4.1_2.tcl
+2026-08-17 15:04:49,385 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.15.4.2_2.tcl
+2026-08-17 15:04:49,542 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.15.4.2_2.tcl
+2026-08-17 15:04:52,524 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_20_1_11_12_T127_P184468_HTTP_Flood.py
+2026-08-17 15:04:52,608 - ai_analysis - INFO - 从ITC API获取日志: test_Attack_Defense_20_1_11_12_T127_P184464_ICMP_Flood_1.py
+2026-08-17 15:04:52,837 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Attack_Defense_20_1_11_12_T127_P184464_ICMP_Flood_1.py
+2026-08-17 15:05:15,988 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P51989_1_1_1.py
+2026-08-17 15:05:16,028 - ai_analysis - INFO - 从ITC API获取日志: test_SNMP_Agent_40_04_02_01_01_04_165_01_1_1_1.py
+2026-08-17 15:05:16,228 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_SNMP_Agent_40_04_02_01_01_04_165_01_1_1_1.py
+2026-08-17 15:05:23,712 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.15.4.2_2.tcl
+2026-08-17 15:05:23,745 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.15.4.3_2.tcl
+2026-08-17 15:05:23,882 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.15.4.3_2.tcl
+2026-08-17 15:05:27,434 - ai_analysis - WARNING - AI分析返回失败: test_Attack_Defense_20_1_11_12_T127_P184464_ICMP_Flood_1.py
+2026-08-17 15:05:27,476 - ai_analysis - INFO - 从ITC API获取日志: test_NAT_Global_T166_P69310_1_2_2.py
+2026-08-17 15:05:27,632 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NAT_Global_T166_P69310_1_2_2.py
+2026-08-17 15:05:50,747 - ai_analysis - WARNING - AI分析返回失败: test_SNMP_Agent_40_04_02_01_01_04_165_01_1_1_1.py
+2026-08-17 15:05:50,795 - ai_analysis - INFO - 从ITC API获取日志: IPv6-in-IPv6-Tunnel_20.1.9.18.2.1_1_1_4.tcl
+2026-08-17 15:05:50,992 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IPv6-in-IPv6-Tunnel_20.1.9.18.2.1_1_1_4.tcl
+2026-08-17 15:05:57,980 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.15.4.3_2.tcl
+2026-08-17 15:05:58,017 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.15.4.4_2.tcl
+2026-08-17 15:05:58,174 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.15.4.4_2.tcl
+2026-08-17 15:06:02,234 - ai_analysis - WARNING - AI分析返回失败: test_NAT_Global_T166_P69310_1_2_2.py
+2026-08-17 15:06:02,280 - ai_analysis - INFO - 从ITC API获取日志: test_Session_T127_P204242_1_1_1.py
+2026-08-17 15:06:02,435 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_Session_T127_P204242_1_1_1.py
+2026-08-17 15:06:25,692 - ai_analysis - WARNING - AI分析返回失败: IPv6-in-IPv6-Tunnel_20.1.9.18.2.1_1_1_4.tcl
+2026-08-17 15:06:25,740 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P53552_1_1_1.py
+2026-08-17 15:06:25,865 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P53552_1_1_1.py
+2026-08-17 15:06:32,847 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.15.4.4_2.tcl
+2026-08-17 15:06:32,880 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.16.2.1_2.tcl
+2026-08-17 15:06:33,040 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.16.2.1_2.tcl
+2026-08-17 15:06:37,182 - ai_analysis - WARNING - AI分析返回失败: test_Session_T127_P204242_1_1_1.py
+2026-08-17 15:06:37,215 - ai_analysis - INFO - 从ITC API获取日志: test_NAT_Global_T166_P69211_1_2_2.py
+2026-08-17 15:06:37,344 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NAT_Global_T166_P69211_1_2_2.py
+2026-08-17 15:07:00,163 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P53552_1_1_1.py
+2026-08-17 15:07:00,236 - ai_analysis - INFO - 从ITC API获取日志: test_BFD_40_3_2_3_T166_P52086_1_1_1.py
+2026-08-17 15:07:00,369 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_BFD_40_3_2_3_T166_P52086_1_1_1.py
+2026-08-17 15:07:07,995 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.16.2.1_2.tcl
+2026-08-17 15:07:08,067 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.16.2.2_2.tcl
+2026-08-17 15:07:09,366 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.16.2.2_2.tcl
+2026-08-17 15:07:12,093 - ai_analysis - WARNING - AI分析返回失败: test_NAT_Global_T166_P69211_1_2_2.py
+2026-08-17 15:07:12,139 - ai_analysis - INFO - 从ITC API获取日志: test_NAT_Global_T166_P69310_1_1_2.py
+2026-08-17 15:07:12,276 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: test_NAT_Global_T166_P69310_1_1_2.py
+2026-08-17 15:07:35,703 - ai_analysis - WARNING - AI分析返回失败: test_BFD_40_3_2_3_T166_P52086_1_1_1.py
+2026-08-17 15:07:35,754 - ai_analysis - INFO - 从ITC API获取日志: BFD_30.1.14.15_2.16.1_robot_3.tcl
+2026-08-17 15:07:35,978 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: BFD_30.1.14.15_2.16.1_robot_3.tcl
+2026-08-17 15:07:43,944 - ai_analysis - WARNING - AI分析返回失败: IFIT_20.1.12.52.2.16.2.2_2.tcl
+2026-08-17 15:07:43,977 - ai_analysis - INFO - 从ITC API获取日志: IFIT_20.1.12.52.2.16.3.1_2.tcl
+2026-08-17 15:07:44,130 - ai_analysis - INFO - 置信度不足，调用MiniMax AI分析: IFIT_20.1.12.52.2.16.3.1_2.tcl

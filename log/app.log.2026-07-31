@@ -1,0 +1,3 @@
+2026-07-31 10:04:50,518 - app - INFO - 数据库连接池配置: pool_size=30, max_overflow=10
+2026-07-31 10:52:06,531 - app - INFO - 数据库连接池配置: pool_size=30, max_overflow=10
+2026-07-31 11:05:54,770 - app - INFO - 数据库连接池配置: pool_size=30, max_overflow=10

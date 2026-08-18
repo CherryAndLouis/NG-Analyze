@@ -1,0 +1,554 @@
+[2026-05-20 23:52:38] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:52:38] [TestCase] [info] Index: 20.1.5.7.2.20.3,20.1.5.7.2.20.4,20.1.5.7.2.20.5,20.1.5.7.2.20.6,20.1.5.7.2.20.7,20.1.5.7.2.20.8,20.1.5.7.2.20.9,20.1.5.7.2.20.10
+Title: ISIS显示邻居状态改变和邻居状态断开的故障检测信息
+Level: 3
+Weight: 3
+Module: ISIS
+Type: FUN
+Design: 本测试用例验证ISIS显示邻居状态改变和邻居状态断开的故障检测信息
+Author: liming 23510 2022.9.12
+Limitation: 适用于Comware9设备
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/d244c8b2/ISIS_30.1.5.7_1.topo/231681/30.1.5.07_ISIS/ISIS_20.1.5.7.2.20.3_1_1_1.tcl
+[2026-05-20 23:52:38] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:52:38] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:52:38] [GENERAL] [info] Cannot find diagnosis file for current module "ISIS",
+which is "/isis.dwf"!
+[2026-05-20 23:52:38] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:52:38] [GENERAL] [info] 逻辑设备列表
+RTB RTC DUT RTA
+[2026-05-20 23:52:38] [GENERAL] [info] 逻辑设备类型列表
+RTB CmwV9Device RTC CmwV9Device DUT CmwV9Device RTA CmwV9Device
+[2026-05-20 23:52:38] [GENERAL] [info] 逻辑连接设备列表
+RTB RTC DUT RTA
+[2026-05-20 23:52:38] [GENERAL] [info] 逻辑连接设备接口列表
+RTB PORT2 RTC PORT3 DUT {PORT3 PORT1 PORT2} RTA PORT1
+[2026-05-20 23:52:38] [GENERAL] [info] 逻辑连接接口地址列表
+RTB {PORT2 {}} RTC {PORT3 {}} DUT {PORT1 {} PORT2 {} PORT3 {}} RTA {PORT1 {}}
+[2026-05-20 23:52:38] [GENERAL] [info] 逻辑连接列表
+0 {DUT PORT1 RTA PORT1} 1 {DUT PORT2 RTB PORT2} 2 {DUT PORT3 RTC PORT3}
+[2026-05-20 23:52:38] [GENERAL] [info] 逻辑连接名称列表
+0 link3 1 link4 2 link5
+[2026-05-20 23:52:38] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {}
+[2026-05-20 23:52:38] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:52:38] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:52:38] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:52:38] [GENERAL] [info] TestCase map limit IntfType: ""
+[2026-05-20 23:52:38] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:52:38] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:52:38] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:52:38] [GENERAL] [info] topo_find called!
+[2026-05-20 23:52:38] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:52:41] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:52:41] [Topology] [info] Name: ISIS_30.1.5.7_1.topo
+Description: DUT  CmwV9Device
+RTA  CmwV9Device
+RTB  CmwV9Device
+RTC  CmwV9Device
+link3, DUT PORT1, RTA PORT1
+link4, DUT PORT2, RTB PORT2
+link5, DUT PORT3, RTC PORT3
+Picture: ./topos/ISIS_30.1.5.7_1_20260520235238.png
+Map: RTB <===> RTB [10.144.41.223:20416]
+  PORT2 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/0)
+RTC <===> RTC [10.144.41.223:20400]
+  PORT3 <----> Vlan-Interface2005(Ten-GigabitEthernet2/0/0)
+DUT <===> DUT [10.144.41.223:20432,10.144.41.223:20433]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+  PORT2 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/1)
+  PORT3 <----> Vlan-Interface2004(Ten-GigabitEthernet2/0/2)
+RTA <===> RTA [10.144.41.223:20448]
+  PORT1 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/0)
+
+Alias: 
+[2026-05-20 23:52:41] [GENERAL] [info] Initializing device "DUT" ......
+[2026-05-20 23:52:45] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231681_42041778_2 成功！
+[2026-05-20 23:52:50] [Device] [info] DUT ( DUT ) : 登录设备 DUT_231681_42041778 成功！
+[2026-05-20 23:52:52] [Device] [info] DUT ( DUT ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-20 23:52:52] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT" has configured as "211.184.34.243/16 3810:5FD9:1901:901E:6B14:C087:8EA5:F624/64"
+[2026-05-20 23:52:52] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT" has configured as "206.158.159.54/16 21E4:556E:4EA3:DDA5:4CCD:FDEB:D08:DB73/64"
+[2026-05-20 23:52:52] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT" has configured as "223.49.90.184/16 2B7D:7BBC:3273:62FE:3D2C:612C:7C9B:96F9/64"
+[2026-05-20 23:53:06] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:53:09] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:53:10] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:53:10] [GENERAL] [info] Device "DUT" has been initialized!
+[2026-05-20 23:53:10] [GENERAL] [info] Initializing device "RTA" ......
+[2026-05-20 23:53:13] [Device] [info] RTA ( RTA ) : 登录设备 RTA_231681_42041778 成功！
+[2026-05-20 23:53:15] [Device] [info] RTA ( RTA ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-20 23:53:15] [GENERAL] [info] IP address of logic interface "PORT1" of device "RTA" has configured as "206.158.0.1/16 21E4:556E:4EA3:DDA5::1/64"
+[2026-05-20 23:53:29] [GENERAL] [info] Device "RTA" has been initialized!
+[2026-05-20 23:53:29] [GENERAL] [info] Initializing device "RTB" ......
+[2026-05-20 23:53:32] [Device] [info] RTB ( RTB ) : 登录设备 RTB_231681_42041778 成功！
+[2026-05-20 23:53:34] [Device] [info] RTB ( RTB ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:53:34] [GENERAL] [info] IP address of logic interface "PORT2" of device "RTB" has configured as "223.49.0.1/16 2B7D:7BBC:3273:62FE::1/64"
+[2026-05-20 23:53:47] [GENERAL] [info] Device "RTB" has been initialized!
+[2026-05-20 23:53:47] [GENERAL] [info] Initializing device "RTC" ......
+[2026-05-20 23:53:51] [Device] [info] RTC ( RTC ) : 登录设备 RTC_231681_42041778 成功！
+[2026-05-20 23:53:52] [Device] [info] RTC ( RTC ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 23:53:52] [GENERAL] [info] IP address of logic interface "PORT3" of device "RTC" has configured as "211.184.0.1/16 3810:5FD9:1901:901E::1/64"
+[2026-05-20 23:54:23] [GENERAL] [info] Device "RTC" has been initialized!
+[2026-05-20 23:54:23] [Device] [info] 设备版本信息:
+[2026-05-20 23:54:23] [Device] [info] DUT: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTA: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTB: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+RTC: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:54:37] [Step] [info] Index: 1
+Description: 1 ISIS显示邻居状态改变和邻居状态断开的故障检测信息
+[2026-05-20 23:54:40] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		DUT Config "display isis peer"
+		set msg [ DUT GetBuffer ]
+		expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:54:40] [Check] [info] Index: 1.1
+Description: 接口使能isis，isis邻居建立
+Result: passed
+[2026-05-20 23:54:44] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "ProcessReset"] == 1 passed!
+[2026-05-20 23:54:44] [Check] [info] Index: 1.2
+Description: reset isis进程，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:54:45] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "because the IS-IS process was reset"] == 1 passed!
+[2026-05-20 23:54:45] [Check] [info] Index: 1.3
+Description: reset isis进程，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:54:49] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:54:49] [Check] [info] Index: 1.4
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:54:49] [Check] [info] Index: 1.5
+Description: isis进程下使能GR后以GR方式reset isis进程，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: notsupport
+[2026-05-20 23:54:49] [Check] [info] Index: 1.6
+Description: isis进程下使能GR后以GR方式reset isis进程，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: notsupport
+[2026-05-20 23:54:51] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:54:51] [Check] [info] Index: 1.7
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:54:54] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "ProcessLevelChange"] == 1 passed!
+[2026-05-20 23:54:54] [Check] [info] Index: 1.8
+Description: isis进程下修改level，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:54:56] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "because the IS-IS level was changed"] == 1 passed!
+[2026-05-20 23:54:56] [Check] [info] Index: 1.9
+Description: isis进程下修改level，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:55:00] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:55:00] [Check] [info] Index: 1.10
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:55:03] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "ShutdownProcess"] == 1 passed!
+[2026-05-20 23:55:03] [Check] [info] Index: 1.11
+Description: isis进程下shutdown process，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:55:05] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "because Shutdown process"] == 1 passed!
+[2026-05-20 23:55:05] [Check] [info] Index: 1.12
+Description: isis进程下shutdown process，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:55:09] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:55:09] [Check] [info] Index: 1.13
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:55:13] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "PeerReset"] == 1 passed!
+[2026-05-20 23:55:13] [Check] [info] Index: 1.14
+Description: reset isis peer，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:55:14] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "because the reset isis peer command was executed"] == 1 passed!
+[2026-05-20 23:55:14] [Check] [info] Index: 1.15
+Description: reset isis peer，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:55:18] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:55:18] [Check] [info] Index: 1.16
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:55:21] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "because the IS-IS process was deleted"] == 1 passed!
+[2026-05-20 23:55:21] [Check] [info] Index: 1.17
+Description: 删除isis进程，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:55:27] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:55:27] [Check] [info] Index: 1.18
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:55:30] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "CircuitLevelChange"] == 1 passed!
+[2026-05-20 23:55:30] [Check] [info] Index: 1.19
+Description: 修改接口level，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:55:32] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "because the circuit level changed on the interface"] == 1 passed!
+[2026-05-20 23:55:32] [Check] [info] Index: 1.20
+Description: 修改接口level，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:55:36] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:55:36] [Check] [info] Index: 1.21
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:55:39] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "CircuitTypeChange"] == 1 passed!
+[2026-05-20 23:55:39] [Check] [info] Index: 1.22
+Description: 修改接口类型，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:55:41] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect " because the circuit type changed on the interface"] == 1 passed!
+[2026-05-20 23:55:41] [Check] [info] Index: 1.23
+Description: 修改接口类型，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:55:45] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:55:45] [Check] [info] Index: 1.24
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:55:48] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "CircuitIPv4Disabled"] == 1 passed!
+[2026-05-20 23:55:48] [Check] [info] Index: 1.25
+Description: 接口去使能isis，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:55:50] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "because IPv4 IS-IS was disabled on interface"] == 1 passed!
+[2026-05-20 23:55:50] [Check] [info] Index: 1.26
+Description: 接口去使能isis，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:55:54] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:55:54] [Check] [info] Index: 1.27
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:55:58] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "AreaDeleted"] == 1 passed!
+[2026-05-20 23:55:58] [Check] [info] Index: 1.28
+Description: isis下删除network-entity，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:55:59] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "because the IS-IS area was deleted"] == 1 passed!
+[2026-05-20 23:55:59] [Check] [info] Index: 1.29
+Description: isis下删除network-entity，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:56:04] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:56:04] [Check] [info] Index: 1.30
+Description: 恢复原先配置,isis邻居建立
+Result: passed
+[2026-05-20 23:56:07] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "CircuitSilent"] == 1 passed!
+[2026-05-20 23:56:07] [Check] [info] Index: 1.31
+Description: 接口下配置isis silent，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:56:09] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect " because IS-IS packet receiving and sending were disabled"] == 1 passed!
+[2026-05-20 23:56:09] [Check] [info] Index: 1.32
+Description: 接口下配置isis silent，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:56:16] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:56:16] [Check] [info] Index: 1.33
+Description: 恢复原先配置,isisv6邻居建立
+Result: passed
+[2026-05-20 23:56:19] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "CircuitIPv6Disabled"] == 1 passed!
+[2026-05-20 23:56:19] [Check] [info] Index: 1.34
+Description: 接口下去使能isisv6，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:56:21] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect " because IPv6 IS-IS was disabled on interface"] == 1 passed!
+[2026-05-20 23:56:21] [Check] [info] Index: 1.35
+Description: 接口下去使能isisv6，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:56:25] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 passed!
+[2026-05-20 23:56:25] [Check] [info] Index: 1.36
+Description: 恢复原先配置,isisv6邻居建立
+Result: passed
+[2026-05-20 23:56:28] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis event-log peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "IPv6AddressDelete"] == 1 passed!
+[2026-05-20 23:56:28] [Check] [info] Index: 1.37
+Description: 接口下删除ipv6地址，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: passed
+[2026-05-20 23:56:30] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis troubleshooting"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "because the interface IPv6 address was deleted or IPv6 IS-IS was disabled on interface"] == 1 passed!
+[2026-05-20 23:56:30] [Check] [info] Index: 1.38
+Description: 接口下删除ipv6地址，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: passed
+[2026-05-20 23:56:31] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C]interface Vlan-Interface2000.1
+[2026-05-20 23:56:31] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C]ip address 4.2.2.1 24
+[2026-05-20 23:56:32] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C]isis enable 1
+[2026-05-20 23:56:32] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C]vlan-type dot1q vid 2
+[2026-05-20 23:56:33] [Device] [warning] RTA ( RTA ) : 设备无法识别的命令：[H3C]interface Vlan-Interface2001.1
+[2026-05-20 23:56:34] [Device] [warning] RTA ( RTA ) : 设备无法识别的命令：[H3C]ip address 4.2.2.2 24
+[2026-05-20 23:56:34] [Device] [warning] RTA ( RTA ) : 设备无法识别的命令：[H3C]isis enable 1
+[2026-05-20 23:56:34] [Device] [warning] RTA ( RTA ) : 设备无法识别的命令：[H3C]vlan-type dot1q vid 2
+[2026-05-20 23:56:36] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:56:36] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:56:43] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:56:43] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:56:49] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:56:49] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:56:56] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:56:56] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 23:57:03] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:57:03] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 23:57:10] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:57:10] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-20 23:57:17] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:57:17] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-20 23:57:23] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:57:23] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-20 23:57:30] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:57:30] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-20 23:57:37] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:57:37] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-20 23:57:43] [GENERAL] [info] Custom check arguments DUT ClearBuffer
+		 DUT Config "display isis peer"
+		 set msg [ DUT GetBuffer ]
+		 expr [::check::check_text -search $msg -match newline|multimatch -expect "State: Up"] == 1 failed!
+[2026-05-20 23:57:43] [Check] [info] Index: 1.39
+Description: 创建子接口，建立isis邻居
+Result: failed
+[2026-05-20 23:57:43] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "检查失败，报错信息：msg: $msg"
+[2026-05-20 23:57:43] [GENERAL] [info] 测试调试信息：  检查失败，报错信息：msg: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display isis peer
+
+[H3C]
+[2026-05-20 23:57:43] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+msg: [H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]display isis peer
+
+[H3C]
+[2026-05-20 23:57:43] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT cmd: # --------------- #, screen: [H3C]} {::DUT cmd: # --------------- #, screen: [H3C]} {::DUT cmd: # --------------- #, screen: # --------------- #[H3C]} {::DUT cmd: system-view, screen: <H3C>} {::DUT cmd: system-view, screen: system-viewSystem View: return to User View with Ctrl+Z.[H3C]} {::DUT cmd: display isis peer, screen: display isis peer[H3C]}
+[2026-05-20 23:57:44] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：[H3C]undo interface Vlan-Interface2000.1
+[2026-05-20 23:57:46] [Device] [warning] RTA ( RTA ) : 设备无法识别的命令：[H3C]undo interface Vlan-Interface2001.1
+[2026-05-20 23:57:46] [Check] [info] Index: 1.40
+Description: 删除子接口，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: skip
+[2026-05-20 23:57:46] [Check] [info] Index: 1.41
+Description: 删除子接口，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: skip
+[2026-05-20 23:57:52] [Check] [info] Index: 1.42
+Description: 恢复原先配置,isis邻居建立
+Result: skip
+[2026-05-20 23:57:54] [Check] [info] Index: 1.43
+Description: 接口配置认证，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: skip
+[2026-05-20 23:57:54] [Check] [info] Index: 1.44
+Description: 接口配置认证，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: skip
+[2026-05-20 23:57:56] [Check] [info] Index: 1.45
+Description: 恢复原先配置,isis邻居建立
+Result: skip
+[2026-05-20 23:57:59] [Check] [info] Index: 1.46
+Description: 修改接口MTU，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: skip
+[2026-05-20 23:57:59] [Check] [info] Index: 1.47
+Description: 修改接口MTU，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: skip
+[2026-05-20 23:58:15] [Check] [info] Index: 1.48
+Description: 恢复原先配置,isis邻居建立
+Result: skip
+[2026-05-20 23:58:16] [Check] [info] Index: 1.49
+Description: 接口下去配置ip bingding vpn-instance，isis邻居断开，event-log peer显示邻居状态改变的信息
+Result: skip
+[2026-05-20 23:58:16] [Check] [info] Index: 1.50
+Description: 接口下去配置ip bingding vpn-instance，isis邻居断开，troubleshooting显示邻居状态断开的故障检测信息
+Result: skip
+[2026-05-20 23:58:29] [Device] [warning] RTA ( RTA ) : 设备无法识别的命令：[H3C-Vlan-interface2001]ipv6 address 206.158.0.1 16
+[2026-05-20 23:58:33] [GENERAL] [info] 逻辑设备 RTB slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:58:33] [GENERAL] [info] 逻辑设备 RTB slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:58:33] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:58:35] [GENERAL] [info] 逻辑设备 RTB kernel信息无变化，通过检查。
+[2026-05-20 23:58:35] [GENERAL] [info] 逻辑设备 RTB kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:58:35] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:58:39] [GENERAL] [info] 逻辑设备 RTC slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:58:39] [GENERAL] [info] 逻辑设备 RTC slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:58:39] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:58:40] [GENERAL] [info] 逻辑设备 RTC kernel信息无变化，通过检查。
+[2026-05-20 23:58:40] [GENERAL] [info] 逻辑设备 RTC kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:58:40] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:58:49] [GENERAL] [info] 逻辑设备 DUT slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:58:49] [GENERAL] [info] 逻辑设备 DUT slot1#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:58:49] [GENERAL] [info] 逻辑设备 DUT slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:58:49] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:58:49] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:58:52] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:58:53] [Device] [warning] DUT ( DUT ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:58:53] [GENERAL] [info] 逻辑设备 DUT kernel信息无变化，通过检查。
+[2026-05-20 23:58:53] [GENERAL] [info] 逻辑设备 DUT kernel信息为：
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 2
+-1slot 0
+No information to display.
+slot 0
+No information to display.
+slot 1
+No information to display.
+slot 1
+No information to display.
+slot 2
+No information to display.
+slot 2
+-1
+[2026-05-20 23:58:53] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:58:59] [GENERAL] [info] 逻辑设备 RTA slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:58:59] [GENERAL] [info] 逻辑设备 RTA slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 23:58:59] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 23:59:00] [GENERAL] [info] 逻辑设备 RTA kernel信息无变化，通过检查。
+[2026-05-20 23:59:00] [GENERAL] [info] 逻辑设备 RTA kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 23:59:00] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 23:59:09] [GENERAL] [warning] 逻辑设备DUT没有清除配置!
+[2026-05-20 23:59:09] [GENERAL] [info] Logic device "DUT":Added Configuration is "{vlan 2}".
+[2026-05-20 23:59:09] [GENERAL] [info] Logic device "DUT":Deleted Configuration is "".
+[2026-05-20 23:59:13] [GENERAL] [warning] 逻辑设备RTA没有清除配置!
+[2026-05-20 23:59:13] [GENERAL] [info] Logic device "RTA":Added Configuration is "{vlan 2}".
+[2026-05-20 23:59:13] [GENERAL] [info] Logic device "RTA":Deleted Configuration is "{interface Vlan-interface2001?ipv6 address 21E4:556E:4EA3:DDA5::1/64}".
+[2026-05-20 23:59:13] [GENERAL] [info] 
+[2026-05-20 23:59:13] [TestCase] [info] CHECK项执行时间: 129.34s
+[2026-05-20 23:59:13] [TestCase] [info] 测试结论: NG
+[2026-05-20 23:59:13] [TestCase] [info] ERROR: 0
+WARNING: 19
+NOTICE: 0
+[2026-05-20 23:59:13] [TestCase] [info] 配置清除: No
+[2026-05-20 23:59:13] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:59:13] [Device] [info] 设备窗口日志:
+[2026-05-20 23:59:13] [Device] [info] RTB: <a href="RTB_231681_42041778_20260520235334.log" target="_blank">RTB_231681_42041778_20260520235334</a><div>&nbsp;</div>
+RTC: <a href="RTC_231681_42041778_20260520235352.log" target="_blank">RTC_231681_42041778_20260520235352</a><div>&nbsp;</div>
+DUT: <a href="DUT_231681_42041778_2_20260520235252.log" target="_blank">DUT_231681_42041778_2_20260520235252</a><div>&nbsp;</div><a href="DUT_231681_42041778_20260520235252.log" target="_blank">DUT_231681_42041778_20260520235252</a><div>&nbsp;</div>
+RTA: <a href="RTA_231681_42041778_20260520235315.log" target="_blank">RTA_231681_42041778_20260520235315</a><div>&nbsp;</div>
+[2026-05-20 23:59:13] [TestInstrument] [info] TestMaster: <a href="TestMaster_ISIS_20.1.5.7.2.20.3_1_1_1_20260520235238.xml" target="_blank">TestMaster_ISIS_20.1.5.7.2.20.3_1_1_1_20260520235238</a><div>&nbsp;</div>
+[2026-05-20 23:59:13] [GENERAL] [info] TestCase End

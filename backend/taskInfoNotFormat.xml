@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="GB2312"?>
+<TaskInfo>
+	<ID>0</ID>
+	<BASIC>
+		<NAME><![CDATA[脚本执行_comware_V9_20260811[15:28:59]]]></NAME>
+		<DESP><![CDATA[Comware CI自动化任务]]></DESP>
+		<IsModelTask>false</IsModelTask>
+		<Priority>4</Priority>
+		<ProductLibId>14</ProductLibId>
+		<Type>10</Type>
+		<CallSrc>web</CallSrc>
+		<Schedule_start_time>0</Schedule_start_time>
+		<MaxDutNumber>100</MaxDutNumber>
+		<MaxRerunTime>0</MaxRerunTime>
+		<RerunPolicy>000</RerunPolicy>
+		<SendMail>1</SendMail>
+		<Creator>425</Creator>
+		<ExtraConfig><![CDATA[{&quot;AtfChkClearCfg&quot;:&quot;1&quot;,&quot;AtfChkCore&quot;:&quot;1&quot;,&quot;AtfChkKernel&quot;:&quot;1&quot;,&quot;AtfChkStable&quot;:&quot;0&quot;,&quot;AtfIssuMode&quot;:&quot;1&quot;,&quot;ScriptMaxRunTime&quot;:&quot;60&quot;,&quot;AtfSendType&quot;:&quot;VtpCloud&quot;}]]></ExtraConfig>
+		<MailList><![CDATA[18630@h3c.com]]></MailList>
+	</BASIC>
+	<ENV>
+		<LAB id="10184" useAll="false">
+			<RACK>11467</RACK>
+		</LAB>
+	</ENV>
+	<NgAnalyze>
+		<EnableNgAnalyze><![CDATA[false]]></EnableNgAnalyze>
+		<Policy><![CDATA[0]]></Policy>
+		<TrustTask><![CDATA[0]]></TrustTask>
+	</NgAnalyze>
+	<RT>
+		<DUT_LIST>
+			<DUT>
+				<IsDut>true</IsDut>
+				<Type>simware9</Type>
+				<Version>V9</Version>
+				<IsNeedUpdate>true</IsNeedUpdate>
+				<VersionPath>file://10.153.3.125/cipack/v9idfortest/simware9/6.6simware9</VersionPath>
+				<ScriptLib id="42"><![CDATA[确定性设计/V9]]></ScriptLib>
+			</DUT>
+		</DUT_LIST>
+		<TESTCASE>
+			<Priority>0</Priority>
+			<Filter>111111111</Filter>
+			<CONTAINTAG><![CDATA[]]></CONTAINTAG>
+			<EXCEPTTAG><![CDATA[]]></EXCEPTTAG>
+			<FEATURE_LIST>
+				<FEATURE>
+					<PATH><![CDATA[(40.01_ROUTE&MPLS/40.01.01_BGP/01_BGP-IP46)ROUTE_2_1_0_1]]></PATH>
+					<WORKER><![CDATA[l18630]]></WORKER>
+					<RUN_ALL_SCRIPT>false</RUN_ALL_SCRIPT>
+					<SCRIPT>test_BGP_IP46_40_01_01_02_T166_P67494_1_0_1.py</SCRIPT>
+				</FEATURE>
+			</FEATURE_LIST>
+		</TESTCASE>
+	</RT>
+</TaskInfo>

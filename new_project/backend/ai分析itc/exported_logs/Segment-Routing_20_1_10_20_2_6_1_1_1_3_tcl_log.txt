@@ -1,0 +1,374 @@
+[2026-05-21 02:09:32] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:09:32] [TestCase] [info] Index: 2.6.1,2.6.2,2.6.3,2.6.4,2.6.5,2.6.7,2.6.8,2.6.9,2.6.11,2.6.12,2.6.13,2.6.14,2.6.15,2.6.16,2.6.10
+Title: SR-TE隧道转发测试,隧道策略使用在SR-TE隧道,SR-TE隧道等价测试,SR-TE隧道支持主备测试,SR-TE隧道支持流量统计测试,SR-TE隧道支持MBFD测试,SR-TE bfd回程报文走te隧道测试,SR-TE隧道引流功能,SR-TE隧道修改BSID测试,SR-TE隧道强制UP,BSID 自身嵌套,BSID 互相嵌套,BSID 三层嵌套,显示路径type BSID测试,te over te测试,SR-TE隧道双向隧道功能
+Level: 3
+Weight: 5
+Module: Segment-Routing
+Type: FUN
+Design: 1
+Author: zhuxiaojian
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/a08d76ed/Segment-Routing_20.1.10.20_3.topo/231684/30.1.10.20_Segment-Routing/Segment-Routing_20.1.10.20.2.6.1_1_1_3.tcl
+[2026-05-21 02:09:32] [Topology] [info] Name: Segment-Routing_20.1.10.20_3.topo
+Description: DUT1 CmwV9Device
+RT2 CmwV9Device
+RT3 CmwV9Device
+
+link1, DUT1 E1, RT2 E1,P2P
+link2, RT2 E2, RT3 E2,P2P
+link5, DUT1 E3, RT3 E3,P2P
+Picture: ./topos/Segment-Routing_20.1.10.20_3_20260521015315.png
+Map: DUT1 <===> DUT1 [10.144.42.169:20816]
+  E1 <----> Ten-GigabitEthernet2/0/0*
+  E3 <----> Ten-GigabitEthernet2/0/1*
+  lo0 <----> loopback0
+  TE1 <----> Tunnel1
+  TE2 <----> Tunnel2
+RT2 <===> DUT2 [10.144.42.169:20832]
+  E1 <----> Ten-GigabitEthernet2/0/0*
+  E2 <----> Ten-GigabitEthernet2/0/4*
+  lo0 <----> loopback0
+RT3 <===> DUT3 [10.144.42.169:20784]
+  E2 <----> Ten-GigabitEthernet2/0/4*
+  E3 <----> Ten-GigabitEthernet2/0/0*
+  lo0 <----> loopback0
+
+Alias: 
+[2026-05-21 02:09:36] [Device] [info] RT2 ( DUT2 ) : 登录设备 DUT2_231684_42043535 成功！
+[2026-05-21 02:09:37] [Device] [info] RT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:09:41] [Device] [info] RT3 ( DUT3 ) : 登录设备 DUT3_231684_42043535 成功！
+[2026-05-21 02:09:42] [Device] [info] RT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:09:45] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043535 成功！
+[2026-05-21 02:09:47] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:09:47] [Device] [info] 设备版本信息:
+[2026-05-21 02:09:47] [Device] [info] RT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+RT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:09:47] [TestCase] [info] Execute: <a href="Segment-Routing_20.1.10.20_setup_3_20260521015315.xml" target="_blank"> Segment-Routing_20.1.10.20_setup_3.tcl</a>
+Result: --
+[2026-05-21 02:10:10] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:10:21] [Step] [info] Index: 1
+Description: SR-TE隧道转发测试
+[2026-05-21 02:10:22] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display bgp peer vpnv4" -include "established state: 1" -checkreturn strunklog1 passed!
+[2026-05-21 02:10:22] [Check] [info] Index: 1.1
+Description: DUT1上和RT3建立bgp vpnv4邻居
+Result: passed
+[2026-05-21 02:10:22] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis fib vpn-instance z1 33.33.33.33 32" -include "268435457" -checkreturn strunklog1 passed!
+[2026-05-21 02:10:22] [Check] [info] Index: 1.2
+Description: DUT1上私网fib表形成
+Result: passed
+[2026-05-21 02:10:25] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target 33.33.33.33 -passRate 100 -vpnName z1]==1 passed!
+[2026-05-21 02:10:25] [Check] [info] Index: 1.3
+Description: DUT1上私网到RT3的vpn网段能ping通
+Result: passed
+[2026-05-21 02:10:25] [Step] [info] Index: 2
+Description: 隧道策略使用在SR-TE隧道
+[2026-05-21 02:10:29] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis fib vpn-instance z1 33.33.33.33 32" -include "FIB entry count: 2" -checkreturn strunklog1 passed!
+[2026-05-21 02:10:29] [Check] [info] Index: 2.1
+Description: 隧道策略负载分担
+Result: passed
+[2026-05-21 02:10:30] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis fib vpn-instance z1 33.33.33.33 32" -include "268435458" -checkreturn strunklog1 passed!
+[2026-05-21 02:10:30] [Check] [info] Index: 2.2
+Description: 隧道策略preferred-path测试
+Result: passed
+[2026-05-21 02:10:33] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis fib vpn-instance z1 33.33.33.33 32" -include "268435457" -checkreturn strunklog1 passed!
+[2026-05-21 02:10:33] [Check] [info] Index: 2.3
+Description: 隧道策略binding-destination 测试
+Result: passed
+[2026-05-21 02:10:39] [Step] [info] Index: 3
+Description: SR-TE隧道等价测试
+[2026-05-21 02:10:41] [GENERAL] [info] Custom check arguments DUT1 getMplsForwardingNhlfeInfo -nid 268435457 -tunnelType  str
+
+        set str11 [lindex  $str 0]
+        set str22 [lindex  $str 1]
+ expr {[string equal -nocase TE $str11] && [string equal -nocase TE $str22] } failed!
+[2026-05-21 02:10:41] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:10:46] [GENERAL] [info] Custom check arguments DUT1 getMplsForwardingNhlfeInfo -nid 268435457 -tunnelType  str
+
+        set str11 [lindex  $str 0]
+        set str22 [lindex  $str 1]
+ expr {[string equal -nocase TE $str11] && [string equal -nocase TE $str22] } failed!
+[2026-05-21 02:10:46] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:10:51] [GENERAL] [info] Custom check arguments DUT1 getMplsForwardingNhlfeInfo -nid 268435457 -tunnelType  str
+
+        set str11 [lindex  $str 0]
+        set str22 [lindex  $str 1]
+ expr {[string equal -nocase TE $str11] && [string equal -nocase TE $str22] } failed!
+[2026-05-21 02:10:51] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:10:56] [GENERAL] [info] Custom check arguments DUT1 getMplsForwardingNhlfeInfo -nid 268435457 -tunnelType  str
+
+        set str11 [lindex  $str 0]
+        set str22 [lindex  $str 1]
+ expr {[string equal -nocase TE $str11] && [string equal -nocase TE $str22] } failed!
+[2026-05-21 02:10:56] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:11:02] [GENERAL] [info] Custom check arguments DUT1 getMplsForwardingNhlfeInfo -nid 268435457 -tunnelType  str
+
+        set str11 [lindex  $str 0]
+        set str22 [lindex  $str 1]
+ expr {[string equal -nocase TE $str11] && [string equal -nocase TE $str22] } failed!
+[2026-05-21 02:11:02] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:11:07] [GENERAL] [info] Custom check arguments DUT1 getMplsForwardingNhlfeInfo -nid 268435457 -tunnelType  str
+
+        set str11 [lindex  $str 0]
+        set str22 [lindex  $str 1]
+ expr {[string equal -nocase TE $str11] && [string equal -nocase TE $str22] } failed!
+[2026-05-21 02:11:07] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 02:11:12] [GENERAL] [info] Custom check arguments DUT1 getMplsForwardingNhlfeInfo -nid 268435457 -tunnelType  str
+
+        set str11 [lindex  $str 0]
+        set str22 [lindex  $str 1]
+ expr {[string equal -nocase TE $str11] && [string equal -nocase TE $str22] } failed!
+[2026-05-21 02:11:12] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-21 02:11:18] [GENERAL] [info] Custom check arguments DUT1 getMplsForwardingNhlfeInfo -nid 268435457 -tunnelType  str
+
+        set str11 [lindex  $str 0]
+        set str22 [lindex  $str 1]
+ expr {[string equal -nocase TE $str11] && [string equal -nocase TE $str22] } failed!
+[2026-05-21 02:11:18] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-21 02:11:23] [GENERAL] [info] Custom check arguments DUT1 getMplsForwardingNhlfeInfo -nid 268435457 -tunnelType  str
+
+        set str11 [lindex  $str 0]
+        set str22 [lindex  $str 1]
+ expr {[string equal -nocase TE $str11] && [string equal -nocase TE $str22] } passed!
+[2026-05-21 02:11:23] [Check] [info] Index: 3.1
+Description: SR-TE隧道等价
+Result: passed
+[2026-05-21 02:11:25] [GENERAL] [info] Custom check arguments expr [DUT1 chkPing -target 33.33.33.33 -passRate 100 -vpnName z1]==1 passed!
+[2026-05-21 02:11:25] [Check] [info] Index: 3.2
+Description: DUT1上私网到RT3的vpn网段能ping通
+Result: passed
+[2026-05-21 02:11:29] [Step] [info] Index: 4
+Description: SR-TE隧道支持主备测试
+[2026-05-21 02:11:30] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:11:30] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 02:11:35] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:11:35] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 02:11:41] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:11:41] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 02:11:46] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:11:46] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 02:11:51] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:11:51] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 02:11:57] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:11:57] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 02:12:02] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:12:02] [GENERAL] [info] 等待5 秒后,进行第7 次重复检查
+[2026-05-21 02:12:07] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:12:07] [GENERAL] [info] 等待5 秒后,进行第8 次重复检查
+[2026-05-21 02:12:13] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:12:13] [GENERAL] [info] 等待5 秒后,进行第9 次重复检查
+[2026-05-21 02:12:18] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:12:18] [GENERAL] [info] 等待5 秒后,进行第10 次重复检查
+[2026-05-21 02:12:23] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  mpls  forwarding  nhlfe  268435457" -include "TB" -checkreturn strunklog1 failed!
+[2026-05-21 02:12:23] [Check] [info] Index: 4.1
+Description: SR-TE隧道使能主备
+Result: failed
+[2026-05-21 02:12:23] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "打印信息为$strunklog1"
+[2026-05-21 02:12:23] [GENERAL] [info] 测试调试信息：  打印信息为Flags: T  - Forwarded through a tunnel
+
+       N  - Forwarded through the outgoing interface to the nexthop IP address
+
+       B  - Backup forwarding information
+
+       HB - Hot-Backup forwarding information
+
+       A  - Active forwarding information
+
+       M  - P2MP forwarding information
+
+       S  - Secondary backup path
+
+
+
+NID        Tnl-Type   Flag    OutLabel Forwarding Info
+
+           Attri-Val
+
+--------------------------------------------------------------------------------
+
+268435457  TE         TA      -        43
+
+                      TA      -        44
+
+                      THB     -        45
+
+                      THB     -        46
+[2026-05-21 02:12:23] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display  mpls  forwarding  nhlfe  268435457, screen: display  mpls  forwarding  nhlfe  268435457Flags: T  - Forwarded through a tunnel       N  - Forwarded through the outgoing interface to the nexthop IP address       B  - Backup forwarding information       HB - Hot-Backup forwarding information       A  - Active forwarding information       M  - P2MP forwarding information       S  - Secondary backup pathNID        Tnl-Type   Flag    OutLabel Forwarding Info           Attri-Val--------------------------------------------------------------------------------268435457  TE         TA      -        43                      TA      -        44                      THB     -        45                      THB     -        46[H3C-Tunnel1]}
+[2026-05-21 02:12:25] [Check] [info] Index: 4.2
+Description: SR-TE隧道去使能主备
+Result: skip
+[2026-05-21 02:12:25] [Step] [info] Index: 5
+Description: SR-TE隧道支持流量统计测试
+[2026-05-21 02:12:29] [Check] [info] Index: 5.1
+Description: DUT1上私网到RT3的vpn网段能ping通
+Result: skip
+[2026-05-21 02:12:29] [Check] [info] Index: 5.2
+Description: SR-TE隧道流量统计测试
+Result: skip
+[2026-05-21 02:12:30] [Check] [info] Index: 5.3
+Description: SR-TE隧道流量统计清除测试
+Result: skip
+[2026-05-21 02:12:30] [Step] [info] Index: 6
+Description: SR-TE隧道支持MBFD测试
+[2026-05-21 02:12:35] [Check] [info] Index: 6.1
+Description: mbfd 测试
+Result: skip
+[2026-05-21 02:12:37] [Check] [info] Index: 6.2
+Description: mbfd 测试-去使能全局mbfd
+Result: skip
+[2026-05-21 02:12:39] [Check] [info] Index: 6.3
+Description: mbfd 测试-使能全局mbfd
+Result: skip
+[2026-05-21 02:12:41] [Check] [info] Index: 6.4
+Description: mbfd 测试-去使能mbfd
+Result: skip
+[2026-05-21 02:12:43] [Check] [info] Index: 6.5
+Description: tunnel-bfd 测试
+Result: skip
+[2026-05-21 02:12:45] [Check] [info] Index: 6.6
+Description: tunnel-bfd 测试-去使能全局mbfd
+Result: skip
+[2026-05-21 02:12:46] [Check] [info] Index: 6.7
+Description: tunnel-bfd 测试-使能全局mbfd
+Result: skip
+[2026-05-21 02:12:48] [Check] [info] Index: 6.8
+Description: tunnel-bfd测试-去使能tunnel-bfd
+Result: skip
+[2026-05-21 02:12:48] [Step] [info] Index: 7
+Description: SR-TE bfd回程报文走te隧道测试
+[2026-05-21 02:12:53] [Check] [info] Index: 7.1
+Description: bfd 会话 up
+Result: skip
+[2026-05-21 02:12:55] [Check] [info] Index: 7.2
+Description: bfd 会话 down
+Result: skip
+[2026-05-21 02:13:04] [Check] [info] Index: 7.3
+Description: bfd 会话 up
+Result: skip
+[2026-05-21 02:13:06] [Check] [info] Index: 7.4
+Description: bfd 会话 删除
+Result: skip
+[2026-05-21 02:13:09] [Check] [info] Index: 7.5
+Description: sbfd 会话 up
+Result: skip
+[2026-05-21 02:13:11] [Check] [info] Index: 7.6
+Description: sbfd 会话 down
+Result: skip
+[2026-05-21 02:13:19] [Check] [info] Index: 7.7
+Description: sbfd 会话 up
+Result: skip
+[2026-05-21 02:13:20] [Check] [info] Index: 7.8
+Description: sbfd 会话 删除
+Result: skip
+[2026-05-21 02:13:25] [Check] [info] Index: 7.9
+Description: bfd 会话 up
+Result: skip
+[2026-05-21 02:13:25] [Check] [info] Index: 7.10
+Description: sbfd 会话 up
+Result: skip
+[2026-05-21 02:13:27] [Check] [info] Index: 7.11
+Description: bfd 会话 down
+Result: skip
+[2026-05-21 02:13:27] [Check] [info] Index: 7.12
+Description: sbfd 会话 down
+Result: skip
+[2026-05-21 02:13:32] [Step] [info] Index: 8
+Description: SR-SR-TE隧道强制UP
+[2026-05-21 02:13:33] [Check] [info] Index: 8.1
+Description: 私网路由负载分担2个tunnel
+Result: skip
+[2026-05-21 02:13:37] [Check] [info] Index: 8.2
+Description: sr-te 强制up
+Result: skip
+[2026-05-21 02:13:39] [Check] [info] Index: 8.3
+Description: sr-te 强制up-恢复
+Result: skip
+[2026-05-21 02:13:43] [Check] [info] Index: 8.4
+Description: 去使能sr-te 强制up，无nhlfe 表项
+Result: skip
+[2026-05-21 02:13:45] [Step] [info] Index: 9
+Description: SR-TE隧道引流功能
+[2026-05-21 02:13:50] [Check] [info] Index: 9.1
+Description: 使能igp shortcut，公网路由走sr-te
+Result: skip
+[2026-05-21 02:13:52] [Check] [info] Index: 9.2
+Description: 去使能igp shortcut，公网路由走物理出接口
+Result: skip
+[2026-05-21 02:13:52] [Step] [info] Index: 10
+Description: SR-TE隧道BSID测试
+[2026-05-21 02:13:54] [Check] [info] Index: 10.1
+Description: sr-te配置bsid生成ilm表
+Result: skip
+[2026-05-21 02:13:56] [Check] [info] Index: 10.2
+Description: 相同bsid 配置到另一个tunnel，配置无法下发
+Result: skip
+[2026-05-21 02:13:58] [Check] [info] Index: 10.3
+Description: 配置不同bsid,表项正常刷新
+Result: skip
+[2026-05-21 02:14:01] [Check] [info] Index: 10.4
+Description: bsid测试，自身嵌套tunnel down
+Result: skip
+[2026-05-21 02:14:03] [Check] [info] Index: 10.5
+Description: bsid测试，te over te 正常up
+Result: skip
+[2026-05-21 02:14:03] [Check] [info] Index: 10.6
+Description: bsid测试，te over te nhlfe 表项迭代正常
+Result: skip
+[2026-05-21 02:14:05] [Check] [info] Index: 10.7
+Description: bsid测试，显示路径nextsid type 类型prefix,te 无法up
+Result: skip
+[2026-05-21 02:14:11] [Check] [info] Index: 10.8
+Description: bsid测试，te 三层嵌套，tunnel2 down
+Result: skip
+[2026-05-21 02:14:11] [Check] [info] Index: 10.9
+Description: bsid测试，te 三层嵌套，tunnel3 down
+Result: skip
+[2026-05-21 02:14:14] [Check] [info] Index: 10.10
+Description: bsid测试，te over te ,ping te 正常
+Result: skip
+[2026-05-21 02:14:15] [Check] [info] Index: 10.11
+Description: bsid测试，私网路由迭代sr-te 正常
+Result: skip
+[2026-05-21 02:14:15] [Check] [info] Index: 10.12
+Description: bsid测试，DUT1上私网到RT3的vpn网段能ping通
+Result: skip
+[2026-05-21 02:14:40] [GENERAL] [info] 逻辑设备 RT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:14:40] [GENERAL] [info] 逻辑设备 RT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:14:40] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:14:41] [GENERAL] [info] 逻辑设备 RT2 kernel信息无变化，通过检查。
+[2026-05-21 02:14:41] [GENERAL] [info] 逻辑设备 RT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:14:41] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:14:47] [GENERAL] [info] 逻辑设备 RT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:14:47] [GENERAL] [info] 逻辑设备 RT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:14:47] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:14:48] [GENERAL] [info] 逻辑设备 RT3 kernel信息无变化，通过检查。
+[2026-05-21 02:14:48] [GENERAL] [info] 逻辑设备 RT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:14:48] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:14:53] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:14:53] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:14:53] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:14:55] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:14:55] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:14:55] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:15:04] [TestCase] [info] Execute: <a href="Segment-Routing_20.1.10.20_clear_3_20260521015638.xml" target="_blank"> Segment-Routing_20.1.10.20_clear_3.tcl</a>
+Result: --
+[2026-05-21 02:15:04] [GENERAL] [info] 
+[2026-05-21 02:15:04] [TestCase] [info] CHECK项执行时间: 102.588s
+[2026-05-21 02:15:04] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:15:04] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-21 02:15:04] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:15:04] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:15:04] [Device] [info] 设备窗口日志:
+[2026-05-21 02:15:04] [Device] [info] RT2: <a href="DUT2_231684_42043535_20260521020932.log" target="_blank">DUT2_231684_42043535_20260521020932</a><div>&nbsp;</div>
+RT3: <a href="DUT3_231684_42043535_20260521020937.log" target="_blank">DUT3_231684_42043535_20260521020937</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42043535_20260521020942.log" target="_blank">DUT1_231684_42043535_20260521020942</a><div>&nbsp;</div>
+[2026-05-21 02:15:04] [TestInstrument] [info] TestMaster: <a href="TestMaster_Segment-Routing_20.1.10.20.2.6.1_1_1_3_20260521020932.xml" target="_blank">TestMaster_Segment-Routing_20.1.10.20.2.6.1_1_1_3_20260521020932</a><div>&nbsp;</div>
+[2026-05-21 02:15:04] [GENERAL] [info] TestCase End

@@ -1,0 +1,86 @@
+{
+  "module_name": "配置IS-IS路由聚合",
+  "test_background": {
+    "topology": {
+      "type": "双归互联组网",
+      "topo_file": "default.topo",
+      "devices": [
+        "DUT1 (H3C Switch)",
+        "DUT2 (H3C Switch)",
+        "Tester1 (Spirent TestCenter)"
+      ]
+    },
+    "interface_connectivity": [
+      {
+        "device": "DUT1",
+        "interface": "GigabitEthernet1/0/1",
+        "ip": "10.1.1.1/24",
+        "peer_device": "DUT2",
+        "peer_interface": "GigabitEthernet1/0/1",
+        "peer_ip": "10.1.1.2/24"
+      },
+      {
+        "device": "DUT2",
+        "interface": "GigabitEthernet1/0/2",
+        "ip": "10.2.1.1/24",
+        "peer_device": "Tester1",
+        "peer_interface": "Port2",
+        "peer_ip": "N/A"
+      },
+      {
+        "device": "DUT1",
+        "interface": "GigabitEthernet1/0/2",
+        "ip": "10.3.1.1/24",
+        "peer_device": "Tester1",
+        "peer_interface": "Port1",
+        "peer_ip": "N/A"
+      }
+    ],
+    "tester_config": {
+      "tester_type": "Spirent TestCenter",
+      "tester_ports": [
+        {
+          "port_id": "Port1",
+          "port_type": "L23流量接口",
+          "role": "流量发送端口",
+          "connection": {
+            "target_device": "DUT1",
+            "target_interface": "G1/0/2"
+          }
+        },
+        {
+          "port_id": "Port2",
+          "port_type": "L23流量接口",
+          "role": "流量接收端口",
+          "connection": {
+            "target_device": "DUT2",
+            "target_interface": "G1/0/2"
+          }
+        }
+      ],
+      "traffic_flow": "Port1发包 → DUT1 → DUT2 → Port2收包"
+    },
+    "base_config": {
+      "isis_process": "DUT1/DUT2: IS-IS进程1，Level-1-2，NET 49.0001.0000.0000.0001.00/49.0001.0000.0000.0002.00",
+      "interface_config": "DUT1/DUT2: 接口G1/0/1使能IS-IS；DUT1接口G1/0/2配置IP 10.3.1.1/24；DUT2接口G1/0/2配置IP 10.2.1.1/24",
+      "route_advertisement": "DUT2引入直连路由10.2.0.0/16，并在IS-IS中发布"
+    }
+  },
+  "test_cases": [
+    {
+      "id": "TC_ISIS_SUMMARY_001",
+      "description": "验证IPv4 IS-IS Level-2路由聚合基本功能（summary命令）",
+      "from_input": "功能描述：配置IPv4 IS-IS路由聚合，通过summary ip-address { mask | mask-length }命令实现",
+      "steps": [
+        {
+          "action": "步骤1【配置下发】: 在DUT2上引入直连路由并在IS-IS IPv4视图配置路由聚合。命令：system-view -> isis 1 -> address-family ipv4 -> summary 10.2.0.0 255.255.0.0 level-2",
+          "expected": "【步骤1验证】在DUT2上查看IS-IS配置。命令：display current-configuration configuration isis，输出显示包含“summary 10.2.0.0 255.255.0.0 level-2”；在DUT1上查看IS-IS邻居。命令：display isis peer，输出显示DUT1与DUT2邻居状态为Up"
+        },
+        {
+          "action": "步骤2【功能验证】: 验证DUT1学习到聚合路由而非明细路由，并发送流量验证转发。流量配置：从Port1发送ICMP流量到10.2.1.1（聚合网段内地址）",
+          "expected": "【步骤2验证】多维度验证：\n【表项验证】（3-8个display命令）：\n  # 第2层：协议状态验证\n  1. display isis peer\n     期望：DUT1与DUT2邻居状态为Up\n\n  # 第3层：路由验证\n  2. display isis route ipv4\n     期望：DUT1 IS-IS路由表中存在10.2.0.0/16路由\n     期望：不包含10.2.1.0/24明细路由（已被聚合）\n\n  3. display ip routing-table protocol isis\n     期望：RIB中存在10.2.0.0/16路由，协议为ISIS\n\n  # 第4层：FIB验证\n  4. display fib 10.2.0.0 16\n     期望：存在10.2.0.0/16 FIB表项，出接口为G1/0/1\n\n【流量验证】：\n  5. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 1000帧\n     源IP: 10.3.1.2, 目的IP: 10.2.1.1\n\n  6. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 1000帧\n     期望：双向流量正常转发，丢包率 < 1%"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+[2026-05-21 03:07:24] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:07:24] [TestCase] [info] Index: 20.1.10.3.2.1.1_1,20.1.10.3.2.1.3_1
+Title: VPWS内MAC学习功能关闭,VPWS报文转发
+Level: 3
+Weight: 3
+Module: MPLS-L2VPN
+Type: FUN
+Design: 验证支持VPWS的交换设备关闭/打开VPWS内MAC学习功能，关注PE上 MAC学习情况。
+               验证各种VPWS组网下各种包长的单播、广播、组播等多种报文的转发，并验证mpls mtu配置对VPWS报文转发的影响
+Author: qianxin kf2985 2013.2.17
+Limitation: 适用于Comware7设备
+Version: 2.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/e6b3f0cd/MPLS-L2VPN_20.1.10.3_11.topo/231684/30.1.10.03_MPLS-L2VPN/MPLS-L2VPN_20.1.10.3.2.1.1_1_1_11.tcl
+[2026-05-21 03:07:24] [Topology] [info] Name: MPLS-L2VPN_20.1.10.3_11.topo
+Description: DUT1 CmwV9Device
+
+	DUT2 CmwV9Device
+
+
+	SMB TestInstrument
+
+	link1, DUT1 PORT1, DUT2 PORT1, P2P
+	link2, DUT1 PORT3, SMB PORT1,  P2P
+	link3, DUT2 PORT3, SMB PORT3,  P2P
+Picture: ./topos/MPLS-L2VPN_20.1.10.3_11_20260521030458.png
+Map: DUT1 <===> DUT3 [10.137.39.36:20144]
+  PORT1 <----> GigabitEthernet2/0/2*
+  PORT3 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT1 [10.137.39.36:20160]
+  PORT1 <----> GigabitEthernet2/0/5*
+  PORT3 <----> Ten-GigabitEthernet2/0/0*
+SMB <===> TM_35 [10.137.39.35]
+  PORT1 <----> GigabitEthernet0/0/6/C*
+  PORT3 <----> GigabitEthernet0/0/5/C*
+
+Alias: 
+[2026-05-21 03:07:27] [Device] [info] DUT1 ( DUT3 ) : 登录设备 DUT3_231684_42044988 成功！
+[2026-05-21 03:07:29] [Device] [info] DUT1 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:07:33] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42044988 成功！
+[2026-05-21 03:07:35] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:07:36] [Device] [info] 设备版本信息:
+[2026-05-21 03:07:36] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:07:36] [Device] [info] 接口状态信息:
+[2026-05-21 03:07:36] [Device] [info] DUT1: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+GE2/0/0                           UP   UP       --                
+
+GE2/0/2                           UP   UP       202.198.17.162    
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    4.4.4.4           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+Vlan2001                          DOWN DOWN     142.240.69.3      
+
+Vlan2011                          ADM  DOWN     223.77.0.1        
+
+Vlan2012                          DOWN DOWN     --                
+
+Vlan2015                          ADM  DOWN     197.29.0.1        
+
+Vlan2017                          ADM  DOWN     199.255.0.1       
+
+Vlan2019                          ADM  DOWN     220.73.0.1        
+
+Vlan2021                          ADM  DOWN     201.81.0.1        
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/1                           ADM  auto      A      A    2011 
+
+XGE2/0/3                          ADM  10G       A      A    2015 
+
+XGE2/0/4                          ADM  10G       A      A    2017 
+
+XGE2/0/5                          ADM  10G       A      A    2019 
+
+XGE2/0/6                          ADM  10G       A      A    2021 
+
+
+DUT2: 
+Brief information on interfaces in route mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Protocol: (s) - spoofing
+
+Interface                         Link Protocol Primary IP        Description              
+
+GE2/0/5                           UP   UP       202.198.0.1       
+
+InLoop0                           UP   UP(s)    --                
+
+Loop0                             UP   UP(s)    1.1.1.1           
+
+MGE0/0/0                          UP   UP       --                
+
+NULL0                             UP   UP(s)    --                
+
+REG0                              UP   --       --                
+
+XGE2/0/0                          UP   UP       --                
+
+Vlan2000                          DOWN DOWN     143.2.170.1       
+
+Vlan2002                          ADM  DOWN     215.240.163.114   
+
+Vlan2004                          ADM  DOWN     215.22.55.98      
+
+Vlan2006                          ADM  DOWN     218.20.161.5      
+
+Vlan2008                          ADM  DOWN     202.31.5.58       
+
+Vlan2013                          DOWN DOWN     --                
+
+Vlan2014                          ADM  DOWN     197.29.135.203    
+
+Vlan2016                          ADM  DOWN     199.255.149.216   
+
+vSys1                             UP   UP(s)    --                
+
+
+
+Brief information on interfaces in bridge mode:
+
+Link: ADM - administratively down; Stby - standby
+
+Speed: (a) - auto
+
+Duplex: (a)/A - auto; H - half; F - full
+
+Type: A - access; T - trunk; H - hybrid
+
+Interface                         Link Speed     Duplex Type PVID Description              
+
+GE2/0/1                           ADM  auto      A      A    2002 
+
+GE2/0/2                           ADM  auto      A      A    2004 
+
+GE2/0/3                           ADM  auto      A      A    2006 
+
+GE2/0/4                           ADM  auto      A      A    2008 
+
+XGE2/0/6                          ADM  10G       A      A    2014 
+
+XGE2/0/7                          ADM  10G       A      A    2016 
+
+
+[2026-05-21 03:07:36] [TestCase] [info] Execute: <a href="MPLS-L2VPN_20.1.10.3_setup_11_20260521030457.xml" target="_blank"> MPLS-L2VPN_20.1.10.3_setup_11.tcl</a>
+Result: --
+[2026-05-21 03:08:24] [Step] [info] Index: 1
+Description: DUT1和DUT2之间创建Martini方式VPWS，并绑定 Vlan-Interface2001 和 Vlan-Interface2000 作为CE侧接口。
+        DUT1与DUT2之间VPWS连接状态UP。
+[2026-05-21 03:08:26] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo mac-address mac-learning enable
+[2026-05-21 03:08:26] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::setIntfMacLearningState >> Command has been executed failed !
+[2026-05-21 03:08:35] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state1
+               DUT2 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state3
+               expr [string equal -nocase "Up" $state1] && [string equal -nocase "Up" $state3] passed!
+[2026-05-21 03:08:35] [Check] [info] Index: 1.1
+Description: DUT1与DUT2之间VPWS连接状态UP
+Result: passed
+[2026-05-21 03:08:35] [Step] [info] Index: 2
+Description: SMB1构造源mac地址变化(范围从 0-0-1 到 0000-0000-0032 )的广播流量发送。SMB3接收到流量，查看DUT1设备，没有学习到相应MAC
+[2026-05-21 03:08:39] [CTestInstrumentPort] [info] Set packet of frame:
+	ff ff ff ff ff ff 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 40 01 a6 db 8e f0 45 04 ff ff ff ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-21 03:08:42] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate TmtPktRate
+#         SMB.PORT3 GetPortInfo -RcvPktRate rcvRate
+#         puts rcvRate:$rcvRate
+            SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 && abs($FrameRate-$TmtPktRate) / $FrameRate < 0.05 failed!
+[2026-05-21 03:08:42] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 03:08:45] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate TmtPktRate
+#         SMB.PORT3 GetPortInfo -RcvPktRate rcvRate
+#         puts rcvRate:$rcvRate
+            SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 && abs($FrameRate-$TmtPktRate) / $FrameRate < 0.05 passed!
+[2026-05-21 03:08:45] [Check] [info] Index: 2.1
+Description: SMB3接收到流量
+Result: passed
+[2026-05-21 03:08:45] [GENERAL] [info] Custom check arguments DUT1 getMACEntryInfo -macReturn macAddr
+        for {set i 0} { $i<50 } { incr i} {
+        if { [expr [lsearch $macAddr [::ipaddress::incr_mac_address $MAC1 $i&#92;]&#92;]&lt;=0] } {
+            return 0
+        }
+        }
+        return 1 passed!
+[2026-05-21 03:08:45] [Check] [info] Index: 2.2
+Description: 查看DUT1设备 ，没有学习到相应MAC。
+Result: passed
+[2026-05-21 03:08:45] [Step] [info] Index: 3
+Description: DUT1上删除相关VPWS配置，使能mac地址学习能力，然后恢复VPWS配置，DUT1与DUT2之间VPWS连接状态UP
+[2026-05-21 03:08:58] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state1
+               DUT2 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state3
+               expr [string equal -nocase "Up" $state1] && [string equal -nocase "Up" $state3] passed!
+[2026-05-21 03:08:58] [Check] [info] Index: 3.1
+Description: DUT1与DUT2之间VPWS连接状态UP
+Result: passed
+[2026-05-21 03:08:58] [Step] [info] Index: 4
+Description: SMB1构造源mac地址变化(范围从 0-0-1 到 0000-0000-0032 )的广播流量发送。SMB3接收到流量，查看DUT1设备，学习到相应MAC
+[2026-05-21 03:08:58] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate TmtPktRate
+            SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 && abs($FrameRate-$TmtPktRate) / $FrameRate < 0.05 failed!
+[2026-05-21 03:08:58] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 03:09:01] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate TmtPktRate
+            SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 && abs($FrameRate-$TmtPktRate) / $FrameRate < 0.05 passed!
+[2026-05-21 03:09:01] [Check] [info] Index: 4.1
+Description: SMB3接收到流量
+Result: passed
+[2026-05-21 03:09:01] [Step] [info] Index: 5
+Description: DUT1和DUT2之间创建Static(SVC)方式VPWS，并绑定 Vlan-Interface2001 和 Vlan-Interface2000 作为CE侧接口。DUT1与DUT2之间VPWS连接状态UP。
+[2026-05-21 03:09:05] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo mac-address mac-learning enable
+[2026-05-21 03:09:05] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::setIntfMacLearningState >> Command has been executed failed !
+[2026-05-21 03:09:14] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state1
+               DUT2 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state3
+               expr [string equal -nocase "Up" $state1] && [string equal -nocase "Up" $state3] passed!
+[2026-05-21 03:09:14] [Check] [info] Index: 5.1
+Description: DUT1与DUT2之间VPWS连接状态UP
+Result: passed
+[2026-05-21 03:09:14] [Step] [info] Index: 6
+Description: SMB1构造源mac地址变化(范围从 0-0-1 到 0000-0000-0032 )的广播流量发送,SMB3接收到流量，查看DUT1设备，没有学习到相应MAC
+[2026-05-21 03:09:15] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -TmtPktRate TmtPktRate
+            SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 && abs($FrameRate-$TmtPktRate) / $FrameRate < 0.05 passed!
+[2026-05-21 03:09:15] [Check] [info] Index: 6.1
+Description: SMB3接收到流量
+Result: passed
+[2026-05-21 03:09:15] [GENERAL] [info] Custom check arguments DUT1 getMACEntryInfo -macReturn macAddr
+        for {set i 0} { $i<50 } { incr i} {
+        if { [expr [lsearch $macAddr [::ipaddress::incr_mac_address $MAC1 $i&#92;]&#92;]&lt;=0] } {
+            return 0
+        }
+        }
+        return 1 passed!
+[2026-05-21 03:09:15] [Check] [info] Index: 6.2
+Description: 查看DUT1设备 ，没有学习到相应MAC。
+Result: passed
+[2026-05-21 03:09:20] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo service-instance 1
+[2026-05-21 03:09:20] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::removeIntfEvcui >> Command has been executed failed !
+[2026-05-21 03:09:23] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]port access vlan 2001
+[2026-05-21 03:09:23] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::setIntfAccessVlan >> Command has been executed failed !
+[2026-05-21 03:09:24] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo service-instance 1
+[2026-05-21 03:09:24] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::removeIntfEvcui >> Command has been executed failed !
+[2026-05-21 03:09:25] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/0]undo service-instance 1
+[2026-05-21 03:09:25] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::removeIntfEvcui >> Command has been executed failed !
+[2026-05-21 03:09:28] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/0]port access vlan 2000
+[2026-05-21 03:09:28] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::setIntfAccessVlan >> Command has been executed failed !
+[2026-05-21 03:09:29] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/0]undo service-instance 1
+[2026-05-21 03:09:29] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::removeIntfEvcui >> Command has been executed failed !
+[2026-05-21 03:09:34] [Step] [info] Index: 7
+Description: DUT1和DUT2之间创建VPWS类型L2vpn，并绑定DUT1的VLAN2和DUT2与SMB3相连的接口作为CE侧接口，
+        从SMB1打入到SMB3各种包长的IPv4/IPv6单播报文,DUT1与DUT2之间VPWS连接状态UP，SMB3可以接收到SMB1打入的IPv4/IPv6流量
+[2026-05-21 03:09:45] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-xcg-xcg1-xcg1]ac interface GigabitEthernet2/0/0 service-instance 1
+[2026-05-21 03:09:45] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::setXconnectGroupAcInterfaceState >> Command has been executed failed !
+[2026-05-21 03:09:51] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-xcg-xcg1-xcg1]ac interface Ten-GigabitEthernet2/0/0 service-instance 1
+[2026-05-21 03:09:51] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::setXconnectGroupAcInterfaceState >> Command has been executed failed !
+[2026-05-21 03:09:52] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state1
+               DUT2 getL2VpnPwXconnectGroupVerboseInfo -xcgName $xcgName -state state3
+               expr [string equal -nocase "Up" $state1] && [string equal -nocase "Up" $state3] passed!
+[2026-05-21 03:09:52] [Check] [info] Index: 7.1
+Description: DUT1与DUT2之间VPWS连接状态UP
+Result: passed
+[2026-05-21 03:09:59] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -RcvTrigRate rcvTrigRate1 -TmtPktRate tmtPktRate1
+                    SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate2 -TmtPktRate tmtPktRate2
+                     expr abs($rcvTrigRate1-$tmtPktRate2)<0.15*$tmtPktRate2 && abs($rcvTrigRate2-$tmtPktRate1)<0.15*$tmtPktRate1 failed!
+[2026-05-21 03:09:59] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 03:10:09] [GENERAL] [info] Custom check arguments SMB.PORT1 GetPortInfo -RcvTrigRate rcvTrigRate1 -TmtPktRate tmtPktRate1
+                    SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate2 -TmtPktRate tmtPktRate2
+                     expr abs($rcvTrigRate1-$tmtPktRate2)<0.15*$tmtPktRate2 && abs($rcvTrigRate2-$tmtPktRate1)<0.15*$tmtPktRate1 passed!
+[2026-05-21 03:10:09] [Check] [info] Index: 7.2
+Description: SMB1和SMB3都能收到对端发过来的流量
+Result: passed
+[2026-05-21 03:10:09] [Step] [info] Index: 8
+Description: SMB1构造各种包长的广播流量发送，SMB3可以接收到SMB1打入的广播流量。
+[2026-05-21 03:10:18] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate*2)/$FrameRate/2<0.05 failed!
+[2026-05-21 03:10:18] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 03:10:21] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate*2)/$FrameRate/2<0.05 passed!
+[2026-05-21 03:10:21] [Check] [info] Index: 8.1
+Description: SMB3接收到SMB1发送的广播流量
+Result: passed
+[2026-05-21 03:10:21] [Step] [info] Index: 9
+Description: SMB1构造各种包长的组播流量发送，SMB3可以接收到SMB1打入的广播流量。
+[2026-05-21 03:10:29] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate*2)/$FrameRate/2<0.05 failed!
+[2026-05-21 03:10:29] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 03:10:32] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate*2)/$FrameRate/2<0.05 passed!
+[2026-05-21 03:10:32] [Check] [info] Index: 9.1
+Description: SMB3接收到SMB1发送的组播流量
+Result: passed
+[2026-05-21 03:10:32] [Step] [info] Index: 10
+Description: SMB1构造目的mac地址全0的流量发送，报文被丢弃，没有异常，SMB3接收不到SMB1打入的流量
+[2026-05-21 03:10:39] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 failed!
+[2026-05-21 03:10:39] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:10:45] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 failed!
+[2026-05-21 03:10:45] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:10:50] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 failed!
+[2026-05-21 03:10:50] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 03:10:55] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 failed!
+[2026-05-21 03:10:55] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 03:11:00] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 failed!
+[2026-05-21 03:11:00] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 03:11:05] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 failed!
+[2026-05-21 03:11:05] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 03:11:10] [GENERAL] [info] Custom check arguments SMB.PORT3 GetPortInfo -RcvTrigRate rcvTrigRate
+            expr abs($rcvTrigRate-$FrameRate) / $FrameRate < 0.05 failed!
+[2026-05-21 03:11:10] [Check] [info] Index: 10.1
+Description: 报文被丢弃，没有异常，SMB3接收不到SMB1打入的流量
+Result: failed
+[2026-05-21 03:11:10] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "SMB3收到流量速率: $rcvTrigRate "
+[2026-05-21 03:11:10] [GENERAL] [info] 测试调试信息：  SMB3收到流量速率: 0
+[2026-05-21 03:11:10] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+rcvTrigRate: 0
+FrameRate: 1010
+[2026-05-21 03:11:10] [Step] [info] Index: 11
+Description: SMB1构造目的mac地址为交换机虚mac的流量发送，SMB3接收不到SMB1打入的流量
+[2026-05-21 03:11:18] [Check] [info] Index: 11.1
+Description: SMB3接收不到SMB1打入的流量
+Result: skip
+[2026-05-21 03:11:18] [Step] [info] Index: 12
+Description: DUT1的 GigabitEthernet2/0/2 接口和 Vlan-Interface2001 接口上配置mpls mtu为最小值，SMB1构造目的地址为SMB3，包长为1460的单播流量，
+        SMB3接收到SMB1打入的流量，DUT1上debug信息可以看到l2vpn报文没有进行分片，mpls mtu(ip mtu)的配置对l2vpn的报文转发没有影响。
+[2026-05-21 03:11:29] [Check] [info] Index: 12.1
+Description: SMB3能接收到SMB1发送的单播流量
+Result: skip
+[2026-05-21 03:11:33] [Step] [info] Index: 13
+Description: DUT1的 GigabitEthernet2/0/2 接口和 Vlan-Interface2001 接口上配置ip mtu为最小值，SMB1构造目的地址为SMB3，包长为1460的单播流量，
+        SMB3接收到SMB1打入的流量，DUT1上debug信息可以看到l2vpn报文没有进行分片，mpls mtu(ip mtu)的配置对l2vpn的报文转发没有影响。
+[2026-05-21 03:11:37] [Check] [info] Index: 13.1
+Description: SMB3能接收到SMB1发送的单播流量
+Result: skip
+[2026-05-21 03:11:41] [Step] [info] Index: 14
+Description: SMB1、SMB3互打流，在流量正常的情况下，全局去使能MPLS LDP/MPLS TE/L2VPN/BGP/OSPF，
+         SMB1和SMB3无法接收到对端打过来的流量，流量中断，但是DUT1设备无异常
+[2026-05-21 03:11:51] [Check] [info] Index: 14.1
+Description: SMB1和SMB3都能收到对端发过来的流量
+Result: skip
+[2026-05-21 03:11:51] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：<H3C>cd /
+[2026-05-21 03:11:52] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：<H3C>cd /
+[2026-05-21 03:12:03] [GENERAL] [info] 03:12:03 : WAIT等待 5s...
+[2026-05-21 03:12:03] [Check] [info] Index: 14.2
+Description: SMB1和SMB3无法接收到对端打过来的流量，流量中断，但是DUT1设备无异常。
+Result: skip
+[2026-05-21 03:12:03] [Check] [info] Index: 14.2
+Description: SMB1和SMB3无法接收到对端打过来的流量，流量中断，但是DUT1设备无异常。
+Result: skip
+[2026-05-21 03:12:14] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo service-instance 1
+[2026-05-21 03:12:14] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::removeIntfEvcui >> Command has been executed failed !
+[2026-05-21 03:12:18] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]port access vlan 2001
+[2026-05-21 03:12:18] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::setIntfAccessVlan >> Command has been executed failed !
+[2026-05-21 03:12:19] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo service-instance 1
+[2026-05-21 03:12:19] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::removeIntfEvcui >> Command has been executed failed !
+[2026-05-21 03:12:20] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/0]undo service-instance 1
+[2026-05-21 03:12:20] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::removeIntfEvcui >> Command has been executed failed !
+[2026-05-21 03:12:23] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/0]port access vlan 2000
+[2026-05-21 03:12:23] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::setIntfAccessVlan >> Command has been executed failed !
+[2026-05-21 03:12:24] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-Ten-GigabitEthernet2/0/0]undo service-instance 1
+[2026-05-21 03:12:24] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::removeIntfEvcui >> Command has been executed failed !
+[2026-05-21 03:12:29] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：<H3C>cd /
+[2026-05-21 03:12:30] [Device] [warning] DUT1 ( DUT3 ) : 设备无法识别的命令：<H3C>cd /
+[2026-05-21 03:12:34] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:12:34] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:12:34] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:12:36] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:12:36] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:12:36] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:12:42] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:12:42] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:12:42] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:12:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:12:43] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:12:43] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:12:49] [TestCase] [info] Execute: <a href="MPLS-L2VPN_20.1.10.3_clear_11_20260521030713.xml" target="_blank"> MPLS-L2VPN_20.1.10.3_clear_11.tcl</a>
+Result: --
+[2026-05-21 03:12:49] [GENERAL] [info] 
+[2026-05-21 03:12:49] [TestCase] [info] CHECK项执行时间: 56.977s
+[2026-05-21 03:12:49] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:12:49] [TestCase] [info] ERROR: 0
+WARNING: 36
+NOTICE: 0
+[2026-05-21 03:12:49] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:12:49] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:12:49] [Device] [info] 设备窗口日志:
+[2026-05-21 03:12:49] [Device] [info] DUT1: <a href="DUT3_231684_42044988_20260521030724.log" target="_blank">DUT3_231684_42044988_20260521030724</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42044988_20260521030730.log" target="_blank">DUT1_231684_42044988_20260521030730</a><div>&nbsp;</div>
+[2026-05-21 03:12:49] [TestInstrument] [info] TestMaster: <a href="TestMaster_MPLS-L2VPN_20.1.10.3.2.1.1_1_1_11_20260521030723.xml" target="_blank">TestMaster_MPLS-L2VPN_20.1.10.3.2.1.1_1_1_11_20260521030723</a><div>&nbsp;</div>
+[2026-05-21 03:12:49] [GENERAL] [info] TestCase End

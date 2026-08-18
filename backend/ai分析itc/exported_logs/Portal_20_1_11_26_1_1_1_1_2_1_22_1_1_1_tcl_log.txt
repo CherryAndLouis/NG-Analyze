@@ -1,0 +1,148 @@
+[2026-05-21 01:31:53] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:31:53] [TestCase] [info] Index: 20.1.11.26.1.1.1.1.2.1.22
+Title: portal 聚合口ipv6用户上线,流量正常
+Level: 3
+Weight: 3
+Module: portal
+Type: FUN
+Design: portal 聚合口ipv4用户上线,流量正常
+Author: cairukun 16349 2024.02.20
+Limitation: 仅适用于CCmwV9
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/d1500356/Portal_20.1.11.26.2.22_1.topo.MIRROR_10/231684/30.1.11.26_Portal/Portal_20.1.11.26.1.1.1.1.2.1.22_1_1_1.tcl
+[2026-05-21 01:31:53] [Topology] [info] Name: Portal_20.1.11.26.2.22_1.topo
+Description: DUT1        CmwV9Device
+SER         iMCServer
+SMB         TestMaster
+
+link1, SER PORT1, DUT1 PORT1
+link2, DUT1 PORT2, SMB PORT1
+Picture: ./topos/Portal_20.1.11.26.2.22_1_20260521012450.png
+Map: DUT1 <===> DUT1 [10.137.39.36:20912]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+SER <===> imcserver_1 [10.137.39.34]
+  PORT1 <----> 0002*
+SMB <===> TM_35 [10.137.39.35]
+  PORT1 <----> GigabitEthernet0/0/1/C*
+
+Alias: 
+[2026-05-21 01:31:57] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043568 成功！
+[2026-05-21 01:31:58] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:31:58] [Device] [info] 设备版本信息:
+[2026-05-21 01:31:58] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 01:32:13] [Step] [info] Index: 1
+Description: 查看接口下portal规则
+[2026-05-21 01:32:15] [GENERAL] [info] Custom check arguments expr [ rule6PermitMatch  "Route-Aggregation1"  "$addr6(SER,PORT1)"  $ruleInfo ] == 1 passed!
+[2026-05-21 01:32:15] [Check] [info] Index: 1.1
+Description: 查看接口下portal规则1
+Result: passed
+[2026-05-21 01:32:15] [GENERAL] [info] Custom check arguments expr [ rule6RedirectMatch  "Route-Aggregation1" "80"  $ruleInfo ] == 1 passed!
+[2026-05-21 01:32:15] [Check] [info] Index: 1.2
+Description: 查看接口下portal规则2
+Result: passed
+[2026-05-21 01:32:15] [GENERAL] [info] Custom check arguments expr [ rule6RedirectMatch  "Route-Aggregation1" "443"  $ruleInfo ] == 1 passed!
+[2026-05-21 01:32:15] [Check] [info] Index: 1.3
+Description: 查看接口下portal规则3
+Result: passed
+[2026-05-21 01:32:15] [GENERAL] [info] Custom check arguments expr [  rule6DenyMatch  "Route-Aggregation1"  $ruleInfo ] == 1 passed!
+[2026-05-21 01:32:15] [Check] [info] Index: 1.4
+Description: 查看接口下portal规则4
+Result: passed
+[2026-05-21 01:32:23] [GENERAL] [info] 01:32:23 : WAIT等待 5s...
+[2026-05-21 01:32:29] [Step] [info] Index: 2
+Description: 上线1个portal用户
+[2026-05-21 01:32:30] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr6(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+Route-Aggregation1&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:32:30] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 01:32:35] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr6(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+Route-Aggregation1&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:32:35] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 01:32:40] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr6(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+Route-Aggregation1&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:32:40] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 01:32:46] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr6(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+Route-Aggregation1&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:32:46] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-21 01:32:51] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr6(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+Route-Aggregation1&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:32:51] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-21 01:32:56] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr6(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+Route-Aggregation1&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:32:56] [GENERAL] [info] 等待5 秒后,进行第6 次重复检查
+[2026-05-21 01:33:02] [GENERAL] [info] Custom check arguments set usrInfo [DUT1 Send "display portal user username $userName"]
+        set check1 [ regexp -nocase  "Username: $userName"  $usrInfo ] 
+        set check2 [ regexp -nocase  "State: Online"  $usrInfo ]
+        set check3 [ regexp -nocase  "&#92;&#92;d+-&#92;&#92;d+-&#92;&#92;d+&#92;&#92;s+$addr6(SMB,PORT1)&#92;&#92;s+--&#92;&#92;s+Route-Aggregation1&#92;&#92;s?"  $usrInfo ]        			       
+        expr $check1 && $check2 && $check3 failed!
+[2026-05-21 01:33:02] [Check] [info] Index: 2.1
+Description: 用户上线成功
+Result: failed
+[2026-05-21 01:33:02] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "usrInfo:$usrInfo&#92;n$check1 && $check2 && $check3" ; tpause
+[2026-05-21 01:33:02] [GENERAL] [info] 测试调试信息：  usrInfo:
+0 && 0 && 0
+[2026-05-21 01:33:12] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr6(SMB,PORT1): 11::2
+userName: user1
+usrInfo: 
+check1: 0
+check2: 0
+check3: 0
+[2026-05-21 01:33:12] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display portal user username user1, screen: display portal user username user1[H3C-Route-Aggregation1]}
+[2026-05-21 01:33:12] [Check] [info] Index: 2.2
+Description: 生成对应的用户规则
+Result: skip
+[2026-05-21 01:33:12] [Check] [info] Index: 2.3
+Description: 用户上线成功后流量通
+Result: skip
+[2026-05-21 01:33:12] [Check] [info] Index: 2.4
+Description: 用户下线成功
+Result: skip
+[2026-05-21 01:33:12] [Check] [info] Index: 2.5
+Description: 删除对应的用户规则
+Result: skip
+[2026-05-21 01:33:12] [Check] [info] Index: 2.6
+Description: 用户下线成功后流量不通
+Result: skip
+[2026-05-21 01:33:16] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 01:33:19] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]undo int ro 1
+[2026-05-21 01:33:31] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:33:31] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 01:33:31] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 01:33:33] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 01:33:33] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 01:33:33] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 01:33:35] [GENERAL] [info] 
+[2026-05-21 01:33:35] [TestCase] [info] CHECK项执行时间: 42.066s
+[2026-05-21 01:33:35] [TestCase] [info] 测试结论: NG
+[2026-05-21 01:33:35] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 0
+[2026-05-21 01:33:35] [TestCase] [info] 配置清除: Yes
+[2026-05-21 01:33:35] [TestCase] [info] 资源检查: Yes
+[2026-05-21 01:33:35] [Device] [info] 设备窗口日志:
+[2026-05-21 01:33:35] [Device] [info] DUT1: <a href="DUT1_231684_42043568_20260521013153.log" target="_blank">DUT1_231684_42043568_20260521013153</a><div>&nbsp;</div>
+SER: 
+[2026-05-21 01:33:35] [TestInstrument] [info] TestMaster: <a href="TestMaster_Portal_20.1.11.26.1.1.1.1.2.1.22_1_1_1_20260521013153.xml" target="_blank">TestMaster_Portal_20.1.11.26.1.1.1.1.2.1.22_1_1_1_20260521013153</a><div>&nbsp;</div>
+[2026-05-21 01:33:35] [GENERAL] [info] TestCase End

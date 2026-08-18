@@ -1,0 +1,299 @@
+[2026-05-20 22:34:44] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:34:44] [TestCase] [info] Index: 1-1
+Title: ipsec预共享密钥协商
+Level: 3
+Weight: 5
+Module: IKE
+Type: Function
+Design: 本测试用例目的在于测试一个策略组下配置多个策略（ipv4预共享密钥）是否有异常
+Author: zkf9150
+Limitation: 
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/c3d694ab/IPSecv3-IKEv2_20.1.11.34_1.topo.MIRROR_1/231681/30.1.11.34_IPsecv3-IKEv2/IPSecv3-IKEv2_20.1.11.34.2.6.1_1_1_1.tcl
+[2026-05-20 22:34:44] [Topology] [info] Name: IPSecv3-IKEv2_20.1.11.34_1.topo
+Description: DUT1    CmwV9Device
+DUT2    CmwV9Device
+
+
+link1,DUT1 PORT1 ,DUT2 PORT1
+Picture: ./topos/IPSecv3-IKEv2_20.1.11.34_1_20260520221540.png
+Map: DUT1 <===> DUT1 [10.144.42.53:20528]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT2 [10.144.42.53:20544]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-20 22:34:47] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42040829 成功！
+[2026-05-20 22:34:49] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 22:34:52] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231681_42040829 成功！
+[2026-05-20 22:34:53] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 22:34:53] [Device] [info] 设备版本信息:
+[2026-05-20 22:34:53] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 22:35:20] [Step] [info] Index: 1
+Description: STEP1:配置IPSec安全策略模板
+[2026-05-20 22:35:24] [Device] [info] DUT2 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 22:35:24] [GENERAL] [info] 等待2 秒后,进行第1 次重复检查
+[2026-05-20 22:35:27] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:35:27] [Check] [info] Index: 1.1
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:35:58] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode  
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum $Num]==1 passed!
+[2026-05-20 22:35:58] [Check] [info] Index: 1.2
+Description: IPSec SA显示正常
+Result: passed
+[2026-05-20 22:35:59] [GENERAL] [info] Custom check arguments set str [DUT1 Send "display ikev2 sa verbose "]     
+    expr [regexp "$addr(DUT1,PORT1)" $str]==1 passed!
+[2026-05-20 22:35:59] [Check] [info] Index: 1.3
+Description: IKEV2 SA 建立成功
+Result: passed
+[2026-05-20 22:35:59] [Step] [info] Index: 2
+Description: STEP2:配置IPSec安全策略模板序列号为5
+[2026-05-20 22:36:07] [Device] [info] DUT2 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 22:36:07] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:36:13] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:36:13] [Check] [info] Index: 2.1
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:36:45] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num    
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum1 $Num]==1 passed!
+[2026-05-20 22:36:45] [Check] [info] Index: 2.2
+Description: IPSec SA显示正常，序列号更改为5
+Result: passed
+[2026-05-20 22:36:46] [GENERAL] [info] Custom check arguments set str [DUT2 Send "display ikev2 sa verbose "]     
+    expr [regexp "$addr(DUT1,PORT1)" $str]==1 passed!
+[2026-05-20 22:36:46] [Check] [info] Index: 2.3
+Description: IKE SA 建立成功
+Result: passed
+[2026-05-20 22:36:46] [Step] [info] Index: 3
+Description: STEP3:在发起方配置多个策略，协商无异常
+[2026-05-20 22:37:05] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:37:05] [Check] [info] Index: 3.1
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:37:38] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num	
+    #判断IPSec SA的封装模式是否为隧道模式
+    expr [regexp "tunnel" $mode]==1 passed!
+[2026-05-20 22:37:38] [Check] [info] Index: 3.2
+Description: 配置多个策略，IPSec SA协商正常
+Result: passed
+[2026-05-20 22:37:38] [Step] [info] Index: 4
+Description: STEP4:在响应方配置多个策略模板，协商无异常
+[2026-05-20 22:37:55] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:37:55] [Check] [info] Index: 4.1
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:38:28] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num	
+    #判断IPSec SA的封装模式是否为隧道模式
+    expr [regexp "tunnel" $mode]==1 passed!
+[2026-05-20 22:38:28] [Check] [info] Index: 4.2
+Description: 配置多个策略模板，协商无异常
+Result: passed
+[2026-05-20 22:38:28] [GENERAL] [info] Custom check arguments set str [DUT2 Send "display ikev2 sa verbose "]     
+    expr [regexp "$addr(DUT1,PORT1)" $str]==1 passed!
+[2026-05-20 22:38:28] [Check] [info] Index: 4.3
+Description: IKE SA 建立成功
+Result: passed
+[2026-05-20 22:38:28] [Step] [info] Index: 5
+Description: STEP5:删除优先级高的配置，不清除已有ipsec sa，再次协商出IPSec sa 无残留
+[2026-05-20 22:38:38] [Device] [info] DUT2 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 22:38:38] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:38:44] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:38:44] [Check] [info] Index: 5.1
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:39:15] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum2 $Num]==1 passed!
+[2026-05-20 22:39:15] [Check] [info] Index: 5.2
+Description: IPSec SA显示正常
+Result: passed
+[2026-05-20 22:39:24] [Device] [info] DUT2 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 22:39:24] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:39:30] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:39:30] [Check] [info] Index: 5.3
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:40:01] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode 
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num	
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum3 $Num]==1 passed!
+[2026-05-20 22:40:01] [Check] [info] Index: 5.4
+Description: IPSec SA显示正常
+Result: passed
+[2026-05-20 22:40:10] [Device] [info] DUT2 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 22:40:10] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:40:16] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:40:16] [Check] [info] Index: 5.5
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:40:47] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum4 $Num]==1 passed!
+[2026-05-20 22:40:47] [Check] [info] Index: 5.6
+Description: IPSec SA显示正常
+Result: passed
+[2026-05-20 22:40:53] [Device] [info] DUT2 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 22:40:53] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:40:59] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:40:59] [Check] [info] Index: 5.7
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:41:30] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num    
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum5 $Num]==1 passed!
+[2026-05-20 22:41:30] [Check] [info] Index: 5.8
+Description: IPSec SA显示正常
+Result: passed
+[2026-05-20 22:41:39] [Device] [info] DUT2 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 22:41:39] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:41:45] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:41:45] [Check] [info] Index: 5.9
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:42:16] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode 
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num	
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum6 $Num]==1 passed!
+[2026-05-20 22:42:16] [Check] [info] Index: 5.10
+Description: IPSec SA显示正常
+Result: passed
+[2026-05-20 22:42:25] [Device] [info] DUT2 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 22:42:25] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:42:31] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:42:31] [Check] [info] Index: 5.11
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:43:03] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num    
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum7 $Num]==1 passed!
+[2026-05-20 22:43:03] [Check] [info] Index: 5.12
+Description: IPSec SA显示正常
+Result: passed
+[2026-05-20 22:43:08] [Device] [info] DUT2 ( DUT2 ) : packet loss :20.0%
+[2026-05-20 22:43:08] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:43:15] [Device] [info] DUT2 ( DUT2 ) : packet loss :0.0%
+[2026-05-20 22:43:15] [Check] [info] Index: 5.13
+Description: DUT2与DUT1可以ping通
+Result: passed
+[2026-05-20 22:47:56] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num    
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum8 $Num]==1 failed!
+[2026-05-20 22:47:56] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 22:48:02] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num    
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum8 $Num]==1 failed!
+[2026-05-20 22:48:02] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 22:48:07] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num    
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum8 $Num]==1 failed!
+[2026-05-20 22:48:07] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 22:48:13] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num    
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum8 $Num]==1 failed!
+[2026-05-20 22:48:13] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 22:48:18] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num    
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum8 $Num]==1 failed!
+[2026-05-20 22:48:18] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 22:48:24] [GENERAL] [info] Custom check arguments #获取IPSec SA的封装模式及序列号
+    DUT2 getIPSecSaInfo  -encapMode mode
+	set str [DUT2 Send "display ipsec sa"]   
+	regexp {Sequence number: (&#92;d+)} $str ret1 Num    
+    expr [regexp "tunnel" $mode]&&[regexp $IPsecPolicyTemSeqNum8 $Num]==1 failed!
+[2026-05-20 22:48:24] [Check] [info] Index: 5.14
+Description: IPSec SA显示正常
+Result: failed
+[2026-05-20 22:48:24] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "encapMode:$mode,Sequence number:$Num"
+[2026-05-20 22:48:24] [GENERAL] [info] 测试调试信息：  encapMode:,Sequence number:50007
+[2026-05-20 22:48:24] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+str: IPsec is not configured.
+mode: 
+IPsecPolicyTemSeqNum8: 60004
+Num: 50007
+[2026-05-20 22:48:24] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT2 cmd: display ipsec sa, screen: display ipsec saIPsec is not configured.<H3C>} {::DUT2 cmd: display ipsec sa, screen: display ipsec saIPsec is not configured.<H3C>}
+[2026-05-20 22:56:15] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]system-view
+[2026-05-20 22:56:21] [Check] [info] Index: 5.15
+Description: DUT2与DUT1可以ping通
+Result: skip
+[2026-05-20 22:56:21] [Check] [info] Index: 5.16
+Description: IPSec SA显示正常
+Result: skip
+[2026-05-20 22:56:26] [Check] [info] Index: 5.17
+Description: DUT2与DUT1可以ping通
+Result: skip
+[2026-05-20 22:56:26] [Check] [info] Index: 5.18
+Description: IPSec SA显示正常
+Result: skip
+[2026-05-20 22:56:28] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo ipsec apply policy
+[2026-05-20 22:56:28] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntfIPSecPolicy >> Command has been executed failed !
+[2026-05-20 22:56:29] [Device] [warning] DUT2 ( DUT2 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/0]undo ipsec apply policy
+[2026-05-20 22:56:30] [Device] [warning] DUT2 ( DUT2 ) : CCmwDevice::removeIntfIPSecPolicy >> Command has been executed failed !
+[2026-05-20 22:56:43] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:56:43] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:56:43] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:56:44] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 22:56:44] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:56:44] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:56:50] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:56:50] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:56:50] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:56:51] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-20 22:56:51] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:56:51] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:56:53] [GENERAL] [warning] 逻辑设备DUT1没有清除配置!
+[2026-05-20 22:56:53] [GENERAL] [info] Logic device "DUT1":Added Configuration is "{vlan 2003} {vlan 2009} {vlan 2011} {vlan 2013} {vlan 2015} {vlan 2017} {interface Vlan-interface2003} {interface Vlan-interface2003?shutdown} {interface Vlan-interface2003?ip address 220.99.0.1 255.255.0.0} {interface Vlan-interface2003?ipv6 address 3D50:F339:3F32:4CAA::1/64} {interface Vlan-interface2009} {interface Vlan-interface2009?shutdown} {interface Vlan-interface2009?ip address 196.160.0.1 255.255.0.0} {interface Vlan-interface2009?ipv6 address 2722:49E9:566A:8D1E::1/64} {interface Vlan-interface2011} {interface Vlan-interface2011?shutdown} {interface Vlan-interface2011?ip address 223.64.0.1 255.255.0.0} {interface Vlan-interface2011?ipv6 address 2A00:A67F:5A23:AAE0::1/64} {interface Vlan-interface2013} {interface Vlan-interface2013?shutdown} {interface Vlan-interface2013?ip address 197.186.0.1 255.255.0.0} {interface Vlan-interface2013?ipv6 address 3A71:A98A:C50C:E5A8::1/64} {interface Vlan-interface2015} {interface Vlan-interface2015?shutdown} {interface Vlan-interface2015?ip address 213.19.0.1 255.255.0.0} {interface Vlan-interface2015?ipv6 address 2162:C9F1:EB37:58AA::1/64} {interface Vlan-interface2017} {interface Vlan-interface2017?shutdown} {interface Vlan-interface2017?ip address 215.177.0.1 255.255.0.0} {interface Vlan-interface2017?ipv6 address 31F5:97EE:B862:78CC::1/64} {interface GigabitEthernet2/0/0?port link-mode bridge} {interface GigabitEthernet2/0/0?port access vlan 2003} {interface GigabitEthernet2/0/0?shutdown} {interface Ten-GigabitEthernet2/0/1?port access vlan 2009} {interface Ten-GigabitEthernet2/0/2?port access vlan 2011} {interface Ten-GigabitEthernet2/0/3} {interface Ten-GigabitEthernet2/0/3?port link-mode bridge} {interface Ten-GigabitEthernet2/0/3?port access vlan 2013} {interface Ten-GigabitEthernet2/0/3?shutdown} {interface Ten-GigabitEthernet2/0/3?combo enable copper} {interface Ten-GigabitEthernet2/0/4} {interface Ten-GigabitEthernet2/0/4?port link-mode bridge} {interface Ten-GigabitEthernet2/0/4?port access vlan 2015} {interface Ten-GigabitEthernet2/0/4?shutdown} {interface Ten-GigabitEthernet2/0/4?combo enable copper} {interface Ten-GigabitEthernet2/0/5} {interface Ten-GigabitEthernet2/0/5?port link-mode bridge} {interface Ten-GigabitEthernet2/0/5?port access vlan 2017} {interface Ten-GigabitEthernet2/0/5?shutdown} {interface Ten-GigabitEthernet2/0/5?combo enable copper}".
+[2026-05-20 22:56:53] [GENERAL] [info] Logic device "DUT1":Deleted Configuration is "{interface GigabitEthernet2/0/0?port link-mode route} {interface GigabitEthernet2/0/0?ip address 223.138.92.165 255.255.0.0} {interface GigabitEthernet2/0/0?ipv6 address 3AE2:B22B:ACB1:3F07:30CA:6A53:83A:CAA1/64} {interface Ten-GigabitEthernet2/0/1?port access vlan 2002} {interface Ten-GigabitEthernet2/0/2?port access vlan 2004} {vlan 2000} {vlan 2002} {vlan 2004} {interface Vlan-interface2000} {interface Vlan-interface2002} {interface Vlan-interface2002?shutdown} {interface Vlan-interface2002?ip address 214.37.147.131 255.255.0.0} {interface Vlan-interface2002?ipv6 address 311C:649A:ACA9:53D7:DA2A:4E1:62B0:69FA/64} {interface Vlan-interface2004} {interface Vlan-interface2004?shutdown} {interface Vlan-interface2004?ip address 204.74.141.180 255.255.0.0} {interface Vlan-interface2004?ipv6 address 2FCC:F65E:3DBF:D3B8:B5DC:CA26:38CB:A457/64} {undo info-center enable}".
+[2026-05-20 22:56:56] [GENERAL] [warning] 逻辑设备DUT2没有清除配置!
+[2026-05-20 22:56:56] [GENERAL] [info] Logic device "DUT2":Added Configuration is "{interface GigabitEthernet2/0/0?port link-mode bridge} {interface Ten-GigabitEthernet2/0/3} {interface Ten-GigabitEthernet2/0/3?port link-mode bridge} {interface Ten-GigabitEthernet2/0/3?combo enable copper} {interface Ten-GigabitEthernet2/0/4} {interface Ten-GigabitEthernet2/0/4?port link-mode bridge} {interface Ten-GigabitEthernet2/0/4?combo enable copper} {interface Ten-GigabitEthernet2/0/5} {interface Ten-GigabitEthernet2/0/5?port link-mode bridge} {interface Ten-GigabitEthernet2/0/5?combo enable copper}".
+[2026-05-20 22:56:56] [GENERAL] [info] Logic device "DUT2":Deleted Configuration is "{interface GigabitEthernet2/0/0?port link-mode route} {interface GigabitEthernet2/0/0?ip address 223.138.0.1 255.255.0.0} {interface GigabitEthernet2/0/0?ipv6 address 3AE2:B22B:ACB1:3F07::1/64} {interface Ten-GigabitEthernet2/0/1?port access vlan 2003} {interface Ten-GigabitEthernet2/0/1?shutdown} {interface Ten-GigabitEthernet2/0/2?port access vlan 2005} {interface Ten-GigabitEthernet2/0/2?shutdown} {vlan 2001} {vlan 2003} {vlan 2005} {interface Vlan-interface2001} {interface Vlan-interface2003} {interface Vlan-interface2003?shutdown} {interface Vlan-interface2003?ip address 214.37.0.1 255.255.0.0} {interface Vlan-interface2003?ipv6 address 311C:649A:ACA9:53D7::1/64} {interface Vlan-interface2005} {interface Vlan-interface2005?shutdown} {interface Vlan-interface2005?ip address 204.74.0.1 255.255.0.0} {interface Vlan-interface2005?ipv6 address 2FCC:F65E:3DBF:D3B8::1/64} {undo info-center enable} {ikev2 profile profile1} {ikev2 profile profile1?authentication-method local pre-share} {ikev2 profile profile1?authentication-method remote pre-share} {ikev2 profile profile1?keychain keychain1} {ikev2 profile profile1?match remote identity address 223.138.92.165 255.255.0.0}".
+[2026-05-20 22:56:56] [GENERAL] [info] 
+[2026-05-20 22:56:56] [TestCase] [info] CHECK项执行时间: 709.645s
+[2026-05-20 22:56:56] [TestCase] [info] 测试结论: NG
+[2026-05-20 22:56:56] [TestCase] [info] ERROR: 0
+WARNING: 7
+NOTICE: 0
+[2026-05-20 22:56:56] [TestCase] [info] 配置清除: No
+[2026-05-20 22:56:56] [TestCase] [info] 资源检查: Yes
+[2026-05-20 22:56:56] [Device] [info] 设备窗口日志:
+[2026-05-20 22:56:56] [Device] [info] DUT1: <a href="DUT1_231681_42040829_20260520223444.log" target="_blank">DUT1_231681_42040829_20260520223444</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231681_42040829_20260520223449.log" target="_blank">DUT2_231681_42040829_20260520223449</a><div>&nbsp;</div>
+[2026-05-20 22:56:56] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPSecv3-IKEv2_20.1.11.34.2.6.1_1_1_1_20260520223444.xml" target="_blank">TestMaster_IPSecv3-IKEv2_20.1.11.34.2.6.1_1_1_1_20260520223444</a><div>&nbsp;</div>
+[2026-05-20 22:56:56] [GENERAL] [info] TestCase End

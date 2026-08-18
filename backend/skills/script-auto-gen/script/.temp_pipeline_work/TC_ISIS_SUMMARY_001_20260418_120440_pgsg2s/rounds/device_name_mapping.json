@@ -1,0 +1,17 @@
+{
+  "test_case_id": "TC_ISIS_SUMMARY_001",
+  "mappings": {
+    "devices": {
+      "DUT1": "DUT1",
+      "DUT2": "DUT2",
+      "Tester1": "TestMaster1"
+    },
+    "ports": {
+      "Port 1": "PORT1",
+      "Port1": "PORT1",
+      "Port 2": "PORT2",
+      "Port2": "PORT2"
+    }
+  },
+  "note": "DUT1 and DUT2 already use correct names. Tester1 mapped to TestMaster1."
+}

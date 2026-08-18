@@ -1,0 +1,307 @@
+[2026-05-20 23:29:06] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:29:06] [TestCase] [info] Index: NAT_20.1.11.31.4.1.1.1.1.1.1_1
+Title: Global-policy SNAT功能
+Level: 3
+Weight: 5
+Module: NAT
+Type: FUN
+Design: 覆盖验证Global-policy SNAT规则基本功能
+Author: chubaoyu 19456 2023.11.15
+Limitation: 仅适用于CCmwV7
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/642a2e35/NAT_20.1.11.31_4.topo/231681/30.1.11.31_NAT/NAT_20.1.11.31.4.1.1.1.1.1.1_4.tcl
+[2026-05-20 23:29:07] [Topology] [info] Name: NAT_20.1.11.31.2.1.1.1.1.1.1_1.topo
+Description: DUT1 CmwV9Device 
+STC  TestInstrument
+Link1, DUT1 PORT1, STC PORT1
+Link2, DUT1 PORT2, STC PORT2
+Picture: ./topos/NAT_20.1.11.31.2.1.1.1.1.1.1_1_20260520232418.png
+Map: DUT1 <===> DUT1 [10.144.42.33:20528,10.144.42.33:20529]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+STC <===> TestMaster_42_35 [10.144.42.35]
+  PORT1 <----> GigabitEthernet0/0/6/C*
+  PORT2 <----> GigabitEthernet0/0/7/C*
+
+Alias: 
+[2026-05-20 23:29:10] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041153_2 成功！
+[2026-05-20 23:29:15] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041153 成功！
+[2026-05-20 23:29:16] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-20 23:29:16] [Device] [info] 设备版本信息:
+[2026-05-20 23:29:16] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 23:29:16] [TestCase] [info] Execute: <a href="NAT_20.1.11.31_setup_4_20260520232418.xml" target="_blank"> NAT_20.1.11.31_setup_4.tcl</a>
+Result: --
+[2026-05-20 23:29:16] [Step] [info] Index: 1
+Description: 测试仪端口配置
+[2026-05-20 23:29:22] [GENERAL] [info] 23:29:22 : WAIT等待 10s...
+[2026-05-20 23:29:34] [GENERAL] [info] 23:29:34 : WAIT等待 15s...
+[2026-05-20 23:29:49] [GENERAL] [info] 测试调试信息：  占用端口
+[2026-05-20 23:29:51] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 1!No check of this step will be implement!
+[2026-05-20 23:29:51] [Step] [info] Index: 2
+Description: 测试仪用户配置
+[2026-05-20 23:29:51] [TestMaster] [error] httpfail
+[2026-05-20 23:30:02] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 2!No check of this step will be implement!
+[2026-05-20 23:30:02] [Step] [info] Index: 3
+Description: 配置全局策略NAT
+[2026-05-20 23:30:12] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C-nat-global-policy]y
+[2026-05-20 23:30:15] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 3!No check of this step will be implement!
+[2026-05-20 23:30:15] [Step] [info] Index: 4
+Description: Global-policy_SNAT规则有效性和加速表字段测试
+[2026-05-20 23:30:16] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  nat global-policy"  -include "Rule name: 1" -checkreturn a1 &&  DUT1 CheckConfig -command "display  nat global-policy"  -exclude "Inactive" -checkreturn a1 passed!
+[2026-05-20 23:30:16] [Check] [info] Index: 4.1
+Description: Global-policy SNAT规则有效性
+Result: passed
+[2026-05-20 23:30:16] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]display  system  internal  nat global-policy rule accelerate-data name  1
+[2026-05-20 23:30:16] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "display  system  internal  nat global-policy rule accelerate-data name  1"  -exclude "Rule AccCnt: 0" -checkreturn a2 passed!
+[2026-05-20 23:30:16] [Check] [info] Index: 4.2
+Description: Global-policy SNAT加速表字段
+Result: passed
+[2026-05-20 23:30:16] [GENERAL] [info] Custom check arguments if  {       [string first "TCP" $AccelerateMess_Service] != -1
+            }  {
+                return 1
+            } else {
+                return 0
+            } failed!
+[2026-05-20 23:30:16] [Check] [info] Index: 4.3
+Description: Global-policy SNAT加速表service服务为TCP
+Result: failed
+[2026-05-20 23:30:16] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "SNAT加速表service服务类型错误"
+[2026-05-20 23:30:16] [GENERAL] [info] 测试调试信息：  SNAT加速表service服务类型错误
+[2026-05-20 23:30:16] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+AccelerateMess_Service: -1
+[2026-05-20 23:30:16] [Check] [info] Index: 4.4
+Description: Global-policy SNAT加速表DesIP
+Result: skip
+[2026-05-20 23:30:16] [Check] [info] Index: 4.4
+Description: Global-policy SNAT加速表DesIP
+Result: skip
+[2026-05-20 23:30:16] [Check] [info] Index: 4.5
+Description: Global-policy SNAT加速表SrcIP
+Result: skip
+[2026-05-20 23:30:16] [Check] [info] Index: 4.5
+Description: Global-policy SNAT加速表SrcIP
+Result: skip
+[2026-05-20 23:30:18] [Check] [info] Index: 4.6
+Description: Global-policy 删除ACTION配置，加速表删除
+Result: skip
+[2026-05-20 23:30:21] [Step] [info] Index: 5
+Description: 打入TCP报文匹配SNAT规则测试
+[2026-05-20 23:30:21] [GENERAL] [info] 23:30:21 : WAIT等待 10s...
+[2026-05-20 23:30:22] [GENERAL] [info] 23:30:22 : WAIT等待 5s...
+[2026-05-20 23:30:24] [Check] [info] Index: 5.1
+Description: 匹配Global-policy SNAT规则测试
+Result: skip
+[2026-05-20 23:30:28] [Check] [info] Index: 5.2
+Description: 验证Global-policy反向流量测试
+Result: skip
+[2026-05-20 23:30:28] [Check] [info] Index: 5.2
+Description: 验证Global-policy反向流量测试
+Result: skip
+[2026-05-20 23:30:28] [Step] [info] Index: 6
+Description: Global-policy SNAT中协议和端口号规则测试
+[2026-05-20 23:30:30] [GENERAL] [info] 23:30:30 : WAIT等待 5s...
+[2026-05-20 23:30:31] [GENERAL] [info] 23:30:31 : WAIT等待 5s...
+[2026-05-20 23:30:33] [GENERAL] [info] 23:30:33 : WAIT等待 5s...
+[2026-05-20 23:30:34] [Check] [info] Index: 6.1
+Description: Global-policy 源端口不匹配测试
+Result: skip
+[2026-05-20 23:30:36] [GENERAL] [info] 23:30:36 : WAIT等待 5s...
+[2026-05-20 23:30:37] [GENERAL] [info] 23:30:37 : WAIT等待 5s...
+[2026-05-20 23:30:38] [Check] [info] Index: 6.2
+Description: Global-policy 目的端口不匹配测试
+Result: skip
+[2026-05-20 23:30:42] [GENERAL] [info] 23:30:42 : WAIT等待 10s...
+[2026-05-20 23:30:42] [GENERAL] [info] 23:30:42 : WAIT等待 5s...
+[2026-05-20 23:30:44] [Check] [info] Index: 6.3
+Description: Global-policy 协议类型匹配测试
+Result: skip
+[2026-05-20 23:30:44] [Step] [info] Index: 7
+Description: Global-policy SNAT组合vpn测试
+[2026-05-20 23:30:53] [GENERAL] [info] 23:30:53 : WAIT等待 10s...
+[2026-05-20 23:30:54] [GENERAL] [info] 23:30:54 : WAIT等待 5s...
+[2026-05-20 23:30:55] [Check] [info] Index: 7.1
+Description: Global-policy 转源后的ipv4地址属于vpn测试
+Result: skip
+[2026-05-20 23:30:56] [GENERAL] [info] 23:30:56 : WAIT等待 5s...
+[2026-05-20 23:30:59] [GENERAL] [info] 23:30:59 : WAIT等待 10s...
+[2026-05-20 23:31:00] [GENERAL] [info] 23:31:00 : WAIT等待 5s...
+[2026-05-20 23:31:02] [Check] [info] Index: 7.2
+Description: Global-policy 地址指定为host类型地址测试
+Result: skip
+[2026-05-20 23:31:03] [GENERAL] [info] 23:31:03 : WAIT等待 5s...
+[2026-05-20 23:31:05] [GENERAL] [info] 23:31:05 : WAIT等待 10s...
+[2026-05-20 23:31:06] [GENERAL] [info] 23:31:06 : WAIT等待 5s...
+[2026-05-20 23:31:08] [Check] [info] Index: 7.3
+Description: Global-policy 地址指定为subnet类型地址测试
+Result: skip
+[2026-05-20 23:31:09] [GENERAL] [info] 23:31:09 : WAIT等待 5s...
+[2026-05-20 23:31:11] [GENERAL] [info] 23:31:11 : WAIT等待 10s...
+[2026-05-20 23:31:12] [GENERAL] [info] 23:31:12 : WAIT等待 5s...
+[2026-05-20 23:31:13] [Check] [info] Index: 7.4
+Description: Global-policy 源指定subnet,目的指定object测试
+Result: skip
+[2026-05-20 23:31:14] [GENERAL] [info] 23:31:14 : WAIT等待 5s...
+[2026-05-20 23:31:17] [GENERAL] [info] 23:31:17 : WAIT等待 10s...
+[2026-05-20 23:31:18] [GENERAL] [info] 23:31:18 : WAIT等待 5s...
+[2026-05-20 23:31:20] [Check] [info] Index: 7.5
+Description: Global-policy action使用地址组测试
+Result: skip
+[2026-05-20 23:31:21] [GENERAL] [info] 23:31:21 : WAIT等待 5s...
+[2026-05-20 23:31:22] [GENERAL] [info] 23:31:22 : WAIT等待 10s...
+[2026-05-20 23:31:23] [GENERAL] [info] 23:31:23 : WAIT等待 5s...
+[2026-05-20 23:31:25] [Check] [info] Index: 7.6
+Description: Global-policy easy-ip模式测试
+Result: skip
+[2026-05-20 23:31:25] [Step] [info] Index: 8
+Description: Global-policy 静态snat测试
+[2026-05-20 23:31:28] [GENERAL] [info] 23:31:28 : WAIT等待 10s...
+[2026-05-20 23:31:29] [GENERAL] [info] 23:31:29 : WAIT等待 5s...
+[2026-05-20 23:31:30] [Check] [info] Index: 8.1
+Description: Global-policy host类型静态snat测试
+Result: skip
+[2026-05-20 23:31:31] [GENERAL] [info] 23:31:31 : WAIT等待 5s...
+[2026-05-20 23:31:34] [GENERAL] [info] 23:31:34 : WAIT等待 10s...
+[2026-05-20 23:31:35] [GENERAL] [info] 23:31:35 : WAIT等待 5s...
+[2026-05-20 23:31:37] [Check] [info] Index: 8.2
+Description: Global-policy 对象组类型静态snat测试
+Result: skip
+[2026-05-20 23:31:38] [GENERAL] [info] 23:31:38 : WAIT等待 5s...
+[2026-05-20 23:31:42] [GENERAL] [info] 23:31:42 : WAIT等待 10s...
+[2026-05-20 23:31:43] [GENERAL] [info] 23:31:43 : WAIT等待 5s...
+[2026-05-20 23:31:44] [Check] [info] Index: 8.3
+Description: Global-policy subnet类型静态snat测试
+Result: skip
+[2026-05-20 23:42:33] [Device] [error] 设备 DUT1 下发命令时出现异常:控制台窗口 DUT1_231681_42041153_2 没有响应:
+[H3C-nat-global-policy-rule-nat44-1]action snat static ip-address 218.1.1.2 vrf 
+
+abcd
+
+[H3C-nat-global-policy-rule-nat44-1]
+
+[H3C-nat-global-policy-rule-nat44-1]
+
+<H3C>
+
+<H3C>reset session table ipv4
+
+This operation might cause session inconsistency between the master and backup devices or service interruption. Continue? [Y/N]:Y
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]nat global-policy
+
+[H3C-nat-global-policy]undo rule name 1
+
+[H3C-nat-global-policy]rule name 1
+
+[H3C-nat-global-policy-rule-nat44-1]vrf abcd
+
+[H3C-nat-global-policy-rule-nat44-1]source-ip  objSrc
+
+[H3C-nat-global-policy-rule-nat44-1]destination-ip objDes
+
+[H3C-nat-global-policy-rule-nat44-1]action snat static object-group objTrans vrf
+
+ abcd
+
+[H3C-nat-global-policy-rule-nat44-1]
+
+[H3C-nat-global-policy-rule-nat44-1]
+
+<H3C>
+
+<H3C>reset session table ipv4
+
+This operation might cause session inconsistency between the master and backup devices or service interruption. Continue? [Y/N]:Y
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]nat global-policy
+
+[H3C-nat-global-policy]undo rule name 1
+
+[H3C-nat-global-policy]rule name 1
+
+[H3C-nat-global-policy-rule-nat44-1]vrf abcd
+
+[H3C-nat-global-policy-rule-nat44-1]source-ip subnet 16.1.1.2 31
+
+[H3C-nat-global-policy-rule-nat44-1]destination-ip subnet 17.1.1.0 24
+
+[H3C-nat-global-policy-rule-nat44-1]destination-ip subnet 17.1.1.0 25
+
+[H3C-nat-global-policy-rule-nat44-1]destination-ip subnet 17.1.1.0 27
+
+[H3C-nat-global-policy-rule-nat44-1]destination-ip subnet 17.1.1.0 31
+
+[H3C-nat-global-policy-rule-nat44-1]action snat static subnet 218.1.1.2 31
+
+[H3C-nat-global-policy-rule-nat44-1]
+
+[H3C-nat-global-policy-rule-nat44-1]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]undo ip vpn-instance abcd
+
+[H3C]undo nat global-policy
+
+This operation will delete the global NAT policy and all the configuration in the global NAT policy. Continue? [Y/N]:y
+
+[H3C]undo nat address-group 1
+
+%May 20 15:31:59:593 2026 H3C LIPC/4/LIPC_STCP_CHECK: -Slot=2; Data stays in the receive buffer for an over long time. Process name(thread name)=forward(NAT), PID(TID)=377(1106),inode=1059908, port=14152, VRF=0, local address/portid=16/3233554272, remote address/portid=16/168421752. [Check Count = 0].
+[2026-05-20 23:42:33] [GENERAL] [info] POST http://127.0.0.1:3000/rdtestproxy/kong/RdTestiTCExecutorService/task/info/log 请求成功，耗时0.062s
+请求体：{"currentTaskId":"231681", "info":"执行机 LocalHost_42_36_3 ：执行拓扑 (LAN_NAT)30.1.11.31_NAT/NAT_20.1.11.31_4.topo ，测试集日志路径为：&#92;n<p><font color=&#92;&#92;&#92;"green&#92;&#92;&#92;"> D:&#92;&#92;RDTestClientData&#92;&#92;itc&#92;&#92;auto&#92;&#92;231681&#92;&#92;642a2e35&#92;&#92;NAT_20.1.11.31_4.topo&#92;&#92;log&#92;&#92;temp_1779290026202_20260520231347.xml </font></p>&#92;n 错误信息为 执行机 LocalHost_42_36_3：执行脚本NAT_20.1.11.31.4.1.1.1.1.1.1_4.tcl过程中设备 DUT1 命令下发报错： ERROR :设备 DUT1 下发命令时出现异常:控制台窗口 DUT1_231681_42041153_2 没有响应:&#92;n[H3C-nat-global-policy-rule-nat44-1]action snat static ip-address 218.1.1.2 vrf &#92;r&#92;nabcd&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]&#92;r&#92;n<H3C>&#92;r&#92;n<H3C>reset session table ipv4&#92;r&#92;nThis operation might cause session inconsistency between the master and backup devices or service interruption. Continue? [Y/N]:Y&#92;r&#92;n<H3C>&#92;r&#92;n<H3C>system-view&#92;r&#92;nSystem View: return to User View with Ctrl+Z.&#92;r&#92;n[H3C]&#92;r&#92;n[H3C]nat global-policy&#92;r&#92;n[H3C-nat-global-policy]undo rule name 1&#92;r&#92;n[H3C-nat-global-policy]rule name 1&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]vrf abcd&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]source-ip  objSrc&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]destination-ip objDes&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]action snat static object-group objTrans vrf&#92;r&#92;n abcd&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]&#92;r&#92;n<H3C>&#92;r&#92;n<H3C>reset session table ipv4&#92;r&#92;nThis operation might cause session inconsistency between the master and backup devices or service interruption. Continue? [Y/N]:Y&#92;r&#92;n<H3C>&#92;r&#92;n<H3C>system-view&#92;r&#92;nSystem View: return to User View with Ctrl+Z.&#92;r&#92;n[H3C]&#92;r&#92;n[H3C]nat global-policy&#92;r&#92;n[H3C-nat-global-policy]undo rule name 1&#92;r&#92;n[H3C-nat-global-policy]rule name 1&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]vrf abcd&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]source-ip subnet 16.1.1.2 31&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]destination-ip subnet 17.1.1.0 24&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]destination-ip subnet 17.1.1.0 25&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]destination-ip subnet 17.1.1.0 27&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]destination-ip subnet 17.1.1.0 31&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]action snat static subnet 218.1.1.2 31&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]&#92;r&#92;n[H3C-nat-global-policy-rule-nat44-1]&#92;r&#92;n<H3C>system-view&#92;r&#92;nSystem View: return to User View with Ctrl+Z.&#92;r&#92;n[H3C]&#92;r&#92;n[H3C]undo ip vpn-instance abcd&#92;r&#92;n[H3C]undo nat global-policy&#92;r&#92;nThis operation will delete the global NAT policy and all the configuration in the global NAT policy. Continue? [Y/N]:y&#92;r&#92;n[H3C]undo nat address-group 1&#92;r&#92;n%May 20 15:31:59:593 2026 H3C LIPC/4/LIPC_STCP_CHECK: -Slot=2; Data stays in the receive buffer for an over long time. Process name(thread name)=forward(NAT), PID(TID)=377(1106),inode=1059908, port=14152, VRF=0, local address/portid=16/3233554272, remote address/portid=16/168421752. [Check Count = 0].&#92;r", "level":2, "reporter":"LocalHost_42_36_3" }
+响应体："OK"
+[2026-05-20 23:42:33] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231681/642a2e35/NAT_20.1.11.31_4.topo/231681/30.1.11.31_NAT/NAT_20.1.11.31.4.1.1.1.1.1.1_4.tcl"! 
+ ERROR :	设备 DUT1 下发命令时出现异常:控制台窗口 DUT1_231681_42041153_2 没有响应:
+[H3C-nat-global-policy-rule-nat44-1]action snat static ip-address 218.1.1.2 vrf 
+
+abcd
+
+[H3C-nat-global-policy-rule-nat44-1]
+
+[H3C-nat-global-policy-rule-nat44-1]
+
+<H3C>
+
+<H3C>reset session table ipv4
+
+This operation might cause session inconsistency between the master and backup devices or service interruption. Continue? [Y/N]:Y
+
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]nat global-policy
+
+[H3C-nat-global...
+[2026-05-20 23:42:51] [Device] [warning] DUT1 ( DUT1 ) : 设备无法返回用户视图:
+[2026-05-20 23:53:24] [Device] [error] 设备 DUT1 下发命令时出现异常:控制台窗口 DUT1_231681_42041153_2 没有响应:
+[2026-05-21 00:04:15] [Device] [error] 设备 DUT1 下发命令时出现异常:控制台窗口 DUT1_231681_42041153_2 没有响应:
+%May 20 15:53:15:114 2026 H3C RTM/6/RTM_POLICY: PYTHON policy lipccheck is running successfully.
+[2026-05-21 00:04:15] [GENERAL] [warning] 执行DoTestCaseEnd出错: ERROR :	设备 DUT1 下发命令时出现异常:控制台窗口 DUT1_231681_42041153_2 没有响应:
+%May 20 15:53:15:114 2026 H3C RTM/6/RTM_POLICY: PYTHON policy lipccheck is running successfully.

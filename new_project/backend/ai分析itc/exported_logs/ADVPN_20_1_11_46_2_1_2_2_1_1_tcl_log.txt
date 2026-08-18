@@ -1,0 +1,218 @@
+[2026-05-18 16:03:21] [GENERAL] [info] TestCase Begin
+[2026-05-18 16:03:21] [TestCase] [info] Index: 20.1.11.46.2.1.2_2
+Title: VAM Client下线功能测试
+Level: 3
+Weight: 3
+Module: ADVPN
+Type: FUN
+Design: UDP隧道类型-VAM Client重置状态机,VAM Server清除注册的私网地址信息
+Author: hujingran 2016-11-30
+Limitation: 
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/87efb1da/ADVPN_20.1.11.46_1.topo.MIRROR_3/231609/30.1.11.46_ADVPN/ADVPN_20.1.11.46.2.1.2_2_1_1.tcl
+[2026-05-18 16:03:21] [Topology] [info] Name: ADVPN_20.1.11.46_1.topo
+Description: DUT1		CmwV9Device
+		DUT2		CmwV9Device
+		DUT3		CmwV9Device
+		RTN		CmwV9Device  
+		
+		DUT1 PORT1, DUT2 PORT1, RTN PORT1
+		DUT3 PORT1, RTN PORT2
+Picture: ./topos/ADVPN_20.1.11.46_1_20260518155555.png
+Map: DUT1 <===> RTN [10.144.42.189:20800]
+  PORT1 <----> Vlan-Interface2002(Ten-GigabitEthernet0/0/0)*
+DUT2 <===> DUT2 [10.144.42.189:20832]
+  PORT1 <----> Vlan-Interface2001(Ten-GigabitEthernet0/0/0)*
+DUT3 <===> DUT3 [10.144.42.189:20784]
+  PORT1 <----> Vlan-Interface2012(Ten-GigabitEthernet0/0/1)
+RTN <===> DUT1 [10.144.42.189:20816]
+  PORT1 <----> Vlan-Interface2000(Ten-GigabitEthernet0/0/0)*
+  PORT2 <----> Vlan-Interface2011(Ten-GigabitEthernet0/0/4)
+
+Alias: 
+[2026-05-18 16:03:24] [Device] [info] DUT3 ( DUT3 ) : 登录设备 DUT3_231609_41952014 成功！
+[2026-05-18 16:03:25] [Device] [info] DUT3 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-18 16:03:29] [Device] [info] RTN ( DUT1 ) : 登录设备 DUT1_231609_41952014 成功！
+[2026-05-18 16:03:30] [Device] [info] RTN ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-18 16:03:34] [Device] [info] DUT1 ( RTN ) : 登录设备 RTN_231609_41952014 成功！
+[2026-05-18 16:03:35] [Device] [info] DUT1 ( RTN ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-18 16:03:39] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231609_41952014 成功！
+[2026-05-18 16:03:40] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-18 16:03:40] [Device] [info] 设备版本信息:
+[2026-05-18 16:03:40] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+RTN: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-18 16:03:40] [TestCase] [info] Execute: <a href="ADVPN_20.1.11.46_setup_1_20260518155555.xml" target="_blank"> ADVPN_20.1.11.46_setup_1.tcl</a>
+Result: --
+[2026-05-18 16:03:46] [Step] [info] Index: 1
+Description: STEP1:查看vam client hub是否上线成功，公网为Ipv4
+[2026-05-18 16:04:03] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 failed!
+[2026-05-18 16:04:03] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-18 16:04:24] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 passed!
+[2026-05-18 16:04:24] [Check] [info] Index: 1.1
+Description: vam client hub私网ipv4上线
+Result: passed
+[2026-05-18 16:04:41] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -ipType ipv6 -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 passed!
+[2026-05-18 16:04:41] [Check] [info] Index: 1.2
+Description: vam client hub私网ipv6上线
+Result: passed
+[2026-05-18 16:04:47] [Step] [info] Index: 2
+Description: STEP2:查看vam client spoke是否上线成功，公网为Ipv4
+[2026-05-18 16:05:04] [GENERAL] [info] Custom check arguments #获取spoke注册状态
+            DUT3 getVamClientFsm -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 failed!
+[2026-05-18 16:05:04] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-18 16:05:25] [GENERAL] [info] Custom check arguments #获取spoke注册状态
+            DUT3 getVamClientFsm -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 passed!
+[2026-05-18 16:05:25] [Check] [info] Index: 2.1
+Description: vam client spoke私网ipv4上线
+Result: passed
+[2026-05-18 16:05:41] [GENERAL] [info] Custom check arguments #获取spoke注册状态
+            DUT3 getVamClientFsm -ipType ipv6 -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 passed!
+[2026-05-18 16:05:41] [Check] [info] Index: 2.2
+Description: vam client spoke私网ipv6上线
+Result: passed
+[2026-05-18 16:05:41] [Step] [info] Index: 3
+Description: STEP3:重置hub状态机，查看是否下线，公网为Ipv4
+[2026-05-18 16:05:59] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -currentState str
+            expr [ regexp -nocase "OFFLINE" $str ]==1 passed!
+[2026-05-18 16:05:59] [Check] [info] Index: 3.1
+Description: vam client hub私网ipv4下线
+Result: passed
+[2026-05-18 16:06:16] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -ipType ipv6 -currentState str
+            expr [ regexp -nocase "OFFLINE" $str ]==1 passed!
+[2026-05-18 16:06:16] [Check] [info] Index: 3.2
+Description: vam client hub私网ipv6下线
+Result: passed
+[2026-05-18 16:06:16] [Step] [info] Index: 4
+Description: STEP4:vam server上清除Client注册的私网信息，查看server端已无注册的client，公网为Ipv4
+[2026-05-18 16:06:22] [GENERAL] [info] Custom check arguments #获取vam server已注册的client个数
+            DUT1 getVamServerAddressTotalMap -totalPrivateAddressMappings str
+            expr $str==0 passed!
+[2026-05-18 16:06:22] [Check] [info] Index: 4.1
+Description: vam client ipv4下线
+Result: passed
+[2026-05-18 16:06:23] [GENERAL] [info] Custom check arguments #获取vam server已注册的client个数
+            DUT1 getVamServerAddressTotalMap -ipType ipv6 -totalPrivateAddressMappings str
+            expr $str==0 passed!
+[2026-05-18 16:06:23] [Check] [info] Index: 4.2
+Description: vam client ipv6下线
+Result: passed
+[2026-05-18 16:06:34] [Step] [info] Index: 5
+Description: STEP5:查看vam client hub是否上线成功，公网为Ipv6
+[2026-05-18 16:06:51] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 failed!
+[2026-05-18 16:06:51] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-18 16:07:12] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 passed!
+[2026-05-18 16:07:12] [Check] [info] Index: 5.1
+Description: vam client hub私网ipv4上线
+Result: passed
+[2026-05-18 16:07:28] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -ipType ipv6 -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 passed!
+[2026-05-18 16:07:28] [Check] [info] Index: 5.2
+Description: vam client hub私网ipv6上线
+Result: passed
+[2026-05-18 16:07:37] [Step] [info] Index: 6
+Description: STEP6:查看vam client spoke是否上线成功，公网为Ipv6
+[2026-05-18 16:07:54] [GENERAL] [info] Custom check arguments #获取spoke注册状态
+            DUT3 getVamClientFsm -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 failed!
+[2026-05-18 16:07:54] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-18 16:08:16] [GENERAL] [info] Custom check arguments #获取spoke注册状态
+            DUT3 getVamClientFsm -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 passed!
+[2026-05-18 16:08:16] [Check] [info] Index: 6.1
+Description: vam client spoke私网ipv4上线
+Result: passed
+[2026-05-18 16:08:32] [GENERAL] [info] Custom check arguments #获取spoke注册状态
+            DUT3 getVamClientFsm -ipType ipv6 -currentState str
+            expr [ regexp -nocase "ONLINE" $str ]==1 passed!
+[2026-05-18 16:08:32] [Check] [info] Index: 6.2
+Description: vam client spoke私网ipv6上线
+Result: passed
+[2026-05-18 16:08:32] [Step] [info] Index: 7
+Description: STEP7:重置hub状态机，查看是否下线，公网为Ipv6
+[2026-05-18 16:08:50] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -currentState str
+            expr [ regexp -nocase "OFFLINE" $str ]==1 passed!
+[2026-05-18 16:08:50] [Check] [info] Index: 7.1
+Description: vam client hub私网ipv4下线
+Result: passed
+[2026-05-18 16:09:07] [GENERAL] [info] Custom check arguments #获取hub注册状态
+            DUT2 getVamClientFsm -ipType ipv6 -currentState str
+            expr [ regexp -nocase "OFFLINE" $str ]==1 passed!
+[2026-05-18 16:09:07] [Check] [info] Index: 7.2
+Description: vam client hub私网ipv6下线
+Result: passed
+[2026-05-18 16:09:07] [Step] [info] Index: 8
+Description: STEP8:vam server上清除Client注册的私网信息，查看server端已无注册的client，公网为Ipv6
+[2026-05-18 16:09:12] [GENERAL] [info] Custom check arguments #获取vam server已注册的client个数
+            DUT1 getVamServerAddressTotalMap -totalPrivateAddressMappings str
+            expr $str==0 passed!
+[2026-05-18 16:09:12] [Check] [info] Index: 8.1
+Description: vam client ipv4下线
+Result: passed
+[2026-05-18 16:09:13] [GENERAL] [info] Custom check arguments #获取vam server已注册的client个数
+            DUT1 getVamServerAddressTotalMap -ipType ipv6 -totalPrivateAddressMappings str
+            expr $str==0 passed!
+[2026-05-18 16:09:13] [Check] [info] Index: 8.2
+Description: vam client ipv6下线
+Result: passed
+[2026-05-18 16:09:25] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:09:25] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:09:27] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-18 16:09:27] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:09:27] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:09:30] [GENERAL] [info] 逻辑设备 RTN slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:09:30] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:09:31] [GENERAL] [info] 逻辑设备 RTN kernel信息无变化，通过检查。
+[2026-05-18 16:09:31] [GENERAL] [info] 逻辑设备 RTN kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:09:31] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:09:36] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:09:36] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:09:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 16:09:38] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:09:38] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:09:43] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:09:43] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:09:44] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-18 16:09:44] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:09:44] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:09:57] [TestCase] [info] Execute: <a href="ADVPN_20.1.11.46_clear_1_20260518160306.xml" target="_blank"> ADVPN_20.1.11.46_clear_1.tcl</a>
+Result: --
+[2026-05-18 16:09:57] [GENERAL] [info] 
+[2026-05-18 16:09:57] [TestCase] [info] CHECK项执行时间: 282.077s
+[2026-05-18 16:09:57] [TestCase] [info] 测试结论: NG
+[2026-05-18 16:09:57] [GENERAL] [warning] 该脚本执行结果为 OK ，但setup执行结果为 NG !
+[2026-05-18 16:09:57] [TestCase] [info] ERROR: 0
+WARNING: 1
+NOTICE: 0
+[2026-05-18 16:09:57] [TestCase] [info] 配置清除: Yes
+[2026-05-18 16:09:57] [TestCase] [info] 资源检查: Yes
+[2026-05-18 16:09:57] [Device] [info] 设备窗口日志:
+[2026-05-18 16:09:57] [Device] [info] DUT3: <a href="DUT3_231609_41952014_20260518160321.log" target="_blank">DUT3_231609_41952014_20260518160321</a><div>&nbsp;</div>
+RTN: <a href="DUT1_231609_41952014_20260518160326.log" target="_blank">DUT1_231609_41952014_20260518160326</a><div>&nbsp;</div>
+DUT1: <a href="RTN_231609_41952014_20260518160330.log" target="_blank">RTN_231609_41952014_20260518160330</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231609_41952014_20260518160335.log" target="_blank">DUT2_231609_41952014_20260518160335</a><div>&nbsp;</div>
+[2026-05-18 16:09:57] [TestInstrument] [info] TestMaster: <a href="TestMaster_ADVPN_20.1.11.46.2.1.2_2_1_1_20260518160321.xml" target="_blank">TestMaster_ADVPN_20.1.11.46.2.1.2_2_1_1_20260518160321</a><div>&nbsp;</div>
+[2026-05-18 16:09:57] [GENERAL] [info] TestCase End

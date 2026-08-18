@@ -1,0 +1,65 @@
+[2026-05-18 16:50:25] [GENERAL] [info] TestCase Begin
+[2026-05-18 16:50:25] [TestCase] [info] Index: 20.2.28.4.6
+Title: L3EVPN over SRv6 BE场景时间戳格式
+Level: 3
+Weight: 3
+Module: Twamp-light
+Type: Function
+Design: L3EVPN over SRv6 BE场景 时间戳格式
+Author: chenhao/ckf8695 2021.11.15
+Limitation: CmwV9Device
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/09871c9e/NQA_Twamp_30.1.12.27_50.topo.MIRROR_1/231609/30.1.12.27_NQA/NQA_Twamp_30.1.12.27.4.6_50.tcl
+[2026-05-18 16:50:25] [Topology] [info] Name: NQA_Twamp_30.1.12.27_50.topo
+Description: DUT1   CmwV9Device
+	DUT2   CmwV9Device
+	SMB    TestInstrument
+	link1, DUT1 PORT1, DUT2 PORT1
+	link2, DUT1 PORT2, SMB PORT1
+	link3, DUT2 PORT2, SMB PORT2
+Picture: ./topos/NQA_Twamp_30.1.12.27_50_20260518164429.png
+Map: DUT1 <===> DUT5 [10.141.187.205:20176]
+  PORT1 <----> GigabitEthernet0/0/0*
+  PORT2 <----> GigabitEthernet0/0/2*
+DUT2 <===> DUT1 [10.141.187.205:20208]
+  PORT1 <----> GigabitEthernet0/0/4*
+  PORT2 <----> GigabitEthernet0/0/3*
+SMB <===> TestMaster_187_69 [10.141.187.69]
+  PORT1 <----> GigabitEthernet0/0/3/C*
+  PORT2 <----> GigabitEthernet0/0/10/C*
+
+Alias: 
+[2026-05-18 16:50:28] [Device] [info] DUT1 ( DUT5 ) : 登录设备 DUT5_231609_41951784 成功！
+[2026-05-18 16:50:30] [Device] [info] DUT1 ( DUT5 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-18 16:50:33] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231609_41951784 成功！
+[2026-05-18 16:50:34] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-18 16:50:34] [Device] [info] 设备版本信息:
+[2026-05-18 16:50:34] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-18 16:50:34] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231609/09871c9e/NQA_Twamp_30.1.12.27_50.topo.MIRROR_1/231609/30.1.12.27_NQA/NQA_Twamp_30.1.12.27.4.6_50.tcl"! 
+can't read "val": no such variable
+[2026-05-18 16:50:34] [GENERAL] [warning] No Test STEP given in current script!
+[2026-05-18 16:50:38] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:50:38] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:50:39] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 16:50:39] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:50:39] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:50:43] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 16:50:43] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 16:50:44] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-18 16:50:44] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 16:50:44] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 16:50:50] [TestCase] [info] 测试结论: ER
+[2026-05-18 16:50:50] [TestCase] [info] ERROR: 0
+WARNING: 2
+NOTICE: 0
+[2026-05-18 16:50:50] [TestCase] [info] 配置清除: Yes
+[2026-05-18 16:50:50] [TestCase] [info] 资源检查: Yes
+[2026-05-18 16:50:50] [Device] [info] 设备窗口日志:
+[2026-05-18 16:50:50] [Device] [info] DUT1: <a href="DUT5_231609_41951784_20260518165025.log" target="_blank">DUT5_231609_41951784_20260518165025</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231609_41951784_20260518165030.log" target="_blank">DUT1_231609_41951784_20260518165030</a><div>&nbsp;</div>
+[2026-05-18 16:50:50] [TestInstrument] [info] TestMaster: <a href="TestMaster_NQA_Twamp_30.1.12.27.4.6_50_20260518165025.xml" target="_blank">TestMaster_NQA_Twamp_30.1.12.27.4.6_50_20260518165025</a><div>&nbsp;</div>
+[2026-05-18 16:50:50] [GENERAL] [info] TestCase End

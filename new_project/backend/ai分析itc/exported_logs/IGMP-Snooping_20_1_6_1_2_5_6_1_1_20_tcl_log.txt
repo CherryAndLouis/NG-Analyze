@@ -1,0 +1,68 @@
+[2026-05-20 23:28:01] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:28:01] [TestCase] [info] Index: 20.1.6.1.2.5.6
+Title: 测试主机跟踪功能
+Level: 2
+Weight: 3
+Module: IGMP-Snooping
+Type: FUN
+Design: DUT通过侦听双层tag加入报文，在内层tag所属vlan上动态学习和维护主机端口
+Author: wukaiyang 13034 2016.12.14
+Limitation: 适用于Comware V7
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/afb0e769/IGMP-Snooping_20.1.6.1_20.topo/231681/30.1.6.01_IGMP-Snooping/IGMP-Snooping_20.1.6.1.2.5.6_1_1_20.tcl
+[2026-05-20 23:28:01] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:28:01] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:28:01] [GENERAL] [info] Cannot find diagnosis file for current module "IGMP-Snooping",
+which is "/igmp-snooping.dwf"!
+[2026-05-20 23:28:01] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:28:01] [GENERAL] [info] 逻辑设备列表
+DUT SMB
+[2026-05-20 23:28:01] [GENERAL] [info] 逻辑设备类型列表
+DUT CmwV9Device SMB TestInstrument
+[2026-05-20 23:28:01] [GENERAL] [info] 逻辑连接设备列表
+DUT SMB
+[2026-05-20 23:28:01] [GENERAL] [info] 逻辑连接设备接口列表
+DUT PORT3 SMB PORT1
+[2026-05-20 23:28:01] [GENERAL] [info] 逻辑连接接口地址列表
+DUT {PORT3 {}} SMB {PORT1 {}}
+[2026-05-20 23:28:01] [GENERAL] [info] 逻辑连接列表
+0 {DUT PORT3 SMB PORT1}
+[2026-05-20 23:28:01] [GENERAL] [info] 逻辑连接名称列表
+0 link1
+[2026-05-20 23:28:01] [GENERAL] [info] 逻辑连接限制列表
+0 P2P
+[2026-05-20 23:28:01] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:28:01] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:28:01] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:28:01] [GENERAL] [info] TestCase map limit IntfType: "{DUT PORT3 Ethernet(L2)} {DUT PORT4 Ethernet(L2)}"
+[2026-05-20 23:28:01] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:28:01] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:28:01] [GENERAL] [error] Invalid IntfType "DUT PORT4 Ethernet(L2)" in map limitation,
+ Logic interface "PORT4" of device "DUT" not exist.
+[2026-05-20 23:28:01] [GENERAL] [error] Cannot prepare for automatic topology finding correctly!
+ ERROR :	Invalid IntfType "DUT PORT4 Ethernet(L2)" in map limitation,
+ Logic interface "PORT4" of device "DUT" not exist.
+[2026-05-20 23:28:01] [GENERAL] [info] POST http://127.0.0.1:3000/rdtestproxy/kong/RdTestiTCExecutorService/task/info/log 请求成功，耗时0.036s
+请求体：{"currentTaskId":"231681", "info":"执行机 LocalHost_42_170_1 ：执行拓扑 (ROUTE_MCAST)30.1.6.01_IGMP-Snooping/IGMP-Snooping_20.1.6.1_20.topo ，测试集日志路径为：&#92;n<p><font color=&#92;&#92;&#92;"green&#92;&#92;&#92;"> D:&#92;&#92;RDTestClientData&#92;&#92;itc&#92;&#92;auto&#92;&#92;231681&#92;&#92;afb0e769&#92;&#92;IGMP-Snooping_20.1.6.1_20.topo&#92;&#92;log&#92;&#92;temp_1779290801171_20260520232642.xml </font></p>&#92;n 错误信息为 拓扑映射失败: ERROR :Cannot prepare for automatic topology finding correctly!&#92;n ERROR :Invalid IntfType &#92;&#92;&#92;"DUT PORT4 Ethernet(L2)&#92;&#92;&#92;" in map limitation,&#92;n Logic interface &#92;&#92;&#92;"PORT4&#92;&#92;&#92;" of device &#92;&#92;&#92;"DUT&#92;&#92;&#92;" not exist.", "level":2, "reporter":"LocalHost_42_170_1" }
+响应体："OK"
+[2026-05-20 23:28:01] [GENERAL] [error] ERROR :	Cannot prepare for automatic topology finding correctly!
+ ERROR :	Invalid IntfType "DUT PORT4 Ethernet(L2)" in map limitation,
+ Logic interface "PORT4" of device "DUT" not exist.
+[2026-05-20 23:28:01] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231681/afb0e769/IGMP-Snooping_20.1.6.1_20.topo/231681/30.1.6.01_IGMP-Snooping/IGMP-Snooping_20.1.6.1.2.5.6_1_1_20.tcl"! 
+ ERROR :	 ERROR :	Cannot prepare for automatic topology finding correctly!
+ ERROR :	Invalid IntfType "DUT PORT4 Ethernet(L2)" in map limitation,
+ Logic interface "PORT4" of device "DUT" not exist.
+[2026-05-20 23:28:01] [GENERAL] [warning] No Test STEP given in current script!
+[2026-05-20 23:28:01] [TestCase] [info] 测试结论: ER
+[2026-05-20 23:28:01] [TestCase] [info] ERROR: 3
+WARNING: 2
+NOTICE: 0
+[2026-05-20 23:28:01] [TestCase] [info] 配置清除: Yes
+[2026-05-20 23:28:01] [TestCase] [info] 资源检查: Yes
+[2026-05-20 23:28:01] [Device] [info] 设备窗口日志:
+[2026-05-20 23:28:01] [Device] [info] 
+[2026-05-20 23:28:01] [TestInstrument] [info] TestMaster: <a href="TestMaster_IGMP-Snooping_20.1.6.1.2.5.6_1_1_20_20260520232801.xml" target="_blank">TestMaster_IGMP-Snooping_20.1.6.1.2.5.6_1_1_20_20260520232801</a><div>&nbsp;</div>
+[2026-05-20 23:28:01] [GENERAL] [info] TestCase End

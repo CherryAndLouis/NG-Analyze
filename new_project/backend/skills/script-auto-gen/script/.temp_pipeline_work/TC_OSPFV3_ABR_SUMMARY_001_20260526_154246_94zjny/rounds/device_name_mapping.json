@@ -1,0 +1,12 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_001",
+  "mappings": {
+    "devices": {
+      "DUT1": "DUT1",
+      "DUT2": "DUT2",
+      "DUT3": "DUT3"
+    },
+    "ports": {}
+  },
+  "notes": "设备名称已使用DUT命名，无需映射。无TestMaster设备。"
+}

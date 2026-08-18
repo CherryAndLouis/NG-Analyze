@@ -1,0 +1,83 @@
+{
+  "domain": "路由协议",
+  "source_module": "BGP基础配置/配置BGP对等体",
+  "example_name": "BGP对等体建立与路由发布",
+  "description": "验证BGP对等体建立和路由发布（按照典型验证流程）",
+  "reference": "test_json_all/ROUTE/BGP_RM/BGP基础配置.json",
+  "test_case_template": {
+    "id": "TC_BGP_PEER_001",
+    "L6_name": [
+      "BGP对等体建立与路由发布验证"
+    ],
+    "description": "验证BGP对等体建立、路由发布和路由学习",
+    "from_input": "配置BGP进程，创建对等体，发布路由，建立对等体关系",
+    "test_background": {
+      "topology": {
+        "type": "双归组网",
+        "topo_file": "bgp_basic.topo",
+        "devices": [
+          "DUT1",
+          "DUT2"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "DUT1",
+          "interface": "G1/0/1",
+          "ip": "11.1.1.1/24",
+          "peer_device": "DUT2",
+          "peer_interface": "G1/0/2",
+          "peer_ip": "11.1.1.2/24"
+        }
+      ],
+      "base_config": {
+        "bgp_process": "DUT1: BGP进程100, AS 100; DUT2: BGP进程100, AS 100",
+        "bgp_neighbor": "DUT1与DUT2建立IBGP邻居（11.1.1.1-11.1.1.2）",
+        "route_source": "DUT2配置loopback接口模拟网段"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】:\n在DUT1和DUT2上配置BGP\nDUT1命令：\n  system-view\n  bgp 100\n  peer 11.1.1.2 as-number 100\n  address-family ipv4 unicast\n  peer 11.1.1.2 enable\n  quit\n\nDUT2命令：\n  system-view\n  bgp 100\n  peer 11.1.1.1 as-number 100\n  address-family ipv4 unicast\n  peer 11.1.1.1 enable\n  quit",
+        "expected": "【步骤1验证】配置已生效验证（第1层：配置验证）：\n【表项验证】：\n  1. display bgp 100\n     期望：BGP进程100已启动\n     期望：Router ID正确\n     期望：BGP状态为Running\n\n  2. display bgp peer\n     期望：存在BGP对等体11.1.1.2\n     期望：对等体AS号为100"
+      },
+      {
+        "action": "步骤2【功能验证】:\n验证BGP路由发布和学习\n验证点：\n  1. BGP对等体状态Established\n  2. BGP路由已学习\n  3. 路由已下发到RIB\n  4. 路由已下发到FIB\n  5. 流量可以正常转发",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：协议状态验证\n  1. display bgp peer\n     期望：对等体状态为Established\n     期望：对等体AS号为100\n     期望：处于IPv4单播地址族\n\n  # 第3层：路由验证\n  2. display bgp routing-table  # 协议路由验证\n     期望：存在BGP路由\n     期望：路由下一跳为11.1.1.2\n     期望：路由原点为IGP或Incomplete\n\n  3. display ip routing-table  # 路由验证\n     期望：存在BGP路由\n     期望：路由协议为BGP\n     期望：路由下一跳为11.1.1.2\n\n  # 第4层：FIB验证\n  4. display fib  # FIB验证\n     期望：路由已下发到FIB\n     期望：FIB下一跳为11.1.1.2\n     期望：路由标记为Valid\n\n  5. display ipv6 fib  # IPv6 FIB验证（如果适用）\n     期望：IPv6路由已下发到FIB\n\n【流量验证】：\n  6. 发送L3业务流验证路由真正可用\n     测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 1000帧\n\n     测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 1000帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试BGP路由属性和过滤\n配置：\n  在DUT2上配置route-policy过滤路由\n  system-view\n  route-policy deny-policy deny node 10\n  if-match ip address prefix-list deny-list\n  quit\n  bgp 100\n  address-family ipv4 unicast\n  peer 11.1.1.1 route-policy deny-policy export\n  quit",
+        "expected": "【步骤3验证】边界测试验证：\n【表项验证】（按验证层次实施）：\n  # 第2层：协议状态验证\n  1. display bgp peer\n     期望：对等体状态仍为Established\n\n  # 第3层：路由验证\n  2. display bgp routing-table  # 协议路由验证\n     期望：指定路由被过滤（不在BGP路由表中）\n     期望：其他路由正常发布\n\n  3. display ip routing-table  # 路由验证\n     期望：指定路由不在路由表中\n     期望：其他路由正常存在\n\n  # 第4层：FIB验证\n  4. display fib  # FIB验证\n     期望：过滤的路由不在FIB表中\n     期望：其他路由在FIB表中正常\n\n【流量验证】：\n  5. 发送L3业务流验证路由真正可用\n     测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 1000帧\n\n     测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 1000帧\n     期望：其他路由的流量正常转发（过滤路由的流量未收到）"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display bgp peer",
+        "display bgp routing-table",
+        "display ip routing-table",
+        "display fib",
+        "display ipv6 fib",
+        "display bgp routing-table vpnv4"
+      ],
+      "data_plane": [
+        "ICMP ping测试",
+        "流量转发测试",
+        "路由过滤测试"
+      ],
+      "key_points": [
+        "BGP对等体建立成功（Established状态）",
+        "BGP路由学习成功",
+        "路由已下发到RIB",
+        "路由已下发到FIB",
+        "流量正常转发",
+        "路由策略过滤生效"
+      ]
+    },
+    "base_config_principles": [
+      "只包含接口IP地址配置",
+      "只包含BGP进程和对等体配置",
+      "不包含路由策略、路由聚合(除非测试)",
+      "最小化配置：接口IP + bgp process + peer"
+    ]
+  }
+}

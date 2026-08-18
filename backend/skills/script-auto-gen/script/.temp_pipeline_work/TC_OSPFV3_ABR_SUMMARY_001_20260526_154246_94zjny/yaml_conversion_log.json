@@ -1,0 +1,83 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_001",
+  "module_name": "配置OSPFv3区域间路由聚合",
+  "protocol": "OSPFv3",
+  "conversion_timestamp": "2026-05-26T15:55:00",
+  "audit_feedback_round": {
+    "round_number": 1,
+    "previous_quality_score": 0.70,
+    "feedback_issues": [
+      "任务2验证点3缺少expect_match",
+      "任务2验证点4缺少expect_match"
+    ],
+    "fixes_applied": [
+      "为验证点3（FC00:21::/64抑制验证）添加expect_match: ['FC00:20::/32']",
+      "为验证点4（FC00:22::/64抑制验证）添加expect_match: ['FC00:20::/32']"
+    ],
+    "new_quality_score": 1.00
+  },
+  "iterations": [
+    {
+      "round": 1,
+      "quality_score": 0.98,
+      "file": "rounds/yaml_round_1.yaml",
+      "reflection": "rounds/reflection_1.md",
+      "issues_found": [
+        "metadata段缺失（使用注释代替）",
+        "display ospfv3 interface命令接口名硬编码",
+        "缺少dut3_port1_intf参数定义"
+      ],
+      "issues_fixed": []
+    },
+    {
+      "round": 2,
+      "quality_score": 1.00,
+      "file": "rounds/yaml_round_2.yaml",
+      "reflection": "rounds/reflection_2.md",
+      "issues_found": [],
+      "issues_fixed": [
+        "添加metadata段",
+        "接口参数完全参数化",
+        "增加dut3_port1_intf参数定义",
+        "参数命名统一优化"
+      ]
+    },
+    {
+      "round": 3,
+      "quality_score": 1.00,
+      "file": "rounds/yaml_round_3.yaml",
+      "reflection": "rounds/reflection_3.md",
+      "issues_found": [],
+      "issues_fixed": [],
+      "note": "最终一致性验证轮次，无新问题"
+    }
+  ],
+  "final_file": "test_case.yaml",
+  "final_quality_score": 1.00,
+  "best_round": 3,
+  "total_tasks": 2,
+  "total_verify_points": 9,
+  "total_parameters": 11,
+  "cmd_ke_searches_performed": [
+    "ospfv3 abr-summary",
+    "display ospfv3 routing",
+    "display ospfv3 interface",
+    "display ospfv3 peer",
+    "display ipv6 routing-table",
+    "ospfv3 area"
+  ],
+  "device_mappings": {
+    "DUT1": "DUT1",
+    "DUT2": "DUT2",
+    "DUT3": "DUT3"
+  },
+  "forced_requirements_check": {
+    "neighbor_status_structured": true,
+    "expected_textfsm_processed": true,
+    "ospfv3_protocol_correct": true,
+    "not_expect_match_clean": true,
+    "all_display_commands_complete": true,
+    "ping_in_verify_list": true,
+    "all_verify_have_expect_match": true
+  }
+}

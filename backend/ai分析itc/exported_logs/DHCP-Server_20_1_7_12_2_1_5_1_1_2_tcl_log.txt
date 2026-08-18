@@ -1,0 +1,460 @@
+[2026-05-21 01:57:17] [GENERAL] [info] TestCase Begin
+[2026-05-21 01:57:17] [TestCase] [info] Index: 20.1.7.12.2.1.1,20.1.7.12.2.1.5,20.1.7.12.2.1.13,20.1.7.12.2.2.3,20.1.7.12.2.2.6,20.1.7.12.2.3.2,20.1.7.11.2.5_1
+Title: 客户端通过relay申请地址,能够申请到
+Level: 3
+Weight: 3
+Module: DHCP-Server
+Type: Function
+Design: RFC 2131中规定DHCP Server必须能通过Bootp relay给不在同一IP网络中的DHCP Client分配地址：
+                         DHCP must interoperate with the BOOTP relay agent behavior as described by RFC 951 and by RFC 1542
+                         有DHCP Relay的情况下,Client向DUT申请地址,能够获取到和DUT接口地址不在同一网段的地址
+Author: zhuyaozhen 2012.11.25 modify by xiayin 19373 2021.5.18
+Limitation: CCmwV7
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/e3899ed4/DHCP-Server_20.1.7.12_2.topo/231684/30.1.7.12_DHCP-Server/DHCP-Server_20.1.7.12.2.1.5_1_1_2.tcl
+[2026-05-21 01:57:17] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-21 01:57:17] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-21 01:57:17] [GENERAL] [info] Cannot find diagnosis file for current module "DHCP-Server",
+which is "/dhcp-server.dwf"!
+[2026-05-21 01:57:17] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-21 01:57:17] [GENERAL] [info] 逻辑设备列表
+DUT3 DUT1 DUT2
+[2026-05-21 01:57:17] [GENERAL] [info] 逻辑设备类型列表
+DUT3 CmwV9Device DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-21 01:57:17] [GENERAL] [info] 逻辑连接设备列表
+DUT3 DUT1 DUT2
+[2026-05-21 01:57:17] [GENERAL] [info] 逻辑连接设备接口列表
+DUT3 PORT1 DUT1 PORT3 DUT2 {PORT1 PORT2}
+[2026-05-21 01:57:17] [GENERAL] [info] 逻辑连接接口地址列表
+DUT3 {PORT1 {}} DUT1 {PORT3 {}} DUT2 {PORT1 {} PORT2 {}}
+[2026-05-21 01:57:17] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT3 DUT2 PORT1} 1 {DUT2 PORT2 DUT3 PORT1}
+[2026-05-21 01:57:17] [GENERAL] [info] 逻辑连接名称列表
+0 link1 1 link2
+[2026-05-21 01:57:17] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {}
+[2026-05-21 01:57:17] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-21 01:57:17] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-21 01:57:17] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-21 01:57:17] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT3 Ethernet(L3)} {DUT2 PORT1 Ethernet(L3)} {DUT2 PORT2 Ethernet(L3)} {DUT3 PORT1 Ethernet(L3)}"
+[2026-05-21 01:57:17] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-21 01:57:17] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-21 01:57:17] [GENERAL] [info] topo_find calling......
+[2026-05-21 01:57:17] [GENERAL] [info] topo_find called!
+[2026-05-21 01:57:17] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-21 01:57:20] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-21 01:57:20] [Topology] [info] Name: DHCP-Server_20.1.7.12_2.topo
+Description: DUT1         CmwV9Device
+DUT2         CmwV9Device
+DUT3       CmwV9Device
+link1, DUT1 PORT3, DUT2 PORT1
+link2, DUT2 PORT2, DUT3 PORT1
+Picture: ./topos/DHCP-Server_20.1.7.12_2_20260521015717.png
+Map: DUT3 <===> DUT1 [10.144.42.189:20288]
+  PORT1 <----> Ten-GigabitEthernet2/0/3*
+DUT1 <===> DUT2 [10.144.42.189:20304]
+  PORT3 <----> GigabitEthernet2/0/1*
+DUT2 <===> DUT3 [10.144.42.189:20272]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> Ten-GigabitEthernet2/0/1*
+
+Alias: 
+[2026-05-21 01:57:20] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-21 01:57:23] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42043928 成功！
+[2026-05-21 01:57:25] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 01:57:25] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "215.88.219.127/16 2A82:1B6D:A338:6C40:8AD4:13B0:8572:1295/64"
+[2026-05-21 01:57:40] [GENERAL] [info] Config IP address 215.88.219.127/16 on interface Vlan-Interface2002.
+[2026-05-21 01:57:41] [GENERAL] [info] Config IP address 2A82:1B6D:A338:6C40:8AD4:13B0:8572:1295/64 on interface Vlan-Interface2002.
+[2026-05-21 01:57:48] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-21 01:57:48] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-21 01:57:52] [Device] [info] DUT2 ( DUT3 ) : 登录设备 DUT3_231684_42043928 成功！
+[2026-05-21 01:57:53] [Device] [info] DUT2 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 01:57:53] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "215.88.0.1/16 2A82:1B6D:A338:6C40::1/64"
+[2026-05-21 01:57:53] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT2" has configured as "195.22.0.1/16 3336:299:8DD9:BC2B::1/64"
+[2026-05-21 01:58:09] [GENERAL] [info] Config IP address 215.88.0.1/16 on interface Vlan-Interface2003.
+[2026-05-21 01:58:10] [GENERAL] [info] Config IP address 2A82:1B6D:A338:6C40::1/64 on interface Vlan-Interface2003.
+[2026-05-21 01:58:12] [GENERAL] [info] Config IP address 195.22.0.1/16 on interface Vlan-Interface2009.
+[2026-05-21 01:58:13] [GENERAL] [info] Config IP address 3336:299:8DD9:BC2B::1/64 on interface Vlan-Interface2009.
+[2026-05-21 01:58:20] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-21 01:58:20] [GENERAL] [info] Initializing device "DUT3" ......
+[2026-05-21 01:58:23] [Device] [info] DUT3 ( DUT1 ) : 登录设备 DUT1_231684_42043928 成功！
+[2026-05-21 01:58:25] [Device] [info] DUT3 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 01:58:25] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT3" has configured as "195.22.252.197/16 3336:299:8DD9:BC2B:4AAE:4C88:1AC9:D129/64"
+[2026-05-21 01:58:40] [GENERAL] [info] Config IP address 195.22.252.197/16 on interface Vlan-Interface2008.
+[2026-05-21 01:58:41] [GENERAL] [info] Config IP address 3336:299:8DD9:BC2B:4AAE:4C88:1AC9:D129/64 on interface Vlan-Interface2008.
+[2026-05-21 01:58:48] [GENERAL] [info] Device "DUT3" has been initialized!
+[2026-05-21 01:58:48] [Device] [info] 设备版本信息:
+[2026-05-21 01:58:48] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT3: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-21 01:58:56] [Step] [info] Index: 1
+Description: STEP12345:配置DHCP-Server和到目的网段的路由,配置DHCP-Relay,Client通过DHCP方式申请地址
+[2026-05-21 01:59:08] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址    
+             DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP priIP
+             #取CLIENT获取的地址网段
+             set client_p1_network [::ipaddress::rtEntry_network $priIP]
+             #取CLIENT获取的地址掩码
+             set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             #取CLIENT获取的地址
+             #set client_p1_address [::ipaddress::rtEntry_address $priIP]  
+             expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 01:59:08] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 01:59:19] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址    
+             DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP priIP
+             #取CLIENT获取的地址网段
+             set client_p1_network [::ipaddress::rtEntry_network $priIP]
+             #取CLIENT获取的地址掩码
+             set client_p1_mask [::ipaddress::rtEntry_mask $priIP]
+             #取CLIENT获取的地址
+             #set client_p1_address [::ipaddress::rtEntry_address $priIP]  
+             expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 01:59:19] [Check] [info] Index: 1.1
+Description: DUT1的绑定地址表中,显示给Client分配地址成功
+	                        Client获取的地址和地址池test1同网段
+	                        Client获取的地址和地址池test1同掩码
+Result: passed
+[2026-05-21 01:59:43] [Step] [info] Index: 2
+Description: STEP12:配置DHCP-Server和到目的网段的路由,配置DHCP-Relay,Client通过DHCP方式申请地址
+[2026-05-21 02:00:00] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:00:00] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:00:11] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 02:00:11] [Check] [info] Index: 2.1
+Description: Client1成功获取到地址,且该地址和地址池test1同网段
+Result: passed
+[2026-05-21 02:00:11] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址
+               DUT3 getBriefIntfInfo -intf $l3intf(DUT3,PORT1) -mainIP mainIP
+  	   
+               #对client获取的地址进行处理
+               set mainIP [split $mainIP "."]
+               set mainIP [lindex $mainIP 3]
+               expr $Addressrange_first_ip<=$mainIP && $Addressrange_last_ip>=$mainIP passed!
+[2026-05-21 02:00:11] [Check] [info] Index: 2.2
+Description: 地址在Address range的 120.1.1.11~120.1.1.100范围之内
+Result: passed
+[2026-05-21 02:00:11] [Step] [info] Index: 3
+Description: STEP3:清空Server端的Client表项，在Relay与Client的相连接口使能option82属性，且策略为替换
+[2026-05-21 02:00:17] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:00:17] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:00:28] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 02:00:28] [Check] [info] Index: 3.1
+Description: Client1成功获取到地址,且该地址和地址池test1同网段
+Result: passed
+[2026-05-21 02:00:28] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址
+               DUT3 getBriefIntfInfo -intf $l3intf(DUT3,PORT1) -mainIP mainIP
+               #对client获取的地址进行处理
+               set mainIP [split $mainIP "."]
+               set mainIP [lindex $mainIP 3]
+               expr $Classrange_first_ip<=$mainIP &&  $Classrange_last_ip>=$mainIP passed!
+[2026-05-21 02:00:28] [Check] [info] Index: 3.2
+Description: 地址在 Class range地址120.1.1.1~120.1.1.10范围之内
+Result: passed
+[2026-05-21 02:00:28] [Step] [info] Index: 4
+Description: STEP4:在Server端修改Class的匹配为掩码匹配，Hex为010431313131，掩码为ffffffffffff，在Relay与Client的接口上配置circuit-id为1111后，Client通过Relay申请地址
+[2026-05-21 02:00:36] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:00:36] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:00:47] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 02:00:47] [Check] [info] Index: 4.1
+Description: Client1成功获取到地址,且该地址和地址池test1同网段
+Result: passed
+[2026-05-21 02:00:47] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址
+               DUT3 getBriefIntfInfo -intf $l3intf(DUT3,PORT1) -mainIP mainIP
+               #对client获取的地址进行处理
+               set mainIP [split $mainIP "."]
+               set mainIP [lindex $mainIP 3]
+               expr $Classrange_first_ip<=$mainIP && $Classrange_last_ip>=$mainIP passed!
+[2026-05-21 02:00:47] [Check] [info] Index: 4.2
+Description: 地址在 Class range地址120.1.1.1~120.1.1.10范围之内
+Result: passed
+[2026-05-21 02:00:47] [Step] [info] Index: 5
+Description: STEP5:配置新的规则，Option82的hex 为010419191919 掩码为ffffffffffff，Client通过Relay申请地址
+[2026-05-21 02:00:53] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:00:53] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:01:04] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 02:01:04] [Check] [info] Index: 5.1
+Description: Client1成功获取到地址,且该地址和地址池test1同网段
+Result: passed
+[2026-05-21 02:01:04] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址
+               DUT3 getBriefIntfInfo -intf $l3intf(DUT3,PORT1) -mainIP mainIP
+               #对client获取的地址进行处理
+               set mainIP [split $mainIP "."]
+               set mainIP [lindex $mainIP 3]
+               expr $Addressrange_first_ip<=$mainIP &&  $Addressrange_last_ip>=$mainIP passed!
+[2026-05-21 02:01:04] [Check] [info] Index: 5.2
+Description: 地址在Address range的 120.1.1.11~120.1.1.100范围之内
+Result: passed
+[2026-05-21 02:01:04] [Step] [info] Index: 6
+Description: STEP6:清空租约表项及删除Class的规则，配置新的如下规则，Option82的hex 为31313131 偏移为2字节，长度为4字节,Client通过Relay申请地址
+[2026-05-21 02:01:12] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:01:12] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:01:23] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:01:23] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:01:34] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 02:01:34] [Check] [info] Index: 6.1
+Description: Client1成功获取到地址,且该地址和地址池test1同网段
+Result: passed
+[2026-05-21 02:01:34] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址
+               DUT3 getBriefIntfInfo -intf $l3intf(DUT3,PORT1) -mainIP mainIP
+               #对client获取的地址进行处理
+               set mainIP [split $mainIP "."]
+               set mainIP [lindex $mainIP 3]
+       
+               expr $Classrange_first_ip<=$mainIP && $Classrange_last_ip>=$mainIP passed!
+[2026-05-21 02:01:34] [Check] [info] Index: 6.2
+Description: 地址在 Class range地址120.1.1.1~120.1.1.10范围之内
+Result: passed
+[2026-05-21 02:01:34] [Step] [info] Index: 7
+Description: STEP7:删除原有规则，配置新的如下规则，Option82的hex 为31313131 偏移为3字节，长度为4字节,Client通过Relay申请地址
+[2026-05-21 02:01:40] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:01:40] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:01:51] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:01:51] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:02:02] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 02:02:02] [Check] [info] Index: 7.1
+Description: Client1成功获取到地址,且该地址和地址池test1同网段
+Result: passed
+[2026-05-21 02:02:03] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址
+               DUT3 getBriefIntfInfo -intf $l3intf(DUT3,PORT1) -mainIP mainIP
+               #对client获取的地址进行处理
+               set mainIP [split $mainIP "."]
+               set mainIP [lindex $mainIP 3]
+       
+               expr $Addressrange_first_ip<=$mainIP && $Addressrange_last_ip>=$mainIP passed!
+[2026-05-21 02:02:03] [Check] [info] Index: 7.2
+Description: 地址在Address range的 120.1.1.11~120.1.1.100范围之内
+Result: passed
+[2026-05-21 02:02:03] [Step] [info] Index: 8
+Description: STEP8:在步骤7的基础上配置，Option82的hex 为31313131,Client通过Relay申请地址
+[2026-05-21 02:02:09] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:02:09] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:02:20] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址条目
+               DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP mainIP
+               #取地址所在的网段
+               set client_p1_network [::ipaddress::rtEntry_network $mainIP]
+               #取地址的掩码
+               set client_p1_mask [::ipaddress::rtEntry_mask $mainIP]
+               expr [string equal $client_p1_network $poolNetwork] && [string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 02:02:20] [Check] [info] Index: 8.1
+Description: Client1成功获取到地址,且该地址和地址池test1同网段
+Result: passed
+[2026-05-21 02:02:20] [GENERAL] [info] Custom check arguments #取CLIENT获取的地址
+               DUT3 getBriefIntfInfo -intf $l3intf(DUT3,PORT1) -mainIP mainIP
+               #对client获取的地址进行处理
+               set mainIP [split $mainIP "."]
+               set mainIP [lindex $mainIP 3]
+               expr $Classrange_first_ip<=$mainIP && $Classrange_last_ip>=$mainIP passed!
+[2026-05-21 02:02:20] [Check] [info] Index: 8.2
+Description: 地址在 Class range地址120.1.1.1~120.1.1.10范围之内
+Result: passed
+[2026-05-21 02:02:51] [Step] [info] Index: 9
+Description: STEP123456:配置DHCP-Server和DHCP-Relay，创建地址池和绑定地址池，配置到目的网段的路由，CLIENT动态申请地址
+[2026-05-21 02:03:02] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-dhcp-pool-test1]static-bind ip-address 9.0.0.2 mask 255.255.255.0 client-identifier 3032-3033-2d30-3230-332d-3035-3036-4574-6865-726e-6574-3123-31
+[2026-05-21 02:03:02] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setDhcpServerIpPoolStaticBind >> Command has been executed failed !
+[2026-05-21 02:03:06] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	
+	           DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP addrIP
+             #取该地址条目的网段
+             set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+             #取该地址条目的掩码
+             set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+             #取该地址条目中的地址信息
+             set client_p1_address [::ipaddress::rtEntry_address $addrIP]
+             expr [string equal $client_p1_network $poolNetwork]&&[string equal $client_p1_mask $poolMask] failed!
+[2026-05-21 02:03:06] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:03:17] [GENERAL] [info] Custom check arguments #取CLIENT获取到的地址条目信息	
+	           DUT3 getL3IntfInfo -intf $l3intf(DUT3,PORT1) -priIP addrIP
+             #取该地址条目的网段
+             set client_p1_network [ ipaddress::rtEntry_network $addrIP]
+             #取该地址条目的掩码
+             set client_p1_mask [ ipaddress::rtEntry_mask $addrIP]
+             #取该地址条目中的地址信息
+             set client_p1_address [::ipaddress::rtEntry_address $addrIP]
+             expr [string equal $client_p1_network $poolNetwork]&&[string equal $client_p1_mask $poolMask] passed!
+[2026-05-21 02:03:17] [Check] [info] Index: 9.1
+Description: Client成功获取到地址池的地址
+Result: passed
+[2026-05-21 02:03:17] [GENERAL] [info] 检查内容不符合预期结果,被检查对象是
+[2026-05-21 02:03:17] [GENERAL] [info] 检查内容不符合预期结果,匹配原则如下
+-negative
+[2026-05-21 02:03:17] [GENERAL] [info] 检查内容不符合预期结果,预期输出应该为
+9.0.0.2
+[2026-05-21 02:03:17] [GENERAL] [info] 检查内容不符合预期结果,实际输出如下，请确认
+9.0.0.2
+[2026-05-21 02:03:17] [Check] [info] Index: 9.2
+Description: 该地址不是10.0.0.2
+Result: failed
+[2026-05-21 02:03:17] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "client_p1_address:$client_p1_address static_address_1:$static_address_1"
+[2026-05-21 02:03:17] [GENERAL] [info] 测试调试信息：  client_p1_address:9.0.0.2 static_address_1:9.0.0.2
+[2026-05-21 02:03:17] [Step] [info] Index: 10
+Description: STEP56:删除绑定的err clientID，并绑定为正确值,Client释放地址后,再次动态申请地址
+[2026-05-21 02:03:20] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：[H3C-dhcp-pool-test1]static-bind ip-address 9.0.0.3 mask 255.255.255.0 client-identifier 0030-3033-322e-3264-3331-2e66-3663-382d-5847-4532-2f30-2f33
+[2026-05-21 02:03:20] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::setDhcpServerIpPoolStaticBind >> Command has been executed failed !
+[2026-05-21 02:03:23] [Check] [info] Index: 10.1
+Description: Client1获取到静态绑定地址10.0.0.3
+Result: skip
+[2026-05-21 02:03:23] [Step] [info] Index: 11
+Description: STEP67:清空绑定表项,删除绑定池下的地址绑定地址,CLIENT重新获取
+[2026-05-21 02:03:25] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：<H3C>reset dhcp server ip-in-use ip 2
+[2026-05-21 02:03:25] [Device] [warning] DUT1 ( DUT2 ) : CCmwDevice::resetDhcpIpInUse >> Command has been executed failed !
+[2026-05-21 02:03:30] [Check] [info] Index: 11.1
+Description: 客户端获取到地址池test1下的一个合法地址
+Result: skip
+[2026-05-21 02:03:30] [Check] [info] Index: 11.2
+Description: 该地址不是9.0.0.1
+Result: skip
+[2026-05-21 02:03:30] [Check] [info] Index: 11.2
+Description: 该地址不是9.0.0.1
+Result: skip
+[2026-05-21 02:03:56] [Step] [info] Index: 12
+Description: STEP12345:配置DHCP-Server和DHCP-Relay，创建地址池和绑定地址池，配置到目的网段的路由，CLIENT动态申请地址
+[2026-05-21 02:04:08] [Check] [info] Index: 12.1
+Description: Client成功获取到地址池的地址
+Result: skip
+[2026-05-21 02:04:08] [Check] [info] Index: 12.2
+Description: DUT1上地址池pool_1的绑定地址表中，有客户端获取到的IP地址的信息
+Result: skip
+[2026-05-21 02:04:08] [Step] [info] Index: 13
+Description: STEP67:在Relay上通过命令行释放客户端申请到的IP地址，在DUT1上查看地址池中的绑定地址信息和租约超期地址信息
+[2026-05-21 02:04:10] [Device] [warning] DUT2 ( DUT3 ) : 设备无法识别的命令：[H3C]dhcp relay release ip 2
+[2026-05-21 02:04:10] [Device] [warning] DUT2 ( DUT3 ) : CCmwDevice::releaseDhcpRelayAddress >> Command has been executed failed !
+[2026-05-21 02:04:10] [Check] [info] Index: 13.1
+Description: DUT1上地址池的绑定地址表中，没有了客户端原来获取到的IP地址信息
+Result: skip
+[2026-05-21 02:04:10] [Check] [info] Index: 13.2
+Description: 租约超期表中，有客户端原来获取到的IP地址
+Result: skip
+[2026-05-21 02:04:47] [Step] [info] Index: 14
+Description: STEP1:DHCP Client通过DHCP Relay获取地址，查看在正常和异常情况下，Client端获取地址的情况
+[2026-05-21 02:04:50] [Check] [info] Index: 14.1
+Description: Client1成功获取到地址,且该地址和地址池test1同网段
+Result: skip
+[2026-05-21 02:05:14] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:05:14] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:05:14] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:05:16] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:05:16] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:05:16] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:05:21] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:05:21] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:05:21] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:05:23] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:05:23] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:05:23] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:05:27] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:05:27] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:05:27] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:05:28] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:05:28] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:05:28] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:05:38] [GENERAL] [info] 
+[2026-05-21 02:05:38] [TestCase] [info] CHECK项执行时间: 130.73s
+[2026-05-21 02:05:38] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:05:38] [TestCase] [info] ERROR: 0
+WARNING: 8
+NOTICE: 0
+[2026-05-21 02:05:38] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:05:38] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:05:38] [Device] [info] 设备窗口日志:
+[2026-05-21 02:05:38] [Device] [info] DUT3: <a href="DUT1_231684_42043928_20260521015825.log" target="_blank">DUT1_231684_42043928_20260521015825</a><div>&nbsp;</div>
+DUT1: <a href="DUT2_231684_42043928_20260521015725.log" target="_blank">DUT2_231684_42043928_20260521015725</a><div>&nbsp;</div>
+DUT2: <a href="DUT3_231684_42043928_20260521015753.log" target="_blank">DUT3_231684_42043928_20260521015753</a><div>&nbsp;</div>
+[2026-05-21 02:05:38] [TestInstrument] [info] TestMaster: <a href="TestMaster_DHCP-Server_20.1.7.12.2.1.5_1_1_2_20260521015717.xml" target="_blank">TestMaster_DHCP-Server_20.1.7.12.2.1.5_1_1_2_20260521015717</a><div>&nbsp;</div>
+[2026-05-21 02:05:38] [GENERAL] [info] TestCase End

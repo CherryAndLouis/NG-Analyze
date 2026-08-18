@@ -1,0 +1,193 @@
+# =====================================================================
+# TC_OSPFV3_ABR_SUMMARY_003: 验证ABR路由聚合的not-advertise参数（抑制路由发布）
+# 描述：ABR配置abr-summary not-advertise后，抑制聚合路由的LSA发布，
+#       下游设备无法学到该聚合网段路由，流量不可达
+# =====================================================================
+
+schema:
+  name: verify_ospfv3_abr_summary_not_advertise
+  parameters:
+    ospfv3_process_id:
+      type: int
+      required: true
+      description: "OSPFv3进程号"
+      default: 1
+    area_id:
+      type: string
+      required: true
+      description: "OSPFv3区域ID（DUT1与DUT2之间的区域）"
+      default: "0.0.0.1"
+    area_0_id:
+      type: string
+      required: true
+      description: "OSPFv3骨干区域ID"
+      default: "0.0.0.0"
+    summary_prefix:
+      type: string
+      required: true
+      description: "聚合路由前缀地址"
+      default: "FC00:30::"
+    summary_prefix_len:
+      type: string
+      required: true
+      description: "聚合路由前缀长度"
+      default: "32"
+    ping_target:
+      type: string
+      required: true
+      description: "ping测试目标地址（聚合网段内）"
+      default: "FC00:30::1"
+    dut1_port1_intf:
+      type: string
+      required: true
+      description: "DUT1连接DUT2的接口（Area 1侧）"
+      default: "{gl.DUT1.PORT1.intf}"
+    dut1_port2_intf:
+      type: string
+      required: true
+      description: "DUT1连接DUT3的接口（Area 0侧）"
+      default: "{gl.DUT1.PORT2.intf}"
+    dut1_port1_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT1 IPv6地址"
+      default: "{gl.DUT1.PORT1.ip6}"
+    dut1_port2_ipv6:
+      type: string
+      required: true
+      description: "DUT1 PORT2 IPv6地址"
+      default: "{gl.DUT1.PORT2.ip6}"
+    dut1_router_id:
+      type: string
+      required: true
+      description: "DUT1 Router ID"
+      default: "1.1.1.1"
+    dut2_router_id:
+      type: string
+      required: true
+      description: "DUT2 Router ID"
+      default: "2.2.2.2"
+    dut3_router_id:
+      type: string
+      required: true
+      description: "DUT3 Router ID"
+      default: "3.3.3.3"
+
+test_background:
+  description: "OSPFv3 ABR路由聚合功能，验证not-advertise参数抑制路由发布"
+  topology: "3设备线性组网：DUT1(ABR) - DUT2(Area1) / DUT3(Area0)"
+  devices:
+    - DUT1
+    - DUT2
+    - DUT3
+  interface_connectivity:
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT1.l3intf}"
+      ipv6: "FC00:12::1/64"
+      peer_device: "DUT2"
+      peer_interface: "{gl.DUT2.PORT1.l3intf}"
+      peer_ipv6: "FC00:12::2/64"
+    - device: "DUT1"
+      interface: "{gl.DUT1.PORT2.l3intf}"
+      ipv6: "FC00:13::1/64"
+      peer_device: "DUT3"
+      peer_interface: "{gl.DUT3.PORT1.l3intf}"
+      peer_ipv6: "FC00:13::2/64"
+  neighbor_status:
+    description: "预期邻居状态验证（用于生成conftest.py）"
+    expected:
+      - name: "验证DUT1与DUT2的OSPFv3邻居状态为Full"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut2_router_id }}.*Full/|Full/.*{{ dut2_router_id }}"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+      - name: "验证DUT1与DUT3的OSPFv3邻居状态为Full"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} peer"
+        expect_match:
+          - "{{ dut3_router_id }}.*Full/|Full/.*{{ dut3_router_id }}"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+
+tasks:
+  - name: "在DUT1(ABR)上配置abr-summary not-advertise抑制路由发布"
+    description: "在DUT1上配置OSPFv3 ABR聚合，使用not-advertise参数抑制FC00:30::/32聚合路由的LSA发布。配置后下游设备将无法学到该网段路由。"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area_id }}"
+      - "abr-summary {{ summary_prefix }} {{ summary_prefix_len }} not-advertise"
+      - "return"
+    verify:
+      - name: "验证DUT1上ABR聚合配置显示Not-advertise状态"
+        action: check_cmd
+        device: "DUT1"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} area {{ area_id }} abr-summary verbose"
+        expect_match:
+          - "Area: {{ area_id }}"
+          - "Prefix: {{ summary_prefix }}/{{ summary_prefix_len }}"
+          - "Status: Not-advertise"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证ABR聚合配置正确，FC00:30::/32状态为Not-advertise，表示路由被抑制发布"
+
+  - name: "等待路由收敛后验证not-advertise效果"
+    description: "等待OSPFv3路由收敛，然后在DUT3上多维度验证not-advertise参数效果：1)OSPFv3路由表中无FC00:30::/32路由 2)IPv6路由表中无该网段路由 3)ping测试不通"
+    action: wait
+    wait_fixed: 5
+    verify:
+      - name: "验证DUT3 OSPFv3路由表中无FC00:30::/32路由"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ospfv3 {{ ospfv3_process_id }} routing"
+        not_expect_match:
+          - "FC00:30::/32"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证OSPFv3路由表中不包含FC00:30::/32路由，确认not-advertise生效"
+
+      - name: "验证DUT3 IPv6路由表中无FC00:30网段路由"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "display ipv6 routing-table"
+        not_expect_match:
+          - "FC00:30::"
+          - "OSPFv3"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证IPv6路由表中无任何FC00:30网段路由条目，确认路由被完全抑制"
+
+      - name: "验证DUT3 ping FC00:30::1不可达"
+        action: check_cmd
+        device: "DUT3"
+        cmd: "ping ipv6 {{ ping_target }}"
+        not_expect_match:
+          - "0% packet loss"
+          - "1 packets transmitted, 1 packets received"
+        is_strict: false
+        stop_max_attempt: 3
+        wait_fixed: 2
+        description: "验证ping不通FC00:30::1，证明not-advertise参数生效，流量不可达"
+
+teardown:
+  - name: "在DUT1上删除abr-summary not-advertise配置"
+    description: "清理DUT1上的ABR聚合配置，恢复初始状态"
+    action: send_cmd
+    device: "DUT1"
+    commands:
+      - "system-view"
+      - "ospfv3 {{ ospfv3_process_id }}"
+      - "area {{ area_id }}"
+      - "undo abr-summary {{ summary_prefix }} {{ summary_prefix_len }}"
+      - "return"

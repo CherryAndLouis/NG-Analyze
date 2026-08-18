@@ -1,0 +1,387 @@
+[2026-05-21 02:28:37] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:28:37] [TestCase] [info] Index: 20.1.10.14.2.7_1
+Title: VCCV功能测试
+Level: 3
+Weight: 5
+Module: MPLS-LSP-Ping
+Type: FUN
+Design: 1.VCCV能力定制正常，能够正确协商；
+						   2.VCCV定制后优先级正确，根据之前的规则正确选择（当定制多种时，优先使用控制字方式，Out-of-band次之，最后才选择TTL超时方式），该测试设计目前无法测试，无定制多种方式的产品，待后续补充；
+						   3.VCCV检测功能正常，VC状态不断切换，公网隧道不断变化，检测功能不受影响；
+						   4.多用户同时进行VCCV，检测功能正常；；
+						   5.存在大量的Martini方式VPWS连接或者VPLS连接时，反复reset mpls ldp后，VCCV功能正常； 
+Author: liangqian kf3263 2014.3.14
+Limitation: 2
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/f0986d1f/MPLS-LSP-Ping_20.1.10.14_4.topo/231684/30.1.10.14_MPLS-LSP-Ping/MPLS-LSP-Ping_20.1.10.14.2.7_1_1_4.tcl
+[2026-05-21 02:28:37] [Topology] [info] Name: MPLS-LSP-Ping_20.1.10.14_4
+Description: DUT1  CmwV9Device
+
+DUT2  CmwV9Device
+
+DUT3  CmwV9Device
+
+link11, DUT1 PORT1, DUT2 PORT1  
+link22, DUT2 PORT2, DUT3 PORT1 
+link33, DUT1 PORT2, DUT3 PORT2    
+link44, DUT1 PORT3, DUT3 PORT3
+Picture: ./topos/MPLS-LSP-Ping_20.1.10_20260521021745.png
+Map: DUT1 <===> DUT3 [10.144.42.52:20272]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/0*
+  PORT3 <----> Ten-GigabitEthernet2/0/4*
+  lo0 <----> loopback0
+DUT2 <===> DUT1 [10.144.42.52:20288]
+  PORT1 <----> GigabitEthernet2/0/1*
+  PORT2 <----> GigabitEthernet2/0/0*
+  lo0 <----> loopback0
+DUT3 <===> DUT2 [10.144.42.52:20304]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+  PORT3 <----> Ten-GigabitEthernet2/0/4*
+  lo0 <----> loopback0
+
+Alias: 
+[2026-05-21 02:28:40] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231684_42045016 成功！
+[2026-05-21 02:28:41] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:28:45] [Device] [info] DUT1 ( DUT3 ) : 登录设备 DUT3_231684_42045016 成功！
+[2026-05-21 02:28:46] [Device] [info] DUT1 ( DUT3 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:28:50] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42045016 成功！
+[2026-05-21 02:28:51] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:28:51] [Device] [info] 设备版本信息:
+[2026-05-21 02:28:51] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:28:51] [TestCase] [info] Execute: <a href="MPLS-LSP-Ping_20.1.10.14_setup_4_20260521021744.xml" target="_blank"> MPLS-LSP-Ping_20.1.10.14_setup_4.tcl</a>
+Result: --
+[2026-05-21 02:29:12] [Step] [info] Index: 1
+Description: 配置普通的VPWS的Martini组网（本测试例不需要CE设备），等待连接建立,查看PW的详细状态,有正确的VCCV能力协商结果
+[2026-05-21 02:29:40] [GENERAL] [info] Custom check arguments DUT1 getL2VpnPwVerboseInfo -peer peer1 -state state1 -pwID pwID1 -vccvCCType ccType1 -signalingProtocol pro1 
+        			   DUT3 getL2VpnPwVerboseInfo -peer peer3 -state state3 -pwID pwID3 -vccvCCType ccType3 -signalingProtocol pro3
+        			   expr [string equal -nocase $peer1 $DUT3LoopAddr ] && [string equal -nocase $peer3 $DUT1LoopAddr ] && $pwID1==$pwID && $pwID3==$pwID &&  [string equal -nocase $ccType1 "Control-Word" ] && [string equal -nocase $ccType3 "Control-Word" ] &&  [string equal -nocase $state1 "Up" ] && [string equal -nocase $state3 "Up" ] && [string equal -nocase $pro1 "LDP" ] && [string equal -nocase $pro3 "LDP" ] passed!
+[2026-05-21 02:29:40] [Check] [info] Index: 1.1
+Description: 查看PW的详细状态,有正确的VCCV能力协商结果
+Result: passed
+[2026-05-21 02:29:40] [Step] [info] Index: 2
+Description: 在DUT1上进行VCCV检测,VCCV报文能够正确Ping通
+[2026-05-21 02:29:41] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:29:41] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAAcAB3ACAAMwAuADMALgAzAC4AMwAgAHAAdwAtAGkAZAAgADEAMAAwAA=="]
+[2026-05-21 02:29:41] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:29:41] [Check] [info] Index: 2.1
+Description: 在DUT1上进行VCCV检测,VCCV报文能够正确Ping通
+Result: passed
+[2026-05-21 02:29:41] [Step] [info] Index: 3
+Description: 在DUT1上修改VCCV参数，并且进行长时间的Ping操作，在对端设备不断的进行reset mpls ldp all操作,VCCV时通时不通，但无异常
+[2026-05-21 02:29:43] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::executeLspPing >> Command has been executed failed !
+[2026-05-21 02:29:43] [GENERAL] [info] 02:29:43 : WAIT等待 5s...
+[2026-05-21 02:29:49] [GENERAL] [info] 02:29:49 : WAIT等待 10s...
+[2026-05-21 02:30:00] [GENERAL] [info] Custom check arguments DUT1 ClearBuffer
+        				DUT1 executeLspPing -mode pw -target $DUT3LoopAddr -pwID $pwID -cnt 1000 -nowait enable -passRate 50
+        				#这里需要等待一段时间再进行reset,并且在reset后要等待一段时间观察结果
+        				<WAIT> 5
+        				DUT3 resetMplsLdp 
+        				<WAIT> 10
+        				set passRate [ DUT1 quitPingOper ]  
+        				set info [ DUT1 GetBuffer ]
+        			  	expr $passRate == 100 && [ string first "LSP ping for the PW is not supported" $info ] != -1 passed!
+[2026-05-21 02:30:00] [Check] [info] Index: 3.1
+Description: 进行长时间的Ping操作，在对端设备不断的进行reset mpls ldp all操作,VCCV时通时不通,但无异常
+Result: passed
+[2026-05-21 02:30:00] [Step] [info] Index: 4
+Description: 在DUT1和RT3上创建大量的Martini连接，反复reset mpls ldp all，稳定后，随机挑选几条PWVC进行检测,能够正常检测通过
+[2026-05-21 02:31:11] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo -peerId $DUT3LoopAddr -status state1
+						 expr [string equal -nocase "Operational" $state1] failed!
+[2026-05-21 02:31:11] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:31:21] [GENERAL] [info] Custom check arguments DUT1 getMplsLdpPeerInfo -peerId $DUT3LoopAddr -status state1
+						 expr [string equal -nocase "Operational" $state1] passed!
+[2026-05-21 02:31:21] [Check] [info] Index: 4.1
+Description: 查看LDP稳定
+Result: passed
+[2026-05-21 02:31:22] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:22] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIABwAHcAIAAzAC4AMwAuADMALgAzACAAcAB3AC0AaQBkACAAMQA="]
+[2026-05-21 02:31:23] [GENERAL] [info] Custom check arguments set pw_select [ expr int(rand()*$count+1) ]
+        				    expr [ DUT1 chkLspPing -mode pw -target $DUT3LoopAddr -pwID $pw_select -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:23] [Check] [info] Index: 4.2
+Description: 进行长时间的Ping操作，在对端设备不断的进行reset mpls ldp all操作,VCCV时通时不通,但无异常
+Result: passed
+[2026-05-21 02:31:23] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:23] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIABwAHcAIAAzAC4AMwAuADMALgAzACAAcAB3AC0AaQBkACAAMwA="]
+[2026-05-21 02:31:25] [GENERAL] [info] Custom check arguments set pw_select [ expr int(rand()*$count+1) ]
+        				    expr [ DUT1 chkLspPing -mode pw -target $DUT3LoopAddr -pwID $pw_select -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:25] [Check] [info] Index: 4.3
+Description: 进行长时间的Ping操作，在对端设备不断的进行reset mpls ldp all操作,VCCV时通时不通,但无异常
+Result: passed
+[2026-05-21 02:31:25] [Step] [info] Index: 5
+Description: 对VCCV操作的-c进行遍历
+[2026-05-21 02:31:26] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:26] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAAcAB3ACAAMwAuADMALgAzAC4AMwAgAHAAdwAtAGkAZAAgADEAMAAwAA=="]
+[2026-05-21 02:31:26] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -cnt 1 -target $DUT3LoopAddr -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:26] [Check] [info] Index: 5.1
+Description: -c为最小值1的时候，能检测通过
+Result: passed
+[2026-05-21 02:31:27] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::executeLspPing >> Command has been executed failed !
+[2026-05-21 02:31:27] [GENERAL] [info] 02:31:27 : WAIT等待 10s...
+[2026-05-21 02:31:38] [GENERAL] [info] Custom check arguments DUT1 executeLspPing -mode pw -cnt 4294967295 -target $DUT3LoopAddr -pwID $pwID -cnt 4294967295 -nowait enable -passRate 50
+        			   <WAIT> 10
+        			   set passRate [ DUT1 quitPingOper ]  
+        			   expr $passRate == 100 passed!
+[2026-05-21 02:31:38] [Check] [info] Index: 5.2
+Description: -c为最大值4294967295的时候，能检测通过
+Result: passed
+[2026-05-21 02:31:38] [Device] [warning] DUT1 ( DUT3 ) : CCmwDevice::executeLspPing >> Command has been executed failed !
+[2026-05-21 02:31:38] [GENERAL] [info] 02:31:38 : WAIT等待 10s...
+[2026-05-21 02:31:50] [GENERAL] [info] Custom check arguments set cnt [ expr int(rand()*4294967295+1) ]
+        			   DUT1 executeLspPing -mode pw -target $DUT3LoopAddr -pwID $pwID -cnt $cnt -nowait enable -passRate 50
+        			   <WAIT> 10
+        			   set passRate [ DUT1 quitPingOper ]  
+        			   expr $passRate == 100 passed!
+[2026-05-21 02:31:50] [Check] [info] Index: 5.3
+Description: -c为最大值正常值的时候，能检测通过
+Result: passed
+[2026-05-21 02:31:50] [Step] [info] Index: 6
+Description: 对VCCV操作的-exp进行遍历
+[2026-05-21 02:31:51] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:51] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBlAHgAcAAgADAAIABwAHcAIAAzAC4AMwAuADMALgAzACAAcAB3AC0AaQBkACAAMQAwADAA"]
+[2026-05-21 02:31:51] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -exp 0 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:51] [Check] [info] Index: 6.1
+Description: -exp为最小值0的时候，能检测通过
+Result: passed
+[2026-05-21 02:31:51] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:51] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBlAHgAcAAgADcAIABwAHcAIAAzAC4AMwAuADMALgAzACAAcAB3AC0AaQBkACAAMQAwADAA"]
+[2026-05-21 02:31:52] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -exp 7 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:52] [Check] [info] Index: 6.2
+Description: -exp为最大值7的时候，能检测通过
+Result: passed
+[2026-05-21 02:31:52] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:52] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBlAHgAcAAgADEAIABwAHcAIAAzAC4AMwAuADMALgAzACAAcAB3AC0AaQBkACAAMQAwADAA"]
+[2026-05-21 02:31:53] [GENERAL] [info] Custom check arguments set exp [ expr int(rand()*7+1) ]
+        			   expr [ DUT1 chkLspPing -mode pw -exp $exp -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:53] [Check] [info] Index: 6.3
+Description: -exp为最大值正常值的时候，能检测通过
+Result: passed
+[2026-05-21 02:31:53] [Step] [info] Index: 7
+Description: 对VCCV操作的-h进行遍历
+[2026-05-21 02:31:54] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:54] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBoACAAMQAgAC0AdgAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:31:54] [Device] [warning] DUT1 ( DUT3 ) : CMPLSFeature::chkPing >>> LSP Ping packet are passed more than expected (0)!
+[2026-05-21 02:31:54] [Device] [warning] DUT1 ( DUT3 ) : CMPLSFeature::chkLspPing >>> LSP Ping verbose information is incorrect
+[2026-05-21 02:31:54] [GENERAL] [info] Custom check arguments DUT1 chkLspPing -mode pw -ttl 1  -target $DUT3LoopAddr -cnt 1 -verbose 1 -pwID $pwID -passRate 0 -errCode code
+        			   expr ($code)==1024 passed!
+[2026-05-21 02:31:54] [Check] [info] Index: 7.1
+Description: -h为最小值1的时候，在本组网中，因为PE之间有2跳，所以是不通的
+Result: passed
+[2026-05-21 02:31:54] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:54] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBoACAAMgAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:31:55] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -ttl 2 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:55] [Check] [info] Index: 7.2
+Description: -h为本组网最小值2的时候，能检查通过
+Result: passed
+[2026-05-21 02:31:55] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:55] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBoACAAMgA1ADUAIABwAHcAIAAzAC4AMwAuADMALgAzACAAcAB3AC0AaQBkACAAMQAwADAA"]
+[2026-05-21 02:31:56] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -ttl 255 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:56] [Check] [info] Index: 7.3
+Description: -h为最大值255的时候，能检测通过
+Result: passed
+[2026-05-21 02:31:56] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:56] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBoACAAMgAxADUAIABwAHcAIAAzAC4AMwAuADMALgAzACAAcAB3AC0AaQBkACAAMQAwADAA"]
+[2026-05-21 02:31:56] [GENERAL] [info] Custom check arguments set ttl [ expr int(rand()*255+1) ]
+        			   expr [ DUT1 chkLspPing -mode pw -ttl $ttl -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:56] [Check] [info] Index: 7.4
+Description: -h为最大值正常值的时候，能检测通过
+Result: passed
+[2026-05-21 02:31:56] [Step] [info] Index: 8
+Description: 对VCCV操作的-m进行遍历
+[2026-05-21 02:31:57] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:57] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBtACAAMQAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:31:58] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -interval 1 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:31:58] [Check] [info] Index: 8.1
+Description: -m为最小值1的时候，能检测通过
+Result: passed
+[2026-05-21 02:31:58] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:31:58] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBtACAAMQAwADAAMAAwACAAcAB3ACAAMwAuADMALgAzAC4AMwAgAHAAdwAtAGkAZAAgADEAMAAwAA=="]
+[2026-05-21 02:32:08] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -interval 10000 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:08] [Check] [info] Index: 8.2
+Description: -m为最大值10000的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:09] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:09] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBtACAANwA1ADUAMgAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:16] [GENERAL] [info] Custom check arguments set inter [ expr int(rand()*10000+1) ]
+        			   expr [ DUT1 chkLspPing -mode pw -interval $inter -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:16] [Check] [info] Index: 8.3
+Description: -m为最大值正常值的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:16] [Step] [info] Index: 9
+Description: 对VCCV操作的-r进行遍历
+[2026-05-21 02:32:17] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:17] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQByACAAMQAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:20] [GENERAL] [info] Custom check arguments DUT1 chkLspPing -mode pw -reply 1 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 0 -errCode code
+        			   expr ($code&$timeOutErrCode)!=0 passed!
+[2026-05-21 02:32:20] [Check] [info] Index: 9.1
+Description: -r为最小值1的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:20] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:20] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQByACAAMwAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:20] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -reply 3 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:20] [Check] [info] Index: 9.2
+Description: -r为最大值3的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:21] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:21] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQByACAAMgAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:21] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -reply 2 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:21] [Check] [info] Index: 9.3
+Description: -r为正常值的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:21] [Step] [info] Index: 10
+Description: 对VCCV操作的-rtos进行遍历
+[2026-05-21 02:32:22] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:22] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQByAHQAbwBzACAAMAAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:23] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -rtos 0 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100  ] == 1 passed!
+[2026-05-21 02:32:23] [Check] [info] Index: 10.1
+Description: rtos为最小值1的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:23] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:23] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQByAHQAbwBzACAANwAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:23] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -rtos 7 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:23] [Check] [info] Index: 10.2
+Description: -rtos为最大值3的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:24] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:24] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQByAHQAbwBzACAAMwAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:24] [GENERAL] [info] Custom check arguments set rtos [ expr int(rand()*7+1) ]
+        			   expr [ DUT1 chkLspPing -mode pw -rtos $rtos -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:24] [Check] [info] Index: 10.3
+Description: -rtos为最大值正常值的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:24] [Step] [info] Index: 11
+Description: 对VCCV操作的-rtos进行遍历
+[2026-05-21 02:32:25] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:25] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQByAHQAbwBzACAAMAAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:26] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -rtos 0 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:26] [Check] [info] Index: 11.1
+Description: -rtos为最小值1的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:26] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:26] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQByAHQAbwBzACAANwAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:26] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -rtos 7 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:26] [Check] [info] Index: 11.2
+Description: -rtos为最大值3的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:27] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:27] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQByAHQAbwBzACAANQAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:27] [GENERAL] [info] Custom check arguments set rtos [ expr int(rand()*7+1) ]
+        			   expr [ DUT1 chkLspPing -mode pw -rtos $rtos -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:27] [Check] [info] Index: 11.3
+Description: -rtos为正常值的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:27] [Step] [info] Index: 12
+Description: 对VCCV操作的-s进行遍历
+[2026-05-21 02:32:28] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:28] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBzACAANgA1ACAAcAB3ACAAMwAuADMALgAzAC4AMwAgAHAAdwAtAGkAZAAgADEAMAAwAA=="]
+[2026-05-21 02:32:29] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -size 65 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 passed!
+[2026-05-21 02:32:29] [Check] [info] Index: 12.1
+Description: -s为最小值1的时候，能检测通过
+Result: passed
+[2026-05-21 02:32:29] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:29] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBzACAAMQA0ADkAOAAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:31] [Device] [warning] DUT1 ( DUT3 ) : CMPLSFeature::chkLspPing >>> LSP Ping packet are passed less than expected (100)!
+[2026-05-21 02:32:31] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -size 1498 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 failed!
+[2026-05-21 02:32:31] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-21 02:32:41] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:41] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBzACAAMQA0ADkAOAAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:44] [Device] [warning] DUT1 ( DUT3 ) : CMPLSFeature::chkLspPing >>> LSP Ping packet are passed less than expected (100)!
+[2026-05-21 02:32:44] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -size 1498 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 failed!
+[2026-05-21 02:32:44] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-21 02:32:54] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:32:54] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBzACAAMQA0ADkAOAAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:32:56] [Device] [warning] DUT1 ( DUT3 ) : CMPLSFeature::chkLspPing >>> LSP Ping packet are passed less than expected (100)!
+[2026-05-21 02:32:56] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -size 1498 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 failed!
+[2026-05-21 02:32:56] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-21 02:33:07] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:33:07] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBzACAAMQA0ADkAOAAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:33:09] [Device] [warning] DUT1 ( DUT3 ) : CMPLSFeature::chkLspPing >>> LSP Ping packet are passed less than expected (100)!
+[2026-05-21 02:33:09] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -size 1498 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 failed!
+[2026-05-21 02:33:09] [GENERAL] [info] 等待10 秒后,进行第4 次重复检查
+[2026-05-21 02:33:19] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:33:19] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBzACAAMQA0ADkAOAAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:33:22] [Device] [warning] DUT1 ( DUT3 ) : CMPLSFeature::chkLspPing >>> LSP Ping packet are passed less than expected (100)!
+[2026-05-21 02:33:22] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -size 1498 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 failed!
+[2026-05-21 02:33:22] [GENERAL] [info] 等待10 秒后,进行第5 次重复检查
+[2026-05-21 02:33:32] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:33:32] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBzACAAMQA0ADkAOAAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:33:34] [Device] [warning] DUT1 ( DUT3 ) : CMPLSFeature::chkLspPing >>> LSP Ping packet are passed less than expected (100)!
+[2026-05-21 02:33:34] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -size 1498 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 failed!
+[2026-05-21 02:33:34] [GENERAL] [info] 等待10 秒后,进行第6 次重复检查
+[2026-05-21 02:33:44] [RestSend] [info] _httptimeout:10000000
+[2026-05-21 02:33:44] [RestSend] [info] data:"termName":"DUT3_231684_42045016","extraConfig":["-r"],"tripString":["WwBZAC8ATgBdAA==","LwBOAF0A","awBlAHkAKQA6AA==","PABIADMAQwA+AA==","LQAtACAATQBvAHIAZQA=","WwBIADMAQwA=","PABIADMAQwA="],"timeout":10000000,"base64":true,"commandLine":["cABpAG4AZwAgAG0AcABsAHMAIAAtAGMAIAAxACAALQBzACAAMQA0ADkAOAAgAHAAdwAgADMALgAzAC4AMwAuADMAIABwAHcALQBpAGQAIAAxADAAMAA="]
+[2026-05-21 02:33:47] [Device] [warning] DUT1 ( DUT3 ) : CMPLSFeature::chkLspPing >>> LSP Ping packet are passed less than expected (100)!
+[2026-05-21 02:33:47] [GENERAL] [info] Custom check arguments expr [ DUT1 chkLspPing -mode pw -size 1498 -target $DUT3LoopAddr -cnt 1 -pwID $pwID -passRate 100 ] == 1 failed!
+[2026-05-21 02:33:47] [Check] [info] Index: 12.2
+Description: -s为最大值3的时候，能检测通过(PW不支持分片)
+Result: failed
+[2026-05-21 02:33:47] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "错误码为:$code"
+[2026-05-21 02:33:47] [GENERAL] [info] 测试调试信息：  错误码为:128
+[2026-05-21 02:33:47] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+DUT3LoopAddr: 3.3.3.3
+pwID: 100
+[2026-05-21 02:33:47] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: ping mpls -c 1 -s 1498 pw 3.3.3.3 pw-id 100, screen: <H3C>} {::DUT1 cmd: ping mpls -c 1 -s 1498 pw 3.3.3.3 pw-id 100, screen: ping mpls -c 1 -s 1498 pw 3.3.3.3 pw-id 100MPLS ping PW 3.3.3.3 100 with 1498 bytes of data:[ 1313.408705] af_packet: packet size is too long (1556 > 1518)Request time out--- Ping statistics for PW 3.3.3.3 100 ---1 packets transmitted, 0 packets received, 100.0% packet loss<H3C>}
+[2026-05-21 02:33:47] [Check] [info] Index: 12.3
+Description: -s为正常值的时候，能检测通过
+Result: skip
+[2026-05-21 02:33:47] [Step] [info] Index: 13
+Description: 对VCCV操作的-t进行遍历
+[2026-05-21 02:33:48] [Check] [info] Index: 13.1
+Description: -t为最小值0的时候，能检测通过
+Result: skip
+[2026-05-21 02:33:48] [Check] [info] Index: 13.2
+Description: -t为最大值3的时候，能检测通过
+Result: skip
+[2026-05-21 02:33:48] [Check] [info] Index: 13.3
+Description: -t为正常值的时候，能检测通过
+Result: skip
+[2026-05-21 02:33:57] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]undo service-instance 1
+[2026-05-21 02:33:57] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::removeServiceInstance >> Command has been executed failed !
+[2026-05-21 02:34:06] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]undo service-instance 2
+[2026-05-21 02:34:06] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::removeServiceInstance >> Command has been executed failed !
+[2026-05-21 02:34:15] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]undo service-instance 3
+[2026-05-21 02:34:15] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::removeServiceInstance >> Command has been executed failed !
+[2026-05-21 02:34:24] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C-GigabitEthernet2/0/1]undo service-instance 4
+[2026-05-21 02:34:24] [Device] [warning] DUT2 ( DUT1 ) : CCmwDevice::removeServiceInstance >> Command has been executed failed !
+[2026-05-21 02:35:11] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:35:11] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:35:11] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:35:12] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:35:12] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:35:12] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:35:18] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:35:18] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:35:18] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:35:19] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:35:19] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:35:19] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:35:24] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:35:24] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:35:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:35:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:35:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:35:25] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:35:33] [TestCase] [info] Execute: <a href="MPLS-LSP-Ping_20.1.10.14_clear_4_20260521022122.xml" target="_blank"> MPLS-LSP-Ping_20.1.10.14_clear_4.tcl</a>
+Result: --
+[2026-05-21 02:35:33] [GENERAL] [info] 
+[2026-05-21 02:35:33] [TestCase] [info] CHECK项执行时间: 168.828s
+[2026-05-21 02:35:33] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:35:33] [TestCase] [info] ERROR: 0
+WARNING: 20
+NOTICE: 0
+[2026-05-21 02:35:33] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:35:33] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:35:33] [Device] [info] 设备窗口日志:
+[2026-05-21 02:35:33] [Device] [info] DUT3: <a href="DUT2_231684_42045016_20260521022837.log" target="_blank">DUT2_231684_42045016_20260521022837</a><div>&nbsp;</div>
+DUT1: <a href="DUT3_231684_42045016_20260521022841.log" target="_blank">DUT3_231684_42045016_20260521022841</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42045016_20260521022846.log" target="_blank">DUT1_231684_42045016_20260521022846</a><div>&nbsp;</div>
+[2026-05-21 02:35:33] [TestInstrument] [info] TestMaster: <a href="TestMaster_MPLS-LSP-Ping_20.1.10.14.2.7_1_1_4_20260521022837.xml" target="_blank">TestMaster_MPLS-LSP-Ping_20.1.10.14.2.7_1_1_4_20260521022837</a><div>&nbsp;</div>
+[2026-05-21 02:35:33] [GENERAL] [info] TestCase End

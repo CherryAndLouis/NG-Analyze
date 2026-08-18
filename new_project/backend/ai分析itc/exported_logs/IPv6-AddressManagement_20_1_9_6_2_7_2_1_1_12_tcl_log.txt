@@ -1,0 +1,160 @@
+[2026-05-18 17:41:46] [GENERAL] [info] TestCase Begin
+[2026-05-18 17:41:47] [TestCase] [info] Index: 20.1.9.6.2.6.3,20.1.9.6.2.7.2,20.1.9.6.2.7.3,20.1.9.6.2.8.2
+Title: 重定向处理/乱序分片报文的组装/重叠分片报文的组装/定时器处理
+Level: 3
+Weight: 1
+Module: IP-Basic
+Type: Function
+Design: 重定向条件：入接口=出接口，源地址、路由器接口地址、下一跳地址都在一个网段。发送重定向还需要使能重定向功能，且发送重定向消息会有速率限制。
+Author: zhengyang 2007.07.23 modify by wangpanpan wkf8765 2021.7.1
+Limitation: CCmwV3V5
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231609/b6b91319/IPv6-AddressManagement_20.1.9.6_12.topo/231609/30.1.9.06_IPv6-AddressManagement/IPv6-AddressManagement_20.1.9.6.2.7.2_1_1_12.tcl
+[2026-05-18 17:41:47] [Topology] [info] Name: IPv6-AddressManagement_20.1.9.6_12
+Description: DUT1 CmwV9Device
+SMB TestInstrument
+
+LINK1 , DUT1 PORT1, SMB PORT1
+Picture: ./topos/IPv6-AddressManagement_20.1.9_20260518173809.png
+Map: DUT1 <===> DUT4 [10.144.41.244:20672]
+  PORT1 <----> GigabitEthernet0/0/1*
+SMB <===> TestMaster_42_63 [10.144.42.63]
+  PORT1 <----> GigabitEthernet0/0/8/C*
+
+Alias: 
+[2026-05-18 17:41:50] [Device] [info] DUT1 ( DUT4 ) : 登录设备 DUT4_231609_41951236 成功！
+[2026-05-18 17:41:52] [Device] [info] DUT1 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-18 17:41:52] [Device] [info] 设备版本信息:
+[2026-05-18 17:41:52] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-18 17:41:54] [Step] [info] Index: 1
+Description: 在DUT1上使能重定向功能,SMB PORT1上构造1个Echo Request，源地址为SMB PORT1接口IP，目的地址为同网段IP，目的MAC为DUT的PORT1的MAC，发送给DUT，在SMB PORT1抓包
+[2026-05-18 17:42:05] [GENERAL] [info] Custom check arguments #检查SMB PORT1端口可以收到DUT1发送的重定向报文
+                 SMB.PORT1 GetPortInfo -RcvTrig rcvTrig
+                 expr $rcvTrig==1 failed!
+[2026-05-18 17:42:05] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-18 17:42:10] [GENERAL] [info] Custom check arguments #检查SMB PORT1端口可以收到DUT1发送的重定向报文
+                 SMB.PORT1 GetPortInfo -RcvTrig rcvTrig
+                 expr $rcvTrig==1 failed!
+[2026-05-18 17:42:10] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-18 17:42:16] [GENERAL] [info] Custom check arguments #检查SMB PORT1端口可以收到DUT1发送的重定向报文
+                 SMB.PORT1 GetPortInfo -RcvTrig rcvTrig
+                 expr $rcvTrig==1 failed!
+[2026-05-18 17:42:16] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-18 17:42:21] [GENERAL] [info] Custom check arguments #检查SMB PORT1端口可以收到DUT1发送的重定向报文
+                 SMB.PORT1 GetPortInfo -RcvTrig rcvTrig
+                 expr $rcvTrig==1 failed!
+[2026-05-18 17:42:21] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-18 17:42:26] [GENERAL] [info] Custom check arguments #检查SMB PORT1端口可以收到DUT1发送的重定向报文
+                 SMB.PORT1 GetPortInfo -RcvTrig rcvTrig
+                 expr $rcvTrig==1 failed!
+[2026-05-18 17:42:26] [Check] [info] Index: 1.1
+Description: SMB PORT1端口可以收到DUT1发送的重定向报文
+Result: failed
+[2026-05-18 17:42:26] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "rcvTrig:$rcvTrig"
+[2026-05-18 17:42:26] [GENERAL] [info] 测试调试信息：  rcvTrig:0
+[2026-05-18 17:42:26] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+rcvTrig: 0
+[2026-05-18 17:42:26] [Step] [info] Index: 2
+Description: 在DUT上配置静态路由，目的网段为3.0.0.0/8，下一跳为SMB PORT1网段内IP地址，SMB PORT1上构造1个Echo Request，源地址为SMB PORT1接口IP，目的地址为3.0.0.1，目的MAC为DUT的PORT1的MAC，发送给DUT，在SMB PORT1抓包
+[2026-05-18 17:42:35] [Check] [info] Index: 2.1
+Description: SMB PORT1端口可以收到DUT发送的重定向报文
+Result: skip
+[2026-05-18 17:42:35] [Step] [info] Index: 3
+Description: 重复step1，但将源地址改为4.0.0.1，目的地址不变，在SMB PORT1抓包
+[2026-05-18 17:42:42] [GENERAL] [info] 17:42:42 : WAIT等待 20s...
+[2026-05-18 17:42:43] [Check] [info] Index: 3.1
+Description: SMB PORT1端口不能收到DUT发送的重定向报文
+Result: skip
+[2026-05-18 17:42:43] [Check] [info] Index: 3.1
+Description: SMB PORT1端口不能收到DUT发送的重定向报文
+Result: skip
+[2026-05-18 17:42:43] [Step] [info] Index: 4
+Description: 在DUT1上关闭重定向功能，重复step1
+[2026-05-18 17:42:49] [GENERAL] [info] 17:42:49 : WAIT等待 20s...
+[2026-05-18 17:42:50] [Check] [info] Index: 4.1
+Description: SMB PORT1端口不能收到DUT发送的重定向报文
+Result: skip
+[2026-05-18 17:42:50] [Check] [info] Index: 4.1
+Description: SMB PORT1端口不能收到DUT发送的重定向报文
+Result: skip
+[2026-05-18 17:42:53] [GENERAL] [warning] <STEP> WARNING::
+STEP:"在SMB PORT1构造相反顺序的Ping分片报文发送给DUT1,报文的数据部分总大小为4000（模拟由PC1 Ping DUT的PORT1接口，指定数据部分大小为4000，抓包后，将这分片按相反的顺序再次发送给DUT）并在SMB PORT1上抓包，检查DUT是否进行回复" 执行被注释.
+[2026-05-18 17:42:53] [GENERAL] [warning] <STEP> WARNING::
+STEP:"先发送第二个分片，然后再发送第三个和第一个分片，重复step1" 执行被注释.
+[2026-05-18 17:42:54] [GENERAL] [warning] <STEP> WARNING::
+STEP:"在SMB PORT1构造Ping的分片报文发送给DUT，将第一个分片发送两次，然后再将第二，三个分片发送一次给DUT，报文的数据部分总大小为4000（模拟由PC1 Ping DUT的PORT1接口，指定数据部分大小为4000，抓包后，将这分片按相反的顺序再次发送给DUT）并在SMB PORT1上抓包，检查DUT是否进行回复" 执行被注释.
+[2026-05-18 17:42:54] [GENERAL] [warning] <STEP> WARNING::
+STEP:"将第2个分片重复发送2次给DUT，然后再将第1、3个分片发送一次给DUT" 执行被注释.
+[2026-05-18 17:42:54] [GENERAL] [warning] <STEP> WARNING::
+STEP:"将第3个分片重复发送2次给DUT，然后再将第1、2个分片发送一次给DUT" 执行被注释.
+[2026-05-18 17:42:55] [Step] [info] Index: 5
+Description: DUT上配置Syn-Wait定时器为2，从DUT上用 Telnet 试图登陆一个不存在的地址：115.0.0.5
+[2026-05-18 17:43:23] [Device] [warning] DUT1 ( DUT4 ) : CCmwDevice::executeTelnetLogin >>> Can not login	, the original telnet information is:
+<H3C>telnet 139.0.0.5 23
+
+TELNET is not a secure protocol, and it is recommended to use Stelnet.
+
+Trying 139.0.0.5 ...
+
+Press CTRL+K to abort
+
+Connected to 139.0.0.5 ...
+
+Failed to connect to the remote host! 
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>!
+[2026-05-18 17:43:23] [Check] [info] Index: 5.1
+Description: DUT上显示连接失败
+Result: skip
+[2026-05-18 17:43:23] [Step] [info] Index: 6
+Description: 将Syn-Wait定时器设为60，从DUT上用 Telnet 试图登陆一个不存在的地址：115.0.0.5
+[2026-05-18 17:43:46] [Device] [warning] DUT1 ( DUT4 ) : CCmwDevice::executeTelnetLogin >>> Can not login	, the original telnet information is:
+<H3C>telnet 139.0.0.5 23
+
+TELNET is not a secure protocol, and it is recommended to use Stelnet.
+
+Trying 139.0.0.5 ...
+
+Press CTRL+K to abort
+
+Connected to 139.0.0.5 ...
+
+Failed to connect to the remote host! 
+
+<H3C>
+
+<H3C>
+
+<H3C>
+
+<H3C>!
+[2026-05-18 17:43:46] [GENERAL] [info] 17:43:46 : WAIT等待 60s...
+[2026-05-18 17:43:46] [Check] [info] Index: 6.1
+Description: DUT上显示连接失败
+Result: skip
+[2026-05-18 17:44:03] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-18 17:44:03] [GENERAL] [info] 未设置检查单板状态
+[2026-05-18 17:44:04] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-18 17:44:04] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-18 17:44:04] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-18 17:44:08] [GENERAL] [info] 
+[2026-05-18 17:44:08] [TestCase] [info] CHECK项执行时间: 20.442s
+[2026-05-18 17:44:08] [TestCase] [info] 测试结论: NG
+[2026-05-18 17:44:08] [TestCase] [info] ERROR: 0
+WARNING: 7
+NOTICE: 0
+[2026-05-18 17:44:08] [TestCase] [info] 配置清除: Yes
+[2026-05-18 17:44:08] [TestCase] [info] 资源检查: Yes
+[2026-05-18 17:44:08] [Device] [info] 设备窗口日志:
+[2026-05-18 17:44:08] [Device] [info] DUT1: <a href="DUT4_231609_41951236_20260518174147.log" target="_blank">DUT4_231609_41951236_20260518174147</a><div>&nbsp;</div>
+[2026-05-18 17:44:08] [TestInstrument] [info] TestMaster: <a href="TestMaster_IPv6-AddressManagement_20.1.9.6.2.7.2_1_1_12_20260518174146.xml" target="_blank">TestMaster_IPv6-AddressManagement_20.1.9.6.2.7.2_1_1_12_20260518174146</a><div>&nbsp;</div>
+[2026-05-18 17:44:08] [GENERAL] [info] TestCase End

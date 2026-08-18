@@ -1,0 +1,172 @@
+# =====================================================================
+# KE库全局配置文件
+# =====================================================================
+# 说明：配置后台KE库和本地KE库的检索行为
+#       本地KE库优先，后台KE库作为Fallback
+#       即使本地KE库为空，也会自动使用后台KE库
+# =====================================================================
+
+# ----------------------------------------------------------------------
+# 后台Elasticsearch配置
+# ----------------------------------------------------------------------
+backend_ke:
+  elasticsearch:
+    hosts:
+      - "http://10.144.41.149:9200"
+    # 备用服务器（可选）
+    # - "http://backup-server:9200"
+
+  embedding:
+    api_url: "http://10.144.41.149:4000/v1/embeddings"
+    model: "embedding-3"
+    timeout: 30
+
+  # 后台KE库索引配置
+  indexes:
+    cmd_ke:
+      index_name: "cmd_ke"
+      query_field: "cmd"
+      vector_field: "content_embed"
+      size: 5
+
+    background_ke:
+      index_name: "new_background_ke"
+      query_field: "backGroundDes"
+      vector_field: "backGroundDes_vector"
+      size: 2
+
+    example_ke:
+      index_name: "example_ke"
+      query_field: "file_name"
+      vector_field: "ke_vector"
+      size: 5
+
+    design_ke:
+      index_name: "design_ke"
+      query_field: "title"
+      vector_field: "content_vector"
+      size: 10
+
+# ----------------------------------------------------------------------
+# 本地KE库配置
+# ----------------------------------------------------------------------
+local_ke:
+  # 本地KE库根目录（支持用户占位符）
+  base_dir: "/home/{USER}/project/localke"
+
+  # 是否启用本地KE库
+  enabled: true
+
+  # 检索优先级（local优先，backend fallback）
+  priority:
+    - local
+    - backend
+
+  # 本地库源配置
+  sources:
+    cmd:
+      type: "file"
+      format: "txt"
+      path: "cmd/cmd.txt"
+      encoding: "utf-8"
+      # 支持的格式: txt, json, markdown
+      description: "命令行参考库"
+
+    background:
+      type: "directory"
+      path: "background/"
+      recursive: true
+      file_patterns:
+        - "conftest.py"
+        - "*.md"
+      description: "测试背景库"
+
+    example:
+      type: "directory"
+      path: "example/"
+      recursive: true
+      file_patterns:
+        - "*.py"
+        - "*.md"
+      description: "测试示例库"
+
+    design:
+      type: "directory"
+      path: "design/"
+      recursive: true
+      file_patterns:
+        - "*.md"
+        - "*.txt"
+      description: "设计参考库"
+
+  # 用户级私有KE库（可选）
+  user_private:
+    enabled: false
+    base_dir: "users/"
+    # 自动识别当前用户
+    auto_detect_user: false
+    # 手动指定用户
+    # current_user: "user1"
+
+# ----------------------------------------------------------------------
+# 检索策略配置
+# ----------------------------------------------------------------------
+search_strategy:
+  # 并发检索（true）或顺序检索（false）
+  concurrent: true
+
+  # 结果合并策略
+  # - priority: 优先级合并（本地优先）
+  # - weighted: 加权合并
+  # - all: 返回所有结果
+  merge_strategy: "priority"
+
+  # 结果去重
+  deduplicate: true
+
+  # 最大返回结果数
+  max_results: 20
+
+  # 置信度阈值
+  confidence_threshold: 0.3
+
+  # 即使本地为空也返回结果（使用fallback）
+  ensure_results: true
+
+# ----------------------------------------------------------------------
+# 缓存配置
+# ----------------------------------------------------------------------
+cache:
+  enabled: true
+  ttl: 3600  # 缓存时间（秒）
+  max_size: 1000  # 最大缓存条目数
+
+# ----------------------------------------------------------------------
+# 日志配置
+# ----------------------------------------------------------------------
+logging:
+  level: "INFO"  # DEBUG | INFO | WARNING | ERROR
+  log_file: "/home/{USER}/project/localke/logs/ke_manager.log"
+  save_search_history: true
+  history_dir: "/home/{USER}/project/localke/logs/ke_search_history/"
+
+# ----------------------------------------------------------------------
+# 高级配置
+# ----------------------------------------------------------------------
+advanced:
+  # 启用本地Elasticsearch（可选）
+  enable_local_elasticsearch: false
+  local_elasticsearch_hosts:
+    - "http://localhost:9200"
+
+  # Prompt模板（留空使用默认模板）
+  prompt_template: ""
+
+  # 性能调优
+  performance:
+    # 本地检索超时（秒）
+    local_search_timeout: 10
+    # 后台检索超时（秒）
+    backend_search_timeout: 30
+    # 重试次数
+    retry_count: 3

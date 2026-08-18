@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}测试执行看板 - 测试脚本看板{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>测试执行看板</h1>
+    <div class="version-selector">
+        <label for="version-select">版本:</label>
+        <select id="version-select" onchange="changeVersion()">
+            <option value="V9">V9</option>
+        </select>
+    </div>
+</div>
+
+<!-- 基础统计 - 总数 -->
+<div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
+    <div class="card stat-card" onclick="viewScriptsByStatus('all')">
+        <h3>总脚本数</h3>
+        <div class="stat-value-large" id="total-scripts">0</div>
+        <div class="stat-hint">点击查看全部</div>
+    </div>
+
+<!-- 5种ITC状态统计 -->
+    <div class="card stat-card" style="border-left: 3px solid #28a745;" onclick="viewScriptsByStatus('OK')">
+        <h3>OK</h3>
+        <div class="stat-value-large" id="ok-scripts" style="color: #28a745;">0</div>
+        <div class="stat-hint">执行成功</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #dc3545;" onclick="viewScriptsByStatus('NG')">
+        <h3>NG</h3>
+        <div class="stat-value-large" id="ng-scripts" style="color: #dc3545;">0</div>
+        <div class="stat-hint">执行失败</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #c82333;" onclick="viewScriptsByStatus('ERROR')">
+        <h3>ERROR</h3>
+        <div class="stat-value-large" id="error-scripts" style="color: #c82333;">0</div>
+        <div class="stat-hint">执行错误</div>
+    </div>
+    
+    <!-- BUG导致NG统计卡片 -->
+    <div class="card stat-card" style="border-left: 3px solid #ff6b6b;" onclick="viewBugNGScripts()">
+        <h3>BUG导致NG</h3>
+        <div class="stat-value-large" id="bug-ng-scripts" style="color: #ff6b6b;">0</div>
+        <div class="stat-hint">被测功能问题</div>
+    </div>
+    
+    <!-- 命令行不支持NG统计卡片 -->
+    <div class="card stat-card" style="border-left: 3px solid #fd7e14;" onclick="viewCmdNotSupportScripts()">
+        <h3>命令行不支持NG</h3>
+        <div class="stat-value-large" id="cmd-not-support-scripts" style="color: #fd7e14;">0</div>
+        <div class="stat-hint">命令行暂不支持</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #17a2b8;" onclick="viewScriptsByStatus('NOT TEST')">
+        <h3>NOT TEST</h3>
+        <div class="stat-value-large" id="not-test-scripts" style="color: #17a2b8;">0</div>
+        <div class="stat-hint">结果待出</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #6c757d;" onclick="viewScriptsByStatus('NOT SUPPORT')">
+        <h3>NOT SUPPORT</h3>
+        <div class="stat-value-large" id="not-support-scripts" style="color: #6c757d;">0</div>
+        <div class="stat-hint">不支持执行</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #adb5bd;" onclick="viewScriptsByStatus('never_run')">
+        <h3>从未执行</h3>
+        <div class="stat-value-large" id="never-run-scripts" style="color: #adb5bd;">0</div>
+        <div class="stat-hint">尚未执行过</div>
+    </div>
+</div>
+
+<!-- 脚本状态分布-当天（昨天执行的数据） -->
+<h3 style="margin: 8px 0 6px; color: #333; font-size: 0.9em;">当天状态 <span id="today-stats-date" style="font-size: 11px; color: #666;"></span></h3>
+<div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
+    <div class="card stat-card" style="border-left: 3px solid #007bff; cursor: pointer;" onclick="viewScriptsByStatus('all')">
+        <h3>执行总数</h3>
+        <div class="stat-value-large" id="today-total" style="color: #007bff;">0</div>
+        <div class="stat-hint">昨天执行</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #28a745; cursor: pointer;" onclick="viewScriptsByStatus('OK')">
+        <h3>OK</h3>
+        <div class="stat-value-large" id="today-ok" style="color: #28a745;">0</div>
+        <div class="stat-hint">成功</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #dc3545; cursor: pointer;" onclick="viewScriptsByStatus('NG')">
+        <h3>NG</h3>
+        <div class="stat-value-large" id="today-ng" style="color: #dc3545;">0</div>
+        <div class="stat-hint">失败</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #c82333; cursor: pointer;" onclick="viewScriptsByStatus('ERROR')">
+        <h3>ERROR</h3>
+        <div class="stat-value-large" id="today-error" style="color: #c82333;">0</div>
+        <div class="stat-hint">错误</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #17a2b8; cursor: pointer;" onclick="viewScriptsByStatus('NOT TEST')">
+        <h3>NOT TEST</h3>
+        <div class="stat-value-large" id="today-not-test" style="color: #17a2b8;">0</div>
+        <div class="stat-hint">待出</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #6c757d; cursor: pointer;" onclick="viewScriptsByStatus('NOT SUPPORT')">
+        <h3>NOT SUPPORT</h3>
+        <div class="stat-value-large" id="today-not-support" style="color: #6c757d;">0</div>
+        <div class="stat-hint">不支持</div>
+    </div>
+</div>
+
+<!-- NG分析与修复统计 -->
+<h3 style="margin: 8px 0 6px; color: #333; font-size: 0.9em;">NG分析与修复</h3>
+<div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
+    <div class="card stat-card" style="border-left: 3px solid #dc3545; cursor: pointer;" onclick="window.location.href='/ng-analysis?version=' + currentVersion">
+        <h3>总NG脚本</h3>
+        <div class="stat-value-large" id="ng-total" style="color: #dc3545;">0</div>
+        <div class="stat-hint">非flaky脚本NG 或 flaky连续3NG</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #ff9800; cursor: pointer;" onclick="window.location.href='/ng-analysis?version=' + currentVersion">
+        <h3>Flaky脚本</h3>
+        <div class="stat-value-large" id="flaky-count" style="color: #ff9800;">0</div>
+        <div class="stat-hint">通过率低于90%</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #9c27b0; cursor: pointer;" onclick="viewScriptsByNGStatus('high_priority')">
+        <h3>高优分析</h3>
+        <div class="stat-value-large" id="ng-high-priority" style="color: #9c27b0;">0</div>
+        <div class="stat-hint">稳定脚本首次NG</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #ffc107; cursor: pointer;" onclick="viewScriptsByNGStatus('pending')">
+        <h3>待分析</h3>
+        <div class="stat-value-large" id="ng-pending" style="color: #ffc107;">0</div>
+        <div class="stat-hint">未分析</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #17a2b8; cursor: pointer;" onclick="viewScriptsByNGStatus('analyzed')">
+        <h3>已分析</h3>
+        <div class="stat-value-large" id="ng-analyzed" style="color: #17a2b8;">0</div>
+        <div class="stat-hint">完成分析</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #fd7e14; cursor: pointer;" onclick="viewScriptsByNGStatus('fixing')">
+        <h3>修复中</h3>
+        <div class="stat-value-large" id="ng-fixing" style="color: #fd7e14;">0</div>
+        <div class="stat-hint">处理中</div>
+    </div>
+    
+    <div class="card stat-card" style="border-left: 3px solid #28a745; cursor: pointer;" onclick="viewScriptsByNGStatus('fixed')">
+        <h3>已修复</h3>
+        <div class="stat-value-large" id="ng-fixed" style="color: #28a745;">0</div>
+        <div class="stat-hint">完成</div>
+    </div>
+</div>
+
+
+<!-- 小组统计 -->
+<div class="card">
+    <h2>各小组脚本统计</h2>
+    <div id="team-stats-container">
+        <p style="color: #999; text-align: center; padding: 20px;">加载中...</p>
+    </div>
+</div>
+
+<!-- 最近执行趋势 -->
+<div class="card">
+    <h2>最近7天脚本状态趋势</h2>
+    <p style="color:#888;font-size:0.85em;margin-bottom:10px;">今天的数据实时更新，历史数据每天保存一次。折线显示OK脚本数量趋势。</p>
+    <div id="trend-chart-container">
+        <p style="color: #999; text-align: center; padding: 20px;">加载中...</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js?v={{ range(1, 999999) | random }}"></script>
+{% endblock %}

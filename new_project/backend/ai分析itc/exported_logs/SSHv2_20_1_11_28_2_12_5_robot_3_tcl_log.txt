@@ -1,0 +1,361 @@
+[2026-05-21 02:04:43] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:04:43] [TestCase] [info] Index: 2.12.5
+Title: 用户登录达到上限
+Level: 3
+Weight: 5
+Module: SSHv2
+Type: FUN
+Design: 验证： 用户登录达到上限
+Author: p15630 2022-10-20
+Limitation: 使用于ComwareV9设备
+Version: 1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/eedcf8a0/SSHv2_20.1.11.28_3.topo/231684/30.1.11.28_SSHv2/SSHv2_20.1.11.28.2.12.5_robot_3.tcl
+[2026-05-21 02:04:43] [Topology] [info] Name: SSHv2_20.1.11.28_3.topo
+Description: DUT1  CmwV9Device
+	  DUT2  CmwV9Device	  
+	  link1, DUT1 PORT1 ,DUT2 PORT1
+Picture: ./topos/SSHv2_20.1.11.28_3_20260521014519.png
+Map: DUT1 <===> DUT2 [10.144.42.55:20544]
+  PORT1 <----> GigabitEthernet2/0/0*
+DUT2 <===> DUT1 [10.144.42.55:20528]
+  PORT1 <----> GigabitEthernet2/0/0*
+
+Alias: 
+[2026-05-21 02:04:46] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231684_42043891 成功！
+[2026-05-21 02:04:48] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:04:51] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231684_42043891 成功！
+[2026-05-21 02:04:53] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 02:04:53] [Device] [info] 设备版本信息:
+[2026-05-21 02:04:53] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:04:53] [TestCase] [info] Execute: <a href="SSHv2_20.1.11.28_setup_3_20260521014519.xml" target="_blank"> SSHv2_20.1.11.28_setup_3.tcl</a>
+Result: --
+[2026-05-21 02:04:53] [Step] [info] Index: 1
+Description: 配置session limit为1，本地登录127.0.0.1建立链接后，进行诊断，对端尝试登录失败，登录失败原因符合预期
+[2026-05-21 02:04:56] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]qu
+[2026-05-21 02:04:56] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]ssh2 127.0.0.1
+[2026-05-21 02:04:56] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]test
+[2026-05-21 02:04:57] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]y
+[2026-05-21 02:04:57] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]n
+[2026-05-21 02:04:57] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]HF_1234567
+[2026-05-21 02:04:57] [Device] [warning] DUT2 ( DUT1 ) : 设备无法识别的命令：[H3C]sys
+[2026-05-21 02:06:30] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：test@213.14.3.132's password:HF_1234567
+[2026-05-21 02:06:30] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：<H3C>y
+[2026-05-21 02:06:32] [GENERAL] [info] 02:06:32 : WAIT等待 1s...
+[2026-05-21 02:06:33] [GENERAL] [info] Custom check arguments set exp_str "Service type        :N/A
+		Username            :
+		Login result        :Failed
+		Failure reason      :The number of SSH users reached the upper limit
+		State               :Init
+		Suggestion          :Please release idle SSH logins first or increase the maximum number of concurrent SSH users by executing the aaa session-limit command
+		Local version       :
+		Remote version      :"
+                # 获取屏幕缓冲信息				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:06:33] [GENERAL] [info] 等待3 秒后,进行第1 次重复检查
+[2026-05-21 02:06:36] [GENERAL] [info] Custom check arguments set exp_str "Service type        :N/A
+		Username            :
+		Login result        :Failed
+		Failure reason      :The number of SSH users reached the upper limit
+		State               :Init
+		Suggestion          :Please release idle SSH logins first or increase the maximum number of concurrent SSH users by executing the aaa session-limit command
+		Local version       :
+		Remote version      :"
+                # 获取屏幕缓冲信息				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:06:36] [GENERAL] [info] 等待3 秒后,进行第2 次重复检查
+[2026-05-21 02:06:39] [GENERAL] [info] Custom check arguments set exp_str "Service type        :N/A
+		Username            :
+		Login result        :Failed
+		Failure reason      :The number of SSH users reached the upper limit
+		State               :Init
+		Suggestion          :Please release idle SSH logins first or increase the maximum number of concurrent SSH users by executing the aaa session-limit command
+		Local version       :
+		Remote version      :"
+                # 获取屏幕缓冲信息				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:06:39] [GENERAL] [info] 等待3 秒后,进行第3 次重复检查
+[2026-05-21 02:06:42] [GENERAL] [info] Custom check arguments set exp_str "Service type        :N/A
+		Username            :
+		Login result        :Failed
+		Failure reason      :The number of SSH users reached the upper limit
+		State               :Init
+		Suggestion          :Please release idle SSH logins first or increase the maximum number of concurrent SSH users by executing the aaa session-limit command
+		Local version       :
+		Remote version      :"
+                # 获取屏幕缓冲信息				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:06:42] [GENERAL] [info] 等待3 秒后,进行第4 次重复检查
+[2026-05-21 02:06:45] [GENERAL] [info] Custom check arguments set exp_str "Service type        :N/A
+		Username            :
+		Login result        :Failed
+		Failure reason      :The number of SSH users reached the upper limit
+		State               :Init
+		Suggestion          :Please release idle SSH logins first or increase the maximum number of concurrent SSH users by executing the aaa session-limit command
+		Local version       :
+		Remote version      :"
+                # 获取屏幕缓冲信息				
+                set  buffer [DUT2 GetBuffer]
+                expr [compareStr $buffer $exp_str whenfailedInfo] failed!
+[2026-05-21 02:06:45] [Check] [info] Index: 1.1
+Description: 检查登录成功返回成功， 符合预期结果
+Result: failed
+[2026-05-21 02:06:45] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "screenInfo:&#92;n$buffer&#92;nwhenfailedInfo:&#92;n$whenfailedInfo"
+[2026-05-21 02:06:45] [GENERAL] [info] 测试调试信息：  screenInfo:
+<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]aaa session-limit  ssh  1
+
+[H3C]line class vty
+
+[H3C-line-class-vty]authentication-mode scheme
+
+[H3C-line-class-vty]qu
+
+[H3C]qu
+
+     ^
+
+ % Ambiguous command found at '^' position.
+
+[H3C]ssh2 127.0.0.1
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]test
+
+     ^
+
+ % Wrong parameter found at '^' position.
+
+[H3C]y
+
+     ^
+
+ % Wrong parameter found at '^' position.
+
+[H3C]n
+
+     ^
+
+ % Ambiguous command found at '^' position.
+
+[H3C]HF_1234567
+
+     ^
+
+ % Wrong parameter found at '^' position.
+
+[H3C]sys
+
+     ^
+
+ % Ambiguous command found at '^' position.
+
+[H3C]diagnostic troubleshooting test  ssh-server client-login  client-ipv4 213.1
+
+4.0.1 diagnostic-time 120
+
+Start diagnose at 2026-05-21 02:20:41, Estimated time:120 seconds.
+
+Please wait...............................................................................................Done.
+
+End diagnose at 2026-05-21 02:22:15, Actual time:94 seconds.
+
+Diagnosis report:
+
+Connection setup state:
+
+  Init-->Ver-exchange-->Algorithm-negotiation-->Keys-exchange-->Auth-request-->Serv-request-->Established
+
+SSH login list:
+
+--------------------------------------------------------------------------------
+
+ID                  :1
+
+Login time          :2026-05-21,02:21:28
+
+Local IP            :213.14.3.132
+
+Remote IP           :213.14.0.1
+
+Service type        :Stelnet
+
+Username            :test
+
+Login result        :Succeeded
+
+Failure reason      :N/A
+
+State               :N/A
+
+Suggestion          :N/A
+
+Local version       :SSH-2.0
+
+Remote version      :SSH-2.0
+
+--------------------------------------------------------------------------------
+
+[H3C]
+whenfailedInfo:
+
+Service type        :N/A
+		Login result        :Failed
+		Failure reason      :The number of SSH users reached the upper limit
+		State               :Init
+		Suggestion          :Please release idle SSH logins first or increase the maximum number of concurrent SSH users by executing the aaa session-limit command
+[2026-05-21 02:06:45] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+buffer: <H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]aaa session-limit  ssh  1
+
+[H3C]line class vty
+
+[H3C-line-class-vty]authentication-mode scheme
+
+[H3C-line-class-vty]qu
+
+[H3C]qu
+
+     ^
+
+ % Ambiguous command found at '^' position.
+
+[H3C]ssh2 127.0.0.1
+
+          ^
+
+ % Unrecognized command found at '^' position.
+
+[H3C]test
+
+     ^
+
+ % Wrong parameter found at '^' position.
+
+[H3C]y
+
+     ^
+
+ % Wrong parameter found at '^' position.
+
+[H3C]n
+
+     ^
+
+ % Ambiguous command found at '^' position.
+
+[H3C]HF_1234567
+
+     ^
+
+ % Wrong parameter found at '^' position.
+
+[H3C]sys
+
+     ^
+
+ % Ambiguous command found at '^' position.
+
+[H3C]diagnostic troubleshooting test  ssh-server client-login  client-ipv4 213.1
+
+4.0.1 diagnostic-time 120
+
+Start diagnose at 2026-05-21 02:20:41, Estimated time:120 seconds.
+
+Please wait...............................................................................................Done.
+
+End diagnose at 2026-05-21 02:22:15, Actual time:94 seconds.
+
+Diagnosis report:
+
+Connection setup state:
+
+  Init-->Ver-exchange-->Algorithm-negotiation-->Keys-exchange-->Auth-request-->Serv-request-->Established
+
+SSH login list:
+
+--------------------------------------------------------------------------------
+
+ID                  :1
+
+Login time          :2026-05-21,02:21:28
+
+Local IP            :213.14.3.132
+
+Remote IP           :213.14.0.1
+
+Service type        :Stelnet
+
+Username            :test
+
+Login result        :Succeeded
+
+Failure reason      :N/A
+
+State               :N/A
+
+Suggestion          :N/A
+
+Local version       :SSH-2.0
+
+Remote version      :SSH-2.0
+
+--------------------------------------------------------------------------------
+
+[H3C]
+exp_str: Service type        :N/A
+		Username            :
+		Login result        :Failed
+		Failure reason      :The number of SSH users reached the upper limit
+		State               :Init
+		Suggestion          :Please release idle SSH logins first or increase the maximum number of concurrent SSH users by executing the aaa session-limit command
+		Local version       :
+		Remote version      :
+[2026-05-21 02:07:06] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:07:06] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:07:06] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:07:07] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:07:07] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:07:07] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:07:11] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:07:11] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:07:11] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:07:12] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:07:12] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:07:12] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:07:18] [TestCase] [info] Execute: <a href="SSHv2_20.1.11.28_clear_3_20260521014706.xml" target="_blank"> SSHv2_20.1.11.28_clear_3.tcl</a>
+Result: --
+[2026-05-21 02:07:18] [GENERAL] [info] 
+[2026-05-21 02:07:18] [TestCase] [info] CHECK项执行时间: 12.064s
+[2026-05-21 02:07:18] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:07:18] [TestCase] [info] ERROR: 0
+WARNING: 9
+NOTICE: 0
+[2026-05-21 02:07:18] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:07:18] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:07:18] [Device] [info] 设备窗口日志:
+[2026-05-21 02:07:18] [Device] [info] DUT1: <a href="DUT2_231684_42043891_20260521020443.log" target="_blank">DUT2_231684_42043891_20260521020443</a><div>&nbsp;</div>
+DUT2: <a href="DUT1_231684_42043891_20260521020448.log" target="_blank">DUT1_231684_42043891_20260521020448</a><div>&nbsp;</div>
+[2026-05-21 02:07:18] [TestInstrument] [info] TestMaster: <a href="TestMaster_SSHv2_20.1.11.28.2.12.5_robot_3_20260521020443.xml" target="_blank">TestMaster_SSHv2_20.1.11.28.2.12.5_robot_3_20260521020443</a><div>&nbsp;</div>
+[2026-05-21 02:07:18] [GENERAL] [info] TestCase End

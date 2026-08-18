@@ -1,0 +1,479 @@
+[2026-05-20 23:15:57] [GENERAL] [info] TestCase Begin
+[2026-05-20 23:15:58] [TestCase] [info] Index: 20.1.1.3.2.1.1,20.1.1.3.2.1.2,20.1.1.3.2.2.1,20.1.1.3.2.2.2,20.1.1.3.2.2.3,20.1.1.3.2.2.4,20.1.1.3.2.3.1,20.1.1.3.2.3.2_1
+Title: HA整合脚本merge1
+Level: 2
+Weight: 2
+Module: HA
+Type: FUN
+Design:  1 主动倒换功能测试 HA_20.1.1.3.2.1.1_1_1_1
+                            2 被动倒换功能测试 HA_20.1.1.3.2.1.2_1_1_1
+                            3 对进程进行shutdown控制测试  HA_20.1.1.3.2.2.1_1_1_1
+                            4 对进程进行start控制测试  HA_20.1.1.3.2.2.2_1_1_1
+                            5 对进程进行restart控制测试 HA_20.1.1.3.2.2.3_1_1_1
+                            6 对进程进行crash控制测试 HA_20.1.1.3.2.2.4_1_1_1
+                            7 显示优化后的进程位置测试 HA_20.1.1.3.2.3.1_1_1_1
+                            8 显示进程信息测试 HA_20.1.1.3.2.3.2_1_1_1
+                           
+Author: hebosheng kf2449 2011.7.15 modified by wangyazhi 2021.6.4
+Limitation: CmwV7Device
+Version: 1.0
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/cfd6afa5/HA_20.1.1.3_1.topo/231681/30.1.1.03_HA/HA_20.1.1.3.2.1.1merge_1_1_1.tcl
+[2026-05-20 23:15:58] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 23:15:58] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 23:15:58] [GENERAL] [info] Cannot find diagnosis file for current module "HA",
+which is "/ha.dwf"!
+[2026-05-20 23:15:58] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 23:15:58] [GENERAL] [info] 逻辑设备列表
+DUT1 DUT2
+[2026-05-20 23:15:58] [GENERAL] [info] 逻辑设备类型列表
+DUT1 CmwV9Device DUT2 CmwV9Device
+[2026-05-20 23:15:58] [GENERAL] [info] 逻辑连接设备列表
+DUT1 DUT2
+[2026-05-20 23:15:58] [GENERAL] [info] 逻辑连接设备接口列表
+DUT1 PORT1 DUT2 PORT1
+[2026-05-20 23:15:58] [GENERAL] [info] 逻辑连接接口地址列表
+DUT1 {PORT1 {}} DUT2 {PORT1 {}}
+[2026-05-20 23:15:58] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 DUT2 PORT1}
+[2026-05-20 23:15:58] [GENERAL] [info] 逻辑连接名称列表
+0 LINK1
+[2026-05-20 23:15:58] [GENERAL] [info] 逻辑连接限制列表
+0 {}
+[2026-05-20 23:15:58] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 23:15:58] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 23:15:58] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 23:15:58] [GENERAL] [info] TestCase map limit IntfType: ""
+[2026-05-20 23:15:58] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 23:15:58] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 23:15:58] [GENERAL] [info] topo_find calling......
+[2026-05-20 23:15:58] [GENERAL] [info] topo_find called!
+[2026-05-20 23:15:58] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 23:16:00] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 23:16:00] [Topology] [info] Name: HA_20.1.1.3_1.topo
+Description: DUT1 CmwV9Device
+DUT2 CmwV9Device
+LINK1, DUT1 PORT1, DUT2 PORT1
+Picture: ./topos/HA_20.1.1.3_1_20260520231558.png
+Map: DUT1 <===> DUT2 [10.141.187.230:20576,10.141.187.230:20577]
+  PORT1 <----> Vlan-Interface2001*
+DUT2 <===> DUT1 [10.141.187.230:20560]
+  PORT1 <----> Vlan-Interface2000*
+
+Alias: 
+[2026-05-20 23:16:00] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 23:16:04] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231681_42041924_2 成功！
+[2026-05-20 23:16:09] [Device] [info] DUT1 ( DUT2 ) : 登录设备 DUT2_231681_42041924 成功！
+[2026-05-20 23:16:10] [Device] [info] DUT1 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal4 初始化！
+[2026-05-20 23:16:10] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "208.3.0.1/16 2BE4:6C4D:523E:DE50::1/64"
+[2026-05-20 23:16:23] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：<H3C>cd ..
+[2026-05-20 23:16:26] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：<H3C>display kernel exception 2 slot 2
+[2026-05-20 23:16:26] [Device] [warning] DUT1 ( DUT2 ) : 设备无法识别的命令：<H3C>display kernel starvation 2 slot 2
+[2026-05-20 23:16:26] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 23:16:26] [GENERAL] [info] Initializing device "DUT2" ......
+[2026-05-20 23:16:30] [Device] [info] DUT2 ( DUT1 ) : 登录设备 DUT1_231681_42041924 成功！
+[2026-05-20 23:16:31] [Device] [info] DUT2 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-20 23:16:31] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT2" has configured as "208.3.38.236/16 2BE4:6C4D:523E:DE50:9954:4E9:93AC:E54F/64"
+[2026-05-20 23:16:45] [GENERAL] [info] Device "DUT2" has been initialized!
+[2026-05-20 23:16:45] [Device] [info] 设备版本信息:
+[2026-05-20 23:16:45] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 23:16:54] [Step] [info] Index: 1
+Description: HA_20.1.1.3.2.1.1_1_1_1 配置业务对指定节点具体位置的偏好，STP主进程的当前位置为0号槽。进入STP配置视图后，配置该进程对1号槽的正向偏好为200，执行进程分布优化命令后，
+        查看STP主进程的当前位置，预期结果1
+[2026-05-20 23:17:04] [GENERAL] [info] Custom check arguments #DUT1 getPlacementProgramInfo -programName  bgp -placedAtLocation  location
+            #expr [string equal -nocase $location "$slot1/0"]
+            DUT1 CheckConfig -command "display placement program bgp&#92;n" -include "$slot1/0"  -checkreturn info passed!
+[2026-05-20 23:17:04] [Check] [info] Index: 1.1
+Description: 业务主进程的位置为1号槽
+Result: passed
+[2026-05-20 23:17:05] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo -prfStandBySlot prfStandBySlot
+            expr ($slot0 == $prfStandBySlot) failed!
+[2026-05-20 23:17:05] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 23:17:10] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo -prfStandBySlot prfStandBySlot
+            expr ($slot0 == $prfStandBySlot) failed!
+[2026-05-20 23:17:10] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 23:17:15] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo -prfStandBySlot prfStandBySlot
+            expr ($slot0 == $prfStandBySlot) failed!
+[2026-05-20 23:17:15] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 23:17:21] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo -prfStandBySlot prfStandBySlot
+            expr ($slot0 == $prfStandBySlot) failed!
+[2026-05-20 23:17:21] [GENERAL] [info] 等待5 秒后,进行第4 次重复检查
+[2026-05-20 23:17:26] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo -prfStandBySlot prfStandBySlot
+            expr ($slot0 == $prfStandBySlot) failed!
+[2026-05-20 23:17:26] [GENERAL] [info] 等待5 秒后,进行第5 次重复检查
+[2026-05-20 23:17:31] [GENERAL] [info] Custom check arguments DUT1 getBGPNSRStatusInfo -prfStandBySlot prfStandBySlot
+            expr ($slot0 == $prfStandBySlot) failed!
+[2026-05-20 23:17:31] [Check] [info] Index: 1.2
+Description: 倒换后业务进程功能正常,优选备进程所在单板的槽位号
+Result: failed
+[2026-05-20 23:17:31] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "当前bgp优选备进程所在单位槽位号：$prfStandBySlot"
+[2026-05-20 23:17:31] [GENERAL] [info] 测试调试信息：  当前bgp优选备进程所在单位槽位号：{{Ready 0}}
+[2026-05-20 23:17:31] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+slot0: 0
+prfStandBySlot: {{Ready 0}}
+[2026-05-20 23:17:31] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display bgp instance default non-stop-routing status, screen: display bgp instance default non-stop-routing status BGP NSR status: Ready Location of preferred standby process: Slot 0 Ready TCP NSR status: Ready[H3C]}
+[2026-05-20 23:17:31] [Step] [info] Index: 2
+Description: HA_20.1.1.3.2.1.1_1_1_1 配置业务对某个类型位置的偏好,STP主进程的当前位置为1号槽。进入STP配置视图后，配置对主进程当前运行位置的反向偏好为200，执行进程分布优化命令后，
+        查看STP主进程的当前位置，预期结果2；
+[2026-05-20 23:17:35] [Check] [info] Index: 2.1
+Description: 业务主进程的位置为0号槽
+Result: skip
+[2026-05-20 23:17:36] [Check] [info] Index: 2.2
+Description: 倒换后业务进程功能正常,优选备进程所在单板的槽位号
+Result: skip
+[2026-05-20 23:17:36] [Step] [info] Index: 3
+Description: HA_20.1.1.3.2.1.1_1_1_1 配置业务对某个类型位置的偏好，STP主进程的当前位置为0号槽。进入STP配置视图后，配置对备进程当前运行位置的正向偏好为200，执行进程分布优化命令后，
+        查看业务主进程的当前位置，预期结果1
+[2026-05-20 23:17:48] [Check] [info] Index: 3.1
+Description: 业务主进程的位置为1号槽
+Result: skip
+[2026-05-20 23:17:48] [Check] [info] Index: 3.2
+Description: 倒换后业务进程功能正常,优选备进程所在单板的槽位号
+Result: skip
+[2026-05-20 23:17:48] [Step] [info] Index: 4
+Description: HA_20.1.1.3.2.1.1_1_1_1 配置业务对某个类型位置的偏好，STP主进程的当前位置为1号槽。进入STP配置视图后，配置对系统主用主控板的正向偏好为200，执行进程分布优化命令后，
+        查看业务主进程的当前位置，预期结果2
+[2026-05-20 23:17:57] [Check] [info] Index: 4.1
+Description: 业务主进程的位置为0号槽
+Result: skip
+[2026-05-20 23:17:57] [Check] [info] Index: 4.2
+Description: 倒换后业务进程功能正常,优选备进程所在单板的槽位号
+Result: skip
+[2026-05-20 23:17:57] [Step] [info] Index: 5
+Description: HA_20.1.1.3.2.1.1_1_1_1 配置本业务和其它某个业务运行于相同位置的偏好，bgp当前位置为0号槽。进入MSTP配置视图后，配置bgp进程与RM进程（RM主进程在0号槽）的反向偏好为200， 执行进程分布优化命令后，查看MSTP主进程的当前位置，预期结果1。
+[2026-05-20 23:18:09] [Check] [info] Index: 5.1
+Description: 业务主进程的位置为1号槽
+Result: skip
+[2026-05-20 23:18:09] [Check] [info] Index: 5.2
+Description: 倒换后业务进程功能正常,优选备进程所在单板的槽位号
+Result: skip
+[2026-05-20 23:18:19] [Step] [info] Index: 6
+Description: HA_20.1.1.3.2.1.2_1_1_1 业务主进程的当前位置为0号槽，通过reboot主进程所在的板卡（即重启0号槽）使该进程发生异常而进行被动倒换，查看倒换后业务进程的当前位置，预期结果1；
+[2026-05-20 23:45:12] [Device] [error] 设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041924_2 没有响应:
+[H3C]placement program bgp
+
+[H3C-program-bgp]undo affinity program isis
+
+[H3C-program-bgp]
+
+[H3C-program-bgp]
+
+[H3C-program-bgp]affinity location-set slot 0 attract 200
+
+[H3C-program-bgp]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]placement reoptimize
+
+Predicted changes to the placement
+
+Service Group(instance name)                    Cur location    New location
+
+----------------------------------------------------------------------------
+
+geo                                             0/0             0/0
+
+staticroute                                     0/0             0/0
+
+rib                                             0/0             0/0
+
+rib6                                            0/0             0/0
+
+staticroute6                                    0/0             0/0
+
+ospf                                            0/0             0/0
+
+bgpmgr                                          0/0             0/0
+
+bgp(default)                                    1/0             0/0
+
+isis                                            0/0             0/0
+
+Continue? [y/n]:
+
+Before pressing ENTER you must choose 'YES' or 'NO'[Y/N]:
+
+Before pressing ENTER you must choose 'YES' or 'NO'[Y/N]:y
+
+Re-optimization of the placement start. You will be notified on completion.
+
+Re-optimization of the placement complete. Use 'display placement' to view the new placement.
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]placement program bgp
+
+[H3C-program-bgp]undo affinity location-set slot 0
+
+[H3C-program-bgp]! --------- STEP 6 ------------
+
+[H3C-program-bgp]
+
+<H3C>
+
+<H3C>display device
+
+Slot No.   Board Type          Status      Software Version
+
+-----------------------------------------------------------
+
+0          SIM3200             Master      COMWAREV900R001
+
+1          SIM3200             Standby     COMWAREV900R001
+
+2          SIM3110             Normal      COMWAREV900R001
+
+3          NONE                Absent      NONE
+
+4          NONE                Absent      NONE
+
+5          NONE                Absent      NONE
+
+6          SIM2                Absent      NONE
+
+7          SIM2                Absent      NONE
+
+<H3C>
+[2026-05-20 23:45:12] [GENERAL] [error] Error occured in step 6 with description "HA_20.1.1.3.2.1.2_1_1_1 业务主进程的当前位置为0号槽，通过reboot主进程所在的板卡（即重启0号槽）使该进程发生异常而进行被动倒换，查看倒换后业务进程的当前位置，预期结果1；"!
+ ERROR :	设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041924_2 没有响应:
+[H3C]placement program bgp
+
+[H3C-program-bgp]undo affinity program isis
+
+[H3C-program-bgp]
+
+[H3C-program-bgp]
+
+[H3C-program-bgp]affinity location-set slot 0 attract 200
+
+[H3C-program-bgp]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]placement reoptimize
+
+Predicted changes to the placement
+
+Service Group(instance name)                    Cur location    New location
+
+----------------------------------------------------------------------------
+
+geo                                             0/0             0/0
+
+staticroute                                     0/0             0/0
+
+rib                                             0/0             0/0
+
+rib6                                            0/0             0/0
+
+staticroute6                                    0/0             0/0
+
+ospf                                            0/0             0/0
+
+bgpmgr                                          0/0             0/0
+
+bgp(default)                                    1/0             0/0
+
+isis                                            0/0             0/0
+
+Continue? [y/n]:
+
+Before pressing ENTER you must choose 'YES' or 'NO'[Y/N]:
+
+Before pressing ENTER you must choose 'YES' or 'NO'[Y/N]:y
+
+Re-optimization of the placement start. You will be notified on completion.
+
+Re-optimization of the placement complete. Use 'display placement' to view the new placement.
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]placement program bgp
+
+[H3C-program-bgp]undo affinity location-set slot 0
+
+[H3C-program-bgp]! --------- STEP 6 ------------
+
+[H3C-program-bgp]
+
+<H3C>
+
+<H3C>display device
+
+Slot No.   Board Type          Status      Software Version
+
+-----------------------------------------------------------
+
+0          SIM3200             Master      COMWAREV900R001
+
+1          SIM3200             Standby     COMWAREV900R001
+
+2          SIM3110             Normal      COMWAREV900R001
+
+3          NONE                Absent      NONE
+
+4          NONE                Absent      NONE
+
+5          NONE                Absent      NONE
+
+6          SIM2                Absent      NONE
+
+7          SIM2                Absent      NONE
+
+<H3C>
+The code of step 6 is invalid!
+[2026-05-20 23:45:12] [GENERAL] [error] Error occured at <STEP>:
+ ERROR :	Error occured in step 6 with description "HA_20.1.1.3.2.1.2_1_1_1 业务主进程的当前位置为0号槽，通过reboot主进程所在的板卡（即重启0号槽）使该进程发生异常而进行被动倒换，查看倒换后业务进程的当前位置，预期结果1；"!
+ ERROR :	设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041924_2 没有响应:
+[H3C]placement program bgp
+
+[H3C-program-bgp]undo affinity program isis
+
+[H3C-program-bgp]
+
+[H3C-program-bgp]
+
+[H3C-program-bgp]affinity location-set slot 0 attract 200
+
+[H3C-program-bgp]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]placement reoptimize
+
+Predicted changes to the placement
+
+Service Group(instance name)                    Cur location    New location
+
+----------------------------------------------------------------------------
+
+geo                                             0/0             0/0
+
+staticroute                                     0/0             0/0
+
+rib                                             0/0             0/0
+
+rib6                                            0/0             0/0
+
+staticroute6                                    0/0             0/0
+
+ospf                                            0/0             0/0
+
+bgpmgr                                          0/0             0/0
+
+bgp(default)                                    1/0             0/0
+
+isis                                            0/0             0/0
+
+Continue? [y/n]:
+
+Before pressing ENTER you must choose 'YES' or 'NO'[Y/N]:
+
+Before pressing ENTER you must choose 'YES' or 'NO'[Y/N]:y
+
+Re-optimization of the placement start. You will be notified on completion.
+
+Re-optimization of the placement complete. Use 'display placement' to view the new placement.
+
+[H3C]
+
+[H3C]
+
+[H3C]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]placement program bgp
+
+[H3C-program-bgp]undo affinity location-set slot 0
+
+[H3C-program-bgp]! --------- STEP 6 ------------
+
+[H3C-program-bgp]
+
+<H3C>
+
+<H3C>display device
+
+Slot No.   Board Type          Status      Software Version
+
+-----------------------------------------------------------
+
+0          SIM3200             Master      COMWAREV900R001
+
+1          SIM3200             Standby     COMWAREV900R001
+
+2          SIM3110             Normal      COMWAREV900R001
+
+3          NONE                Absent      NONE
+
+4          NONE                Absent      NONE
+
+5          NONE                Absent      NONE
+
+6          SIM2                Absent      NONE
+
+7          SIM2                Absent      NONE
+
+<H3C>
+The code of step 6 is invalid!
+[2026-05-20 23:45:12] [GENERAL] [info] POST http://127.0.0.1:3000/rdtestproxy/kong/RdTestiTCExecutorService/task/info/log 请求成功，耗时0.647s
+请求体：{"currentTaskId":"231681", "info":"执行机 LocalHost_187_231_3 ：执行拓扑 (SUPPORT_DEV)30.1.1.03_HA/HA_20.1.1.3_1.topo ，测试集日志路径为：&#92;n<p><font color=&#92;&#92;&#92;"green&#92;&#92;&#92;"> D:&#92;&#92;RDTestClientData&#92;&#92;itc&#92;&#92;auto&#92;&#92;231681&#92;&#92;cfd6afa5&#92;&#92;HA_20.1.1.3_1.topo&#92;&#92;log&#92;&#92;temp_1779289984940_20260520231306.xml </font></p>&#92;n 错误信息为 执行机 LocalHost_187_231_3：执行脚本HA_20.1.1.3.2.1.1merge_1_1_1.tcl过程中设备 DUT2 命令下发报错： ERROR :Error occured at <STEP>:&#92;n ERROR :Error occured in step 6 with description &#92;&#92;&#92;"HA_20.1.1.3.2.1.2_1_1_1 业务主进程的当前位置为0号槽，通过reboot主进程所在的板卡（即重启0号槽）使该进程发生异常而进行被动倒换，查看倒换后业务进程的当前位置，预期结果1；&#92;&#92;&#92;"!&#92;n ERROR :设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041924_2 没有响应:&#92;n[H3C]placement program bgp&#92;r&#92;n[H3C-program-bgp]undo affinity program isis&#92;r&#92;n[H3C-program-bgp]&#92;r&#92;n[H3C-program-bgp]&#92;r&#92;n[H3C-program-bgp]affinity location-set slot 0 attract 200&#92;r&#92;n[H3C-program-bgp]&#92;r&#92;n<H3C>system-view&#92;r&#92;nSystem View: return to User View with Ctrl+Z.&#92;r&#92;n[H3C]placement reoptimize&#92;r&#92;nPredicted changes to the placement&#92;r&#92;nService Group(instance name)                    Cur location    New location&#92;r&#92;n----------------------------------------------------------------------------&#92;r&#92;ngeo                                             0/0             0/0&#92;r&#92;nstaticroute                                     0/0             0/0&#92;r&#92;nrib                                             0/0             0/0&#92;r&#92;nrib6                                            0/0             0/0&#92;r&#92;nstaticroute6                                    0/0             0/0&#92;r&#92;nospf                                            0/0             0/0&#92;r&#92;nbgpmgr                                          0/0             0/0&#92;r&#92;nbgp(default)                                    1/0             0/0&#92;r&#92;nisis                                            0/0             0/0&#92;r&#92;nContinue? [y/n]:&#92;r&#92;nBefore pressing ENTER you must choose 'YES' or 'NO'[Y/N]:&#92;r&#92;nBefore pressing ENTER you must choose 'YES' or 'NO'[Y/N]:y&#92;r&#92;nRe-optimization of the placement start. You will be notified on completion.&#92;r&#92;nRe-optimization of the placement complete. Use 'display placement' to view the new placement.&#92;r&#92;n[H3C]&#92;r&#92;n[H3C]&#92;r&#92;n[H3C]&#92;r&#92;n<H3C>system-view&#92;r&#92;nSystem View: return to User View with Ctrl+Z.&#92;r&#92;n[H3C]placement program bgp&#92;r&#92;n[H3C-program-bgp]undo affinity location-set slot 0&#92;r&#92;n[H3C-program-bgp]! --------- STEP 6 ------------&#92;r&#92;n[H3C-program-bgp]&#92;r&#92;n<H3C>&#92;r&#92;n<H3C>display device&#92;r&#92;nSlot No.   Board Type          Status      Software Version&#92;r&#92;n-----------------------------------------------------------&#92;r&#92;n0          SIM3200             Master      COMWAREV900R001&#92;r&#92;n1          SIM3200             Standby     COMWAREV900R001&#92;r&#92;n2          SIM3110             Normal      COMWAREV900R001&#92;r&#92;n3          NONE                Absent      NONE&#92;r&#92;n4          NONE                Absent      NONE&#92;r&#92;n5          NONE                Absent      NONE&#92;r&#92;n6          SIM2                Absent      NONE&#92;r&#92;n7          SIM2                Absent      NONE&#92;r&#92;n<H3C>&#92;nThe code of step 6 is invalid!", "level":2, "reporter":"LocalHost_187_231_3" }
+响应体："OK"
+[2026-05-20 23:45:12] [GENERAL] [warning] Error occured in testcase file "D:/RDTestClientData/itc/auto/231681/cfd6afa5/HA_20.1.1.3_1.topo/231681/30.1.1.03_HA/HA_20.1.1.3.2.1.1merge_1_1_1.tcl"! 
+ ERROR :	Error occured at <STEP>:
+ ERROR :	Error occured in step 6 with description "HA_20.1.1.3.2.1.2_1_1_1 业务主进程的当前位置为0号槽，通过reboot主进程所在的板卡（即重启0号槽）使该进程发生异常而进行被动倒换，查看倒换后业务进程的当前位置，预期结果1；"!
+ ERROR :	设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041924_2 没有响应:
+[H3C]placement program bgp
+
+[H3C-program-bgp]undo affinity program isis
+
+[H3C-program-bgp]
+
+[H3C-program-bgp]
+
+[H3C-program-bgp]affinity location-set slot 0 attract 200
+
+[H3C-program-bgp]
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]plac...
+[2026-05-20 23:45:12] [GENERAL] [notice] Missing "<CHECK>" calling for STEP 6!No check of this step will be implement!
+[2026-05-20 23:45:30] [Device] [warning] DUT1 ( DUT2 ) : 设备无法返回用户视图:
+[2026-05-20 23:56:00] [Device] [error] 设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041924_2 没有响应:
+[2026-05-21 00:06:55] [Device] [error] 设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041924_2 没有响应:
+[2026-05-21 00:06:55] [GENERAL] [warning] 执行DoTestCaseEnd出错: ERROR :	设备 DUT2 下发命令时出现异常:控制台窗口 DUT2_231681_42041924_2 没有响应:

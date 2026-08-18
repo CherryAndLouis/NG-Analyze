@@ -1,0 +1,96 @@
+[2026-05-20 14:43:14] [GENERAL] [info] TestCase Begin
+[2026-05-20 14:43:14] [TestCase] [info] Index: 20.1.7.4.1.z.12
+Title: hh3cARPTrapAckStrictCheckAlarm功能
+Level: 3
+Weight: 1
+Module: ETHARP
+Type: Function
+Design: hh3cARPTrapAckStrictCheckAlarm功能
+Author: huatingting 27923
+Limitation: CCmwV9
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231636/45543037/ETHARP_20.1.7.1_26.topo/231636/tcl/ETHARP_20.1.7.1.1.z.12_1_1_26.tcl
+[2026-05-20 14:43:14] [Topology] [info] Name: ETHARP_20.1.7.1_26.topo
+Description: DUT1 CmwV9Device 
+STC TestInstrument
+HOST   LocalHost
+
+link1, DUT1 PORT1, STC PORT1        
+link2, DUT1 PORT2, HOST PORT1
+Picture: ./topos/ETHARP_20.1.7.1_26_20260520143934.png
+Map: HOST <===> LocalHost_42_79_1
+  PORT1 <----> 0002*
+DUT1 <===> DUT1 [10.144.42.2:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+STC <===> TestMaster_42_80 [10.144.42.80]
+  PORT1 <----> GigabitEthernet0/0/10/C*
+
+Alias: 
+[2026-05-20 14:43:18] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231636_42031370 成功！
+[2026-05-20 14:43:19] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 14:43:19] [Device] [info] 设备版本信息:
+[2026-05-20 14:43:19] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 14:43:28] [Step] [info] Index: 1
+Description: 使能snmp-agent trap enable arp active-ack，当设备收到在当前探测周期内无该报文源ip发起arp请求的应答报文时，上报hh3cARPTrapAckStrictCheckAlarm故障告警功能测试
+[2026-05-20 14:43:47] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 01 08 06 00 01 08 00 06 04 00 02 00 00 00 00 00 01 17 00 00 21 ff ff ff ff ff ff 17 00 00 01
+[2026-05-20 14:43:50] [GENERAL] [info] 14:43:50 : WAIT等待 5s...
+[2026-05-20 14:43:57] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapAckStrictCheckAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapAckStrictCheckAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapAckIfName.0: $l3intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapAckSourceIP.0: $ip_addr" $info1 ]==1 failed!
+[2026-05-20 14:43:57] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 14:44:02] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapAckStrictCheckAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapAckStrictCheckAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapAckIfName.0: $l3intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapAckSourceIP.0: $ip_addr" $info1 ]==1 failed!
+[2026-05-20 14:44:02] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 14:44:08] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapAckStrictCheckAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapAckStrictCheckAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapAckIfName.0: $l3intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapAckSourceIP.0: $ip_addr" $info1 ]==1 failed!
+[2026-05-20 14:44:08] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 14:44:13] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapAckStrictCheckAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapAckStrictCheckAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapAckIfName.0: $l3intf(DUT1,PORT1)" $info1 ]==1 &&  [ regexp "hh3cARPTrapAckSourceIP.0: $ip_addr" $info1 ]==1 failed!
+[2026-05-20 14:44:13] [Check] [info] Index: 1.1
+Description: 检查当设备收到在当前探测周期内无该报文源ip发起arp请求的应答报文时，上报hh3cARPTrapAckStrictCheckAlarm告警
+Result: failed
+[2026-05-20 14:44:13] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "info1:$info1"
+[2026-05-20 14:44:13] [GENERAL] [info] 测试调试信息：  info1:<H3C>
+[2026-05-20 14:44:13] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(HOST,PORT1): 145.195.159.4
+l3intf(DUT1,PORT1): GigabitEthernet2/0/0
+info1: <H3C>
+hh3cARPTrapAckStrictCheckAlarmOid: 1.3.6.1.4.1.25506.2.217.2.4.0.1
+ip_addr: 23.0.0.33
+[2026-05-20 14:44:16] [GENERAL] [info] 14:44:16 : WAIT等待 2s...
+[2026-05-20 14:44:17] [GENERAL] [info] 14:44:17 : WAIT等待 5s...
+[2026-05-20 14:44:20] [Check] [info] Index: 1.2
+Description: 配置非严格模式下的arp报文主动确认功能，当设备收到在当前探测周期内无该报文源ip发起arp请求的应答报文时，不上报hh3cARPTrapAckStrictCheckAlarm故障告警
+Result: skip
+[2026-05-20 14:44:22] [Step] [info] Index: 2
+Description: 去使能snmp-agent trap enable arp active-ack，当设备收到在当前探测周期内无该报文源ip发起arp请求的应答报文时，不上报hh3cARPTrapAckStrictCheckAlarm故障告警功能测试
+[2026-05-20 14:44:30] [GENERAL] [info] 14:44:30 : WAIT等待 5s...
+[2026-05-20 14:44:31] [Check] [info] Index: 2.1
+Description: 检查当设备收到在当前探测周期内无该报文源ip发起arp请求的应答报文时，不上报hh3cARPTrapAckStrictCheckAlarm告警
+Result: skip
+[2026-05-20 14:44:33] [GENERAL] [info] 14:44:33 : WAIT等待 5s...
+[2026-05-20 14:44:34] [Check] [info] Index: 2.2
+Description: 配置非严格模式下的arp报文主动确认功能，当设备收到在当前探测周期内无该报文源ip发起arp请求的应答报文时，不上报hh3cARPTrapAckStrictCheckAlarm故障告警
+Result: skip
+[2026-05-20 14:45:04] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:45:04] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:45:04] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 14:45:06] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 14:45:06] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 14:45:06] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 14:45:09] [GENERAL] [info] 
+[2026-05-20 14:45:09] [TestCase] [info] CHECK项执行时间: 16.238s
+[2026-05-20 14:45:09] [TestCase] [info] 测试结论: NG
+[2026-05-20 14:45:09] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 14:45:09] [TestCase] [info] 配置清除: Yes
+[2026-05-20 14:45:09] [TestCase] [info] 资源检查: Yes
+[2026-05-20 14:45:09] [Device] [info] 设备窗口日志:
+[2026-05-20 14:45:09] [Device] [info] DUT1: <a href="DUT1_231636_42031370_20260520144314.log" target="_blank">DUT1_231636_42031370_20260520144314</a><div>&nbsp;</div>
+[2026-05-20 14:45:09] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.1.z.12_1_1_26_20260520144314.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.1.z.12_1_1_26_20260520144314</a><div>&nbsp;</div>
+[2026-05-20 14:45:09] [GENERAL] [info] TestCase End

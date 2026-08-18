@@ -1,0 +1,64 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_002",
+  "description": "Verify OSPFv3 ABR Route Aggregation Cost Setting",
+  "protocol": "OSPFv3",
+  "timestamp": "2026-05-26T17:47:32",
+  "iterations": 3,
+  "final_quality_score": 1.00,
+  "quality_target": 0.90,
+  "status": "PASS",
+  "rounds": [
+    {
+      "round": 1,
+      "quality_score": 1.00,
+      "issues": [
+        "Missing ping_count parameter",
+        "Descriptions could be more detailed with layer context"
+      ],
+      "files": {
+        "yaml": "rounds/yaml_round_1.yaml",
+        "reflection": "rounds/reflection_1.md"
+      }
+    },
+    {
+      "round": 2,
+      "quality_score": 1.00,
+      "improvements": [
+        "Added ping_count parameter",
+        "Enhanced descriptions with Layer 3/4/5 context"
+      ],
+      "files": {
+        "yaml": "rounds/yaml_round_2.yaml",
+        "reflection": "rounds/reflection_2.md"
+      }
+    },
+    {
+      "round": 3,
+      "quality_score": 1.00,
+      "improvements": [
+        "Enhanced task section comments",
+        "Improved description readability"
+      ],
+      "files": {
+        "yaml": "rounds/yaml_round_3.yaml",
+        "reflection": "rounds/reflection_3.md"
+      }
+    }
+  ],
+  "final_output": "test_case.yaml",
+  "cmd_ke_searches": [
+    "ospfv3 abr-summary",
+    "display ospfv3 routing",
+    "display ospfv3 peer",
+    "display ipv6 fib"
+  ],
+  "device_mapping": {
+    "DUT1": "DUT1",
+    "DUT2": "DUT2",
+    "DUT3": "DUT3"
+  },
+  "parameters_count": 16,
+  "tasks_count": 2,
+  "verify_items_count": 4,
+  "teardown_count": 1
+}

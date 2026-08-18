@@ -1,0 +1,84 @@
+{
+  "domain": "路由协议",
+  "source_module": "OSPF配置/配置OSPF基本功能",
+  "example_name": "OSPF基本功能与邻居建立",
+  "description": "验证OSPF进程启动、区域配置和邻居关系建立（2-3步结构）",
+  "reference": "test_json_all/ROUTE/OSPF_RM/OSPF配置.json",
+  "test_case_template": {
+    "id": "TC_OSPF_BASIC_001",
+    "L6_name": [
+      "OSPF基本功能与邻居建立验证"
+    ],
+    "description": "验证OSPF进程启动、区域配置、接口使能OSPF和邻居关系建立",
+    "from_input": "配置OSPF进程，创建区域，在接口上使能OSPF，建立邻居关系",
+    "test_background": {
+      "topology": {
+        "type": "双归组网",
+        "topo_file": "ospf_basic.topo",
+        "devices": [
+          "DUT1",
+          "DUT2"
+        ]
+      },
+      "interface_connectivity": [
+        {
+          "device": "DUT1",
+          "interface": "G1/0/1",
+          "ip": "10.1.1.1/24",
+          "peer_device": "DUT2",
+          "peer_interface": "G1/0/2",
+          "peer_ip": "10.1.1.2/24"
+        }
+      ],
+      "base_config": {
+        "interface_config": "DUT1 G1/0/1: IP地址10.1.1.1/24, UP; DUT2 G1/0/2: IP地址10.1.1.2/24, UP",
+        "ip_forwarding": "DUT1/DUT2: IP转发已启用"
+      }
+    },
+    "steps": [
+      {
+        "action": "步骤1【配置下发】:\n在DUT1和DUT2上配置OSPF\nDUT1命令：\n  system-view\n  ospf 1 router-id 1.1.1.1\n  area 0\n  network 10.1.1.0 0.0.0.255\n  quit\n\nDUT2命令：\n  system-view\n  ospf 1 router-id 2.2.2.2\n  area 0\n  network 10.1.1.0 0.0.0.255\n  quit",
+        "expected": "【步骤1验证】配置已生效验证：\n【表项验证】（1-3个display命令）：\n  1. display ospf 1 brief\n     期望：OSPF进程1已启动\n     期望：Router ID为1.1.1.1（DUT1）或2.2.2.2（DUT2）\n     期望：状态为Running\n\n  2. display ospf 1 interface\n     期望：G1/0/1接口已使能OSPF\n     期望：接口状态为DR或BDR\n     期望：Area ID为0\n\n  3. display interface brief\n     期望：接口状态为UP"
+      },
+      {
+        "action": "步骤2【功能验证】:\n等待OSPF邻居建立，发送流量验证路由学习\n验证点：\n  1. OSPF邻居状态达到Full\n  2. OSPF路由已学习\n  3. 流量可以正常转发\n\n流量配置：\n  从DUT1发送流量到DUT2的loopback地址\n  源IP: 10.1.1.1\n  目的IP: 2.2.2.2（DUT2的Router ID）\n  协议: ICMP（ping）\n  持续发送（FrameRate=100）",
+        "expected": "【步骤2验证】多维度验证（按验证层次实施）：\n【表项验证】：\n  # 第2层：协议状态验证\n  1. display ospf 1 peer\n     期望：存在OSPF邻居\n     期望：邻居Router ID为2.2.2.2（DUT1上查看）\n     期望：邻居状态为Full\n\n  # 第3层：路由验证\n  2. display ospf 1 routing  # 协议路由验证\n     期望：存在OSPF路由条目\n     期望：包含到2.2.2.2/32的路由\n     期望：路由类型为O（OSPF）\n\n  3. display ip routing-table  # 路由验证\n     期望：存在到2.2.2.2/32的路由\n     期望：路由协议为OSPF\n\n  # 第4层：FIB验证\n  4. display fib  # FIB验证\n     期望：路由已下发到FIB\n     期望：FIB下一跳为10.1.1.2\n\n  # 其他验证\n  5. display ospf 1 lsdb\n     期望：存在Router LSA\n     期望：存在Network LSA\n     期望：LSDB同步完成\n\n【流量验证】：\n  6. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n\n  7. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      },
+      {
+        "action": "步骤3【边界测试】:\n测试OSPF邻居建立过程中的接口震荡\n配置：\n  在DUT1上shutdown接口G1/0/1\n  system-view\n  interface gigabitethernet 1/0/1\n  shutdown\n  等待20秒（OSPF Dead超时）\n  undo shutdown\n\n验证OSPF邻居重新建立过程",
+        "expected": "【步骤3验证】接口震荡验证：\n【表项验证】：\n  1. display ospf 1 peer\n     期望：shutdown期间，OSPF邻居状态从Full -> Down -> Init -> Full\n     期望：undo shutdown后，OSPF邻居重新建立\n     期望：最终状态恢复为Full\n\n  2. display ospf 1 interface\n     期望：shutdown期间，接口OSPF状态为Down\n     期望：undo shutdown后，接口OSPF状态恢复为DR Other\n\n【流量验证】：\n【流量验证】：\n  X. 测试仪Port1发包统计（TxRateFrames）\n     期望：发送 >= 100帧\n     源IP: xxx, 目的IP: xxx\n     协议: ICMP/TCP/UDP\n\n  Y. 测试仪Port2收包统计（RxRateFrames）\n     期望：收到 >= 100帧\n     期望：双向流量正常转发，丢包率 < 1%"
+      }
+    ],
+    "verification_dimensions": {
+      "control_plane": [
+        "display ospf 1 brief",
+        "display ospf 1 peer",
+        "display ospf 1 routing",
+        "display ip routing-table",
+        "display fib",
+        "display ospf 1 lsdb"
+      ],
+      "data_plane": [
+        "ICMP ping测试",
+        "流量转发测试",
+        "路由收敛测试"
+      ],
+      "key_points": [
+        "OSPF进程启动成功",
+        "OSPF邻居建立成功（Full状态）",
+        "OSPF路由学习成功",
+        "路由已下发到RIB",
+        "路由已下发到FIB",
+        "流量正常转发",
+        "接口震荡后邻居恢复",
+        "LSDB同步完成"
+      ]
+    },
+    "base_config_principles": [
+      "只包含接口IP地址配置",
+      "只包含OSPF进程和区域配置",
+      "不包含路由策略、路由映射(除非测试)",
+      "最小化配置：接口IP + ospf process + area + network"
+    ]
+  }
+}

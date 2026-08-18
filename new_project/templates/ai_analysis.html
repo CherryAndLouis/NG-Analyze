@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}AI分析 - 测试脚本看板{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>AI失败原因分析</h1>
+    <div class="header-actions">
+        <button class="btn btn-primary" onclick="triggerAIAnalysis()">
+            <span>🤖</span> 分析失败脚本
+        </button>
+        <button class="btn-small" onclick="refreshData()">
+            <span>🔄</span> 刷新
+        </button>
+    </div>
+</div>
+
+<!-- 统计卡片 - 紧凑版 -->
+<div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+    <div style="background: #fff; padding: 10px 15px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 10px;">
+        <span style="color: #666; font-size: 0.9em;">已分析:</span>
+        <span id="total-analyzed" style="font-size: 1.2em; font-weight: bold; color: #333;">-</span>
+    </div>
+    <div style="background: #fff; padding: 10px 15px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 10px;">
+        <span style="color: #666; font-size: 0.9em;">分析中:</span>
+        <span id="analyzing" style="font-size: 1.2em; font-weight: bold; color: #17a2b8;">-</span>
+    </div>
+    <div style="background: #fff; padding: 10px 15px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 10px;">
+        <span style="color: #666; font-size: 0.9em;">平均置信度:</span>
+        <span id="avg-confidence" style="font-size: 1.2em; font-weight: bold; color: #28a745;">-</span>
+    </div>
+    <div style="background: #fff; padding: 10px 15px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 10px;">
+        <span style="color: #666; font-size: 0.9em;">失败类别:</span>
+        <span id="category-count" style="font-size: 1.2em; font-weight: bold; color: #333;">-</span>
+    </div>
+</div>
+
+<!-- 类别统计 - 紧凑版 -->
+<div class="section">
+    <h2 style="margin-bottom: 10px;">失败原因分类</h2>
+    <div id="category-stats" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div class="loading">加载中...</div>
+    </div>
+</div>
+
+<!-- 筛选器 -->
+<div class="filters">
+    <label>
+        失败类别:
+        <select id="category-filter" onchange="loadAnalysisResults()">
+            <option value="">全部</option>
+        </select>
+    </label>
+    <label>
+        分析状态:
+        <select id="status-filter" onchange="loadAnalysisResults()">
+            <option value="">全部</option>
+            <option value="completed">已完成</option>
+            <option value="analyzing">分析中</option>
+            <option value="failed">失败</option>
+        </select>
+    </label>
+</div>
+
+<!-- 分析结果列表 -->
+<div class="section">
+    <h2>分析结果详情</h2>
+    <div id="analysis-results">
+        <div class="loading">加载中...</div>
+    </div>
+</div>
+
+<!-- 分页 -->
+<div class="pagination" id="pagination"></div>
+
+<!-- AI分析对话框 -->
+<div id="ai-analysis-dialog" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="close" onclick="closeAIAnalysisDialog()">&times;</span>
+        <h2>触发AI分析</h2>
+        <div style="margin: 20px 0;">
+            <p style="color: #666; margin-bottom: 15px;">
+                系统将使用智谱AI分析失败脚本，自动识别失败原因并打标签分类
+            </p>
+            <label style="display: block; margin-bottom: 15px;">
+                <strong>分析模式:</strong>
+                <select id="analysis-mode" style="width: 100%; padding: 8px; margin-top: 5px;" onchange="toggleScriptSelector()">
+                    <option value="batch">批量分析</option>
+                    <option value="single">单个脚本测试</option>
+                </select>
+            </label>
+            
+            <!-- 批量分析选项 -->
+            <div id="batch-options" style="display: block;">
+                <label style="display: block; margin-bottom: 15px;">
+                    <strong>分析范围:</strong>
+                    <select id="analysis-scope" style="width: 100%; padding: 8px; margin-top: 5px;">
+                        <option value="unanalyzed" selected>未分析的失败脚本</option>
+                        <option value="all">所有失败脚本（包含已分析，会重新分析）</option>
+                    </select>
+                </label>
+            </div>
+            
+            <!-- 单个脚本选择 -->
+            <div id="single-script-options" style="display: none;">
+                <label style="display: block; margin-bottom: 15px;">
+                    <strong>选择脚本:</strong>
+                    <select id="script-selector" style="width: 100%; padding: 8px; margin-top: 5px;">
+                        <option value="">加载中...</option>
+                    </select>
+                </label>
+            </div>
+            
+            <p style="color: #999; font-size: 0.9em;">
+                注意：AI分析需要一定时间，请耐心等待
+            </p>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button class="btn-small" onclick="closeAIAnalysisDialog()">取消</button>
+            <button class="btn btn-primary" onclick="executeAIAnalysis()">开始分析</button>
+        </div>
+    </div>
+</div>
+
+<!-- 添加训练案例对话框 -->
+<div id="add-case-dialog" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="close" onclick="closeAddCaseDialog()">&times;</span>
+        <h2>添加训练案例</h2>
+        <form id="add-case-form" onsubmit="submitTrainingCase(event)">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">脚本名称:</label>
+                <input type="text" id="case-script-name" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">错误信息:</label>
+                <textarea id="case-error-message" rows="3" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">失败类别:</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <select id="case-category" required style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onchange="toggleCustomCategory()">
+                        <option value="">请选择</option>
+                        <option value="assertion_error">断言失败</option>
+                        <option value="timeout">超时</option>
+                        <option value="connection_error">连接错误</option>
+                        <option value="environment_error">环境问题</option>
+                        <option value="data_error">数据问题</option>
+                        <option value="script_error">脚本错误</option>
+                        <option value="configuration_error">配置错误</option>
+                        <option value="resource_error">资源不足</option>
+                        <option value="unknown">未知错误</option>
+                        <option value="custom">自定义...</option>
+                    </select>
+                </div>
+                <input type="text" id="case-custom-category" placeholder="输入自定义类别（英文，如: network_error）" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; display: none;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">案例描述:</label>
+                <textarea id="case-description" rows="4" required placeholder="用自然语言描述这个案例，例如：这是一个网络连接超时的问题，通常是因为目标设备无法访问或网络配置错误导致的。建议检查网络连接和设备状态。" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+                <small style="color: #666; display: block; margin-top: 5px;">
+                    用自然语言描述失败原因和解决方案，AI会自动理解并学习
+                </small>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="case-use-structured" onchange="toggleCaseStructuredFields()" style="width: auto;">
+                    <span style="font-weight: bold;">使用结构化字段（可选）</span>
+                </label>
+                <small style="color: #666; display: block; margin-top: 5px;">
+                    如果需要更精确的控制，可以分别填写失败原因和修复建议
+                </small>
+            </div>
+            <div id="case-structured-fields" style="display: none;">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">失败原因:</label>
+                    <textarea id="case-reason" rows="2" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">修复建议:</label>
+                    <textarea id="case-suggestion" rows="2" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn-small" onclick="closeAddCaseDialog()">取消</button>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 添加知识库规则对话框 -->
+<div id="add-rule-dialog" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="close" onclick="closeAddRuleDialog()">&times;</span>
+        <h2>添加知识库规则</h2>
+        <form id="add-rule-form" onsubmit="submitKnowledgeRule(event)">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">规则名称:</label>
+                <input type="text" id="rule-name" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">规则类型:</label>
+                <select id="rule-type" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onchange="toggleRuleTypeFields()">
+                    <option value="semantic">语义匹配（推荐）</option>
+                    <option value="keyword">关键词匹配</option>
+                    <option value="pattern">正则表达式</option>
+                </select>
+                <small style="color: #666; display: block; margin-top: 5px;">
+                    <span id="rule-type-hint">使用自然语言描述规则，AI会自动理解并匹配</span>
+                </small>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">失败类别:</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <select id="rule-category" required style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onchange="toggleRuleCustomCategory()">
+                        <option value="">请选择</option>
+                        <option value="assertion_error">断言失败</option>
+                        <option value="timeout">超时</option>
+                        <option value="connection_error">连接错误</option>
+                        <option value="environment_error">环境问题</option>
+                        <option value="data_error">数据问题</option>
+                        <option value="script_error">脚本错误</option>
+                        <option value="configuration_error">配置错误</option>
+                        <option value="resource_error">资源不足</option>
+                        <option value="unknown">未知错误</option>
+                        <option value="custom">自定义...</option>
+                    </select>
+                </div>
+                <input type="text" id="rule-custom-category" placeholder="输入自定义类别（英文，如: network_error）" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; display: none;">
+            </div>
+            <div style="margin-bottom: 15px;" id="rule-pattern-container">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">
+                    <span id="pattern-label">规则描述:</span>
+                </label>
+                <textarea id="rule-pattern" required rows="3" placeholder="用自然语言描述这个规则，例如：当错误信息中提到连接超时、网络不可达或socket错误时，说明是网络连接问题" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+                <small style="color: #666;" id="pattern-hint">用自然语言描述什么情况下应该匹配这个规则</small>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">规则描述:</label>
+                <textarea id="rule-description" rows="2" placeholder="简要说明这个规则的用途" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">示例输入（可选）:</label>
+                <textarea id="rule-example-input" rows="2" placeholder="提供一个典型的错误信息示例，帮助AI更好地理解" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+                <small style="color: #666;">提供一个典型的错误信息示例，帮助提高匹配准确度</small>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">优先级 (0-10):</label>
+                <input type="number" id="rule-priority" value="5" min="0" max="10" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn-small" onclick="closeAddRuleDialog()">取消</button>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/js/ai_analysis.js"></script>
+{% endblock %}

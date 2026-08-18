@@ -1,0 +1,154 @@
+[2026-05-20 14:45:23] [GENERAL] [info] TestCase Begin
+[2026-05-20 14:45:23] [TestCase] [info] Index: 20.1.7.4.1.z.13
+Title: hh3cARPTrapMacMismatchAlarm功能
+Level: 3
+Weight: 1
+Module: ETHARP
+Type: Function
+Design: hh3cARPTrapMacMismatchAlarm功能
+Author: huatingting 27923
+Limitation: CCmwV9
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231636/45543037/ETHARP_20.1.7.1_26.topo/231636/tcl/ETHARP_20.1.7.1.1.z.13_1_1_26.tcl
+[2026-05-20 14:45:23] [Topology] [info] Name: ETHARP_20.1.7.1_26.topo
+Description: DUT1 CmwV9Device 
+STC TestInstrument
+HOST   LocalHost
+
+link1, DUT1 PORT1, STC PORT1        
+link2, DUT1 PORT2, HOST PORT1
+Picture: ./topos/ETHARP_20.1.7.1_26_20260520143934.png
+Map: HOST <===> LocalHost_42_79_1
+  PORT1 <----> 0002*
+DUT1 <===> DUT1 [10.144.42.2:20656]
+  PORT1 <----> GigabitEthernet2/0/0*
+  PORT2 <----> GigabitEthernet2/0/1*
+STC <===> TestMaster_42_80 [10.144.42.80]
+  PORT1 <----> GigabitEthernet0/0/10/C*
+
+Alias: 
+[2026-05-20 14:45:27] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231636_42031370 成功！
+[2026-05-20 14:45:28] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 14:45:28] [Device] [info] 设备版本信息:
+[2026-05-20 14:45:28] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-20 14:45:35] [Step] [info] Index: 1
+Description: 使能snmp-agent trap enable arp mac-mismatch，当设备收到与已配置静态arp的mac地址不一致的arp报文时，上报hh3cARPTrapMacMismatchAlarm故障告警功能测试
+[2026-05-20 14:45:46] [GENERAL] [info] Custom check arguments DUT1 CheckConfig -command "dis arp static" -include "$ip_addr" -checkreturn checkreturn passed!
+[2026-05-20 14:45:46] [Check] [info] Index: 1.1
+Description: 检查配置的arp表项
+Result: passed
+[2026-05-20 14:45:46] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 01 08 06 00 01 08 00 06 04 00 01 00 00 00 00 00 01 17 00 00 21 00 00 00 00 00 00 17 00 00 01
+[2026-05-20 14:45:49] [GENERAL] [info] 14:45:49 : WAIT等待 5s...
+[2026-05-20 14:45:55] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapMacMismatchAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapMacMismatchAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapMacMismatchSlot.0: $slotnum1" $info1 ]==1 &&  [ regexp "hh3cARPTrapMacMismatchIP.0: $ip_addr" $info1 ]==1 && [ regexp "hh3cARPTrapMacMismatchVrf.0: 0" $info1 ]==1 &&  [ regexp "hh3cARPTrapMacMismatchMac.0: $mac" $info1 ]==1 failed!
+[2026-05-20 14:45:55] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-20 14:46:00] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapMacMismatchAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapMacMismatchAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapMacMismatchSlot.0: $slotnum1" $info1 ]==1 &&  [ regexp "hh3cARPTrapMacMismatchIP.0: $ip_addr" $info1 ]==1 && [ regexp "hh3cARPTrapMacMismatchVrf.0: 0" $info1 ]==1 &&  [ regexp "hh3cARPTrapMacMismatchMac.0: $mac" $info1 ]==1 failed!
+[2026-05-20 14:46:00] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-20 14:46:05] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapMacMismatchAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapMacMismatchAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapMacMismatchSlot.0: $slotnum1" $info1 ]==1 &&  [ regexp "hh3cARPTrapMacMismatchIP.0: $ip_addr" $info1 ]==1 && [ regexp "hh3cARPTrapMacMismatchVrf.0: 0" $info1 ]==1 &&  [ regexp "hh3cARPTrapMacMismatchMac.0: $mac" $info1 ]==1 failed!
+[2026-05-20 14:46:05] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-20 14:46:11] [GENERAL] [info] Custom check arguments set info1 [DUT1 GetBuffer]
+            expr [ regexp "hh3cARPTrapMacMismatchAlarm trap<v2> send to: $addr(HOST,PORT1)" $info1 ]==1 && [ regexp "Trap successfully sent" $info1 ]==1 &&  [ regexp "snmpTrapOID.0: $hh3cARPTrapMacMismatchAlarmOid" $info1 ]==1 && [ regexp "hh3cARPTrapMacMismatchSlot.0: $slotnum1" $info1 ]==1 &&  [ regexp "hh3cARPTrapMacMismatchIP.0: $ip_addr" $info1 ]==1 && [ regexp "hh3cARPTrapMacMismatchVrf.0: 0" $info1 ]==1 &&  [ regexp "hh3cARPTrapMacMismatchMac.0: $mac" $info1 ]==1 failed!
+[2026-05-20 14:46:11] [Check] [info] Index: 1.2
+Description: 当设备收到与已配置静态arp的mac地址不一致的arp报文时，上报hh3cARPTrapMacMismatchAlarm告警
+Result: failed
+[2026-05-20 14:46:11] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "info1:$info1"
+[2026-05-20 14:46:11] [GENERAL] [info] 测试调试信息：  info1:<H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]arp static 23.0.0.33 0055-0005-0005
+
+[H3C]
+
+[H3C]dis arp static
+
+  Type: S-Static   D-Dynamic   O-Openflow   R-Rule   M-Multiport  I-Invalid
+
+IP address      MAC address    VLAN/VSI name Interface                Aging Type
+
+23.0.0.33       0055-0005-0005 --            --                       --    S   
+
+[H3C]
+[2026-05-20 14:46:11] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(HOST,PORT1): 145.195.159.4
+info1: <H3C>
+
+<H3C>system-view
+
+System View: return to User View with Ctrl+Z.
+
+[H3C]
+
+[H3C]arp static 23.0.0.33 0055-0005-0005
+
+[H3C]
+
+[H3C]dis arp static
+
+  Type: S-Static   D-Dynamic   O-Openflow   R-Rule   M-Multiport  I-Invalid
+
+IP address      MAC address    VLAN/VSI name Interface                Aging Type
+
+23.0.0.33       0055-0005-0005 --            --                       --    S   
+
+[H3C]
+hh3cARPTrapMacMismatchAlarmOid: 1.3.6.1.4.1.25506.2.217.2.11.0.1
+slotnum1: 2
+ip_addr: 23.0.0.33
+mac: 0055-0005-0005
+[2026-05-20 14:46:11] [Step] [info] Index: 2
+Description: 使能snmp-agent trap enable arp mac-mismatch，当设备收到与已配置静态arp的mac地址一致的arp报文时，上报hh3cARPTrapMacMismatchResume故障告警功能测试
+[2026-05-20 14:46:12] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 55 00 05 00 05 08 06 00 01 08 00 06 04 00 01 00 55 00 05 00 05 17 00 00 21 00 00 00 00 00 00 17 00 00 01
+[2026-05-20 14:46:14] [GENERAL] [info] 14:46:14 : WAIT等待 5s...
+[2026-05-20 14:46:16] [Check] [info] Index: 2.1
+Description: 当设备收到与已配置静态arp的mac地址一致的arp报文时，上报hh3cARPTrapMacMismatchResume恢复告警
+Result: skip
+[2026-05-20 14:46:18] [Step] [info] Index: 3
+Description: 去使能snmp-agent trap enable arp active-ack，当设备收到在当前探测周期内无该报文源ip发起arp请求的应答报文时，不上报hh3cARPTrapMacMismatchAlarm故障告警功能测试
+[2026-05-20 14:46:26] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 01 08 06 00 01 08 00 06 04 00 01 00 00 00 00 00 01 17 00 00 21 00 00 00 00 00 00 17 00 00 01
+[2026-05-20 14:46:28] [GENERAL] [info] 14:46:28 : WAIT等待 5s...
+[2026-05-20 14:46:30] [Check] [info] Index: 3.1
+Description: 检查当设备收到在当前探测周期内无该报文源ip发起arp请求的应答报文时，不上报hh3cARPTrapMacMismatchAlarm告警
+Result: skip
+[2026-05-20 14:46:31] [GENERAL] [info] 14:46:31 : WAIT等待 5s...
+[2026-05-20 14:46:33] [Check] [info] Index: 3.2
+Description: 配置非严格模式下的arp报文主动确认功能，当设备收到在当前探测周期内无该报文源ip发起arp请求的应答报文时，不上报hh3cARPTrapMacMismatchAlarm故障告警
+Result: skip
+[2026-05-20 14:46:33] [Step] [info] Index: 4
+Description: 去使能snmp-agent trap enable arp mac-mismatch，当设备收到与已配置静态arp的mac地址一致的arp报文时，不上报hh3cARPTrapMacMismatchResume故障告警功能测试
+[2026-05-20 14:46:33] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 55 00 05 00 05 08 06 00 01 08 00 06 04 00 01 00 55 00 05 00 05 17 00 00 21 00 00 00 00 00 00 17 00 00 01
+[2026-05-20 14:46:35] [GENERAL] [info] 14:46:35 : WAIT等待 5s...
+[2026-05-20 14:46:37] [Check] [info] Index: 4.1
+Description: 当设备收到与已配置静态arp的mac地址一致的arp报文时，不上报hh3cARPTrapMacMismatchAlarm告警
+Result: skip
+[2026-05-20 14:47:07] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:47:07] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 14:47:07] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 14:47:08] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 14:47:08] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 14:47:08] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 14:47:11] [GENERAL] [info] 
+[2026-05-20 14:47:11] [TestCase] [info] CHECK项执行时间: 15.737s
+[2026-05-20 14:47:11] [TestCase] [info] 测试结论: NG
+[2026-05-20 14:47:11] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-20 14:47:11] [TestCase] [info] 配置清除: Yes
+[2026-05-20 14:47:11] [TestCase] [info] 资源检查: Yes
+[2026-05-20 14:47:11] [Device] [info] 设备窗口日志:
+[2026-05-20 14:47:11] [Device] [info] DUT1: <a href="DUT1_231636_42031370_20260520144523.log" target="_blank">DUT1_231636_42031370_20260520144523</a><div>&nbsp;</div>
+[2026-05-20 14:47:11] [TestInstrument] [info] TestMaster: <a href="TestMaster_ETHARP_20.1.7.1.1.z.13_1_1_26_20260520144523.xml" target="_blank">TestMaster_ETHARP_20.1.7.1.1.z.13_1_1_26_20260520144523</a><div>&nbsp;</div>
+[2026-05-20 14:47:11] [GENERAL] [info] TestCase End

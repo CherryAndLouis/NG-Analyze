@@ -1,0 +1,122 @@
+[2026-05-21 02:51:22] [GENERAL] [info] TestCase Begin
+[2026-05-21 02:51:22] [TestCase] [info] Index: 20.1.12.9.2.8,20.1.12.9.2.9
+Title: 验证Tracert能够指使用主机域名Tracert远端主机.
+Level: 3
+Weight: 1
+Module: Tracert
+Type: Function
+Design: 从DUT A上Tracert远端节点
+Author: haopei 2011.08.12
+Limitation: CCmwV7
+Version: 1.1.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/e4a9ba23/Tracert_20.1.12.9_1.topo/231684/30.1.12.9_Tracert/Tracert_20.1.12.9.2.2_merge_1.tcl
+[2026-05-21 02:51:22] [Topology] [info] Name: Tracert_20.1.12.9_1.topo
+Description: DUT1	CmwV9Device
+
+	DUT2 	CmwV9Device
+
+	DUT3 	CmwV9Device
+
+link1, 	DUT1 PORT1 , DUT2 PORT1           
+link2, 	DUT2 PORT2 , DUT3 PORT2
+Picture: ./topos/Tracert_20.1.12.9_1_20260521024141.png
+Map: DUT1 <===> DUT1 [10.144.42.187:20560]
+  PORT1 <----> Ten-GigabitEthernet2/0/6*
+DUT2 <===> DUT4 [10.144.42.187:20544]
+  PORT1 <----> Ten-GigabitEthernet2/0/1*
+  PORT2 <----> Ten-GigabitEthernet2/0/4*
+DUT3 <===> DUT2 [10.144.42.187:20576]
+  PORT2 <----> Ten-GigabitEthernet2/0/6*
+
+Alias: 
+[2026-05-21 02:51:25] [Device] [info] DUT3 ( DUT2 ) : 登录设备 DUT2_231684_42043956 成功！
+[2026-05-21 02:51:27] [Device] [info] DUT3 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal3 初始化！
+[2026-05-21 02:51:30] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42043956 成功！
+[2026-05-21 02:51:32] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal2 初始化！
+[2026-05-21 02:51:35] [Device] [info] DUT2 ( DUT4 ) : 登录设备 DUT4_231684_42043956 成功！
+[2026-05-21 02:51:36] [Device] [info] DUT2 ( DUT4 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 02:51:36] [Device] [info] 设备版本信息:
+[2026-05-21 02:51:36] [Device] [info] DUT3: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 02:51:47] [Step] [info] Index: 1
+Description: 在DUTA上，配置DUTB主机名和对应的IPv4地址,在DUTA上使用DUTB的主机名Tracert DUTB，得结果1
+[2026-05-21 02:51:50] [GENERAL] [info] Custom check arguments expr [lsearch $traceIP [lindex $routelist $i]] >= 0 passed!
+[2026-05-21 02:51:50] [Check] [info] Index: 1.1
+Description: tracert显示每一跳路由
+Result: passed
+[2026-05-21 02:51:50] [GENERAL] [info] Custom check arguments expr [lsearch $traceIP [lindex $routelist $i]] >= 0 passed!
+[2026-05-21 02:51:50] [Check] [info] Index: 1.2
+Description: tracert显示每一跳路由
+Result: passed
+[2026-05-21 02:52:00] [GENERAL] [info] Custom check arguments set getinfo [DUT1 GetBuffer]
+	expr [regexp $addr(DUT3,PORT2) $getinfo] == 1 passed!
+[2026-05-21 02:52:00] [Check] [info] Index: 1.3
+Description: 检查UDP包中主机名被换成对应IP地址
+Result: passed
+[2026-05-21 02:52:00] [Step] [info] Index: 2
+Description: 删除从DUT3到DUT1的路由，DUT1 Tracert DUT3，从第二跳开始请求超时，直至发送30次退出
+[2026-05-21 02:55:02] [GENERAL] [info] Custom check arguments #DUT1 tracert到DUT4，指定源地址为PORT1地址
+	set tracert_res [DUT1 executeTracert -source $addr(DUT1,PORT1) -timeout 1000 -timeout 1000 -target $addr(DUT3,PORT2)  -index index -traceIP traceIP -tryTimes tryTimes]
+	expr $tracert_res == -1 && [llength $index] == 1 && [string equal $traceIP $addr(DUT2,PORT1)]  && $tryTimes == 30 passed!
+[2026-05-21 02:55:02] [Check] [info] Index: 2.1
+Description: 检查只进行了一跳,检查只有下一跳路由
+Result: passed
+[2026-05-21 02:55:03] [Step] [info] Index: 3
+Description: 配置DUT3到DUT1的路由,但是没有从DUT1到DUT3的路由,DUT1上Tracert DUT3，DUT1上调试信息提示目标网络不可达
+[2026-05-21 02:55:04] [GENERAL] [info] Custom check arguments expr [DUT1 removeStaticRoute -dstIP $addr(DUT3,PORT2) -dstMask $masklen(DUT3,PORT2) -nextHopIP $addr(DUT2,PORT1)]==1 passed!
+[2026-05-21 02:55:04] [Check] [info] Index: 3.1
+Description: 由于等待时间较长，删除静态路由命令概率性下发失败，增加检查项进行优化
+Result: passed
+[2026-05-21 02:56:26] [GENERAL] [info] Custom check arguments set tracert_res [DUT1 executeTracert -maxTTL 5 -target $addr(DUT3,PORT2) -index index]
+	expr $tracert_res == -1 && [llength $index] == 0 failed!
+[2026-05-21 02:56:26] [Check] [info] Index: 3.2
+Description: tracert失败
+Result: failed
+[2026-05-21 02:56:26] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "tracert_res:$tracert_res, index:$index, traceIP:$traceIP, tryTimes:$tryTimes"
+[2026-05-21 02:56:26] [GENERAL] [info] 测试调试信息：  tracert_res:-1, index:4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295, traceIP:200.238.0.1, tryTimes:30
+[2026-05-21 02:56:26] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+addr(DUT3,PORT2): 218.61.128.132
+tracert_res: -1
+index: 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295 4294967295
+[2026-05-21 02:56:26] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: , screen: <H3C>} {::DUT1 cmd: , screen: <H3C>}
+[2026-05-21 02:56:46] [Check] [info] Index: 3.3
+Description: DUT1上调试信息显示不可达
+Result: skip
+[2026-05-21 02:57:13] [GENERAL] [info] 逻辑设备 DUT3 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:13] [GENERAL] [info] 逻辑设备 DUT3 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:13] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:57:15] [GENERAL] [info] 逻辑设备 DUT3 kernel信息无变化，通过检查。
+[2026-05-21 02:57:15] [GENERAL] [info] 逻辑设备 DUT3 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:57:15] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:57:19] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:19] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:19] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:57:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 02:57:20] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:57:20] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:57:24] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:24] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 02:57:24] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 02:57:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 02:57:25] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 02:57:25] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 02:57:34] [GENERAL] [info] 
+[2026-05-21 02:57:34] [TestCase] [info] CHECK项执行时间: 262.41s
+[2026-05-21 02:57:34] [TestCase] [info] 测试结论: NG
+[2026-05-21 02:57:34] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 02:57:34] [TestCase] [info] 配置清除: Yes
+[2026-05-21 02:57:34] [TestCase] [info] 资源检查: Yes
+[2026-05-21 02:57:34] [Device] [info] 设备窗口日志:
+[2026-05-21 02:57:34] [Device] [info] DUT3: <a href="DUT2_231684_42043956_20260521025122.log" target="_blank">DUT2_231684_42043956_20260521025122</a><div>&nbsp;</div>
+DUT1: <a href="DUT1_231684_42043956_20260521025127.log" target="_blank">DUT1_231684_42043956_20260521025127</a><div>&nbsp;</div>
+DUT2: <a href="DUT4_231684_42043956_20260521025132.log" target="_blank">DUT4_231684_42043956_20260521025132</a><div>&nbsp;</div>
+[2026-05-21 02:57:34] [TestInstrument] [info] TestMaster: <a href="TestMaster_Tracert_20.1.12.9.2.2_merge_1_20260521025122.xml" target="_blank">TestMaster_Tracert_20.1.12.9.2.2_merge_1_20260521025122</a><div>&nbsp;</div>
+[2026-05-21 02:57:34] [GENERAL] [info] TestCase End

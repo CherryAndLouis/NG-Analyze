@@ -1,0 +1,316 @@
+[2026-05-20 22:49:51] [GENERAL] [info] TestCase Begin
+[2026-05-20 22:49:51] [TestCase] [info] Index: T127_P99493,T127_P99498
+Title: 测试SuperVlan的显示信息
+Level: 2
+Weight: 2
+Module: SuperVlan
+Type: function
+Design: 
+                1、SuperVlan_20.1.3.11.2.1_1_1_2.tcl
+                2、SuperVlan_20.1.3.11.2.2_1_1_1.tcl
+				3、SuperVlan_20.1.3.11.2.3_1_1_1.tcl
+				4、SuperVlan_20.1.3.11.2.4_1_1_1.tcl
+				5、SuperVlan_20.1.3.11.4.2_1_1_2.tcl
+				6、SuperVlan_20.1.3.11.2.5_1_1_3.tcl
+               
+Author: zhengyuan KF3731 2013-04-15 modified by kangziyi 23571 modified by wangyi 06391
+Limitation: CmwV7Device
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231681/842a32c1/SuperVlan_20.1.3.11_1.topo/231681/30.1.3.11_SuperVlan/SuperVlan_20.1.3.11.merge1_1.tcl
+[2026-05-20 22:49:51] [GENERAL] [info] Cannot find diagnosis file for current module "common",
+which is "/common.dwf"!
+[2026-05-20 22:49:51] [GENERAL] [info] Cannot find diagnosis file for current module "exception",
+which is "/exception.dwf"!
+[2026-05-20 22:49:51] [GENERAL] [info] Cannot find diagnosis file for current module "SuperVlan",
+which is "/supervlan.dwf"!
+[2026-05-20 22:49:52] [GENERAL] [info] ####################### 逻辑拓扑分析结果 #####################
+[2026-05-20 22:49:52] [GENERAL] [info] 逻辑设备列表
+SMB DUT1
+[2026-05-20 22:49:52] [GENERAL] [info] 逻辑设备类型列表
+SMB TestInstrument DUT1 CmwDevice
+[2026-05-20 22:49:52] [GENERAL] [info] 逻辑连接设备列表
+SMB DUT1
+[2026-05-20 22:49:52] [GENERAL] [info] 逻辑连接设备接口列表
+SMB {toP1 toP2 toP3} DUT1 {PORT3 PORT1 PORT2}
+[2026-05-20 22:49:52] [GENERAL] [info] 逻辑连接接口地址列表
+SMB {toP1 {} toP2 {} toP3 {}} DUT1 {PORT1 {} PORT2 {} PORT3 {}}
+[2026-05-20 22:49:52] [GENERAL] [info] 逻辑连接列表
+0 {DUT1 PORT1 SMB toP1} 1 {DUT1 PORT2 SMB toP2} 2 {DUT1 PORT3 SMB toP3}
+[2026-05-20 22:49:52] [GENERAL] [info] 逻辑连接名称列表
+0 Link1 1 Link2 2 Link3
+[2026-05-20 22:49:52] [GENERAL] [info] 逻辑连接限制列表
+0 {} 1 {} 2 {}
+[2026-05-20 22:49:52] [GENERAL] [info] TestCase map limit Device: ""
+[2026-05-20 22:49:52] [GENERAL] [info] TestCase map limit DeviceType: ""
+[2026-05-20 22:49:52] [GENERAL] [info] TestCase map limit DeviceMode: ""
+[2026-05-20 22:49:52] [GENERAL] [info] TestCase map limit IntfType: "{DUT1 PORT1 Ethernet(L2)} {DUT1 PORT2 Ethernet(L2)} {DUT1 PORT3 Ethernet(L2)}"
+[2026-05-20 22:49:52] [GENERAL] [info] TestCase map limit IntfEncap: ""
+[2026-05-20 22:49:52] [GENERAL] [info] TestCase map automatically matching......
+[2026-05-20 22:49:52] [GENERAL] [info] topo_find calling......
+[2026-05-20 22:49:52] [GENERAL] [info] topo_find called!
+[2026-05-20 22:49:52] [GENERAL] [info] TestCase map have automatically matched!
+[2026-05-20 22:49:53] [GENERAL] [info] 完成转换拓扑信息为图片格式！
+[2026-05-20 22:49:53] [Topology] [info] Name: SuperVlan_20.1.3.11_1
+Description: DUT1 CmwDevice
+SMB TestInstrument
+Link1, DUT1 PORT1, SMB toP1
+Link2, DUT1 PORT2, SMB toP2
+Link3, DUT1 PORT3, SMB toP3
+Picture: ./topos/SuperVlan_20.1.3_20260520224952.png
+Map: SMB <===> TM_186_215 [10.141.186.215]
+  toP1 <----> GigabitEthernet0/0/5/C
+  toP2 <----> GigabitEthernet0/0/10/C
+  toP3 <----> GigabitEthernet0/0/4/C
+DUT1 <===> DUT1 [10.141.186.19:20528]
+  PORT1 <----> GigabitEthernet2/0/0
+  PORT2 <----> GigabitEthernet2/0/1
+  PORT3 <----> GigabitEthernet2/0/2
+
+Alias: 
+[2026-05-20 22:49:53] [GENERAL] [info] Initializing device "DUT1" ......
+[2026-05-20 22:49:57] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231681_42041623 成功！
+[2026-05-20 22:49:58] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-20 22:49:58] [GENERAL] [info] IP address of logic interface "PORT3" of device "DUT1" has configured as "146.82.217.1/16 2003:32EF::1/64"
+[2026-05-20 22:49:58] [GENERAL] [info] IP address of logic interface "PORT1" of device "DUT1" has configured as "20.209.113.1/16 2003:C84E::1/64"
+[2026-05-20 22:49:58] [GENERAL] [info] IP address of logic interface "PORT2" of device "DUT1" has configured as "143.4.90.3/16 2003:7C2F::3/64"
+[2026-05-20 22:50:15] [GENERAL] [info] Device "DUT1" has been initialized!
+[2026-05-20 22:50:15] [GENERAL] [info] Initializing TestMaster device "SMB" ......
+[2026-05-20 22:50:15] [GENERAL] [info] IP address of logic interface "toP1" of device "SMB" has configured as "20.209.113.2/16 2003:C84E::2/64"
+[2026-05-20 22:50:15] [GENERAL] [info] IP address of logic interface "toP2" of device "SMB" has configured as "143.4.90.4/16 2003:7C2F::4/64"
+[2026-05-20 22:50:15] [GENERAL] [info] IP address of logic interface "toP3" of device "SMB" has configured as "146.82.217.6/16 2003:32EF::6/64"
+[2026-05-20 22:50:15] [GENERAL] [info] TestMaster device "SMB" has been initialized!
+[2026-05-20 22:50:15] [Device] [info] 设备版本信息:
+[2026-05-20 22:50:15] [Device] [info] DUT1: 平台版本:V900R001B98D001
+产品版本:V900R001B98D001
+[2026-05-20 22:50:26] [Step] [info] Index: 1
+Description: 配置vlanID1为supervlan，查看该supervlan下全部subvlan，预期结果为空
+[2026-05-20 22:50:29] [GENERAL] [info] Custom check arguments DUT1 getSuperVlanInfo -superVlan $vlanID3 -subVlan subvlan
+      expr [string length $subvlan] == 0 passed!
+[2026-05-20 22:50:29] [Check] [info] Index: 1.1
+Description: 检查未配置subvlan的supervlan下的所有Subvlan，预期结果查不到
+Result: passed
+[2026-05-20 22:50:29] [Step] [info] Index: 2
+Description: 配置vlanID3为supervlan，subvlan为3，查看该supervlan下全部subvlan，预期结果为vlanID2
+[2026-05-20 22:50:33] [GENERAL] [info] Custom check arguments DUT1 getSuperVlanInfo -superVlan $vlanID3 -subVlan subvlan
+      expr [string equal $vlanID2 $subvlan] == 1 passed!
+[2026-05-20 22:50:33] [Check] [info] Index: 2.1
+Description: 检查已配置subvlan的supervlan下全部subvlan，预期结果为vlanID2
+Result: passed
+[2026-05-20 22:50:33] [Step] [info] Index: 3
+Description: 按照错误的索引查supervlan的信息，预期结果不可以查到
+[2026-05-20 22:50:34] [GENERAL] [info] Custom check arguments #增加了errcode当出现提示此vlan不是supervlan的时候就返回errcode值-1
+      DUT1 getSuperVlanInfo -superVlan $vlanID1 -subVlan subvlan -errCode temp
+      expr $temp == -1 passed!
+[2026-05-20 22:50:34] [Check] [info] Index: 3.1
+Description: 按照错误的索引查supervlan的信息，预期结果不可以查到，提示此vlan不是supervlan
+Result: passed
+[2026-05-20 22:50:39] [Step] [info] Index: 4
+Description: 创建supervlan的虚接口，查supervlan下的subvlan信息，查本地代理ARP状态，预期结果显示proxy-arp是disable的
+[2026-05-20 22:50:41] [GENERAL] [info] Custom check arguments DUT1 getSuperVlanInfo -superVlan $vlanID3 -subVlan subvlan
+      expr [string equal $vlanID2 $subvlan] == 1 passed!
+[2026-05-20 22:50:41] [Check] [info] Index: 4.1
+Description: 查supervlan下的subvlan信息，预期结果正确
+Result: passed
+[2026-05-20 22:50:42] [GENERAL] [info] Custom check arguments #查看arpstate存放代理ARP的状态
+      DUT1 getProxyArpInfo -intf $vlanID3 -state arpstate
+      expr [string match $arpstate disabled] == 1 passed!
+[2026-05-20 22:50:42] [Check] [info] Index: 4.2
+Description: 在supervlan虚接口模式下去使能proxy-arp功能，检查proxy-arp状态
+Result: passed
+[2026-05-20 22:50:42] [Step] [info] Index: 5
+Description: 在supervlan虚接口模式下使能proxy-arp功能，查supervlan下的subvlan信息，查本地代理ARP状态，预期结果显示proxy-arp是enable的
+[2026-05-20 22:50:46] [GENERAL] [info] Custom check arguments DUT1 getSuperVlanInfo -superVlan $vlanID3 -subVlan subvlan
+      expr [string equal $vlanID2 $subvlan] == 1 passed!
+[2026-05-20 22:50:46] [Check] [info] Index: 5.1
+Description: 查supervlan下的subvlan信息，预期结果正确
+Result: passed
+[2026-05-20 22:50:46] [GENERAL] [info] Custom check arguments DUT1 getProxyArpInfo -intf $vlanID3 -state arpstate
+      expr [string match $arpstate enabled] == 1 passed!
+[2026-05-20 22:50:46] [Check] [info] Index: 5.2
+Description: 在supervlan虚接口模式下使能proxy-arp功能，检查proxy-arp状态
+Result: passed
+[2026-05-20 22:50:49] [Step] [info] Index: 6
+Description: SMB1发送广播报文，SMB2、SMB3侦听
+[2026-05-20 22:50:49] [CTestInstrumentPort] [info] Set packet of frame:
+	ff ff ff ff ff ff 00 00 00 00 00 01 08 00 45 00 00 2e 00 00 00 00 40 01 e9 77 50 59 7e f8 de b8 e3 4d 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 22:50:56] [GENERAL] [info] Custom check arguments #获取接收到Trig报文的数量,num2为SMB2抓到的报文数
+     SMB.toP2 GetPortInfo -RcvTrig num2
+     expr $num2 == 10 passed!
+[2026-05-20 22:50:56] [Check] [info] Index: 6.1
+Description: 检查SMB2捕获的报文数，预期为10
+Result: passed
+[2026-05-20 22:50:56] [GENERAL] [info] 22:50:56 : WAIT等待 5s...
+[2026-05-20 22:51:01] [GENERAL] [info] Custom check arguments #获取接收到Trig报文的数量,num3为SMB3抓到的报文数
+     SMB.toP3 GetPortInfo -RcvTrig num3
+     expr $num3 == 0 passed!
+[2026-05-20 22:51:01] [Check] [info] Index: 6.2
+Description: 检查SMB3捕获的报文数，预期为0
+Result: passed
+[2026-05-20 22:51:01] [Step] [info] Index: 7
+Description: SMB1发送单播报文给不同subvlan的SMB3，去使能了本地代理ARP
+[2026-05-20 22:51:09] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 01 08 06 00 01 08 00 06 04 00 01 00 00 00 00 00 01 01 a8 c0 01 00 00 00 00 00 00 01 a8 c0 03
+[2026-05-20 22:51:11] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 03 08 06 00 01 08 00 06 04 00 01 00 00 00 00 00 03 01 a8 c0 03 00 00 00 00 00 00 01 a8 c0 02
+[2026-05-20 22:51:16] [GENERAL] [info] 22:51:16 : WAIT等待 5s...
+[2026-05-20 22:51:30] [GENERAL] [info] Custom check arguments #清除SMB1端口计数
+     SMB.toP1 Clear
+
+     #SMB1开始发包
+     SMB.toP1 Run
+     SMB.toP3 Run
+
+     #等待一段时间
+     <WAIT> $waitTime
+
+     #停止发包
+     SMB.toP1 Stop
+     SMB.toP3 Stop
+     SMB.toP1 WaitFor_TxStop
+     SMB.toP3 WaitFor_TxStop     
+
+     #停止报文捕获，trigPkt1是SMB1抓到的ARP应答数
+     SMB.toP1 GetPortInfo -RcvTrig  trigPkt1
+     expr $trigPkt1 == 0 passed!
+[2026-05-20 22:51:30] [Check] [info] Index: 7.1
+Description: SMB1不能收到supervlan接口回应的代理ARP应答
+Result: passed
+[2026-05-20 22:51:30] [CTestInstrumentPort] [info] Set packet of frame:
+	00 de d5 ba 67 47 00 00 00 00 00 01 08 00 45 00 00 42 00 00 00 00 40 11 f7 56 01 a8 c0 01 01 a8 c0 03 17 70 1b 58 00 08 49 c1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 22:51:33] [GENERAL] [info] 22:51:33 : WAIT等待 5s...
+[2026-05-20 22:51:43] [GENERAL] [info] 22:51:43 : WAIT等待 5s...
+[2026-05-20 22:51:53] [GENERAL] [info] Custom check arguments #清除SMB3端口计数
+     SMB.toP3 Clear
+	  
+     #SMB1开始发包
+     SMB.toP1 Run
+
+     #等待一段时间
+     <WAIT> $waitTime
+
+     #停止发包
+     SMB.toP1 Stop
+     SMB.toP1 WaitFor_TxStop
+
+     SaveConfigAsXML "D:/0604.xml"
+
+     #停止报文捕获，trigPkt3是SMB3抓到的三层报文数    
+     SMB.toP3 GetPortInfo -RcvTrig  trigPkt3  
+     expr $trigPkt3 == 10 failed!
+[2026-05-20 22:51:53] [GENERAL] [info] 等待10 秒后,进行第1 次重复检查
+[2026-05-20 22:52:04] [GENERAL] [info] 22:52:04 : WAIT等待 5s...
+[2026-05-20 22:52:13] [GENERAL] [info] Custom check arguments #清除SMB3端口计数
+     SMB.toP3 Clear
+	  
+     #SMB1开始发包
+     SMB.toP1 Run
+
+     #等待一段时间
+     <WAIT> $waitTime
+
+     #停止发包
+     SMB.toP1 Stop
+     SMB.toP1 WaitFor_TxStop
+
+     SaveConfigAsXML "D:/0604.xml"
+
+     #停止报文捕获，trigPkt3是SMB3抓到的三层报文数    
+     SMB.toP3 GetPortInfo -RcvTrig  trigPkt3  
+     expr $trigPkt3 == 10 failed!
+[2026-05-20 22:52:13] [GENERAL] [info] 等待10 秒后,进行第2 次重复检查
+[2026-05-20 22:52:24] [GENERAL] [info] 22:52:24 : WAIT等待 5s...
+[2026-05-20 22:52:34] [GENERAL] [info] Custom check arguments #清除SMB3端口计数
+     SMB.toP3 Clear
+	  
+     #SMB1开始发包
+     SMB.toP1 Run
+
+     #等待一段时间
+     <WAIT> $waitTime
+
+     #停止发包
+     SMB.toP1 Stop
+     SMB.toP1 WaitFor_TxStop
+
+     SaveConfigAsXML "D:/0604.xml"
+
+     #停止报文捕获，trigPkt3是SMB3抓到的三层报文数    
+     SMB.toP3 GetPortInfo -RcvTrig  trigPkt3  
+     expr $trigPkt3 == 10 failed!
+[2026-05-20 22:52:34] [GENERAL] [info] 等待10 秒后,进行第3 次重复检查
+[2026-05-20 22:52:45] [GENERAL] [info] 22:52:45 : WAIT等待 5s...
+[2026-05-20 22:52:54] [GENERAL] [info] Custom check arguments #清除SMB3端口计数
+     SMB.toP3 Clear
+	  
+     #SMB1开始发包
+     SMB.toP1 Run
+
+     #等待一段时间
+     <WAIT> $waitTime
+
+     #停止发包
+     SMB.toP1 Stop
+     SMB.toP1 WaitFor_TxStop
+
+     SaveConfigAsXML "D:/0604.xml"
+
+     #停止报文捕获，trigPkt3是SMB3抓到的三层报文数    
+     SMB.toP3 GetPortInfo -RcvTrig  trigPkt3  
+     expr $trigPkt3 == 10 failed!
+[2026-05-20 22:52:54] [Check] [info] Index: 7.2
+Description: 三层流是否可以互通，预期结果可以
+Result: failed
+[2026-05-20 22:52:54] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "发送三层流出现问题，收到的报文个数为$trigPkt3"
+[2026-05-20 22:52:54] [GENERAL] [info] 测试调试信息：  发送三层流出现问题，收到的报文个数为0
+[2026-05-20 22:52:54] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+waitTime: 5
+trigPkt3: 0
+[2026-05-20 22:52:54] [Step] [info] Index: 8
+Description: SMB1发送单播报文给不同subvlan的SMB3，使能了本地代理ARP
+[2026-05-20 22:52:56] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 01 08 06 00 01 08 00 06 04 00 01 00 00 00 00 00 01 01 a8 c0 01 00 00 00 00 00 00 01 a8 c0 03
+[2026-05-20 22:52:58] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 03 08 06 00 01 08 00 06 04 00 01 00 00 00 00 00 03 01 a8 c0 03 00 00 00 00 00 00 01 a8 c0 02
+[2026-05-20 22:53:01] [Check] [info] Index: 8.1
+Description: 使能本地代理ARP,SMB1收到supervlan接口回应的代理ARP应答
+Result: skip
+[2026-05-20 22:53:02] [CTestInstrumentPort] [info] Set packet of frame:
+	00 de d5 ba 67 47 00 00 00 00 00 01 08 00 45 00 00 42 00 00 00 00 40 11 f7 56 01 a8 c0 01 01 a8 c0 03 17 70 1b 58 00 08 49 c1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[2026-05-20 22:53:05] [GENERAL] [info] 22:53:05 : WAIT等待 5s...
+[2026-05-20 22:53:09] [Check] [info] Index: 8.2
+Description: 三层流是否可以互通，预期结果可以
+Result: skip
+[2026-05-20 22:53:17] [Step] [info] Index: 9
+Description: SMB1发送单播报文给不同supervlan下的subvlan内的SMB3
+[2026-05-20 22:53:18] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 01 08 06 00 01 08 00 06 04 00 01 00 00 00 00 00 01 01 a8 c0 01 00 00 00 00 00 00 01 a8 c0 03
+[2026-05-20 22:53:19] [CTestInstrumentPort] [info] Set packet of arp:
+	ff ff ff ff ff ff 00 00 00 00 00 03 08 06 00 01 08 00 06 04 00 01 00 00 00 00 00 03 01 a8 c0 03 00 00 00 00 00 00 01 a8 c0 02
+[2026-05-20 22:53:22] [Check] [info] Index: 9.1
+Description: SMB1能收到supervlan接口回应的ARP应答
+Result: skip
+[2026-05-20 22:53:37] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo interface Vlan3002
+[2026-05-20 22:53:37] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntf >> Command has been executed failed !
+[2026-05-20 22:53:38] [Device] [warning] DUT1 ( DUT1 ) : 设备无法识别的命令：[H3C]undo interface vlan3003
+[2026-05-20 22:53:38] [Device] [warning] DUT1 ( DUT1 ) : CCmwDevice::removeIntf >> Command has been executed failed !
+[2026-05-20 22:53:56] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:53:56] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-20 22:53:56] [GENERAL] [info] 未设置检查单板状态
+[2026-05-20 22:53:57] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-20 22:53:57] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-20 22:53:57] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-20 22:54:00] [GENERAL] [info] 
+[2026-05-20 22:54:00] [TestCase] [info] CHECK项执行时间: 94.728s
+[2026-05-20 22:54:00] [TestCase] [info] 测试结论: NG
+[2026-05-20 22:54:00] [TestCase] [info] ERROR: 0
+WARNING: 4
+NOTICE: 0
+[2026-05-20 22:54:00] [TestCase] [info] 配置清除: Yes
+[2026-05-20 22:54:00] [TestCase] [info] 资源检查: Yes
+[2026-05-20 22:54:00] [Device] [info] 设备窗口日志:
+[2026-05-20 22:54:00] [Device] [info] DUT1: <a href="DUT1_231681_42041623_20260520224958.log" target="_blank">DUT1_231681_42041623_20260520224958</a><div>&nbsp;</div>
+[2026-05-20 22:54:00] [TestInstrument] [info] TestMaster: <a href="TestMaster_SuperVlan_20.1.3.11.merge1_1_20260520224951.xml" target="_blank">TestMaster_SuperVlan_20.1.3.11.merge1_1_20260520224951</a><div>&nbsp;</div>
+[2026-05-20 22:54:00] [GENERAL] [info] TestCase End

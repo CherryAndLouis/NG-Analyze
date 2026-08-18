@@ -1,0 +1,176 @@
+[2026-05-21 03:18:42] [GENERAL] [info] TestCase Begin
+[2026-05-21 03:18:42] [TestCase] [info] Index: 2.4.1,2.4.2.a,2.4.2.b
+Title: 2.4.1,2.4.2.a,2.4.2.b
+Level: 3
+Weight: 1
+Module: HDLC
+Type: FUN
+Design: 创建／删除HDLC捆绑口、
+Author: wuyun 10008 2014-3-6
+Limitation: 
+Version: 2.1
+Dependence: 
+File: D:/RDTestClientData/itc/auto/231684/bccbdac1/HDLC_20.1.4.23_1.topo/231684/30.1.4.23_HDLC/HDLC_20.1.4.23.2.4.1_1_1_1.tcl
+[2026-05-21 03:18:42] [Topology] [info] Name: HDLC_20.1.4.23_4.topo
+Description: DUT1  CmwV9Device    
+DUT2  CmwV9Device 
+SMB TestInstrument 
+link1, DUT1 PORT1,DUT2 PORT1
+link2, DUT1 PORT4,DUT2 PORT4
+link1, DUT1 PORT5,DUT2 PORT5
+link2, DUT1 PORT2,SMB  PORT1
+link3, DUT2 PORT2,SMB  PORT2
+Picture: ./topos/HDLC_20.1.4.23_4_20260521031342.png
+Map: DUT1 <===> DUT1 [10.144.43.12:20784]
+  PORT1 <----> Serial2/0/0
+  PORT4 <----> Serial2/0/1
+  PORT5 <----> Vlan-Interface2001(Ten-GigabitEthernet2/0/2)
+  PORT2 <----> Vlan-Interface2003(Ten-GigabitEthernet2/0/3)
+DUT2 <===> DUT2 [10.144.43.12:20800]
+  PORT2 <----> Vlan-Interface2000(Ten-GigabitEthernet2/0/0)
+  PORT1 <----> Serial2/0/1
+  PORT4 <----> Serial2/0/2
+  PORT5 <----> Vlan-Interface2002(Ten-GigabitEthernet2/0/3)
+SMB <===> TM_43_14 [10.144.43.14]
+  PORT2 <----> GigabitEthernet0/0/10/C
+  PORT1 <----> GigabitEthernet0/0/1/C
+
+Alias: 
+[2026-05-21 03:18:46] [Device] [info] DUT1 ( DUT1 ) : 登录设备 DUT1_231684_42045017 成功！
+[2026-05-21 03:18:47] [Device] [info] DUT1 ( DUT1 ) : 完成设备 VtpTerminal_cVtpTerminal0 初始化！
+[2026-05-21 03:18:51] [Device] [info] DUT2 ( DUT2 ) : 登录设备 DUT2_231684_42045017 成功！
+[2026-05-21 03:18:52] [Device] [info] DUT2 ( DUT2 ) : 完成设备 VtpTerminal_cVtpTerminal1 初始化！
+[2026-05-21 03:18:52] [Device] [info] 设备版本信息:
+[2026-05-21 03:18:52] [Device] [info] DUT1: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+DUT2: 平台版本:V900R001B98D001<br/>产品版本:V900R001B98D001
+[2026-05-21 03:18:58] [Step] [info] Index: 1
+Description: 在DUT1上创建HDLC捆绑口1，可以查看到该接口存在
+[2026-05-21 03:19:01] [GENERAL] [info] Custom check arguments DUT1 getEthIntfInfo -intf HDLC-bundle$bundleID -descrip descrip
+            expr [regexp -nocase "HDLC-bundle$bundleID Interface" $descrip] ==1 passed!
+[2026-05-21 03:19:01] [Check] [info] Index: 1.1
+Description: 可以查看到创建的捆绑口存在
+Result: passed
+[2026-05-21 03:19:01] [Step] [info] Index: 2
+Description: 将端口状态UP的Serial2/0/0口协议封装为HDLC，加入到捆绑口1，捆绑口1中包含接口Serial2/0/0，且状态为selected
+[2026-05-21 03:19:04] [GENERAL] [info] Custom check arguments DUT1 getBundleMemberInfo -bundleID $bundleID -bundleMember member -portState portState -slot $slotNumStr
+            set state1 [lindex $portState [lsearch $member $intf(DUT1,PORT1) ] ]
+            expr [string equal -nocase "Selected" $state1]==1 passed!
+[2026-05-21 03:19:04] [Check] [info] Index: 2.1
+Description: 捆绑口1中包含接口POS 1/0/1，且状态为selected
+Result: passed
+[2026-05-21 03:19:04] [Step] [info] Index: 3
+Description: 将端口状态UP的Serial2/0/1口协议封装为HDLC，加入到捆绑口1，捆绑口1中包含接口Serial2/0/0和Serial2/0/1，且状态为selected
+[2026-05-21 03:19:07] [GENERAL] [info] Custom check arguments DUT1 getBundleMemberInfo -bundleID $bundleID -bundleMember member -portState portState -slot $slotNumStr
+            set state1 [lindex $portState [lsearch $member $intf(DUT1,PORT1) ] ]
+            set state2 [lindex $portState [lsearch $member $intf(DUT1,PORT4) ] ]
+            expr [string equal -nocase "Selected" $state1]==1 && [string equal -nocase "Selected" $state2]==1 passed!
+[2026-05-21 03:19:07] [Check] [info] Index: 3.1
+Description: 捆绑口1中包含接口POS 1/0/1和POS 1/0/2，且状态为selected
+Result: passed
+[2026-05-21 03:19:07] [Step] [info] Index: 4
+Description: 删除捆绑口1，无相应的接口信息
+[2026-05-21 03:19:10] [GENERAL] [info] Custom check arguments DUT1 getBundleMemberInfo -bundleID $bundleID -bundleMember member -slot $slotNumStr
+            expr [string length $member] ==0 failed!
+[2026-05-21 03:19:10] [GENERAL] [info] 等待5 秒后,进行第1 次重复检查
+[2026-05-21 03:19:16] [GENERAL] [info] Custom check arguments DUT1 getBundleMemberInfo -bundleID $bundleID -bundleMember member -slot $slotNumStr
+            expr [string length $member] ==0 failed!
+[2026-05-21 03:19:16] [GENERAL] [info] 等待5 秒后,进行第2 次重复检查
+[2026-05-21 03:19:22] [GENERAL] [info] Custom check arguments DUT1 getBundleMemberInfo -bundleID $bundleID -bundleMember member -slot $slotNumStr
+            expr [string length $member] ==0 failed!
+[2026-05-21 03:19:22] [GENERAL] [info] 等待5 秒后,进行第3 次重复检查
+[2026-05-21 03:19:28] [GENERAL] [info] Custom check arguments DUT1 getBundleMemberInfo -bundleID $bundleID -bundleMember member -slot $slotNumStr
+            expr [string length $member] ==0 failed!
+[2026-05-21 03:19:28] [Check] [info] Index: 4.1
+Description: 无相应的接口信息
+Result: failed
+[2026-05-21 03:19:28] [GENERAL] [info] 执行用户自定义的whenfailed处理代码:
+PUTSINFO "有接口描述$descrip,member:$member"
+[2026-05-21 03:19:28] [GENERAL] [info] 测试调试信息：  有接口描述HDLC-bundle1 InterfaceThe,member:Serial2/0/0 Serial2/0/1
+[2026-05-21 03:19:28] [GENERAL] [info] CHECK项中的变量: CHECK项中变量的值
+bundleID: 1
+slotNumStr: 2
+member: Serial2/0/0 Serial2/0/1
+[2026-05-21 03:19:28] [DEVICE] [info] CHECK项下发的命令行及回显: {::DUT1 cmd: display bundle hdlc-bundle 1  ?, screen: display bundle hdlc-bundle 1  ?  slot  Specify the slot number[H3C]display bundle hdlc-bundle 1} {::DUT1 cmd:  , screen: [H3C]} {::DUT1 cmd: display bundle hdlc-bundle 1 slot 2, screen: display bundle hdlc-bundle 1 slot 2Bundle: HDLC-bundle1, slot 2  Selected members: 2, Total bandwidth: 128 kbps  Member              State               Bandwidth(kbps)     Priority  Serial2/0/0         Selected             64                  32768  Serial2/0/1         Selected             64                  32768[H3C]}
+[2026-05-21 03:19:28] [Step] [info] Index: 5
+Description: 再次创建HDLC捆绑口1，捆绑口1中包含接口Serial2/0/0和Serial2/0/1，且状态为selected
+[2026-05-21 03:19:30] [Check] [info] Index: 5.1
+Description: 捆绑口1中包含接口POS 1/0/1和POS 1/0/2，且状态为selected
+Result: skip
+[2026-05-21 03:19:30] [Step] [info] Index: 6
+Description: 将Serial2/0/1接口从捆绑口1中删除，捆绑口1中包含接口Serial2/0/0，且状态为selected
+[2026-05-21 03:19:32] [Check] [info] Index: 6.1
+Description: 捆绑口1中包含接口POS 1/0/1，且状态为selected
+Result: skip
+[2026-05-21 03:19:48] [Step] [info] Index: 7
+Description: 在DUT1和DUT2将封装协议为HDLC，且端口状态UP的Serial2/0/0和Serial2/0/1口，配置加入到捆绑口1中，捆绑口1中包含接口Serial2/0/0和Serial2/0/1，且状态为selected
+[2026-05-21 03:19:51] [Check] [info] Index: 7.1
+Description: 捆绑口1中包含接口Serial2/0/0和Serial2/0/1，且状态为selected
+Result: skip
+[2026-05-21 03:19:53] [Check] [info] Index: 7.2
+Description: 捆绑口1中包含接口Serial2/0/1和Serial2/0/2，且状态为selected
+Result: skip
+[2026-05-21 03:19:53] [Step] [info] Index: 8
+Description: DUT1上捆绑口1配置IP地址为211.1.1.1，在DUT2上捆绑口1配置IP地址为211.1.1.2，并在DUT1上ping地址211.1.1.2，可以ping通
+[2026-05-21 03:19:56] [Check] [info] Index: 8.1
+Description: 可以ping通
+Result: skip
+[2026-05-21 03:19:56] [Step] [info] Index: 9
+Description: 捆绑口所属接口上可以配置IP地址
+[2026-05-21 03:19:57] [Check] [info] Index: 9.1
+Description: 捆绑口所属接口上可以配置IP地址
+Result: skip
+[2026-05-21 03:19:57] [Step] [info] Index: 10
+Description: 带有IP地址的接口能加入捆绑口
+[2026-05-21 03:19:59] [Check] [info] Index: 10.1
+Description: 带有IP地址的接口能加入捆绑口
+Result: skip
+[2026-05-21 03:20:14] [Step] [info] Index: 11
+Description: 在DUT1和DUT2将封装协议为HDLC，且端口状态UP的Serial2/0/0和Serial2/0/1口，配置加入到捆绑口1中，捆绑口1中包含接口Serial2/0/0和Serial2/0/1，且状态为selected
+[2026-05-21 03:20:17] [Check] [info] Index: 11.1
+Description: 捆绑口1中包含接口Serial2/0/0和Serial2/0/1，且状态为selected
+Result: skip
+[2026-05-21 03:20:19] [Check] [info] Index: 11.2
+Description: 捆绑口1中包含接口Serial2/0/1和Serial2/0/2，且状态为selected
+Result: skip
+[2026-05-21 03:20:19] [Step] [info] Index: 12
+Description: DUT1上捆绑口1配置IPv6地址，在DUT2上捆绑口1配置IPv6地址，可以ping通
+[2026-05-21 03:20:22] [Check] [info] Index: 12.1
+Description: 可以ping通
+Result: skip
+[2026-05-21 03:20:22] [Step] [info] Index: 13
+Description: 捆绑口所属接口上可以配置IPv6地址
+[2026-05-21 03:20:23] [Check] [info] Index: 13.1
+Description: 捆绑口所属接口上可以配置IPv6地址
+Result: skip
+[2026-05-21 03:20:23] [Step] [info] Index: 14
+Description: 带有IPv6地址的接口能加入捆绑口
+[2026-05-21 03:20:26] [Check] [info] Index: 14.1
+Description: 带有IP地址的接口能加入捆绑口
+Result: skip
+[2026-05-21 03:20:42] [GENERAL] [info] 逻辑设备 DUT1 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:20:42] [GENERAL] [info] 逻辑设备 DUT1 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:20:42] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:20:43] [GENERAL] [info] 逻辑设备 DUT1 kernel信息无变化，通过检查。
+[2026-05-21 03:20:43] [GENERAL] [info] 逻辑设备 DUT1 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:20:43] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:20:49] [GENERAL] [info] 逻辑设备 DUT2 slot0#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:20:49] [GENERAL] [info] 逻辑设备 DUT2 slot2#flash:/ 没有生成core文件，通过检查。
+[2026-05-21 03:20:49] [GENERAL] [info] 未设置检查单板状态
+[2026-05-21 03:20:50] [GENERAL] [info] 逻辑设备 DUT2 kernel信息无变化，通过检查。
+[2026-05-21 03:20:50] [GENERAL] [info] 逻辑设备 DUT2 kernel信息为：
+No information to display.No information to display.No information to display.
+[2026-05-21 03:20:50] [GENERAL] [info] 未开启检查资源信息功能。
+[2026-05-21 03:20:56] [GENERAL] [info] 
+[2026-05-21 03:20:56] [TestCase] [info] CHECK项执行时间: 21.504s
+[2026-05-21 03:20:56] [TestCase] [info] 测试结论: NG
+[2026-05-21 03:20:56] [TestCase] [info] ERROR: 0
+WARNING: 0
+NOTICE: 0
+[2026-05-21 03:20:56] [TestCase] [info] 配置清除: Yes
+[2026-05-21 03:20:56] [TestCase] [info] 资源检查: Yes
+[2026-05-21 03:20:56] [Device] [info] 设备窗口日志:
+[2026-05-21 03:20:56] [Device] [info] DUT1: <a href="DUT1_231684_42045017_20260521031842.log" target="_blank">DUT1_231684_42045017_20260521031842</a><div>&nbsp;</div>
+DUT2: <a href="DUT2_231684_42045017_20260521031847.log" target="_blank">DUT2_231684_42045017_20260521031847</a><div>&nbsp;</div>
+[2026-05-21 03:20:56] [TestInstrument] [info] TestMaster: <a href="TestMaster_HDLC_20.1.4.23.2.4.1_1_1_1_20260521031842.xml" target="_blank">TestMaster_HDLC_20.1.4.23.2.4.1_1_1_1_20260521031842</a><div>&nbsp;</div>
+[2026-05-21 03:20:56] [GENERAL] [info] TestCase End

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>测试日志查看</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>测试日志查看 - 无缓存版本</h1>
+    <p>Script ID: <input type="number" id="scriptId" value="621"></p>
+    <p>Execution ID: <input type="number" id="executionId" value="627908"></p>
+    <button onclick="testViewLog()">查看日志</button>
+    
+    <div id="result" style="margin-top: 20px; border: 1px solid #ccc; padding: 10px;"></div>
+    
+    <script>
+    console.log('测试页面加载 - 版本 20260317-004');
+    
+    function safeHighlight(text) {
+        if (text === null || text === undefined) {
+            return '';
+        }
+        text = String(text);
+        try {
+            return text
+                .replace(/(ERROR|FAIL|FAILED|Exception|Traceback|failed)/gi, '<span style="color: #dc3545; font-weight: bold;">$1</span>')
+                .replace(/(PASS|PASSED|SUCCESS|OK|Succeeded)/gi, '<span style="color: #28a745; font-weight: bold;">$1</span>')
+                .replace(/(WARNING|WARN|Timeout)/gi, '<span style="color: #ffc107; font-weight: bold;">$1</span>');
+        } catch (e) {
+            console.error('高亮失败:', e);
+            return text;
+        }
+    }
+    
+    function testViewLog() {
+        const scriptId = document.getElementById('scriptId').value;
+        const executionId = document.getElementById('executionId').value;
+        const resultDiv = document.getElementById('result');
+        
+        resultDiv.innerHTML = '<p>加载中...</p>';
+        
+        fetch(`/api/scripts/${scriptId}/executions/${executionId}/log`)
+            .then(res => res.json())
+            .then(data => {
+                console.log('收到数据:', data);
+                
+                if (data.success) {
+                    let html = '<h2>日志加载成功</h2>';
+                    html += `<p>类型: ${data.log_type}</p>`;
+                    html += `<p>脚本类型: ${data.script_type}</p>`;
+                    
+                    if (data.log_type === 'tcl_structured' && data.log_entries) {
+                        html += `<p>日志条目数: ${data.log_entries.length}</p>`;
+                        html += '<table border="1" style="width:100%; border-collapse: collapse;">';
+                        html += '<tr><th>时间</th><th>对象</th><th>级别</th><th>信息</th></tr>';
+                        
+                        data.log_entries.slice(0, 10).forEach(entry => {
+                            const content = safeHighlight(entry.content);
+                            html += `<tr>
+                                <td>${entry.time || ''}</td>
+                                <td>${entry.origin || ''}</td>
+                                <td>${entry.level || ''}</td>
+                                <td>${content}</td>
+                            </tr>`;
+                        });
+                        
+                        html += '</table>';
+                        html += `<p>（仅显示前10条，共${data.log_entries.length}条）</p>`;
+                    } else if (data.log_content) {
+                        const content = safeHighlight(data.log_content);
+                        html += `<pre style="white-space: pre-wrap;">${content.substring(0, 1000)}</pre>`;
+                        html += `<p>（仅显示前1000字符）</p>`;
+                    }
+                    
+                    resultDiv.innerHTML = html;
+                } else {
+                    resultDiv.innerHTML = `<p style="color: red;">错误: ${data.error}</p>`;
+                }
+            })
+            .catch(error => {
+                console.error('请求失败:', error);
+                resultDiv.innerHTML = `<p style="color: red;">请求失败: ${error.message}</p>`;
+            });
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "test_case_id": "TC_OSPFV3_ABR_SUMMARY_006",
+  "module_name": "配置OSPFv3区域间路由聚合",
+  "description": "验证ABR路由聚合Cost参数边界值（最大值16777215）",
+  "conversion_summary": {
+    "total_rounds": 2,
+    "final_quality_score": 1.000,
+    "quality_target": 0.90,
+    "target_achieved": true,
+    "best_round": 2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "file": "rounds/yaml_round_1.yaml",
+      "quality_score": 0.969,
+      "issues": [
+        "metadata段缺失",
+        "ping参数未参数化",
+        "teardown缺少验证"
+      ]
+    },
+    {
+      "round": 2,
+      "file": "rounds/yaml_round_2.yaml",
+      "quality_score": 1.000,
+      "improvements": [
+        "添加完整metadata段",
+        "ping_count和ping_timeout参数化",
+        "teardown添加not_expect_match验证"
+      ]
+    }
+  ],
+  "output_files": {
+    "final_yaml": "test_case.yaml",
+    "round_1": "rounds/yaml_round_1.yaml",
+    "round_2": "rounds/yaml_round_2.yaml",
+    "reflection_1": "rounds/reflection_1.md",
+    "reflection_2": "rounds/reflection_2.md",
+    "conversion_log": "yaml_conversion_log.json"
+  },
+  "cmd_ke_searches": [
+    "rounds/logs/cmd_ke_abr_summary.log",
+    "rounds/logs/cmd_ke_routing.log",
+    "rounds/logs/cmd_ke_peer.log"
+  ],
+  "verification_points": {
+    "step1_verify": [
+      {
+        "cmd": "display ospfv3 {process_id} area {area_1_id} abr-summary verbose",
+        "source": "expected_textfsm",
+        "format": "key_value",
+        "checks": ["Area", "Prefix", "Status", "Cost"]
+      }
+    ],
+    "step2_verify": [
+      {
+        "cmd": "display ospfv3 {process_id} routing",
+        "source": "expected_textfsm",
+        "format": "key_value",
+        "checks": ["Destination", "Type", "Cost"]
+      },
+      {
+        "cmd": "ping ipv6 {ping_target}",
+        "source": "expected_text",
+        "format": "text",
+        "checks": ["0% packet loss"]
+      }
+    ],
+    "teardown_verify": [
+      {
+        "cmd": "display ospfv3 {process_id} area {area_1_id} abr-summary verbose",
+        "source": "inferred",
+        "format": "not_expect",
+        "checks": ["FC00:40::/32 should NOT exist"]
+      }
+    ]
+  },
+  "neighbor_status": {
+    "format": "structured",
+    "count": 3,
+    "expected_pairs": [
+      "DUT1-DUT2 (Area 1, Full)",
+      "DUT1-DUT3 (Area 0, Full)",
+      "DUT3-DUT1 (Area 0, Full)"
+    ]
+  },
+  "timestamp": "2026-05-27T00:03:37"
+}

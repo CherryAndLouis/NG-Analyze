@@ -1,0 +1,236 @@
+pipeline {
+    agent { label 'A7296' }
+    
+    // 设置环境变量强制Python使用UTF-8编码
+    environment {
+        PYTHONIOENCODING = 'utf-8'
+        PYTHONUTF8 = '1'
+    }
+    
+    // 定时触发：每天早上9点执行
+    triggers {
+        cron('0 9 * * *')
+    }
+    
+    stages {
+        stage('Query NG Stats') {
+            steps {
+                script {
+                    echo "=========================================="
+                    echo "每日NG情况统计报告开始"
+                    echo "=========================================="
+                    echo "执行时间: ${new Date().format('yyyy-MM-dd HH:mm:ss')}"
+                    
+                    // 调用Python脚本生成统计数据和HTML
+                    bat(script: '''
+                        chcp 65001 >nul 2>&1
+                        cd /d D:\\lxy\\program\\NG_report
+                        python -X utf8 daily_ng_report_api.py
+                    ''')
+                    
+                    // 从文件读取JSON
+                    def output = readFile(encoding: 'UTF-8', file: 'D:\\lxy\\program\\NG_report\\ng_report_data.json').trim()
+                    
+                    // 解析JSON
+                    def jsonSlurper = new groovy.json.JsonSlurper()
+                    def parsed = jsonSlurper.parseText(output)
+                    
+                    // 转换为可序列化对象
+                    def summary = [:]
+                    parsed.summary?.each { k, v -> summary[k] = v }
+                    
+                    def versions = []
+                    parsed.versions?.each { v ->
+                        def versionMap = [:]
+                        v?.each { k, val -> versionMap[k] = val }
+                        versions << versionMap
+                    }
+                    
+                    // 保存数据
+                    env.TOTAL_SCRIPTS = summary.total_scripts?.toString() ?: '0'
+                    env.TOTAL_OK = summary.total_ok?.toString() ?: '0'
+                    env.TOTAL_NG = summary.total_ng?.toString() ?: '0'
+                    env.TOTAL_ERROR = summary.total_error?.toString() ?: '0'
+                    env.REPORT_DATE = parsed.report_date ?: new Date().format('yyyy-MM-dd')
+                    
+                    echo "=========================================="
+                    echo "统计完成"
+                    echo "脚本总数: ${env.TOTAL_SCRIPTS}"
+                    echo "OK: ${env.TOTAL_OK}, NG: ${env.TOTAL_NG}, ERROR: ${env.TOTAL_ERROR}"
+                    echo "=========================================="
+                    
+                    // 生成HTML邮件内容
+                    def emailBody = generateEmailHTML(summary, versions, env.REPORT_DATE)
+                    env.EMAIL_BODY = emailBody
+                }
+            }
+        }
+    }
+    
+    post {
+        always {
+            script {
+                if (!env.EMAIL_BODY || env.EMAIL_BODY.trim().isEmpty()) {
+                    echo "警告: 统计数据为空，无法发送邮件"
+                    return
+                }
+                
+                def currentDate = new Date().format("yyyy-MM-dd HH:mm:ss")
+                
+                // 固定收件人列表
+                def recipients = [
+                    'l18630@h3c.com'
+                ]
+                
+                // 发送邮件
+                emailext (
+                    subject: "【每日报告】NG情况统计_${currentDate}",
+                    body: env.EMAIL_BODY,
+                    to: recipients.join(','),
+                    mimeType: 'text/html'
+                )
+                
+                echo "统计报告已发送至: ${recipients.join(',')}"
+            }
+        }
+    }
+}
+
+// 生成HTML邮件内容
+def generateEmailHTML(summary, versions, reportDate) {
+    def totalScripts = summary.total_scripts ?: 0
+    def totalOk = summary.total_ok ?: 0
+    def totalNg = summary.total_ng ?: 0
+    def totalError = summary.total_error ?: 0
+    def totalBugNg = summary.total_bug_ng ?: 0
+    def totalAnalyzed = summary.total_analyzed ?: 0
+    def totalPending = summary.total_pending ?: 0
+    
+    def versionRows = ""
+    def versionIndex = 0
+    versions.each { v ->
+        def bgColor = versionIndex % 2 == 0 ? "#ffffff" : "#f5f5f5"
+        def passRate = v.pass_rate ?: 0
+        def passRateColor = passRate >= 90 ? '#2e7d32' : (passRate >= 70 ? '#f57c00' : '#d32f2f')
+        
+        versionRows += """
+                <tr style="background-color: ${bgColor};">
+                    <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">${v.version ?: 'N/A'}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">${v.total ?: 0}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #2e7d32; font-weight: bold;">${v.ok ?: 0}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #d32f2f; font-weight: bold;">${v.ng ?: 0}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #f57c00; font-weight: bold;">${v.error ?: 0}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: ${passRateColor}; font-weight: bold;">${passRate}%</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #7b1fa2; font-weight: bold;">${v.bug_ng_count ?: 0}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #1976d2;">${v.analyzed_count ?: 0}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #d32f2f; font-weight: bold;">${v.pending_count ?: 0}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #ff9800;">${v.flaky_count ?: 0}</td>
+                </tr>
+        """
+        versionIndex++
+    }
+    
+    def html = """
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+    <div style="font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto;">
+        <h2 style="color: #d32f2f; border-bottom: 2px solid #d32f2f; padding-bottom: 10px;">
+            每日NG情况统计报告
+        </h2>
+        
+        <!-- 报告信息 -->
+        <div style="background-color: #ffebee; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <h3 style="color: #c62828; margin-top: 0;">报告信息</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; width: 150px; background-color: #f5f5f5;">报告日期</td>
+                    <td style="padding: 8px; border: 1px solid #ddd;">${reportDate}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f5f5f5;">涉及版本</td>
+                    <td style="padding: 8px; border: 1px solid #ddd;">${versions.collect { it.version }.join(', ')}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f5f5f5;">脚本总数</td>
+                    <td style="padding: 8px; border: 1px solid #ddd; color: #1976d2; font-weight: bold; font-size: 18px;">${totalScripts} 个</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- 总体概览 -->
+        <div style="background-color: #e3f2fd; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <h3 style="color: #1565c0; margin-top: 0;">总体概览</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background-color: #bbdefb;">
+                    <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">OK</th>
+                    <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">NG</th>
+                    <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">ERROR</th>
+                    <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">BUG导致NG</th>
+                    <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">已分析</th>
+                    <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">待分析</th>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd; text-align: center; color: #2e7d32; font-weight: bold; font-size: 16px;">${totalOk}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd; text-align: center; color: #d32f2f; font-weight: bold; font-size: 16px;">${totalNg}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd; text-align: center; color: #f57c00; font-weight: bold; font-size: 16px;">${totalError}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd; text-align: center; color: #7b1fa2; font-weight: bold; font-size: 16px;">${totalBugNg}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd; text-align: center; color: #1976d2; font-weight: bold;">${totalAnalyzed}</td>
+                    <td style="padding: 12px; border: 1px solid #ddd; text-align: center; color: #d32f2f; font-weight: bold;">${totalPending}</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- 各版本详细统计 -->
+        <div style="margin: 20px 0;">
+            <h3 style="color: #1976d2; border-left: 4px solid #1976d2; padding-left: 10px;">各版本详细统计</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                <thead>
+                    <tr style="background-color: #e3f2fd;">
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: left;">版本</th>
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">总数</th>
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">OK</th>
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">NG</th>
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">ERROR</th>
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">通过率</th>
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">BUG导致NG</th>
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">已分析</th>
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">待分析</th>
+                        <th style="padding: 12px; border: 1px solid #90caf9; text-align: center;">Flaky</th>
+                    </tr>
+                </thead>
+                <tbody>
+                ${versionRows}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 说明 -->
+        <div style="margin: 20px 0; background-color: #fafafa; padding: 15px; border-radius: 5px; border-left: 4px solid #90caf9;">
+            <h4 style="color: #1976d2; margin-top: 0;">统计说明</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li>统计数据：各版本active状态的脚本</li>
+                <li>NG/ERROR：脚本执行失败的数量</li>
+                <li>BUG导致NG：因BUG问题导致失败的脚本数（有bug_ticket）</li>
+                <li>已分析/待分析：NG分析状态的统计</li>
+                <li>Flaky：不稳定脚本数量（多次执行结果不一致）</li>
+                <li>定时执行：每天早上9点自动统计发送</li>
+            </ul>
+        </div>
+        
+        <!-- 页脚 -->
+        <div style="margin-top: 30px; padding-top: 15px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
+            <p>此邮件由 <strong>测试脚本管理系统</strong> 自动发送，请勿回复。</p>
+            <p>如有疑问，请联系：<a href="mailto:l18630@h3c.com">l18630@h3c.com</a></p>
+        </div>
+    </div>
+    </body>
+    </html>
+    """
+    
+    return html
+}
